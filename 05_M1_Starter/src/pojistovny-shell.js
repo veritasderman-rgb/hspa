@@ -17,7 +17,7 @@
 // Příspěvky, Aplikace, Zdravotní gramotnost, Instituce) vlevo a „pro redakci a data“ (Metodika, Indikátory) vpravo,
 // světlejším písmem a za svislým oddělovačem. Stáří dat pod nimi řeší src/pojistovny-stari.js.
 //
-// Čisté funkce (testované bez DOM): zpStrankaById, zpStrankyVSkupine, zpShellHtml,
+// Čisté funkce (testované bez DOM): zpStrankaById, zpStrankyVSkupine, zpShellHtml, kotva, zpObsahHtml,
 // zpTabsHtml, zpZdrojeHtml, legacyRedirect.
 
 import { renderModuleNav, renderMastheadDate, renderFooter, escapeHtml } from './page-shared.js';
@@ -183,6 +183,38 @@ export function legacyRedirect(search = '', hash = '') {
   return null;
 }
 
+/** Kotva z textu nadpisu: bez diakritiky, malá písmena, pomlčky. */
+export function kotva(text) {
+  return String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+}
+
+/**
+ * Rozcestník „Na této stránce“ z nadpisů sekcí: [{id, text}] → HTML; pod třemi sekcemi nic
+ * (krátká stránka ho nepotřebuje). Stránky srovnávače mají 6–12 obrazovek a bez něj se čtenář
+ * k sekci v půlce stránky dostane jen rolováním.
+ */
+export function zpObsahHtml(sekce) {
+  const s = (Array.isArray(sekce) ? sekce : []).filter((x) => x && x.id && x.text);
+  if (s.length < 3) return '';
+  return `<nav class="zpc-obsah" aria-label="Na této stránce"><p class="zpc-cap">Na této stránce: ${s.map((x) => `<a href="#${esc(x.id)}">${esc(x.text)}</a>`).join(' · ')}</p></nav>`;
+}
+
+/** Vloží rozcestník pod úvodní větu stránky; nadpisům bez id ho doplní. Idempotentní. */
+export function renderZpObsah(doc = globalThis.document) {
+  const mod = doc?.querySelector ? doc.querySelector('.zpc-mod--page') : null;
+  if (!mod || mod.querySelector('.zpc-obsah')) return;
+  const pouzite = new Set();
+  const sekce = [...mod.querySelectorAll('h3.section-title')].map((h) => {
+    const text = h.textContent.trim();
+    if (!h.id) { let id = kotva(text); while (!id || pouzite.has(id) || doc.getElementById(id)) id = `${id || 'sekce'}-2`; h.id = id; }
+    pouzite.add(h.id);
+    return { id: h.id, text };
+  });
+  const html = zpObsahHtml(sekce);
+  const za = mod.querySelector('.zpc-moje-wrap') || mod.querySelector('.zpc-lead');
+  if (html && za && typeof za.insertAdjacentHTML === 'function') za.insertAdjacentHTML('afterend', html);
+}
+
 /**
  * Vykreslí shell do #zpShell a #zpZdroje (chybějící kontejner = nic).
  * @param {{aktivni?: string, doc?: Document}} [opts]  aktivni: id ze ZP_STRANKY;
@@ -200,6 +232,7 @@ export async function renderZpShell({ aktivni, doc = globalThis.document } = {})
     host.dataset.zpShellInit = '1';
     host.innerHTML = zpShellHtml(tema);
   }
+  renderZpObsah(doc);
   const foot = doc.getElementById('zpZdroje');
   if (!foot) return;
   const d = await loadJson(DATA_URL);

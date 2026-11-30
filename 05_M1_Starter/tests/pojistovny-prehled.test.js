@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   ZP_STRANKY, ZP_SKUPINY, LEGACY_HASH, zpStrankaById, zpStrankyVSkupine, zpTabsHtml, zpShellHtml, zpZdrojeHtml, zpZdrojeJsonHtml, legacyRedirect,
-} from '../src/pojistovny-shell.js';
+ kotva, zpObsahHtml } from '../src/pojistovny-shell.js';
 import {
   aplikaceSkore, zpSouhrny, semaforRadekHtml, semaforMiniHtml, ovKartaHtml, ovMiniKartyHtml, temaKartyHtml, buildPrehled,
 } from '../src/pojistovny-prehled.js';
@@ -373,4 +373,14 @@ test('přehled: paintKarta reaguje na obě události (Moje i Porovnat s)', () =>
   assert.match(src, /addEventListener\(MOJE_EVENT, \(\) => paintKarta/);
   assert.match(src, /addEventListener\(POROVNAT_EVENT, \(\) => paintKarta/);
   assert.match(src, /data-porovnat-zp/);
+});
+
+test('shell: rozcestník „Na této stránce“ — kotvy z nadpisů, pod třemi sekcemi nic', () => {
+  assert.equal(kotva('Fond prevence a provoz'), 'fond-prevence-a-provoz');
+  assert.equal(kotva('Co pojišťovny publikují o dostupnosti péče a § 16'), 'co-pojistovny-publikuji-o-dostupnosti-pece-a-16');
+  assert.equal(zpObsahHtml([{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }]), '');
+  const html = zpObsahHtml([{ id: 'a', text: 'Kmen' }, { id: 'b', text: 'Peníze & fond' }, { id: 'c', text: 'Síť' }, { id: '', text: 'bez kotvy' }]);
+  assert.match(html, /^<nav class="zpc-obsah" aria-label="Na této stránce">/);
+  assert.equal(count(html, /<a href="#/g), 3);
+  assert.match(html, /Peníze &amp; fond/);
 });
