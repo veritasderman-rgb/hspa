@@ -258,6 +258,7 @@ npm run validate:pojistovny # Dataset Srovnávače pojišťoven (součást valid
 npm run validate:prilepky # Dataset pozměňovacích návrhů mimo předmět zákona (součást validate:all)
 npm run data:prilepky    # Odchytávač: otevřená data Sněmovny → data/prilepky.json (psp.cz jde jen z GitHub Actions; denní běh = workflow prilepky.yml)
 node ingest/verify-pojistovny-prispevky.js # Znovu stáhne weby ZP a ověří, že citace u každé částky v data/pojistovny-prispevky.json na stránce pořád je (~3 min; drift = přeověřit příspěvek)
+npm run audit:pojistovny-uplnost # Má každá ze 7 ZP ve srovnávači stejná data? Tabulka dataset × pojišťovna a seznam mezer (údaj = to, co má vyplněné aspoň polovina ZP)
 npm run data:pojistovny-zpravy-siti # Zprávy o síti (§ 52a): stáhne PDF/XLSX z webů ZP, převede na text (pdftotext), snímek Power BI ZP MV (Playwright) a sestaví data/pojistovny-zpravy-siti.json; jen přepočet nad uloženým textem = npm run transform:pojistovny-zpravy-siti
 npm run data:pojistovny-mz # Hodnocení MZ 2015–2024 + měsíční přerozdělení → data/pojistovny-{hospodareni-rady,prerozdeleni,segmenty}.json (stahuje z MZ; roční běh = workflow pojistovny-mz.yml)
 npm run validate:evidence # Registr evidence-auditu (studie k tvrzením článků a indikátorů)
