@@ -100,6 +100,7 @@ git push -u origin claude/<branch>
 ├── pojistovny-penize.html      ← Srovnávač pojišťoven (od 21. 11. 2026 znovu pod heslem — `middleware.js`, proměnná `POJISTOVNY_HESLO` ve Vercelu; mimo navigaci a sitemapu): Peníze — relativní saldo přerozdělení, řady hospodaření MZ 2015–2024, státní pojištěnci, segmenty, fond prevence a provoz
 ├── pojistovny-instituce.html   ← Srovnávač pojišťoven (od 21. 11. 2026 znovu pod heslem — `middleware.js`, proměnná `POJISTOVNY_HESLO` ve Vercelu; mimo navigaci a sitemapu): Instituce — zákon a orgány bez jmen, smluvní programy pro poskytovatele, dostupnost a § 16, síť odborností
 ├── pojistovny-prispevky.html   ← Srovnávač pojišťoven (od 21. 11. 2026 znovu pod heslem — `middleware.js`, proměnná `POJISTOVNY_HESLO` ve Vercelu; mimo navigaci a sitemapu): Příspěvky — na co má domácnost u pojišťovny nárok (věk, pohlaví, situace → tabulka příspěvků z fondu prevence s částkou, kdo ji může čerpat, podmínky, odkaz na web ZP; src/pojistovny-prispevky.js + src/prispevky-engine.js)
+├── pojistovny-zpravy-siti.html ← Srovnávač pojišťoven (pod heslem): Zprávy o síti — zprávy podle § 52a zák. 48/1997 Sb. převedené do jednoho tvaru (kdo ji zveřejnil, náležitosti § 52a, území se zájmem o smlouvu, shoda pojišťoven po okresech, síť po oborech a územích, změny za rok; src/pojistovny-zpravy-siti.js)
 ├── pojistovny-aplikace-dotaznik.html ← Srovnávač pojišťoven: veřejný dotazník „Aplikace vaší pojišťovny: zkuste osm úkolů“ (sada aplikace-ukoly z data/pojistovny-otazky.json, formulář src/zp-dotaznik.js, odpovědi přes api/dotaznik.js)
 ├── pojistovna.html             ← Srovnávač pojišťoven (od 21. 11. 2026 znovu pod heslem — `middleware.js`, proměnná `POJISTOVNY_HESLO` ve Vercelu; mimo navigaci a sitemapu): profil jedné pojišťovny (`?zp=<kód>`), bez parametru rozcestník sedmi ZP
 ├── o-projektu.html             ← O projektu, metodika
@@ -164,6 +165,7 @@ git push -u origin claude/<branch>
 │   ├── pojistovny-smluvni-programy.json ← Inventář smluvních programů pro poskytovatele, každý s citací a datem ověření (Instituce)
 │   ├── pojistovny-dostupnost.json ← Co ZP publikují o dostupnosti a § 16 zák. 48/1997 Sb. (Instituce)
 │   ├── pojistovny-prispevky.json ← Katalog příspěvků z fondu prevence 7 ZP na rok 2026 (částka, komu, podmínky, společné stropy; každá částka s url a doslovnou citací z webu ZP; stránka Příspěvky)
+│   ├── pojistovny-zpravy-siti.json ← Zprávy o síti 2026 (§ 52a): 48 oborů × 5 ZP (VZP, ČPZP, OZP, ZP MV, RBP) × ORP/okres/kraj — pracoviště, úvazky, pojištěnci, zájem o smlouvu; inventář náležitostí § 52a u všech 7 ZP; generuje ingest/transform_pojistovny_zpravy_siti.js z textu zpráv v ingest/manual/pojistovny/zpravy-o-siti-2026/
 │   ├── prilepky.json           ← Pozměňovací návrhy mimo původní předmět zákona ve zdravotnictví (generuje ingest/fetchers/psp_prilepky.js z otevřených dat Sněmovny; sekce 3 na legislativa.html, src/prilepky.js; validate:prilepky)
 │   ├── explainers.json         ← Kontextové texty (politika, reformy, koncepty)
 │   ├── prevention.json         ← Vakcinace + screeningy
@@ -256,6 +258,7 @@ npm run validate:pojistovny # Dataset Srovnávače pojišťoven (součást valid
 npm run validate:prilepky # Dataset pozměňovacích návrhů mimo předmět zákona (součást validate:all)
 npm run data:prilepky    # Odchytávač: otevřená data Sněmovny → data/prilepky.json (psp.cz jde jen z GitHub Actions; denní běh = workflow prilepky.yml)
 node ingest/verify-pojistovny-prispevky.js # Znovu stáhne weby ZP a ověří, že citace u každé částky v data/pojistovny-prispevky.json na stránce pořád je (~3 min; drift = přeověřit příspěvek)
+npm run data:pojistovny-zpravy-siti # Zprávy o síti (§ 52a): stáhne PDF/XLSX z webů ZP, převede na text (pdftotext), snímek Power BI ZP MV (Playwright) a sestaví data/pojistovny-zpravy-siti.json; jen přepočet nad uloženým textem = npm run transform:pojistovny-zpravy-siti
 npm run data:pojistovny-mz # Hodnocení MZ 2015–2024 + měsíční přerozdělení → data/pojistovny-{hospodareni-rady,prerozdeleni,segmenty}.json (stahuje z MZ; roční běh = workflow pojistovny-mz.yml)
 npm run validate:evidence # Registr evidence-auditu (studie k tvrzením článků a indikátorů)
 npm run evidence:queue    # Fronta evidence-auditu (--status | --batch --articles 12 --indicators 8 | --hash soubor)

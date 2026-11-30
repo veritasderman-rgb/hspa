@@ -1774,6 +1774,7 @@ mimo uvedené podíly.
 | `pojistovny-instituce.json` | ruční | `ingest/lib/validate-instituce.js` | `src/pojistovny-instituce.js` (vzniká) |
 | `pojistovny-smluvni-programy.json` | ruční | `ingest/lib/validate-smluvni-programy.js` | `src/pojistovny-instituce.js` (vzniká) |
 | `pojistovny-dostupnost.json` | ruční | `ingest/lib/validate-dostupnost.js` | `src/pojistovny-instituce.js` (vzniká) |
+| `pojistovny-zpravy-siti.json` | `npm run data:pojistovny-zpravy-siti` (text zpráv v `ingest/manual/`, přepočet `transform:pojistovny-zpravy-siti`) | `ingest/lib/validate-zpravy-siti.js` | `src/pojistovny-zpravy-siti.js` |
 | `pojistovny-prispevky.json` | ruční (rešerše webů ZP) | `ingest/lib/validate-prispevky.js`; citace ověřuje `ingest/verify-pojistovny-prispevky.js` | `src/pojistovny-prispevky.js`, `src/prispevky-engine.js` |
 | `pojistovny-fond-bilance.json` | generovaný z ručně pořízených přepisů VZ | `ingest/lib/validate-fond-bilance.js` | `src/pojistovny-penize.js`, `src/pojistovny-prevence.js` (A7) |
 
@@ -2129,6 +2130,29 @@ cerpani_celkem ±1 tis. Kč tam, kde jsou všechny čtyři (jinak WARN „neúpl
 čerpání); ze_zf + pokuty_penale + ostatni = celkem; cerpani_programy ≤ cerpani_celkem; konečný zůstatek roku = počáteční
 zůstatek následujícího (WARN); čerpání programů proti `fond_prevence_mil` v `pojistovny-hospodareni-rady.json` ±2 % (WARN;
 VoZP 2023 a 2024 se liší o jiné zdroje, −10,6 % a −9,4 %); každé `null` má důvod v `poznamky`; bez jmen osob.
+
+### `data/pojistovny-zpravy-siti.json` (stránka Zprávy o síti)
+
+Zprávy o síti smluvních poskytovatelů, které pojišťovny zveřejňují podle § 52a zákona č. 48/1997 Sb.
+(poprvé k 30. 11. 2026, stav sítě k 1. 10.). Generovaný soubor, ručně se needituje.
+
+- **Zdroj**: `ingest/manual/pojistovny/zpravy-o-siti-<rok>/` — text PDF z `pdftotext` (VZP `-layout`, ČPZP `-raw`,
+  OZP tabulky `-raw` a seznam oblastí `-layout`), CSV z XLSX a webového filtru RBP, surové odpovědi reportu
+  Power BI ZP MV ČR; `manifest.json` nese URL a sha256 každého PDF. Stahují `ingest/fetchers/pojistovny_zpravy_siti.js`
+  a `pojistovny_zpravy_siti_zpmv.js` (Playwright; jen pasivní průchod reportem, žádné vlastní dotazy do modelu).
+- **Parsery**: `ingest/lib/zpravy-siti-parse.js` (čisté funkce, jedna na formát). Řádek, kterému parser nerozumí,
+  shodí transform.
+- **Transform**: `ingest/transform_pojistovny_zpravy_siti.js` + ruční část `ingest/mapping/pojistovny_zpravy_siti.json`
+  (kde zprávu která pojišťovna má, aliasy území, ruční hodnocení náležitostí § 52a s poznámkou a odkazem).
+- **Tvar**: `zpravy` (7 ZP: stav, forma, url, kde se hledalo), `zp_s_daty`, `nalezitosti` (`pozadavky[]` a `zp[kód][id] =
+  {stav: ano|castecne|ne|nelze, pozn, auto?, spocteno?, url?}`), `souhrn[kód]` (území se zájmem / území, pojištěnci),
+  `obory[]` (`id` = první kód odbornosti, `uroven` orp|okres|kraj podle zprávy VZP, `dojezd_min`, `cr[kód]` = čísla za ČR,
+  `uzemi[]` = řádek území s pěticí `[pracoviště, úvazky, pojištěnci, zájem 0/1/null, potřeba úvazků]` na pojišťovnu a `z` =
+  kolik pojišťoven hlásí zájem), `zebricek_okresu[]`, `zmeny_cpzp`, `kvalita` (kontrolní součty proti řádkům „Celkem“).
+- **Hranice**: čísla pojišťoven se nepřepočítávají na pojištěnce (lékař má smlouvu s více pojišťovnami); jednotka
+  „pracoviště“ se liší (VZP hlavní místo poskytování, ČPZP a ZP MV IČP, RBP poskytovatelé). Jemnější členění se sčítá
+  nahoru, hrubší se dolů nerozpadá. ZP MV ČR: jen výchozí zobrazení reportu.
+- **Validace**: `ingest/lib/validate-zpravy-siti.js` (součást `validate:pojistovny`), testy `tests/pojistovny-zpravy-siti.test.js`.
 
 ### `data/pojistovny-prispevky.json` (stránka Příspěvky)
 

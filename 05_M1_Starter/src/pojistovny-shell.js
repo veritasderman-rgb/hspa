@@ -81,6 +81,11 @@ export const ZP_STRANKY = [
     co: 'Zákon a orgány, zaměstnanci, limit provozu, smluvní programy, dostupnost a § 16, síť odborností',
   },
   {
+    id: 'zpravy-siti', skupina: 'pojistenci', href: 'pojistovny-zpravy-siti.html', label: 'Zprávy o síti', kicker: '§ 52a · stav k 1. 10. 2026',
+    veta: 'Kdo zveřejnil zprávu o síti smluvních poskytovatelů, co v ní je a kde pojišťovny hledají nové lékaře.',
+    co: 'Kdo zprávu zveřejnil, náležitosti § 52a, území zájmu, shoda pojišťoven, síť po oborech a územích, změny za rok',
+  },
+  {
     id: 'metodika', skupina: 'redakce', href: 'pojistovny-metodika.html', label: 'Metodika a semafor', kicker: 'Derivát metodiky Barometru',
     veta: 'Šest oblastí, čtyři stavy a právo pojišťovny na odpověď; registr žádostí a ověření čísel.',
     co: 'Semafor 7 × 6, návrh dotazníků a vyhodnocení, stanoviska, žádosti, ověření proti VZ, plán',
