@@ -11,7 +11,7 @@ import { cislo, klic, parseVzp, parseCpzp, parseCpzpZmeny, parseCpzpPojistenci, 
 import { sestav } from '../ingest/transform_pojistovny_zpravy_siti.js';
 import { odkazyZeStranky, rbpZajemZeStranky, ZDROJE } from '../ingest/fetchers/pojistovny_zpravy_siti.js';
 import { validateZpravySiti } from '../ingest/lib/validate-zpravy-siti.js';
-import { zpKody, zajemUroven, zverejneniHtml, nalezitostiHtml, zajemHtml, shodaHtml, sitHtml, oborHtml, zmenyHtml, renderZpravySiti } from '../src/pojistovny-zpravy-siti.js';
+import { zpKody, nalezeno, souhrnHtml, zajemUroven, zverejneniHtml, nalezitostiHtml, zajemHtml, shodaHtml, sitHtml, oborHtml, zpSMezirocne, zmenyGrafHtml, zmenyHtml, renderZpravySiti } from '../src/pojistovny-zpravy-siti.js';
 import { ZP_STRANKY } from '../src/pojistovny-shell.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -171,6 +171,16 @@ test('validátor chytí rozbitá data', () => {
   assert.match(e, /kde se hledalo/);
 });
 
+test('renderer: souhrn nahoře se počítá z dat', () => {
+  assert.equal(nalezeno(D, '201'), null, 'bez zprávy není co počítat');
+  assert.ok(nalezeno(D, '205') >= nalezeno(D, '207'));
+  const h = souhrnHtml(D);
+  assert.equal((h.match(/class="zpv-tile"/g) || []).length, 4);
+  assert.match(h, /chybí VoZP a ZPŠ/);
+  const uplne = D.zp_s_daty.filter((k) => nalezeno(D, k) === D.nalezitosti.pozadavky.length).length;
+  assert.match(h, new RegExp(`data-value="${uplne}"`));
+});
+
 test('renderer: sekce stránky', () => {
   assert.deepEqual(zpKody(D), ['111', '205', '207', '211', '213']);
   assert.equal(zpKody(D, true).length, 7);
@@ -180,23 +190,42 @@ test('renderer: sekce stránky', () => {
   assert.equal((z.match(/<tr data-zp=/g) || []).length, 7);
   const n = nalezitostiHtml(D);
   assert.match(n, /Inventář obsahu, ne právní posudek/);
+  assert.match(n, /nalezeno \d+ z 10/);
+  assert.match(n, /zpráva nenalezena/);
   assert.equal((n.match(/<details class="zpc-acc" data-zp=/g) || []).length, 7);
   assert.match(zajemHtml(D), /16\/77/);
-  assert.match(shodaHtml(D), /aspoň 3 pojišťovny/);
-  assert.match(sitHtml(D), /Diabetologie/);
+  const sh = shodaHtml(D);
+  assert.match(sh, /aspoň tři pojišťovny/);
+  assert.match(sh, /<details class="zpc-acc"><summary>Všechny okresy/, 'celá tabulka je až na rozkliknutí');
+});
+
+test('renderer: síť jako podíl sítě VZP, území zúžená na shodu, změny jako graf', () => {
+  const podil = sitHtml(D);
+  assert.match(podil, /% sítě VZP/);
+  assert.match(podil, /zpc-ibar/);
   assert.notEqual(sitHtml(D, 'uvazky'), sitHtml(D, 'pracoviste'));
-  const obor = oborHtml(D, '103');
-  assert.equal((obor.match(/<tr>/g) || []).length, 78);
-  assert.ok((oborHtml(D, '103', true).match(/<tr>/g) || []).length < 78);
-  assert.match(zmenyHtml(D), /nových a .* ukončených/);
+  assert.doesNotMatch(sitHtml(D, 'pracoviste'), /zpc-ibar/);
+  const radku = (h) => (h.match(/<tr><th scope="row">/g) || []).length;
+  const diab = D.obory.find((o) => o.id === '103');
+  assert.equal(radku(oborHtml(D, '103', 'vse')), 77);
+  assert.equal(radku(oborHtml(D, '103')), diab.uzemi.filter((r) => r.z >= 2).length, 'výchozí pohled = shoda aspoň dvou');
+  assert.equal(radku(oborHtml(D, '103', 'shoda3')), diab.uzemi.filter((r) => r.z >= 3).length);
+  assert.ok(radku(oborHtml(D, '103', 'zajem')) >= radku(oborHtml(D, '103')));
+  assert.doesNotMatch(oborHtml(D, '103'), /pracovišť ·/);
+  assert.match(oborHtml(D, '103', 'vse', true), /pracovišť ·/);
+  assert.deepEqual(zpSMezirocne(D), ['111', '207', '213']);
+  assert.match(zmenyGrafHtml(D, '111'), /VZP ČR: kde úvazků nejvíc přibylo a ubylo/);
+  const zm = zmenyHtml(D);
+  assert.match(zm, /nových a \d+ ukončených/);
+  assert.match(zm, /<details class="zpc-acc"><summary>Všechny obory a pojišťovny/);
   const vse = renderZpravySiti(D);
-  assert.deepEqual(Object.keys(vse), ['zpsZverejneni', 'zpsNalezitosti', 'zpsZajem', 'zpsShoda', 'zpsSit', 'zpsObor', 'zpsZmeny']);
+  assert.deepEqual(Object.keys(vse), ['zpsSouhrn', 'zpsZverejneni', 'zpsNalezitosti', 'zpsZajem', 'zpsShoda', 'zpsSit', 'zpsObor', 'zpsZmeny']);
   assert.ok(Object.values(renderZpravySiti(null)).every((h) => /nepodařilo načíst/.test(h)));
 });
 
 test('stránka: kontejnery, modul, záložka, noindex v sitemapě, a11y sken, validátor', () => {
   const html = read('pojistovny-zpravy-siti.html');
-  for (const id of ['zpsZverejneni', 'zpsNalezitosti', 'zpsZajem', 'zpsShoda', 'zpsSit', 'zpsObor', 'zpsZmeny']) assert.match(html, new RegExp(`id="${id}"`));
+  for (const id of ['zpsSouhrn', 'zpsZverejneni', 'zpsNalezitosti', 'zpsZajem', 'zpsShoda', 'zpsSit', 'zpsObor', 'zpsZmeny']) assert.match(html, new RegExp(`id="${id}"`));
   assert.match(html, /noindex, nofollow, noarchive/);
   assert.match(html, /src="src\/pojistovny-zpravy-siti\.js"/);
   assert.equal(ZP_STRANKY.find((s) => s.id === 'zpravy-siti').href, 'pojistovny-zpravy-siti.html');

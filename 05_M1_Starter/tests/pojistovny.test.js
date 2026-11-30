@@ -61,7 +61,7 @@ const STRANKY = {
   'pojistovny-gramotnost.html': ['zpRizikove', 'zpOtazky', 'zpDalsi', 'zpDotaznik', 'zpDotaznikAgregace'],
   'pojistovny-instituce.html': ['zpInstOrgany', 'zpInstAparat', 'zpInstProgramy', 'zpInstDostupnost', 'zpSit'],
   'pojistovny-prispevky.html': ['zpMojeZp', 'zpPrispevky'],
-  'pojistovny-zpravy-siti.html': ['zpMojeZp', 'zpsZverejneni', 'zpsNalezitosti', 'zpsZajem', 'zpsShoda', 'zpsSit', 'zpsObor', 'zpsZmeny'],
+  'pojistovny-zpravy-siti.html': ['zpMojeZp', 'zpsSouhrn', 'zpsZverejneni', 'zpsNalezitosti', 'zpsZajem', 'zpsShoda', 'zpsSit', 'zpsObor', 'zpsZmeny'],
   'pojistovny-metodika.html': ['zpSemafor', 'zpOtazky', 'zpZadosti', 'zpVerifikace'],
   'pojistovny-indikatory.html': ['zpIndStrucne', 'zpIndKdo', 'zpIndKontrakt', 'zpIndAuto', 'zpIndDatasety', 'zpIndNavrhy', 'zpIndMezery'],
 };
