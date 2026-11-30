@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { KODY, listy, skupinyZp, uplnost, nacti } from '../scripts/pojistovny-uplnost.js';
+import { KODY, listy, skupinyZp, maPolozky, uplnost, nacti } from '../scripts/pojistovny-uplnost.js';
 
 const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'data');
 
@@ -37,4 +37,19 @@ test('uplnost nad skutečnými daty: VoZP a ZPŠ nemají zprávu o síti, řady 
   assert.ok(zs.zp['111'].ma / zs.ocekavano > 0.99);
   for (const k of KODY) assert.equal(d('pojistovny-prerozdeleni.json').zp[k].chybi.length, 0, k);
   for (const k of KODY) assert.ok(u.celkem[k].ocekavano > 1000);
+});
+
+test('kódy odborností nejsou pojišťovny; prázdný katalog je mezera i s vyplněnými metadaty', () => {
+  // 201, 205, 207, 209 jsou zároveň kódy odborností: objekt s dalšími trojmístnými klíči není skupina ZP
+  assert.deepEqual(skupinyZp({ obory: { 101: { nove: 1 }, 201: { nove: 1 }, 205: { nove: 2 }, 207: { nove: 0 }, 209: { nove: 3 } } }), []);
+  assert.equal(maPolozky({ rozcestnik_url: 'https://x', overeno_at: '2026-11-12', prispevky: [] }, 'prispevky'), false);
+  assert.equal(maPolozky({ web: 'https://x', programy: [{ id: 'a' }], poznamky: ['x'] }, 'programy'), true);
+  assert.equal(maPolozky({ web: 'https://x', programy: [], poznamky: ['x'] }, 'programy'), false);
+  const u = uplnost(nacti(DATA));
+  const zs = u.datasety.find((x) => x.soubor === 'pojistovny-zpravy-siti.json');
+  assert.ok(!zs.zp['111'].chybi.some((c) => c.includes('zmeny_cpzp')), 'změny ČPZP po odbornostech se nesrovnávají mezi pojišťovnami');
+  const kat = JSON.parse(JSON.stringify(nacti(DATA)['pojistovny-prispevky.json']));
+  const vzp = (Array.isArray(kat.pojistovny) ? kat.pojistovny.find((z) => String(z.kod) === '111') : kat.pojistovny['111']);
+  vzp.prispevky = [];
+  assert.equal(uplnost({ 'pojistovny-prispevky.json': kat }).datasety[0].zp['111'].ma, 0);
 });

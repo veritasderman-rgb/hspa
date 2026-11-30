@@ -4,7 +4,8 @@
 // nebo pole záznamů s `kod`) a porovná, které údaje má která pojišťovna vyplněné. „Očekávaný“ je
 // údaj, který má vyplněný aspoň polovina pojišťoven (≥ 4 ze 7): co má jen jedna nebo dvě, je
 // zvláštnost zdroje, ne mezera ostatních. Katalogy s vlastními položkami každé pojišťovny
-// (příspěvky, smluvní programy, pravidla fondu) se neporovnávají po položkách, jen zda ZP nějaké má.
+// (příspěvky, smluvní programy) se neporovnávají po položkách, jen zda ZP nějaké má. Kódy odborností
+// se kryjí s kódy pojišťoven (201, 205, 207, 209), proto číselník odborností není skupina pojišťoven.
 //
 //   npm run audit:pojistovny-uplnost            tabulka dataset × ZP a seznam mezer
 //   node scripts/pojistovny-uplnost.js --json   strojově čitelný výstup
@@ -17,10 +18,10 @@ import { fileURLToPath } from 'node:url';
 
 export const KODY = ['111', '201', '205', '207', '209', '211', '213'];
 export const ZKRATKY = { 111: 'VZP', 201: 'VoZP', 205: 'ČPZP', 207: 'OZP', 209: 'ZPŠ', 211: 'ZP MV', 213: 'RBP' };
-/** Katalogy: každá ZP má vlastní položky, porovnává se jen jejich počet. */
-const KATALOGY = /pojistovny-(prispevky|smluvni-programy|fond-pravidla)\.json$/;
+/** Katalogy: každá ZP má vlastní položky; porovnává se jen, zda je kolekce položek (hodnota = její klíč) neprázdná. */
+const KATALOGY = { 'pojistovny-prispevky.json': 'prispevky', 'pojistovny-smluvni-programy.json': 'programy' };
 /** Klíče, které nejsou údaj o pojišťovně (popisky, zdroje, poznámky redakce). */
-const PRESKOC = new Set(['zdroj', 'zdroje', 'pozn', 'poznamka', 'poznamky', 'poznamky_autora', 'poznamky_zdroje', 'citace', 'url', 'kod', 'zkratka', 'nazev', 'nazev_alt', 'soubor', 'radek', 'definice', 'popis', 'overeno', 'stav_k']);
+const PRESKOC = new Set(['zdroj', 'zdroje', 'pozn', 'poznamka', 'poznamky', 'poznamky_autora', 'poznamky_zdroje', 'citace', 'url', 'kod', 'zkratka', 'nazev', 'nazev_alt', 'soubor', 'radek', 'definice', 'popis', 'overeno', 'stav_k', 'kontroly']);
 const PRAH = 4;
 
 const prazdne = (v) => v == null || v === '' || (Array.isArray(v) && !v.length)
@@ -43,6 +44,12 @@ export function listy(v, p = '', out = {}, hloubka = 0) {
   return out;
 }
 
+/** Má záznam pojišťovny v katalogu aspoň jednu položku? Rozhoduje kolekce položek, ne metadata záznamu (odkazy, data ověření). */
+export function maPolozky(zaznam, kolekce) {
+  const v = zaznam && typeof zaznam === 'object' ? zaznam[kolekce] : null;
+  return Array.isArray(v) ? v.length > 0 : Boolean(v && typeof v === 'object' && Object.keys(v).length);
+}
+
 /** Skupiny klíčované pojišťovnou kdekoli v datasetu: [{cesta, zp: {kód: hodnota}}]. */
 export function skupinyZp(v, p = '', out = []) {
   if (!v || typeof v !== 'object') return out;
@@ -52,7 +59,11 @@ export function skupinyZp(v, p = '', out = []) {
     if (z.length >= PRAH && z.length === v.length) sk = Object.fromEntries(z.map((x) => [String(x.kod ?? x.zp), x]));
   } else {
     const kl = Object.keys(v).filter((k) => KODY.includes(k));
-    if (kl.length >= PRAH) sk = Object.fromEntries(kl.map((k) => [k, v[k]]));
+    // kódy odborností (201 rehabilitace, 205 pneumologie…) se kryjí s kódy pojišťoven: objekt, který má
+    // i jiné trojmístné klíče, je číselník odborností, ne skupina pojišťoven
+    const jineKody = Object.keys(v).some((k) => /^\d{3}$/.test(k) && !KODY.includes(k));
+    if (kl.length >= PRAH && !jineKody) sk = Object.fromEntries(kl.map((k) => [k, v[k]]));
+    else if (jineKody) return out;
   }
   if (sk) { out.push({ cesta: p || '(kořen)', zp: sk }); return out; }
   for (const [k, x] of Array.isArray(v) ? v.entries() : Object.entries(v)) skupinyZp(x, Array.isArray(v) ? `${p}[${klicPolozky(x) ?? k}]` : (p ? `${p}.${k}` : k), out);
@@ -66,9 +77,9 @@ export function uplnost(datasety) {
     const zp = Object.fromEntries(KODY.map((k) => [k, { ma: 0, chybi: [] }]));
     let ocekavano = 0;
     for (const sk of skupinyZp(data)) {
-      if (KATALOGY.test(soubor)) { // jen: má pojišťovna v katalogu aspoň něco?
+      if (KATALOGY[soubor]) { // jen: má pojišťovna v katalogu aspoň něco?
         ocekavano += 1;
-        for (const k of KODY) { if (sk.zp[k] && Object.values(listy(sk.zp[k])).some(Boolean)) zp[k].ma += 1; else zp[k].chybi.push(`${sk.cesta}: žádná položka`); }
+        for (const k of KODY) { if (maPolozky(sk.zp[k], KATALOGY[soubor])) zp[k].ma += 1; else zp[k].chybi.push(`${sk.cesta}: žádná položka`); }
         continue;
       }
       const per = Object.fromEntries(KODY.map((k) => [k, k in sk.zp ? listy(sk.zp[k]) : {}]));
