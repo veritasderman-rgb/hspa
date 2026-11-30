@@ -76,6 +76,8 @@
     "build:pohotovosti-okresy": "node scripts/build-pohotovosti-okresy.js",
     "fetch:pojistovny-mz": "node ingest/fetchers/mz-hodnoceni.js && node ingest/fetchers/mz-prerozdeleni.js",
     "transform:pojistovny-mz": "node ingest/transform_pojistovny_hospodareni_rady.js && node ingest/transform_pojistovny_prerozdeleni.js && node ingest/transform_pojistovny_segmenty.js",
+    "data:pojistovny-zpravy-siti": "node ingest/fetchers/pojistovny_zpravy_siti.js && node ingest/fetchers/pojistovny_zpravy_siti_zpmv.js && node ingest/transform_pojistovny_zpravy_siti.js",
+    "transform:pojistovny-zpravy-siti": "node ingest/transform_pojistovny_zpravy_siti.js",
     "data:pojistovny-mz": "npm run fetch:pojistovny-mz && npm run transform:pojistovny-mz",
     "data:pojistovny-crp": "node ingest/transform_pojistovny_crp.js && node ingest/transform_pojistovny_standardizace.js && node ingest/transform_pojistovny_index_prerozdeleni.js",
     "export:dotaznik": "node scripts/export-dotaznik.js",

@@ -43,10 +43,11 @@ export const ZP_DATASETY = {
   fondPravidla: 'data/pojistovny-fond-pravidla.json',
   fondBilance: 'data/pojistovny-fond-bilance.json',
   prispevky: 'data/pojistovny-prispevky.json',
+  zpravySiti: 'data/pojistovny-zpravy-siti.json',
 };
 
 /** Datasety, které stránka načítá mimo orchestrátor (src/pojistovny.js) vlastním modulem. */
-export const STARI_DOPLNEK = { instituce: ['sit'], aplikace: ['stiznosti', 'opendata'], prevence: ['fondPravidla', 'fondBilance'], prispevky: ['prispevky'] };
+export const STARI_DOPLNEK = { instituce: ['sit'], aplikace: ['stiznosti', 'opendata'], prevence: ['fondPravidla', 'fondBilance'], prispevky: ['prispevky'], 'zpravy-siti': ['zpravySiti'] };
 
 /** Pojmenování veličin pro varování (klíč `velicina` v registru). */
 export const STARI_VELICINY = {
@@ -215,6 +216,11 @@ export const STARI_REGISTR = [
     id: 'prispevky', dataset: 'prispevky', velicina: 'prispevky', stranky: ['prispevky'],
     nazev: 'Katalog příspěvků z fondu prevence', zdroj: 'Weby pojišťoven (stránky příspěvků a podmínky čerpání)',
     vyber: (d) => (d?.stav_k ? { kDatu: `weby k ${datumCz(d.stav_k)}`, kratce: `příspěvky k ${datumCz(d.stav_k)}`, roky: [], stav: `částky platné v roce ${d.rok}, pojišťovny je během roku mění` } : null),
+  },
+  {
+    id: 'zpravySiti', dataset: 'zpravySiti', velicina: 'zpravySiti', stranky: ['zpravy-siti'],
+    nazev: 'Zprávy o síti smluvních poskytovatelů (§ 52a zákona č. 48/1997 Sb.)', zdroj: 'Weby pojišťoven: VZP ČR, ČPZP, OZP, ZP MV ČR, RBP',
+    vyber: (d) => (d?.stav_k ? { kDatu: `stav sítě k ${datumCz(d.stav_k)}`, kratce: `zprávy o síti k ${datumCz(d.stav_k)}`, roky: [], stav: `weby pojišťoven staženy ${datumCz(isoDen(d.generated_at))}; VoZP a ZPŠ zprávu na webu neměly` } : null),
   },
   {
     id: 'fondBilance', dataset: 'fondBilance', velicina: 'fondBilance', stranky: ['penize', 'prevence'],

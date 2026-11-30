@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zprávy o síti — Srovnávač pojišťoven, pracovní verze · HSPA Monitor</title>
+<meta name="description" content="Zprávy o síti smluvních poskytovatelů podle § 52a zákona o veřejném zdravotním pojištění: kdo ji zveřejnil, co v ní je, kde pojišťovny hlásí zájem o nové smlouvy a jak se jejich sítě liší. Pracovní verze.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zprávy o síti — Srovnávač zdravotních pojišťoven">
+<meta property="og:locale" content="cs_CZ">
+<link rel="stylesheet" href="src/styles.min.css">
+<!--
+  audit:
+    status: draft
+    pristup: heslo (middleware.js, POJISTOVNY_HESLO, matcher /pojistovny-:path*) + noindex
+    trida: C (nová stránka, tvrzení o pojmenovaných institucích včetně kontroly zákonných náležitostí)
+    stranka: zpravy-siti
+    zdroje: data/pojistovny-zpravy-siti.json (ingest/transform_pojistovny_zpravy_siti.js nad textem zpráv v ingest/manual/pojistovny/zpravy-o-siti-2026/;
+            VZP 48 PDF, ČPZP 47 PDF, OZP 4 PDF, RBP 4 XLSX a webový filtr, ZP MV ČR report Power BI; VoZP a ZPŠ k 30. 11. 2026 nenalezeno)
+    hranice: inventář a srovnání toho, co pojišťovny samy zveřejnily; žádné hodnocení dostupnosti péče. Kontrola náležitostí § 52a není právní posudek:
+             „nenalezeno“ = nenašli jsme to ve zveřejněné zprávě. Úvazky ani pracoviště se nepřepočítávají na pojištěnce (lékař má smlouvu s více pojišťovnami).
+    overit pred zverejnenim: ruční hodnocení v ingest/mapping/pojistovny_zpravy_siti.json (blok nalezitosti.rucne) a odpovědi VoZP a ZPŠ na dotaz, kde zprávu mají
+-->
+</head>
+<body>
+<a class="skip-link" href="#content">Přeskočit na hlavní obsah</a>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Srovnávač pojišťoven</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+  <div id="zpShell" class="zpc-shell" data-aktivni="zpravy-siti"></div>
+
+  <section class="zpc-mod zpc-mod--page" id="modul-zpravy-siti" aria-labelledby="zpsHead">
+    <div class="zpc-mod-head"><h1 id="zpsHead">Zprávy o síti</h1><span class="zpc-stav">§ 52a · stav k 1. 10. 2026</span></div>
+    <p class="zpc-lead">Od roku 2026 musí každá pojišťovna do 30. listopadu zveřejnit, kolik má smluvních poskytovatelů, s jakými úvazky a kde hledá nové. Zprávy jsme převedli do jednoho tvaru a položili vedle sebe.</p>
+    <div class="zpc-moje-wrap">
+      <p class="zpc-moje-lbl" id="zpMojeLbl">Moje pojišťovna: vyberte ji a zvýrazní se ve všech grafech a tabulkách, i na ostatních stránkách srovnávače.</p>
+      <div id="zpMojeZp" class="zpc-moje" aria-describedby="zpMojeLbl"></div>
+    </div>
+
+    <h3 class="section-title zpc-h3" id="zverejneni"><span>Kdo zprávu zveřejnil</span></h3>
+    <div id="zpsZverejneni"><p class="zpc-note" role="status">Načítám zprávy o síti…</p></div>
+
+    <h3 class="section-title zpc-h3" id="nalezitosti"><span>Je ve zprávě všechno, co zákon žádá</span></h3>
+    <p class="zpc-note">Paragraf 52a zákona č. 48/1997 Sb. vyjmenovává, co zpráva obsahuje „vždy alespoň“. Prošli jsme deset požadavků u každé pojišťovny.</p>
+    <div id="zpsNalezitosti"></div>
+
+    <h3 class="section-title zpc-h3" id="zajem"><span>Kde pojišťovny hledají nové poskytovatele</span></h3>
+    <p class="zpc-note">Zpráva má uvést území, pro která má pojišťovna zájem uzavřít smlouvu. Je to jediné místo, kde pojišťovny samy veřejně říkají, kde jim síť nestačí.</p>
+    <div id="zpsZajem"></div>
+
+    <h3 class="section-title zpc-h3" id="shoda"><span>Okresy, na kterých se pojišťovny shodují</span></h3>
+    <div id="zpsShoda"></div>
+
+    <h3 class="section-title zpc-h3" id="sit"><span>Jak velkou síť pojišťovny vykazují</span></h3>
+    <p class="zpc-note"><b>Pozor na výklad.</b> Tentýž lékař má smlouvu s více pojišťovnami a jeho úvazek se mezi ně nedělí. Menší pojišťovna proto vykazuje skoro stejnou síť jako VZP. Čísla ukazují šíři sítě, ne kapacitu na pojištěnce.</p>
+    <div id="zpsSit"></div>
+
+    <h3 class="section-title zpc-h3" id="uzemi"><span>Území po území</span></h3>
+    <p class="zpc-note">Vyberte obor. Členění odpovídá dojezdové době z nařízení vlády č. 307/2012 Sb.: do 45 minut ORP, 45–60 minut a domácí péče okresy, nad 60 minut kraje.</p>
+    <div id="zpsObor"></div>
+
+    <h3 class="section-title zpc-h3" id="zmeny"><span>Co se v síti za rok změnilo</span></h3>
+    <div id="zpsZmeny"></div>
+
+    <div class="zpc-accs">
+      <details class="zpc-acc">
+        <summary>Jak stránka vznikla a co neumí · 6</summary>
+        <div class="zpc-acc-body"><ul>
+          <li><b>Zdroj.</b> Weby pojišťoven 30. 11. 2026: VZP 48 PDF, ČPZP 47 PDF, OZP 4 PDF, RBP čtyři soubory XLSX a webový filtr, ZP MV ČR report v Power BI. U VoZP a ZPŠ jsme zprávu nenašli.</li>
+          <li><b>Zpracování.</b> PDF převedl na text program pdftotext, tabulky čte skript, ne člověk ani jazykový model. Každý součet po územích se kontroluje proti řádku „Celkem“ nebo souhrnu ve zprávě; řádek, kterému skript nerozumí, zastaví zpracování.</li>
+          <li><b>Obory.</b> Seznam 48 oborů a jejich členění přebíráme ze zprávy VZP, která kopíruje nařízení vlády. Když pojišťovna dvě odbornosti slučuje (ČPZP neurologii s dětskou neurologií), zůstanou sloučené u první z nich.</li>
+          <li><b>ZP MV ČR.</b> Z reportu bereme jen to, co ukáže bez rozbalování tabulek: celostátní čísla po oborech, ORP u praktiků a zubařů, pojištěnce a okresy se zájmem o smlouvu.</li>
+          <li><b>Jednotky se liší.</b> VZP počítá pracoviště s hlavním místem poskytování, ČPZP a ZP MV ČR pracoviště (IČP), OZP pracoviště, RBP poskytovatele. Úvazky někde jen lékařů, jinde všech nositelů výkonu.</li>
+          <li><b>Co stránka neříká.</b> Jak dostupná péče je. Zpráva popisuje smlouvy, ne čekací doby ani to, zda lékař přijímá nové pacienty.</li>
+        </ul></div>
+      </details>
+    </div>
+  </section>
+
+  <div id="zpZdroje" class="zpc-zdroje-wrap"></div>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/pojistovny.js"></script>
+<script type="module" src="src/pojistovny-zpravy-siti.js"></script>
+</body>
+</html>

@@ -29,6 +29,7 @@ const PAGES = [
   { path: '/pojistovny-indikatory.html', name: 'insurers-indikatory' },
   { path: '/pojistovny-instituce.html',  name: 'insurers-instituce' },
   { path: '/pojistovny-prispevky.html',  name: 'insurers-prispevky' },
+  { path: '/pojistovny-zpravy-siti.html', name: 'insurers-zpravy-siti' },
   { path: '/pojistovna.html?zp=111',     name: 'insurers-profil' },
   // Stabilní článek drží v gate pokrytí sdílené article šablony (CSS/JS).
   // Visual snapshot článku je vynechán (nedeterministické count-up animace),

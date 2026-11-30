@@ -13,6 +13,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 - **Proč**: Workflow od 5. 11. 2026 padá na chybějících secretech `ANTHROPIC_API_KEY`/`BREVO_API_KEY`. Fallback přes MCP nechával kampaně jako koncept, který měl vydavatel naplánovat ručně. Vydání 6. a 13. 11. tak neodešla vůbec, vydání 20. 11. odejde až 29. 11.
 - **Důsledek**: Koncept čekající na ruční naplánování **nevracet**. Rutina neplánuje na jiný čas než 11:00 a nikdy neposílá hned. Čas, který vydavatel u kampaně ručně posunul, nepřepisuje. Po 10:00 místního času vydání nezakládá.
 
+## 2026-11-30 — Srovnávač: zprávy o síti podle § 52a jako strojově čtený dataset
+
+- **PR**: `claude/optimistic-ptolemy-xux9fw`, třída C (nová stránka pod heslem, tvrzení o pojmenovaných institucích)
+- **Co**: nová stránka `pojistovny-zpravy-siti.html`. Zprávy o síti pěti pojišťoven (VZP 48 PDF, ČPZP 47 PDF, OZP 4 PDF, RBP XLSX a webový filtr, ZP MV ČR report Power BI) převádí na text a parsuje skript; výsledek je `data/pojistovny-zpravy-siti.json` (48 oborů × území × pojišťovna). VoZP a ZPŠ zprávu 30. 11. 2026 na webu neměly. Součástí je inventář náležitostí § 52a.
+- **Proč**: zadání vydavatele: velká data nemá číst jazykový model, ale engine. Každý součet se kontroluje proti řádku „Celkem“ ve zprávě (186 kontrol), nerozpoznaný řádek shodí transform.
+- **Důsledek**: (1) Čísla se **nepřepočítávají na pojištěnce** ani mezi pojišťovnami neřadí jako kapacita: tentýž lékař má smlouvu s více pojišťovnami. (2) Kontrola náležitostí je inventář („nalezeno / částečně / nenalezeno“), **ne právní posudek**; ruční hodnocení žije v `ingest/mapping/pojistovny_zpravy_siti.json` a před zveřejněním ho má potvrdit člověk. (3) Z reportu ZP MV ČR se bere jen výchozí zobrazení; vlastní dotazy do jeho datového modelu se **neposílají** (model nese i sloupce, které report neukazuje). (4) RBP zprávu má na stránce Smluvní vztahy, ne pod názvem „zpráva o síti“; při hledání zpráv dalších let projít i tyto stránky, než se pojišťovna označí jako „nenalezena“.
+
 ## 2026-11-21 — Srovnávač pojišťoven zpět pod heslem (rozhodnutí vydavatele)
 
 - **PR**: `claude/serene-gauss-8nxppu`, třída C (`middleware.js`, `page-shared.js`)
