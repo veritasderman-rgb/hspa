@@ -271,7 +271,7 @@ function oborSekceHtml(d, oborId) {
   const filtry = Object.entries(FILTRY_UZEMI).map(([v, l]) => `<option value="${v}"${v === 'shoda' ? ' selected' : ''}>${esc(l)}</option>`).join('');
   return `<label class="zpc-sit-lbl">Obor <select class="zpc-sit-select" data-zps-obor>${skupiny}</select></label> `
     + `<label class="zpc-sit-lbl">Ukázat území, <select class="zpc-sit-select" data-zps-filtr>${filtry}</select></label> `
-    + '<label class="zpc-sit-lbl"><input type="checkbox" data-zps-cisla> i počty pracovišť a úvazky</label>'
+    + '<label class="zpc-sit-lbl"><input type="checkbox" data-zps-cisla style="width:24px;height:24px;margin:0"> i počty pracovišť a úvazky</label>'
     + `<div data-zps-obor-tbl>${oborHtml(d, oborId)}</div>`;
 }
 
