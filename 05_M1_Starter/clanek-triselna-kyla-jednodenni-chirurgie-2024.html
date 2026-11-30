@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-11-30
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-11-30
+    creation_phase: rutina+indicator-add
+    form: article
+    primary_sources_count: 6
+    visual_elements_count: 5
+    notes: "Vytvořeno v bloku F (INDICATOR-ADD) 2026-11-30 k novému indikátoru jednodenni_chirurgie_triselna_kyla. KPI: podíl operací tříselné kýly provedených jako jednodenní případ ČR 1,4 % (2024; 263 z 18 741), Eurostat hlth_co_proc3 (CM530_531, unit NR, icha_hc DAY/TOT_PAT), staženo přes API 30. 11. 2026 (dataset aktualizován 20. 11. 2026). Bench: EU27 46,0 % (2024; 388 474 z 845 117), 40,3 % (2023); SK 37,4, AT 10,1, PL 4,3, DE 0,8 (zlom 2024), NL 89,1, DK 85,5, SE 81,0, FR 73,7, LT 66,7, SI 19,0, HU 12,5. ČR trend 2017–2024: 3,7 / 2,4 / 2,2 / 2,3 / 2,7 / 2,2 / 2,6 / 1,4. Definice day case: Eurostat metadata hlth_res (ESMS). Legislativa: § 8 zákona č. 372/2011 Sb. (zakonyprolidi.cz, ověřeno 30. 11. 2026); vyhláška č. 432/2025 Sb., příloha č. 13 bod 5 (jednodenní úhrady 51 568 / 67 477 / 36 771 Kč) a příloha č. 14 část E (06-I16, 'limitující pro úhradu hospitalizace'), zakonyprolidi.cz ověřeno 30. 11. 2026. Německo: Hybrid-DRG-Verordnung (BMG, text s odůvodněním) — účinnost 1. 1. 2024, Leistungsbereich 'Bestimmte Hernieneingriffe' (OPS 5-530.*), vergütung unabhängig ob ambulant oder stationär; ověřeno 30. 11. 2026. Studie ověřeny v PubMed 30. 11. 2026: HerniaSurge 2018 (PMID 29330835), Stabilini 2023 (PMID 37862616), NIHR GHRU Global Surgery 2024 (PMID 38797188), Zhong 2023 (PMID 36827043), Michel 2026 (PMID 43030423). Consensus kontrola (bezpečnost jednodenní operace kýly): souhlasí — nalezené práce popisují srovnatelné komplikace a jako problém spíš neplánované přijetí, které je převážně preventivní. Podíly a poměry spočítala redakce z absolutních počtů Eurostatu. Čeká na schválení redakce."
+    limits: "SEBEOMEZENÍ, která nesmí zmizet při revizi: (1) Eurostat zachycuje výkony v nemocnicích; Česko kategorii OUT nevykazuje, případné výkony mimo nemocnice v čísle nejsou. (2) Národní jednodenní péče (< 24 h) ≠ mezinárodní day case (propuštění týž den) — pobyt přes noc kratší než 24 h je v datech hospitalizace. (3) Pokles 2023 → 2024 (490 → 263 případů) text nevykládá jako změnu praxe, příčina není z dat známá. (4) Německý zlom 2024 se časově kryje s Hybrid-DRG; text netvrdí prokázanou příčinnost a neuvádí německý podíl jako srovnatelný. (5) Nižší komplikace po jednodenní operaci v GlobalSurg 2024 jsou observační (výběr zdravějších pacientů)."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Po operaci tříselné kýly jde v Česku domů týž den 1,4 % pacientů, v EU 46 % · HSPA Monitor</title>
+<meta name="description" content="Z 18 741 operací tříselné kýly v českých nemocnicích v roce 2024 proběhlo jako jednodenní případ jen 263, tedy 1,4 %. Průměr EU je podle Eurostatu 46,0 %, Slovensko má 37,4 % a Nizozemsko 89,1 %. Mezinárodní doporučení přitom jednodenní chirurgii doporučují pro většinu těchto operací. Úhradová vyhláška na rok 2026 zavádí pro kýlu jednodenní úhradu, zda změní praxi, ukážou až další data.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Po operaci tříselné kýly jde v Česku domů týž den 1,4 % pacientů, v EU 46 %">
+<meta property="og:description" content="Nový indikátor HSPA Monitoru: jednodenní chirurgie u tříselné kýly. Česko je s 1,4 % na konci Evropy, i když u katarakty zvládlo ambulantní model jako jedna z nejlepších zemí.">
+<meta property="article:published_time" content="2026-12-02">
+<meta property="article:section" content="Nemocniční péče">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Po operaci tříselné kýly jde v Česku domů týž den 1,4 % pacientů, v EU 46 %",
+  "description": "Z 18 741 operací tříselné kýly v českých nemocnicích v roce 2024 proběhlo jako jednodenní případ jen 263, tedy 1,4 %. Průměr EU je podle Eurostatu 46,0 %, Slovensko má 37,4 % a Nizozemsko 89,1 %. Mezinárodní doporučení přitom jednodenní chirurgii doporučují pro většinu těchto operací. Úhradová vyhláška na rok 2026 zavádí pro kýlu jednodenní úhradu, zda změní praxi, ukážou až další data.",
+  "datePublished": "2026-12-02T06:00:00+01:00",
+  "dateModified": "2026-11-30",
+  "inLanguage": "cs",
+  "articleSection": "Nemocniční péče",
+  "author": { "@type": "Organization", "name": "Redakce HSPA Monitoru" },
+  "publisher": { "@type": "Organization", "name": "HSPA Monitor · Skóre zdravotnictví", "url": "https://skorezdravotnictvi.cz" },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-triselna-kyla-jednodenni-chirurgie-2024.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Nemocniční péče</span>
+        <span class="article-tag article-tag-muted">jednodenní chirurgie · tříselná kýla · CZ-DRG · úhrady · Eurostat</span>
+      </div>
+      <h1 class="article-title">Po operaci tříselné kýly jde v Česku domů týž den 1,4 % pacientů, v EU 46 %</h1>
+      <p class="article-deck">
+        Z 18 741 operací tříselné kýly v českých nemocnicích v roce 2024 proběhlo jako jednodenní případ jen 263, tedy <strong>1,4 %</strong>. Průměr EU je podle Eurostatu 46,0 %, Slovensko má 37,4 % a Nizozemsko 89,1 %. Mezinárodní doporučení přitom jednodenní chirurgii doporučují pro většinu těchto operací. Úhradová vyhláška na rok 2026 zavádí pro kýlu jednodenní úhradu, zda změní praxi, ukážou až další data.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">2. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">9 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Tříselná kýla patří k nejčastějším důvodům, proč dospělý člověk, většinou muž v produktivním věku, jde na plánovanou operaci. Chirurg uzavře oslabené místo v břišní stěně síťkou, otevřeně nebo laparoskopicky, a zákrok trvá zhruba hodinu. Ve velké části Evropy pacient odchází domů tentýž den. V Česku to platí pro zanedbatelnou menšinu. HSPA Monitor ode dneška sleduje <a href="indicator.html?id=jednodenni_chirurgie_triselna_kyla">podíl operací tříselné kýly provedených jako jednodenní případ</a> jako samostatný indikátor. V roce 2024 to bylo <strong>1,4 %</strong>, nejméně za celou dostupnou řadu.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avCntH">
+        <figcaption class="av-figure-h" id="avCntH">Jednodenní operace tříselné kýly: čtyři čísla (Eurostat hlth_co_proc3, rok 2024)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="1.4" data-decimals="1" data-suffix=" %">1,4 %</span>
+            <span class="av-counter-label">operací v Česku jako jednodenní případ</span>
+            <span class="av-counter-foot">2017: 3,7 %</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="46.0" data-decimals="1" data-suffix=" %">46,0 %</span>
+            <span class="av-counter-label">průměr EU27</span>
+            <span class="av-counter-foot">2023: 40,3 %</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="18741" data-decimals="0">18 741</span>
+            <span class="av-counter-label">operací tříselné kýly v českých nemocnicích</span>
+            <span class="av-counter-foot">z toho 263 jednodenních</span>
+          </div>
+          <div class="av-counter-block av-counter-block-good">
+            <span class="av-counter" data-value="37.4" data-decimals="1" data-suffix=" %">37,4 %</span>
+            <span class="av-counter-label">jednodenních operací na Slovensku</span>
+            <span class="av-counter-foot">Polsko 4,3 %, Rakousko 10,1 %</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Eurostat, Surgical procedures (hlth_co_proc3), ICD-9-CM 53.0–53.1 Repair of inguinal hernia, počty podle typu péče; data za Česko dodává ÚZIS ČR. Staženo přes API 30. 11. 2026. Podíly spočítala redakce HSPA Monitoru z absolutních počtů.</p>
+      </figure>
+
+      <h3>Datový kontext: osm let pod třemi procenty</h3>
+      <p>
+        Eurostat vede u operací tříselné kýly počty podle toho, jak pacient péči dostal: s hospitalizací přes noc, jako jednodenní případ, nebo ambulantně. Za jednodenní případ se podle metodiky považuje pacient formálně přijatý s úmyslem propustit ho tentýž den. Kdo v nemocnici přespí, počítá se jako hospitalizovaný. Česko vykazuje jen první dvě kategorie.
+      </p>
+      <p>
+        Česká řada je od roku 2017 plochá. Počet operací se pohybuje kolem 18 až 19 tisíc ročně, s propadem v pandemických letech 2020 a 2021 na necelých 14 tisíc. Jednodenních případů bylo v roce 2017 celkem 691, v dalších letech mezi 324 a 490 a v roce 2024 jen 263. Podíl tak klesl z 3,7 % na 1,4 %. Pokles v posledním roce je výrazný, data ale neříkají, jestli jde o změnu v praxi nemocnic, nebo ve vykazování.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avTabH">
+        <figcaption class="av-figure-h" id="avTabH">Operace tříselné kýly v Česku podle typu péče a podíl jednodenních případů, 2017–2024, srovnání s EU27 (Eurostat hlth_co_proc3)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Rok</th>
+                <th scope="col" class="av-num">Operace celkem (ČR)</th>
+                <th scope="col" class="av-num">Jednodenní (ČR)</th>
+                <th scope="col" class="av-num">Podíl ČR</th>
+                <th scope="col" class="av-num">Podíl EU27</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2017</th><td class="av-num">18 580</td><td class="av-num">691</td><td class="av-num">3,7 %</td><td class="av-num">—</td></tr>
+              <tr><th scope="row">2018</th><td class="av-num">18 382</td><td class="av-num">432</td><td class="av-num">2,4 %</td><td class="av-num">—</td></tr>
+              <tr><th scope="row">2019</th><td class="av-num">18 189</td><td class="av-num">407</td><td class="av-num">2,2 %</td><td class="av-num">—</td></tr>
+              <tr><th scope="row">2020</th><td class="av-num">13 813</td><td class="av-num">324</td><td class="av-num">2,3 %</td><td class="av-num">37,0 %</td></tr>
+              <tr><th scope="row">2021</th><td class="av-num">13 989</td><td class="av-num">382</td><td class="av-num">2,7 %</td><td class="av-num">38,8 %</td></tr>
+              <tr><th scope="row">2022</th><td class="av-num">19 322</td><td class="av-num">426</td><td class="av-num">2,2 %</td><td class="av-num">39,3 %</td></tr>
+              <tr><th scope="row">2023</th><td class="av-num">18 923</td><td class="av-num">490</td><td class="av-num">2,6 %</td><td class="av-num">40,3 %</td></tr>
+              <tr class="av-row-highlight"><th scope="row">2024</th><td class="av-num">18 741</td><td class="av-num">263</td><td class="av-num av-bad">1,4 %</td><td class="av-num">46,0 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Eurostat, hlth_co_proc3, CM530_531, jednotka počet; staženo přes API 30. 11. 2026. Agregát EU27 je v datasetu od roku 2020. Hodnota EU za rok 2024 je ovlivněná zlomem v německých datech (viz níže).</p>
+      </figure>
+
+      <p>
+        Na velikosti problému to nic nemění. I kdyby se k českým číslům připočetly všechny pobyty kratší než 24 hodin, které česká legislativa za jednodenní péči považuje, ale mezinárodní statistika ne, odstup od evropského průměru se počítá v desítkách procentních bodů. Česko přitom operuje kýly zhruba stejně často jako zbytek Evropy: 171,86 operace na 100 000 obyvatel v roce 2024 proti 187,81 v EU27. Rozdíl je tedy v režimu operace, ne v jejich počtu.
+      </p>
+
+      <h3>Mezinárodní srovnání: Slovensko daleko vpředu, Česko na chvostu</h3>
+      <p>
+        Severní a západní Evropa operuje tříselnou kýlu převážně bez přenocování. Nizozemsko mělo v roce 2024 podíl jednodenních případů 89,1 %, Dánsko 85,5 %, Švédsko 81,0 % a Francie 73,7 %. Nejbližší soused ukazuje, že to jde i ve střední Evropě: Slovensko je na 37,4 % a v letech 2021 až 2022 bylo nad 40 %. Maďarsko má 12,5 %, Slovinsko 19,0 % a Rakousko 10,1 %, u Rakouska s pozvolna rostoucí řadou od 4,5 % v roce 2017. Polsko je na 4,3 %. Níž než Česko je v Unii jen Rumunsko (0,5 %), Bulharsko, které jednodenní případy nevykazuje vůbec, a v nemocničních datech Německo, o kterém je řeč níže.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avIntH">
+        <figcaption class="av-figure-h" id="avIntH">Podíl operací tříselné kýly provedených jako jednodenní nebo ambulantní případ, 2024, % (Eurostat hlth_co_proc3)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="100">
+          <li class="av-bar-row" data-value="89.1" data-label="Nizozemsko" data-display="89,1 %"></li>
+          <li class="av-bar-row" data-value="85.5" data-label="Dánsko" data-display="85,5 %"></li>
+          <li class="av-bar-row" data-value="73.7" data-label="Francie" data-display="73,7 %"></li>
+          <li class="av-bar-row" data-value="66.7" data-label="Litva" data-display="66,7 %"></li>
+          <li class="av-bar-row" data-value="46.0" data-label="EU27" data-display="46,0 %"></li>
+          <li class="av-bar-row" data-value="37.4" data-label="Slovensko" data-display="37,4 %"></li>
+          <li class="av-bar-row" data-value="12.5" data-label="Maďarsko" data-display="12,5 %"></li>
+          <li class="av-bar-row" data-value="10.1" data-label="Rakousko" data-display="10,1 %"></li>
+          <li class="av-bar-row" data-value="4.3" data-label="Polsko" data-display="4,3 %"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="1.4" data-label="Česko" data-display="1,4 %"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Eurostat, hlth_co_proc3, CM530_531; podíl (jednodenní + ambulantní) / všechny operace, spočítala redakce; staženo 30. 11. 2026. Německo vynecháno kvůli zlomu v řadě 2024 a chybějícímu ambulantnímu sektoru v nemocničních datech.</p>
+      </figure>
+
+      <p>
+        Německo v grafu chybí záměrně. V nemocničních datech Eurostatu má dlouhodobě podíl kolem 0,3 %, protože velkou část jednoduché chirurgie provádějí lékaři mimo nemocnice a ta v této statistice není. V roce 2024 navíc počet operací tříselné kýly vykázaných německými nemocnicemi klesl ze 156 184 na 54 854. Časově se to kryje s nařízením spolkového ministerstva zdravotnictví o takzvaných hybridních DRG, které od 1. ledna 2024 zavedlo pro vybrané výkony, mezi nimi operace tříselné kýly, stejnou úhradu bez ohledu na to, zda jsou provedeny ambulantně, nebo s hospitalizací. Cílem podle odůvodnění nařízení bylo převést do ambulance výkony, které se dosud zbytečně prováděly na lůžku. Německý zlom zároveň zvedá průměr EU za rok 2024: německé nemocnice s téměř nulovým podílem jednodenních případů vykázaly o sto tisíc operací méně, a v průměru proto váží méně. Bez Německa by podíl EU byl 48,4 % v roce 2023 a 49,1 % v roce 2024. Skok průměru EU ze 40,3 % na 46,0 % tedy z velké části není skutečná změna praxe v Evropě.
+      </p>
+      <p>
+        Druhý příklad rychlé změny je Litva. Ještě v roce 2021 měla podíl 5,7 %, v roce 2022 39,1 % a v roce 2024 66,7 %. Data Eurostatu neříkají, zda za skokem stojí změna úhrad, organizace péče, nebo vykazování. Ukazují ale, že řadu, která léta stagnovala, lze během dvou tří let posunout o desítky bodů.
+      </p>
+
+      <h3>Co říká výzkum</h3>
+      <p>
+        Mezinárodní doporučení pro léčbu kýl v tříslech, která v roce 2018 vydala skupina HerniaSurge a podpořily je všechny kontinentální hernilogické společnosti, uvádějí jednoznačně: jednodenní chirurgie se doporučuje pro většinu operací tříselné kýly, pokud je zajištěna následná péče. Z hlediska nákladové efektivity doporučují jednodenní laparoskopickou operaci s minimem jednorázového materiálu (<em>HerniaSurge Group</em>, 2018, <em>Hernia</em>, <a href="https://doi.org/10.1007/s10029-017-1668-x" target="_blank" rel="noopener">doi.org ↗</a>). Aktualizaci doporučení z roku 2023 připravilo 30 mezinárodních expertů, mezi nimi chirurgyně z pražské Fakultní nemocnice v Motole (<em>Stabilini et al.</em>, 2023, <em>BJS Open</em>, <a href="https://doi.org/10.1093/bjsopen/zrad080" target="_blank" rel="noopener">doi.org ↗</a>).
+      </p>
+      <p>
+        Jak to vypadá v praxi, ukázala prospektivní studie sítě NIHR Global Surgery, která v roce 2023 sledovala 18 058 pacientů z 640 nemocnic v 83 zemích. U pacientů vhodných pro jednodenní chirurgii odešlo v zemích s vysokými příjmy domů týž den 50,0 % z nich. Komplikace byly po jednodenní operaci méně časté (upravený poměr šancí 0,39), autoři ale pracují s observačními daty, kde jednodenní režim dostávají spíš zdravější pacienti. Jako jeden z hlavních cílů pro zlepšení elektivní péče ve všech zemích jmenují rozšíření jednodenní chirurgie (<a href="https://doi.org/10.1016/S2214-109X(24)00142-6" target="_blank" rel="noopener">doi.org ↗</a>).
+      </p>
+      <p>
+        Metaanalýza devíti čínských studií s 1 176 pacienty (<em>Zhong et al.</em>, 2023, <em>Medicine</em>) porovnala laparoskopickou operaci kýly v jednodenním a hospitalizačním režimu. Jednodenní režim zkrátil pobyt a snížil náklady, ve výskytu pooperačních komplikací se skupiny statisticky nelišily (poměr šancí 0,80, 95% interval spolehlivosti 0,47–1,36) (<a href="https://doi.org/10.1097/MD.0000000000032998" target="_blank" rel="noopener">doi.org ↗</a>). Jde o menší studie s různou metodikou a výsledky nelze automaticky přenést do českých nemocnic.
+      </p>
+      <p>
+        Plánovat jednodenní operaci ještě neznamená ji tak provést. Německé pracoviště v Detmoldu vyhodnotilo 153 laparoskopických operací plánovaných ambulantně a 45 pacientů (29,4 %) muselo nakonec zůstat přes noc, nejčastěji kvůli podezření na krvácení. Většina z nich (82,2 %) neměla žádnou komplikaci a 77,8 % odešlo první den po operaci; invazivní zákrok potřebovali dva pacienti (<em>Michel et al.</em>, 2026, <em>Journal of Clinical Medicine</em>, <a href="https://doi.org/10.3390/jcm15218279" target="_blank" rel="noopener">doi.org ↗</a>). Autoři z toho vyvozují potřebu jasných kritérií pro propuštění a přijetí. Pro Česko z toho plyne, že přechod na jednodenní režim je organizační změna, ne jen přepsání úhrady.
+      </p>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Co data unesou a co ne</strong>
+        Eurostat zachycuje výkony v nemocnicích. Česko kategorii ambulantních výkonů nevykazuje, takže pokud se kýly v Česku operují i mimo nemocnice, v čísle nejsou a skutečný podíl může být vyšší. Česká jednodenní péče je zákonem vymezena pobytem kratším než 24 hodin, mezinárodní statistika ale za jednodenní případ považuje jen propuštění tentýž den; pacient, který přespí a ráno odejde, je v datech hospitalizovaný. Pokles z 490 na 263 jednodenních případů mezi lety 2023 a 2024 neumíme z veřejných dat vysvětlit. Řady sousedů mají zlomy (Německo 2024, Litva 2022).
+      </div>
+
+      <h3>Institucionální rámec: zákon jednodenní péči zná, úhrada ji teprve dohání</h3>
+      <p>
+        Jednodenní péče je v Česku samostatnou formou zdravotní péče od roku 2012. Podle § 8 zákona č. 372/2011 Sb., o zdravotních službách, jde o péči, při níž se vyžaduje pobyt pacienta na lůžku po dobu kratší než 24 hodin, a poskytovatel musí zajistit nepřetržitou dostupnost akutní lůžkové péče intenzivní. Zákon tedy jednodenní chirurgii umožňuje. To, jestli se nemocnicím vyplatí, ale určují úhrady.
+      </p>
+      <p>
+        Úhradová vyhláška na rok 2026 (č. 432/2025 Sb.) obsahuje v příloze č. 13 úhrady za jednodenní péči podle výkonů. U tříselné kýly je to 51 568 Kč za jednostrannou a 67 477 Kč za oboustrannou laparoskopickou operaci a 36 771 Kč za otevřenou operaci u dospělých. Příloha č. 14 v části E pak u skupin CZ-DRG 06-I16, kam operace tříselné kýly spadají, označuje jednodenní úhradu jako „limitující pro úhradu hospitalizace“. Jinými slovy, vyhláška se blíží principu, který Německo zavedlo hybridními DRG: za standardního pacienta dostane nemocnice podobnou částku, ať zůstane přes noc, nebo ne. Jak přesně se mechanismus uplatní u jednotlivých nemocnic, záleží i na smlouvách s pojišťovnami. Data Eurostatu končí rokem 2024, takže účinek úhrad pro rok 2026 v nich zatím být nemůže.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avFlowH">
+        <figcaption class="av-figure-h" id="avFlowH">Jak se jedna operace kýly promítne do zákona, úhrady a statistiky (zákon č. 372/2011 Sb., vyhláška č. 432/2025 Sb., metodika Eurostatu)</figcaption>
+        <ol class="av-flow">
+          <li class="av-flow-step">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Ranní příjem a operace</h4>
+            <p class="av-flow-desc">Plánovaná operace síťkou, otevřeně nebo laparoskopicky.</p>
+          </li>
+          <li class="av-flow-step av-flow-step-good">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Propuštění tentýž den</h4>
+            <p class="av-flow-desc">Zákon: jednodenní péče. Eurostat: jednodenní případ. V Česku 263 případů v roce 2024.</p>
+            <span class="av-flow-tag">day case</span>
+          </li>
+          <li class="av-flow-step av-flow-step-warn">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Noc na lůžku, odchod do 24 hodin</h4>
+            <p class="av-flow-desc">Zákon: stále jednodenní péče (§ 8). Eurostat: hospitalizace.</p>
+            <span class="av-flow-tag">šedá zóna</span>
+          </li>
+          <li class="av-flow-step">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Úhrada 2026</h4>
+            <p class="av-flow-desc">Jednodenní úhrada 36 771 až 67 477 Kč podle typu operace; u skupin 06-I16 „limitující pro úhradu hospitalizace“.</p>
+            <span class="av-flow-tag">přílohy 13 a 14</span>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> § 8 zákona č. 372/2011 Sb.; vyhláška č. 432/2025 Sb., příloha č. 13 bod 5 a příloha č. 14 část E (zakonyprolidi.cz); Eurostat, metodika hlth_res (definice day case). Ověřeno 30. 11. 2026.</p>
+      </figure>
+
+      <h3>Co vývoj přináší</h3>
+      <p>
+        Česko má v jednodenní chirurgii dvě tváře. U operací šedého zákalu patří k nejlepším zemím OECD: indikátor <a href="indicator.html?id=jednodenni_chirurgie_katarakta">podílu kataraktových operací provedených ambulantně</a> ukazuje 98,7 % v roce 2022 proti průměru OECD 94,5 %. Oční chirurgie se přesunula do specializovaných ambulantních center. U obecné chirurgie, kam patří kýla, se nic podobného nestalo. Podobný obraz dávají i další ukazatele: <a href="indicator.html?id=laparoskopicka_apendektomie_podil">laparoskopicky</a> se v Česku operuje 64,7 % zánětů slepého střeva proti 80,9 % v EU.
+      </p>
+      <p>
+        Každá operace kýly s přenocováním, která přenocování nepotřebuje, zabírá lůžko. Při zhruba 18 tisících operacích ročně jde o tisíce lůžkodnů, které by mohly sloužit jiným pacientům, a o noci, které pacient tráví mimo domov. Přesný počet z veřejných dat vyčíslit neumíme, protože Eurostat nezveřejňuje délku pobytu u této operace. České nemocnice přitom mají podle indikátoru <a href="indicator.html?id=postele_akutni_per_1000">akutních lůžek</a> 4 lůžka na 1 000 obyvatel proti 3,5 v OECD a <a href="indicator.html?id=hospitalizace_na_100k">hospitalizují</a> častěji než evropský průměr. Kýla je jeden konkrétní výkon, u kterého by se lůžka dala uvolnit.
+      </p>
+
+      <h3>Co s tím</h3>
+      <p>
+        <strong>Pro ministerstvo zdravotnictví a ÚZIS:</strong> vyhodnotit, kolik operací tříselné kýly bylo v letech 2025 a 2026 uhrazeno jednodenní úhradou a jaký podíl pacientů odešel domů tentýž den, a výsledek zveřejnit po nemocnicích. Zároveň vyjasnit, proč Česko do mezinárodní statistiky nevykazuje ambulantní výkony a jak se v datech projevují pobyty kratší než 24 hodin s přenocováním. Bez toho nelze říct, jak velká část rozdílu proti Evropě je skutečná.
+      </p>
+      <p>
+        <strong>Pro nemocnice:</strong> zavést pro vhodné pacienty standardní jednodenní cestu podle doporučení HerniaSurge: předoperační výběr, ranní příjem, anestezii s rychlým zotavením, písemná kritéria propuštění a telefonický kontakt druhý den. Zkušenost jednoho německého pracoviště ukazuje, že i z plánovaně jednodenních operací zůstane přes noc velká část pacientů, většinou jen preventivně, a autoři proto doporučují jasná kritéria propuštění a přijetí.
+      </p>
+      <p>
+        <strong>Pro zdravotní pojišťovny:</strong> sledovat podíl jednodenních operací kýly ve smlouvách s nemocnicemi a informovat pojištěnce, kde je jednodenní operace dostupná. Slovensko a Litva ukazují, že podíl lze během několika let výrazně zvýšit.
+      </p>
+      <p>
+        <strong>Pro pacienty:</strong> před plánovanou operací tříselné kýly se zeptat chirurga, zda je možné jít domů tentýž den, a co je k tomu potřeba: doprovod domů, dospělá osoba na první noc a telefon na oddělení. Rozhodnutí patří lékaři, ale otázka je legitimní.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=jednodenni_chirurgie_triselna_kyla"><strong>Podíl operací tříselné kýly provedených jako jednodenní případ</strong></a> — 1,4 % (2024, Eurostat / ÚZIS), EU27 46,0 %</li>
+        <li><a href="indicator.html?id=jednodenni_chirurgie_katarakta"><strong>Podíl kataraktových operací provedených ambulantně</strong></a> — 98,7 % (2022, OECD), OECD 94,5 %</li>
+        <li><a href="indicator.html?id=laparoskopicka_apendektomie_podil"><strong>Podíl laparoskopických apendektomií</strong></a> — 64,7 % (2023, Eurostat), EU 80,9 %</li>
+        <li><a href="indicator.html?id=postele_akutni_per_1000"><strong>Akutní lůžka (na 1 000 obyvatel)</strong></a> — 4 (2023, OECD), OECD 3,5</li>
+        <li><a href="indicator.html?id=hospitalizace_na_100k"><strong>Míra hospitalizací (všechna onemocnění)</strong></a> — 17 989,8 na 100 000 obyvatel (2024, ÚZIS), EU 15 200</li>
+      </ul>
+      <p>Související: <a href="clanek-laparoskopie-slepe-strevo-2026.html">Slepé střevo laparoskopicky: Česko je s 64,7 % čtvrté nejníž v EU</a> · <a href="clanek-hospitalizujeme-nejvic.html">Osmnáct tisíc hospitalizací na sto tisíc obyvatel</a></p>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroje dat</h5>
+        <ul class="article-sources-list">
+          <li><strong>Eurostat — Surgical procedures (hlth_co_proc3)</strong>. ICD-9-CM 53.0–53.1 Repair of inguinal hernia (CM530_531) a laparoskopická oprava (CM_LPR), počty podle typu péče (celkem, hospitalizace, jednodenní, ambulantní) a míra na 100 000 obyvatel; ČR, EU27 a členské státy, 2017–2024. Staženo přes API 30. 11. 2026. <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_co_proc3/default/table" target="_blank" rel="noopener">ec.europa.eu ↗</a></li>
+          <li><strong>Eurostat — Health care resources, reference metadata (hlth_res)</strong>. Definice hospitalizace a jednodenního případu (day case). Ověřeno 30. 11. 2026. <a href="https://ec.europa.eu/eurostat/cache/metadata/en/hlth_res_esms.htm" target="_blank" rel="noopener">ec.europa.eu ↗</a></li>
+          <li><strong>Bundesministerium für Gesundheit — Hybrid-DRG-Verordnung s odůvodněním</strong> (účinnost 1. 1. 2024, oblast „Bestimmte Hernieneingriffe“, úhrada nezávislá na ambulantním či lůžkovém provedení). Ověřeno 30. 11. 2026. <a href="https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/Gesetze_und_Verordnungen/GuV/H/Hybrid-DRG-V_VO_mit_Begruendung.pdf" target="_blank" rel="noopener">bundesgesundheitsministerium.de ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Recenzovaná literatura</h5>
+        <ul class="article-sources-list">
+          <li><strong>HerniaSurge Group.</strong> International guidelines for groin hernia management. Hernia. 2018;22(1):1–165. DOI 10.1007/s10029-017-1668-x. PMID 29330835. Ověřeno v PubMed 30. 11. 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/29330835/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+          <li><strong>Stabilini C, van Veenendaal N, Aasvang E et al.</strong> Update of the international HerniaSurge guidelines for groin hernia management. BJS Open. 2023;7(5):zrad080. DOI 10.1093/bjsopen/zrad080. PMID 37862616. Ověřeno v PubMed 30. 11. 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/37862616/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+          <li><strong>NIHR Global Health Research Unit on Global Surgery.</strong> Access to and quality of elective care: a prospective cohort study using hernia surgery as a tracer condition in 83 countries. Lancet Glob Health. 2024;12(7):e1094–e1103. DOI 10.1016/S2214-109X(24)00142-6. PMID 38797188. Ověřeno v PubMed 30. 11. 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/38797188/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+          <li><strong>Zhong Y, He M, Liu Z et al.</strong> Efficacy of laparoscopic inguinal hernia in day surgery mode and inpatient surgery mode in China: A meta-analysis. Medicine (Baltimore). 2023;102(8):e32998. DOI 10.1097/MD.0000000000032998. PMID 36827043. Ověřeno v PubMed 30. 11. 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/36827043/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+          <li><strong>Michel J, Wesselmann L, Nimczewski F et al.</strong> Unplanned Inpatient Admission After Intended Outpatient Total Extraperitoneal Inguinal Hernia Repair: Precautionary Monitoring or Clinically Relevant Morbidity? J Clin Med. 2026;15(21). DOI 10.3390/jcm15218279. PMID 43030423. Ověřeno v PubMed 30. 11. 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/43030423/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Legislativa</h5>
+        <ul class="article-sources-list">
+          <li><strong>Zákon č. 372/2011 Sb., o zdravotních službách</strong>, § 6 (formy zdravotní péče) a § 8 (jednodenní péče). <a href="https://www.zakonyprolidi.cz/cs/2011-372" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+          <li><strong>Vyhláška č. 432/2025 Sb., o stanovení hodnot bodu, výše úhrad hrazených služeb, výše záloh na úhradu hrazených služeb a regulačních omezení pro rok 2026</strong>, § 20, příloha č. 13 (úhrady jednodenní péče) a příloha č. 14 část E (skupiny CZ-DRG 06-I16). <a href="https://www.zakonyprolidi.cz/cs/2025-432" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Podíly jednodenních operací spočítala redakce HSPA Monitoru z absolutních počtů Eurostatu jako (jednodenní + ambulantní) / všechny operace. Data zahrnují výkony v nemocnicích; země se liší v tom, zda vykazují i ambulantní sektor.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
