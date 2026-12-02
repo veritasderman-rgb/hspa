@@ -165,7 +165,7 @@ git push -u origin claude/<branch>
 │   ├── pojistovny-smluvni-programy.json ← Inventář smluvních programů pro poskytovatele, každý s citací a datem ověření (Instituce)
 │   ├── pojistovny-dostupnost.json ← Co ZP publikují o dostupnosti a § 16 zák. 48/1997 Sb. (Instituce)
 │   ├── pojistovny-prispevky.json ← Katalog příspěvků z fondu prevence 7 ZP na rok 2026 (částka, komu, podmínky, společné stropy; každá částka s url a doslovnou citací z webu ZP; stránka Příspěvky)
-│   ├── pojistovny-zpravy-siti.json ← Zprávy o síti 2026 (§ 52a): 48 oborů × 5 ZP (VZP, ČPZP, OZP, ZP MV, RBP) × ORP/okres/kraj — pracoviště, úvazky, pojištěnci, zájem o smlouvu; inventář náležitostí § 52a u všech 7 ZP; generuje ingest/transform_pojistovny_zpravy_siti.js z textu zpráv v ingest/manual/pojistovny/zpravy-o-siti-2026/
+│   ├── pojistovny-zpravy-siti.json ← Zprávy o síti 2026 (§ 52a): 48 oborů × 7 ZP × ORP/okres/kraj — pracoviště, úvazky, pojištěnci, zájem o smlouvu; inventář náležitostí § 52a u všech 7 ZP; generuje ingest/transform_pojistovny_zpravy_siti.js z textu zpráv v ingest/manual/pojistovny/zpravy-o-siti-2026/
 │   ├── prilepky.json           ← Pozměňovací návrhy mimo původní předmět zákona ve zdravotnictví (generuje ingest/fetchers/psp_prilepky.js z otevřených dat Sněmovny; sekce 3 na legislativa.html, src/prilepky.js; validate:prilepky)
 │   ├── explainers.json         ← Kontextové texty (politika, reformy, koncepty)
 │   ├── prevention.json         ← Vakcinace + screeningy

@@ -219,8 +219,8 @@ export const STARI_REGISTR = [
   },
   {
     id: 'zpravySiti', dataset: 'zpravySiti', velicina: 'zpravySiti', stranky: ['zpravy-siti'],
-    nazev: 'Zprávy o síti smluvních poskytovatelů (§ 52a zákona č. 48/1997 Sb.)', zdroj: 'Weby pojišťoven: VZP ČR, ČPZP, OZP, ZP MV ČR, RBP',
-    vyber: (d) => (d?.stav_k ? { kDatu: `stav sítě k ${datumCz(d.stav_k)}`, kratce: `zprávy o síti k ${datumCz(d.stav_k)}`, roky: [], stav: `weby pojišťoven staženy ${datumCz(isoDen(d.generated_at))}; VoZP a ZPŠ zprávu na webu neměly` } : null),
+    nazev: 'Zprávy o síti smluvních poskytovatelů (§ 52a zákona č. 48/1997 Sb.)', zdroj: 'Weby všech sedmi pojišťoven',
+    vyber: (d) => (d?.stav_k ? { kDatu: `stav sítě k ${datumCz(d.stav_k)}`, kratce: `zprávy o síti k ${datumCz(d.stav_k)}`, roky: [], stav: `weby pojišťoven staženy ${datumCz(isoDen(d.generated_at))}` } : null),
   },
   {
     id: 'fondBilance', dataset: 'fondBilance', velicina: 'fondBilance', stranky: ['penize', 'prevence'],

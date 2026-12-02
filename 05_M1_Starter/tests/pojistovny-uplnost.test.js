@@ -29,12 +29,11 @@ test('uplnost: mezera = údaj, který má aspoň polovina pojišťoven; zvlášt
   assert.equal(u.celkem['211'].ma, 1);
 });
 
-test('uplnost nad skutečnými daty: VoZP a ZPŠ nemají zprávu o síti, řady z MZ jsou úplné', () => {
+test('uplnost nad skutečnými daty: zprávu o síti má všech sedm, řady z MZ jsou úplné', () => {
   const u = uplnost(nacti(DATA));
   const d = (n) => u.datasety.find((x) => x.soubor === n);
   const zs = d('pojistovny-zpravy-siti.json');
-  for (const k of ['201', '209']) assert.ok(zs.zp[k].ma / zs.ocekavano < 0.01, `${k} má jen inventář, žádná data sítě`);
-  assert.ok(zs.zp['111'].ma / zs.ocekavano > 0.99);
+  for (const k of KODY) assert.ok(zs.zp[k].ma / zs.ocekavano > 0.5, `${k} má data sítě`);
   for (const k of KODY) assert.equal(d('pojistovny-prerozdeleni.json').zp[k].chybi.length, 0, k);
   for (const k of KODY) assert.ok(u.celkem[k].ocekavano > 1000);
 });

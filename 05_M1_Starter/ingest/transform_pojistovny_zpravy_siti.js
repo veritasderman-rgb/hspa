@@ -1,7 +1,7 @@
 // Zprávy o síti zdravotních pojišťoven (§ 52a zákona č. 48/1997 Sb.) → data/pojistovny-zpravy-siti.json
 //
 // Vstup:  ingest/manual/pojistovny/zpravy-o-siti-<rok>/{vzp,cpzp,ozp}/*.txt (pdftotext, viz
-//         fetchers/pojistovny_zpravy_siti.js), rbp/*.csv (XLSX a webový filtr) a zpmv/T_*.json (snímek reportu Power BI,
+//         fetchers/pojistovny_zpravy_siti.js), rbp/*.csv a zps/*.csv (XLSX; u RBP i webový filtr) a zpmv/T_*.json (snímek reportu Power BI,
 //         fetchers/pojistovny_zpravy_siti_zpmv.js); ingest/mapping/pojistovny_zpravy_siti.json
 //         (kde která pojišťovna zprávu má, aliasy území).
 // Výstup: jeden dataset obor × pojišťovna × území pro stránku pojistovny-zpravy-siti.html.
@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { KRAJE, klic, parseVzp, parseCpzp, parseCpzpZmeny, parseCpzpPojistenci, parseOzpTabulka, parseOzpZajem, dsrRadky } from './lib/zpravy-siti-parse.js';
+import { KRAJE, klic, parseVzp, parseCpzp, parseCpzpZmeny, parseCpzpPojistenci, parseOzpTabulka, parseOzpZajem, dsrRadky, parseVozp, parseVozpLokality, parseZps } from './lib/zpravy-siti-parse.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MAPPING_FILE = path.resolve(__dirname, 'mapping', 'pojistovny_zpravy_siti.json');
@@ -334,11 +334,82 @@ export function sestav(srcDir, mapping) {
     if (v) { v.z = true; if (o.uroven !== 'orp') v.z_cast = (v.z_cast || 0) + 1; }
   }
 
+  // ---- 7. VoZP ----------------------------------------------------------------------------------
+  // Přehled po odbornostech: pracoviště (IČP), úvazky, pojištěnci. ORP ležící ve dvou okresech je ve zprávě
+  // dvakrát (po částech) a sčítá se. Zájem je ve třech přehledech preferovaných lokalit.
+  const okresyNazvy = vzpOkres.radky.map((r) => r.uzemi);
+  let vozpPoj = null;
+  for (const f of soubory('vozp').filter((x) => /prehled-smluvnich/.test(x))) {
+    const v = parseVozp(cti('vozp', f), okresyNazvy);
+    nerozpoznano('vozp', f, v.nerozpoznano);
+    const o = oborPodleKodu(v.kody[0]);
+    if (!o || o.uroven !== v.uroven) { kvalita.nezarazeno.push({ zp: '201', soubor: f, duvod: o ? `členění „${v.uroven}“, obor se sleduje na úrovni „${o.uroven}“` : `odbornost ${v.kody[0]} není v číselníku oborů` }); continue; }
+    if (v.radky.length < { orp: 206, okres: 77, kraj: 14 }[v.uroven]) chyby.push(`vozp/${f}: jen ${v.radky.length} řádků`);
+    const z = zaznam(o.id, '201');
+    z.uroven = v.uroven;
+    for (const r of v.radky) {
+      const u = uzemi(r.uzemi, v.uroven, '201');
+      if (!u) continue;
+      const c = z.uzemi.get(u) || { p: 0, u: 0, poj: 0, z: null };
+      c.p += r.pracoviste; c.u = r2(c.u + r.uvazky); c.poj += r.pojistenci;
+      z.uzemi.set(u, c);
+    }
+    const poj = soucet(v.radky, (r) => r.pojistenci);
+    if (v.uroven === 'kraj') vozpPoj = poj;
+    z.cr = { pracoviste: soucet(v.radky, (r) => r.pracoviste), uvazky: r2(soucet(v.radky, (r) => r.uvazky)), pojistenci: poj, uvazky_koho: 'zpráva neuvádí kterých pracovníků' };
+  }
+  for (const f of soubory('vozp').filter((x) => /preferovane-lokality/.test(x))) {
+    const l = parseVozpLokality(cti('vozp', f));
+    nerozpoznano('vozp', f, l.nerozpoznano);
+    for (const kod of l.kody) { const o = oborPodleKodu(kod); const z = o && data[o.id]['201']; if (z && z.uroven === l.uroven) for (const v of z.uzemi.values()) if (v.z == null) v.z = false; }
+    for (const r of l.radky) {
+      for (const kod of r.kody) {
+        const o = oborPodleKodu(kod);
+        const z = o && data[o.id]['201'];
+        if (!z || z.uroven !== l.uroven) { kvalita.nezarazeno.push({ zp: '201', soubor: f, duvod: `preferovaná lokalita pro odbornost ${kod} mimo členění oboru` }); continue; }
+        const v = z.uzemi.get(uzemi(r.uzemi, l.uroven, '201 zájem'));
+        if (v) v.z = true;
+      }
+    }
+  }
+
+  // ---- 8. ZPŠ -----------------------------------------------------------------------------------
+  // Tabulky XLSX (CSV): území, pojištěnci, [odbornost], poskytovatelé, úvazky, zájem. Jednotkou je POSKYTOVATEL.
+  // Zájem má tři hodnoty; do území se zájmem jde jen ANO, „individuální zajištění“ se počítá zvlášť.
+  let zpsPoj = null;
+  let zpsDuplicity = 0;
+  for (const f of soubory('zps')) {
+    const uroven = f.startsWith('orp') ? 'orp' : f.replace('.csv', '');
+    const t = parseZps(cti('zps', f), (f.match(/^orp-(\d{3})/) || [])[1] || null);
+    nerozpoznano('zps', f, t.nerozpoznano);
+    const videno = new Set();
+    for (const r of t.radky) {
+      const o = oborPodleKodu(r.kod);
+      if (!o || o.uroven !== uroven) { kvalita.nezarazeno.push({ zp: '209', soubor: f, duvod: `odbornost ${r.kod} ${o ? `je v tabulce „${uroven}“, obor se sleduje na úrovni „${o.uroven}“` : 'není v číselníku oborů'}` }); continue; }
+      const u = uzemi(r.uzemi, uroven, '209');
+      if (!u) continue;
+      const klicRadku = `${o.id}|${u}|${r.poskytovatelu}|${r.uvazky}|${r.pojistenci}|${r.zajem}`;
+      if (videno.has(klicRadku)) { zpsDuplicity += 1; continue; } // tentýž řádek ve zprávě dvakrát
+      videno.add(klicRadku);
+      const z = zaznam(o.id, '209');
+      if (!z.uroven) { z.uroven = uroven; z.cr = { pracoviste: 0, uvazky: 0, pojistenci: 0, uvazky_koho: 'nositelů výkonu', jednotka: 'poskytovatelé', zajem_individualne: 0 }; }
+      const c = z.uzemi.get(u) || { p: 0, u: 0, poj: 0, z: false };
+      c.p += r.poskytovatelu; c.u = r2(c.u + r.uvazky); c.poj += r.pojistenci; c.z = c.z || r.zajem === 'ano';
+      if (r.stav) c.stav = r.stav.replace(/\s+/g, ' ').trim();
+      z.uzemi.set(u, c);
+      z.cr.pracoviste += r.poskytovatelu; z.cr.uvazky = r2(z.cr.uvazky + r.uvazky); z.cr.pojistenci += r.pojistenci;
+      if (r.zajem === 'individualne') z.cr.zajem_individualne += 1;
+    }
+  }
+  zpsPoj = data['015']?.['209']?.cr.pojistenci ?? null;
+  if (zpsDuplicity) kvalita.duplicity_zps = zpsDuplicity;
+  for (const o of obory) { const z = data[o.id]['209']; if (z && !z.cr.zajem_individualne) delete z.cr.zajem_individualne; }
+
   if (nenalezeno.size) chyby.push(`Nespárovaná území (${nenalezeno.size}): ${[...nenalezeno].slice(0, 12).join('; ')}`);
   if (chyby.length) throw new Error(`Zprávy o síti: ${chyby.length} chyb\n  ${chyby.join('\n  ')}`);
 
-  // ---- 7. výstup --------------------------------------------------------------------------------
-  const ZP = ['111', '205', '207', '211', '213'];
+  // ---- 9. výstup --------------------------------------------------------------------------------
+  const ZP = ['111', '201', '205', '207', '209', '211', '213'];
   const outObory = obory.map((o) => {
     const cr = {};
     const uzemiZp = [];
@@ -395,20 +466,23 @@ export function sestav(srcDir, mapping) {
   souhrn['207'].pojistenci = ozpPoj;
   souhrn['211'].pojistenci = mvPojCelkem;
   souhrn['213'].pojistenci = rbpPojCelkem;
+  souhrn['201'].pojistenci = vozpPoj;
+  souhrn['209'].pojistenci = zpsPoj;
 
   // žebříček okresů: v kolika okresních oborech a u kolika pojišťoven je okres označen
   const okresniObory = outObory.filter((o) => o.uroven === 'okres');
   const zebricek = seznamUzemi.okres.map(({ u, k }) => {
-    const r = { u, k, celkem: 0, oboru_shoda2: 0, oboru_shoda3: 0 };
+    const r = { u, k, celkem: 0, oboru_shoda2: 0, oboru_shoda3: 0, oboru_vetsina: 0 };
     for (const zp of ZP) r[zp] = 0;
     for (const o of okresniObory) {
       const radek = o.uzemi.find((x) => x.u === u);
       for (const zp of o.zajem_zp) if (radek[zp]?.[3] === 1) { r[zp] += 1; r.celkem += 1; }
       if (radek.z >= 2) r.oboru_shoda2 += 1;
       if (radek.z >= 3) r.oboru_shoda3 += 1;
+      if (radek.z > o.zajem_zp.length / 2) r.oboru_vetsina += 1; // většina pojišťoven, které u oboru zájem po území uvádějí
     }
     return r;
-  }).sort((a, b) => b.oboru_shoda3 - a.oboru_shoda3 || b.oboru_shoda2 - a.oboru_shoda2 || b.celkem - a.celkem || a.u.localeCompare(b.u, 'cs'));
+  }).sort((a, b) => b.oboru_vetsina - a.oboru_vetsina || b.oboru_shoda3 - a.oboru_shoda3 || b.oboru_shoda2 - a.oboru_shoda2 || b.celkem - a.celkem || a.u.localeCompare(b.u, 'cs'));
 
   // ---- náležitosti § 52a: co z povinného obsahu jsme ve zprávě našli ---------------------------------
   const N = mapping.nalezitosti;

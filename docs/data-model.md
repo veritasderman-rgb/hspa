@@ -2137,7 +2137,7 @@ Zprávy o síti smluvních poskytovatelů, které pojišťovny zveřejňují pod
 (poprvé k 30. 11. 2026, stav sítě k 1. 10.). Generovaný soubor, ručně se needituje.
 
 - **Zdroj**: `ingest/manual/pojistovny/zpravy-o-siti-<rok>/` — text PDF z `pdftotext` (VZP `-layout`, ČPZP `-raw`,
-  OZP tabulky `-raw` a seznam oblastí `-layout`), CSV z XLSX a webového filtru RBP, surové odpovědi reportu
+  OZP tabulky `-raw` a seznam oblastí `-layout`, VoZP `-layout` a přílohy s lokalitami `-tsv`), CSV z XLSX a webového filtru RBP, CSV z XLSX ZPŠ, surové odpovědi reportu
   Power BI ZP MV ČR; `manifest.json` nese URL a sha256 každého PDF. Stahují `ingest/fetchers/pojistovny_zpravy_siti.js`
   a `pojistovny_zpravy_siti_zpmv.js` (Playwright; jen pasivní průchod reportem, žádné vlastní dotazy do modelu).
 - **Parsery**: `ingest/lib/zpravy-siti-parse.js` (čisté funkce, jedna na formát). Řádek, kterému parser nerozumí,
@@ -2148,9 +2148,9 @@ Zprávy o síti smluvních poskytovatelů, které pojišťovny zveřejňují pod
   {stav: ano|castecne|ne|nelze, pozn, auto?, spocteno?, url?}`), `souhrn[kód]` (území se zájmem / území, pojištěnci),
   `obory[]` (`id` = první kód odbornosti, `uroven` orp|okres|kraj podle zprávy VZP, `dojezd_min`, `cr[kód]` = čísla za ČR,
   `uzemi[]` = řádek území s pěticí `[pracoviště, úvazky, pojištěnci, zájem 0/1/null, potřeba úvazků]` na pojišťovnu a `z` =
-  kolik pojišťoven hlásí zájem), `zebricek_okresu[]`, `zmeny_cpzp`, `kvalita` (kontrolní součty proti řádkům „Celkem“).
+  kolik pojišťoven hlásí zájem), `zebricek_okresu[]` (`oboru_vetsina` = obory, kde zájem hlásí víc než polovina pojišťoven, které ho u oboru po území uvádějí; `oboru_shoda3`, `oboru_shoda2`), `zmeny_cpzp`, `kvalita` (kontrolní součty proti řádkům „Celkem“).
 - **Hranice**: čísla pojišťoven se nepřepočítávají na pojištěnce (lékař má smlouvu s více pojišťovnami); jednotka
-  „pracoviště“ se liší (VZP hlavní místo poskytování, ČPZP a ZP MV IČP, RBP poskytovatelé). Jemnější členění se sčítá
+  „pracoviště“ se liší (VZP hlavní místo poskytování, ČPZP a ZP MV IČP, VoZP pracoviště, RBP a ZPŠ poskytovatelé). Jemnější členění se sčítá
   nahoru, hrubší se dolů nerozpadá. ZP MV ČR: jen výchozí zobrazení reportu.
 - **Validace**: `ingest/lib/validate-zpravy-siti.js` (součást `validate:pojistovny`), testy `tests/pojistovny-zpravy-siti.test.js`.
 

@@ -64,19 +64,20 @@ export function nalezeno(d, kod) {
 export function souhrnHtml(d) {
   const vsech = zpKody(d, true);
   const sData = zpKody(d);
-  const zverejnilo = vsech.filter((k) => d.zpravy[k].stav !== 'nenalezena').length;
+  const chybi = vsech.filter((k) => d.zpravy[k].stav === 'nenalezena');
+  const zverejnilo = vsech.length - chybi.length;
   const pozadavku = d.nalezitosti.pozadavky.length;
   const uplne = sData.filter((k) => nalezeno(d, k) === pozadavku);
   const podily = sData.map((k) => ({ k, p: d.souhrn[k].podil_zajem })).filter((x) => isNum(x.p)).sort((a, b) => a.p - b.p);
   const [min, max] = [podily[0], podily[podily.length - 1]];
-  const shoda = (d.zebricek_okresu || []).filter((r) => r.oboru_shoda3 > 0);
+  const shoda = (d.zebricek_okresu || []).filter((r) => r.oboru_vetsina >= 5);
   const okresu = (d.zebricek_okresu || []).length;
   const nej = sData.map((k) => ({ k, n: nalezeno(d, k) })).sort((a, b) => b.n - a.n);
   const tiles = statTiles([
-    { value: zverejnilo, unit: `ze ${vsech.length}`, label: 'pojišťoven mělo zprávu na webu v poslední den lhůty', meta: `chybí ${vsech.filter((k) => d.zpravy[k].stav === 'nenalezena').map(zk).join(' a ')}` },
+    { value: zverejnilo, unit: `ze ${vsech.length}`, label: 'pojišťoven má zprávu o síti na webu', meta: chybi.length ? `chybí ${chybi.map(zk).join(' a ')}` : 'dvě ji zveřejnily až během posledního dne lhůty' },
     { value: uplne.length, unit: `z ${sData.length}`, label: `zpráv obsahuje všech ${pozadavku} náležitostí bez výhrad`, meta: `nejblíž ${zk(nej[0].k)}: ${nej[0].n} z ${pozadavku}` },
     { value: max.p, unit: '%', label: `území se zájmem o novou smlouvu u ${zk(max.k)}`, meta: `${zk(min.k)} jen ${pct0(min.p)}: každá pojišťovna „zájem“ chápe jinak` },
-    { value: shoda.length, unit: `ze ${okresu}`, label: 'okresů má obor, kde zájem hlásí aspoň tři pojišťovny', meta: shoda.length ? `nejvíc oborů: ${shoda.slice(0, 3).map((r) => r.u).join(', ')}` : '' },
+    { value: shoda.length, unit: `ze ${okresu}`, label: 'okresů, kde většina pojišťoven hlásí zájem aspoň v pěti oborech', meta: shoda.length ? `nejvíc oborů: ${shoda.slice(0, 3).map((r) => r.u).join(', ')}` : '' },
   ], { title: 'Zprávy o síti: co z porovnání plyne' });
   return tiles;
 }
@@ -93,7 +94,7 @@ export function zverejneniHtml(d) {
       + `<td class="zpc-txt">${esc(FORMA[z.forma] || '—')}${rozsah ? `<small>${esc(rozsah)}</small>` : ''}</td><td class="zpc-txt">${odkaz}</td><td class="zpc-txt">${esc(z.popis || '')}</td></tr>`;
   }).join('');
   const nalezeno = zpKody(d, true).filter((k) => d.zpravy[k].stav !== 'nenalezena').length;
-  return `<p class="zpc-note"><b>${nalezeno} ze 7 pojišťoven</b> mělo zprávu ${esc(datumCz(d.lhuta))}, v poslední den zákonné lhůty, na webu. Každá v jiné podobě a pod jiným názvem.</p>`
+  return `<p class="zpc-note"><b>${nalezeno} ze 7 pojišťoven</b> má zprávu o síti na webu. Zákonná lhůta byla ${esc(datumCz(d.lhuta))}. Každá ji má v jiné podobě a pod jiným názvem.</p>`
     + tbl('<th scope="col">Pojišťovna</th><th scope="col" class="zpc-txt">Zpráva</th><th scope="col" class="zpc-txt">Podoba</th><th scope="col" class="zpc-txt">Kde</th><th scope="col" class="zpc-txt">Co jsme našli</th>', radky, 'Kdo zprávu o síti zveřejnil');
 }
 
@@ -174,17 +175,17 @@ export function zajemHtml(d) {
 
 export function shodaHtml(d, limit = 15) {
   const kody = zpKody(d);
-  const vse = (d.zebricek_okresu || []).filter((r) => r.oboru_shoda3 > 0 || r.oboru_shoda2 > 0);
-  const top = vse.filter((r) => r.oboru_shoda3 > 0).slice(0, limit);
-  const bars = rankedBars(top.map((r) => ({ key: r.u, label: r.u, value: r.oboru_shoda3, tip: `${r.u} (${r.k}): aspoň tři pojišťovny se shodnou v ${r.oboru_shoda3} oborech, aspoň dvě v ${r.oboru_shoda2}` })), {
-    title: 'V kolika oborech se na okresu shodnou aspoň tři pojišťovny',
-    sub: `Z ${d.okresni_obory} oborů, které zákon sleduje po okresech (dojezdová doba 45–60 minut a domácí péče). Prvních ${top.length} okresů.`,
+  const vse = (d.zebricek_okresu || []).filter((r) => r.oboru_shoda2 > 0);
+  const top = vse.filter((r) => r.oboru_vetsina > 0).slice(0, limit);
+  const bars = rankedBars(top.map((r) => ({ key: r.u, label: r.u, value: r.oboru_vetsina, tip: `${r.u} (${r.k}): většina pojišťoven se shodne v ${r.oboru_vetsina} oborech, aspoň tři v ${r.oboru_shoda3}, aspoň dvě v ${r.oboru_shoda2}` })), {
+    title: 'V kolika oborech se na okresu shodne většina pojišťoven',
+    sub: `Z ${d.okresni_obory} oborů, které zákon sleduje po okresech (dojezdová doba 45–60 minut a domácí péče). Většina = víc než polovina pojišťoven, které u oboru zájem po území uvádějí (zpravidla aspoň čtyři ze sedmi). Prvních ${top.length} okresů.`,
     unit: ' oborů', dec: 0, sort: 'none', sortNote: false, maxv: d.okresni_obory, labw: 11, source: SRC,
   });
-  const head = `<th scope="col">Okres</th><th scope="col" class="zpc-txt">Kraj</th><th scope="col">Shoda aspoň 3</th><th scope="col">Aspoň 2</th>${kody.map((k) => `<th scope="col">${esc(zk(k))}</th>`).join('')}`;
-  const body = vse.map((r) => `<tr><th scope="row">${esc(r.u)}</th><td class="zpc-txt">${esc(r.k)}</td><td>${n0(r.oboru_shoda3)}</td><td>${n0(r.oboru_shoda2)}</td>${kody.map((k) => `<td>${n0(r[k])}</td>`).join('')}</tr>`).join('');
+  const head = `<th scope="col">Okres</th><th scope="col" class="zpc-txt">Kraj</th><th scope="col">Shoda většiny</th><th scope="col">Aspoň 3</th><th scope="col">Aspoň 2</th>${kody.map((k) => `<th scope="col">${esc(zk(k))}</th>`).join('')}`;
+  const body = vse.map((r) => `<tr><th scope="row">${esc(r.u)}</th><td class="zpc-txt">${esc(r.k)}</td><td>${n0(r.oboru_vetsina)}</td><td>${n0(r.oboru_shoda3)}</td><td>${n0(r.oboru_shoda2)}</td>${kody.map((k) => `<td>${n0(r[k])}</td>`).join('')}</tr>`).join('');
   return bars
-    + '<p class="zpc-note"><b>Jak to číst.</b> Jedna pojišťovna může zájem vymezit široce. Když tentýž okres a obor označí tři z pěti nezávisle na sobě, je to silnější signál, že tam síť nestačí. Důkaz nedostupnosti to není: zpráva popisuje smlouvy, ne čekací doby.</p>'
+    + '<p class="zpc-note"><b>Jak to číst.</b> Jedna pojišťovna může zájem vymezit široce. Když tentýž okres a obor označí většina z nich nezávisle na sobě, je to silnější signál, že tam síť nestačí. Důkaz nedostupnosti to není: zpráva popisuje smlouvy, ne čekací doby.</p>'
     + rozbal(`Všechny okresy a počty po pojišťovnách · ${vse.length}`, tbl(head, body, 'Okresy, na kterých se pojišťovny shodují')
       + '<p class="zpc-cap">Sloupce pojišťoven: v kolika oborech okres označila každá z nich. ZP MV ČR, OZP a RBP uvádějí u části oborů zájem jemněji nebo hruběji; počítá se, když je označená aspoň část okresu.</p>');
 }
@@ -234,16 +235,16 @@ export function sitHtml(d, metrika = 'podil') {
 
 // ------------------------------------------------------------------ území po území
 
-export const FILTRY_UZEMI = { shoda3: 'kde zájem hlásí aspoň tři pojišťovny', shoda: 'kde zájem hlásí aspoň dvě pojišťovny', zajem: 'kde zájem hlásí aspoň jedna', vse: 'všechna území' };
+export const FILTRY_UZEMI = { vetsina: 'kde zájem hlásí většina pojišťoven', shoda3: 'kde zájem hlásí aspoň tři pojišťovny', shoda: 'kde zájem hlásí aspoň dvě pojišťovny', zajem: 'kde zájem hlásí aspoň jedna', vse: 'všechna území' };
 
 /**
  * Tabulka území pro obor. `filtr` shoda|zajem|vse zužuje řádky; `cisla` přidá k značce zájmu počty
  * pracovišť a úvazky. Výchozí pohled je matice značek: ● zájem, ○ bez zájmu, — pojišťovna neuvádí.
  */
-export function oborHtml(d, oborId, filtr = 'shoda', cisla = false) {
+export function oborHtml(d, oborId, filtr = 'vetsina', cisla = false) {
   const o = d.obory.find((x) => x.id === oborId) || d.obory[0];
   const kody = zpKody(d).filter((k) => o.uzemi_zp.includes(k));
-  const prah = { shoda3: 3, shoda: 2, zajem: 1 }[filtr] || 0;
+  const prah = { vetsina: Math.floor(o.zajem_zp.length / 2) + 1, shoda3: 3, shoda: 2, zajem: 1 }[filtr] || 0;
   const radky = o.uzemi.filter((r) => r.z >= prah).sort((x, y) => (prah ? y.z - x.z : 0));
   const head = `<th scope="col">${esc(o.uroven === 'orp' ? 'ORP' : o.uroven === 'okres' ? 'Okres' : 'Kraj')}</th>${o.uroven === 'kraj' ? '' : '<th scope="col" class="zpc-txt">Kraj</th>'}`
     + `<th scope="col">Zájem hlásí</th>${kody.map((k) => `<th scope="col">${esc(zk(k))}</th>`).join('')}`;
@@ -262,13 +263,13 @@ export function oborHtml(d, oborId, filtr = 'shoda', cisla = false) {
   const prazdne = `<tr><td colspan="${kody.length + 3}">V tomto oboru není území, ${esc(FILTRY_UZEMI[filtr])}.</td></tr>`;
   return `<p class="zpc-note"><b>${radky.length} z ${o.uzemi.length}</b> území (${esc(UROVEN[o.uroven])}), ${esc(FILTRY_UZEMI[filtr])}.</p>`
     + tbl(head, body || prazdne, `${o.nazev}: území`)
-    + `<p class="zpc-cap">${esc(o.nazev)}, dojezdová doba ${o.dojezd_min} minut. ● pojišťovna hlásí zájem o novou smlouvu (u VZP s potřebným počtem úvazků), ○ nehlásí, — zájem po území neuvádí.${cisla ? ' U RBP jde o poskytovatele, ne pracoviště.' : ''}`
+    + `<p class="zpc-cap">${esc(o.nazev)}, dojezdová doba ${o.dojezd_min} minut. ● pojišťovna hlásí zájem o novou smlouvu (u VZP s potřebným počtem úvazků), ○ nehlásí, — zájem po území neuvádí.${cisla ? ' U RBP a ZPŠ jde o poskytovatele, ne pracoviště.' : ''}`
     + `${chybi.length ? ` Bez územních dat v tomto členění: ${esc(chybi.join(', '))}.` : ''}${pozn.length ? ` ${esc(pozn.join(' '))}` : ''}</p>`;
 }
 
 function oborSekceHtml(d, oborId) {
   const skupiny = ['orp', 'okres', 'kraj'].map((u) => `<optgroup label="Členění: ${esc(UROVEN[u])}">${d.obory.filter((o) => o.uroven === u).map((o) => `<option value="${esc(o.id)}"${o.id === oborId ? ' selected' : ''}>${esc(o.nazev)}</option>`).join('')}</optgroup>`).join('');
-  const filtry = Object.entries(FILTRY_UZEMI).map(([v, l]) => `<option value="${v}"${v === 'shoda' ? ' selected' : ''}>${esc(l)}</option>`).join('');
+  const filtry = Object.entries(FILTRY_UZEMI).map(([v, l]) => `<option value="${v}"${v === 'vetsina' ? ' selected' : ''}>${esc(l)}</option>`).join('');
   return `<label class="zpc-sit-lbl">Obor <select class="zpc-sit-select" data-zps-obor>${skupiny}</select></label> `
     + `<label class="zpc-sit-lbl">Ukázat území, <select class="zpc-sit-select" data-zps-filtr>${filtry}</select></label> `
     + '<label class="zpc-sit-lbl"><input type="checkbox" data-zps-cisla style="width:24px;height:24px;margin:0"> i počty pracovišť a úvazky</label>'
@@ -298,6 +299,7 @@ export function zmenyGrafHtml(d, kod, limit = 8) {
 export function zmenyHtml(d, kod) {
   const sM = zpSMezirocne(d);
   const vybrana = sM.includes(kod) ? kod : sM[0];
+  const bez = zpKody(d).filter((k) => !sM.includes(k) && k !== '205');
   const volby = sM.map((k) => `<option value="${esc(k)}"${k === vybrana ? ' selected' : ''}>${esc(zk(k))}</option>`).join('');
   const head = `<th scope="col">Obor</th>${sM.map((k) => `<th scope="col">${esc(zk(k))}: pracoviště</th><th scope="col">úvazky</th>`).join('')}<th scope="col">${esc(zk('205'))}: nové smlouvy</th><th scope="col">ukončené</th>`;
   const body = d.obory.map((o) => {
@@ -309,7 +311,7 @@ export function zmenyHtml(d, kod) {
     const c = d.zmeny_cpzp?.obory?.[o.id];
     return `<tr><th scope="row">${esc(o.nazev)}</th>${bunky}<td>${c ? n0(c.nove) : '<span class="zpc-na">—</span>'}</td><td>${c ? n0(c.ukoncene) : '<span class="zpc-na">—</span>'}</td></tr>`;
   }).join('');
-  return `<p class="zpc-note">Meziroční rozdíl jde spočítat u ${sM.length} pojišťoven (${esc(sM.map(zk).join(', '))}). ČPZP uvádí jen počet nových a ukončených smluv za ${esc(d.zmeny_cpzp?.obdobi || '')}: <b>${n0(d.zmeny_cpzp?.nove)} nových a ${n0(d.zmeny_cpzp?.ukoncene)} ukončených</b>. ZP MV ČR změny v reportu neuvádí.</p>`
+  return `<p class="zpc-note">Meziroční rozdíl jde spočítat u ${sM.length} pojišťoven (${esc(sM.map(zk).join(', '))}). ČPZP uvádí jen počet nových a ukončených smluv za ${esc(d.zmeny_cpzp?.obdobi || '')}: <b>${n0(d.zmeny_cpzp?.nove)} nových a ${n0(d.zmeny_cpzp?.ukoncene)} ukončených</b>. ${bez.length ? `${esc(bez.map(zk).join(', '))} změny ve zprávě neuvádějí.` : ''}</p>`
     + `<label class="zpc-sit-lbl">Pojišťovna <select class="zpc-sit-select" data-zps-zmeny>${volby}</select></label>`
     + `<div data-zps-zmeny-graf>${zmenyGrafHtml(d, vybrana)}</div>`
     + rozbal(`Všechny obory a pojišťovny v jedné tabulce · ${d.obory.length}`, tbl(head, body, 'Meziroční změna sítě po oborech')
@@ -350,7 +352,7 @@ export function bootZpravySiti(doc = globalThis.document) {
       if (t.matches?.('[data-zps-obor], [data-zps-filtr], [data-zps-cisla]')) {
         const box = root.querySelector('[data-zps-obor-tbl]');
         const q = (sel) => root.querySelector(sel);
-        if (box) box.innerHTML = oborHtml(d, q('[data-zps-obor]')?.value, q('[data-zps-filtr]')?.value || 'shoda', Boolean(q('[data-zps-cisla]')?.checked));
+        if (box) box.innerHTML = oborHtml(d, q('[data-zps-obor]')?.value, q('[data-zps-filtr]')?.value || 'vetsina', Boolean(q('[data-zps-cisla]')?.checked));
       }
       if (t.matches?.('[data-zps-zmeny]')) {
         const box = root.querySelector('[data-zps-zmeny-graf]');

@@ -7,9 +7,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cislo, klic, parseVzp, parseCpzp, parseCpzpZmeny, parseCpzpPojistenci, ozpCisla, parseOzpTabulka, parseOzpZajem, dsrRadky } from '../ingest/lib/zpravy-siti-parse.js';
+import { parseVozp, parseVozpLokality, parseZps, VOZP_KRAJE, cislo, klic, parseVzp, parseCpzp, parseCpzpZmeny, parseCpzpPojistenci, ozpCisla, parseOzpTabulka, parseOzpZajem, dsrRadky } from '../ingest/lib/zpravy-siti-parse.js';
 import { sestav } from '../ingest/transform_pojistovny_zpravy_siti.js';
-import { odkazyZeStranky, rbpZajemZeStranky, ZDROJE } from '../ingest/fetchers/pojistovny_zpravy_siti.js';
+import { odkazyZeStranky, rbpZajemZeStranky, zpsOdkazy, ZDROJE } from '../ingest/fetchers/pojistovny_zpravy_siti.js';
 import { validateZpravySiti } from '../ingest/lib/validate-zpravy-siti.js';
 import { zpKody, nalezeno, souhrnHtml, zajemUroven, zverejneniHtml, nalezitostiHtml, zajemHtml, shodaHtml, sitHtml, oborHtml, zpSMezirocne, zmenyGrafHtml, zmenyHtml, renderZpravySiti } from '../src/pojistovny-zpravy-siti.js';
 import { ZP_STRANKY } from '../src/pojistovny-shell.js';
@@ -119,6 +119,49 @@ test('OZP: oblasti zájmu rozliší obec, okres a kraj podle pozice sloupce', ()
   assert.ok(d.radky.some((r) => !r.obec && r.okres), 'řádek jen s okresem');
 });
 
+test('VoZP: přehled po odbornostech, slepený okres a ORP, pomlčka = nula, sloučené kódy', () => {
+  const okresy = parseVzp(zdroj('vzp', 'zprava_o_siti_2026_10_01_a_2_01.txt')).radky.map((r) => r.uzemi);
+  const d = parseVozp(zdroj('vozp', '103-prehled-smluvnich-poskytovatelu.txt'), okresy);
+  assert.deepEqual([d.uroven, d.kody, d.radky.length, d.nerozpoznano.length], ['okres', ['103'], 77, 0]);
+  assert.deepEqual(d.radky[1], { kraj: 'Jihočeský kraj', uzemi: 'České Budějovice', pracoviste: 8, uvazky: 9.1, pojistenci: 29009 });
+  const orp = parseVozp(zdroj('vozp', '001-prehled-smluvnich-poskytovatelu.txt'), okresy);
+  assert.equal(orp.uroven, 'orp');
+  assert.ok(orp.radky.some((r) => r.uzemi === 'Dobruška'), 'okres a ORP bez mezery („Rychnov nad KněžnouDobruška“)');
+  assert.ok(orp.radky.some((r) => r.uzemi === 'Brandýs nad Labem-Stará Boleslav'));
+  const kch = parseVozp(zdroj('vozp', '505-prehled-smluvnich-poskytovatelu.txt'), okresy);
+  assert.deepEqual(kch.radky.find((r) => r.kraj === 'Jihomoravský kraj'), { kraj: 'Jihomoravský kraj', uzemi: 'Jihomoravský kraj', pracoviste: 0, uvazky: 0, pojistenci: 87375 });
+  assert.deepEqual(parseVozp(zdroj('vozp', '210-prehled-smluvnich-poskytovatelu.txt'), okresy).kody, ['409'], '„210 (409)“ = dětská neurologie');
+  assert.deepEqual(parseVozp(zdroj('vozp', '702-prehled-smluvnich-poskytovatelu.txt'), okresy).kody, ['702'], '„702 (včetně 703)“');
+  assert.equal(VOZP_KRAJE['Vysočina'], 'Kraj Vysočina');
+});
+
+test('VoZP: preferované lokality — křížek patří sloupci se stejným středem, zalomený název', () => {
+  for (const [u, n] of [['orp', 206], ['okres', 77], ['kraj', 14]]) {
+    const text = zdroj('vozp', `preferovane-lokality_${u}.txt`);
+    const l = parseVozpLokality(text);
+    assert.deepEqual([l.uroven, l.radky.length, l.nerozpoznano.length], [u, n, 0]);
+    // každý křížek v tabulce se přiřadil (legenda pod tabulkou má na každé straně jeden navíc)
+    const krizku = text.split('\n').filter((r) => r.startsWith('5\t') && r.endsWith('\tX')).length;
+    const legend = text.split('\n').filter((r) => r.endsWith('\t=')).length;
+    const dvojite = u === 'kraj' ? l.radky.filter((r) => r.kody.includes('409')).length : 0; // „210 (409)“ a „409“ jsou tentýž obor
+    assert.equal(l.radky.reduce((s, r) => s + r.kody.length, 0) + dvojite, krizku - legend, u);
+  }
+  const brandys = parseVozpLokality(zdroj('vozp', 'preferovane-lokality_orp.txt')).radky.find((r) => r.uzemi.startsWith('Brandýs'));
+  assert.deepEqual(brandys, { kraj: 'Středočeský kraj', uzemi: 'Brandýs nad Labem-Stará Boleslav', kody: ['001', '002', '014', '603'] });
+});
+
+test('ZPŠ: tři podoby tabulky, tři hodnoty zájmu', () => {
+  const a = parseZps('Zpráva o síti;;;;;;\n;;;;;;\nORP;Počet pojištěnců;Počet poskytovatelů;Počet úvazků ;Zájem na uzavření smlouvy;Předběžný stav sítě;\nHlavní město Praha;1780;478;464.83;ANO;Předběžně  dostačující;\nStod;0;2;2.48;NE ;x;\n', '014');
+  assert.deepEqual(a.radky.map((r) => [r.uzemi, r.kod, r.pojistenci, r.poskytovatelu, r.uvazky, r.zajem]), [['Hlavní město Praha', '014', 1780, 478, 464.83, 'ano'], ['Stod', '014', 0, 2, 2.48, 'ne']]);
+  const okres = parseZps(zdroj('zps', 'okres.csv'));
+  assert.deepEqual(okres.nerozpoznano, []);
+  assert.equal(new Set(okres.radky.map((r) => r.uzemi)).size, 77);
+  assert.equal(new Set(okres.radky.map((r) => r.kod)).size, 22);
+  assert.ok(okres.radky.some((r) => r.zajem === 'individualne'));
+  assert.deepEqual(parseZps('Okres;Počet pojištěnců;Odbornost;Odbornost název;Počet poskytovatelů ;Počet úvazků ;Zájem;Stav\nZlín;7;925;domácí péče;3;2.01;možná;x\n').nerozpoznano.length, 1, 'neznámá hodnota zájmu se nezahodí potichu');
+  assert.deepEqual(zpsOdkazy('<a href="https://www.zpskoda.cz/sites/default/files/docs/2026/11/odbornost-001.xlsx">a</a><a href="https://www.zpskoda.cz/sites/default/files/docs/2026/11/okresy-pro-zverejneniupravene-xlsx.xlsx">b</a><a href="https://www.zpskoda.cz/sites/default/files/docs/2026/11/zverejneni-dle-kraju-2.xlsx">c</a>').map((x) => x.nazev), ['orp-001', 'okres', 'kraj']);
+});
+
 test('ZP MV ČR: rozbalení odpovědi Power BI (vnořené úrovně, slovníky, mezisoučty, sloupcová osa)', () => {
   const t26 = dsrRadky(JSON.parse(zdroj('zpmv', 'T_2.6.json')));
   assert.equal(t26.uplne, true);
@@ -150,8 +193,8 @@ test('dataset: validátor, kontrolní součty a základní tvar', () => {
   assert.deepEqual(v.errors, []);
   assert.equal(D.kvalita.kontroly_ok, D.kvalita.kontroly_celkem);
   assert.equal(D.obory.length, 48);
-  assert.deepEqual(D.zp_s_daty, ['111', '205', '207', '211', '213']);
-  assert.deepEqual([D.zpravy['201'].stav, D.zpravy['209'].stav], ['nenalezena', 'nenalezena']);
+  assert.deepEqual(D.zp_s_daty, ['111', '201', '205', '207', '209', '211', '213']);
+  assert.ok(Object.values(D.zpravy).every((z) => z.stav === 'zverejnena'), 'všech sedm pojišťoven má zprávu');
   const diab = D.obory.find((o) => o.id === '103');
   assert.deepEqual([diab.uroven, diab.dojezd_min, diab.uzemi.length], ['okres', 45, 77]);
   assert.equal(diab.cr['111'].pracoviste, 583);
@@ -163,7 +206,7 @@ test('validátor chytí rozbitá data', () => {
   kopie.obory[0].uzemi[0]['111'][3] = kopie.obory[0].uzemi[0]['111'][3] === 1 ? 0 : 1;
   kopie.kvalita.kontroly_ok -= 1;
   delete kopie.nalezitosti.zp['111'].zmeny.pozn;
-  kopie.zpravy['201'].hledano = [];
+  kopie.zpravy['201'] = { stav: 'nenalezena', overeno: '2026-11-30', hledano: [] };
   const e = validateZpravySiti(kopie).errors.join('\n');
   assert.match(e, /uzemi_zajem/);
   assert.match(e, /kontrolní součty/);
@@ -172,30 +215,30 @@ test('validátor chytí rozbitá data', () => {
 });
 
 test('renderer: souhrn nahoře se počítá z dat', () => {
-  assert.equal(nalezeno(D, '201'), null, 'bez zprávy není co počítat');
+  assert.equal(nalezeno({ ...D, zp_s_daty: ['111'] }, '201'), null, 'bez zprávy není co počítat');
   assert.ok(nalezeno(D, '205') >= nalezeno(D, '207'));
   const h = souhrnHtml(D);
   assert.equal((h.match(/class="zpv-tile"/g) || []).length, 4);
-  assert.match(h, /chybí VoZP a ZPŠ/);
+  assert.match(h, /data-value="7"/);
+  assert.doesNotMatch(h, /chybí/);
   const uplne = D.zp_s_daty.filter((k) => nalezeno(D, k) === D.nalezitosti.pozadavky.length).length;
   assert.match(h, new RegExp(`data-value="${uplne}"`));
 });
 
 test('renderer: sekce stránky', () => {
-  assert.deepEqual(zpKody(D), ['111', '205', '207', '211', '213']);
+  assert.deepEqual(zpKody(D), ['111', '201', '205', '207', '209', '211', '213']);
   assert.equal(zpKody(D, true).length, 7);
   assert.deepEqual([zajemUroven(0, 77), zajemUroven(5, 77), zajemUroven(20, 77), zajemUroven(60, 77), zajemUroven(null, 77)], [0, 1, 2, 3, null]);
   const z = zverejneniHtml(D);
-  assert.match(z, /5 ze 7 pojišťoven/);
+  assert.match(z, /7 ze 7 pojišťoven/);
   assert.equal((z.match(/<tr data-zp=/g) || []).length, 7);
   const n = nalezitostiHtml(D);
   assert.match(n, /Inventář obsahu, ne právní posudek/);
   assert.match(n, /nalezeno \d+ z 10/);
-  assert.match(n, /zpráva nenalezena/);
   assert.equal((n.match(/<details class="zpc-acc" data-zp=/g) || []).length, 7);
   assert.match(zajemHtml(D), /16\/77/);
   const sh = shodaHtml(D);
-  assert.match(sh, /aspoň tři pojišťovny/);
+  assert.match(sh, /shodne většina pojišťoven/);
   assert.match(sh, /<details class="zpc-acc"><summary>Všechny okresy/, 'celá tabulka je až na rozkliknutí');
 });
 
@@ -208,12 +251,14 @@ test('renderer: síť jako podíl sítě VZP, území zúžená na shodu, změny
   const radku = (h) => (h.match(/<tr><th scope="row">/g) || []).length;
   const diab = D.obory.find((o) => o.id === '103');
   assert.equal(radku(oborHtml(D, '103', 'vse')), 77);
-  assert.equal(radku(oborHtml(D, '103')), diab.uzemi.filter((r) => r.z >= 2).length, 'výchozí pohled = shoda aspoň dvou');
+  assert.equal(radku(oborHtml(D, '103')), diab.uzemi.filter((r) => r.z > diab.zajem_zp.length / 2).length, 'výchozí pohled = shoda většiny');
+  assert.equal(radku(oborHtml(D, '103', 'shoda')), diab.uzemi.filter((r) => r.z >= 2).length);
   assert.equal(radku(oborHtml(D, '103', 'shoda3')), diab.uzemi.filter((r) => r.z >= 3).length);
-  assert.ok(radku(oborHtml(D, '103', 'zajem')) >= radku(oborHtml(D, '103')));
+  assert.ok(radku(oborHtml(D, '103', 'zajem')) >= radku(oborHtml(D, '103', 'shoda')));
   assert.doesNotMatch(oborHtml(D, '103'), /pracovišť ·/);
   assert.match(oborHtml(D, '103', 'vse', true), /pracovišť ·/);
   assert.deepEqual(zpSMezirocne(D), ['111', '207', '213']);
+  assert.match(zmenyHtml(D), /VoZP, ZPŠ, ZP MV ČR změny ve zprávě neuvádějí/);
   assert.match(zmenyGrafHtml(D, '111'), /VZP ČR: kde úvazků nejvíc přibylo a ubylo/);
   const zm = zmenyHtml(D);
   assert.match(zm, /nových a \d+ ukončených/);
