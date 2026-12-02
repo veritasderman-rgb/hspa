@@ -320,3 +320,124 @@ export function dsrRadky(odpoved) {
   for (const ph of ds.PH || []) for (const [n, cleny] of Object.entries(ph)) if (Array.isArray(cleny)) projdi(n, cleny, {});
   return { radky, uplne: !ds.RT };
 }
+
+// ---------------------------------------------------------------------------------------------
+// VoZP (201) — pdftotext -layout, jedna odbornost = jeden soubor + tři přehledy preferovaných lokalit
+// ---------------------------------------------------------------------------------------------
+
+/** VoZP píše kraje zkráceně („Jihočeský“, „Vysočina“). */
+export const VOZP_KRAJE = Object.fromEntries(KRAJE.map((k) => [k.replace(/^Kraj | kraj$/g, ''), k]));
+
+/**
+ * Tabulka odbornosti: [kraj] [okres] [ORP] počet pracovišť, součet úvazků, počet pojištěnců; pomlčka = žádné.
+ * U členění po ORP odděluje okres a ORP někdy jen jedna mezera, proto se okres odřezává podle seznamu `okresy`.
+ */
+export function parseVozp(text, okresy = []) {
+  const hlava = text.slice(0, 600).replace(/\s+/g, ' ');
+  // „210 (409)“ = obor pod jiným kódem (bere se ten v závorce), „702 (včetně 703)“ = sloučené odbornosti
+  const m = hlava.match(/členění (ORP|okres|kraj), odbornost (\d{3})(?: \((včetně )?(\d{3})\))? - ([^0-9(]+)/);
+  const uroven = m ? m[1].toLowerCase() : null;
+  const kody = !m ? [] : m[4] && !m[3] ? [m[4]] : [m[2]];
+  const radky = [];
+  const nerozpoznano = [];
+  const podleDelky = [...okresy, 'Hlavní město Praha'].sort((a, b) => b.length - a.length);
+  for (const raw of text.split('\n')) {
+    const line = raw.replace(/\f/g, '').trim();
+    const z = line.match(/^(.+?)\s{2,}(-|\d[\d ]*)\s{2,}(-|[\d ]+,\d)\s{2,}(\d[\d ]*)$/);
+    if (!z) { if (/\d{2,}\s*$/.test(line) && !/odbornost|§/.test(line)) nerozpoznano.push(line); continue; }
+    const zkr = Object.keys(VOZP_KRAJE).sort((a, b) => b.length - a.length).find((k) => z[1].startsWith(k));
+    if (!zkr) { nerozpoznano.push(line); continue; }
+    let zbytek = z[1].slice(zkr.length).trim();
+    // okres a ORP někdy nedělí ani mezera („Rychnov nad KněžnouDobruška“)
+    if (uroven === 'orp') { const o = podleDelky.find((x) => zbytek.startsWith(x) && zbytek.length > x.length); if (o) zbytek = zbytek.slice(o.length).trim(); else zbytek = zbytek.split(/\s{2,}/).pop(); }
+    radky.push({ kraj: VOZP_KRAJE[zkr], uzemi: uroven === 'kraj' ? VOZP_KRAJE[zkr] : zbytek, pracoviste: z[2] === '-' ? 0 : cislo(z[2]), uvazky: z[3] === '-' ? 0 : cislo(z[3]), pojistenci: cislo(z[4]) });
+  }
+  return { kody, uroven, nazev: m ? m[5].trim() : null, radky, nerozpoznano };
+}
+
+/**
+ * Preferované lokality VoZP z `pdftotext -tsv` (slovo + souřadnice): křížek patří odbornosti, jejíž kód
+ * v záhlaví má stejný vodorovný střed. Prostý text nestačí, proporcionální písmo sloupce posouvá.
+ * „210 (409)“ je dětská neurologie pod novým kódem, „810 CT“ a „810 MR“ dvě části jednoho oboru.
+ */
+export function parseVozpLokality(tsv) {
+  const slova = tsv.split('\n').map((l) => l.split('\t')).filter((c) => c[0] === '5' && c[11] && c[11] !== '###PAGE###')
+    .map((c) => ({ strana: Number(c[1]), x: Number(c[6]), y: Number(c[7]), w: Number(c[8]), t: c[11] }));
+  const text = slova.map((w) => w.t).join(' ');
+  const uroven = (text.match(/člen[eě]n[ií] (ORP|okres|kraj)/) || [])[1]?.toLowerCase() || null;
+  const radky = [];
+  const nerozpoznano = [];
+  const vsechnyKody = new Set();
+  for (const strana of new Set(slova.map((w) => w.strana))) {
+    const ws = slova.filter((w) => w.strana === strana);
+    const hl = ws.find((w) => w.t === 'Kraj');
+    if (!hl) continue;
+    const zahlavi = ws.filter((w) => Math.abs(w.y - hl.y) < 3).sort((a, b) => a.x - b.x);
+    const sloupce = zahlavi.map((w, i) => {
+      if (!/^\d{3}$/.test(w.t)) return null;
+      const dov = /^(\(\d{3}\)|CT|MR)$/.test(zahlavi[i + 1]?.t || '') ? zahlavi[i + 1] : null; // „210 (409)“, „810 CT“: střed celé dvojice
+      return { kod: w.t === '210' && dov?.t === '(409)' ? '409' : w.t, stred: dov ? (w.x + dov.x + dov.w) / 2 : w.x + w.w / 2 };
+    }).filter(Boolean);
+    sloupce.forEach((c) => vsechnyKody.add(c.kod));
+    const levyOkraj = sloupce[0].stred - 12;
+    const nazvy = ['Kraj', 'Okres', 'ORP'].map((n) => zahlavi.find((w) => w.t === n)?.x).filter((x) => x != null);
+    // řádky = skupiny slov se stejným y pod záhlavím; legenda („X = preferovaná oblast…“) je až pod tabulkou
+    const legendaY = Math.min(...ws.filter((w) => w.t === '=' ).map((w) => w.y), Infinity);
+    const telo = ws.filter((w) => w.y > hl.y + 3 && w.y < legendaY - 3);
+    const ys = [...new Set(telo.map((w) => Math.round(w.y)))].sort((a, b) => a - b);
+    for (const y of ys) {
+      const r = telo.filter((w) => Math.round(w.y) === y).sort((a, b) => a.x - b.x);
+      const bunky = nazvy.map((x0, i) => r.filter((w) => w.x < levyOkraj && w.x >= x0 - 2 && (i === nazvy.length - 1 || w.x < nazvy[i + 1] - 2)).map((w) => w.t).join(' '));
+      const kody = [];
+      for (const k of r.filter((w) => w.t === 'X' && w.x >= levyOkraj)) {
+        const stred = k.x + k.w / 2;
+        const nej = sloupce.reduce((a, c) => (Math.abs(c.stred - stred) < Math.abs(a.stred - stred) ? c : a));
+        if (Math.abs(nej.stred - stred) > 6) nerozpoznano.push(`X mimo sloupec (strana ${strana}, y ${y})`); else kody.push(nej.kod);
+      }
+      const kraj = VOZP_KRAJE[bunky[0]];
+      if (!kraj) { // pokračování zalomeného názvu z předchozího řádku
+        const pred = radky[radky.length - 1];
+        const zbytek = bunky.filter(Boolean).join(' ');
+        // křížky zalomeného řádku leží svisle mezi oběma řádky názvu: řádek jen s křížky patří předchozímu území
+        if (pred && !zbytek && kody.length) { pred.kody = [...new Set([...pred.kody, ...kody])]; continue; }
+        if (!pred || !zbytek) { if (r.length) nerozpoznano.push(r.map((w) => w.t).join(' ')); continue; }
+        pred.uzemi = `${pred.uzemi}${/-$/.test(pred.uzemi) ? '' : ' '}${zbytek}`;
+        pred.kody = [...new Set([...pred.kody, ...kody])];
+        continue;
+      }
+      radky.push({ kraj, uzemi: uroven === 'kraj' ? kraj : bunky[bunky.length - 1], kody: [...new Set(kody)] });
+    }
+  }
+  return { uroven, kody: [...vsechnyKody], radky, nerozpoznano };
+}
+
+// ---------------------------------------------------------------------------------------------
+// ZPŠ (209) — XLSX převedené na CSV (středník), tři podoby tabulky podle souboru
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Sloupce se hledají podle záhlaví (v každém souboru jsou jinak a s překlepy): území je první,
+ * dál pojištěnci, [odbornost], poskytovatelé, úvazky, zájem (ANO / NE / Individuální zajištění), stav sítě.
+ * `kodZNazvu` = kód odbornosti pro soubory, které ho nemají ve sloupci (jeden obor na soubor).
+ */
+export function parseZps(csvText, kodZNazvu = null) {
+  const radky = [];
+  const nerozpoznano = [];
+  let sl = null;
+  for (const line of csvText.split('\n')) {
+    const b = line.split(';').map((x) => x.trim());
+    if (!sl) {
+      const i = (re) => b.findIndex((x) => re.test(x));
+      if (i(/poskytovatel/i) > 0 && i(/úvazk/i) > 0) sl = { poj: i(/pojišt/i), odb: i(/^Odbornost$/i), pzs: i(/poskytovatel/i), uv: i(/úvazk/i), zajem: i(/Zájem/i), stav: i(/stav sítě/i) };
+      continue;
+    }
+    if (!b[0] || b.slice(1).every((x) => !x)) continue; // prázdný řádek nebo nadpis skupiny (název okresu)
+    const kod = sl.odb > 0 ? b[sl.odb] : kodZNazvu;
+    const pzs = Number(b[sl.pzs]);
+    if (!/^\d{3}$/.test(kod || '') || !Number.isFinite(pzs) || b[sl.pzs] === '') { nerozpoznano.push(line); continue; }
+    const z = (b[sl.zajem] || '').toUpperCase();
+    radky.push({ uzemi: b[0], kod, pojistenci: Number(b[sl.poj]) || 0, poskytovatelu: pzs, uvazky: Number(b[sl.uv]) || 0, zajem: z === 'ANO' ? 'ano' : z === 'NE' ? 'ne' : /INDIVIDU/.test(z) ? 'individualne' : null, stav: sl.stav > 0 ? b[sl.stav] || null : null });
+    if (radky[radky.length - 1].zajem == null) nerozpoznano.push(line);
+  }
+  return { radky, nerozpoznano };
+}
