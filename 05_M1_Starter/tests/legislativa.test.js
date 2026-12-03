@@ -505,3 +505,47 @@ test('data: plan_items mají validní horizont a výhledové položky existují'
   // výhledové položky jsou nezahájené (budoucí horizont)
   for (const it of vyhled) assert.equal(it.stav, 'nezahajeno', `${it.id} má být nezahajeno`);
 });
+
+// ===== Vazby na články: viditelnost (isArticleVisible) =====
+
+test('renderLinks: draft, budoucí datum a neznámé id se v odkazech radaru neobjeví', async () => {
+  const { renderLinks, visibleLinkedArticles } = await import('../src/legislativa.js');
+  const now = new Date(2026, 11, 3, 12, 0, 0);
+  const byId = new Map([
+    { id: 'venku', slug: 'clanek-venku.html', title: 'Publikovaný článek', date: '2026-11-20' },
+    { id: 'draft', slug: 'clanek-draft.html', title: 'Rozpracovaný draft', published: false, date: '2026-11-20' },
+    { id: 'zitra', slug: 'clanek-zitra.html', title: 'Článek s budoucím datem', published: true, date: '2026-12-04' },
+    { id: 'dnes', slug: 'clanek-dnes.html', title: 'Dnešní článek', published: true, date: '2026-12-03' },
+  ].map(a => [a.id, a]));
+  const item = { linked_indicators: [], linked_articles: ['venku', 'draft', 'zitra', 'dnes', 'neexistuje'] };
+
+  assert.deepEqual(visibleLinkedArticles(item, byId, now).map(a => a.id), ['venku', 'dnes']);
+  const html = renderLinks(item, byId, now);
+  assert.match(html, /clanek-venku\.html/);
+  assert.match(html, /clanek-dnes\.html/);
+  assert.doesNotMatch(html, /clanek-draft\.html|Rozpracovaný draft/);
+  assert.doesNotMatch(html, /clanek-zitra\.html|budoucím datem/);
+  assert.doesNotMatch(html, /neexistuje/);
+
+  // Dnešní datum před 06:00 ještě nevychází.
+  const rano = new Date(2026, 11, 3, 5, 59, 0);
+  assert.deepEqual(visibleLinkedArticles(item, byId, rano).map(a => a.id), ['venku']);
+
+  // Samé neviditelné vazby → žádný prázdný obal.
+  assert.equal(renderLinks({ linked_articles: ['draft', 'zitra'] }, byId, now), '');
+});
+
+test('data/legislativa.json: vazby na dosud nepublikované články radar nevykreslí', async () => {
+  const { visibleLinkedArticles } = await import('../src/legislativa.js');
+  const { isArticleVisible } = await import('../src/page-shared.js');
+  const leg = JSON.parse(readFileSync(resolve(ROOT, 'data/legislativa.json'), 'utf8'));
+  const arts = JSON.parse(readFileSync(resolve(ROOT, 'data/articles.json'), 'utf8')).articles;
+  const byId = new Map(arts.map(a => [a.id, a]));
+  const now = new Date();
+  for (const item of leg.items) {
+    for (const art of visibleLinkedArticles(item, byId, now)) {
+      assert.ok(isArticleVisible(art, now), `${item.id}: ${art.id} není viditelný`);
+      assert.notEqual(art.published, false, `${item.id}: ${art.id} je draft`);
+    }
+  }
+});
