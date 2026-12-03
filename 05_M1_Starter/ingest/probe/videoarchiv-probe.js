@@ -28,6 +28,7 @@ const cast = arg('cast') ?? '5748';
 
 const tryGet = async (u, o) => { for (let i = 0; i < 3; i++) { try { return await get(u, o); } catch (e) { console.log(`chyba ${u}: ${e.cause?.code ?? e.message}`); await sleep(15000); } } return ''; };
 
+if (args.includes('--part-only')) { show(`part.php?cast=${cast}`, await tryGet(`${BASE}part.php?cast=${encodeURIComponent(cast)}`), 20000); process.exit(0); }
 // Seznam záznamů: akce_data.php vrací vždy celý seznam; filtrujeme tady.
 const listTxt = await tryGet(`${BASE}akce_data.php`);
 let rows = [];

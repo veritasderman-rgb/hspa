@@ -200,8 +200,11 @@ export async function sberSchuze(schuze, osoby, { od = null, log = console.error
     if (!html) return false;
     stat.stran++;
     const p = parseStenPage(html);
+    // Bod pořadu: kotva vystoupení ze stránky dne; chybí-li, platí bod předchozího vystoupení na téže straně.
+    let bodStrany = bodPodleKotvy?.get('*') ?? null;
     for (let i = 0; i < p.projevy.length; i++) {
       const pr = p.projevy[i];
+      if (bodPodleKotvy?.has(pr.kotva)) bodStrany = bodPodleKotvy.get(pr.kotva);
       const osoba = podlePsp.get(pr.pspId);
       const id = `${strana.replace(/\.htm$/, '')}-${pr.kotva}`;
       if (!osoba || videno.has(id)) continue;
@@ -210,7 +213,7 @@ export async function sberSchuze(schuze, osoby, { od = null, log = console.error
       let slov = pocetSlov(pr.text);
       if (i === p.projevy.length - 1) slov += await slovaPokracovani(schuze, strana);
       if (slov < MIN_SLOV) { stat.vynechano_kratke++; continue; }
-      const b = bodPodleKotvy?.get(pr.kotva) ?? null;
+      const b = bodStrany;
       projevy.push({
         id, osoba: osoba.id, datum: p.datum, schuze,
         bod: b?.bod ?? null, tisk: b?.tisk ?? null,
@@ -232,13 +235,15 @@ export async function sberSchuze(schuze, osoby, { od = null, log = console.error
     if (od && d.datum && d.datum < od) continue;
     // bod pořadu: poslední známá kotva qNNN před odkazem na vystoupení
     let bod = null;
-    const strany = new Map();
+    const kotvy = new Map();   // strana → (kotva → bod) pro VŠECHNA vystoupení; '*' = bod na začátku strany
+    const seClenem = new Set();
     for (const o of d.odkazy) {
       if (o.q && mapa[`${den}#${o.q}`]) bod = mapa[`${den}#${o.q}`];
-      if (!osoby.some(os => o.oznaceni.endsWith(os.jmeno))) continue;
-      if (!strany.has(o.strana)) strany.set(o.strana, new Map());
-      strany.get(o.strana).set(o.kotva, bod);
+      if (!kotvy.has(o.strana)) kotvy.set(o.strana, new Map([['*', bod]]));
+      kotvy.get(o.strana).set(o.kotva, bod);
+      if (osoby.some(os => o.oznaceni.endsWith(os.jmeno))) seClenem.add(o.strana);
     }
+    const strany = new Map([...kotvy].filter(([strana]) => seClenem.has(strana)));
     log(`  ${den} (${d.datum}): ${d.odkazy.length} vystoupení, ${strany.size} stran se členy výboru`);
     for (const [strana, kotvy] of strany) await zpracujStranu(strana, kotvy);
   }
