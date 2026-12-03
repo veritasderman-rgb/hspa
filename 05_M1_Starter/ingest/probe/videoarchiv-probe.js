@@ -42,6 +42,6 @@ const podm = await get(`${BASE}podminky.php`);
 show('podminky.php (text)', podm.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), 6000);
 
 for (const u of extra) {
-  if (!u.startsWith(BASE)) { console.log(`přeskočeno (mimo videoarchiv): ${u}`); continue; }
+  if (!u.startsWith(BASE) && !u.startsWith('https://www.psp.cz/eknih/')) { console.log(`přeskočeno (mimo povolené cesty): ${u}`); continue; }
   try { show(u, await get(u), 20000); } catch (e) { console.log(`chyba ${u}: ${e.message}`); }
 }
