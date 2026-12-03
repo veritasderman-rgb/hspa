@@ -115,7 +115,7 @@ export function renderPolozka(p, { zdrojeById, osobyById }, velka = false) {
   const stupen = vahaStupen(p.vaha);
   const tag = velka ? 'article' : 'li';
   return `<${tag} class="nv-clanek${velka ? ' nv-clanek-top' : ''}" data-tema="${escapeHtml(p.tema)}">
-      <span class="nv-rubrika">${ikona(t.ikona)}<span>${escapeHtml(t.label)}</span>${stupen ? `<span class="nv-vaha" title="Váha v řazení: ${Number(p.vaha)}" aria-label="Váha v řazení ${stupen} ze 3">${'<i></i>'.repeat(stupen)}</span>` : ''}</span>
+      <span class="nv-rubrika">${ikona(t.ikona)}<span>${escapeHtml(t.label)}</span>${stupen ? `<span class="nv-vaha" role="img" title="Váha v řazení: ${Number(p.vaha)}" aria-label="Váha v řazení ${stupen} ze 3">${'<i></i>'.repeat(stupen)}</span>` : ''}</span>
       <a class="nv-titulek" href="${escapeHtml(p.url)}" ${NOVA_ZALOZKA}>${escapeHtml(p.titulek)}<span class="nv-ven">${ikona('ven')}<span class="sr-only"> (otevře se v nové záložce)</span></span></a>
       <span class="nv-pata">
         <span class="nv-zdroj">${ikona(podcast ? 'mikrofon' : 'noviny')}${escapeHtml(z?.nazev ?? p.zdroj)}${podcast ? ' · podcast' : ''}</span>
