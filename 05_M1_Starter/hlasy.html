@@ -55,25 +55,26 @@
 </header>
 
 <main id="main" class="nv">
-  <header class="nv-hlava">
-    <div class="nv-usi">
-      <span>Denní přehled · HSPA monitor</span>
-      <span>Cizí texty nepřebíráme: titulek, zdroj a odkaz</span>
+  <header class="nv-hlava nv-tiraz">
+    <div class="nv-tiraz-radek">
+      <p class="nv-tiraz-l"><span id="nvDatum"></span><br><span id="hlStav"></span></p>
+      <h1 class="nv-titul" id="hlHeading">Zdravotnictví dnes</h1>
+      <p class="nv-tiraz-r" id="nvStat">Denní přehled · HSPA monitor</p>
     </div>
-    <h1 class="nv-titul" id="hlHeading">Zdravotnictví dnes</h1>
     <p class="nv-podtitul">O čem se ve zdravotnictví právě mluví: ministerstvo, pojišťovny, komory, Sněmovna, odborná média a podcasty</p>
     <div class="nv-lista">
-      <span id="nvDatum"></span>
-      <span id="hlStav"></span>
-      <span data-nv-ik="ven">Každý odkaz se otevře v nové záložce</span>
+      <span>Cizí texty nepřebíráme: titulek, zdroj a odkaz</span>
+      <span data-nv-ik="stitek">Každý titulek má tagy, kauzu jde sledovat v čase</span>
+      <span data-nv-ik="ven">Odkaz na cizí web se otevře v nové záložce</span>
     </div>
   </header>
 
   <nav class="nv-rubriky" aria-label="Rubriky přehledu">
     <a href="#titulni" data-nv-ik="hvezda">Titulní strana</a>
+    <a href="#kauzy" data-nv-ik="stitek">Sledované kauzy</a>
     <a href="#kdo" data-nv-ik="citat">Kdo co řekl</a>
     <a href="#snemovna" data-nv-ik="snemovna">Ze Sněmovny</a>
-    <a href="#temata" data-nv-ik="stitek">Podle témat</a>
+    <a href="#temata" data-nv-ik="noviny">Podle témat</a>
     <a href="#texty" data-nv-ik="graf">Texty s daty</a>
     <a href="#legenda" data-nv-ik="tecky">Jak číst přehled</a>
   </nav>
@@ -91,13 +92,19 @@
 
   <section class="nv-sekce" id="titulni" aria-labelledby="hlTopHeading">
     <h2 class="nv-h" id="hlTopHeading" data-nv-kresba="ostatni">Titulní strana</h2>
-    <div class="nv-titulni" id="hlTop"></div>
+    <div class="nv-titulni nv-sazba" id="hlTop"></div>
+  </section>
+
+  <section class="nv-sekce" id="kauzy" aria-labelledby="hlKauzyHeading">
+    <h2 class="nv-h" id="hlKauzyHeading" data-nv-kresba="legislativa">Sledované kauzy</h2>
+    <p class="nv-perex">Tagy, které se v titulcích za poslední dva měsíce vracejí. Sloupky ukazují počet titulků po týdnech. Tag otevře všechno, co k němu máme, jak to šlo za sebou. <a href="hlasy-tema.html">Rejstřík všech tagů</a></p>
+    <ul class="nv-kauzy" id="hlKauzy"></ul>
   </section>
 
   <section class="nv-sekce" id="kdo" aria-labelledby="hlKdoHeading">
     <h2 class="nv-h" id="hlKdoHeading" data-nv-kresba="tiskovka">Kdo co řekl</h2>
-    <p class="nv-perex">Titulky, které jmenují někoho z našeho seznamu funkcí.</p>
-    <ul class="nv-sloupce nv-sloupce-2" id="hlKdo"></ul>
+    <p class="nv-perex">Titulky za poslední měsíc (nebo delší zvolené období), které jmenují někoho z našeho seznamu funkcí. Jméno otevře všechno, co o něm v archivu máme.</p>
+    <ul class="nv-tvare" id="hlKdo"></ul>
   </section>
 
   <section class="nv-sekce" id="snemovna" aria-labelledby="hlSnemovnaHeading">
@@ -123,7 +130,7 @@
     <h2 class="nv-h" id="hlTemataHeading" data-nv-kresba="odborna-spolecnost">Podle témat</h2>
     <div class="hl-tabs" id="hlTemata" role="group" aria-label="Téma"></div>
     <ul class="nv-sloupce nv-sloupce-3" id="hlVse"></ul>
-    <div class="nv-dalsi"><button type="button" class="hl-tab hidden" id="hlDalsi">Zobrazit další</button></div>
+    <div class="nv-dalsi"><button type="button" class="hl-tab hidden" id="hlDalsi">Zobrazit další</button> <button type="button" class="hl-tab hidden" id="hlDeska" aria-pressed="false"></button></div>
     <div class="empty-state hidden" id="hlEmpty">V tomto období zatím nic nemáme.</div>
   </section>
 
@@ -133,7 +140,7 @@
       Vybrané texty lidí, kteří zdravotnictví řídí, zastupují nebo komentují. U každého uvádíme, o čem je, a indikátory, které k tématu měříme. Kde text obsahuje ověřitelné faktické tvrzení, přidáváme verdikt podle pravidel <a href="barometr.html">Ověřovny</a>.
     </p>
     <p class="nv-perex"><span id="hlasyZdroje"></span> <span class="badge" id="hlasyCount">0</span></p>
-    <div class="bar-list" id="hlasyList"></div>
+    <div class="nv-dlist" id="hlasyList"></div>
     <div class="empty-state hidden" id="hlasyEmpty">Zatím žádné texty.</div>
   </section>
 

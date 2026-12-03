@@ -444,7 +444,7 @@ schvaluje vydavatel. Právo na odpověď a opravy podle § 6 platí stejně.
 
 Stránka `hlasy.html` ukazuje titulky ze zdrojů v režimu `auto` za zvolené období (dnes a včera, týden, měsíc, dva měsíce, celý archiv). Data jsou v `data/hlasy-debaty.json`; workflow `hlasy.yml` je jednou denně doplní a otevře PR.
 
-1. **Co se ukládá.** Jen `kdy`, `titulek` (nejvýš 200 znaků), `url`, `zdroj`, `tema`, `vaha` a případně `osoby`. Jiné pole validátor odmítne. Text článků, perexy ani obrázky se nestahují a neukládají. Piktogramy témat jsou naše vlastní.
+1. **Co se ukládá.** Jen `kdy`, `titulek` (nejvýš 200 znaků), `url`, `zdroj`, `tema`, `vaha`, `tagy` (§ 8.12) a případně `osoby`. Jiné pole validátor odmítne. Text článků, perexy ani obrázky se nestahují a neukládají. Piktogramy témat jsou naše vlastní.
 2. **Archiv roste.** Nové položky se přidávají ke starým podle `url`, nic se nemaže až do stropu 6 000 položek. Strop na jeden zdroj není: do přehledu jde každý titulek, který sběrač vybral (do 3. 12. 2026 to bylo nejvýš 8 na zdroj a běh).
 3. **Téma** určuje první shoda klíčového slova v titulku (`TEMATA` ve sběrači); bez shody je téma `ostatni`.
 4. **Váha** je odhad dopadu na zdravotní politiku spočítaný jen z titulku a zdroje: +3, když titulek jmenuje osobu ze seznamu funkcí; +2 za každé slovo z okruhu zákon, novela, vyhláška, Sněmovna, vláda, ministr, rozpočet, úhrady, pojistné, reforma, dohodovací řízení, stávka (nejvýš +4); +2, když zdrojem je instituce, která rozhoduje nebo vyjednává; +1 za komentář. Rutinní úřední oznámení (výběrová řízení, volná místa, pozvánky, výroční zprávy) mají váhu 0. Bez jazykového modelu. Mezi „nejdůležitějšími“ jsou nejvýš dvě položky z jednoho zdroje.
@@ -533,3 +533,18 @@ Portréty a jejich seznam jsou v bráně PR třída C (zobrazují konkrétní os
 Budovy institucí kreslíme podle skutečnosti: předlohou je volně licencovaná fotografie (u Ministerstva zdravotnictví snímek Björna Laczaye z Wikimedia Commons, CC BY 2.0), kterou týž filtr převede na kresbu. Autora, licenci a odkaz na předlohu drží `data/hlasy-portrety.json` v poli `budovy` a stránka je uvádí v legendě. Ministr zdravotnictví, který není členem výboru, má portrét ze své poslanecké fotografie (`foto_psp: true` v `data/hlasy.json`).
 
 Sekce Ze Sněmovny ukazuje šest vystoupení jako ukázku a rejstřík bodů pořadu; všechna vystoupení k jednomu bodu jsou na podstránce `hlasy-snemovna.html?bod=<klíč>` v pořadí, jak zazněla.
+
+### 8.12 Tagy: sledování kauz a témat v čase
+
+Každý titulek v přehledu debat dostane při sběru jeden až šest tagů. Slouží k tomu, aby šlo jednu kauzu, nemoc, instituci nebo téma sledovat napříč týdny a zdroji; stránka `hlasy-tema.html?tag=<id>` ukáže všechno k jednomu tagu na časové ose a `?osoba=<id>` všechno, kde je jmenována jedna osoba.
+
+1. **Slovník.** Tagy jsou jen ze slovníku `data/hlasy-tagy.json`. Každý má `id`, `nazev`, `druh` (`kauza`, `nemoc`, `tema`, `instituce`, `forma`, `rutina`) a `vzory`. Tag mimo slovník validátor odmítne.
+2. **Přiřazení je mechanické.** Tagy určuje shoda vzoru s titulkem bez diakritiky (`src/hlasy-tagy.js`, funkce `tagyTextu`). Vzor se porovnává od začátku slova; `$` na konci znamená celé slovo; `+` mezi částmi znamená, že v titulku musí být všechny. Jazykový model se nepoužívá, takže stejný titulek dostane vždy stejné tagy a každé přiřazení jde dohledat ke vzoru.
+3. **Bez shody** dostane titulek záložní tag podle hrubého tématu (`zalozni` ve slovníku), aby žádná položka nezůstala bez tagu.
+4. **Úřední deska.** Titulek s tagem druhu `rutina` (výběrová řízení, oznámení úřadů, pozvánky) nedostane tag druhu `kauza` a jeho váha se nezvyšuje. V přehledu je schovaný za přepínačem a do titulní strany ani do sledovaných kauz se nepočítá.
+5. **Sledované kauzy** na `hlasy.html` jsou tagy druhu `kauza` s nejvíce titulky ve zvoleném období; u každého je sloupkový graf po týdnech.
+6. **Nový tag.** Přidá se záznam do `data/hlasy-tagy.json` a spustí `npm run data:hlasy-pretagovat`. Přetagování běží bez sítě nad celým archivem, takže nový tag hned platí i zpětně. Totéž udělá sběrač při každém denním běhu.
+7. **Co tag není.** Tag říká, o čem titulek je, ne co si o tom myslíme. Zařazení pod kauzu není tvrzení o osobě ani o instituci, kterou titulek jmenuje.
+8. **Záznamy a vystoupení ve Sněmovně** tagy uložené nemají; stránka je dopočítá stejnou funkcí z titulku, tématu a bodu pořadu.
+9. **Šum.** Položka z obecného zdroje (ne zdravotnického), která nemá zdravotnické klíčové slovo ani jmenovanou osobu, do přehledu nejde. Krátké zkratky se porovnávají jako celá slova, aby „VZP“ nebo „sestra“ nechytaly cizí slova.
+

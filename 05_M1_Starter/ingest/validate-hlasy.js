@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { VALID_VERDIKT } from './validate-barometr.js';
+import { bezDiakritiky, MAX_TAGU } from '../src/hlasy-tagy.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -144,11 +145,12 @@ export const VALID_TEMA = ['legislativa', 'penize', 'personal', 'leky', 'prevenc
 export const MAX_TITULEK = 200;
 
 /** Validace data/hlasy-debaty.json: jen titulek, datum, odkaz, zdroj, téma a váha. */
-export function validateDebaty(deb, hlasy) {
+export function validateDebaty(deb, hlasy, slovnikData = null) {
   const errors = [];
+  const znameTagy = slovnikData ? new Set((slovnikData.tagy ?? []).map(t => t.id)) : null;
   const zdroje = new Map((hlasy.zdroje ?? []).map(z => [z.id, z]));
   const osoby = new Map((hlasy.osoby ?? []).map(o => [o.id, o]));
-  const POLE = new Set(['kdy', 'titulek', 'url', 'zdroj', 'tema', 'vaha', 'osoby']);
+  const POLE = new Set(['kdy', 'titulek', 'url', 'zdroj', 'tema', 'vaha', 'osoby', 'tagy']);
   if (!str(deb.generated_at)) errors.push('debaty: chybí generated_at');
   if (!Array.isArray(deb.polozky)) { errors.push('debaty: polozky must be array'); return errors; }
   const seen = new Set();
@@ -166,7 +168,38 @@ export function validateDebaty(deb, hlasy) {
     if (!VALID_TEMA.includes(p?.tema)) errors.push(`${tag}: tema '${p?.tema}' není v seznamu`);
     if (!Number.isInteger(p?.vaha) || p.vaha < 0) errors.push(`${tag}: vaha musí být nezáporné celé číslo`);
     for (const id of p?.osoby ?? []) if (!osoby.get(id)?.jmeno) errors.push(`${tag}: osoba '${id}' není v seznamu s ověřeným držitelem`);
+    if (znameTagy) {
+      if (!Array.isArray(p?.tagy) || !p.tagy.length || p.tagy.length > MAX_TAGU) errors.push(`${tag}: tagy musí být pole s 1 až ${MAX_TAGU} tagy`);
+      else {
+        if (new Set(p.tagy).size !== p.tagy.length) errors.push(`${tag}: tag se opakuje`);
+        for (const id of p.tagy) if (!znameTagy.has(id)) errors.push(`${tag}: tag '${id}' není ve slovníku data/hlasy-tagy.json`);
+      }
+    }
   }
+  return errors;
+}
+
+export const VALID_DRUH_TAGU = ['kauza', 'nemoc', 'tema', 'instituce', 'forma', 'rutina'];
+
+/** Validace data/hlasy-tagy.json: jedinečná id, známý druh, vzory bez diakritiky a záložní tag pro každé téma. */
+export function validateTagy(sl) {
+  const errors = [];
+  if (!Array.isArray(sl?.tagy) || !sl.tagy.length) return ['tagy: chybí pole tagy'];
+  const ids = new Set();
+  for (const [i, t] of sl.tagy.entries()) {
+    const tag = `tagy[${i}]${t?.id ? ` (${t.id})` : ''}`;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t?.id ?? '')) errors.push(`${tag}: id musí být malými písmeny s pomlčkami`);
+    else if (ids.has(t.id)) errors.push(`${tag}: duplicitní id`);
+    ids.add(t?.id);
+    if (!str(t?.nazev)) errors.push(`${tag}: chybí nazev`);
+    if (!VALID_DRUH_TAGU.includes(t?.druh)) errors.push(`${tag}: druh '${t?.druh}' není v seznamu`);
+    if (!Array.isArray(t?.vzory)) errors.push(`${tag}: vzory musí být pole`);
+    else for (const v of t.vzory) {
+      if (!str(v) || v !== bezDiakritiky(v) || v.trim().replace(/\$$/, '').length < 2) errors.push(`${tag}: vzor '${v}' musí být malými písmeny bez diakritiky a mít aspoň dva znaky`);
+    }
+  }
+  for (const d of VALID_DRUH_TAGU) if (!str(sl.druhy?.[d])) errors.push(`tagy: druh '${d}' nemá popisek`);
+  for (const t of VALID_TEMA) if (!ids.has(sl.zalozni?.[t])) errors.push(`tagy: téma '${t}' nemá záložní tag ze slovníku`);
   return errors;
 }
 
@@ -253,7 +286,10 @@ function main() {
   const errors = validateHlasy(data, { indicatorIds, articleIds });
   const debPath = path.join(ROOT, 'data', 'hlasy-debaty.json');
   const deb = fs.existsSync(debPath) ? read('hlasy-debaty.json') : null;
-  if (deb) errors.push(...validateDebaty(deb, data));
+  const tagyPath = path.join(ROOT, 'data', 'hlasy-tagy.json');
+  const slovnik = fs.existsSync(tagyPath) ? read('hlasy-tagy.json') : null;
+  if (slovnik) errors.push(...validateTagy(slovnik));
+  if (deb) errors.push(...validateDebaty(deb, data, slovnik));
   const proPath = path.join(ROOT, 'data', 'hlasy-projevy.json');
   const pro = fs.existsSync(proPath) ? read('hlasy-projevy.json') : null;
   if (pro) errors.push(...validateProjevy(pro, data));
@@ -267,7 +303,7 @@ function main() {
     process.exit(1);
   }
   const overeno = data.zaznamy.filter(z => z.stav === 'overeno').length;
-  console.log(`validate-hlasy: OK: ${data.osoby.length} funkcí (${data.osoby.filter(o => o.jmeno).length} s ověřeným držitelem), ${data.zdroje.length} zdrojů, ${data.zaznamy.length} záznamů (${overeno} s verdiktem), ${deb ? deb.polozky.length : 0} titulků v přehledu, ${pro ? pro.projevy.length : 0} vystoupení na plénu`);
+  console.log(`validate-hlasy: OK: ${data.osoby.length} funkcí (${data.osoby.filter(o => o.jmeno).length} s ověřeným držitelem), ${data.zdroje.length} zdrojů, ${data.zaznamy.length} záznamů (${overeno} s verdiktem), ${deb ? deb.polozky.length : 0} titulků v přehledu, ${pro ? pro.projevy.length : 0} vystoupení na plénu, ${slovnik ? slovnik.tagy.length : 0} tagů ve slovníku`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
