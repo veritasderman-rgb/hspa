@@ -130,14 +130,19 @@ Takto ne: jeden řádek „Neurologie včetně dětské“.
 
 1. Za sledované období se u každého oboru a území uvádí
    a) počet poskytovatelů k 1. říjnu předchozího roku a k rozhodnému dni,
-   b) počet nově uzavřených smluv (nových poskytovatelů v oboru a území),
-   c) počet ukončených smluv,
+   b) počet poskytovatelů, kteří v oboru a území přibyli (jedinečná IČO, která tam k 1. říjnu
+      předchozího roku místo poskytování neměla),
+   c) počet poskytovatelů, kteří v oboru a území ubyli,
    d) úvazky k oběma dnům.
-2. Dva stavy vedle sebe bez vyčíslení přírůstků a úbytků nestačí: čistá změna nula může znamenat
-   pět ukončených a pět nových smluv.
-3. **Doporučení:** u ukončených smluv uvést důvod v členění ukončení činnosti poskytovatele /
-   výpověď poskytovatele / výpověď pojišťovny / převod praxe na nástupce.
-4. V prvním roce, za který pojišťovna stav k 1. říjnu předchozího roku nemá, to zpráva výslovně
+2. Přírůstek a úbytek se počítá podle sítě, ne podle smluv. Poskytovatel, který dodatkem
+   ke stávající smlouvě otevře první pracoviště v dalším území, tam přibyl; poskytovatel, který
+   tam zavře poslední pracoviště, ubyl, i když jeho smlouva trvá.
+3. Dva stavy vedle sebe bez vyčíslení přírůstků a úbytků nestačí: čistá změna nula může znamenat
+   pět poskytovatelů, kteří ubyli, a pět nových.
+4. **Doporučení:** zvlášť uvést počet nově uzavřených a ukončených smluv a u ukončených důvod
+   v členění ukončení činnosti poskytovatele / výpověď poskytovatele / výpověď pojišťovny /
+   převod praxe na nástupce.
+5. V prvním roce, za který pojišťovna stav k 1. říjnu předchozího roku nemá, to zpráva výslovně
    uvede; změny za období se uvedou z evidence smluv.
 
 ## Čl. 9 Pojištěnci
@@ -186,13 +191,15 @@ Takto ne: seznam obcí bez vazby na ORP; věta „pojišťovna síť průběžn�
 
 1. Dokument nese název „Zpráva o síti smluvních poskytovatelů podle § 52a zákona č. 48/1997 Sb.“,
    rok, rozhodný den, datum zveřejnění a číslo verze.
-2. Zpráva se zveřejňuje jako dokument ke stažení (PDF) a **zároveň** jako datové soubory
+2. Zákon formu neurčuje; žádá jen zveřejnění na internetových stránkách pojišťovny. Odstavce
+   3 až 5 jsou proto **doporučení**.
+3. Zpráva se zveřejňuje jako dokument ke stažení (PDF) a zároveň jako datové soubory
    ve strojově čitelném formátu podle přílohy 1. Interaktivní report může zprávu doplnit,
    ne nahradit: nejde archivovat ani doložit, co v něm bylo k 30. listopadu.
-3. Zpráva má trvalou adresu. Zprávy z minulých let zůstávají dostupné.
-4. Oprava po zveřejnění se provede novou verzí s datem a popisem změny; původní verze zůstane
+4. Zpráva má trvalou adresu. Zprávy z minulých let zůstávají dostupné.
+5. Oprava po zveřejnění se provede novou verzí s datem a popisem změny; původní verze zůstane
    dostupná.
-5. **Doporučení:** pojišťovna pošle datové soubory ministerstvu, které je zveřejní na jednom místě.
+6. **Doporučení:** pojišťovna pošle datové soubory ministerstvu, které je zveřejní na jednom místě.
 
 ## Čl. 13 Kontroly před zveřejněním
 
@@ -201,7 +208,7 @@ Pojišťovna před zveřejněním ověří:
 1. každý obor z nařízení vlády je ve zprávě a má všechna území své úrovně;
 2. součet území a řádku „Nezařazeno“ odpovídá republikovému údaji (u pracovišť, úvazků
    a pojištěnců přesně; u poskytovatelů se zdůvodněným rozdílem podle čl. 6 odst. 3);
-3. stav k rozhodnému dni = stav k 1. říjnu předchozího roku + nové − ukončené;
+3. počet poskytovatelů k rozhodnému dni = počet k 1. říjnu předchozího roku + přibylí − ubylí;
 4. každé území má u každého oboru stav zájmu;
 5. součet pojištěnců odpovídá počtu pojištěnců pojišťovny k rozhodnému dni;
 6. kódy území odpovídají platným číselníkům ČSÚ.
@@ -216,7 +223,7 @@ Pojišťovna před zveřejněním ověří:
 
 ## Příloha 1: Datové soubory
 
-Formát CSV, kódování UTF-8, oddělovač středník, desetinná čárka, první řádek názvy sloupců.
+Doporučený formát (zákon strojově čitelnou podobu nežádá): CSV, kódování UTF-8, oddělovač středník, desetinná čárka, první řádek názvy sloupců.
 Čtyři soubory; klíčem je kód pojišťovny, rok, kód oboru a kód území.
 
 **`sit.csv`** – síť a úvazky (čl. 6 a 7)
@@ -237,8 +244,8 @@ Formát CSV, kódování UTF-8, oddělovač středník, desetinná čárka, prvn
 | `uvazky_nlzp` | z toho nelékařští zdravotničtí pracovníci | doporučeno |
 
 **`zmeny.csv`** – změny za sledované období (čl. 8): klíč jako výše a sloupce
-`poskytovatele_predtim`, `poskytovatele_nyni`, `nove`, `ukoncene`, `uvazky_predtim`, `uvazky_nyni`,
-doporučeně `ukoncene_duvod_*`.
+`poskytovatele_predtim`, `poskytovatele_nyni`, `pribyli`, `ubyli`, `uvazky_predtim`, `uvazky_nyni`,
+doporučeně `smlouvy_nove`, `smlouvy_ukoncene`, `ukoncene_duvod_*`.
 
 **`pojistenci.csv`** – pojištěnci (čl. 9): `zp`, `rok`, `uroven`, `uzemi_kod`, `uzemi_nazev`,
 `pojistenci`, doporučeně `pojistenci_0_18`, `pojistenky_15_plus`.
