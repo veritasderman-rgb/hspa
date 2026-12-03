@@ -354,9 +354,14 @@ async function initSnemovna(hlasy) {
       + (ost.length ? `<h3 class="nv-mezititulek">Ostatní body, kde členové výboru vystoupili</h3>${ost.map(g => renderSkupinaProjevu(g, osobyById)).join('')}` : '');
   }
   const zEl = document.getElementById('hlZaznamy');
-  if (zEl) {
-    const list = (zaznamy?.zaznamy ?? []).slice(0, 12);
-    zEl.innerHTML = list.map(renderZaznamVyboru).join('') || '<li class="nv-meta">Ve videoarchivu Sněmovny zatím žádný záznam výboru nemáme.</li>';
+  const aEl = document.getElementById('hlAkce');
+  const vse = zaznamy?.zaznamy ?? [];
+  if (zEl) zEl.innerHTML = vse.filter(z => z.vybor).map(renderZaznamVyboru).join('') || '<li class="nv-meta">Ve videoarchivu Sněmovny zatím žádný záznam schůze výboru není.</li>';
+  if (aEl) {
+    const akce = vse.filter(z => !z.vybor);
+    aEl.innerHTML = akce.map(renderZaznamVyboru).join('');
+    const d = aEl.closest('details');
+    if (d) { d.classList.toggle('hidden', !akce.length); d.querySelector('summary').textContent = `Semináře a kulaté stoly ke zdravotnictví ve Sněmovně (${akce.length})`; }
   }
 }
 
