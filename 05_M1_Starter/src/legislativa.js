@@ -4,7 +4,7 @@
 // procesu a fulltextovým hledáním. Vzor: src/strategies.js.
 
 import './analytics.js';
-import { renderModuleNav, renderMastheadDate, escapeHtml, renderErrorState } from './page-shared.js';
+import { renderModuleNav, renderMastheadDate, escapeHtml, renderErrorState, isArticleVisible } from './page-shared.js';
 
 export const PHASE_LABELS = {
   pripominky: { label: 'V připomínkovém řízení', cls: 'leg-ph-pripominky' },
@@ -248,15 +248,27 @@ function formatDate(iso) {
   return `${Number(d)}. ${Number(m)}. ${y}`;
 }
 
-function renderLinks(item) {
+/**
+ * Články navázané na položku radaru, které smí čtenář vidět. Stejné pravidlo
+ * jako zbytek webu (isArticleVisible): draft, budoucí datum ani dnešní datum
+ * před 06:00 se nevykreslí. Neznámé id se přeskočí.
+ */
+export function visibleLinkedArticles(item, byId = articlesById, now = new Date()) {
+  const out = [];
+  for (const id of item?.linked_articles ?? []) {
+    const art = byId.get(id);
+    if (art && isArticleVisible(art, now)) out.push(art);
+  }
+  return out;
+}
+
+export function renderLinks(item, byId = articlesById, now = new Date()) {
   const chips = [];
   for (const id of item.linked_indicators ?? []) {
     chips.push(`<a class="chip" href="indikator-${encodeURIComponent(id)}.html">${escapeHtml(id)}</a>`);
   }
-  for (const id of item.linked_articles ?? []) {
-    const art = articlesById.get(id);
-    if (!art) continue;
-    const label = art.title?.length > 60 ? `${art.title.slice(0, 57)}…` : (art.title ?? id);
+  for (const art of visibleLinkedArticles(item, byId, now)) {
+    const label = art.title?.length > 60 ? `${art.title.slice(0, 57)}…` : (art.title ?? art.id);
     chips.push(`<a class="chip chip-strategy" href="${escapeHtml(art.slug)}">${escapeHtml(label)}</a>`);
   }
   return chips.length ? `<div class="chip-row leg-links">${chips.join('')}</div>` : '';
