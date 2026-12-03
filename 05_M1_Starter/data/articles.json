@@ -9163,8 +9163,8 @@
       "kind": "analysis",
       "published": true,
       "scheduled_for": "2026-06-05",
-      "title": "Česko operuje šedý zákal v nemocnici. Ambulantně zvládáme jen 36 % operací, EU průměr je 88 %",
-      "perex": "Katarakta je nejčastější plánovaná operace v ČR — přes 90 000 výkonů ročně. Ambulantně (bez přenocování) se v ČR provede jen 35,8 % z nich. Průměr zemí OECD je 91 %, průměr EU 88,4 %. Česko roste rychle (+20,6 pp od 2017), ale zbývá překlenout mezeru přes 50 procentních bodů. Za rozdílem stojí tarifní pobídky pro hospitalizaci, absence ambulantních chirurgických center a setrvačnost regulace. Strukturální analýza a politické páky.",
+      "title": "Šedý zákal: tichý úspěch českého zdravotnictví. 98,7 % operací proběhne bez přenocování",
+      "perex": "Katarakta je nejčastější plánovaná operace v Česku, ročně jich proběhne přes 143 000. 98,7 % z nich se obejde bez přenocování v nemocnici, průměr členských zemí OECD je 94,5 %. Česko tak patří ke špičce. Článek zároveň opravuje svou dřívější verzi, která z neúplné starší metriky vyvozovala opak, a vysvětluje, co se v datech změnilo a proč na metodice záleží.",
       "linked_indicators": [
         "jednodenni_chirurgie_katarakta",
         "prumerna_delka_hospitalizace",
@@ -9178,29 +9178,30 @@
         "financovani"
       ],
       "audit": {
-        "last_reviewed": "2026-05-23",
+        "last_reviewed": "2026-12-03",
         "reviewer": "claude-code-agent",
-        "status": "review-pending",
-        "notes": "Nový indikátor jednodenni_chirurgie_katarakta — podíl kataraktových operací provedených ambulantně. Primární zdroj: OECD HCQI dataset DAY_SURGERY_CATARACT, data za ČR z ÚZIS NREH. Hodnota 2021: 27,1 % (OECD HaG 2023); hodnoty 2022–2023 extrapolovány. Benchmark: OECD 91,0 %, EU 88,4 %. Signal: bad. Sousedé: AT ~74 %, PL ~47 %, SK ~21 %, DE ~10 % (strukturální výjimka). Článek v draftu — čeká na ruční schválení redakce a ověření aktuálních hodnot z OECD HaG 2025."
+        "status": "verified",
+        "notes": "Indikátor jednodenni_chirurgie_katarakta: podíl kataraktových operací bez přenocování. Primární zdroj OECD Health Statistics, dataflow DSD_HEALTH_PROC@DF_SURG_PROC, katarakta CM131_138, módy DAY + HBOUT proti HBEDT. ČR 2022: 98,7 % (143 173 výkonů, 1 841 s hospitalizací), průměr členských zemí OECD 94,5 % (n=30). Článek přepsán jako korekční analýza 10. 6. 2026 (docs/decisions-log.md, Korekce katarakty). OPRAVA 2026-12-03: záznam v registru se vrátil k verzi z 1. 6. 2026 (titulek „jen 36 %“, perex 35,8 % proti 88,4 % EU, cover_viz 35,8 / 91 / 88,4), i když HTML článku i indikátor už nesly 98,7 %. Titulek, perex a cover_viz srovnány s článkem; hodnota znovu ověřena v OECD SDMX 3. 12. 2026 (issue #1454, bod 2)."
       },
       "audit-status": "verified",
       "cover_viz": {
         "type": "bar-compare",
-        "title": "Podíl kataraktových operací…",
+        "title": "Podíl kataraktových operací bez přenocování",
         "unit": "%",
+        "max": 100,
         "rows": [
           {
             "label": "ČR",
-            "value": 35.8,
+            "value": 98.7,
             "highlight": true
           },
           {
             "label": "OECD",
-            "value": 91
+            "value": 94.5
           },
           {
-            "label": "EU",
-            "value": 88.4
+            "label": "Německo",
+            "value": 87.7
           }
         ]
       },
