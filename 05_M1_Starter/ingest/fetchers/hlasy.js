@@ -1,0 +1,296 @@
+// Sběrač „Hlasy ze zdravotnictví“.
+//
+// Přečte data/hlasy.json → zdroje[] s režimem „auto“, u každého nejdřív ověří
+// robots.txt a potom stáhne RSS/Atom kanál. Z kanálu bere JEN metadata položek
+// (titulek, odkaz, datum, autor) a hledá v nich osoby ze seznamu osoby[].
+// Text článků nestahuje a nic nepublikuje: výstupem je seznam KANDIDÁTŮ, ze
+// kterého záznam do data/hlasy.json připraví redakce (PR třídy C).
+//
+// Pravidla přístupu:
+//   - User-Agent ZdraveCesko-HSPA/1.0, jeden požadavek za 3 sekundy.
+//   - Zdroj, jehož robots.txt zakazuje cestu kanálu pro „*“, pro nás, nebo
+//     obsahuje výhradu vůči AI robotům (User-agent: AI, GPTBot, ClaudeBot…
+//     s Disallow: /), se NEČTE. Takový zdroj patří do režimu „rucni“.
+//   - Zdroj v režimu „rucni“ (LinkedIn, weby s výhradou) se nečte nikdy.
+//
+// Spuštění: node ingest/fetchers/hlasy.js [--days 14] [--out soubor.json] [--markdown soubor.md]
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..', '..');
+
+export const USER_AGENT = 'ZdraveCesko-HSPA/1.0';
+export const DELAY_MS = 3000;
+
+// Skupiny robots.txt, kterými weby vyhrazují obsah proti strojovému zpracování AI.
+export const AI_AGENT_TOKENS = [
+  'ai', 'gptbot', 'chatgpt-user', 'oai-searchbot', 'claudebot', 'claude-web', 'anthropic-ai',
+  'ccbot', 'google-extended', 'perplexitybot', 'bytespider', 'applebot-extended', 'meta-externalagent',
+];
+
+const OUR_TOKEN = 'zdravecesko-hspa';
+
+/** Rozloží robots.txt na skupiny { agents: [...], rules: [{type, path}] }. */
+export function parseRobots(txt) {
+  const groups = [];
+  let cur = null;
+  let lastWasAgent = false;
+  for (const raw of String(txt ?? '').split(/\r?\n/)) {
+    const line = raw.replace(/#.*$/, '').trim();
+    if (!line) continue;
+    const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
+    if (!m) continue;
+    const key = m[1].toLowerCase();
+    const val = m[2].trim();
+    if (key === 'user-agent') {
+      if (!cur || !lastWasAgent) { cur = { agents: [], rules: [] }; groups.push(cur); }
+      cur.agents.push(val.toLowerCase());
+      lastWasAgent = true;
+    } else if (key === 'allow' || key === 'disallow') {
+      if (cur) cur.rules.push({ type: key, path: val });
+      lastWasAgent = false;
+    } else {
+      lastWasAgent = false;
+    }
+  }
+  return groups;
+}
+
+function ruleMatches(rulePath, urlPath) {
+  if (rulePath === '') return false;
+  const anchored = rulePath.endsWith('$');
+  const body = anchored ? rulePath.slice(0, -1) : rulePath;
+  const re = new RegExp('^' + body.split('*').map(s => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + (anchored ? '$' : ''));
+  return re.test(urlPath);
+}
+
+/** Smí skupina pravidel cestu? Nejdelší shoda vyhrává, při shodě délky Allow. */
+function groupAllows(group, urlPath) {
+  let best = null;
+  for (const r of group.rules) {
+    if (!ruleMatches(r.path, urlPath)) continue;
+    if (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.type === 'allow')) best = r;
+  }
+  return !best || best.type === 'allow';
+}
+
+/**
+ * Rozhodne, zda smíme cestu strojově číst.
+ * @returns {{allowed: boolean, reason: string}}
+ */
+export function robotsAllows(robotsTxt, urlPath) {
+  const groups = parseRobots(robotsTxt);
+  const forAgent = token => groups.filter(g => g.agents.includes(token));
+
+  for (const token of AI_AGENT_TOKENS) {
+    for (const g of forAgent(token)) {
+      if (!groupAllows(g, urlPath)) return { allowed: false, reason: `robots.txt vyhrazuje obsah proti AI (User-agent: ${token})` };
+    }
+  }
+  const own = forAgent(OUR_TOKEN);
+  const general = own.length ? own : forAgent('*');
+  for (const g of general) {
+    if (!groupAllows(g, urlPath)) return { allowed: false, reason: 'robots.txt cestu zakazuje' };
+  }
+  return { allowed: true, reason: 'robots.txt čtení dovoluje' };
+}
+
+function decodeEntities(s) {
+  return String(s ?? '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function tag(block, name) {
+  const m = block.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, 'i'));
+  return m ? decodeEntities(m[1]) : '';
+}
+
+function toIsoDate(s) {
+  const d = new Date(s);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
+}
+
+/** Vrátí položky RSS 2.0 nebo Atom kanálu: { titulek, url, kdy, autor }. */
+export function parseFeed(xml) {
+  const src = String(xml ?? '');
+  const items = [];
+  for (const m of src.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)) {
+    const b = m[0];
+    items.push({
+      titulek: tag(b, 'title'),
+      url: tag(b, 'link') || tag(b, 'guid'),
+      kdy: toIsoDate(tag(b, 'pubDate') || tag(b, 'dc:date')),
+      autor: tag(b, 'dc:creator') || tag(b, 'author'),
+    });
+  }
+  for (const m of src.matchAll(/<entry[\s>][\s\S]*?<\/entry>/gi)) {
+    const b = m[0];
+    const href = b.match(/<link[^>]*href="([^"]+)"[^>]*\/?>/i);
+    items.push({
+      titulek: tag(b, 'title'),
+      url: href ? decodeEntities(href[1]) : '',
+      kdy: toIsoDate(tag(b, 'published') || tag(b, 'updated')),
+      autor: tag(b.match(/<author[\s>][\s\S]*?<\/author>/i)?.[0] ?? '', 'name'),
+    });
+  }
+  return items.filter(i => i.titulek && /^https?:\/\//.test(i.url));
+}
+
+function fold(s) {
+  return String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+/**
+ * Najde osoby ze seznamu, které položka zmiňuje. U zdroje s pevně danými
+ * osobami (zdroj.osoby) se položka přiřadí jim; jinak se hledá příjmení
+ * v autorovi a titulku (bez diakritiky, na hranici slova).
+ */
+export function matchOsoby(item, osoby, zdroj = {}) {
+  if (Array.isArray(zdroj.osoby) && zdroj.osoby.length) return [...zdroj.osoby];
+  const strip = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const autor = fold(item.autor);
+  const titulek = strip(item.titulek);
+  const out = [];
+  for (const o of osoby) {
+    if (!o?.jmeno) continue;
+    // Autor kanálu: jen celé jméno. Příjmení samo nestačí — „Vojtěch“ je i křestní jméno.
+    if (autor && autor.includes(fold(o.jmeno))) { out.push(o.id); continue; }
+    const casti = strip(o.jmeno).trim().split(/\s+/);
+    const prijmeni = casti.pop();
+    if (prijmeni.length < 4) continue;
+    // Skloňování: kmen bez koncové samohlásky + až tři znaky koncovky.
+    // Pohyblivé e: Kubek → Kubkovi, Engel → Englem.
+    const kmen = prijmeni.replace(/[aeiouy]$/, '').replace(/e([kcl])$/, 'e?$1');
+    const re = new RegExp(`(^|[^A-Za-z])(${kmen}[a-z]{0,3})(?![A-Za-z])(\\s+[A-Z][a-z]+)?`, 'g');
+    for (const m of titulek.matchAll(re)) {
+      // Za příjmením jde další jméno s velkým písmenem („Vojtěch Dyk“) → je to křestní jméno někoho jiného.
+      if (m[3] && m[2].toLowerCase() === prijmeni.toLowerCase()) continue;
+      out.push(o.id);
+      break;
+    }
+  }
+  return out;
+}
+
+// Zdravotnická témata pro filtr obecných médií (bez diakritiky, začátek slova).
+export const KLICOVA_SLOVA = [
+  'zdravotni', 'zdravi', 'nemocnic', 'lekar', 'pacient', 'pojistov', 'ordinac', 'lecb', 'leciv', 'leku', 'leky',
+  'ockovan', 'vakcin', 'screening', 'prevenc', 'sestr', 'zachrank', 'hygien', 'epidemi', 'onkolog', 'rakovin',
+  'dusevni', 'psychiatr', 'dlouhodob', 'pecovatel', 'uhradov', 'vzp', 'uzis', 'sukl', 'erecept', 'ezdravi',
+];
+
+/** Týká se titulek zdravotnictví? */
+export function jeZdravotnicke(titulek) {
+  const t = fold(titulek);
+  return KLICOVA_SLOVA.some(k => new RegExp(`(^|[^a-z])${k}`).test(t));
+}
+
+/**
+ * Vybere kandidáty: položky zdroje za posledních `days` dní, které ještě nejsou
+ * v záznamech. Zdroj zaměřený na zdravotnictví dává všechny položky; obecné
+ * médium jen ty, které zmiňují osobu ze seznamu nebo mají zdravotnický titulek.
+ */
+export function selectKandidati(items, { zdroj, osoby, knownUrls, days, today }) {
+  const since = new Date(new Date(`${today}T00:00:00Z`).getTime() - days * 86400000).toISOString().slice(0, 10);
+  const out = [];
+  for (const it of items) {
+    if (!it.kdy || it.kdy < since || it.kdy > today) continue;
+    if (knownUrls.has(it.url)) continue;
+    const ids = matchOsoby(it, osoby, zdroj);
+    if (!ids.length && zdroj.zamereni !== 'zdravotnictvi' && !jeZdravotnicke(it.titulek)) continue;
+    out.push({ zdroj: zdroj.id, osoby: ids, autor: it.autor || null, kdy: it.kdy, titulek: it.titulek, url: it.url });
+  }
+  return out;
+}
+
+export const MAX_MARKDOWN = 200;
+
+export function toMarkdown(result) {
+  const lines = [`Sběr ${result.generated_at.slice(0, 10)}, okno ${result.days} dní, ${result.kandidati.length} kandidátů. Jsou to titulky a odkazy; záznam z nich připraví redakce.`, ''];
+  if (!result.kandidati.length) lines.push('Žádný nový kandidát.');
+  // Nahoře texty lidí ze seznamu, potom ostatní podle data.
+  const sorted = [...result.kandidati].sort((a, b) => (b.osoby.length > 0) - (a.osoby.length > 0) || b.kdy.localeCompare(a.kdy));
+  for (const k of sorted.slice(0, MAX_MARKDOWN)) {
+    const kdo = k.osoby.length ? `**${k.osoby.join(', ')}**` : (k.autor ? k.autor.replace(/[[\]*_`]/g, '') : 'autor neuveden');
+    lines.push(`- ${k.kdy} · ${kdo} · [${k.titulek.replace(/[[\]]/g, '')}](${k.url}) · \`${k.zdroj}\``);
+  }
+  if (sorted.length > MAX_MARKDOWN) lines.push('', `… a dalších ${sorted.length - MAX_MARKDOWN} (celý seznam je v artefaktu běhu).`);
+  const skipped = result.zdroje.filter(z => z.stav === 'zakazano' || z.stav === 'chyba');
+  if (skipped.length) {
+    lines.push('', 'Zdroje, které se nepodařilo přečíst:');
+    for (const z of skipped) lines.push(`- \`${z.id}\`: ${z.duvod}`);
+  }
+  return lines.join('\n') + '\n';
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function get(url, fetchImpl) {
+  const res = await fetchImpl(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/rss+xml, application/atom+xml, text/xml, text/plain, */*' }, redirect: 'follow' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
+/**
+ * Projde zdroje v režimu „auto“ a vrátí kandidáty.
+ * @param {object} data — obsah data/hlasy.json
+ */
+export async function fetchHlasy(data, { days = 14, today = new Date().toISOString().slice(0, 10), fetchImpl = fetch, delayMs = DELAY_MS } = {}) {
+  const osoby = Array.isArray(data.osoby) ? data.osoby : [];
+  const knownUrls = new Set((data.zaznamy ?? []).map(z => z?.kde?.url).filter(Boolean));
+  const result = { generated_at: new Date().toISOString(), days, zdroje: [], kandidati: [] };
+  const robotsCache = new Map();
+  let first = true;
+
+  for (const zdroj of data.zdroje ?? []) {
+    if (zdroj.rezim !== 'auto') { result.zdroje.push({ id: zdroj.id, stav: 'rucni', duvod: 'režim ruční, automat zdroj nečte' }); continue; }
+    try {
+      const u = new URL(zdroj.url);
+      if (!robotsCache.has(u.origin)) {
+        if (!first) await sleep(delayMs);
+        first = false;
+        robotsCache.set(u.origin, await get(`${u.origin}/robots.txt`, fetchImpl).catch(() => ''));
+      }
+      const verdict = robotsAllows(robotsCache.get(u.origin), u.pathname + u.search);
+      if (!verdict.allowed) { result.zdroje.push({ id: zdroj.id, stav: 'zakazano', duvod: verdict.reason }); continue; }
+      await sleep(delayMs);
+      const items = parseFeed(await get(zdroj.url, fetchImpl));
+      const kandidati = selectKandidati(items, { zdroj, osoby, knownUrls, days, today });
+      result.kandidati.push(...kandidati);
+      result.zdroje.push({ id: zdroj.id, stav: 'precteno', duvod: `${items.length} položek, ${kandidati.length} kandidátů` });
+    } catch (err) {
+      result.zdroje.push({ id: zdroj.id, stav: 'chyba', duvod: String(err.message ?? err) });
+    }
+  }
+  result.kandidati.sort((a, b) => b.kdy.localeCompare(a.kdy) || a.url.localeCompare(b.url));
+  return result;
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const opt = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
+  const days = Number(opt('--days') ?? 14);
+  if (!Number.isInteger(days) || days < 1 || days > 90) { console.error('--days musí být celé číslo 1–90'); process.exit(2); }
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy.json'), 'utf8'));
+  const result = await fetchHlasy(data, { days });
+  const out = opt('--out');
+  if (out) fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
+  const md = opt('--markdown');
+  if (md) fs.writeFileSync(md, toMarkdown(result));
+  for (const z of result.zdroje) console.log(`${z.id}: ${z.stav} (${z.duvod})`);
+  console.log(`Kandidátů: ${result.kandidati.length}`);
+  if (!out && !md) console.log(toMarkdown(result));
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(err => { console.error(err); process.exit(1); });
+}

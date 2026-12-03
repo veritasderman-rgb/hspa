@@ -1,0 +1,1284 @@
+{
+  "version": "0.1.0",
+  "generated_at": "2026-12-03T15:00:00Z",
+  "meta": {
+    "nazev": "Hlasy ze zdravotnictví",
+    "popis": "Veřejné texty lidí, kteří zdravotnictví řídí, zastupují nebo komentují, s odkazem na originál a daty k tématu. Metodika: docs/metodika-barometr.md § 8.",
+    "kontakt": "josef@josefpavlovic.cz",
+    "changelog": [
+      {
+        "datum": "2026-12-03",
+        "polozka": "meta",
+        "zmena": "Založen dataset: 22 funkcí (17 s držitelem ověřeným na stránce instituce 3. 12. 2026), registr 74 zdrojů (45 kanálů pro automat, 29 ručních) a tři první záznamy ve stavu „tema“.",
+        "duvod": "Zadání vydavatele z 3. 12. 2026 (issue #1460)."
+      }
+    ]
+  },
+  "osoby": [
+    {
+      "id": "ministr-zdravotnictvi",
+      "jmeno": "Adam Vojtěch",
+      "funkce": "ministr zdravotnictví ČR",
+      "instituce": "Ministerstvo zdravotnictví ČR",
+      "kategorie": "stat",
+      "funkce_doklad": {
+        "url": "https://mzd.gov.cz/kontakty/",
+        "citace": "Ministr zdravotnictví Mgr. et Mgr. Adam Vojtěch, MHA",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "reditel-vzp",
+      "jmeno": "Ivan Duškov",
+      "funkce": "ředitel Všeobecné zdravotní pojišťovny ČR",
+      "instituce": "Všeobecná zdravotní pojišťovna ČR",
+      "kategorie": "pojistovna",
+      "funkce_doklad": {
+        "url": "https://www.vzp.cz/o-nas/kdo-jsme/top-management",
+        "citace": "PhDr. Ivan Duškov, MSc. ředitel VZP ČR",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "prezident-szp",
+      "jmeno": "Martin Balada",
+      "funkce": "prezident Svazu zdravotních pojišťoven ČR",
+      "instituce": "Svaz zdravotních pojišťoven ČR",
+      "kategorie": "pojistovna",
+      "funkce_doklad": {
+        "url": "https://szpcr.cz/o-svazu/organizacni-struktura/",
+        "citace": "Prezident Svazu Mgr. Martin Balada, LL.M.",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "prezident-clk",
+      "jmeno": "Milan Kubek",
+      "funkce": "prezident České lékařské komory",
+      "instituce": "Česká lékařská komora",
+      "kategorie": "komora",
+      "funkce_doklad": {
+        "url": "https://www.lkcr.cz/prezident-clk",
+        "citace": "Prezident ČLK MUDr. Milan Kubek Funkce: Prezident",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "prezident-csk",
+      "jmeno": null,
+      "funkce": "prezident České stomatologické komory",
+      "instituce": "Česká stomatologická komora",
+      "kategorie": "komora",
+      "poznamka": "Funkce je podle webu ČSK po rezignaci Romana Šmuclera (14. 11. 2026) neobsazena; kdo komoru nyní vede, se nepodařilo zjistit. Web je JS aplikace: citace je perex tiskové zprávy „Tisková zpráva - Rezignace prezidenta České stomatologické komory“ ve vložených datech úvodní stránky www.dent.cz (položka z 11/2026); stránka /o-nas/predstavenstvo se plní z API is-api.dent.cz, které bez tokenu vrací 401. Viceprezidentem byl podle webu pro období 2025–2029 jediným kandidátem MUDr. Robert Houba, Ph.D. (výsledek volby neověřen)."
+    },
+    {
+      "id": "prezident-clnk",
+      "jmeno": "Aleš Krebs",
+      "funkce": "prezident České lékárnické komory",
+      "instituce": "Česká lékárnická komora",
+      "kategorie": "komora",
+      "funkce_doklad": {
+        "url": "https://lekarnici.cz/kontakty/predstavenstvo-clnk/",
+        "citace": "Krebs Aleš Mgr. Ph.D. Prezident",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "predseda-spl",
+      "jmeno": "Petr Šonka",
+      "funkce": "předseda Sdružení praktických lékařů ČR",
+      "instituce": "Sdružení praktických lékařů ČR",
+      "kategorie": "poskytovatele",
+      "funkce_doklad": {
+        "url": "https://splcr.cz/o-nas/organy/",
+        "citace": "Předsednictvo Petr Šonka – předseda",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "predseda-sas",
+      "jmeno": "Zorjan Jojko",
+      "funkce": "předseda Sdružení ambulantních specialistů ČR",
+      "instituce": "Sdružení ambulantních specialistů ČR",
+      "kategorie": "poskytovatele",
+      "funkce_doklad": {
+        "url": "https://www.sasp.cz/organy-a-komise-sas-c",
+        "citace": "Orgány SAS ČR zvolené Sjezdem SAS ČR 7.11. 2025: A) Předsednictvo: Čestný předseda: MUDr. Pavel Tautermann, Předseda: MUDr. Zorjan Jojko,",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "predseda-svl",
+      "jmeno": "Ludmila Bezdíčková",
+      "funkce": "předseda Společnosti všeobecného lékařství ČLS JEP",
+      "instituce": "Společnost všeobecného lékařství ČLS JEP",
+      "kategorie": "odborna_spolecnost",
+      "funkce_doklad": {
+        "url": "https://www.svl.cz/kontakty",
+        "citace": "Členové výboru SVL (volební období 09.11.2026 - 08.11.2030) Předsedkyně MUDr. Ludmila Bezdíčková",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "predseda-cls-jep",
+      "jmeno": "Štěpán Svačina",
+      "funkce": "předseda České lékařské společnosti J. E. Purkyně",
+      "instituce": "Česká lékařská společnost J. E. Purkyně",
+      "kategorie": "odborna_spolecnost",
+      "funkce_doklad": {
+        "url": "https://www.cls.cz/o-nas",
+        "citace": "Předsednictvo Všichni členové Předseda prof. MUDr. Štěpán Svačina, DrSc., MBA",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "reditel-uzis",
+      "jmeno": "Ladislav Dušek",
+      "funkce": "ředitel Ústavu zdravotnických informací a statistiky ČR",
+      "instituce": "Ústav zdravotnických informací a statistiky ČR",
+      "kategorie": "stat",
+      "funkce_doklad": {
+        "url": "https://www.uzis.cz/index.php?pg=o-nas--vedeni",
+        "citace": "Ředitel a vedení ústavu prof. RNDr. Ladislav Dušek, Ph.D., dr. h. c. ředitel",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "reditel-sukl",
+      "jmeno": "Tomáš Boráň",
+      "funkce": "ředitel Státního ústavu pro kontrolu léčiv",
+      "instituce": "Státní ústav pro kontrolu léčiv",
+      "kategorie": "stat",
+      "funkce_doklad": {
+        "url": "https://sukl.gov.cz/o-nas/zakladni-informace/protikorupcni-strategie-ustavu/povinne-zverejnovane-zivotopisy/",
+        "citace": "Ředitel (Ř) ředitel Ústavu MUDr. Tomáš Boráň",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "hlavni-hygienik",
+      "jmeno": null,
+      "funkce": "hlavní hygienik ČR",
+      "instituce": "Ministerstvo zdravotnictví ČR",
+      "kategorie": "stat",
+      "poznamka": "Jméno u funkce se na webu MZ nepodařilo najít. Organizační schéma MZ k 30. 11. 2026 (PDF Organizacni-schema-MZD_web_2026_11_30.pdf) uvádí u ostatních sekcí jména, u hlavního hygienika jméno chybí – funkce je zřejmě neobsazena. V tiskových zprávách MZ od září do 25. 11. 2026 vystupuje „Matyáš Fošum, ředitel odboru ochrany veřejného zdraví Ministerstva zdravotnictví a zástupce hlavního hygienika ČR“."
+    },
+    {
+      "id": "predseda-oszsp",
+      "jmeno": "Jana Hnyková",
+      "funkce": "předsedkyně Odborového svazu zdravotnictví a sociální péče ČR",
+      "instituce": "Odborový svaz zdravotnictví a sociální péče ČR",
+      "kategorie": "odbory",
+      "funkce_doklad": {
+        "url": "https://www.zdravotnickeodbory.cz/nasi-lide/vedeni-odboroveho-svazu/",
+        "citace": "Mgr. Jana Hnyková předsedkyně odborového svazu, garantka sekce nezdravotnických pracovníků OS",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "predseda-lok",
+      "jmeno": "Martin Engel",
+      "funkce": "předseda Lékařského odborového klubu – Svazu českých lékařů",
+      "instituce": "Lékařský odborový klub – Svaz českých lékařů",
+      "kategorie": "odbory",
+      "funkce_doklad": {
+        "url": "https://lok-scl.cz/o-nas/predsednictvo.php",
+        "citace": "Předseda: MUDr. Martin Engel",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "prezident-cas",
+      "jmeno": "Martina Šochmanová",
+      "funkce": "prezidentka České asociace sester",
+      "instituce": "Česká asociace sester",
+      "kategorie": "komora",
+      "funkce_doklad": {
+        "url": "https://www.cnna.cz/prezidium/zivotopisy/",
+        "citace": "PhDr. Martina Šochmanová, MBA prezidentka ČAS",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "predseda-acmn",
+      "jmeno": null,
+      "funkce": "předseda Asociace českých a moravských nemocnic",
+      "instituce": "Asociace českých a moravských nemocnic",
+      "kategorie": "poskytovatele",
+      "poznamka": "Neověřováno – robots.txt www.acmn.cz zakazuje automatický přístup k celému webu, stránky vedení jsem proto nestahoval."
+    },
+    {
+      "id": "predseda-ancr",
+      "jmeno": null,
+      "funkce": "předseda Asociace nemocnic ČR",
+      "instituce": "Asociace nemocnic ČR",
+      "kategorie": "poskytovatele",
+      "poznamka": "Neověřeno – doména asociacenemocnic.cz (i s www) není z této session dostupná (proxy: CONNECT 502, WebFetch: host nelze přeložit; je třeba ji povolit v síťovém nastavení prostředí). robots.txt se nepodařilo stáhnout."
+    },
+    {
+      "id": "predseda-vyboru-pro-zdravotnictvi-psp",
+      "jmeno": "Jiří Mašek",
+      "funkce": "předseda Výboru pro zdravotnictví Poslanecké sněmovny",
+      "instituce": "Poslanecká sněmovna Parlamentu ČR",
+      "kategorie": "stat",
+      "funkce_doklad": {
+        "url": "https://www.psp.cz/sqw/detail.sqw?id=6534",
+        "citace": "Výbor pro zdravotnictví, předseda od 14. 11. 2025",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "predseda-napo",
+      "jmeno": null,
+      "funkce": "předseda Národní asociace pacientských organizací",
+      "instituce": "Národní asociace pacientských organizací",
+      "kategorie": "pacienti",
+      "poznamka": "Neověřeno – napo.cz (i s www) není dostupné: curl končí resetem spojení, WebFetch dostává HTTP 503 (včetně robots.txt)."
+    },
+    {
+      "id": "reditel-aifp",
+      "jmeno": "David Kolář",
+      "funkce": "výkonný ředitel Asociace inovativního farmaceutického průmyslu",
+      "instituce": "Asociace inovativního farmaceutického průmyslu",
+      "kategorie": "prumysl",
+      "funkce_doklad": {
+        "url": "https://aifp.cz/cs/tym-aifp/",
+        "citace": "Mgr. David Kolář, MHA Výkonný ředitel",
+        "overeno": "2026-12-03"
+      }
+    },
+    {
+      "id": "martin-caban",
+      "jmeno": "Martin Čaban",
+      "funkce": "komentátor, autor newsletteru Vizita",
+      "instituce": "Seznam Zprávy",
+      "kategorie": "media",
+      "funkce_doklad": {
+        "url": "https://www.seznamzpravy.cz/tag/newsletter-vizita-62632",
+        "citace": "Vizita je newsletter Martina Čabana plný postřehů o českém zdravotnictví a jeho přesazích do politiky.",
+        "overeno": "2026-12-03"
+      }
+    }
+  ],
+  "zdroje": [
+    {
+      "id": "zdravotnicky-denik",
+      "nazev": "Zdravotnický deník",
+      "url": "https://www.zdravotnickydenik.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "zdrave-zpravy",
+      "nazev": "Zdravé zprávy",
+      "url": "https://www.zdravezpravy.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 20 položek."
+      }
+    },
+    {
+      "id": "mednews",
+      "nazev": "MedNews.cz",
+      "url": "https://www.mednews.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "zdravotnictvi-medicina",
+      "nazev": "Zdravotnictví a medicína",
+      "url": "https://www.zdravotnictvi-medicina.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "vitalia",
+      "nazev": "Vitalia.cz",
+      "url": "https://www.vitalia.cz/rss/clanky/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "kancelar-zp",
+      "nazev": "Kancelář zdravotního pojištění",
+      "url": "https://www.kancelarzp.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "zdravotnicke-pravo-info",
+      "nazev": "Zdravotnické právo a bioetika",
+      "url": "https://www.zdravotnickepravo.info/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 5 položek."
+      }
+    },
+    {
+      "id": "mz",
+      "nazev": "Ministerstvo zdravotnictví",
+      "url": "https://mzd.gov.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "szu",
+      "nazev": "Státní zdravotní ústav",
+      "url": "https://szu.gov.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "sukl",
+      "nazev": "Státní ústav pro kontrolu léčiv",
+      "url": "https://www.sukl.gov.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "vzp",
+      "nazev": "Všeobecná zdravotní pojišťovna",
+      "url": "https://www.vzp.cz/rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "zpmv",
+      "nazev": "Zdravotní pojišťovna ministerstva vnitra",
+      "url": "https://www.zpmvcr.cz/rss.xml",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "zp-skoda",
+      "nazev": "Zaměstnanecká pojišťovna Škoda",
+      "url": "https://www.zpskoda.cz/rss.xml",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "szp",
+      "nazev": "Svaz zdravotních pojišťoven ČR",
+      "url": "https://www.szpcr.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "clk",
+      "nazev": "Česká lékařská komora",
+      "url": "https://www.lkcr.cz/rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 1093 položek."
+      }
+    },
+    {
+      "id": "clnk",
+      "nazev": "Česká lékárnická komora",
+      "url": "https://www.lekarnici.cz/rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "spl",
+      "nazev": "Sdružení praktických lékařů ČR",
+      "url": "https://www.splcr.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "cds",
+      "nazev": "Česká diabetologická společnost ČLS JEP",
+      "url": "https://www.diab.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "urgmed",
+      "nazev": "Společnost urgentní medicíny a medicíny katastrof",
+      "url": "https://www.urgmed.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "csim",
+      "nazev": "Česká společnost intenzivní medicíny",
+      "url": "https://www.csim.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "hlas-pacientu",
+      "nazev": "Hlas onkologických pacientů",
+      "url": "https://www.hlaspacientu.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "amelie",
+      "nazev": "Amelie",
+      "url": "https://www.amelie-zs.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "liga-proti-rakovine",
+      "nazev": "Liga proti rakovině Praha",
+      "url": "https://www.lpr.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "hygpraha",
+      "nazev": "Hygienická stanice hlavního města Prahy",
+      "url": "https://www.hygpraha.cz/rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "ecdc",
+      "nazev": "ECDC — odborné publikace",
+      "url": "https://www.ecdc.europa.eu/en/taxonomy/term/1244/feed",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "lf1-uk",
+      "nazev": "1. lékařská fakulta UK",
+      "url": "https://www.lf1.cuni.cz/rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 30 položek."
+      }
+    },
+    {
+      "id": "nrr",
+      "nazev": "Národní rozpočtová rada",
+      "url": "https://www.rozpoctovarada.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "ct24",
+      "nazev": "ČT24",
+      "url": "https://ct24.ceskatelevize.cz/rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 30 položek."
+      }
+    },
+    {
+      "id": "respekt",
+      "nazev": "Respekt",
+      "url": "https://www.respekt.cz/api/rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 2000 položek."
+      }
+    },
+    {
+      "id": "hlidaci-pes",
+      "nazev": "HlídacíPes.org",
+      "url": "https://hlidacipes.org/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "forum24",
+      "nazev": "FORUM 24",
+      "url": "https://www.forum24.cz/feed",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 20 položek."
+      }
+    },
+    {
+      "id": "info-cz",
+      "nazev": "INFO.CZ",
+      "url": "https://www.info.cz/rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 50 položek."
+      }
+    },
+    {
+      "id": "denik-referendum",
+      "nazev": "Deník referendum",
+      "url": "https://denikreferendum.cz/rss.xml",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "a2larm",
+      "nazev": "Deník Alarm",
+      "url": "https://a2larm.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 20 položek."
+      }
+    },
+    {
+      "id": "investigace",
+      "nazev": "investigace.cz",
+      "url": "https://www.investigace.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 50 položek."
+      }
+    },
+    {
+      "id": "neovlivni",
+      "nazev": "Neovlivní.cz",
+      "url": "https://neovlivni.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 5 položek."
+      }
+    },
+    {
+      "id": "ekonomicky-denik",
+      "nazev": "Ekonomický deník",
+      "url": "https://www.ekonomickydenik.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 30 položek."
+      }
+    },
+    {
+      "id": "ceska-justice",
+      "nazev": "Česká justice",
+      "url": "https://www.ceska-justice.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "mesec",
+      "nazev": "Měšec.cz",
+      "url": "https://www.mesec.cz/rss/clanky/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "lupa",
+      "nazev": "Lupa.cz",
+      "url": "https://www.lupa.cz/rss/clanky/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 20 položek."
+      }
+    },
+    {
+      "id": "pravni-prostor",
+      "nazev": "Právní Prostor",
+      "url": "https://www.pravniprostor.cz/rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 100 položek."
+      }
+    },
+    {
+      "id": "epravo",
+      "nazev": "epravo.cz",
+      "url": "https://www.epravo.cz/rss.php",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 21 položek."
+      }
+    },
+    {
+      "id": "vesmir",
+      "nazev": "Vesmír",
+      "url": "https://vesmir.cz/cz/rss/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 100 položek."
+      }
+    },
+    {
+      "id": "sciencemag",
+      "nazev": "Sciencemag.cz",
+      "url": "https://sciencemag.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "veda-vyzkum",
+      "nazev": "Vědavýzkum.cz",
+      "url": "https://vedavyzkum.cz/?format=feed&type=rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt čtení kanálu dovoluje a neobsahuje výhradu proti AI robotům; kanál vrátil 10 položek."
+      }
+    },
+    {
+      "id": "linkedin",
+      "nazev": "LinkedIn",
+      "url": "https://www.linkedin.com/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "podmínky služby zakazují automatický přístup; veřejné API pro čtení cizích příspěvků není"
+      }
+    },
+    {
+      "id": "seznam-zpravy",
+      "nazev": "Seznam Zprávy (včetně newsletteru Vizita)",
+      "url": "https://www.seznamzpravy.cz/tag/newsletter-vizita-62632",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: ai)"
+      },
+      "osoby": [
+        "martin-caban"
+      ]
+    },
+    {
+      "id": "medium-seznam",
+      "nazev": "Médium.cz",
+      "url": "https://medium.seznam.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: ai)"
+      }
+    },
+    {
+      "id": "novinky",
+      "nazev": "Novinky.cz",
+      "url": "https://www.novinky.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: ai)"
+      }
+    },
+    {
+      "id": "aktualne",
+      "nazev": "Aktuálně.cz",
+      "url": "https://zpravy.aktualne.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "aktualne-blogy",
+      "nazev": "Blogy Aktuálně.cz",
+      "url": "https://blog.aktualne.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "aktualne-nazory",
+      "nazev": "Názory Aktuálně.cz",
+      "url": "https://nazory.aktualne.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "hn",
+      "nazev": "Hospodářské noviny",
+      "url": "https://hn.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "denik-n",
+      "nazev": "Deník N",
+      "url": "https://denikn.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "irozhlas",
+      "nazev": "iROZHLAS",
+      "url": "https://www.irozhlas.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "echo24",
+      "nazev": "Echo24",
+      "url": "https://echo24.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "e15",
+      "nazev": "E15",
+      "url": "https://www.e15.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: bytespider)"
+      }
+    },
+    {
+      "id": "reflex",
+      "nazev": "Reflex",
+      "url": "https://www.reflex.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: bytespider)"
+      }
+    },
+    {
+      "id": "denik-cz",
+      "nazev": "Deník.cz",
+      "url": "https://www.denik.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "ctk",
+      "nazev": "České noviny (ČTK)",
+      "url": "https://www.ceskenoviny.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: ai)"
+      }
+    },
+    {
+      "id": "heroine",
+      "nazev": "Heroine",
+      "url": "https://www.heroine.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "terapie-digital",
+      "nazev": "Terapie.digital",
+      "url": "https://www.terapie.digital/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "solen",
+      "nazev": "Solen (odborné časopisy)",
+      "url": "https://www.solen.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: ccbot)"
+      }
+    },
+    {
+      "id": "vnitrni-lekarstvi",
+      "nazev": "Vnitřní lékařství",
+      "url": "https://www.casopisvnitrnilekarstvi.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: ccbot)"
+      }
+    },
+    {
+      "id": "csgh",
+      "nazev": "Česká gastroenterologická společnost",
+      "url": "https://www.csgh.info/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "fn-brno",
+      "nazev": "Fakultní nemocnice Brno",
+      "url": "https://www.fnbrno.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: bytespider)"
+      }
+    },
+    {
+      "id": "ochrance",
+      "nazev": "Veřejný ochránce práv",
+      "url": "https://www.ochrance.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+      }
+    },
+    {
+      "id": "who",
+      "nazev": "Světová zdravotnická organizace",
+      "url": "https://www.who.int/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: ccbot)"
+      }
+    },
+    {
+      "id": "eu-observatory",
+      "nazev": "European Observatory on Health Systems and Policies",
+      "url": "https://eurohealthobservatory.who.int/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: ccbot)"
+      }
+    },
+    {
+      "id": "vlada",
+      "nazev": "Vláda ČR",
+      "url": "https://vlada.gov.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt cestu zakazuje"
+      }
+    },
+    {
+      "id": "idnes",
+      "nazev": "iDNES.cz",
+      "url": "https://www.idnes.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "server automatický požadavek na kanál odmítá (HTTP 403)"
+      }
+    },
+    {
+      "id": "lidovky",
+      "nazev": "Lidovky.cz",
+      "url": "https://www.lidovky.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "obecne",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "server automatický požadavek na kanál odmítá (HTTP 403)"
+      }
+    },
+    {
+      "id": "uzis",
+      "nazev": "ÚZIS ČR",
+      "url": "https://www.uzis.cz/",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "server automatický požadavek na kanál odmítá (HTTP 403)"
+      }
+    },
+    {
+      "id": "oecd-health",
+      "nazev": "OECD Health",
+      "url": "https://www.oecd.org/en/topics/health.html",
+      "typ": "web",
+      "rezim": "rucni",
+      "zamereni": "zdravotnictvi",
+      "robots": {
+        "dovoleno": false,
+        "overeno": "2026-12-03",
+        "poznamka": "server automatický požadavek na kanál odmítá (HTTP 403)"
+      }
+    }
+  ],
+  "zaznamy": [
+    {
+      "id": "caban-2026-10-14-ockovani-v-lekarnach",
+      "osoba": "martin-caban",
+      "kdy": "2026-10-14",
+      "kde": {
+        "nazev": "Seznam Zprávy, newsletter Vizita",
+        "url": "https://www.seznamzpravy.cz/clanek/nazory-komentare-vizita-prosadi-vojtech-ockovani-v-lekarnach-mit-pravdu-nestaci-317777"
+      },
+      "titulek": "Očkování v lékárnách? Vojtěch má pravdu, ale to nestačí",
+      "tema": "Komentář k návrhu, aby se dospělí mohli nechat očkovat i v lékárnách. K tématu měříme proočkovanost seniorů proti chřipce a pneumokokům a hustotu lékáren.",
+      "linked_indicators": [
+        "vakcinace_chripka_65",
+        "vakcinace_pneumokok_65",
+        "lekarny_per_100k"
+      ],
+      "linked_articles": [],
+      "stav": "tema"
+    },
+    {
+      "id": "caban-2026-09-16-centralizace-pece",
+      "osoba": "martin-caban",
+      "kdy": "2026-09-16",
+      "kde": {
+        "nazev": "Seznam Zprávy, newsletter Vizita",
+        "url": "https://www.seznamzpravy.cz/clanek/nazory-komentare-vizita-centralizace-je-cesta-spravnym-smerem-ale-ne-v-nasi-nemocnici-315438"
+      },
+      "titulek": "Vizita: Centralizace je cesta správným směrem. Ale ne v naší nemocnici",
+      "tema": "Komentář k soustřeďování nejnáročnější péče do menšího počtu nemocnic. Měříme, jaká část péče určené k centralizaci se skutečně provádí v centrech.",
+      "linked_indicators": [
+        "centralizace_cvsp_podil",
+        "centralizace_velmi_predcasnych_porodu"
+      ],
+      "linked_articles": [],
+      "stav": "tema"
+    },
+    {
+      "id": "caban-2026-09-02-rozpocet-zdravotnictvi",
+      "osoba": "martin-caban",
+      "kdy": "2026-09-02",
+      "kde": {
+        "nazev": "Seznam Zprávy, newsletter Vizita",
+        "url": "https://www.seznamzpravy.cz/clanek/nazory-komentare-vizita-rozpocet-zdravotnictvi-nezachrani-to-musi-ministr-314375"
+      },
+      "titulek": "Vizita: Rozpočet zdravotnictví nezachrání. To musí ministr",
+      "tema": "Komentář k penězům pro zdravotnictví v debatě o státním rozpočtu na příští rok. Měříme výdaje na zdravotnictví k HDP a úhrady pojišťoven na pojištěnce.",
+      "linked_indicators": [
+        "vydaje_zdravotnictvi_hdp",
+        "uhrada_zp_per_pojistenec"
+      ],
+      "linked_articles": [],
+      "stav": "tema"
+    }
+  ]
+}

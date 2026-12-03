@@ -1,0 +1,155 @@
+// Validace data/hlasy.json (Hlasy ze zdravotnictví — rozšíření Ověřovny).
+// Pravidla: docs/metodika-barometr.md § 8. Spouštěj: node ingest/validate-hlasy.js
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { VALID_VERDIKT } from './validate-barometr.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+export const VALID_KATEGORIE = ['stat', 'pojistovna', 'komora', 'odborna_spolecnost', 'odbory', 'poskytovatele', 'pacienti', 'prumysl', 'media'];
+export const VALID_REZIM = ['auto', 'rucni'];
+export const VALID_TYP_ZDROJE = ['rss', 'web'];
+export const VALID_STAV_ZAZNAMU = ['tema', 'overeno'];
+
+// Nejvýš tolik znaků smí mít doslovná citace z cizího textu (krátká citace, ne přetisk).
+export const MAX_CITACE = 300;
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const str = v => typeof v === 'string' && v.trim() !== '';
+const httpUrl = v => str(v) && /^https:\/\//.test(v);
+
+/**
+ * @param {object} data — parsed data/hlasy.json
+ * @param {{indicatorIds?: Set<string>, articleIds?: Set<string>}} refs
+ * @returns {string[]} chyby (prázdné = validní)
+ */
+export function validateHlasy(data, refs = {}) {
+  const errors = [];
+  const { indicatorIds, articleIds } = refs;
+
+  if (!str(data.version)) errors.push('Missing version');
+  if (!str(data.generated_at)) errors.push('Missing generated_at');
+  if (!data.meta || typeof data.meta !== 'object') errors.push('meta must be object');
+  else {
+    if (!str(data.meta.kontakt)) errors.push('meta.kontakt chybí (právo na odpověď)');
+    for (const [i, c] of (data.meta.changelog ?? []).entries()) {
+      if (!DATE_RE.test(c?.datum ?? '')) errors.push(`meta.changelog[${i}]: datum není YYYY-MM-DD`);
+      if (!str(c?.duvod)) errors.push(`meta.changelog[${i}]: chybí důvod`);
+    }
+  }
+
+  // ── osoby ──
+  const osobyById = new Map();
+  if (!Array.isArray(data.osoby)) errors.push('osoby must be array');
+  for (const [i, o] of (data.osoby ?? []).entries()) {
+    const tag = `osoby[${i}]${o?.id ? ` (${o.id})` : ''}`;
+    if (!ID_RE.test(o?.id ?? '')) { errors.push(`${tag}: neplatné id`); continue; }
+    if (osobyById.has(o.id)) errors.push(`${tag}: duplicitní id`);
+    osobyById.set(o.id, o);
+    if (!str(o.funkce)) errors.push(`${tag}: chybí funkce`);
+    if (!str(o.instituce)) errors.push(`${tag}: chybí instituce`);
+    if (!VALID_KATEGORIE.includes(o.kategorie)) errors.push(`${tag}: kategorie '${o.kategorie}' není v [${VALID_KATEGORIE.join(', ')}]`);
+    // Osoba se jménem MUSÍ mít veřejný doklad funkce (GOVERNANCE § 6 bod 1).
+    // Funkce bez ověřeného držitele má jmeno: null a nesmí na ni odkazovat záznam.
+    if (o.jmeno != null) {
+      if (!str(o.jmeno)) errors.push(`${tag}: jmeno musí být neprázdné, nebo null`);
+      const d = o.funkce_doklad;
+      if (!d || typeof d !== 'object') errors.push(`${tag}: osoba se jménem musí mít funkce_doklad`);
+      else {
+        if (!httpUrl(d.url)) errors.push(`${tag}: funkce_doklad.url musí být https odkaz`);
+        if (!str(d.citace)) errors.push(`${tag}: funkce_doklad.citace chybí`);
+        if (!DATE_RE.test(d.overeno ?? '')) errors.push(`${tag}: funkce_doklad.overeno není YYYY-MM-DD`);
+      }
+    } else if (!str(o.poznamka)) {
+      errors.push(`${tag}: funkce bez ověřeného držitele musí mít poznamka (proč není ověřeno)`);
+    }
+  }
+
+  // ── zdroje ──
+  const zdrojeById = new Map();
+  if (!Array.isArray(data.zdroje)) errors.push('zdroje must be array');
+  for (const [i, z] of (data.zdroje ?? []).entries()) {
+    const tag = `zdroje[${i}]${z?.id ? ` (${z.id})` : ''}`;
+    if (!ID_RE.test(z?.id ?? '')) { errors.push(`${tag}: neplatné id`); continue; }
+    if (zdrojeById.has(z.id)) errors.push(`${tag}: duplicitní id`);
+    zdrojeById.set(z.id, z);
+    if (!str(z.nazev)) errors.push(`${tag}: chybí nazev`);
+    if (!httpUrl(z.url)) errors.push(`${tag}: url musí být https odkaz`);
+    if (!VALID_TYP_ZDROJE.includes(z.typ)) errors.push(`${tag}: typ '${z.typ}' není v [${VALID_TYP_ZDROJE.join(', ')}]`);
+    if (!VALID_REZIM.includes(z.rezim)) errors.push(`${tag}: rezim '${z.rezim}' není v [${VALID_REZIM.join(', ')}]`);
+    if (z.rezim === 'auto' && z.typ !== 'rss') errors.push(`${tag}: automat čte jen kanály RSS/Atom (typ rss)`);
+    const r = z.robots;
+    if (!r || typeof r !== 'object' || !DATE_RE.test(r.overeno ?? '') || !str(r.poznamka)) errors.push(`${tag}: robots {overeno, poznamka} je povinné`);
+    if (z.rezim === 'auto' && r?.dovoleno !== true) errors.push(`${tag}: režim auto vyžaduje robots.dovoleno === true`);
+    if (/(^|\.)linkedin\.com$/i.test(safeHost(z.url)) && z.rezim !== 'rucni') errors.push(`${tag}: LinkedIn smí být jen v režimu rucni`);
+    for (const id of z.osoby ?? []) if (!osobyById.has(id)) errors.push(`${tag}: neznámá osoba '${id}'`);
+  }
+
+  // ── záznamy ──
+  const seen = new Set();
+  const seenUrl = new Set();
+  if (!Array.isArray(data.zaznamy)) errors.push('zaznamy must be array');
+  for (const [i, z] of (data.zaznamy ?? []).entries()) {
+    const tag = `zaznamy[${i}]${z?.id ? ` (${z.id})` : ''}`;
+    if (!ID_RE.test(z?.id ?? '')) { errors.push(`${tag}: neplatné id`); continue; }
+    if (seen.has(z.id)) errors.push(`${tag}: duplicitní id`);
+    seen.add(z.id);
+
+    const osoba = osobyById.get(z.osoba);
+    if (!osoba) errors.push(`${tag}: neznámá osoba '${z.osoba}'`);
+    else if (osoba.jmeno == null) errors.push(`${tag}: osoba '${z.osoba}' nemá ověřeného držitele funkce`);
+
+    if (!DATE_RE.test(z.kdy ?? '')) errors.push(`${tag}: kdy není YYYY-MM-DD`);
+    if (!z.kde || !str(z.kde.nazev) || !httpUrl(z.kde.url)) errors.push(`${tag}: kde {nazev, url} s https odkazem na původní text je povinné`);
+    else {
+      if (seenUrl.has(z.kde.url)) errors.push(`${tag}: stejný původní text už má jiný záznam`);
+      seenUrl.add(z.kde.url);
+    }
+    if (!str(z.titulek)) errors.push(`${tag}: chybí titulek původního textu`);
+    if (!str(z.tema)) errors.push(`${tag}: chybí tema (o čem text je, vlastními slovy)`);
+    if (z.citace != null && (!str(z.citace) || z.citace.length > MAX_CITACE)) errors.push(`${tag}: citace smí mít nejvýš ${MAX_CITACE} znaků`);
+
+    if (!Array.isArray(z.linked_indicators) || !z.linked_indicators.length) errors.push(`${tag}: aspoň jeden linked_indicators (datové podhoubí)`);
+    for (const id of z.linked_indicators ?? []) if (indicatorIds && !indicatorIds.has(id)) errors.push(`${tag}: neznámý indikátor '${id}'`);
+    for (const id of z.linked_articles ?? []) if (articleIds && !articleIds.has(id)) errors.push(`${tag}: neznámý článek '${id}'`);
+
+    if (!VALID_STAV_ZAZNAMU.includes(z.stav)) { errors.push(`${tag}: stav '${z.stav}' není v [${VALID_STAV_ZAZNAMU.join(', ')}]`); continue; }
+    if (z.stav === 'tema') {
+      for (const k of ['tvrzeni', 'verdikt', 'verdikt_zduvodneni']) if (z[k] != null) errors.push(`${tag}: stav tema nesmí nést ${k}`);
+    } else {
+      if (!str(z.tvrzeni)) errors.push(`${tag}: stav overeno vyžaduje tvrzeni`);
+      if (!VALID_VERDIKT.includes(z.verdikt)) errors.push(`${tag}: verdikt '${z.verdikt}' není v [${VALID_VERDIKT.join(', ')}]`);
+      if (!str(z.verdikt_zduvodneni)) errors.push(`${tag}: stav overeno vyžaduje verdikt_zduvodneni`);
+      else if (z.verdikt !== 'neoveritelne' && !/\d/.test(z.verdikt_zduvodneni)) errors.push(`${tag}: verdikt_zduvodneni musí citovat konkrétní čísla`);
+      if (!Array.isArray(z.zdroje) || !z.zdroje.length || z.zdroje.some(s => !str(s?.nazev) || !str(s?.url))) errors.push(`${tag}: stav overeno vyžaduje zdroje [{nazev, url}]`);
+      if (/\b(lže|lhal|klame|manipuluj)/i.test(z.verdikt_zduvodneni ?? '')) errors.push(`${tag}: zdůvodnění nesmí hodnotit motivy (metodika § 4.4 bod 6)`);
+    }
+  }
+
+  return errors;
+}
+
+function safeHost(u) {
+  try { return new URL(u).hostname; } catch { return ''; }
+}
+
+function main() {
+  const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+  const data = read('hlasy.json');
+  const indicatorIds = new Set(read('indicators.json').indicators.map(i => i.id));
+  const articleIds = new Set(read('articles.json').articles.map(a => a.id));
+  const errors = validateHlasy(data, { indicatorIds, articleIds });
+  if (errors.length) {
+    console.error(`validate-hlasy: ${errors.length} chyb`);
+    for (const e of errors) console.error(`  - ${e}`);
+    process.exit(1);
+  }
+  const overeno = data.zaznamy.filter(z => z.stav === 'overeno').length;
+  console.log(`validate-hlasy: OK: ${data.osoby.length} funkcí (${data.osoby.filter(o => o.jmeno).length} s ověřeným držitelem), ${data.zdroje.length} zdrojů, ${data.zaznamy.length} záznamů (${overeno} s verdiktem)`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
