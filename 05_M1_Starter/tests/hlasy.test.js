@@ -411,7 +411,7 @@ test('stránka: každé téma má piktogram a všechny odkazy ven se otevírají
   const html = fs.readFileSync(path.join(ROOT, 'hlasy.html'), 'utf8');
   for (const id of ['hlTop', 'hlKdo', 'hlProjevy', 'hlZaznamy', 'hlVybor', 'hlTemata', 'hlVse', 'hlasyList', 'nvLegenda']) assert.match(html, new RegExp(`id="${id}"`), id);
   const js = fs.readFileSync(path.join(ROOT, 'src', 'hlasy.js'), 'utf8');
-  for (const m of js.matchAll(/<a [^>]*href=[^>]*>/g)) assert.match(m[0], /target="_blank"|NOVA_ZALOZKA/, m[0]);
+  for (const m of js.matchAll(/<a [^>]*href=[^>]*>/g)) assert.match(m[0], /target="_blank"|NOVA_ZALOZKA|hlasy-snemovna\.html|bodUrl\(/, m[0]);
 });
 
 test('projevy: stránka stenoprotokolu → řečníci podle odkazu na poslance', async () => {
@@ -572,4 +572,76 @@ test('psp-fotky: robots.txt, číslo poslance a adresa fotografie', async () => 
   assert.equal(pspId('https://example.org'), null);
   assert.equal(fotoZDetailu('<img src="/eknih/cdrom/2025ps/eknih/2025ps/poslanci/i6534.jpg" alt="">'), 'https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/i6534.jpg');
   assert.equal(fotoZDetailu('<img src="/logo.png">'), null);
+});
+
+test('Ze Sněmovny: klíč bodu, ukázka a podstránka bodu', async () => {
+  const { klicBodu, bodUrl, skupinyProjevu, ukazkaProjevu, renderBodOdkaz, renderRejstrikBodu, renderBodStranka, renderProjev, UKAZKA_N } = await import('../src/hlasy.js');
+  assert.equal(klicBodu(38, '7. Vládní návrh zákona /sněmovní tisk 153/'), 's38-b7');
+  assert.equal(klicBodu(37, 'Zahájení schůze'), 's37-zahajeni-schuze');
+  assert.equal(klicBodu(37, null), 's37-neurceno');
+  assert.equal(bodUrl('s38-b7'), 'hlasy-snemovna.html?bod=s38-b7');
+
+  // v ostrých datech má každý bod vlastní klíč, jinak by podstránka slila dva body
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy-projevy.json'), 'utf8'));
+  const skupiny = skupinyProjevu(data.projevy);
+  assert.equal(new Set(skupiny.map(g => g.klic)).size, skupiny.length);
+
+  const mk = (id, osoba, bod, datum, slov) => ({ id, osoba, schuze: 1, bod, datum, slov, uryvek: 'u', url: 'https://www.psp.cz/x' });
+  const pr = [
+    mk('a1', 'a', '2. Zákon o silnicích', '2026-12-03', 900),
+    mk('a2', 'a', '1. Zákon o zdravotních službách', '2026-12-01', 100),
+    mk('a3', 'a', '1. Zákon o zdravotních službách', '2026-12-02', 100),
+    mk('b1', 'b', '1. Zákon o zdravotních službách', '2026-12-01', 500),
+  ];
+  // zdravotnický bod napřed, každý řečník nejdřív jednou, pak doplnění
+  assert.deepEqual(ukazkaProjevu(pr, 3).map(p => p.id), ['a3', 'b1', 'a2']);
+  assert.equal(ukazkaProjevu(pr).length, Math.min(UKAZKA_N, pr.length));
+  assert.deepEqual(ukazkaProjevu([], 3), []);
+
+  const osoby = new Map([['a', { id: 'a', jmeno: 'Jan Novák' }], ['b', { id: 'b', jmeno: 'Eva Malá' }]]);
+  assert.match(renderProjev(pr[1], osoby, true), /href="hlasy-snemovna\.html\?bod=s1-b1"/);
+  assert.doesNotMatch(renderProjev(pr[1], osoby), /nv-projev-bod/);
+  const sk = skupinyProjevu(pr);
+  assert.match(renderBodOdkaz(sk[0]), /href="hlasy-snemovna\.html\?bod=s1-b1"/);
+  const rej = renderRejstrikBodu(sk);
+  assert.ok(rej.indexOf('Body o zdravotnictví') < rej.indexOf('Ostatní body'));
+  const str = renderBodStranka(sk[0], osoby);
+  assert.match(str, /Zákon o zdravotních službách/);
+  // pořadí, jak vystoupení zazněla: starší napřed
+  assert.ok(str.lastIndexOf('1. 12. 2026') < str.lastIndexOf('2. 12. 2026'));
+  assert.equal((str.match(/class="nv-projev"/g) ?? []).length, 3);
+
+  const html = fs.readFileSync(path.join(ROOT, 'hlasy-snemovna.html'), 'utf8');
+  assert.match(html, /id="nvBod"/);
+  assert.match(html, /src="src\/hlasy\.js"/);
+});
+
+test('psp-fotky: poslanec mimo výbor se dohledá v seznamu podle jména', async () => {
+  const { poslanciZeSeznamu, najdiPoslance } = await import('../ingest/fetchers/psp-fotky.js');
+  const seznam = poslanciZeSeznamu('<a href="detail.sqw?id=6491&o=10">Vojtěch&nbsp;Adam</a> <a href="/sqw/detail.sqw?id=1">Jan Novák</a><a href="detail.sqw?id=2">Jan Novák</a>');
+  assert.equal(najdiPoslance('Mgr. Adam Vojtěch', seznam), '6491');
+  assert.equal(najdiPoslance('Jan Novák', seznam), null); // dva různí lidé téhož jména
+  assert.equal(najdiPoslance('Nikdo Takový', seznam), null);
+});
+
+test('budovy institucí: manifest má soubor, autora předlohy a licenci; zpráva ministerstva dostane budovu', async () => {
+  const { nastavBudovy, budova, renderPolozka } = await import('../src/hlasy.js');
+  const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy-portrety.json'), 'utf8'));
+  const hl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy.json'), 'utf8'));
+  const zdroje = new Set(hl.zdroje.map(z => z.id));
+  const legenda = fs.readFileSync(path.join(ROOT, 'hlasy.html'), 'utf8');
+  for (const b of man.budovy ?? []) {
+    assert.ok(fs.existsSync(path.join(ROOT, 'assets', 'hlasy', 'kresby', `${b.id}.webp`)), b.id);
+    for (const z of b.zdroje) assert.ok(zdroje.has(z), `budova ${b.id}: neznámý zdroj ${z}`);
+    assert.ok(b.predloha?.autor && b.predloha?.licence && /^https:\/\//.test(b.predloha?.url ?? ''), `budova ${b.id}: chybí autor, licence nebo odkaz`);
+    assert.ok(legenda.includes(b.predloha.autor) && legenda.includes(b.predloha.licence), `legenda neuvádí autora předlohy ${b.id}`);
+  }
+  nastavBudovy([{ id: 'ministerstvo', zdroje: ['mz'], popis: 'Budova', sirka: 720, vyska: 450 }]);
+  assert.match(budova('mz'), /assets\/hlasy\/kresby\/ministerstvo\.webp/);
+  assert.equal(budova('jiny'), '');
+  const ctx = { zdrojeById: new Map([['mz', { id: 'mz', nazev: 'MZ' }]]), osobyById: new Map() };
+  const p = { zdroj: 'mz', tema: 'legislativa', titulek: 'T', url: 'https://mzd.gov.cz/x', kdy: '2026-12-01', vaha: 1 };
+  assert.match(renderPolozka(p, ctx, true), /nv-budova/);
+  assert.doesNotMatch(renderPolozka({ ...p, zdroj: 'x' }, ctx, true), /nv-budova/);
+  nastavBudovy([]);
 });

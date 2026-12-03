@@ -20,6 +20,7 @@ const PAGES = [
   { path: '/legislativa.html',     name: 'legislativa' },
   { path: '/barometr.html',        name: 'barometr' },
   { path: '/hlasy.html',           name: 'hlasy' },
+  { path: '/hlasy-snemovna.html',  name: 'hlasy-snemovna' },
   { path: '/pojistovny.html',      name: 'insurers' },
   { path: '/pojistovny-kmen.html',       name: 'insurers-kmen' },
   { path: '/pojistovny-penize.html',     name: 'insurers-penize' },
