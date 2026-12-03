@@ -487,3 +487,21 @@ v nové záložce, aby přehled zůstal otevřený. Piktogramy jsou vlastní č�
 kresby (téma, druh zdroje, jmenovaná osoba, datum, váha v řazení); jejich
 význam je ve vysvětlivkách na konci stránky. Barvu nenesou: červená zůstává
 hrotu střelky kompasu.
+
+### 8.10 Jednání výboru: záznamy z videoarchivu a strojový přepis
+
+- **Seznam záznamů** (`data/vybor-zaznamy.json`) plní
+  `ingest/fetchers/vybor-zaznamy.js` z veřejného seznamu `videoarchiv.psp.cz`.
+  Ukládá jen název, kategorii, datum, délku a odkaz na přehrávač. Zařazuje
+  schůze Výboru pro zdravotnictví a semináře, kulaté stoly, slyšení
+  a konference, jejichž název obsahuje zdravotnický výraz.
+- **Podmínky zdroje.** U každého záznamu je uveden zdroj „Kancelář Poslanecké
+  sněmovny (VIDEO: KPS)“. Záznam neupravujeme, nezpeněžujeme a neužíváme
+  v kampani; stránka na něj vede odkazem do přehrávače Sněmovny.
+- **Přepis** (`ingest/vybor-prepis.js`, spouští se ručně) je strojový: nese
+  upozornění, časy a hlasy označené „mluvčí 1, 2…“. Jméno k hlasu doplňuje jen
+  člověk po poslechu a smí to být pouze jméno ze seznamu `osoby[]`
+  (`validatePrepis`). Výrok z jednání výboru se do Hlasů nebo do „Kdo co řekl“
+  dostane jen po poslechu člověkem a s časem v záznamu.
+- **Co neděláme.** Jednání neshrnujeme jazykovým modelem a nepřipisujeme
+  výroky podle odhadu.

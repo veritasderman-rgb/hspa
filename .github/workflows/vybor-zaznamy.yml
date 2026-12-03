@@ -1,0 +1,95 @@
+name: Výbor pro zdravotnictví — záznamy z videoarchivu a přepis
+
+# Týdně přečte veřejný seznam videoarchiv.psp.cz a uloží metadata záznamů
+# Výboru pro zdravotnictví (název, datum, délka, odkaz na přehrávač) do
+# data/vybor-zaznamy.json. Video ani zvuk se při tom nestahuje.
+#
+# Ruční spuštění se vstupem „prepis“ navíc pořídí strojový přepis jednoho
+# záznamu: ffmpeg vytáhne zvuk, ElevenLabs Scribe ho přepíše (čeština,
+# rozlišení mluvčích, časy) a výsledek jde do data/vybor-prepisy/<id>.json.
+# Vyžaduje secret ELEVENLABS_API_KEY; bez něj krok skončí chybou a seznam
+# se uloží dál. Zvuk zůstává jen v běhu, do repozitáře se nedostane.
+#
+# Podmínky videoarchivu: uvést zdroj „Kancelář Poslanecké sněmovny (VIDEO: KPS)“,
+# neměnit smysl, nezpeněžovat, neužít v politické kampani.
+# Jména mluvčích přepis NEPŘIŘAZUJE; doplňuje je člověk po poslechu.
+# PR je třída C (nový obsah o jmenovaných osobách), merguje vydavatel.
+
+on:
+  schedule:
+    - cron: '23 4 * * 2'    # úterý 04:23 UTC
+  workflow_dispatch:
+    inputs:
+      prepis:
+        description: 'Id záznamu z data/vybor-zaznamy.json, který se má přepsat (prázdné = jen seznam)'
+        required: false
+        default: ''
+      max_minut:
+        description: 'Přepsat jen prvních N minut (zkouška ceny a kvality; prázdné = celý záznam)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: vybor-zaznamy
+  cancel-in-progress: false
+
+jobs:
+  zaznamy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: 05_M1_Starter
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Kill switch AI provozu
+        # Stav se čte VŽDY z main, ne z checkoutu (viz hlasy.yml).
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          git show origin/main:05_M1_Starter/data/ai-provoz.json > "$RUNNER_TEMP/ai-provoz.json"
+          AI_PROVOZ_STATE="$RUNNER_TEMP/ai-provoz.json" node scripts/ai-provoz.js check
+
+      - name: Seznam záznamů (1 požadavek za 3 s)
+        run: node ingest/fetchers/vybor-zaznamy.js
+
+      - name: Přepis jednoho záznamu
+        if: inputs.prepis != ''
+        # Vstupy jdou přes env, NIKOLI přes ${{ }} přímo do skriptu.
+        env:
+          PREPIS_ID: ${{ inputs.prepis }}
+          PREPIS_MAX: ${{ inputs.max_minut }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "${PREPIS_ID}" | grep -Eq '^[0-9]+$'; then echo "::error::Neplatné 'prepis'."; exit 2; fi
+          if [[ ! "${PREPIS_MAX:-}" =~ ^[0-9]*$ ]]; then echo "::error::Neplatné 'max_minut'."; exit 2; fi
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          node ingest/vybor-prepis.js --zaznam "${PREPIS_ID}" ${PREPIS_MAX:+--max-minut "${PREPIS_MAX}"}
+
+      - name: Validace
+        run: node ingest/validate-hlasy.js
+
+      - name: Otevřít PR
+        if: github.ref == 'refs/heads/main'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
+          branch: chore/vybor-zaznamy
+          base: main
+          commit-message: 'data(hlasy): záznamy Výboru pro zdravotnictví z videoarchivu'
+          title: 'data(hlasy): záznamy Výboru pro zdravotnictví z videoarchivu'
+          add-paths: |
+            05_M1_Starter/data/vybor-zaznamy.json
+            05_M1_Starter/data/vybor-prepisy/
+          delete-branch: true
+          body: |
+            Rutina `vybor-zaznamy.yml`: metadata záznamů Výboru pro zdravotnictví z videoarchivu Sněmovny (VIDEO: KPS), případně strojový přepis jednoho záznamu. Přepis nepřiřazuje jména mluvčím; výrok se do Hlasů dostane jen po poslechu člověkem. Metodika: `docs/metodika-barometr.md` § 8.10.

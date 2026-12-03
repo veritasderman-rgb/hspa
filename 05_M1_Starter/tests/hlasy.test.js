@@ -471,3 +471,34 @@ test('projevy: validátor a seskupení podle bodu pořadu', async () => {
   assert.ok(!html.includes('<b>.'));
   assert.match(html, /sněmovní tisk 321/);
 });
+
+test('výbor: záznamy z videoarchivu a strojový přepis', async () => {
+  const { validateZaznamy, validatePrepis } = await import('../ingest/validate-hlasy.js');
+  const { jeNas, naZaznam, sloucZaznamy, ZDROJ } = await import('../ingest/fetchers/vybor-zaznamy.js');
+  const { naUseky, prejmenujMluvci } = await import('../ingest/vybor-prepis.js');
+  const r = { Id: '3266', Name: '12. schůze Výboru pro zdravotnictví', obdobi: '10', catname: 'Jednání výborů', ts: '2026-11-04T07:46', tp: '2026-11-04T08:35' };
+  assert.equal(jeNas(r), true);
+  assert.equal(jeNas({ ...r, obdobi: '9' }), false);
+  assert.equal(jeNas({ ...r, Name: 'Tisková konference ministra zdravotnictví', catname: 'Tiskové konference' }), false);
+  assert.equal(jeNas({ ...r, Name: 'Budoucnost nemocnic', catname: 'Seminář' }), true);
+  const z = naZaznam(r, [{ Id: '5734' }]);
+  assert.deepEqual([z.id, z.minut, z.url, z.vybor], [3266, 49, 'https://videoarchiv.psp.cz/playa.php?cast=5734', true]);
+  assert.equal(sloucZaznamy([{ id: 3266, prepis: 'data/vybor-prepisy/3266.json' }], [z])[0].prepis, 'data/vybor-prepisy/3266.json');
+  const zdroj = { nazev: ZDROJ, url: 'https://videoarchiv.psp.cz/' };
+  assert.deepEqual(validateZaznamy({ zdroj, zaznamy: [z] }), []);
+  assert.match(validateZaznamy({ zdroj: { nazev: 'psp' }, zaznamy: [{ ...z, url: 'https://example.org/' }] }).join(), /VIDEO: KPS.*videoarchivu/s);
+  if (fs.existsSync(path.join(ROOT, 'data', 'vybor-zaznamy.json'))) assert.deepEqual(validateZaznamy(read('vybor-zaznamy.json')), []);
+
+  const w = [
+    { text: 'Dobrý', start: 0, end: 0.4, type: 'word', speaker_id: 'a' }, { text: ' ', start: 0.4, end: 0.5, type: 'spacing', speaker_id: 'a' },
+    { text: 'den.', start: 0.5, end: 0.9, type: 'word', speaker_id: 'a' }, { text: 'Děkuji.', start: 1, end: 1.5, type: 'word', speaker_id: 'b' },
+    { text: '(smích)', start: 2, end: 3, type: 'audio_event', speaker_id: 'b' }, { text: 'Dál.', start: 9, end: 9.5, type: 'word', speaker_id: 'b' },
+  ];
+  const { useky, mluvci } = prejmenujMluvci(naUseky(w));
+  assert.deepEqual(useky.map(u => [u.mluvci, u.text, u.overeno]), [['mluvčí 1', 'Dobrý den.', false], ['mluvčí 2', 'Děkuji.', false], ['mluvčí 2', 'Dál.', false]]);
+  assert.deepEqual(mluvci, [{ oznaceni: 'mluvčí 1', jmeno: null }, { oznaceni: 'mluvčí 2', jmeno: null }]);
+  const p = { upozorneni: 'Strojový přepis, může obsahovat chyby.', zdroj, zaznam: { url: z.url }, mluvci, useky };
+  assert.deepEqual(validatePrepis(p, data), []);
+  assert.match(validatePrepis({ ...p, mluvci: [{ oznaceni: 'mluvčí 1', jmeno: 'Někdo Neznámý' }, mluvci[1]] }, data).join(), /není v seznamu osob/);
+  assert.match(validatePrepis({ ...p, upozorneni: '' }, data).join(), /strojový přepis/);
+});

@@ -38,7 +38,7 @@ export const PRAVIDLA = [
   { trida: 'C', id: 'agent-config',  test: p => p === 'CLAUDE.md' || p.startsWith('.claude/') || p.startsWith('.github/') || p === '.gitattributes' },
   { trida: 'C', id: 'planovac',      test: p => p === 'docs/scheduled-sessions.md' },
   { trida: 'C', id: 'kill-switch',   test: p => p === `${S}data/ai-provoz.json` },
-  { trida: 'C', id: 'osoby',         test: p => /^05_M1_Starter\/data\/(barometr|hlasy|ppo-coi|ppo|ppo-osoby)\.json$/.test(p) || p.startsWith(`${S}data/ppo-analyza/`) || p.startsWith(`${S}ingest/ppo/`) },
+  { trida: 'C', id: 'osoby',         test: p => /^05_M1_Starter\/data\/(barometr|hlasy|hlasy-projevy|ppo-coi|ppo|ppo-osoby)\.json$/.test(p) || p.startsWith(`${S}data/vybor-prepisy/`) || p.startsWith(`${S}data/ppo-analyza/`) || p.startsWith(`${S}ingest/ppo/`) },
   { trida: 'C', id: 'pohotovosti',   test: p => /^05_M1_Starter\/data\/(pohotovosti[^/]*|dojezdy|obce-gps)\.json$/.test(p) || /^05_M1_Starter\/pohotovost(i|-[^/]+)\.html$/.test(p) || p === `${S}sw-pohotovosti.js` || /^05_M1_Starter\/src\/pohotovosti[^/]*\.js$/.test(p) },
   { trida: 'C', id: 'zavislosti',    test: p => /^05_M1_Starter\/package(-lock)?\.json$/.test(p) || /(^|\/)vercel\.json$/.test(p) || /(^|\/)\.env/.test(p) },
   { trida: 'C', id: 'semafor-pojistoven', test: p => p === `${S}data/pojistovny-semafor.json` }, // verdikty o jmenovaných institucích, metodika srovnávače § 6

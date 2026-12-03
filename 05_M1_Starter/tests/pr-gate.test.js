@@ -16,7 +16,7 @@ test('ústava, prompty, workflows a kill switch jsou vždy třída C', () => {
 });
 
 test('osoby, pohotovosti, závislosti a soukromí jsou třída C', () => {
-  for (const f of [`${S}data/barometr.json`, `${S}data/hlasy.json`, `${S}data/ppo-coi.json`, `${S}data/ppo-osoby.json`,
+  for (const f of [`${S}data/barometr.json`, `${S}data/hlasy.json`, `${S}data/hlasy-projevy.json`, `${S}data/vybor-prepisy/3199.json`, `${S}data/ppo-coi.json`, `${S}data/ppo-osoby.json`,
     `${S}data/pohotovosti.json`, `${S}data/dojezdy.json`, `${S}pohotovost-praha.html`, `${S}pohotovosti.html`,
     `${S}src/pohotovosti-engine.js`, `${S}package.json`, `${S}package-lock.json`, `${S}vercel.json`,
     `${S}src/page-shared.js`, `${S}src/analytics.js`]) {

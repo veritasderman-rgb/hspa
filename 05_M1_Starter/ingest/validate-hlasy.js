@@ -199,6 +199,48 @@ export function validateProjevy(data, hlasy) {
   return errors;
 }
 
+// ── Záznamy výboru z videoarchivu a strojové přepisy ───────────────────────
+export const VIDEOARCHIV_PREFIX = 'https://videoarchiv.psp.cz/';
+const POLE_ZAZNAMU = new Set(['id', 'nazev', 'kategorie', 'vybor', 'datum', 'od', 'do', 'minut', 'casti', 'url', 'prepis']);
+
+export function validateZaznamy(data) {
+  const errors = [];
+  if (!/VIDEO: KPS/.test(data?.zdroj?.nazev ?? '')) errors.push('zaznamy: zdroj musí uvádět „Kancelář Poslanecké sněmovny (VIDEO: KPS)“');
+  if (!Array.isArray(data?.zaznamy)) return [...errors, 'zaznamy: chybí pole zaznamy'];
+  const seen = new Set();
+  data.zaznamy.forEach((z, i) => {
+    const tag = `zaznamy[${i}]`;
+    for (const k of Object.keys(z ?? {})) if (!POLE_ZAZNAMU.has(k)) errors.push(`${tag}: nepovolené pole '${k}'`);
+    if (!Number.isInteger(z?.id) || seen.has(z.id)) errors.push(`${tag}: id chybí nebo je duplicitní`);
+    seen.add(z?.id);
+    if (!str(z?.nazev)) errors.push(`${tag}: chybí nazev`);
+    if (!DATE_RE.test(z?.datum ?? '')) errors.push(`${tag}: datum není YYYY-MM-DD`);
+    if (!str(z?.url) || !z.url.startsWith(VIDEOARCHIV_PREFIX)) errors.push(`${tag}: url musí vést do videoarchivu Sněmovny`);
+    if (z?.minut != null && (!Number.isInteger(z.minut) || z.minut < 1)) errors.push(`${tag}: minut musí být kladné celé číslo nebo null`);
+    if (!Array.isArray(z?.casti) || z.casti.some(c => !Number.isInteger(c))) errors.push(`${tag}: casti musí být seznam čísel`);
+  });
+  return errors;
+}
+
+/** Přepis: jméno u hlasu smí být jen jméno ze seznamu osob a úsek s jménem musí být ověřený člověkem. */
+export function validatePrepis(p, hlasy) {
+  const errors = [];
+  const jmena = new Set((hlasy?.osoby ?? []).map(o => o.jmeno).filter(Boolean));
+  if (!/strojový přepis/i.test(p?.upozorneni ?? '')) errors.push('prepis: chybí upozornění, že jde o strojový přepis');
+  if (!/VIDEO: KPS/.test(p?.zdroj?.nazev ?? '')) errors.push('prepis: zdroj musí uvádět „VIDEO: KPS“');
+  if (!str(p?.zaznam?.url) || !p.zaznam.url.startsWith(VIDEOARCHIV_PREFIX)) errors.push('prepis: zaznam.url musí vést do videoarchivu');
+  const mluvci = new Map((p?.mluvci ?? []).map(m => [m.oznaceni, m]));
+  for (const m of mluvci.values()) if (m.jmeno != null && !jmena.has(m.jmeno)) errors.push(`prepis: jméno '${m.jmeno}' není v seznamu osob`);
+  (p?.useky ?? []).forEach((u, i) => {
+    const tag = `prepis.useky[${i}]`;
+    if (typeof u?.od !== 'number' || typeof u?.do !== 'number' || u.do < u.od) errors.push(`${tag}: čas od/do`);
+    if (!str(u?.text)) errors.push(`${tag}: chybí text`);
+    if (!mluvci.has(u?.mluvci)) errors.push(`${tag}: neznámý mluvčí '${u?.mluvci}'`);
+    if (typeof u?.overeno !== 'boolean') errors.push(`${tag}: overeno musí být true/false`);
+  });
+  return errors;
+}
+
 function safeHost(u) {
   try { return new URL(u).hostname; } catch { return ''; }
 }
@@ -215,6 +257,10 @@ function main() {
   const proPath = path.join(ROOT, 'data', 'hlasy-projevy.json');
   const pro = fs.existsSync(proPath) ? read('hlasy-projevy.json') : null;
   if (pro) errors.push(...validateProjevy(pro, data));
+  const zazPath = path.join(ROOT, 'data', 'vybor-zaznamy.json');
+  if (fs.existsSync(zazPath)) errors.push(...validateZaznamy(read('vybor-zaznamy.json')));
+  const prepDir = path.join(ROOT, 'data', 'vybor-prepisy');
+  if (fs.existsSync(prepDir)) for (const f of fs.readdirSync(prepDir).filter(x => x.endsWith('.json'))) errors.push(...validatePrepis(read(path.join('vybor-prepisy', f)), data).map(e => `${f}: ${e}`));
   if (errors.length) {
     console.error(`validate-hlasy: ${errors.length} chyb`);
     for (const e of errors) console.error(`  - ${e}`);
