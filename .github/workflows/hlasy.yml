@@ -1,4 +1,4 @@
-name: Hlasy ze zdravotnictví — týdenní sběr kandidátů
+name: Hlasy ze zdravotnictví — denní přehled debat a kandidáti
 
 # Jednou týdně přečte veřejné kanály RSS/Atom ze seznamu data/hlasy.json
 # (jen zdroje v režimu „auto“; před každým čtením kontroluje robots.txt)
@@ -11,7 +11,7 @@ name: Hlasy ze zdravotnictví — týdenní sběr kandidátů
 
 on:
   schedule:
-    - cron: '17 2 * * 1'    # pondělí 02:17 UTC
+    - cron: '17 2 * * *'    # denně 02:17 UTC
   workflow_dispatch:
     inputs:
       days:
@@ -20,7 +20,8 @@ on:
         default: '8'
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
   issues: write
 
 concurrency:
@@ -57,7 +58,10 @@ jobs:
           set -euo pipefail
           DAYS="${HLASY_DAYS:-8}"
           if ! printf '%s' "${DAYS}" | grep -Eq '^[0-9]+$'; then echo "::error::Neplatné 'days'."; exit 2; fi
-          node ingest/fetchers/hlasy.js --days "${DAYS}" --out "$RUNNER_TEMP/hlasy-kandidati.json" --markdown "$RUNNER_TEMP/hlasy-kandidati.md"
+          node ingest/fetchers/hlasy.js --days "${DAYS}" --out "$RUNNER_TEMP/hlasy-kandidati.json" --markdown "$RUNNER_TEMP/hlasy-kandidati.md" --debaty data/hlasy-debaty.json
+
+      - name: Validace
+        run: node ingest/validate-hlasy.js
 
       - uses: actions/upload-artifact@v4
         with:
@@ -77,3 +81,23 @@ jobs:
           else
             gh issue create --title "${TITLE}" --label obsah --body-file "$RUNNER_TEMP/hlasy-kandidati.md"
           fi
+
+      - name: Otevřít PR s přehledem
+        # Přehled pro hlasy.html: jen titulek, datum, odkaz, zdroj, téma a váha
+        # (validátor jiné pole odmítne). Na main se nikdy necommituje přímo.
+        if: github.ref == 'refs/heads/main'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          # PR založený výchozím GITHUB_TOKEN nespustí pr-gate ani CI (a tím ani
+          # auto-merge třídy A); s AUTOMERGE_TOKEN ano. Bez secretu vznikne PR
+          # bez kontrol a čeká na ruční zásah.
+          token: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
+          branch: chore/hlasy-debaty
+          base: main
+          commit-message: 'data(hlasy): přehled debat — nové titulky'
+          title: 'data(hlasy): přehled debat — nové titulky'
+          add-paths: |
+            05_M1_Starter/data/hlasy-debaty.json
+          delete-branch: true
+          body: |
+            Rutina `hlasy.yml`: nové titulky z veřejných kanálů RSS pro stránku `hlasy.html`. Automat čte jen metadata kanálů (titulek, datum, odkaz), ctí robots.txt a text článků nestahuje. Bez jazykového modelu.

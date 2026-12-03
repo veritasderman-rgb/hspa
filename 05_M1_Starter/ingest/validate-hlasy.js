@@ -133,6 +133,36 @@ export function validateHlasy(data, refs = {}) {
   return errors;
 }
 
+export const VALID_TEMA = ['legislativa', 'penize', 'personal', 'leky', 'prevence', 'nemocnice', 'dusevni', 'digitalizace', 'verejne-zdravi', 'ostatni'];
+export const MAX_TITULEK = 200;
+
+/** Validace data/hlasy-debaty.json: jen titulek, datum, odkaz, zdroj, téma a váha. */
+export function validateDebaty(deb, hlasy) {
+  const errors = [];
+  const zdroje = new Map((hlasy.zdroje ?? []).map(z => [z.id, z]));
+  const osoby = new Map((hlasy.osoby ?? []).map(o => [o.id, o]));
+  const POLE = new Set(['kdy', 'titulek', 'url', 'zdroj', 'tema', 'vaha', 'osoby']);
+  if (!str(deb.generated_at)) errors.push('debaty: chybí generated_at');
+  if (!Array.isArray(deb.polozky)) { errors.push('debaty: polozky must be array'); return errors; }
+  const seen = new Set();
+  for (const [i, p] of deb.polozky.entries()) {
+    const tag = `debaty[${i}]`;
+    for (const k of Object.keys(p ?? {})) if (!POLE.has(k)) errors.push(`${tag}: nepovolené pole '${k}' (přehled nese jen titulek a odkaz, žádný text článku)`);
+    if (!DATE_RE.test(p?.kdy ?? '')) errors.push(`${tag}: kdy není YYYY-MM-DD`);
+    if (!str(p?.titulek) || p.titulek.length > MAX_TITULEK) errors.push(`${tag}: titulek chybí nebo je delší než ${MAX_TITULEK} znaků`);
+    if (!httpUrl(p?.url)) errors.push(`${tag}: url musí být https odkaz`);
+    else if (seen.has(p.url)) errors.push(`${tag}: duplicitní url`);
+    seen.add(p?.url);
+    const z = zdroje.get(p?.zdroj);
+    if (!z) errors.push(`${tag}: neznámý zdroj '${p?.zdroj}'`);
+    else if (z.rezim !== 'auto') errors.push(`${tag}: zdroj '${p.zdroj}' není v režimu auto`);
+    if (!VALID_TEMA.includes(p?.tema)) errors.push(`${tag}: tema '${p?.tema}' není v seznamu`);
+    if (!Number.isInteger(p?.vaha) || p.vaha < 0) errors.push(`${tag}: vaha musí být nezáporné celé číslo`);
+    for (const id of p?.osoby ?? []) if (!osoby.get(id)?.jmeno) errors.push(`${tag}: osoba '${id}' není v seznamu s ověřeným držitelem`);
+  }
+  return errors;
+}
+
 function safeHost(u) {
   try { return new URL(u).hostname; } catch { return ''; }
 }
@@ -143,13 +173,16 @@ function main() {
   const indicatorIds = new Set(read('indicators.json').indicators.map(i => i.id));
   const articleIds = new Set(read('articles.json').articles.map(a => a.id));
   const errors = validateHlasy(data, { indicatorIds, articleIds });
+  const debPath = path.join(ROOT, 'data', 'hlasy-debaty.json');
+  const deb = fs.existsSync(debPath) ? read('hlasy-debaty.json') : null;
+  if (deb) errors.push(...validateDebaty(deb, data));
   if (errors.length) {
     console.error(`validate-hlasy: ${errors.length} chyb`);
     for (const e of errors) console.error(`  - ${e}`);
     process.exit(1);
   }
   const overeno = data.zaznamy.filter(z => z.stav === 'overeno').length;
-  console.log(`validate-hlasy: OK: ${data.osoby.length} funkcí (${data.osoby.filter(o => o.jmeno).length} s ověřeným držitelem), ${data.zdroje.length} zdrojů, ${data.zaznamy.length} záznamů (${overeno} s verdiktem)`);
+  console.log(`validate-hlasy: OK: ${data.osoby.length} funkcí (${data.osoby.filter(o => o.jmeno).length} s ověřeným držitelem), ${data.zdroje.length} zdrojů, ${data.zaznamy.length} záznamů (${overeno} s verdiktem), ${deb ? deb.polozky.length : 0} titulků v přehledu`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

@@ -666,7 +666,12 @@ export function renderModuleNav(activeId, { popups = 'auto' } = {}) {
         { id: 'rozhodovani',   label: 'Jak se rozhoduje',                href: 'jak-se-rozhoduje.html', match: ['jak-se-rozhoduje.html'] },
       ],
     },
-    { id: 'barometr',    label: 'Barometr',                href: 'barometr.html',           match: ['barometr.html'] },
+    { id: 'barometr',    label: 'Barometr',                href: 'barometr.html',           match: ['barometr.html', 'hlasy.html'],
+      children: [
+        { id: 'barometr-sliby', label: 'Barometr politických prohlášení', href: 'barometr.html', match: ['barometr.html'] },
+        { id: 'hlasy',          label: 'Zdravotnictví dnes: přehled debat', href: 'hlasy.html',   match: ['hlasy.html'] },
+      ],
+    },
     { id: 'about',       label: 'O projektu',              href: 'o-projektu.html',         match: ['o-projektu.html', 'newsletter.html', 'autor-florence.html'],
       children: [
         { id: 'o-projektu',     label: 'O projektu',            href: 'o-projektu.html',     match: ['o-projektu.html'] },
@@ -1151,6 +1156,8 @@ export const SITE_TOOLS = [
     desc: 'Hlavní strategie zdravotnictví po kapitolách — každý úkol s indikátorem, na kterém je vidět plnění.', verb: 'Otevřít plnění' },
   { id: 'barometr',      href: 'barometr.html',      label: 'Barometr politických prohlášení',
     desc: 'Držíme politiky za slovo — sliby vlády vs. čísla, která měříme.', verb: 'Otevřít barometr' },
+  { id: 'hlasy',         href: 'hlasy.html',         label: 'Zdravotnictví dnes',
+    desc: 'Denní přehled debat: co kdo řekl a kde, seřazeno podle dopadu na zdravotní politiku.', verb: 'Otevřít přehled' },
   { id: 'model-systemu', href: 'model-systemu.html', label: 'Model systému',
     desc: 'Interaktivní kauzální mapa: kudy se problém propisuje systémem.', verb: 'Prozkoumat model' },
   { id: 'vyhlaska',      href: 'vyhlaska.html',      label: 'Úhradová vyhláška: hra',

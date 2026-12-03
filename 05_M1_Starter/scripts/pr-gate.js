@@ -47,6 +47,7 @@ export const PRAVIDLA = [
   { trida: 'C', id: 'smazany-obsah', status: ['D'],      test: p => /^05_M1_Starter\/(clanek-[^/]+\.html|indicators\/[^/]+\.json)$/.test(p) },
 
   // ---- A · auto (před B, protože jde o konkrétní soubory uvnitř data/) ---------------------
+  { trida: 'A', id: 'prehled-debat', status: ['M'], test: p => p === `${S}data/hlasy-debaty.json` }, // jen titulky a odkazy z RSS, validate-hlasy jiné pole odmítne
   { trida: 'A', id: 'radar',         status: ['M'], test: p => p === `${S}data/legislativa.json` },
   { trida: 'A', id: 'cerstvost',     test: p => p === `${S}data/freshness.json` || /^05_M1_Starter\/data\/snapshot-\d{4}-\d{2}-\d{2}\.json$/.test(p) },
   { trida: 'A', id: 'covery',        test: p => p.startsWith(`${S}assets/covers/`) },

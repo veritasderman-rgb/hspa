@@ -25,6 +25,7 @@ zdrave-cesko.cz/
 ├── /pracovni-osoby         pracovni-osoby.html     (Kdo je kdo: adresář osob + dvojrole)
 ├── /pracovni-ukoly         pracovni-ukoly.html     (dashboard úkolů z jednání: hledání, termíny, časová osa)
 ├── /barometr               barometr.html           (Barometr politických prohlášení)
+├── /hlasy                  hlasy.html              (Zdravotnictví dnes: přehled debat + Hlasy ze zdravotnictví)
 ├── /glosar                 glosar.html             (110 termínů)
 ├── /o-projektu             o-projektu.html         (O projektu)
 ├── /jak-funguje            jak-funguje.html        (Jak zdravotnictví funguje)

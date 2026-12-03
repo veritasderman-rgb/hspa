@@ -167,10 +167,10 @@ export function matchOsoby(item, osoby, zdroj = {}) {
     const casti = strip(o.jmeno).trim().split(/\s+/);
     const prijmeni = casti.pop();
     if (prijmeni.length < 4) continue;
-    // Skloňování: kmen bez koncové samohlásky + až tři znaky koncovky.
+    // Skloňování: kmen bez koncové samohlásky + česká pádová koncovka (ne libovolné znaky: „English“ není Engel).
     // Pohyblivé e: Kubek → Kubkovi, Engel → Englem.
     const kmen = prijmeni.replace(/[aeiouy]$/, '').replace(/e([kcl])$/, 'e?$1');
-    const re = new RegExp(`(^|[^A-Za-z])(${kmen}[a-z]{0,3})(?![A-Za-z])(\\s+[A-Z][a-z]+)?`, 'g');
+    const re = new RegExp(`(^|[^A-Za-z])(${kmen}(?:|a|u|e|i|o|y|em|ou|om|ho|mu|ym|eho|emu|ych|ymi|ovi|ova|ove|ovu|ovou))(?![A-Za-z])(\\s+[A-Z][a-z]+)?`, 'g');
     for (const m of titulek.matchAll(re)) {
       // Za příjmením jde další jméno s velkým písmenem („Vojtěch Dyk“) → je to křestní jméno někoho jiného.
       if (m[3] && m[2].toLowerCase() === prijmeni.toLowerCase()) continue;
@@ -232,6 +232,94 @@ export function toMarkdown(result) {
   return lines.join('\n') + '\n';
 }
 
+export const MAX_ARCHIV = 6000;
+export const MAX_NA_ZDROJ = 8;
+export const MAX_TITULEK = 200;
+
+// Témata přehledu: první shoda vyhrává (bez diakritiky, začátek slova).
+export const TEMATA = [
+  ['legislativa', ['zakon', 'novel', 'vyhlask', 'snemovn', 'senat', 'vlad', 'poslanc', 'legislativ', 'narizeni', 'ustavni']],
+  ['penize', ['uhrad', 'rozpoc', 'pojistn', 'miliard', 'milion', 'financ', 'plat', 'odmen', 'dotac', 'deficit', 'cen']],
+  ['personal', ['lekar', 'sestr', 'personal', 'odbor', 'stavk', 'atestac', 'medik', 'zamestnan', 'prescas']],
+  ['leky', ['lek', 'leciv', 'lekarn', 'sukl', 'vakcin', 'ockovan', 'antibiotik', 'farma']],
+  ['prevence', ['prevenc', 'screening', 'prohlidk', 'koureni', 'alkohol', 'obezit', 'zdravy zivotni']],
+  ['nemocnice', ['nemocnic', 'zachrank', 'pohotovost', 'urgent', 'luzk', 'ambulanc', 'ordinac', 'operac', 'porodnic', 'pacient', 'pece', 'peci', 'klinik', 'lecb', 'chirurg', 'transplant', 'onkolog', 'rakovin', 'diabet', 'kardio']],
+  ['dusevni', ['dusevni', 'psychiatr', 'psycholog', 'depres', 'sebevra', 'zavislost']],
+  ['digitalizace', ['digital', 'ezdrav', 'erecept', 'ehr', 'telemedic', 'umela inteligenc', 'data', 'registr']],
+  ['verejne-zdravi', ['hygien', 'epidemi', 'chripk', 'covid', 'nakaz', 'infekc', 'zloutenk', 'spalnick']],
+];
+
+/** Téma titulku podle klíčových slov; nic nesedí → 'ostatni'. */
+export function tema(titulek) {
+  const t = fold(titulek);
+  for (const [id, slova] of TEMATA) if (slova.some(k => new RegExp(`(^|[^a-z])${k}`).test(t))) return id;
+  return 'ostatni';
+}
+
+// Rutinní úřední oznámení nemají v „nejdůležitějších“ co dělat.
+const RUTINA = /(^|[^a-z])(vyberove(ho)? rizeni|volne misto|pozvanka|vyrocni zprav)/;
+const POLITIKA = ['zakon', 'novel', 'vyhlask', 'snemovn', 'vlad', 'ministr', 'rozpoc', 'uhrad', 'pojistn', 'reform', 'dohodovaci', 'stavk'];
+const INSTITUCE = new Set(['mz', 'sukl', 'vzp', 'zpmv', 'zp-skoda', 'szp', 'kancelar-zp', 'clk', 'clnk', 'spl', 'lok-scl', 'nrr']);
+
+/**
+ * Váha položky = odhad dopadu na zdravotní politiku. Jen z titulku a zdroje:
+ * +3 jmenuje osobu ze seznamu, +2 za každé politické slovo (nejvýš 4),
+ * +2 zdroj je instituce, která rozhoduje nebo vyjednává, +1 komentář.
+ * Rutinní oznámení (výběrová řízení, volná místa, pozvánky) mají váhu 0.
+ */
+export function vaha(k, zdroj) {
+  const t = fold(k.titulek);
+  if (RUTINA.test(t)) return 0;
+  let v = 0;
+  if (k.osoby?.length) v += 3;
+  v += Math.min(4, 2 * POLITIKA.filter(s => new RegExp(`(^|[^a-z])${s}`).test(t)).length);
+  if (INSTITUCE.has(zdroj?.id)) v += 2;
+  if (/(^|[^a-z])(komentar|glosa|nazor)/.test(t) || /nazory/.test(zdroj?.id ?? '')) v += 1;
+  return v;
+}
+
+/**
+ * Položky pro stránku hlasy.html: titulek, odkaz, zdroj, téma a váha.
+ * Nejvýš MAX_NA_ZDROJ položek na zdroj a běh, aby jeden kanál nepřehlušil ostatní.
+ */
+export function toDebaty(result, data, { perZdroj = MAX_NA_ZDROJ } = {}) {
+  const byId = new Map((data.zdroje ?? []).map(z => [z.id, z]));
+  const pocet = new Map();
+  const seen = new Set();
+  const polozky = [];
+  for (const k of [...result.kandidati].sort((a, b) => b.kdy.localeCompare(a.kdy) || a.url.localeCompare(b.url))) {
+    const z = byId.get(k.zdroj);
+    const klic = `${k.zdroj}\u0000${fold(k.titulek)}`;
+    // Stejný titulek z jednoho zdroje (opakovaná úřední oznámení) jen jednou.
+    if (!z || !/^https:\/\//.test(k.url) || seen.has(k.url) || seen.has(klic)) continue;
+    seen.add(klic);
+    const n = pocet.get(k.zdroj) ?? 0;
+    if (n >= perZdroj) continue;
+    pocet.set(k.zdroj, n + 1);
+    seen.add(k.url);
+    const titulek = k.titulek.replace(/\s+/g, ' ').trim();
+    if (!titulek) continue;
+    polozky.push({
+      kdy: k.kdy,
+      titulek: titulek.length > MAX_TITULEK ? `${titulek.slice(0, MAX_TITULEK - 1)}…` : titulek,
+      url: k.url,
+      zdroj: k.zdroj,
+      tema: tema(titulek),
+      vaha: vaha(k, z),
+      ...(k.osoby.length ? { osoby: k.osoby } : {}),
+    });
+  }
+  return polozky;
+}
+
+/** Archiv roste: nové položky se přidají ke starým (klíč = url), nic se nemaže až do stropu. */
+export function mergeDebaty(stare, nove, generatedAt, { max = MAX_ARCHIV } = {}) {
+  const byUrl = new Map();
+  for (const p of [...(stare?.polozky ?? []), ...nove]) if (p?.url) byUrl.set(p.url, p);
+  const polozky = [...byUrl.values()].sort((a, b) => b.kdy.localeCompare(a.kdy) || b.vaha - a.vaha || a.url.localeCompare(b.url)).slice(0, max);
+  return { version: '1.0', generated_at: generatedAt, polozky };
+}
+
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function get(url, fetchImpl) {
@@ -291,6 +379,11 @@ async function main() {
   const result = await fetchHlasy(data, { days });
   const out = opt('--out');
   if (out) fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
+  const deb = opt('--debaty');
+  if (deb) {
+    const stare = fs.existsSync(deb) ? JSON.parse(fs.readFileSync(deb, 'utf8')) : { polozky: [] };
+    fs.writeFileSync(deb, JSON.stringify(mergeDebaty(stare, toDebaty(result, data), result.generated_at), null, 2) + '\n');
+  }
   const md = opt('--markdown');
   if (md) fs.writeFileSync(md, toMarkdown(result));
   for (const z of result.zdroje) console.log(`${z.id}: ${z.stav} (${z.duvod})`);

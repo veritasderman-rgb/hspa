@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zdravotnictví dnes: přehled debat · HSPA Monitor</title>
+<meta name="description" content="Denní přehled toho, o čem se ve zdravotnictví právě mluví: titulky z ministerstva, pojišťoven, komor, odborných médií a podcastů, seřazené podle dopadu na zdravotní politiku. S odkazem na původní text.">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+  <link rel="canonical" href="https://skorezdravotnictvi.cz/hlasy" data-seo-injected="1">
+  <meta property="og:url" content="https://skorezdravotnictvi.cz/hlasy" data-seo-injected="1">
+  <script type="application/ld+json" data-seo-injected="1">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://skorezdravotnictvi.cz/#organization",
+      "name": "HSPA Monitor",
+      "alternateName": "Skóre zdravotnictví",
+      "url": "https://skorezdravotnictvi.cz/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://skorezdravotnictvi.cz/assets/brand/og-default.png"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61590403735200",
+        "https://x.com/SkoreZdravko",
+        "https://www.instagram.com/skorezdravotnictvi/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://skorezdravotnictvi.cz/#website",
+      "name": "HSPA Monitor — Zdravé Česko",
+      "url": "https://skorezdravotnictvi.cz/",
+      "inLanguage": "cs-CZ",
+      "publisher": {
+        "@id": "https://skorezdravotnictvi.cz/#organization"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Zdravotnictví dnes</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="main">
+  <section class="hl-wrap" aria-labelledby="hlHeading">
+    <div class="leg-plan-head">
+      <div class="ed-kicker">Zdravotnictví dnes</div>
+      <h1 id="hlHeading">O čem se ve zdravotnictví právě mluví</h1>
+      <p class="leg-plan-lead">
+        Titulky z ministerstva, pojišťoven, komor, odborných médií a podcastů na jednom místě. Řadíme je podle toho, jak moc se týkají zdravotní politiky. Cizí texty nepřebíráme: u každého je jen titulek, zdroj a odkaz na originál.
+      </p>
+      <p class="leg-plan-lead" id="hlStav"></p>
+      <div class="hl-tabs" role="group" aria-label="Období">
+        <button type="button" class="hl-tab" data-dny="2" aria-pressed="true">Dnes a včera</button>
+        <button type="button" class="hl-tab" data-dny="7" aria-pressed="false">Týden</button>
+        <button type="button" class="hl-tab" data-dny="30" aria-pressed="false">Měsíc</button>
+        <button type="button" class="hl-tab" data-dny="60" aria-pressed="false">Dva měsíce</button>
+        <button type="button" class="hl-tab" data-dny="0" aria-pressed="false">Celý archiv</button>
+      </div>
+    </div>
+
+    <h2 class="hl-h" id="hlTopHeading">Nejdůležitější</h2>
+    <div class="hl-top" id="hlTop"></div>
+
+    <h2 class="hl-h">Kdo co řekl</h2>
+    <p class="leg-plan-lead hl-pad">Titulky, které jmenují někoho z našeho seznamu funkcí.</p>
+    <ul class="hl-list" id="hlKdo"></ul>
+
+    <h2 class="hl-h">Podle témat</h2>
+    <div class="hl-tabs hl-pad" id="hlTemata" role="group" aria-label="Téma"></div>
+    <ul class="hl-list" id="hlVse"></ul>
+    <div class="hl-pad"><button type="button" class="hl-tab hidden" id="hlDalsi">Zobrazit další</button></div>
+    <div class="empty-state hidden" id="hlEmpty">V tomto období zatím nic nemáme.</div>
+  </section>
+
+  <section aria-labelledby="hlasyHeading">
+    <div class="leg-plan-head leg-radar-head">
+      <div class="ed-kicker">Hlasy ze zdravotnictví</div>
+      <h2 id="hlasyHeading">Texty, ke kterým máme data</h2>
+      <p class="leg-plan-lead">
+        Vybrané texty lidí, kteří zdravotnictví řídí, zastupují nebo komentují. U každého uvádíme, o čem je, a indikátory, které k tématu měříme. Kde text obsahuje ověřitelné faktické tvrzení, přidáváme verdikt podle pravidel <a href="barometr.html">Ověřovny</a>.
+      </p>
+      <p class="leg-plan-lead" id="hlasyZdroje"></p>
+      <div class="filters-actions" style="padding:8px 0 0;">
+        <span class="badge" id="hlasyCount">0</span>
+      </div>
+    </div>
+    <div class="bar-list" id="hlasyList"></div>
+    <div class="empty-state hidden" id="hlasyEmpty">Zatím žádné texty.</div>
+  </section>
+
+  <section class="bar-method" aria-labelledby="hlMethodHeading">
+    <div class="bar-method-inner">
+      <div class="ed-kicker">Jak přehled vzniká</div>
+      <h2 id="hlMethodHeading">Co tu je a co ne</h2>
+      <p>Automat jednou denně přečte veřejné kanály RSS zdrojů, které to dovolují, a uloží titulek, datum a odkaz. Text článků nečte a neukládá. Zdroje, které si strojové čtení nepřejí, vynecháváme. Pořadí určuje jednoduché pravidlo: výš jsou titulky, které jmenují člověka z našeho seznamu funkcí, mluví o zákonech, úhradách nebo rozpočtu, nebo pocházejí od instituce, která rozhoduje. Zařazení titulku není naše hodnocení jeho obsahu. Chybu nebo nesouhlas pište na <a href="mailto:josef@josefpavlovic.cz">josef@josefpavlovic.cz</a>. Podrobně v <a href="https://github.com/veritasderman-rgb/hspa/blob/main/docs/metodika-barometr.md">metodice, § 8</a>.</p>
+    </div>
+  </section>
+
+  <section class="tool-siblings" id="toolSiblings" aria-label="Související nástroje"></section>
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/hlasy.js"></script>
+
+</body>
+</html>

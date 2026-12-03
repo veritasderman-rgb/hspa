@@ -7,11 +7,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { validateHlasy, VALID_KATEGORIE, MAX_CITACE } from '../ingest/validate-hlasy.js';
+import { validateHlasy, validateDebaty, VALID_KATEGORIE, VALID_TEMA, MAX_CITACE } from '../ingest/validate-hlasy.js';
 import {
   parseRobots, robotsAllows, parseFeed, matchOsoby, selectKandidati, jeZdravotnicke, toMarkdown, fetchHlasy,
+  tema, vaha, toDebaty, mergeDebaty, TEMATA, MAX_NA_ZDROJ,
 } from '../ingest/fetchers/hlasy.js';
-import { sortZaznamy, visibleArticles, computeHlasyStats, renderZaznam, KATEGORIE_LABELS } from '../src/hlasy.js';
+import {
+  sortZaznamy, visibleArticles, computeHlasyStats, renderZaznam, KATEGORIE_LABELS,
+  TEMA_LABELS, vObdobi, nejdulezitejsi, pocetTemat, renderPolozka, denPred,
+} from '../src/hlasy.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -180,6 +184,9 @@ test('párování: příjmení v titulku nebo autorovi, i skloňované a bez dia
   assert.deepEqual(matchOsoby({ titulek: 'Vojtěch Dyk vydal desku', autor: '' }, V), []);
   assert.deepEqual(matchOsoby({ titulek: 'Vojtěcha kárá vlastní úřad', autor: '' }, V), ['ministr']);
   assert.deepEqual(matchOsoby({ titulek: 'Rozhovor', autor: 'Adam Vojtěch' }, V), ['ministr']);
+  const E = [{ id: 'engel', jmeno: 'Martin Engel' }];
+  assert.deepEqual(matchOsoby({ titulek: 'Information in English', autor: '' }, E), []);
+  assert.deepEqual(matchOsoby({ titulek: 'Lékaři s Englem jdou do stávky', autor: '' }, E), ['engel']);
 });
 
 test('filtr tématu: zdravotnický titulek ano, ostatní ne', () => {
@@ -278,4 +285,80 @@ test('stránka: záznam se vykreslí s odkazem na originál a bez neescapovanéh
   assert.match(html, /Jan Vzor · předseda, Svaz · 1\. 12\. 2026/);
   assert.match(html, /Ukazatel · 12,5 % \(2025\)/);
   assert.match(html, /Téma a data/);
+});
+
+// ── Přehled debat (hlasy.html) ─────────────────────────────────────────────
+
+test('přehled: uložený dataset je validní a nese jen titulky a odkazy', () => {
+  const deb = read('hlasy-debaty.json');
+  assert.deepEqual(validateDebaty(deb, data), []);
+  assert.ok(deb.polozky.length > 0);
+});
+
+test('přehled: validátor odmítne text článku, ruční zdroj a neznámé téma', () => {
+  const z = data.zdroje.find(x => x.rezim === 'auto').id;
+  const r = data.zdroje.find(x => x.rezim === 'rucni').id;
+  const ok = { kdy: '2026-12-01', titulek: 'Titulek', url: 'https://a.example/1', zdroj: z, tema: 'penize', vaha: 2 };
+  const v = polozky => validateDebaty({ generated_at: 'x', polozky }, data);
+  assert.deepEqual(v([ok]), []);
+  assert.match(v([{ ...ok, perex: 'text článku' }]).join(), /nepovolené pole 'perex'/);
+  assert.match(v([{ ...ok, zdroj: r }]).join(), /není v režimu auto/);
+  assert.match(v([{ ...ok, tema: 'sport' }]).join(), /tema 'sport'/);
+  assert.match(v([ok, ok]).join(), /duplicitní url/);
+});
+
+test('přehled: témata sběrače, validátoru a stránky jsou stejná', () => {
+  const ids = [...TEMATA.map(t => t[0]), 'ostatni'].sort();
+  assert.deepEqual(ids, [...VALID_TEMA].sort());
+  assert.deepEqual(Object.keys(TEMA_LABELS).sort(), ids);
+});
+
+test('přehled: téma a váha z titulku', () => {
+  assert.equal(tema('Novela zákona o veřejném zdravotním pojištění'), 'legislativa');
+  assert.equal(tema('Sestry žádají vyšší platy'), 'penize');
+  assert.equal(tema('Podzimní koncert'), 'ostatni');
+  assert.equal(vaha({ titulek: 'Koncert', osoby: [] }, { id: 'x' }), 0);
+  assert.equal(vaha({ titulek: 'Ministr podepsal úhradovou vyhlášku', osoby: ['m'] }, { id: 'mz' }), 3 + 4 + 2);
+  assert.equal(vaha({ titulek: 'Komentář: nic', osoby: [] }, { id: 'x' }), 1);
+  assert.equal(vaha({ titulek: 'Vyhlášení výběrového řízení před uzavřením smlouvy o úhradě', osoby: [] }, { id: 'mz' }), 0);
+  assert.equal(tema('Vyhlášení výsledků ankety'), 'ostatni');
+});
+
+test('přehled: strop na zdroj a rostoucí archiv bez duplicit', () => {
+  const d = { zdroje: [{ id: 'a' }], osoby: [] };
+  const kandidati = Array.from({ length: MAX_NA_ZDROJ + 5 }, (_, i) => ({ zdroj: 'a', osoby: [], kdy: '2026-12-01', titulek: `T ${i}`, url: `https://a.example/${i}` }));
+  const nove = toDebaty({ kandidati }, d);
+  assert.equal(nove.length, MAX_NA_ZDROJ);
+  const stejne = [1, 2, 3].map(i => ({ zdroj: 'a', osoby: [], kdy: '2026-12-01', titulek: 'Vyhlášení výběrového řízení', url: `https://a.example/v${i}` }));
+  assert.equal(toDebaty({ kandidati: stejne }, d).length, 1);
+  const stare = { polozky: [{ kdy: '2026-10-01', titulek: 'Stará', url: 'https://a.example/stara', zdroj: 'a', tema: 'ostatni', vaha: 0 }, nove[0]] };
+  const m = mergeDebaty(stare, nove, '2026-12-03T00:00:00Z');
+  assert.equal(m.polozky.length, MAX_NA_ZDROJ + 1);
+  assert.equal(m.polozky.at(-1).url, 'https://a.example/stara');
+});
+
+test('stránka: období, nejdůležitější a počty témat', () => {
+  const P = [
+    { kdy: '2026-12-03', url: 'u1', zdroj: 'a', tema: 'penize', vaha: 5 },
+    { kdy: '2026-12-02', url: 'u2', zdroj: 'a', tema: 'penize', vaha: 7 },
+    { kdy: '2026-12-02', url: 'u3', zdroj: 'a', tema: 'leky', vaha: 6 },
+    { kdy: '2026-11-20', url: 'u4', zdroj: 'b', tema: 'leky', vaha: 9 },
+    { kdy: '2026-12-03', url: 'u5', zdroj: 'b', tema: 'ostatni', vaha: 0 },
+    { kdy: '2026-12-09', url: 'u6', zdroj: 'b', tema: 'ostatni', vaha: 9 },
+  ];
+  assert.equal(denPred('2026-12-03', 1), '2026-12-02');
+  assert.deepEqual(vObdobi(P, 2, '2026-12-03').map(p => p.url), ['u1', 'u2', 'u3', 'u5']);
+  assert.equal(vObdobi(P, 30, '2026-12-03').length, 5);
+  assert.equal(vObdobi(P, 0, '2026-12-03').length, 5);
+  // nejvýš dvě z jednoho zdroje, nulová váha se mezi nejdůležitější nedostane
+  assert.deepEqual(nejdulezitejsi(vObdobi(P, 30, '2026-12-03')).map(p => p.url), ['u4', 'u2', 'u3']);
+  assert.deepEqual(pocetTemat(vObdobi(P, 2, '2026-12-03')), [['penize', 2], ['leky', 1], ['ostatni', 1]]);
+});
+
+test('stránka: položka přehledu escapuje titulek a odkazuje ven', () => {
+  const html = renderPolozka({ kdy: '2026-12-03', titulek: '<b>X</b>', url: 'https://a.example/1', zdroj: 'a', tema: 'penize', vaha: 1, osoby: ['k'] },
+    { zdrojeById: new Map([['a', { nazev: 'Zdroj A', druh: 'podcast' }]]), osobyById: new Map([['k', { jmeno: 'Jan Novák' }]]) });
+  assert.ok(!html.includes('<b>X</b>'));
+  assert.match(html, /rel="noopener nofollow"/);
+  assert.match(html, /Zdroj A · podcast · Jan Novák/);
 });
