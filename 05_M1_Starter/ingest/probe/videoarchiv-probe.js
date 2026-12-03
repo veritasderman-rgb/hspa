@@ -28,11 +28,28 @@ const cast = arg('cast') ?? '5748';
 
 const tryGet = async (u, o) => { for (let i = 0; i < 3; i++) { try { return await get(u, o); } catch (e) { console.log(`chyba ${u}: ${e.cause?.code ?? e.message}`); await sleep(15000); } } return ''; };
 
-for (const js of ['js/va-index.js', 'js/va-player.js', 'js/va-player-ui.js']) show(js, await tryGet(BASE + js), 30000);
-for (const q of ['', '?limit=40&offset=0&sort=ts&order=desc', '?search=zdravotnictv%C3%AD&limit=60&offset=0', '?cat=3&obdobi=10&limit=40']) show(`akce_data.php${q}`, await tryGet(`${BASE}akce_data.php${q}`), 12000);
-show(`playa.php?cast=${cast}`, await tryGet(`${BASE}playa.php?cast=${encodeURIComponent(cast)}`), 25000);
-const podm = await tryGet(`${BASE}podminky.php`);
-show('podminky.php (text)', podm.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), 6000);
+// Seznam záznamů: akce_data.php vrací vždy celý seznam; filtrujeme tady.
+const listTxt = await tryGet(`${BASE}akce_data.php`);
+let rows = [];
+try { rows = JSON.parse(listTxt).rows ?? []; } catch (e) { console.log(`akce_data.php: nejde přečíst (${e.message})`); }
+const cats = {};
+for (const r of rows) cats[r.catname] = (cats[r.catname] ?? 0) + 1;
+show('kategorie (počty)', JSON.stringify(cats, null, 1), 4000);
+const zdrav = rows.filter(r => /zdravotn/i.test(`${r.Name} ${r.Text}`));
+show(`záznamy se „zdravotn“ (${zdrav.length})`, zdrav.map(r => JSON.stringify(r)).join('\n'), 40000);
+const vybory = rows.filter(r => /výbor/i.test(r.catname) && r.obdobi === '10');
+show(`Jednání výborů, období 10 (${vybory.length})`, vybory.map(r => `${r.Id} | ${r.ts} | ${r.catname} | ${r.Name}`).join('\n'), 20000);
+
+const vybrane = zdrav.filter(r => r.obdobi === '10').sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 3);
+for (const r of vybrane) {
+  const sub = await tryGet(`${BASE}subakce_data.php?Id=${encodeURIComponent(r.Id)}`);
+  show(`subakce_data.php?Id=${r.Id} (${r.Name})`, sub, 6000);
+  let casti = [];
+  try { const j = JSON.parse(sub); casti = Array.isArray(j) ? j : (j.rows ?? []); } catch { /* vypsáno výše */ }
+  const c = casti[0]?.Id ?? casti[0]?.id ?? casti[0]?.cast;
+  if (c) show(`part.php?cast=${c}`, await tryGet(`${BASE}part.php?cast=${encodeURIComponent(c)}`), 8000);
+}
+show(`part.php?cast=${cast}`, await tryGet(`${BASE}part.php?cast=${encodeURIComponent(cast)}`), 8000);
 for (const u of extra) {
   if (!u.startsWith(BASE) && !u.startsWith('https://www.psp.cz/eknih/')) { console.log(`přeskočeno (mimo povolené cesty): ${u}`); continue; }
   show(u, await tryGet(u), 25000);
