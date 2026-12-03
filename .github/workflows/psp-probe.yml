@@ -29,6 +29,10 @@ on:
         description: 'Další URL na videoarchiv.psp.cz nebo www.psp.cz/eknih/ oddělené čárkou (jen s volbou videoarchiv)'
         required: false
         default: ''
+      fotky:
+        description: 'ano = vypíše do logu oficiální fotografie členů výboru (předloha kreslených portrétů) a skončí'
+        required: false
+        default: ''
       projevy:
         description: 'Zkušební sběr vystoupení členů výboru ze stenoprotokolů: čísla schůzí oddělená čárkou (výpis do logu)'
         required: false
@@ -71,9 +75,11 @@ jobs:
           PROBE_VA: ${{ inputs.videoarchiv }}
           PROBE_URLS: ${{ inputs.urls }}
           PROBE_PROJEVY: ${{ inputs.projevy }}
+          PROBE_FOTKY: ${{ inputs.fotky }}
           PROBE_OD: ${{ inputs.od }}
         run: |
           set -uo pipefail
+          if [ "${PROBE_FOTKY:-}" = "ano" ]; then node ingest/fetchers/psp-fotky.js --stdout; exit $?; fi
           if [ -n "${PROBE_VA:-}" ]; then
             if ! printf '%s' "${PROBE_VA}" | grep -Eq '^[0-9]+$'; then echo "::error::Neplatný 'videoarchiv'."; exit 2; fi
           fi

@@ -518,3 +518,58 @@ test('přepis: limit minut ořízne i první úsek', async () => {
   assert.deepEqual(limitUseku(12.2), ['-t', '13']);
   assert.deepEqual(limitUseku(Infinity), []);
 });
+
+test('kresby: každé téma i kategorie osoby má vlastní kresbu', async () => {
+  const { KRESBY, kresba, kresbaOsoby, inicialy, kresbyDefs } = await import('../src/hlasy-kresby.js');
+  const { TEMA_LABELS, KATEGORIE_LABELS } = await import('../src/hlasy.js');
+  for (const t of Object.keys(TEMA_LABELS)) assert.ok(KRESBY[t], `chybí kresba tématu ${t}`);
+  for (const k of Object.keys(KATEGORIE_LABELS)) assert.ok(KRESBY[kresbaOsoby({ kategorie: k })], `chybí kresba kategorie ${k}`);
+  assert.equal(kresbaOsoby({ kategorie: 'stat', instituce: 'Poslanecká sněmovna Parlamentu ČR' }), 'snemovna');
+  assert.equal(kresbaOsoby({ kategorie: 'stat', instituce: 'Státní ústav pro kontrolu léčiv' }), 'urad-leky');
+  assert.equal(kresbaOsoby({}), 'ostatni');
+  assert.match(kresba('neexistuje'), /aria-hidden="true"/);
+  for (const [k, v] of Object.entries(KRESBY)) assert.doesNotMatch(v, /<image|href=|<script/i, `kresba ${k} nesmí odkazovat ven`);
+  assert.match(kresbyDefs(), /id="nv-srafa"/);
+  assert.equal(inicialy('Adam Vojtěch'), 'AV');
+  assert.equal(inicialy('Zdenka Němečková Crkvenjaš'), 'ZC');
+  assert.equal(inicialy(null), '');
+});
+
+test('portréty: seznam sedí se soubory a s osobami, bez portrétu je monogram', async () => {
+  const fs = await import('node:fs');
+  const { portret, nastavPortrety, recnici, renderRecnici } = await import('../src/hlasy.js');
+  const man = JSON.parse(fs.readFileSync(new URL('../data/hlasy-portrety.json', import.meta.url), 'utf8'));
+  const osoby = JSON.parse(fs.readFileSync(new URL('../data/hlasy.json', import.meta.url), 'utf8')).osoby;
+  const ids = new Set(osoby.map(o => o.id));
+  const soubory = fs.readdirSync(new URL('../assets/hlasy/portrety/', import.meta.url)).filter(f => f.endsWith('.webp')).map(f => f.replace('.webp', '')).sort();
+  assert.deepEqual([...man.portrety].sort(), soubory);
+  for (const id of man.portrety) assert.ok(ids.has(id), `portrét ${id} nemá osobu v hlasy.json`);
+  assert.match(man.zdroj, /Poslanecké sněmovny/);
+
+  nastavPortrety(['a']);
+  assert.match(portret({ id: 'a', jmeno: 'Jan Novák' }), /<img class="nv-portret" src="assets\/hlasy\/portrety\/a\.webp" alt=""/);
+  const m = portret({ id: 'b', jmeno: 'Jan Novák', kategorie: 'komora' });
+  assert.match(m, /nv-monogram/);
+  assert.match(m, /<b>JN<\/b>/);
+  assert.doesNotMatch(portret({ id: 'c', jmeno: null }), /<b>/);
+
+  const pr = [{ osoba: 'a', slov: 100 }, { osoba: 'b', slov: 300 }, { osoba: 'a', slov: 50 }];
+  assert.deepEqual(recnici(pr), [{ osoba: 'b', slov: 300, vystoupeni: 1 }, { osoba: 'a', slov: 150, vystoupeni: 2 }]);
+  const html = renderRecnici(pr, new Map([['a', { id: 'a', jmeno: 'Jan Novák' }], ['b', { id: 'b', jmeno: 'Eva Malá' }]]));
+  assert.match(html, /width:100%/);
+  assert.match(html, /width:50%/);
+  assert.equal(renderRecnici([], new Map()), '');
+  nastavPortrety([]);
+});
+
+test('psp-fotky: robots.txt, číslo poslance a adresa fotografie', async () => {
+  const { zakazyRobots, jeZakazano, pspId, fotoZDetailu } = await import('../ingest/fetchers/psp-fotky.js');
+  const z = zakazyRobots('User-agent: Zly\nDisallow: /\n\nUser-agent: *\nDisallow: /*.mp3$\nDisallow: /doc/\n');
+  assert.equal(jeZakazano('/doc/x.pdf', z), true);
+  assert.equal(jeZakazano('/a/b.mp3', z), true);
+  assert.equal(jeZakazano('/eknih/cdrom/2025ps/eknih/2025ps/poslanci/i6534.jpg', z), false);
+  assert.equal(pspId('https://www.psp.cz/sqw/detail.sqw?id=6534'), '6534');
+  assert.equal(pspId('https://example.org'), null);
+  assert.equal(fotoZDetailu('<img src="/eknih/cdrom/2025ps/eknih/2025ps/poslanci/i6534.jpg" alt="">'), 'https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/i6534.jpg');
+  assert.equal(fotoZDetailu('<img src="/logo.png">'), null);
+});
