@@ -21,6 +21,14 @@ on:
         description: 'Čísla sněmovních dokumentů (PN) oddělená čárkou'
         required: false
         default: '1813,1796'
+      videoarchiv:
+        description: 'Průzkum videoarchiv.psp.cz místo tisků: číslo záznamu (cast), prázdné = běžný průzkum'
+        required: false
+        default: ''
+      urls:
+        description: 'Další URL na videoarchiv.psp.cz oddělené čárkou (jen s volbou videoarchiv)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -52,8 +60,16 @@ jobs:
         env:
           PROBE_TISK: ${{ inputs.tisk }}
           PROBE_SD: ${{ inputs.sd }}
+          PROBE_VA: ${{ inputs.videoarchiv }}
+          PROBE_URLS: ${{ inputs.urls }}
         run: |
           set -uo pipefail
+          if [ -n "${PROBE_VA:-}" ]; then
+            if ! printf '%s' "${PROBE_VA}" | grep -Eq '^[0-9]+$'; then echo "::error::Neplatný 'videoarchiv'."; exit 2; fi
+            if ! printf '%s' "${PROBE_URLS:-}" | grep -Eq '^[A-Za-z0-9:/?&=._%,+-]*$'; then echo "::error::Neplatné 'urls'."; exit 2; fi
+            node ingest/probe/videoarchiv-probe.js --cast "${PROBE_VA}" --urls "${PROBE_URLS:-}"
+            exit $?
+          fi
           TISK="${PROBE_TISK:-235}"
           SD="${PROBE_SD:-1813,1796}"
           if ! printf '%s' "${TISK}" | grep -Eq '^[0-9]+$'; then echo "::error::Neplatný 'tisk'."; exit 2; fi
