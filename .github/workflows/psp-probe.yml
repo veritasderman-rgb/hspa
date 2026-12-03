@@ -30,7 +30,7 @@ on:
         required: false
         default: ''
       fotky:
-        description: 'ano = vypíše do logu oficiální fotografie členů výboru (předloha kreslených portrétů) a skončí'
+        description: 'ano = vypíše do logu oficiální fotografie členů výboru (předloha kreslených portrétů) a skončí; dalsi = jen osoby s foto_psp mimo výbor'
         required: false
         default: ''
       projevy:
@@ -80,6 +80,7 @@ jobs:
         run: |
           set -uo pipefail
           if [ "${PROBE_FOTKY:-}" = "ano" ]; then node ingest/fetchers/psp-fotky.js --stdout; exit $?; fi
+          if [ "${PROBE_FOTKY:-}" = "dalsi" ]; then node ingest/fetchers/psp-fotky.js --stdout --jen-dalsi; exit $?; fi
           if [ -n "${PROBE_VA:-}" ]; then
             if ! printf '%s' "${PROBE_VA}" | grep -Eq '^[0-9]+$'; then echo "::error::Neplatný 'videoarchiv'."; exit 2; fi
           fi

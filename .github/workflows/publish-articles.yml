@@ -1,6 +1,10 @@
 name: Publish scheduled articles
 
-# Spouští se každý den v 04:00 UTC (= 06:00 CEST / 05:00 CET v zimě).
+# Spouští se každý den v 03:17 UTC (= 05:17 CEST / 04:17 CET v zimě), mimo celou
+# hodinu, kde GitHub plánované běhy nejvíc zpožďuje (issue #1454: běhy z 04:00
+# startovaly až odpoledne a 2. 12. 2026 běh nepřišel vůbec). Druhý běh v 09:47 UTC
+# je záchranný: když už dnes článek vyšel, skript skončí bez změny
+# (publishedToday v scripts/publish-scheduled.js).
 # Vybere a publikuje NEJVÝŠE JEDEN článek z fronty data/articles.json —
 # nejaktuálnější (nejbližší topical_until), jinak nejdéle připravený
 # (nejstarší ready_since). scheduled_for funguje jako „ne dřív než".
@@ -9,8 +13,14 @@ name: Publish scheduled articles
 
 on:
   schedule:
-    - cron: '0 4 * * *'
+    - cron: '17 3 * * *'
+    - cron: '47 9 * * *'
   workflow_dispatch:  # umožní manuální spuštění z GitHub UI
+    inputs:
+      force:
+        description: 'Vydat článek, i když už dnes jeden vyšel (ano = druhý článek dne)'
+        required: false
+        default: 'ne'
 
 permissions:
   contents: write
@@ -56,6 +66,8 @@ jobs:
         run: npm ci
 
       - name: Run publish-scheduled
+        env:
+          PUBLISH_FORCE: ${{ inputs.force == 'ano' && '1' || '0' }}
         run: node scripts/publish-scheduled.js | tee /tmp/publish-out.txt
 
       - name: Regenerate RSS feed

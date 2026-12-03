@@ -380,7 +380,7 @@ const PRIORITIES = [
     articles: [
       { href: '/clanek-rakovina-tlusteho-streva.html', title: 'Tichá epidemie. Proč Česko prohrává souboj s rakovinou střeva' },
       { href: '/clanek-vydaje-prevence.html', title: 'Dvě a tři čtvrtě procenta. Proč Česko utrácí na prevenci málo' },
-      { href: '/clanek-alkohol-spotreba.html', title: 'Čtrnáct litrů. Proč Česko pije nejvíc v OECD' },
+      { href: '/clanek-alkohol-spotreba.html', title: 'Česko vypije 10,6 litru čistého alkoholu na osobu a je sedmé v OECD' },
       { href: '/clanek-koureni.html', title: 'Šestnáct procent kouří denně. Česko kleslo pod průměr EU' },
     ],
     strategies: ['zdravi_2030', 'who_ncd_action_plan', 'screening_program_kolorektalni', 'eu_beating_cancer_plan'],

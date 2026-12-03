@@ -104,6 +104,7 @@ git push -u origin claude/<branch>
 ├── pojistovny-aplikace-dotaznik.html ← Srovnávač pojišťoven: veřejný dotazník „Aplikace vaší pojišťovny: zkuste osm úkolů“ (sada aplikace-ukoly z data/pojistovny-otazky.json, formulář src/zp-dotaznik.js, odpovědi přes api/dotaznik.js)
 ├── pojistovna.html             ← Srovnávač pojišťoven (od 21. 11. 2026 znovu pod heslem — `middleware.js`, proměnná `POJISTOVNY_HESLO` ve Vercelu; mimo navigaci a sitemapu): profil jedné pojišťovny (`?zp=<kód>`), bez parametru rozcestník sedmi ZP
 ├── hlasy.html                  ← Zdravotnictví dnes v novinové sazbě: titulní strana a přehled debat (titulky z RSS zdrojů a podcastů podle období a váhy, data/hlasy-debaty.json), Ze Sněmovny (vystoupení členů zdravotního výboru na plénu ze stenoprotokolů, data/hlasy-projevy.json, sběrač ingest/fetchers/psp-projevy.js, workflow hlasy-projevy.yml; záznamy výboru z videoarchivu), Hlasy ze zdravotnictví (texty, ke kterým máme data; data/hlasy.json); vlastní čárové piktogramy, každý odkaz v nové záložce; src/hlasy.js, sběrač ingest/fetchers/hlasy.js, workflow hlasy.yml, metodika docs/metodika-barometr.md § 8
+├── hlasy-snemovna.html         ← Ze Sněmovny po bodech pořadu: bez parametru rejstřík bodů za dva měsíce, `?bod=s38-b7` všechna vystoupení členů výboru k jednomu bodu (klicBodu a renderBodStranka v src/hlasy.js; hlasy.html ukazuje jen šest ukázek a rejstřík)
 ├── o-projektu.html             ← O projektu, metodika
 ├── newsletter.html             ← Newsletter: teaser, přihlášení k odběru (Brevo přes /api/subscribe), archiv minulých čísel z data/newsletter-log.json — src/newsletter-page.js
 ├── jak-funguje.html            ← Jak HSPA hodnocení funguje (vysvětlení)
@@ -468,7 +469,7 @@ součást `npm run validate:all`) kontroluje:
 ### Publikační fronta — výběr článku dne
 
 Cron `scripts/publish-scheduled.js` (`.github/workflows/publish-articles.yml`,
-04:00 UTC) publikuje **nejvýše jeden článek denně**. Každý běh projde všechny
+03:17 UTC, záchranný běh 09:47 UTC) publikuje **nejvýše jeden článek denně**. Každý běh projde všechny
 připravené články (včetně nově přidaných) a vybere jeden podle pravidla:
 
 1. **Aktuálnost má přednost** — má-li některý kandidát pole `topical_until`

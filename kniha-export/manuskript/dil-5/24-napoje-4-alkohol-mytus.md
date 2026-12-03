@@ -64,7 +64,7 @@ Alkohol je ze zákona pro dospělé a u dětí o žádné „bezpečné dávce�
 
 Hlavní sdělení je posun v myšlení: **alkohol není zdravotní produkt a „zdravá sklenka“ je mýtus.** Neznamená to, že si dospělý nesmí dát pivo nebo víno — znamená to nevnímat to jako něco, co zdraví prospívá. Z hlediska rizika platí jednoduché pravidlo: méně je lépe a nula je nejbezpečnější, zvlášť kvůli rakovině. Alkohol také není nápoj na žízeň ani na každý den; tu od něj v sérii oddělujeme stejně jako limonády a energeťáky. Kdo chce pít méně, pomůže si tím, že alkohol nedrží doma jako samozřejmost a střídá ho s nealkoholickými dny — a že si nealko variantu nenahrazuje sladkou limonádou, ale vodou nebo neslazeným nápojem.
 
-Kolik se v Česku reálně vypije — a proč jsme v žebříčku OECD opakovaně na špici — rozebírá samostatný článek Čtrnáct litrů. Proč Česko pije nejvíc v OECD. Tady nám šlo o něco jiného: zbavit alkohol nálepky zdravého nápoje a ukázat, kolik cukru a kalorií se v něm často veze navíc.
+Kolik se v Česku reálně vypije — a proč se v žebříčku OECD držíme v první desítce — rozebírá samostatný článek Česko vypije 10,6 litru čistého alkoholu na osobu a je sedmé v OECD. Tady nám šlo o něco jiného: zbavit alkohol nálepky zdravého nápoje a ukázat, kolik cukru a kalorií se v něm často veze navíc.
 
 V prvním díle jsme rozebrali tekutý cukr, ve druhém mýtus zdravé šťávy a ve třetím energetické nápoje. **Pátý díl** bude pozitivní — co tedy pít (voda, čaj a pro dospělé neslazená káva) a jak si od sladkých nápojů odvyknout. **Šestý** pak shrne, co na slazené nápoje opravdu platí na úrovni politiky: od daně přes značení po vodu ve školách.
 
@@ -78,7 +78,7 @@ V prvním díle jsme rozebrali tekutý cukr, ve druhém mýtus zdravé šťávy 
 - Citace recenzovaných článků vycházejí z databáze PubMed (National Library of Medicine, USA).
 - WHO — No level of alcohol consumption is safe for our health (2023) — alkohol jako karcinogen 1. třídy; žádná bezpečná dávka; 23 300 nádorů v EU z lehkého/mírného pití (2017). who.int ↗
 - IARC — Alcohol consumption and ethanol (Group 1 carcinogen) — klasifikace karcinogenity. iarc.who.int ↗
-- Spotřeba alkoholu v ČR — samostatný článek Čtrnáct litrů. Proč Česko pije nejvíc v OECD a indikátor spotřeba alkoholu.
+- Spotřeba alkoholu v ČR — samostatný článek Česko vypije 10,6 litru čistého alkoholu na osobu a je sedmé v OECD a indikátor spotřeba alkoholu.
 - Tekutý cukr a volné cukry — díl 1 série o nápojích.
 - Pozn. k hodnotám: Kalorie a obsah cukru v nápojích jsou orientační (tabulky/obaly); konkrétní výrobky se liší. Relativní rizika jsou odhady z epidemiologických studií a popisují souvislost na úrovni populace. Tento text je osvětový a není výzvou k abstinenci ani k pití — pomoc se závislostí na alkoholu poskytují adiktologické ambulance a linky pomoci.
 

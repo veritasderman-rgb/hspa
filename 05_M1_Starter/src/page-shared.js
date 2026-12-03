@@ -666,10 +666,10 @@ export function renderModuleNav(activeId, { popups = 'auto' } = {}) {
         { id: 'rozhodovani',   label: 'Jak se rozhoduje',                href: 'jak-se-rozhoduje.html', match: ['jak-se-rozhoduje.html'] },
       ],
     },
-    { id: 'barometr',    label: 'Barometr',                href: 'barometr.html',           match: ['barometr.html', 'hlasy.html'],
+    { id: 'barometr',    label: 'Barometr',                href: 'barometr.html',           match: ['barometr.html', 'hlasy.html', 'hlasy-snemovna.html'],
       children: [
         { id: 'barometr-sliby', label: 'Barometr politických prohlášení', href: 'barometr.html', match: ['barometr.html'] },
-        { id: 'hlasy',          label: 'Zdravotnictví dnes: přehled debat', href: 'hlasy.html',   match: ['hlasy.html'] },
+        { id: 'hlasy',          label: 'Zdravotnictví dnes: přehled debat', href: 'hlasy.html',   match: ['hlasy.html', 'hlasy-snemovna.html'] },
       ],
     },
     { id: 'about',       label: 'O projektu',              href: 'o-projektu.html',         match: ['o-projektu.html', 'newsletter.html', 'autor-florence.html'],

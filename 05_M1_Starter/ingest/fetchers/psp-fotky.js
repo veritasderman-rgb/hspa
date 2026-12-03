@@ -68,11 +68,44 @@ async function stahni(url) {
 
 const jeJpeg = buf => buf.length > 2000 && buf[0] === 0xff && buf[1] === 0xd8;
 
+/** Odkazy na poslance ze seznamu: [{ id, jmeno }] (jméno bez titulů, jak ho stránka uvádí). */
+export function poslanciZeSeznamu(html) {
+  return [...String(html ?? '').matchAll(/<a[^>]+href="[^"]*detail\.sqw\?id=(\d+)[^"]*"[^>]*>([^<]+)<\/a>/gi)].map(m => ({ id: m[1], jmeno: m[2].replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim() }));
+}
+
+const klic = j => String(j ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b[a-z]{1,6}\.\s*/g, '').split(/[\s,]+/).filter(Boolean).sort().join(' ');
+
+/** Číslo poslance podle jména (pořadí jména a příjmení nehraje roli); jinak null. */
+export function najdiPoslance(jmeno, seznam) {
+  const k = klic(jmeno);
+  const shody = seznam.filter(p => klic(p.jmeno) === k);
+  return new Set(shody.map(p => p.id)).size === 1 ? shody[0].id : null;
+}
+
+const SEZNAMY = [`${ORIGIN}/sqw/snem.sqw?P1=0&P2=0`, `${ORIGIN}/sqw/hp.sqw?k=192`];
+
 async function main() {
   const doLogu = process.argv.includes('--stdout');
-  const osoby = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy.json'), 'utf8')).osoby.filter(o => pspId(o.psp_url));
+  const vsichni = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy.json'), 'utf8')).osoby;
+  const jen = process.argv.includes('--jen-dalsi');
+  const osoby = jen ? [] : vsichni.filter(o => pspId(o.psp_url));
   const zakazy = zakazyRobots((await stahni(`${ORIGIN}/robots.txt`)).toString('utf8'));
   const smi = url => !jeZakazano(new URL(url).pathname + new URL(url).search, zakazy);
+  // Lidé mimo výbor, kteří jsou poslanci (foto_psp: true): číslo dohledáme v seznamu poslanců.
+  const dalsi = vsichni.filter(o => o.foto_psp && !pspId(o.psp_url) && o.jmeno);
+  if (dalsi.length) {
+    let seznam = [];
+    for (const u of SEZNAMY) {
+      if (seznam.length > 50) break;
+      try { if (smi(u)) seznam = poslanciZeSeznamu(new TextDecoder('windows-1250').decode(await stahni(u))); } catch (e) { console.error(`  seznam ${u}: ${e.message}`); }
+    }
+    console.error(`  seznam poslanců: ${seznam.length} odkazů`);
+    for (const o of dalsi) {
+      const id = najdiPoslance(o.jmeno, seznam);
+      console.error(`  ${o.jmeno}: ${id ? `detail.sqw?id=${id}` : 'v seznamu poslanců nenalezen'}`);
+      if (id) osoby.push({ ...o, psp_url: `${ORIGIN}/sqw/detail.sqw?id=${id}` });
+    }
+  }
   const out = {};
   for (const o of osoby) {
     const id = pspId(o.psp_url);

@@ -44,7 +44,7 @@
    pravdy a mění se PR-y; kopie v UI by se rozešla.
 4. Ulož a spusť **Run now** na první test.
 
-**Proč 01:00 UTC**: po půlnočních změnách; před `publish-articles.yml` (04:00 UTC),
+**Proč 01:00 UTC**: po půlnočních změnách; před `publish-articles.yml` (03:17 UTC),
 `awareness-weekly.yml` (pondělí po 04:00 UTC — draft Týdne zdraví je připraven dřív)
 i `newsletter-weekly.yml` (čtvrtek 07:33 UTC — páteční kontrola už vidí výsledek);
 2. den čtvrtletí vidí data z kvartálního `refresh.yml` (1. den 06:00 UTC). Cron je

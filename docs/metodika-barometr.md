@@ -530,3 +530,6 @@ z GitHub Actions (`psp-probe.yml`, vstup `fotky=ano`); po změně složení výb
 se spustí znovu a portréty se přegenerují `npm run build:hlasy-portrety`.
 Portréty a jejich seznam jsou v bráně PR třída C (zobrazují konkrétní osoby).
 
+Budovy institucí kreslíme podle skutečnosti: předlohou je volně licencovaná fotografie (u Ministerstva zdravotnictví snímek Björna Laczaye z Wikimedia Commons, CC BY 2.0), kterou týž filtr převede na kresbu. Autora, licenci a odkaz na předlohu drží `data/hlasy-portrety.json` v poli `budovy` a stránka je uvádí v legendě. Ministr zdravotnictví, který není členem výboru, má portrét ze své poslanecké fotografie (`foto_psp: true` v `data/hlasy.json`).
+
+Sekce Ze Sněmovny ukazuje šest vystoupení jako ukázku a rejstřík bodů pořadu; všechna vystoupení k jednomu bodu jsou na podstránce `hlasy-snemovna.html?bod=<klíč>` v pořadí, jak zazněla.

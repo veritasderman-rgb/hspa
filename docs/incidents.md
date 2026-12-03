@@ -32,7 +32,7 @@
   iniciativa patřila) je to nejvýš 9 z 20.
 - **Kde**: `05_M1_Starter/clanek-mor-sibir-rychlost-informaci-7-1-7.html`, sekce „Kolik je
   ‚včas‘: cíl 7-1-7“, odstavec o limitech studie · **Od kdy do kdy**: publikováno
-  18. 11. 2026 → oprava čeká (issue #1433, lhůta 48 h).
+  18. 11. 2026 → opraveno 3. 12. 2026 (15 dní expozice; lhůta 48 h z issue #1433 nedodržena).
 - **Dopad**: jeden publikovaný článek, jedna věta. Bez zdravotního rizika; týká se
   organizace a autorů studie, ne soukromé osoby. Jádro výhrady platí: první i korespondenční
   autor jsou z organizace, která cíl navrhla (Frieden et al., Lancet 2021, PMID 34242563).
@@ -43,6 +43,13 @@
 - **Oprava**: issue #1433 pro autorku (návrh formulace „Šest z dvaceti autorů, včetně prvního
   a korespondenčního…“, viditelná Oprava). Evidence-audit mezitím přepnul `audit-status` na
   `partial` (PR #1434), text neměnil.
+- **Doplněk (3. 12. 2026)**: věta opravena na „Šest z dvaceti autorů, včetně prvního
+  a korespondenčního, je z organizace Resolve to Save Lives, která cíl sama navrhla. Další
+  tři jsou z organizace Vital Strategies, pod kterou tato iniciativa vznikla.“ Afiliace znovu
+  ověřeny v PubMed (PMID 37060911, 3. 12. 2026). Článek dostal pod zdroji viditelnou poznámku
+  „Oprava (3. 12. 2026)“. `audit-status` se vrátil z `partial` na `review-pending`, tedy
+  na stav před evidence-auditem; záznam v `data/evidence-audit.json` nese opravenou větu
+  s verdiktem supported a historii původního nálezu v poznámce.
 - **Prevence**: bez změny pravidel. Chybu zachytil evidence-audit čtyři dny po publikaci,
   tedy kontrola, která na to je. Doporučení pro audit K: kvantifikátory o autorech studie
   („většina“, „všichni“) ověřit proti seznamu afiliací v PubMed stejně jako čísla.
@@ -56,8 +63,9 @@
   „nejsou samostatná měření“. V primárním zdroji se tato věta týká Švédska.
 - **Kde**: `05_M1_Starter/clanek-antibiotika-access-aware.html` (meta description,
   og:description, JSON-LD, perex, tělo, poznámka grafu, zdroje) a perex v
-  `data/articles.json` · **Od kdy do kdy**: publikováno 27. 8. 2026 → oprava čeká
-  (issue #1428, lhůta 48 h).
+  `data/articles.json` · **Od kdy do kdy**: publikováno 27. 8. 2026 → opraveno
+  3. 12. 2026 (issue #1428; expozice 98 dní, z toho 12 dní od zjištění, lhůta 48 h
+  překročena).
 - **Dopad**: jeden publikovaný článek, bez osob a bez zdravotního rizika. Hodnoty
   indikátoru (59,4 % za 2024, EU 60,3 %) jsou správně; chybný je jeden ze tří důvodů,
   proč článek odmítá číst trend. Závěr „směr z českých dat vyčíst nejde“ se tím oslabuje,
@@ -67,7 +75,13 @@
   2024“) přiřazena Česku, o kterém mluví věty těsně před ní a za ní. Článek vyšel se
   stavem `review-pending`, nezávislé ověření citace proti PDF neproběhlo (PDF tehdy
   vracelo 429, karta indikátoru to v poznámce přiznává).
-- **Oprava**: issue #1428 pro autorku (odstranit tvrzení ze všech míst, viditelná Oprava).
+- **Oprava**: issue #1428, oprava z 3. 12. 2026 (číslo PR doplní editor při merge).
+  Tvrzení odstraněno z meta description, og:description, JSON-LD, perexu, těla, poznámky
+  grafu, zdrojů i z auditního komentáře článku a z perexu v `data/articles.json`. Opatrnost
+  u trendu teď stojí jen na poznámce ECDC o změně sběru dat ČR a na přepočtu řady podle
+  AWaRe ze září 2025. Článek dostal viditelnou poznámku „Oprava (3. 12. 2026)“. Znění
+  ECDC znovu ověřeno v PDF rev2 dne 3. 12. 2026. Karta
+  `indicators/podil_access_antibiotik.json` ani `data/claims.json` tvrzení neobsahovaly.
 - **Prevence**: bez změny pravidel. Omyl zachytil audit K u nového článku (PR #1427),
   jen se oprava nepropsala do staršího textu se stejným tvrzením. Doporučení pro
   rutinu: když audit K opraví tvrzení převzaté z korpusu, prohledat korpus na totéž

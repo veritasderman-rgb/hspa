@@ -12,6 +12,7 @@
     primary_sources_added: 5
     visual_elements_added: 1
     audit_2026_06_18: "Denní rutina (čtvrtek) → FALLBACK-AUDIT/ARTICLE-REVISE. Trigger: datový drift mezi publikovaným článkem (poslední audit 2026-05-16, kdy klíčové indikátory měly origin: seed) a ŽIVÝM ověřeným dashboardem. Ingest pipeline (fetched 2026-06-16) mezitím přepnula tři indikátory na origin: live + verification_status: verified s odlišnými hodnotami. Ověřeno přímo z data/indicators.json a z OECD HAG 2025 / Czechia Country Health Profile 2025: (1) hospitalizace_na_100k = 17 989,8 /100k (2024, ÚZIS NRH, live, verified, verified_at 2026-06-01; trend 2022→2024: 17 887→17 988→17 990) — článek dosud uváděl seed-hodnotu 18 800 a headline 'Devatenáct tisíc' (≈19 000), tj. o ~800–1000/100k vyšší než ověřená živá hodnota → headline přepsán na 'Osmnáct tisíc', všechny výskyty 18 800 → 17 990 (deck, meta description, og:title/description, og:image:alt, JSON-LD headline/description/breadcrumb, caveat, tělo, databox); (2) postele_akutni_per_1000 = 4,0 /1000 (2023, OECD Health Statistics curative beds, live, verified) — deck/tělo 4,1 → 4,0; (3) framing 'origin: seed, vyžaduje re-validaci' u hospitalizace + JIP je nyní zastaralý (oba live+verified) → disclaimery a databox přeformulovány; jediná zbývající seed hodnota clusteru je prumerna_delka_hospitalizace (ALOS 7 dní), caveat o ALOS z 05-16 zůstává. SEKUNDÁRNÍ NÁLEZ (vizuál): hero av-counter-grid stále nesl čísla z OECD Health at a Glance 2023 (22/100 obyv., 6,6 lůžek vs 4,3, ALOS 6,4 vs 7,2 — směrově protiřečilo tělu, ~13 % ACSC), citoval superseded edici → přepsán na hodnoty konzistentní s ověřeným tělem + dashboardem a citaci HAG 2025 / živý dashboard: hospitalizace 17 990 vs 14 600 (ÚZIS NRH live verified), nemocniční lůžka 6,4 vs OECD 4,2 (HAG 2025, ověřeno z Country Health Profile 2025), JIP 44,6 vs 18 (OECD adult ICU live verified), ACSC 592 vs 473 (HAG 2025 ref. 2021/22). ALOS (nejnejistější, jediný seed) z hera vypuštěna a ponechána v próze s caveatem. JSON-LD dateModified 2026-05-16 → 2026-06-18. Žádné nové neověřené číslo nebylo přidáno — všechny hodnoty pocházejí z live verified dashboardu nebo z OECD HAG 2025. Status zůstává verified (každá hodnota nyní odpovídá primárně-zdrojově ověřenému indikátoru); redakce potvrzuje headline-změnu přes merge PR."
+    oprava_2026_12_03: "OPRAVA 2026-12-03: katarakta vyrazena z vyctu vykonu, ktere v CR konci noci v nemocnici (tabulka, dva odstavce, rada pacientovi). Indikator jednodenni_chirurgie_katarakta = 98,7 % (2022, OECD live, znovu overeno v OECD SDMX 3. 12. 2026), OECD 94,5 %. Doplnen priklad triselne kyly 1,4 % vs EU 46,0 % (indikator jednodenni_chirurgie_triselna_kyla, Eurostat hlth_co_proc3, 2024). Viditelna Oprava pod zdroji. Issue #1454 bod 2."
     notes: "Kaskádová revize lůžkového clusteru navazující na audit clanek-vyhnutelne-hospitalizace.html (2026-05-15). Ověřeno proti OECD Health at a Glance 2025 (avoidable hospital admissions, hospital beds and occupancy chapters), Czechia Country Health Profile 2025 (OECD/European Observatory, září 2025), ČSÚ Healthcare 2024 (https://csu.gov.cz/healthcare) a interní metodické kartě indicators/luzka_jip_per_100k.json. Opraveny tři klíčové numerické nesrovnalosti: (1) ACSC 580/480 → 592/473 — sjednoceno se sourozeneckým auditem vyhnutelne-hospitalizace (OECD HAAG 2025, ref. rok 2021/2022, age-sex standardizováno); (2) Lůžka intenzivní péče 35/14 → caveat s rozlišením metodiky — interní metodická karta uvádí pro ČR ~40 ICU/100k (OECD standard ESICM) a Zdravotnický deník 03/2026 (Dušek/NRHZS) cca 40 ICU/100k (CZ) vs OECD průměr cca 17/100k; NRHZS 2024 reportuje širší IP definici (ARO 821 + JIP 4 906 = 5 727 lůžek, tj. cca 52/100k), která zahrnuje 1. úroveň oborových JIP nesplňujících ESICM 2./3. úroveň — proto 'dvojnásobek' formulace přepsána na metodicky korektní 'dvojnásobek až trojnásobek dle definice'; (3) ALOS 7 dní vs OECD 6,5 — doplněn explicitní caveat citující ČSÚ 2024 (ALOS akutní péče v ČR klesla z 6,6 dne v 2010 na 5,5 dne; ÚZIS NRH 2019 vykazuje 6,0 dne pro nemocnice exkl. následnou péči a 8,0 dne včetně), tj. 7 dní dashboardová hodnota není u OECD standardizované akutní péče a vyžaduje re-validaci proti aktuální vlně NRHZS. Doplněn caveat callout (komponenta .article-callout-caveat) za article-lead s vysvětlením metodických rozdílů ÚZIS NRH / OECD discharges / ESICM ICU vs NRHZS IP. Sekce Zdroje rozšířena z 6 generických položek na 11 stabilních primárních permalinků (OECD HAAG 2025 hospital activity, OECD HAAG 2025 hospital beds and occupancy, Czechia Country Health Profile 2025 PDF, OECD HCQI Definitions 2022, ÚZIS NRH registr permalink, ÚZIS Hospitalizovaní v nemocnicích ČR 2019, ČSÚ Healthcare landing page, Zdravotnický deník 03/2026 přebytek JIP, Eurostat hlth_co_disch2, NHS Digital QOF, NHS England Better Care Fund). Status published → review-pending. OTEVŘENÁ OTÁZKA pro datovou iteraci: indikátory luzka_jip_per_100k (value: 35), prumerna_delka_hospitalizace (value: 7) a hospitalizace_na_100k (value: 18 800) v dashboardu mají origin: seed a fetched_at 2026-05-04/05 — vyžadují napojení na NRHZS/NRH/OECD a re-publikaci do data/indicators.json (out-of-scope této iterace)."
     av_sweep_2026-07-10: "Doplněny AV vizuály (článek měl hero counter-grid + caveat callout): av-data-table 'tři vrstvy' hospitalizačního náskoku (ACSC / day-case / sociální lůžko), av-bar-compare míra hospitalizací ČR 17 990 vs OECD 14 600 vs severské ≈12 600–13 500 (odvozeno z −25 až −30 % uvedených v textu). Všechna čísla 1:1 z textu/databoxu, text nezměněn (aditivní), claims nedotčeny."
 -->
@@ -59,7 +60,7 @@
         "@id": "https://skorezdravotnictvi.cz/clanek-hospitalizujeme-nejvic"
       },
       "datePublished": "2026-06-01",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-03",
       "author": {
         "@type": "Organization",
         "name": "HSPA Monitor",
@@ -235,7 +236,7 @@
               </tr>
               <tr>
                 <th scope="row">Lůžko místo jednodenní chirurgie</th>
-                <td>výkony, které jinde běží jako day case (katarakta, laparoskopie, endoskopie), u nás končí nocí v nemocnici</td>
+                <td>výkony, které jinde běží jako day case (operace kýly, laparoskopie, endoskopie), u nás končí nocí v nemocnici</td>
                 <td>úhrada zvýhodňující day case + ambulantní chirurgická pracoviště</td>
               </tr>
               <tr>
@@ -254,7 +255,7 @@
       </p>
 
       <p>
-        <strong>Lůžková péče místo jednodenní chirurgie a ambulantních zákroků.</strong> Velká část výkonů, které v Česku probíhají s nocí v nemocnici, se v moderních evropských systémech provádí jako <em>day case</em> — pacient přijde ráno, výkon proběhne, pacient odchází odpoledne nebo večer domů. Britská NHS používá tento model standardně pro řadu výkonů (kataraktové operace, většina laparoskopické chirurgie, část urologických výkonů, gastroenterologické endoskopie). Skandinávie a Nizozemsko jdou stejnou cestou. Český systém má jednodenní chirurgii institucionalizovanou méně důsledně — úhradové mechanismy ji v některých případech nezvýhodňují, kapacita ambulantních chirurgických pracovišť je nerovnoměrná a část pacientů i lékařů je zvyklá na tradiční hospitalizační režim.
+        <strong>Lůžková péče místo jednodenní chirurgie a ambulantních zákroků.</strong> Velká část výkonů, které v Česku probíhají s nocí v nemocnici, se v moderních evropských systémech provádí jako <em>day case</em> — pacient přijde ráno, výkon proběhne, pacient odchází odpoledne nebo večer domů. Britská NHS používá tento model standardně pro řadu výkonů (většina laparoskopické chirurgie, část urologických výkonů, gastroenterologické endoskopie). Skandinávie a Nizozemsko jdou stejnou cestou. Český systém má jednodenní chirurgii institucionalizovanou méně důsledně — úhradové mechanismy ji v některých případech nezvýhodňují, kapacita ambulantních chirurgických pracovišť je nerovnoměrná a část pacientů i lékařů je zvyklá na tradiční hospitalizační režim.
       </p>
 
       <p>
@@ -288,7 +289,7 @@
       </p>
 
       <p>
-        <strong>Velká Británie</strong> rozvíjí <em>day case surgery</em> dvě dekády. NHS data dlouhodobě sledují, kolik procent vybraných výkonů (BADS — British Association of Day Surgery seznam diagnóz) proběhne jednodenně. Pro mnohé výkony je tento podíl přes 90 procent — pacient po operaci kýly, kataraktové operaci nebo laparoskopické cholecystektomii odchází domů ten samý den. Český podíl jednodenní chirurgie u stejných výkonů je nižší.
+        <strong>Velká Británie</strong> rozvíjí <em>day case surgery</em> dvě dekády. NHS data dlouhodobě sledují, kolik procent vybraných výkonů (BADS — British Association of Day Surgery seznam diagnóz) proběhne jednodenně. Pro mnohé výkony je tento podíl přes 90 procent — pacient po operaci kýly, kataraktové operaci nebo laparoskopické cholecystektomii odchází domů ten samý den. V Česku to platí jen pro šedý zákal, kde bez přenocování proběhne 98,7 % operací (2022, OECD), víc než je průměr OECD (94,5 %). U tříselné kýly je český podíl jednodenních výkonů 1,4 % (2024, Eurostat) proti 46,0 % v průměru EU.
       </p>
 
       <p>
@@ -324,7 +325,7 @@
       <h3>Co s tím</h3>
 
       <p>
-        Pro pacienta, kterému lékař navrhuje hospitalizaci pro plánovaný výkon: stojí za to se zeptat, jestli daný výkon nelze provést jednodenně. U řady standardních zákroků (laparoskopická cholecystektomie, hernie, kataraktová operace, gastroskopie, kolonoskopie) je day case dnes možný i v ČR — některá pracoviště ho nabízejí, jiná raději hospitalizují. Volba poskytovatele s aktivní praxí jednodenní chirurgie znamená pro pacienta menší riziko nemocniční infekce, rychlejší rekonvalescenci doma a méně narušení pracovní rutiny.
+        Pro pacienta, kterému lékař navrhuje hospitalizaci pro plánovaný výkon: stojí za to se zeptat, jestli daný výkon nelze provést jednodenně. U řady standardních zákroků (laparoskopická cholecystektomie, hernie, gastroskopie, kolonoskopie) je day case dnes možný i v ČR — některá pracoviště ho nabízejí, jiná raději hospitalizují. Volba poskytovatele s aktivní praxí jednodenní chirurgie znamená pro pacienta menší riziko nemocniční infekce, rychlejší rekonvalescenci doma a méně narušení pracovní rutiny.
       </p>
 
       <p>
@@ -391,6 +392,9 @@
       </div>
       <p class="article-sources-disclaimer">
         <strong>Pozn. k údajům:</strong> Mezinárodní srovnání lůžkové kapacity je metodicky náročné; trend uvnitř země je robustnější než absolutní hodnoty. Definice akutního lůžka, započítávání denní chirurgie a definice akutní hospitalizace se mezi zeměmi liší. „Vyšší rezerva JIP zvládla covidovou vlnu" je řádový popis, ne kvantitativní studie — pro detail viz reporty SZÚ a ÚZIS k pandemii covidu. Indikátory hospitalizace_na_100k (ÚZIS NRH), luzka_jip_per_100k a postele_akutni_per_1000 (OECD Health Statistics) jsou v `data/indicators.json` nově `origin: live` + verified (vlna fetched 6/2026); prumerna_delka_hospitalizace (ALOS) zůstává `origin: seed` a vyžaduje napojení na NRHZS v navazující datové iteraci.
+      </p>
+      <p class="article-sources-disclaimer">
+        <strong>Oprava (3. 12. 2026):</strong> Článek na třech místech uváděl operaci šedého zákalu mezi výkony, které se v Česku na rozdíl od jiných zemí dělají s přenocováním v nemocnici. To neplatí. Podle OECD Health Statistics proběhlo v Česku v roce 2022 bez přenocování 98,7 % operací šedého zákalu, průměr členských zemí OECD je 94,5 %. Kataraktu jsme z výčtů vyřadili a doplnili příklad, kde Česko skutečně zaostává: u tříselné kýly je podíl jednodenních výkonů 1,4 % (2024, Eurostat) proti 46,0 % v průměru EU.
       </p>
     </section>
 
