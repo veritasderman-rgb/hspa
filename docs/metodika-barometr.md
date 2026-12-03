@@ -548,3 +548,11 @@ Každý titulek v přehledu debat dostane při sběru jeden až šest tagů. Slo
 8. **Záznamy a vystoupení ve Sněmovně** tagy uložené nemají; stránka je dopočítá stejnou funkcí z titulku, tématu a bodu pořadu.
 9. **Šum.** Položka z obecného zdroje (ne zdravotnického), která nemá zdravotnické klíčové slovo ani jmenovanou osobu, do přehledu nejde. Krátké zkratky se porovnávají jako celá slova, aby „VZP“ nebo „sestra“ nechytaly cizí slova.
 
+### 8.13 Spis tagu, kdo o čem mluví a odběr přes RSS
+
+1. **Spis tagu.** Stránka `hlasy-tema.html?tag=<id>` ukazuje nad časovou osou, co k tagu máme mimo titulky: indikátory, materiály v legislativě, body pořadu Sněmovny a naše vydané články. Vybírá se strojově: stejné vzory tagu se porovnají s názvem indikátoru, materiálu nebo článku. U širokých tagů, kde by shoda názvu zaváděla (například „Platy zdravotníků“ a „Přímé platby pacientů“), jsou indikátory vybrané ručně v poli `indikatory` slovníku; validátor hlídá, že existují.
+2. **Co spis není.** Zařazení indikátoru nebo článku ke kauze neříká, že data dávají někomu za pravdu. Verdikt nese jen záznam s ověřením (§ 8.1).
+3. **Kdo o čem mluví** (`hlasy-tema.html?pohled=kdo-o-cem`). Tabulka členů Výboru pro zdravotnictví a osmi nejčastějších tagů. Číslo je počet vystoupení na plénu za posledních 60 dní plus počet titulků, které člena jmenují. Obecné tagy (zákony, vláda a parlament) a úřední deska se nepočítají.
+4. **Nula není hodnocení.** Prázdné pole znamená jen to, že v našich datech nic není. Jednání výboru, písemné interpelace ani práci mimo plénum nesledujeme a stránka to říká přímo pod tabulkou.
+5. **RSS.** Každý tag a každá osoba má kanál `/api/hlasy-feed?tag=<id>` nebo `?osoba=<id>` (serverová funkce `api/hlasy-feed.js`, logika `src/hlasy-feed.js`). Nese totéž co stránka: titulek, odkaz na původní text, datum, zdroj a u vystoupení doslovný úryvek ze stenoprotokolu. O čtenáři nic neukládá: žádný e-mail, registrace ani cookies.
+

@@ -182,7 +182,7 @@ export function validateDebaty(deb, hlasy, slovnikData = null) {
 export const VALID_DRUH_TAGU = ['kauza', 'nemoc', 'tema', 'instituce', 'forma', 'rutina'];
 
 /** Validace data/hlasy-tagy.json: jedinečná id, známý druh, vzory bez diakritiky a záložní tag pro každé téma. */
-export function validateTagy(sl) {
+export function validateTagy(sl, indikatory = null) {
   const errors = [];
   if (!Array.isArray(sl?.tagy) || !sl.tagy.length) return ['tagy: chybí pole tagy'];
   const ids = new Set();
@@ -193,6 +193,10 @@ export function validateTagy(sl) {
     ids.add(t?.id);
     if (!str(t?.nazev)) errors.push(`${tag}: chybí nazev`);
     if (!VALID_DRUH_TAGU.includes(t?.druh)) errors.push(`${tag}: druh '${t?.druh}' není v seznamu`);
+    if (t?.indikatory != null) {
+      if (!Array.isArray(t.indikatory)) errors.push(`${tag}: indikatory musí být pole id indikátorů`);
+      else if (indikatory) for (const id of t.indikatory) if (!indikatory.has(id)) errors.push(`${tag}: indikátor '${id}' není v data/indicators.json`);
+    }
     if (!Array.isArray(t?.vzory)) errors.push(`${tag}: vzory musí být pole`);
     else for (const v of t.vzory) {
       if (!str(v) || v !== bezDiakritiky(v) || v.trim().replace(/\$$/, '').length < 2) errors.push(`${tag}: vzor '${v}' musí být malými písmeny bez diakritiky a mít aspoň dva znaky`);
@@ -288,7 +292,7 @@ function main() {
   const deb = fs.existsSync(debPath) ? read('hlasy-debaty.json') : null;
   const tagyPath = path.join(ROOT, 'data', 'hlasy-tagy.json');
   const slovnik = fs.existsSync(tagyPath) ? read('hlasy-tagy.json') : null;
-  if (slovnik) errors.push(...validateTagy(slovnik));
+  if (slovnik) errors.push(...validateTagy(slovnik, indicatorIds));
   if (deb) errors.push(...validateDebaty(deb, data, slovnik));
   const proPath = path.join(ROOT, 'data', 'hlasy-projevy.json');
   const pro = fs.existsSync(proPath) ? read('hlasy-projevy.json') : null;
