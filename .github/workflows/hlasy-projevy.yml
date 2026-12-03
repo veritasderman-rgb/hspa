@@ -63,6 +63,13 @@ jobs:
           if [[ ! "${PROJEVY_OD:-}" =~ ^([0-9]{4}-[0-9]{2}-[0-9]{2})?$ ]]; then echo "::error::Neplatné 'od'."; exit 2; fi
           node ingest/fetchers/psp-projevy.js ${PROJEVY_SCHUZE:+--schuze "${PROJEVY_SCHUZE}"} ${PROJEVY_OD:+--od "${PROJEVY_OD}"}
 
+      - name: Hlasování k bodům, kde členové výboru vystoupili
+        # Otevřená data Sněmovny (hl-2025ps.zip, poslanci.zip). Sběrač data ověřuje sama o sebe
+        # (součty hlasů, jména, název bodu) a při neshodě nic nezapíše. Selhání tohoto kroku
+        # nesmí zastavit sběr vystoupení, proto continue-on-error; chyba je vidět v logu.
+        continue-on-error: true
+        run: node ingest/fetchers/psp-hlasovani.js
+
       - name: Validace
         run: node ingest/validate-hlasy.js
 
@@ -77,6 +84,7 @@ jobs:
           title: 'data(hlasy): vystoupení členů zdravotního výboru na plénu'
           add-paths: |
             05_M1_Starter/data/hlasy-projevy.json
+            05_M1_Starter/data/hlasy-hlasovani.json
           delete-branch: true
           body: |
             Rutina `hlasy-projevy.yml`: vystoupení členů Výboru pro zdravotnictví na plénu Sněmovny ze stenoprotokolů (datum, bod pořadu, počet slov, doslovný úryvek do 320 znaků, odkaz). Mluvčího určuje odkaz na poslance ve stenoprotokolu. Bez jazykového modelu. Metodika: `docs/metodika-barometr.md` § 8.4.

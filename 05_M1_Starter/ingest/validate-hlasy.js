@@ -207,6 +207,36 @@ export function validateTagy(sl, indikatory = null) {
   return errors;
 }
 
+// ── Hlasování členů výboru k bodům pléna (data/hlasy-hlasovani.json) ───────
+export const VALID_VOLBA = ['ano', 'ne', 'zdrzel', 'nehlasoval', 'neprihlasen', 'omluven', 'pred-slibem'];
+const POLE_HLASOVANI = new Set(['id', 'schuze', 'cislo', 'bod', 'datum', 'nazev', 'vysledek', 'pro', 'proti', 'zdrzel', 'nehlasoval', 'url', 'hlasy']);
+
+/** Jen fakta z otevřených dat: žádné hodnocení, hlasující musí být poslanec ze seznamu, odkaz vede na hlasování na psp.cz. */
+export function validateHlasovani(data, hlasy) {
+  const errors = [];
+  const osoby = new Map((hlasy?.osoby ?? []).map(o => [o.id, o]));
+  if (!str(data?.generated_at)) errors.push('hlasovani: chybí generated_at');
+  if (!Array.isArray(data?.hlasovani)) return [...errors, 'hlasovani: chybí pole hlasovani'];
+  const seen = new Set();
+  data.hlasovani.forEach((h, i) => {
+    const tag = `hlasovani[${i}]`;
+    for (const k of Object.keys(h ?? {})) if (!POLE_HLASOVANI.has(k)) errors.push(`${tag}: nepovolené pole '${k}'`);
+    if (!Number.isInteger(h?.id) || seen.has(h.id)) errors.push(`${tag}: id chybí nebo je duplicitní`);
+    seen.add(h?.id);
+    for (const k of ['schuze', 'cislo', 'bod']) if (!Number.isInteger(h?.[k]) || h[k] < 1) errors.push(`${tag}: ${k} musí být kladné celé číslo`);
+    for (const k of ['pro', 'proti', 'zdrzel', 'nehlasoval']) if (!Number.isInteger(h?.[k]) || h[k] < 0) errors.push(`${tag}: ${k} musí být nezáporné celé číslo`);
+    if (!DATE_RE.test(h?.datum ?? '')) errors.push(`${tag}: datum není YYYY-MM-DD`);
+    if (!str(h?.nazev)) errors.push(`${tag}: chybí nazev`);
+    if (!['prijato', 'zamitnuto'].includes(h?.vysledek)) errors.push(`${tag}: vysledek musí být prijato nebo zamitnuto`);
+    if (h?.url !== `https://www.psp.cz/sqw/hlasy.sqw?g=${h?.id}`) errors.push(`${tag}: url musí vést na toto hlasování na psp.cz`);
+    for (const [o, v] of Object.entries(h?.hlasy ?? {})) {
+      if (!osoby.get(o)?.psp_url) errors.push(`${tag}: osoba '${o}' není poslanec ze seznamu`);
+      if (!VALID_VOLBA.includes(v)) errors.push(`${tag}: volba '${v}' není v seznamu`);
+    }
+  });
+  return errors;
+}
+
 // ── Vystoupení členů výboru na plénu (data/hlasy-projevy.json) ─────────────
 export const MAX_URYVEK = 320;
 export const STENPROT_PREFIX = 'https://www.psp.cz/eknih/';
@@ -297,6 +327,8 @@ function main() {
   const proPath = path.join(ROOT, 'data', 'hlasy-projevy.json');
   const pro = fs.existsSync(proPath) ? read('hlasy-projevy.json') : null;
   if (pro) errors.push(...validateProjevy(pro, data));
+  const hlPath = path.join(ROOT, 'data', 'hlasy-hlasovani.json');
+  if (fs.existsSync(hlPath)) errors.push(...validateHlasovani(read('hlasy-hlasovani.json'), data));
   const zazPath = path.join(ROOT, 'data', 'vybor-zaznamy.json');
   if (fs.existsSync(zazPath)) errors.push(...validateZaznamy(read('vybor-zaznamy.json')));
   const prepDir = path.join(ROOT, 'data', 'vybor-prepisy');

@@ -418,8 +418,41 @@ export function renderRejstrikBodu(skupiny) {
     + (ost.length ? `<h3 class="nv-mezititulek">Ostatní body, kde členové výboru vystoupili</h3><ul class="nv-body">${ost.map(renderBodOdkaz).join('')}</ul>` : '');
 }
 
+const VOLBA_LABELS = { ano: 'Pro', ne: 'Proti', zdrzel: 'Zdrželi se', nehlasoval: 'Nehlasovali', omluven: 'Omluveni', neprihlasen: 'Nepřihlášeni', 'pred-slibem': 'Před složením slibu' };
+export const HLASOVANI_UKAZAT = 3;
+
+/** Hlasování pléna k jednomu bodu (schůze + číslo bodu), v pořadí, jak proběhla. */
+export function hlasovaniBodu(hlasovani, g) {
+  const cislo = Number(String(g?.bod ?? '').match(/^(\d+)\./)?.[1]);
+  if (!cislo) return [];
+  return (hlasovani ?? []).filter(h => h.schuze === g.schuze && h.bod === cislo).sort((a, b) => a.cislo - b.cislo);
+}
+
+function renderHlasovani(h, osobyById) {
+  const skupiny = Object.keys(VOLBA_LABELS).map(v => ({ v, lide: Object.entries(h.hlasy ?? {}).filter(([, x]) => x === v).map(([id]) => osobyById.get(id)).filter(o => o?.jmeno).sort((a, b) => a.jmeno.localeCompare(b.jmeno, 'cs')) })).filter(s => s.lide.length);
+  return `<li class="nv-hlasovani">
+      <p class="nv-hlasovani-nazev"><a href="${escapeHtml(h.url)}" target="_blank" rel="noopener">${escapeHtml(h.nazev)}${ikona('ven')}<span class="sr-only"> (otevře se v nové záložce)</span></a></p>
+      <p class="nv-meta">${escapeHtml(fmtDate(h.datum))} · hlasování č. ${h.cislo} · <strong>${h.vysledek === 'prijato' ? 'návrh přijat' : 'návrh zamítnut'}</strong> · celá Sněmovna: ${h.pro} pro, ${h.proti} proti</p>
+      <dl class="nv-hlasovani-volby">${skupiny.map(s => `<div data-volba="${s.v}"><dt>${VOLBA_LABELS[s.v]} <span class="nv-pocet">${s.lide.length}</span></dt><dd>${s.lide.map(o => `<a href="${escapeHtml(osobaUrl(o.id))}">${escapeHtml(o.jmeno)}</a>${o.klub ? ` <span class="nv-meta">${escapeHtml(o.klub)}</span>` : ''}`).join(', ')}</dd></div>`).join('')}</dl>
+    </li>`;
+}
+
+/** Sekce „Jak k bodu hlasovali členové výboru“. Poslední hlasování napřed viditelná, starší pod rozbalením. */
+export function renderHlasovaniBodu(seznam, osobyById) {
+  if (!seznam.length) return '';
+  const odKonce = [...seznam].reverse();
+  const hned = odKonce.slice(0, HLASOVANI_UKAZAT);
+  const dalsi = odKonce.slice(HLASOVANI_UKAZAT);
+  return `<section class="nv-hlasovani-sekce" aria-labelledby="nvHlasH">
+      <h3 class="nv-mezititulek" id="nvHlasH">Jak k bodu hlasovali členové výboru</h3>
+      <p class="nv-perex">Hlasování pléna k tomuto bodu z otevřených dat Sněmovny, nejnovější nahoře. Ukazujeme vystoupení a hlasování vedle sebe; jestli si odpovídají, nehodnotíme. K jednomu bodu se hlasuje víckrát (procedurální návrhy, pozměňovací návrhy, zákon jako celek), o čem se hlasovalo, říká název.</p>
+      <ul class="nv-hlasovani-seznam">${hned.map(h => renderHlasovani(h, osobyById)).join('')}</ul>
+      ${dalsi.length ? `<details class="nv-vybor"><summary>Dalších ${dalsi.length} ${plural(dalsi.length, 'hlasování', 'hlasování', 'hlasování')} k bodu</summary><ul class="nv-hlasovani-seznam">${dalsi.map(h => renderHlasovani(h, osobyById)).join('')}</ul></details>` : ''}
+    </section>`;
+}
+
 /** Podstránka jednoho bodu: všechna vystoupení v pořadí, jak zazněla. */
-export function renderBodStranka(g, osobyById) {
+export function renderBodStranka(g, osobyById, hlasovani = []) {
   const n = g.projevy.length;
   const tisk = g.tisk ? ` · <a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;T=${Number(g.tisk)}" target="_blank" rel="noopener">sněmovní tisk ${Number(g.tisk)}${ikona('ven')}</a>` : '';
   const poradi = [...g.projevy].sort((a, b) => a.datum.localeCompare(b.datum) || a.id.localeCompare(b.id, 'cs', { numeric: true }));
@@ -428,7 +461,8 @@ export function renderBodStranka(g, osobyById) {
     <p class="nv-meta">${n} ${plural(n, 'vystoupení', 'vystoupení', 'vystoupení')} členů výboru · ${g.slov.toLocaleString('cs-CZ')} slov · ${poradi[0].datum === g.posledni ? escapeHtml(fmtDate(g.posledni)) : `od ${escapeHtml(fmtDate(poradi[0].datum))} do ${escapeHtml(fmtDate(g.posledni))}`}${tisk}</p>
     ${renderRecnici(g.projevy, osobyById, 'Kdo z výboru k bodu mluvil nejvíc')}
     <h3 class="nv-mezititulek">Vystoupení v pořadí, jak zazněla</h3>
-    <ul class="nv-tvare nv-tvare-projevy">${poradi.map(p => renderProjev(p, osobyById)).join('')}</ul>`;
+    <ul class="nv-tvare nv-tvare-projevy">${poradi.map(p => renderProjev(p, osobyById)).join('')}</ul>
+    ${renderHlasovaniBodu(hlasovaniBodu(hlasovani, g), osobyById)}`;
 }
 
 export function renderSkupinaProjevu(g, osobyById) {
@@ -649,7 +683,7 @@ async function initSnemovna(hlasy) {
 }
 
 async function initBod(el) {
-  const [hlasy, pRes, data, tRes] = await Promise.all([nacti('data/hlasy.json'), nacti('data/hlasy-portrety.json'), nacti('data/hlasy-projevy.json'), nacti('data/hlasy-tagy.json')]);
+  const [hlasy, pRes, data, tRes, hl] = await Promise.all([nacti('data/hlasy.json'), nacti('data/hlasy-portrety.json'), nacti('data/hlasy-projevy.json'), nacti('data/hlasy-tagy.json'), nacti('data/hlasy-hlasovani.json')]);
   nastavPortrety(pRes?.portrety);
   if (tRes) nastavSlovnik(tRes);
   document.body.insertAdjacentHTML('afterbegin', kresbyDefs());
@@ -662,7 +696,7 @@ async function initBod(el) {
   if (!data) { el.innerHTML = '<p class="nv-meta">Vystoupení se nepodařilo načíst.</p>'; return; }
   if (g) {
     document.title = `${kratkyBod(g.bod ?? 'Bod pořadu', 70)} · Ze Sněmovny · HSPA Monitor`;
-    el.innerHTML = renderBodStranka(g, osobyById) + `<p class="nv-dalsi"><a class="hl-tab" href="hlasy-snemovna.html">Všechny body</a></p>`;
+    el.innerHTML = renderBodStranka(g, osobyById, hl?.hlasovani ?? []) + `<p class="nv-dalsi"><a class="hl-tab" href="hlasy-snemovna.html">Všechny body</a></p>`;
     return;
   }
   const n = (data.projevy ?? []).length;
