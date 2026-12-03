@@ -132,6 +132,18 @@ function fmtValue(ind) {
 
 // ── Render ─────────────────────────────────────────────────────────────────
 
+/** Odkaz na vystoupení poslance na plénu (stenozáznamy na Hlídači státu, nejnovější první). */
+export function plenumUrl(jmeno) {
+  return `https://www.hlidacstatu.cz/data/Hledat/stenozaznamy-psp?Q=${encodeURIComponent(`celeJmeno:"${jmeno}"`)}&order=${encodeURIComponent('datum desc')}`;
+}
+
+/** Řádek člena výboru: jméno, funkce, klub, profil na psp.cz, vystoupení na plénu. */
+export function renderClenVyboru(o) {
+  const meta = [o.funkce, o.klub].filter(Boolean).map(escapeHtml).join(' · ');
+  return `<li class="hl-item"><div><strong>${escapeHtml(o.jmeno)}</strong> <span class="hl-meta">${meta}</span><br>
+    <span class="hl-meta"><a href="${escapeHtml(o.psp_url)}" target="_blank" rel="noopener">profil na psp.cz</a> · <a href="${escapeHtml(plenumUrl(o.jmeno))}" target="_blank" rel="noopener">vystoupení na plénu</a></span></div></li>`;
+}
+
 export function renderZaznam(z, { osobyById, indicatorsById, articlesById, now }) {
   const osoba = osobyById.get(z.osoba) ?? {};
   const kdo = [osoba.jmeno, [osoba.funkce, osoba.instituce].filter(Boolean).join(', ')].filter(Boolean).map(escapeHtml).join(' · ');
@@ -188,6 +200,11 @@ async function initNoviny(hlasy) {
     zdrojeById: new Map((hlasy.zdroje ?? []).map(z => [z.id, z])),
     osobyById: new Map((hlasy.osoby ?? []).map(o => [o.id, o])),
   };
+  const vybor = (hlasy.osoby ?? []).filter(o => o.jmeno && o.psp_url);
+  if (el('hlVybor')) {
+    el('hlVybor').innerHTML = vybor.map(renderClenVyboru).join('');
+    el('hlVyborSummary').textContent = `Zobrazit členy (${vybor.length})`;
+  }
   const today = new Date().toISOString().slice(0, 10);
   const state = { dny: 2, tema: '', limit: STRANKA };
   const stav = el('hlStav');

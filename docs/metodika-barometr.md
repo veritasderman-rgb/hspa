@@ -382,6 +382,14 @@ o zdravotnictví soustavně publikují. Funkce, u které se držitele nepodařil
 ověřit na stránce instituce, má `jmeno: null` a záznam na ni odkázat nesmí.
 Bez veřejného dokladu funkce se jméno do datasetu nedostane (GOVERNANCE § 6 bod 1).
 
+Od 3. 12. 2026 jsou v seznamu i všichni členové Výboru pro zdravotnictví
+Poslanecké sněmovny (pole `klub`, `psp_url`; doklad = stránka členů výboru).
+Stránka `hlasy.html` u nich odkazuje na profil na psp.cz a na vystoupení na
+plénu ve stenozáznamech. Příjmení, které je zároveň běžné slovo („Malá“,
+„Síla“), nese příznak `jen_cele_jmeno`: automat ho v titulku uzná jen
+s křestním jménem. Jednání výboru samotného se zatím nesleduje, viz
+`05_M1_Starter/PLAN-HLASY-VYBOR.md`.
+
 ### 8.3 Odkud bereme a odkud ne
 
 Registr `zdroje[]` rozlišuje dva režimy:
@@ -399,6 +407,16 @@ Registr `zdroje[]` rozlišuje dva režimy:
 Výhradu v `robots.txt` čteme široce: stačí zákaz pro kteréhokoli z běžných AI
 robotů, i když nás výslovně nejmenuje. Je to konzervativní výklad; zúžit ho
 (nebo si od vydavatele vyžádat souhlas) může jen vydavatel portálu.
+
+**Výjimka vydavatele (3. 12. 2026).** U jmenovitě schválených zdrojů se výhrada
+mířená na jmenované AI roboty nepoužije. Důvod: z kanálu RSS bereme jen titulek,
+odkaz a datum, tedy to, k čemu je kanál určen; text článku se nestahuje a žádný
+jazykový model ho nezpracovává. Výjimka se zapisuje ke zdroji jako
+`robots.vyjimka {rozhodl: "vydavatel", datum, rozsah}` a validátor ji bez těchto
+polí nepustí. Nevztahuje se na pravidla pro `User-agent: *` ani na pravidla přímo
+pro nás: ta platí vždy. K 3. 12. 2026 ji mají Deník N, iROZHLAS a Hospodářské
+noviny. Aktuálně.cz ji mít nemůže, protože jeho `robots.txt` zakazuje cestu
+`/rss/` všem robotům, a zůstává ruční. Výjimku ruší žádost provozovatele zdroje.
 
 ### 8.4 Co se s cizím textem smí
 

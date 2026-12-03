@@ -12,6 +12,9 @@
 //     obsahuje výhradu vůči AI robotům (User-agent: AI, GPTBot, ClaudeBot…
 //     s Disallow: /), se NEČTE. Takový zdroj patří do režimu „rucni“.
 //   - Zdroj v režimu „rucni“ (LinkedIn, weby s výhradou) se nečte nikdy.
+//   - Výjimka vydavatele (zdroj.robots.vyjimka): u jmenovitě schváleného zdroje
+//     se nepoužije výhrada mířená na jmenované AI roboty (GPTBot, ClaudeBot…).
+//     Pravidla pro „*“ a pro nás platí dál. Bere se jen titulek a odkaz z RSS.
 //
 // Spuštění: node ingest/fetchers/hlasy.js [--days 14] [--out soubor.json] [--markdown soubor.md]
 
@@ -81,11 +84,13 @@ function groupAllows(group, urlPath) {
  * Rozhodne, zda smíme cestu strojově číst.
  * @returns {{allowed: boolean, reason: string}}
  */
-export function robotsAllows(robotsTxt, urlPath) {
+export function robotsAllows(robotsTxt, urlPath, { vyjimkaAI = false } = {}) {
   const groups = parseRobots(robotsTxt);
   const forAgent = token => groups.filter(g => g.agents.includes(token));
 
-  for (const token of AI_AGENT_TOKENS) {
+  // S výjimkou vydavatele se přeskočí jen skupiny jmenovaných AI robotů;
+  // obecná pravidla („*“) a pravidla přímo pro nás platí vždy.
+  for (const token of vyjimkaAI ? [] : AI_AGENT_TOKENS) {
     for (const g of forAgent(token)) {
       if (!groupAllows(g, urlPath)) return { allowed: false, reason: `robots.txt vyhrazuje obsah proti AI (User-agent: ${token})` };
     }
@@ -170,7 +175,9 @@ export function matchOsoby(item, osoby, zdroj = {}) {
     // Skloňování: kmen bez koncové samohlásky + česká pádová koncovka (ne libovolné znaky: „English“ není Engel).
     // Pohyblivé e: Kubek → Kubkovi, Engel → Englem.
     const kmen = prijmeni.replace(/[aeiouy]$/, '').replace(/e([kcl])$/, 'e?$1');
-    const re = new RegExp(`(^|[^A-Za-z])(${kmen}(?:|a|u|e|i|o|y|em|ou|om|ho|mu|ym|eho|emu|ych|ymi|ovi|ova|ove|ovu|ovou))(?![A-Za-z])(\\s+[A-Z][a-z]+)?`, 'g');
+    // Příjmení, které je i běžné slovo („Malá“, „Síla“): jen s křestním jménem před ním.
+    const krestni = o.jen_cele_jmeno ? `${casti[0].replace(/[aeiouy]$/, '')}[a-z]{0,3}\\s+` : '';
+    const re = new RegExp(`(^|[^A-Za-z])${krestni}(${kmen}(?:|a|u|e|i|o|y|em|ou|om|ho|mu|ym|eho|emu|ych|ymi|ovi|ova|ove|ovu|ovou))(?![A-Za-z])(\\s+[A-Z][a-z]+)?`, 'g');
     for (const m of titulek.matchAll(re)) {
       // Za příjmením jde další jméno s velkým písmenem („Vojtěch Dyk“) → je to křestní jméno někoho jiného.
       if (m[3] && m[2].toLowerCase() === prijmeni.toLowerCase()) continue;
@@ -355,7 +362,7 @@ export async function fetchHlasy(data, { days = 14, today = new Date().toISOStri
       }
       const robots = robotsCache.get(u.origin);
       if (typeof robots !== 'string') { result.zdroje.push({ id: zdroj.id, stav: 'chyba', duvod: `robots.txt nejde ověřit (${robots.chyba})` }); continue; }
-      const verdict = robotsAllows(robots, u.pathname + u.search);
+      const verdict = robotsAllows(robots, u.pathname + u.search, { vyjimkaAI: Boolean(zdroj.robots?.vyjimka) });
       if (!verdict.allowed) { result.zdroje.push({ id: zdroj.id, stav: 'zakazano', duvod: verdict.reason }); continue; }
       await sleep(delayMs);
       const items = parseFeed(await get(zdroj.url, fetchImpl));
