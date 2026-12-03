@@ -51,12 +51,19 @@ Zákon **neurčuje**:
 
 - formát (PDF, tabulka, interaktivní report) ani strojovou čitelnost;
 - co přesně je „poskytovatel“ (IČO, zařízení IČZ, pracoviště IČP);
-- jak se počítá úvazek a čí (jen lékařů, nebo všech nositelů výkonu);
+- jak se počítá úvazek (zdroj, přepočet); čí úvazky zákon určuje: lékařů, zubních lékařů
+  a nelékařských zdravotnických pracovníků, jde-li o nositele výkonu;
 - podle čeho pojišťovna území označí jako „se zájmem“;
-- kdo plnění kontroluje a kdo vydává metodiku.
+- kdo vydává metodiku a kdo kontroluje úplnost zprávy.
 
-Znění § 52a jsme ověřili v plném textu; dozorovou pravomoc ministerstva nad pojišťovnami zde
-neposuzujeme a před odesláním žádosti je třeba ji ověřit v zákonech č. 551/1991 Sb. a č. 280/1992 Sb.
+Nezveřejnění zprávy je přestupek pojišťovny podle § 44 odst. 5 písm. g) s pokutou do 10 000 000 Kč
+(§ 44 odst. 7 písm. c); projednává ho Ministerstvo zdravotnictví (§ 44a písm. b). Zda to dopadá
+i na zprávu zveřejněnou neúplně, je věc výkladu. Znění § 52a a § 44 jsme ověřili v plném textu
+(oprava 3. 12. 2026: dřívější verze tohoto dokumentu uváděla, že zákon neurčuje, čí úvazky se
+uvádějí, a přestupek nezmiňovala). Obecnou dozorovou pravomoc ministerstva nad pojišťovnami podle
+zákonů č. 551/1991 Sb. a č. 280/1992 Sb. jsme neověřovali.
+
+Návrh, jak by jednotná metodika mohla vypadat: [`zpravy-siti-navrh-metodiky.md`](zpravy-siti-navrh-metodiky.md).
 
 ## 3. V čem se zprávy liší
 
@@ -112,10 +119,13 @@ podle § 14 odst. 2 zákona č. 106/1999 Sb.
 > 3. Projednávalo ministerstvo obsah nebo tvar zprávy s pojišťovnami nebo jejich svazem před
 >    30. 11. 2026? Žádám o zápisy nebo jiné záznamy z těchto jednání.
 > 4. Kontrolovalo nebo bude ministerstvo kontrolovat, zda zprávy obsahují náležitosti podle
->    § 52a odst. 1 a 2? Podle jakého ustanovení a s jakým výsledkem?
+>    § 52a odst. 1 a 2? S jakým výsledkem? Zahájilo v souvislosti se zprávami za rok 2026 řízení
+>    o přestupku podle § 44 odst. 5 písm. g), který projednává podle § 44a písm. b)?
 > 5. Co ministerstvo považuje za „smluvního poskytovatele“ ve smyslu § 52a: poskytovatele (IČO),
 >    zařízení (IČZ), nebo pracoviště (IČP)?
-> 6. Čí úvazky má zpráva podle ministerstva uvádět: jen lékařů, nebo všech nositelů výkonů?
+> 6. Paragraf 52a odst. 2 písm. a) žádá úvazky lékařů, zubních lékařů a nelékařských
+>    zdravotnických pracovníků, jde-li o nositele výkonu. Část zpráv uvádí jen úvazky lékařů.
+>    Z jakého zdroje a jakým přepočtem mají pojišťovny úvazky podle ministerstva určit?
 > 7. Má ministerstvo zprávy všech sedmi pojišťoven ve strojově čitelné podobě? Pokud ano, žádám
 >    o ně v této podobě.
 > 8. Využívá ministerstvo zprávy při hodnocení místní dostupnosti podle nařízení vlády
