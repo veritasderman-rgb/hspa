@@ -874,3 +874,40 @@ test('hlasování: data se ověřují sama o sebe (součty, jména, název bodu)
   assert.deepEqual(rozdelArchiv(new Map([['hl2025s.unl', 1], ['hl2025h1.unl', 1], ['hl2025h2.unl', 1], ['hl2025z.unl', 1], ['hl2025v.unl', 1]])), { souhrn: 'hl2025s.unl', jmenovite: ['hl2025h1.unl', 'hl2025h2.unl'], zpochybneni: 'hl2025z.unl' });
   assert.throws(() => rozdelArchiv(new Map([['jine.unl', 1]])), /jinou stavbu/);
 });
+
+test('Týden v číslech: souhrn počítá sedm dní, věty nesou čísla a stránka je doslova obsahuje', async () => {
+  const { tyden, vety, renderStranka } = await import('../scripts/build-hlasy-tyden.js');
+  const tagy = { tagy: [
+    { id: 'k', nazev: 'Kauza', druh: 'kauza', vzory: ['kauz'] },
+    { id: 'vestnik', nazev: 'Věstník', druh: 'rutina', vzory: ['vestnik'] },
+    { id: 't', nazev: 'Téma', druh: 'tema', vzory: ['tem'] },
+  ] };
+  const polozky = [
+    { kdy: '2026-12-03', zdroj: 'a', tagy: ['k'] },
+    { kdy: '2026-11-27', zdroj: 'b', tagy: ['k', 't'] },
+    { kdy: '2026-11-30', zdroj: 'a', tagy: ['vestnik'] },
+    { kdy: '2026-11-26', zdroj: 'c', tagy: ['k'] },   // den před oknem
+    { kdy: '2026-12-04', zdroj: 'c', tagy: ['k'] },   // budoucnost
+  ];
+  const projevy = [
+    { id: 'p1', osoba: 'x', datum: '2026-12-01', schuze: 38, bod: '7. Zákon', slov: 1200 },
+    { id: 'p2', osoba: 'y', datum: '2026-12-02', schuze: 38, bod: '7. Zákon', slov: 300 },
+    { id: 'p3', osoba: 'x', datum: '2026-11-20', schuze: 37, bod: '1. Jiný', slov: 999 },
+  ];
+  const t = tyden({ polozky, projevy, tagy }, '2026-12-03');
+  assert.deepEqual([t.od, t.do, t.titulku, t.zdroju, t.deska], ['2026-11-27', '2026-12-03', 3, 2, 1]);
+  assert.deepEqual(t.temata, [{ id: 'k', nazev: 'Kauza', titulku: 2 }], 'jen kauzy a nemoci, bez úřední desky a obecných témat');
+  assert.deepEqual([t.plenum.vystoupeni, t.plenum.clenu, t.plenum.slov], [2, 2, 1500]);
+  assert.equal(t.plenum.body[0].klic, 's38-b7');
+  const v = vety(t);
+  assert.match(v[0], /od 27\. 11\. do 3\. 12\. 2026 zachytil sběrač 3 titulky z 2 zdrojů/);
+  assert.ok(v.some(s => /1 500 slov/.test(s)));
+  const html = renderStranka([t]);
+  for (const s of v) assert.ok(html.includes(s), `věta chybí na stránce: ${s}`);
+  assert.match(html, /hlasy-tema\.html\?tag=k">Kauza<\/a>: 2 titulky/);
+
+  // Commitnutá stránka odpovídá commitnutým datům (scénáře videí z ní citují).
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy-tyden.json'), 'utf8'));
+  assert.equal(fs.readFileSync(path.join(ROOT, 'hlasy-tyden.html'), 'utf8'), renderStranka(data.tydny));
+  assert.match(fs.readFileSync(path.join(ROOT, 'scripts', 'generate-sitemap.js'), 'utf8'), /hlasy-tyden\.html/);
+});

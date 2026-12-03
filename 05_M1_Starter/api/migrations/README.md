@@ -7,6 +7,7 @@ SQL soubory se spouštějí postupně podle čísla, každý je idempotentní
 |---|---|
 | `0001_dotaznik.sql` | tabulky `dotaznik_token` a `dotaznik_odpoved`, indexy |
 | `0002_agregace.sql` | view `dotaznik_agregace` (sada, otázka, hodnota, počet) |
+| `0003_hlasy_odber.sql` | tabulky `hlasy_odber` (e-mail + sledovaný tag) a `hlasy_odber_videno` pro odběr tagu e-mailem |
 
 ## Spuštění
 

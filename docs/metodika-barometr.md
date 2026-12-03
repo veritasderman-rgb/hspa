@@ -566,3 +566,13 @@ Každý titulek v přehledu debat dostane při sběru jeden až šest tagů. Slo
 6. **Zpochybněná hlasování** se vynechávají; platí až opakované.
 7. **První běh** zkontroluje vydavatel ručně proti psp.cz, než PR s daty zmerguje.
 
+### 8.15 Odběr tagu e-mailem
+
+1. **Co to je.** Na stránce tagu (`hlasy-tema.html?tag=<id>`) si čtenář může nechat posílat nové titulky a vystoupení k tagu. Úřední rutinu a osoby odebírat nejde; na ty je RSS.
+2. **Co ukládáme.** E-mail, id tagu a tři data (žádost, potvrzení, den poslední rozesílky). Žádná IP adresa, žádné jméno, žádné měření otevření. Tabulka `hlasy_odber`, migrace `api/migrations/0003_hlasy_odber.sql`, databáze Neon (EU).
+3. **Dvojí potvrzení.** Žádost pošle potvrzovací e-mail; bez potvrzení nic neposíláme a žádost po 7 dnech mažeme. Odpověď formuláře je stejná, ať adresa odběr má, nebo ne. Potvrzení i odhlášení se dělá tlačítkem (POST), protože poštovní servery odkazy předem otevírají. Odhlášení řádek smaže.
+4. **Rozesílka.** Vercel Cron denně v 5:23 UTC volá `api/hlasy-odber-rozeslat.js`. Ta si do tabulky `hlasy_odber_videno` zapíše otisky položek, které v datech vidí poprvé, a každému odběru pošle to, co poprvé viděla po jeho poslední rozesílce. Nezáleží tedy na datu titulku, jen na tom, kdy se objevil v našich datech. Úplně první běh jen zapíše a nic nepošle. Když odeslání selže, den se neposune a zpráva jde druhý den.
+5. **Obsah zprávy.** Mechanický výpis: titulek, zdroj, datum, odkaz na původní text, nejvýš 15 položek. Žádný text nepíše jazykový model a nic se nehodnotí.
+6. **Odesílání.** Resend, z domény ověřené v účtu vydavatele (`HLASY_ODBER_FROM`). Bez proměnných `RESEND_API_KEY`, `HLASY_ODBER_FROM`, `HLASY_ODBER_SECRET` a `DATABASE_URL` vrací funkce 503 a formulář odkáže na RSS; rozesílka navíc vyžaduje `CRON_SECRET`.
+7. **Vztah k ústavě.** GOVERNANCE § 6.3 dnes dovoluje jen e-mail pro newsletter. Odběr se smí zapnout (nastavit proměnné) až poté, co vydavatel § 6.3 rozšíří o e-mail se sledovaným tagem.
+

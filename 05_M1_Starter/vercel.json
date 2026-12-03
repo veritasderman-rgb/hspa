@@ -14,8 +14,21 @@
     },
     "api/hlasy-feed.js": {
       "includeFiles": "data/hlasy*.json"
+    },
+    "api/hlasy-odber.js": {
+      "includeFiles": "data/hlasy-tagy.json"
+    },
+    "api/hlasy-odber-rozeslat.js": {
+      "includeFiles": "data/hlasy*.json",
+      "maxDuration": 60
     }
   },
+  "crons": [
+    {
+      "path": "/api/hlasy-odber-rozeslat",
+      "schedule": "23 5 * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/((?!embed$|embed\\.html$|pohotovosti$|pohotovosti\\.html$).*)",
