@@ -175,7 +175,9 @@ export function matchOsoby(item, osoby, zdroj = {}) {
     // Skloňování: kmen bez koncové samohlásky + česká pádová koncovka (ne libovolné znaky: „English“ není Engel).
     // Pohyblivé e: Kubek → Kubkovi, Engel → Englem.
     const kmen = prijmeni.replace(/[aeiouy]$/, '').replace(/e([kcl])$/, 'e?$1');
-    const re = new RegExp(`(^|[^A-Za-z])(${kmen}(?:|a|u|e|i|o|y|em|ou|om|ho|mu|ym|eho|emu|ych|ymi|ovi|ova|ove|ovu|ovou))(?![A-Za-z])(\\s+[A-Z][a-z]+)?`, 'g');
+    // Příjmení, které je i běžné slovo („Malá“, „Síla“): jen s křestním jménem před ním.
+    const krestni = o.jen_cele_jmeno ? `${casti[0].replace(/[aeiouy]$/, '')}[a-z]{0,3}\\s+` : '';
+    const re = new RegExp(`(^|[^A-Za-z])${krestni}(${kmen}(?:|a|u|e|i|o|y|em|ou|om|ho|mu|ym|eho|emu|ych|ymi|ovi|ova|ove|ovu|ovou))(?![A-Za-z])(\\s+[A-Z][a-z]+)?`, 'g');
     for (const m of titulek.matchAll(re)) {
       // Za příjmením jde další jméno s velkým písmenem („Vojtěch Dyk“) → je to křestní jméno někoho jiného.
       if (m[3] && m[2].toLowerCase() === prijmeni.toLowerCase()) continue;

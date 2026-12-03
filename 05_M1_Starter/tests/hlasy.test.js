@@ -374,3 +374,21 @@ test('stránka: položka přehledu escapuje titulek a odkazuje ven', () => {
   assert.match(html, /rel="noopener nofollow"/);
   assert.match(html, /Zdroj A · podcast · Jan Novák/);
 });
+
+test('matchOsoby: příjmení, které je i běžné slovo, chce křestní jméno', () => {
+  const osoby = [{ id: 'mala', jmeno: 'Taťána Malá', jen_cele_jmeno: true }, { id: 'hrib', jmeno: 'Zdeněk Hřib' }];
+  assert.deepEqual(matchOsoby({ titulek: 'Malá nemocnice v Rumburku končí' }, osoby), []);
+  assert.deepEqual(matchOsoby({ titulek: 'Poslankyně Taťána Malá chce změnit úhrady' }, osoby), ['mala']);
+  assert.deepEqual(matchOsoby({ titulek: 'Rozhovor s Taťánou Malou o psychiatrii' }, osoby), ['mala']);
+  assert.deepEqual(matchOsoby({ titulek: 'Hřibův návrh: Hřib chce rychlejší eRecept' }, osoby), ['hrib']);
+});
+
+test('výbor: 25 členů s profilem na psp.cz a odkazem na plénum', async () => {
+  const { renderClenVyboru, plenumUrl } = await import('../src/hlasy.js');
+  const vybor = data.osoby.filter(o => o.psp_url);
+  assert.equal(vybor.length, 25);
+  assert.equal(vybor.filter(o => /^předseda/.test(o.funkce)).length, 1);
+  assert.equal(vybor.filter(o => /^místopředsed/.test(o.funkce)).length, 6);
+  assert.match(plenumUrl('Jiří Mašek'), /stenozaznamy-psp\?Q=celeJmeno%3A%22Ji/);
+  assert.match(renderClenVyboru(vybor[1]), /profil na psp\.cz/);
+});

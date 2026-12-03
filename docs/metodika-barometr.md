@@ -382,6 +382,14 @@ o zdravotnictví soustavně publikují. Funkce, u které se držitele nepodařil
 ověřit na stránce instituce, má `jmeno: null` a záznam na ni odkázat nesmí.
 Bez veřejného dokladu funkce se jméno do datasetu nedostane (GOVERNANCE § 6 bod 1).
 
+Od 3. 12. 2026 jsou v seznamu i všichni členové Výboru pro zdravotnictví
+Poslanecké sněmovny (pole `klub`, `psp_url`; doklad = stránka členů výboru).
+Stránka `hlasy.html` u nich odkazuje na profil na psp.cz a na vystoupení na
+plénu ve stenozáznamech. Příjmení, které je zároveň běžné slovo („Malá“,
+„Síla“), nese příznak `jen_cele_jmeno`: automat ho v titulku uzná jen
+s křestním jménem. Jednání výboru samotného se zatím nesleduje, viz
+`05_M1_Starter/PLAN-HLASY-VYBOR.md`.
+
 ### 8.3 Odkud bereme a odkud ne
 
 Registr `zdroje[]` rozlišuje dva režimy:
