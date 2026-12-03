@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-03
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-03
+    creation_phase: zadani-vydavatele+article-write
+    form: article
+    primary_sources_count: 9
+    evidence_sources_count: 0
+    visual_elements_count: 4
+    notes: "Vytvoreno na zadani vydavatele 3. 12. 2026: treti dil serie nad Legislativnim newsletterem MZ #ZdraveParagrafy, pokryva DVE vydani
+      (vydani 13, 11/2026, a vydani 14, 12/2026), protoze listopadove web preskocil. Srovnani s vydanim 12 (10/2026).
+      CENTRALNI KPI: 25 predpisu ve vydani 13 (11 zpracovava + 4 meziresort + 3 vlada/LRV + 5 tisku + 2 Sbirka) a 24 ve vydani 14
+      (12 + 2 + 4 + 6; rubrika Vyslo ve Sbirce chybi) proti 28 ve vydani 12 (14 + 3 + 4 + 5 + 2). Soucty redakce.
+      Rubrika Aktualne se zpracovava: 14 -> 11 (odesly 48/1997 ZP/ZUM, FOPC 2027, 432/2003; zmizela sluzba bezpecne aplikace; pribyla 79/2013) -> 12
+      (pribyla kategorizace ZP na poukaz). Zkratka LEG u 11 z 12 polozek vydani 14 (vsechny, ktere radek Spoluprace maji; bez nej je jen reforma hygieny).
+      PRIMARNI ZDROJE (vse otevreno 3. 12. 2026):
+      (1) MZ CR, Legislativni-newsletter-11-2026.pdf a Legislativni-newsletter-12-2026.pdf, text pdftotext -layout; stranky
+          mzd.gov.cz/legislativni-newsletter-listopad-2026/ (vytvoreno 30. 10. 2026) a /legislativni-newsletter-prosinec-2026/ (vytvoreno 30. 11. 2026),
+          obe bez uvodniku, jen priloha PDF; srovnani s Legislativni-newsletter-10-2026.pdf.
+      (2) VeKLEP pres MCP hlidac-statu (dataset veklep), dotazy 3. 12. 2026: KORNDVAHEWJL (373/2011; stav 7 - zarazeno do evidence, verze pro jednani
+          vlady 9. 10., posledni uprava 12. 10., datum schuze vlady prazdne), ALBSDUA9YZOL (pojistne; B - signovano, posledni uprava 23. 6.),
+          ALBSDVLDLD32 (elektronizace; B - signovano, projednana verze 11. 11., pokracuje do PSP), KORNDXSH4PXO (NV 361/2007; 8 - zarazeno na jednani
+          vlady, verze pro jednani vlady 25. 11., datum schuze vlady 14. 12. 2026, posledni uprava 2. 12.), KORNDYDEQE13 (432/2003; 3 - pripominkove
+          rizeni ukonceno, posledni uprava 24. 10.), ALBSDZ9HY3N2 (48/1997 ZP/ZUM; autorizace 29. 10., pripominky do 12. 11., stav 3, posledni uprava
+          13. 11., duvod predlozeni: mimo Plan legislativnich praci vlady), KORNDYPGUU79 (FOPC; 8PK - zarazeno na jednani PK, verze pro PK 19. 11.,
+          posledni uprava 24. 11.), ALBSDXRFYLM6 (uhradova vyhlaska; 9PK - projednano PK, posledni uprava 23. 10.), ALBSE24EDESR (tisk 373; 3 - pripominkove
+          rizeni ukonceno, pripominky do 2. 12., posledni uprava 3. 12.). Dotazy na Narodni institut verejneho zdravi, sluzbu bezpecne aplikace
+          a na nazvy (nelekarska povolani, NV 31/2010, vyhl. 55/2011, vyhl. 79/2013, kategorizace ZP na poukaz) = zadny odpovidajici material.
+      (3) Stenozaznamy PSP pres MCP hlidac-statu: 34. schuze, 4. 11. 2026 (2025_34_02820 zahajeni tretiho cteni tisku 235; 02851 a 02853 zpravodaj:
+          pozmenovaci navrh A - castka 13 miliard; 02854 hlasovani c. 399, prihlaseno 146, pro 113, proti 17; 02860 hlasovani c. 402, pro 90, proti 18,
+          souhlas s navrhem zakona); 37. schuze, 1. 12. 2026 (2025_37_01391 hlasovani c. 213 o zarazeni tisku 321, pro 90, proti 48; 2025_37_01471
+          zahajeni prveho cteni tisku 321). Stenozaznamy jsou neautorizovane.
+      (4) zakonyprolidi.cz: 204/2026 Sb. a 205/2026 Sb. - platnost 30. 10. 2026, ucinnost 1. 1. 2027.
+      (5) MZ CR, tiskova zprava z 9. 11. 2026 (vlada schvalila novelu zakona o elektronizaci).
+      (6) MZ CR, Organizacni schema s ucinnosti od 1. listopadu 2026 (Organizacni-schema-MZD_web_2026_11_01.pdf, PDF vytvoreno 2. 11. 2026):
+          Oddeleni legislativy (LEG) - Mgr. Jan Knytl. Shodne i schemata k 1. 7., 1. 9. a 1. 10. 2026.
+      (7) Clanky portalu clanek-platba-statni-pojistenci-2027-tri-cisla a clanek-uhrady-2027-podepsana-vyhlaska-vykony (zaklad 18 362 -> 17 540 Kc
+          podle tisku 235/2, cca 2 368 Kc mesicne, 13 mld v bilanci uhradove vyhlasky; 386 vykonu v oduvodneni).
+      (8) data/indicators.json - hodnoty databoxu prevzaty literalne (uhrada_zp_per_pojistenec, ehealth_adoption, vakcinace_chripka_65; vsechny verified).
+      NEOVERENO / JEN PODLE NEWSLETTERU: schvaleni v Senatu 25. 11. 2026 a cislo senatniho tisku 309 (senat.cz z prostredi odmita pozadavek);
+      cisla a stav tisku 367, 153, 274, 130 a 373 na psp.cz (connection reset); jednani pracovnich komisi LRV a LRV (data 16., 19., 26., 30. 10., 13., 26.
+      a 30. 11.); notifikace vyhlasky 377/2022; vsechny faze vnitrniho pripominkoveho rizeni. O J. Knytlovi jen to, co je ve schematu a v tirazi newsletteru.
+      VYPOCTY REDAKCE: 11+4+3+5+2 = 25; 12+2+4+6 = 24; 14-4+1 = 11; 11+1 = 12.
+      published:false, audit-status draft, ceka na schvaleni redakce."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Z 24 miliard je 13. Dvě vydání Zdravých paragrafů: platbu za státní pojištěnce podle ministerstva schválil Senát, elektronizace je ve Sněmovně · HSPA Monitor</title>
+<meta name="description" content="Ministerstvo zdravotnictví vydalo od našeho říjnového dílu dvě čísla legislativního newsletteru Zdravé paragrafy: listopadové se stavem za říjen vede 25 resortních předpisů, prosincové se stavem za listopad 24. Platba za státní pojištěnce se v nich mezi vydáními zmenšila z „cca 24“ na „cca 13 mld. Kč“; Sněmovna tu změnu schválila 4. listopadu a Senát zákon podle newsletteru přijal 25. listopadu. Novela elektronizace s povinnou eŽádankou je ve Sněmovně jako tisk 367, novelu o asistované reprodukci pro ženy bez partnera projednala Legislativní rada vlády a ministerstvo má rozpracované tři novely zákona o veřejném zdravotním pojištění najednou. Stavy jsme 3. prosince ověřili ve VeKLEP: nařízení o ochraně zdraví při práci je zařazeno na jednání vlády 14. prosince, reforma hygienické služby ve veřejné knihovně dál není.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Z 24 miliard je 13. Dvě vydání Zdravých paragrafů: platbu za státní pojištěnce podle ministerstva schválil Senát, elektronizace je ve Sněmovně">
+<meta property="og:description" content="25 a 24 předpisů ve dvou vydáních, tři novely jednoho zákona a platba za státní pojištěnce o 11 miliard menší, než stálo v newsletteru ještě v říjnu. Co ukazuje ověřený stav ve VeKLEP k 3. prosinci.">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:section" content="Legislativa a reforma">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Z 24 miliard je 13. Dvě vydání Zdravých paragrafů: platbu za státní pojištěnce podle ministerstva schválil Senát, elektronizace je ve Sněmovně",
+  "description": "Ministerstvo zdravotnictví vydalo od našeho říjnového dílu dvě čísla legislativního newsletteru Zdravé paragrafy: listopadové se stavem za říjen vede 25 resortních předpisů, prosincové se stavem za listopad 24. Platba za státní pojištěnce se v nich mezi vydáními zmenšila z „cca 24“ na „cca 13 mld. Kč“; Sněmovna tu změnu schválila 4. listopadu a Senát zákon podle newsletteru přijal 25. listopadu. Novela elektronizace s povinnou eŽádankou je ve Sněmovně jako tisk 367, novelu o asistované reprodukci pro ženy bez partnera projednala Legislativní rada vlády a ministerstvo má rozpracované tři novely zákona o veřejném zdravotním pojištění najednou. Stavy jsme 3. prosince ověřili ve VeKLEP: nařízení o ochraně zdraví při práci je zařazeno na jednání vlády 14. prosince, reforma hygienické služby ve veřejné knihovně dál není.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "inLanguage": "cs",
+  "articleSection": "Legislativa a reforma",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-legislativni-newsletter-mz-prosinec-2026.html"
+}
+</script>
+
+  <meta property="og:image" content="https://skorezdravotnictvi.cz/assets/covers/clanek-legislativni-newsletter-mz-prosinec-2026.png" data-cover-injected="1">
+  <meta property="og:image:width" content="1200" data-cover-injected="1">
+  <meta property="og:image:height" content="630" data-cover-injected="1">
+  <meta property="og:image:type" content="image/png" data-cover-injected="1">
+  <meta property="og:image:alt" content="Z 24 miliard je 13. Dvě vydání Zdravých paragrafů: platbu za státní pojištěnce podle ministerstva schválil Senát, elektronizace je ve Sněmovně" data-cover-injected="1">
+  <meta name="twitter:card" content="summary_large_image" data-cover-injected="1">
+  <meta name="twitter:image" content="https://skorezdravotnictvi.cz/assets/covers/clanek-legislativni-newsletter-mz-prosinec-2026.png" data-cover-injected="1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+  <article class="article-page">
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Legislativa a reforma</span>
+        <span class="article-tag article-tag-muted">legislativní newsletter · VeKLEP · státní pojištěnci · elektronizace · zdravotnické prostředky · nelékařská povolání</span>
+      </div>
+      <h1 class="article-title">Z 24 miliard je 13. Dvě vydání Zdravých paragrafů: platbu za státní pojištěnce podle ministerstva schválil Senát, elektronizace je ve Sněmovně</h1>
+      <p class="article-deck">
+        Ministerstvo zdravotnictví vydalo od našeho říjnového dílu dvě čísla legislativního newsletteru <strong>Zdravé paragrafy</strong>: listopadové se stavem za říjen vede <strong>25 resortních předpisů</strong>, prosincové se stavem za listopad <strong>24</strong>. Platba za státní pojištěnce se v nich mezi vydáními zmenšila z „cca 24“ na „cca 13 mld. Kč“; Sněmovna tu změnu schválila 4. listopadu a Senát zákon podle newsletteru přijal 25. listopadu. Novela elektronizace s povinnou eŽádankou je ve Sněmovně jako tisk 367, novelu o asistované reprodukci pro ženy bez partnera projednala Legislativní rada vlády a ministerstvo má rozpracované tři novely zákona o veřejném zdravotním pojištění najednou. Stavy jsme 3. prosince ověřili ve VeKLEP: nařízení o ochraně zdraví při práci je zařazeno na jednání vlády 14. prosince, reforma hygienické služby ve veřejné knihovně dál není.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">4. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">10 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p class="article-lead">
+        Resortní newsletter, který píše oddělení legislativy ministerstva zdravotnictví, sledujeme od září. <a href="clanek-legislativni-newsletter-mz-rijen-2026.html">Říjnový díl</a> skončil u vydání číslo 12 se stavem k 30. září. Od té doby vyšla dvě další a listopadové jsme vynechali, proto je bereme najednou: vydání 13 (11/2026) zveřejnilo ministerstvo 30. října a popisuje říjen, vydání 14 (12/2026) vyšlo 30. listopadu a popisuje listopad. Položili jsme všechna tři vedle sebe, spočítali, co přibylo a co zmizelo, a stav podstatných položek jsme 3. prosince ověřili ve veřejné knihovně legislativního procesu (VeKLEP), ve stenozáznamech Sněmovny a ve Sbírce zákonů.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avCntH">
+        <figcaption class="av-figure-h" id="avCntH">Dvě vydání Zdravých paragrafů v číslech — stav k 31. 10. a 30. 11. 2026 (MZ ČR, Legislativní newsletter 11/2026 a 12/2026)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter">25 → 24</span>
+            <span class="av-counter-label">resortních předpisů ve vydání 13 a 14</span>
+            <span class="av-counter-foot">11 + 4 + 3 + 5 + 2 ve Sbírce, pak 12 + 2 + 4 + 6 (součty redakce; ve vydání 12 jich bylo 28)</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter">24 → 13 mld. Kč</span>
+            <span class="av-counter-label">navíc za státní pojištěnce od 1. 1. 2027</span>
+            <span class="av-counter-foot">„cca 24 mld. Kč“ ve vydání 13, „cca 13 mld. Kč“ ve vydání 14 (údaje newsletteru)</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="3">3</span>
+            <span class="av-counter-label">novely zákona č. 48/1997 Sb. rozpracované najednou</span>
+            <span class="av-counter-foot">efektivita systému, zvlášť účtovaný materiál, prostředky na poukaz (vydání 14)</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter">11 z 12</span>
+            <span class="av-counter-label">zpracovávaných předpisů uvádí jako spolupracující útvar LEG</span>
+            <span class="av-counter-foot">všechny položky, které řádek „Spolupráce“ mají; chybí jen u reformy hygieny (počet redakce, vydání 14)</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Ministerstvo zdravotnictví ČR, #ZdravéParagrafy, vydání 13 (11/2026, zveřejněno 30. 10. 2026) a vydání 14 (12/2026, zveřejněno 30. 11. 2026); srovnání s vydáním 12 (10/2026). Součty a počty jsou výpočty redakce.</p>
+      </figure>
+
+      <h3>Co se v rubrikách pohnulo</h3>
+      <p>
+        Newsletter řadí předpisy podle fáze, ve které jsou na konci měsíce. Vydání 12 jich vedlo 28. Vydání 13 jich má 25: jedenáct v rubrice „Aktuálně se zpracovává“, čtyři v meziresortním připomínkovém řízení, tři u vlády a jejích komisí, pět tisků v parlamentu a dvě vyhlášky ve Sbírce zákonů. Vydání 14 má 24 položek: dvanáct, dvě, čtyři a šest. Rubrika „Vyšlo ve Sbírce zákonů“ v něm chybí úplně, v listopadu tedy podle newsletteru žádný předpis ministerstva nevyšel.
+      </p>
+      <p>
+        Nejvíc se změnila rubrika rozpracovaných předpisů. Ze čtrnácti položek zářijového stavu odešly tři do meziresortního řízení: novela zákona o veřejném zdravotním pojištění ke zvlášť účtovanému materiálu, vyhláška o fondu obecně prospěšných činností pojišťoven pro rok 2027 a novela vyhlášky č. 432/2003 Sb. o kategorizaci prací. Čtvrtá položka, zákonné ukotvení služby bezpečné aplikace návykových látek, z newsletteru zmizela bez vysvětlení a není ani ve vydání 14. Přibyla novela vyhlášky č. 79/2013 Sb. o pracovnělékařských službách, která má upravit vstupní prohlídky a mimořádnou prohlídku zaměstnanců vyslaných do zemí s vysokým výskytem tuberkulózy. Čtrnáct minus čtyři plus jedna dává jedenáct. V prosincovém vydání přibyla dvanáctá: novela zákona o kategorizaci zdravotnických prostředků předepisovaných na poukaz.
+      </p>
+      <p>
+        Z rubriky „Předáno vládě a LRV“ vypadla novela o očkování dospělých u lékařů všech odborností a v lékárnách, kterou vláda 14. září stáhla z programu. Téma se vrátilo jinudy: prosincové vydání uvádí mezi neresortními návrhy poslanecký tisk 373, který byl podle newsletteru zaslán vládě k vyjádření 20. listopadu. Rozebrali jsme ho v textu <a href="clanek-ockovani-lekarny-poslanecky-navrh-2026.html">o poslaneckém návrhu na očkování v lékárnách</a>; VeKLEP u něj 3. prosince vede stav „3 - připomínkové řízení ukončeno“.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avTblH">
+        <figcaption class="av-figure-h" id="avTblH">Vydání 12, 13 a 14 — vybrané předpisy podle newsletteru a jejich stav ve VeKLEP k 3. 12. 2026</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Předpis</th>
+                <th scope="col">Vydání 12 (stav k 30. 9.)</th>
+                <th scope="col">Vydání 13 (stav k 31. 10.)</th>
+                <th scope="col">Vydání 14 (stav k 30. 11.)</th>
+                <th scope="col">VeKLEP k 3. 12. 2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="av-row-highlight"><th scope="row">Novela zákona č. 592/1992 Sb. — platba za státní pojištěnce</th><td>tisk 235, druhé čtení; „cca 24 mld. Kč“</td><td>tisk 235, třetí čtení navrženo; „cca 24 mld. Kč“</td><td class="av-good">senátní tisk 309, Senát schválil 25. 11.; „cca 13 mld. Kč“</td><td class="av-mut">„B - signováno“, poslední úprava 23. 6.</td></tr>
+              <tr><th scope="row">Novela zákona č. 325/2021 Sb. — elektronizace, eŽádanka, EHDS</th><td>autorizováno pro vládu 30. 9.</td><td>pracovní komise LRV 16. a 19. 10.</td><td class="av-good">sněmovní tisk 367, první čtení navrženo na 37. schůzi</td><td>„B - signováno“, projednaná verze z 11. 11.</td></tr>
+              <tr><th scope="row">Novela zákona č. 373/2011 Sb. — asistovaná reprodukce, zdravotní způsobilost ke vzdělávání</th><td>meziresortní připomínky skončily 23. 7.</td><td>pracovní komise LRV 26. a 30. 10.</td><td>Legislativní rada vlády 26. 11.</td><td>„7 - zařazeno do evidence“, poslední úprava 12. 10.</td></tr>
+              <tr><th scope="row">Novela zákona č. 48/1997 Sb. — zdravotnické prostředky a zvlášť účtovaný materiál</th><td>vypořádání vnitřních připomínek</td><td>„připraven k rozeslání“ do meziresortního řízení</td><td>vypořádání meziresortních připomínek</td><td>ve VeKLEP od 29. 10., připomínky do 12. 11.; „3 - připomínkové řízení ukončeno“</td></tr>
+              <tr><th scope="row">Novela zákona o kategorizaci zdravotnických prostředků na poukaz</th><td class="av-mut">—</td><td class="av-mut">—</td><td>příprava souběžného vnitřního a meziresortního řízení</td><td class="av-mut">bez záznamu</td></tr>
+              <tr><th scope="row">Novela nařízení vlády č. 361/2007 Sb. — olovo v krvi, psychická zátěž</th><td>meziresortní připomínky do 7. 10.</td><td>vypořádání připomínek</td><td>postoupeno k projednání vládou</td><td class="av-good">„8 - zařazeno na jednání vlády“, schůze vlády 14. 12.</td></tr>
+              <tr><th scope="row">Novela vyhlášky č. 432/2003 Sb. — čtvrtá kategorie psychické zátěže</th><td>příprava připomínkového řízení</td><td>připomínky skončily 23. 10.</td><td>před odesláním pracovním komisím LRV</td><td>„3 - připomínkové řízení ukončeno“, poslední úprava 24. 10.</td></tr>
+              <tr><th scope="row">Vyhláška o fondu obecně prospěšných činností pojišťoven pro rok 2027</th><td>příprava připomínkového řízení</td><td>připomínky skončily 26. 10.</td><td>pracovní komise LRV 30. 11.</td><td>„8PK - zařazeno na jednání PK“, poslední úprava 24. 11.</td></tr>
+              <tr><th scope="row">Úhradová vyhláška pro rok 2027</th><td>meziresortní připomínky skončily 23. 9.</td><td class="av-good">vyhlášena jako č. 205/2026 Sb.</td><td class="av-mut">rubrika Sbírky chybí</td><td class="av-mut">„9PK - projednáno PK“, poslední úprava 23. 10.</td></tr>
+              <tr><th scope="row">Reforma hygienické služby — Národní institut veřejného zdraví</th><td>vnitřní připomínky „v nejbližších dnech“</td><td>vypořádání obligatorního vnitřního řízení</td><td>stejná fáze</td><td class="av-mut">bez záznamu</td></tr>
+              <tr><th scope="row">Novela nařízení vlády č. 31/2010 Sb. — specializační obory nelékařů</th><td>prošla vnitřním řízením</td><td>prošla vnitřním řízením</td><td>příprava meziresortního řízení; nově i zdravotničtí záchranáři</td><td class="av-mut">bez záznamu</td></tr>
+              <tr><th scope="row">Služba bezpečné aplikace (zákon o ochraně zdraví před škodlivými účinky návykových látek)</th><td>před vnitřním připomínkovým řízením</td><td class="av-bad">v newsletteru chybí</td><td class="av-bad">v newsletteru chybí</td><td class="av-mut">bez záznamu</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZ ČR, Legislativní newsletter 10/2026, 11/2026 a 12/2026; VeKLEP přes Hlídač státu, dataset veklep, dotazy 3. 12. 2026 (materiály ALBSDUA9YZOL, ALBSDVLDLD32, KORNDVAHEWJL, ALBSDZ9HY3N2, KORNDXSH4PXO, KORNDYDEQE13, KORNDYPGUU79, ALBSDXRFYLM6; dotazy na reformu hygienické služby, službu bezpečné aplikace, kategorizaci prostředků na poukaz a nařízení č. 31/2010 Sb.). Stavy VeKLEP citujeme doslova. „Bez záznamu“ znamená, že veřejná knihovna na dotaz žádný odpovídající materiál nevrátila. Čísla tisků 309 a 367 a data jednání Senátu a komisí přebíráme z newsletteru.</p>
+      </figure>
+
+      <h3>Platba za státní pojištěnce: z 24 miliard 13</h3>
+      <p>
+        Největší rozdíl mezi oběma vydáními je v jedné větě u novely zákona o pojistném na veřejné zdravotní pojištění. Listopadové vydání, stejně jako dvě předchozí, uvádí, že návrh zvýší výdaje státního rozpočtu i příjmy systému „o cca 24 mld. Kč“. Prosincové vydání má na stejném místě „o cca 13 mld. Kč“ a místo sněmovního tisku 235 senátní tisk 309. Žádné vysvětlení k tomu newsletter nepřidává.
+      </p>
+      <p>
+        Vysvětlení je ve stenozáznamu Sněmovny ze 4. listopadu. Ve třetím čtení se nejdřív hlasovalo o pozměňovacím návrhu A, u kterého podle zpravodaje garančního výboru „jde o částku 13 miliard korun českých“. Sněmovna ho přijala hlasováním č. 399: ze 146 přihlášených bylo 113 pro a 17 proti. Zákon jako celek prošel hlasováním č. 402, pro bylo 90 poslanců, proti 18. Podle prosincového newsletteru schválil návrh 25. listopadu Senát a v prosinci má být zákon podepsán a vyhlášen ve Sbírce zákonů. Senátní část jsme z webu Senátu ověřit nemohli, uvádíme ji podle newsletteru. VeKLEP parlamentní fázi nesleduje: materiál vede od června ve stavu „B - signováno“.
+      </p>
+      <p>
+        Čtenáře portálu ta částka nepřekvapí. V září jsme v textu <a href="clanek-platba-statni-pojistenci-2027-tri-cisla.html">Jedna platba, čtyři čísla</a> popsali pozměňovací návrh z tisku 235/2, který snižuje vyměřovací základ z 18 362 na 17 540 Kč, což podle našeho tehdejšího výpočtu odpovídá zhruba 2 368 korunám měsíčně na pojištěnce a přibližně 13 miliardám navíc. Se stejnou částkou počítá úhradová vyhláška: jak jsme uvedli v článku <a href="clanek-uhrady-2027-podepsana-vyhlaska-vykony.html">Úhrady 2027 jsou podepsané</a>, ministerstvo do příjmů systému započítává „mimořádné navýšení platby státu za státní pojištěnce o 13 miliard korun“. Vyhláška mezitím vyšla. Listopadové vydání ji uvádí pod číslem 205/2026 Sb. a novelu seznamu zdravotních výkonů pod číslem 204/2026 Sb.; obě platí od 30. října a účinné jsou od 1. ledna 2027. U seznamu výkonů newsletter změnil počet: místo 308 výkonů, z toho 18 ke zrušení, uvádí 386 výkonů, z toho 19 ke zrušení.
+      </p>
+
+      <h3>Elektronizace ve Sněmovně, asistovaná reprodukce u vlády</h3>
+      <p>
+        Novela zákona o elektronizaci zdravotnictví, která zavádí povinnou elektronickou žádanku a první etapu evropského prostoru pro zdravotní údaje, prošla za dva měsíce třemi fázemi. Pracovní komise Legislativní rady vlády ji podle newsletteru projednaly 16. a 19. října, ministerstvo 9. listopadu oznámilo, že ji vláda schválila, a prosincové vydání ji už vede jako sněmovní tisk 367 s prvním čtením navrženým na 37. schůzi. Navrženo je projednání podle § 90 odst. 2 jednacího řádu, tedy schválení už v prvním čtení. VeKLEP to potvrzuje stavem „B - signováno“ a projednanou verzí z 11. listopadu. Obsah novely jsme popsali v textu <a href="clanek-novela-elektronizace-2026.html">Elektronizace zdravotnictví míří dál</a>.
+      </p>
+      <p>
+        Novela zákona č. 373/2011 Sb. o specifických zdravotních službách má podle newsletteru umožnit asistovanou reprodukci ženám bez mužského partnera, upravit posuzování zdravotní způsobilosti ke vzdělávání a změnit podmínky u chirurgických výkonů směřujících ke změně pohlaví. Pracovní komise ji projednaly 26. a 30. října a 13. listopadu, Legislativní rada vlády 26. listopadu. Ve VeKLEP to vidět není: materiál má od 9. října verzi pro jednání vlády, stav „7 - zařazeno do evidence“ a datum schůze vlády vyplněné nemá. Kolik cyklů asistované reprodukce se v Česku provádí, ukazuje náš text <a href="clanek-asistovana-reprodukce.html">o asistované reprodukci</a>.
+      </p>
+
+      <aside class="av-aside">
+        <div class="av-counter-block av-counter-block-warn">
+          <span class="av-counter" data-value="14" data-suffix=". 12. 2026">14. 12. 2026</span>
+          <span class="av-counter-label">schůze vlády, na kterou je zařazena novela nařízení o ochraně zdraví při práci</span>
+          <span class="av-counter-foot">účinnost je podle newsletteru plánována k 1. 1. 2027 (VeKLEP, materiál KORNDXSH4PXO, dotaz 3. 12. 2026)</span>
+        </div>
+      </aside>
+
+      <h3>Tři novely jednoho zákona</h3>
+      <p>
+        Prosincové vydání obsahuje tři různé novely zákona č. 48/1997 Sb. o veřejném zdravotním pojištění. První, o efektivitě systému, je ve vypořádání připomínek z vnitřního fakultativního řízení. Druhá řeší zdravotnické prostředky a zvlášť účtovaný materiál a také správu seznamu výkonů. Listopadové vydání ji ke konci října vedlo jako „připravenou k rozeslání“, VeKLEP ale ukazuje, že do meziresortního řízení odešla už 29. října s lhůtou do 12. listopadu; předkládá se podle něj mimo plán legislativních prací vlády. Co novela mění, jsme popsali v textu <a href="clanek-zdravotnicke-prostredky-novela-uhrad-2026.html">o úhradách zdravotnických prostředků používaných při výkonech</a>. Třetí je nová: novela zákona o kategorizaci zdravotnických prostředků předepisovaných na poukaz, která má podle newsletteru průběžně aktualizovat parametry kategorizace podle zkušeností z klinické a revizní praxe. Připravuje se pro souběžné vnitřní a meziresortní řízení a ve VeKLEP zatím není. Do stejného zákona navíc podle názvu materiálu ve VeKLEP zasahuje i novela o specifických zdravotních službách.
+      </p>
+
+      <h3>Nelékaři, hygiena a zdraví při práci</h3>
+      <p>
+        Balík o nelékařských povoláních se posunul jen zčásti. Novela zákona zůstává ve vypořádání vnitřních připomínek, mezi spolupracující útvary přibyl odbor označený OLZP. Novela nařízení vlády č. 31/2010 Sb. o oborech specializačního vzdělávání se nově připravuje pro meziresortní řízení a ve výčtu povolání, kterých se týká, přibyli vedle všeobecných a dětských sester, psychologů ve zdravotnictví a adiktologů zdravotničtí záchranáři. Vyhláška č. 55/2011 Sb. o činnostech zdravotnických pracovníků je ve stejné fázi už třetí vydání po sobě. Výchozí stav: v Česku pracuje 9,09 sestry na tisíc obyvatel, průměr zemí OECD je 9,64 (OECD, 2024).
+      </p>
+      <p>
+        Reforma hygienické služby, tedy zrušení krajských hygienických stanic, zdravotních ústavů a Státního zdravotního ústavu a zřízení Národního institutu veřejného zdraví, je v obou vydáních ve „fázi vypořádání obligatorního vnitřního připomínkového řízení“. Za měsíc se podle newsletteru neposunula a ve VeKLEP k ní žádný materiál není. Co reforma obsahuje, popisuje text <a href="clanek-institut-verejneho-zdravi.html">o Institutu pro veřejné zdraví</a>.
+      </p>
+      <p>
+        Nejblíž k cíli jsou dva předpisy o zdraví při práci. Novela nařízení vlády č. 361/2007 Sb., která mění pravidla pro olovo v krvi a rozšiřuje definici psychické zátěže, byla podle newsletteru postoupena vládě; VeKLEP ji od 25. listopadu vede s verzí pro jednání vlády, ve stavu „8 - zařazeno na jednání vlády“ a s datem schůze 14. prosince. Navazující vyhláška č. 432/2003 Sb. se čtvrtou kategorií psychické zátěže je teprve před odesláním pracovním komisím Legislativní rady vlády. Účinnost změny nařízení je plánována k 1. lednu 2027.
+      </p>
+
+      <h3>Kdo newsletter píše</h3>
+      <p>
+        Newsletter se v záhlaví označuje za „resortní newsletter legislativního útvaru“ a v tiráži uvádí „Samostatné oddělení legislativy Ministerstva zdravotnictví“. Tentýž útvar se pod zkratkou LEG objevuje v rubrice „Aktuálně se zpracovává“ jako spolupracující u jedenácti z dvanácti předpisů prosincového vydání, tedy u všech, které řádek „Spolupráce“ mají. Organizační schéma ministerstva účinné od 1. listopadu 2026 uvádí u Oddělení legislativy (LEG) jméno Mgr. Jan Knytl. Newsletter ho jmenuje i v redakční radě oddělení, spolu s Barborou Gabrišovou, Petrem Peigerem, Editou Rybářovou a Magdou Seidelmannovou. Na adresu oddělení, leg@mzd.gov.cz, newsletter zve čtenáře s náměty na změnu.
+      </p>
+
+      <h3>Co s tím</h3>
+      <p>
+        <strong>Pro poskytovatele a pojišťovny</strong> je podstatné, že rok 2027 má už oba úhradové předpisy ve Sbírce a že zákon o platbě za státní pojištěnce prošel Sněmovnou s částkou, se kterou úhradová vyhláška počítala. Zbývá podpis a vyhlášení. <strong>Pro ordinace a nemocnice</strong> začíná parlamentní projednávání povinné eŽádanky; pokud Sněmovna přijme návrh už v prvním čtení, zkrátí se čas na pozměňovací návrhy. <strong>Pro výrobce a dodavatele zdravotnických prostředků</strong> běží souběžně dvě novely, jedna po meziresortním řízení a druhá před ním. <strong>Pro zaměstnavatele</strong> je termínem 14. prosinec, kdy má vláda jednat o nařízení s účinností od ledna.
+      </p>
+      <p>
+        Obě vydání znovu ukazují, v čem newsletter stačí a v čem ne. Je to jediný veřejný přehled předpisů ve vnitřním řízení ministerstva a jediné místo, kde se čtenář dozví o jednáních Legislativní rady vlády, která VeKLEP nezachycuje. O změnách, které předpis mění věcně, ale mlčí: pokles z 24 na 13 miliard se v něm objevil jako jiné číslo ve stejné větě a služba bezpečné aplikace z něj zmizela beze slova. Proto ho dál čteme spolu s VeKLEP a se stenozáznamy.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avTlH">
+        <figcaption class="av-figure-h" id="avTlH">Od říjnového dílu ke dni ověření — 29. 10. až 14. 12. 2026 (MZ ČR, VeKLEP a stenozáznamy PSP přes Hlídač státu, zakonyprolidi.cz)</figcaption>
+        <ol class="av-timeline">
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">29. 10. 2026</time>
+            <h4 class="av-timeline-title">Novela o zvlášť účtovaném materiálu v meziresortním řízení</h4>
+            <p class="av-timeline-desc">Novela zákona č. 48/1997 Sb.; připomínky do 12. 11.</p>
+            <span class="av-timeline-tag">VeKLEP</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">30. 10. 2026</time>
+            <h4 class="av-timeline-title">Vychází newsletter 11/2026; úhradová vyhláška ve Sbírce</h4>
+            <p class="av-timeline-desc">Vyhlášky č. 204/2026 Sb. a 205/2026 Sb. platí od 30. 10., účinné jsou od 1. 1. 2027.</p>
+            <span class="av-timeline-tag">Newsletter · Sbírka</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done av-timeline-item-warn">
+            <time class="av-timeline-date">4. 11. 2026</time>
+            <h4 class="av-timeline-title">Sněmovna schvaluje tisk 235 s pozměňovacím návrhem</h4>
+            <p class="av-timeline-desc">Hlasování č. 399 o návrhu A: pro 113, proti 17. Hlasování č. 402 o zákonu: pro 90, proti 18.</p>
+            <span class="av-timeline-tag">Sněmovna</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">9.–11. 11. 2026</time>
+            <h4 class="av-timeline-title">Vláda schválila novelu elektronizace</h4>
+            <p class="av-timeline-desc">Ministerstvo to oznámilo 9. 11.; VeKLEP má projednanou verzi z 11. 11.</p>
+            <span class="av-timeline-tag">Vláda</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">25. 11. 2026</time>
+            <h4 class="av-timeline-title">Senát schvaluje platbu za státní pojištěnce</h4>
+            <p class="av-timeline-desc">Podle newsletteru; týž den má VeKLEP verzi nařízení č. 361/2007 Sb. pro jednání vlády.</p>
+            <span class="av-timeline-tag">Senát</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">26. 11. 2026</time>
+            <h4 class="av-timeline-title">Legislativní rada vlády projednala novelu o specifických zdravotních službách</h4>
+            <p class="av-timeline-desc">Podle newsletteru; VeKLEP jednání nezachycuje.</p>
+            <span class="av-timeline-tag">LRV</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">30. 11. 2026</time>
+            <h4 class="av-timeline-title">Vychází newsletter 12/2026</h4>
+            <p class="av-timeline-desc">Stav za listopad; bez rubriky „Vyšlo ve Sbírce zákonů“.</p>
+            <span class="av-timeline-tag">Newsletter</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">1. 12. 2026</time>
+            <h4 class="av-timeline-title">Sněmovna zahajuje první čtení tisku 321</h4>
+            <p class="av-timeline-desc">Novela zákona o návykových látkách; o zařazení bodu hlasování č. 213: pro 90, proti 48.</p>
+            <span class="av-timeline-tag">Sněmovna</span>
+          </li>
+          <li class="av-timeline-item">
+            <time class="av-timeline-date">3. 12. 2026</time>
+            <h4 class="av-timeline-title">Stav k ověření</h4>
+            <p class="av-timeline-desc">Reforma hygienické služby, nelékařský balík ani kategorizace prostředků na poukaz ve VeKLEP nejsou.</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-future">
+            <time class="av-timeline-date">14. 12. 2026</time>
+            <h4 class="av-timeline-title">Vláda má jednat o nařízení č. 361/2007 Sb.</h4>
+            <p class="av-timeline-desc">Datum schůze vlády vyplněné ve VeKLEP k 3. 12.</p>
+            <span class="av-timeline-tag">VeKLEP</span>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZ ČR, Legislativní newsletter 11/2026 a 12/2026 a tisková zpráva z 9. 11. 2026; VeKLEP přes Hlídač státu, dotazy 3. 12. 2026; stenozáznamy 34. schůze PSP ze 4. 11. 2026 a 37. schůze z 1. 12. 2026 přes Hlídač státu; zakonyprolidi.cz (3. 12. 2026).</p>
+      </figure>
+
+      <aside class="article-callout article-callout-caveat" aria-label="Upozornění na limity newsletteru jako zdroje">
+        <p class="article-callout-h">Jak tyto údaje číst</p>
+        <p>
+          Fáze v rubrice „Aktuálně se zpracovává“ jsou interní stavy ministerstva, které zvenčí nelze ověřit; přebíráme je tak, jak je newsletter uvádí. Totéž platí pro data jednání Legislativní rady vlády a jejích komisí. Schválení v Senátu, číslo senátního tisku 309 a čísla a stav sněmovních tisků 367, 153, 274, 130 a 373 uvádíme podle newsletteru: weby Sněmovny a Senátu byly 3. prosince z našeho prostředí nedostupné. Třetí čtení tisku 235 a první čtení tisku 321 dokládáme stenozáznamy, které Sněmovna označuje za neautorizované. Čísla 25 a 24 jsou součty redakce, newsletter celkový počet neuvádí. Částky 24 a 13 miliard korun jsou odhady uvedené v newsletteru. Zkratky útvarů (LEG, OLZP a další) newsletter nevysvětluje; LEG čteme podle organizačního schématu jako Oddělení legislativy.
+        </p>
+      </aside>
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=uhrada_zp_per_pojistenec"><strong>Úhrada zdravotních pojišťoven na pojištěnce</strong></a> — 46 529 Kč ročně (ČR, 2024; MZ ČR) · bez benchmarku · souvisí s platbou za státní pojištěnce a s úhradovou vyhláškou</li>
+        <li><a href="indicator.html?id=ehealth_adoption"><strong>Online přístup občanů k elektronické zdravotní dokumentaci</strong></a> — 77,4 bodu ze 100 (ČR, 2025) · průměr EU 86,5 · cíl novely zákona o elektronizaci zdravotnictví</li>
+        <li><a href="indicator.html?id=sestry_per_1000"><strong>Praktikující sestry na 1 000 obyvatel</strong></a> — 9,09 (ČR, 2024; OECD) · OECD 9,64, EU 8,56 · výchozí stav pro novely o nelékařských povoláních</li>
+        <li><a href="indicator.html?id=vakcinace_chripka_65"><strong>Proočkovanost proti chřipce (65+)</strong></a> — 24,6 % (sezóna 2025/26, stav k 1. 9. 2026; ÚZIS) · OECD 51 %, EU-27 41 % (OECD, 2024) · souvisí s poslaneckým tiskem 373</li>
+      </ul>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Newsletter ministerstva</h5>
+        <ul class="article-sources-list">
+          <li><strong>Ministerstvo zdravotnictví ČR — Legislativní newsletter – prosinec 2026</strong> (#ZdravéParagrafy, vydání 14, 12/2026; stránka vytvořena 30. 11. 2026). Zdroj položek, fází a citací za listopad. Text PDF extrahován strojově, ověřeno 3. 12. 2026. <a href="https://mzd.gov.cz/legislativni-newsletter-prosinec-2026/" target="_blank" rel="noopener">mzd.gov.cz ↗</a> · <a href="https://mzd.gov.cz/wp-content/uploads/2026/11/Legislativni-newsletter-12-2026.pdf" target="_blank" rel="noopener">PDF ↗</a></li>
+          <li><strong>Ministerstvo zdravotnictví ČR — Legislativní newsletter – listopad 2026</strong> (vydání 13, 11/2026; stránka vytvořena 30. 10. 2026). Zdroj položek, fází a citací za říjen. <a href="https://mzd.gov.cz/legislativni-newsletter-listopad-2026/" target="_blank" rel="noopener">mzd.gov.cz ↗</a> · <a href="https://mzd.gov.cz/wp-content/uploads/2026/10/Legislativni-newsletter-11-2026.pdf" target="_blank" rel="noopener">PDF ↗</a></li>
+          <li><strong>Ministerstvo zdravotnictví ČR — Legislativní newsletter – říjen 2026</strong> (vydání 12, 10/2026, stav k 30. 9. 2026). Zdroj srovnání. <a href="https://mzd.gov.cz/wp-content/uploads/2026/10/Legislativni-newsletter-10-2026.pdf" target="_blank" rel="noopener">PDF ↗</a></li>
+          <li><strong>Ministerstvo zdravotnictví ČR — Organizační schéma s účinností od 1. listopadu 2026.</strong> Zdroj údaje o Oddělení legislativy (LEG). Čteno 3. 12. 2026. <a href="https://mzd.gov.cz/wp-content/uploads/2026/08/Organizacni-schema-MZD_web_2026_11_01.pdf" target="_blank" rel="noopener">PDF ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Legislativní proces — nezávislé ověření</h5>
+        <ul class="article-sources-list">
+          <li><strong>VeKLEP (Úřad vlády ČR) přes API Hlídače státu, dataset veklep</strong> — dotazy 3. 12. 2026: pojistné ALBSDUA9YZOL, elektronizace ALBSDVLDLD32, specifické zdravotní služby KORNDVAHEWJL, zvlášť účtovaný materiál ALBSDZ9HY3N2, nařízení č. 361/2007 Sb. KORNDXSH4PXO, vyhláška č. 432/2003 Sb. KORNDYDEQE13, fond obecně prospěšných činností KORNDYPGUU79, úhradová vyhláška 2027 ALBSDXRFYLM6, poslanecký tisk 373 ALBSE24EDESR; dotazy na reformu hygienické služby, službu bezpečné aplikace, novely o nelékařských povoláních, vyhlášku č. 79/2013 Sb. a kategorizaci prostředků na poukaz bez odpovídajícího výsledku. <a href="https://odok.cz/portal/veklep/material/KORNDXSH4PXO/" target="_blank" rel="noopener">nařízení č. 361/2007 Sb. ↗</a> · <a href="https://odok.cz/portal/veklep/material/ALBSDZ9HY3N2/" target="_blank" rel="noopener">novela zákona č. 48/1997 Sb. ↗</a> · <a href="https://www.hlidacstatu.cz/" target="_blank" rel="noopener">hlidacstatu.cz ↗</a></li>
+          <li><strong>Poslanecká sněmovna PČR — stenozáznam 34. schůze ze 4. 11. 2026</strong> (třetí čtení tisku 235, hlasování č. 399 a 402) a <strong>37. schůze z 1. 12. 2026</strong> (zařazení a zahájení prvního čtení tisku 321), získané přes Hlídač státu 3. 12. 2026. <a href="https://www.psp.cz/eknih/2025ps/stenprot/034schuz/s034540.htm" target="_blank" rel="noopener">hlasování o tisku 235 ↗</a> · <a href="https://www.psp.cz/eknih/2025ps/stenprot/037schuz/s037293.htm" target="_blank" rel="noopener">tisk 321 ↗</a></li>
+          <li><strong>Zákony pro lidi — vyhlášky č. 204/2026 Sb. a č. 205/2026 Sb.</strong> (platnost 30. 10. 2026, účinnost 1. 1. 2027). Ověřeno 3. 12. 2026. <a href="https://www.zakonyprolidi.cz/cs/2026-204" target="_blank" rel="noopener">204/2026 ↗</a> · <a href="https://www.zakonyprolidi.cz/cs/2026-205" target="_blank" rel="noopener">205/2026 ↗</a></li>
+          <li><strong>Ministerstvo zdravotnictví ČR — tisková zpráva „Vláda schválila povinné eŽádanky“</strong> z 9. 11. 2026. <a href="https://mzd.gov.cz/tiskove-centrum-mz/vlada-schvalila-povinne-ezadanky-novela-z-dilny-ministerstva-zdravotnictvi-usnadni-sdileni-zdravotnich-informaci/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Související čtení na portálu</h5>
+        <ul class="article-sources-list">
+          <li><a href="clanek-legislativni-newsletter-mz-rijen-2026.html">Ze dvanácti na čtrnáct</a> a <a href="clanek-legislativni-newsletter-mz-zari-2026.html">Jedenáct předpisů, o kterých VeKLEP mlčí</a> — předchozí díly série.</li>
+          <li><a href="clanek-platba-statni-pojistenci-2027-tri-cisla.html">Jedna platba, čtyři čísla</a> a <a href="clanek-uhrady-2027-podepsana-vyhlaska-vykony.html">Úhrady 2027 jsou podepsané</a> — platba za státní pojištěnce a úhradová vyhláška.</li>
+          <li><a href="clanek-zdravotnicke-prostredky-novela-uhrad-2026.html">Úhrady zdravotnických prostředků používaných při výkonech</a>, <a href="clanek-ockovani-lekarny-poslanecky-navrh-2026.html">Očkování v lékárnách jako poslanecký návrh</a>, <a href="clanek-institut-verejneho-zdravi.html">Největší reforma hygienické služby za sto let</a>.</li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Počty 25 a 24 jsou součty redakce z rubrik obou vydání (11 + 4 + 3 + 5 + 2 a 12 + 2 + 4 + 6); počet 11 ve zpracovávaných předpisech jsme odvodili ze srovnání s vydáním 12 (14 − 4 + 1). Stavy VeKLEP citujeme doslova podle dotazů z 3. 12. 2026; „bez záznamu“ znamená, že veřejná knihovna na dotaz žádný odpovídající materiál nevrátila. Vyměřovací základ 17 540 Kč, platbu zhruba 2 368 Kč měsíčně a počet 386 výkonů v odůvodnění novely seznamu výkonů přebíráme z dřívějších článků portálu, které odkazujeme. Údaje o Senátu, o číslech sněmovních a senátních tisků a o jednáních Legislativní rady vlády uvádíme podle newsletteru. O osobách uvádíme jen to, co je v organizačním schématu ministerstva a v tiráži newsletteru. Hodnoty indikátorů odpovídají datovému kontraktu HSPA Monitoru ke dni vzniku článku.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+  </article>
+</main>
+<footer class="bottom" id="siteFooter"></footer>
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>

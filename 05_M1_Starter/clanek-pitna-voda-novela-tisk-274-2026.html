@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-03
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-03
+    creation_phase: zadani-vydavatele+article-write
+    form: article
+    primary_sources_count: 11
+    visual_elements_count: 5
+    notes: "Vytvoreno na zadani vydavatele 3. 12. 2026 z podnetu: MZ Legislativni newsletter 12/2026. OVERENO 3. 12. 2026: (1) VeKLEP ALBSDRVH64TT pres MCP hlidac_statu get_veklep_legislation_detail: stav doslova 'B - signovano', datumAutorizace 2026-03-06, datumSchuzeVlady 2026-07-13, datumPosledniUpravy 2026-07-27, terminPripominekDo 2026-03-20, cisloSnemovnihoTisku prazdne, legislativniProcesPokracujeDo PSP, 24 priloh ve 3 verzich (pripominkove rizeni 6. 3., pro jednani vlady 30. 4., projednana verze 22. 7. 2026), 32 zaznamu pripominek. Z projednane verze (ma_ALBSDW3H5H6G = vladni navrh vc. duvodove zpravy, text z DocumentPlainText) doslova: par. 5, 5a (odst. 1, 3, 4, 6), 5b az 5d, 27a, 30 odst. 2, 40 odst. 2, 41 odst. 1 az 5, 47a odst. 4 a 5, cl. II prechodna ustanoveni body 1 az 4, cl. V ucinnost 1. 1. 2027; DZ obecna cast body 1 az 3, 7, 8, 14 a zvlastni cast (par. 5d odst. 6, par. 92a, 92b, 92h, cl. II, cl. V). Z predkladaci zpravy verze pro vladu (zp_ALBSDTKBEYAT): MPR 6. az 20. 3. 2026 zkracene na 10 pracovnich dnu, 11 mist se zasadnimi pripominkami (spocitano z vyctu), bez rozporu, RIA nezpracovana na zaklade vyjimky z 31. 10. 2025, implementace do 31. 12. 2026. Pruvodni dopis ministra predsedovi vlady (pd_ALBSDW3H5H6G): vlada schvalila 13. 7. 2026. (2) EU akty stazeny z CELLAR (publications.europa.eu/resource/celex/..., ceske zneni): smernice 2020/2184 cl. 11 odst. 1, cl. 24 odst. 1 (12. 1. 2023), priloha I cast B olovo (5 ug/l nejpozdeji 12. 1. 2036, do te doby 10 ug/l); 2024/365 cl. 5, 2024/367 cl. 3 a 4, 2024/368 cl. 3, 2024/369 cl. 14, 2024/370 cl. 11, 2024/371 cl. 1 a 2 - vsech sest z 23. 1. 2024, v Ur. vest. 23. 4. 2024, pouzitelne od 31. 12. 2026. Stranka eur-lex.europa.eu vracela HTTP 202 bez obsahu, proto CELLAR. (3) Platne zneni par. 3 a 5 zak. 258/2000 Sb. pres MCP LawGPT get_paragraph (ELI zneni 2026-06-12). Vyhlaska 409/2005 Sb.: zakonyprolidi.cz (nazev, ucinnost od 15. 11. 2005, aktualni zneni 1. 1. 2022). (4) SZU, Zprava o kvalite pitne vody v CR za rok 2024 (Praha 2025, PDF voda_2024.pdf, pdftotext): s. 1 az 3 souhrn (4 182 oblasti, 39 068 odberu, 1 477 271 hodnot, NMH 1 932, MH 5 313, 0,35 % az 0,01 %, 88 oblasti s vyjimkou, alachlor ESA 24 oblasti / 11 158 obyv., zakaz ve 20 oblastech / 3 861 obyv., zadna hlasena nakaza), s. 14 az 16 (214 642 + 614 396 stanoveni NMH; olovo 0,64 % a 0,34 %; dusicnany 1,30 %), tab. A3a s. 84 (olovo 26 prekroceni z 6 387 stanoveni). Podil 0,23 % (1 932 / 829 038) a 0,41 % (26 / 6 387) = vypocet redakce. (5) Newslettery MZ 10, 11 a 12/2026 (text PDF): stav projednavani tisku 274 a vyhlasky - uvadeno vyslovne 'podle newsletteru'. (6) Indikator legioneloza_incidence doslova z data/indicators.json (5,92 / 100 tis. za 2025, EU 3,4 za 2024, ECDC, verification_status verified, origin seed). NEOVERENO a v textu priznano nebo vynechano: psp.cz nedostupne (connection reset) - cislo tisku 274, zarazeni na schuze a to, zda prvni cteni probehlo, jen podle newsletteru; cislo usneseni vlady a datum predlozeni Snemovne (v registru nejsou) vynechano; podil obyvatel zasobovanych z verejnych vodovodu (zprava SZU ho neuvadi, CSU necteno) vynechan; cesky limit olova ve vyhl. 252/2004 Sb. necten, proto v textu jen 'nejvyssi mezni hodnota'; text vyhlasky ve vnitrnim pripominkovem rizeni neni verejny - popsana jen pracovni verze prilozena k navrhu zakona pro vladu (30. 4. 2026). Zadna cisla z pameti. Ceka na schvaleni redakce."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evropská pravidla pro materiály ve styku s pitnou vodou platí od 31. prosince 2026. Česká novela byla podle ministerstva v listopadu stále před prvním čtením · HSPA Monitor</title>
+<meta name="description" content="Od 31. prosince 2026 se v celé Evropské unii začnou používat jednotná pravidla pro materiály a výrobky, které přicházejí do styku s pitnou vodou: společný seznam povolených látek, jednotné zkoušky a označení „vhodné pro pitnou vodu“. Vládní novela zákona o ochraně veřejného zdraví, která je má zapracovat do českého práva, má navrženou účinnost od 1. ledna 2027. Vláda ji schválila 13. července. Podle legislativního newsletteru ministerstva zdravotnictví bylo první čtení sněmovního tisku 274 navrženo na říjnovou a pak na listopadovou schůzi. Spolu s vodou se v tisku vezou změny u azbestu, kosmetiky, žluté zimnice a evidence rizikových prací.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Evropská pravidla pro materiály ve styku s pitnou vodou platí od 31. prosince 2026. Česká novela byla podle ministerstva v listopadu stále před prvním čtením">
+<meta property="og:description" content="Sněmovní tisk 274: co novela mění u vody, kterou pijeme, proč jde o evropská pravidla, v jaké fázi je a co dalšího se v ní veze.">
+<meta property="og:image" content="https://skorezdravotnictvi.cz/assets/covers/clanek-pitna-voda-novela-tisk-274-2026.png">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:section" content="Legislativa">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Evropská pravidla pro materiály ve styku s pitnou vodou platí od 31. prosince 2026. Česká novela byla podle ministerstva v listopadu stále před prvním čtením",
+  "description": "Od 31. prosince 2026 se v celé Evropské unii začnou používat jednotná pravidla pro materiály a výrobky, které přicházejí do styku s pitnou vodou: společný seznam povolených látek, jednotné zkoušky a označení „vhodné pro pitnou vodu“. Vládní novela zákona o ochraně veřejného zdraví, která je má zapracovat do českého práva, má navrženou účinnost od 1. ledna 2027. Vláda ji schválila 13. července. Podle legislativního newsletteru ministerstva zdravotnictví bylo první čtení sněmovního tisku 274 navrženo na říjnovou a pak na listopadovou schůzi. Spolu s vodou se v tisku vezou změny u azbestu, kosmetiky, žluté zimnice a evidence rizikových prací.",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "cs",
+  "articleSection": "Legislativa",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-pitna-voda-novela-tisk-274-2026.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Životní prostředí</span>
+        <span class="article-tag article-tag-muted">sněmovní tisk 274 · zákon 258/2000 Sb. · pitná voda · směrnice (EU) 2020/2184</span>
+      </div>
+      <h1 class="article-title">Evropská pravidla pro materiály ve styku s pitnou vodou platí od 31. prosince 2026. Česká novela byla podle ministerstva v listopadu stále před prvním čtením</h1>
+      <p class="article-deck">
+        Od 31. prosince 2026 se v celé Evropské unii začnou používat jednotná pravidla pro materiály a výrobky, které přicházejí do styku s pitnou vodou: společný seznam povolených látek, jednotné zkoušky a označení „vhodné pro pitnou vodu“. Vládní novela zákona o ochraně veřejného zdraví, která je má zapracovat do českého práva, má navrženou účinnost od 1. ledna 2027. Vláda ji schválila 13. července. Podle legislativního newsletteru ministerstva zdravotnictví bylo první čtení sněmovního tisku 274 navrženo na říjnovou a pak na listopadovou schůzi. Spolu s vodou se v tisku vezou změny u azbestu, kosmetiky, žluté zimnice a evidence rizikových prací.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">8. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">8 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Kvalitu pitné vody neurčuje jen zdroj a úpravna. Než voda doteče ke spotřebiteli, projde potrubím, armaturami, vodoměry a zásobníky, a z každého materiálu se do ní může něco uvolnit. Dnes si pravidla pro tyto výrobky píše každý stát sám, v Česku zákon o ochraně veřejného zdraví a vyhláška č. 409/2005 Sb. Evropská komise 23. ledna 2024 vydala šest předpisů, které je sjednocují. Použijí se od 31. prosince 2026. Prošli jsme vládní návrh, kterým se jim má přizpůsobit český zákon, jeho důvodovou zprávu a texty evropských předpisů.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avPvnHeroH">
+        <figcaption class="av-figure-h" id="avPvnHeroH">Čtyři údaje, které určují časový rámec novely</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="6">6</span>
+            <span class="av-counter-label">evropských předpisů o materiálech ve styku s pitnou vodou</span>
+            <span class="av-counter-foot">tři prováděcí rozhodnutí a tři nařízení Komise z 23. 1. 2024</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter">31.&nbsp;12.&nbsp;2026</span>
+            <span class="av-counter-label">den, od kterého se evropské předpisy použijí</span>
+            <span class="av-counter-foot">závěrečné články všech šesti předpisů</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter">1.&nbsp;1.&nbsp;2027</span>
+            <span class="av-counter-label">navržená účinnost české novely</span>
+            <span class="av-counter-foot">čl. V vládního návrhu, sněmovní tisk 274</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter">31.&nbsp;12.&nbsp;2032</span>
+            <span class="av-counter-label">konec přechodného období pro výrobky schválené podle národních pravidel</span>
+            <span class="av-counter-foot">čl. 11 nařízení (EU) 2024/370, čl. 3 rozhodnutí (EU) 2024/367</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> prováděcí rozhodnutí Komise (EU) 2024/365, 2024/367 a 2024/368 a nařízení Komise v přenesené pravomoci (EU) 2024/369, 2024/370 a 2024/371 (Úřední věstník EU, 23. 4. 2024); vládní návrh zákona ve VeKLEP ALBSDRVH64TT, projednaná verze z 22. 7. 2026 (přes Hlídač státu, dotaz 3. 12. 2026).</p>
+      </figure>
+
+      <h3>Proč jde o evropská pravidla</h3>
+
+      <p>
+        Směrnice (EU) 2020/2184 o jakosti vody určené k lidské spotřebě je z prosince 2020 a státy ji měly převést do svého práva do 12. ledna 2023. Limity pro samotnou vodu podle Státního zdravotního ústavu převzala vyhláška č. 252/2004 Sb. Článek 11 směrnice se ale týká něčeho jiného, a to materiálů. Ukládá státům zajistit, aby materiály v nových zařízeních pro odběr, úpravu, akumulaci a rozvod vody, a při opravách a rekonstrukcích i v těch stávajících, neohrožovaly zdraví, neměly nepříznivý vliv na barvu, pach nebo chuť vody, nepodporovaly růst mikroorganismů a neuvolňovaly do vody znečišťující látky víc, než je nezbytně nutné. Podrobnosti nechala směrnice na Komisi.
+      </p>
+      <p>
+        Komise je vydala najednou. Nařízení jsou přímo použitelná ve všech členských státech, takže platí bez ohledu na český zákon. Novela má podle důvodové zprávy vytvořit <em>„právní rámec umožňující jejich jednotné a předvídatelné uplatňování v českém právním řádu“</em>: určit úřady, navázat povinnosti na české pojmy a stanovit přestupky.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avPvnActsH">
+        <figcaption class="av-figure-h" id="avPvnActsH">Šest předpisů Komise z 23. ledna 2024 k článku 11 směrnice o pitné vodě</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr><th scope="col">Předpis</th><th scope="col">Co stanoví</th><th scope="col">Použije se od</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Rozhodnutí (EU) 2024/365</strong></td><td>metodiky pro zkoušky a schvalování výchozích látek, směsí a složek pro evropské seznamy</td><td>31. 12. 2026</td></tr>
+              <tr><td><strong>Rozhodnutí (EU) 2024/367</strong></td><td>evropské seznamy povolených výchozích látek, směsí a složek</td><td>31. 12. 2026; látky schválené státem od 13. 7. 2021 lze používat do 31. 12. 2032</td></tr>
+              <tr><td><strong>Rozhodnutí (EU) 2024/368</strong></td><td>postupy a metody pro zkoušky a schvalování konečných materiálů ve výrobcích</td><td>31. 12. 2026</td></tr>
+              <tr><td><strong>Nařízení (EU) 2024/369</strong></td><td>postup zařazování látek na evropské seznamy a jejich vyřazování, žádosti se podávají agentuře ECHA</td><td>31. 12. 2026; článek 2 od 31. 12. 2025</td></tr>
+              <tr><td><strong>Nařízení (EU) 2024/370</strong></td><td>posuzování shody výrobků a pravidla pro subjekty, které ji posuzují</td><td>31. 12. 2026; u výrobků s platným národním certifikátem od 31. 12. 2032</td></tr>
+              <tr><td><strong>Nařízení (EU) 2024/371</strong></td><td>označení výrobků: značka vysoká nejméně 5 mm a text „VHODNÉ PRO PITNOU VODU“ na obalu a v dokumentaci</td><td>31. 12. 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> texty předpisů v českém znění, Úřední věstník EU, řada L, 23. 4. 2024 (staženo z úložiště Úřadu pro publikace EU 3. 12. 2026). Data použitelnosti jsou ze závěrečných článků jednotlivých předpisů.</p>
+      </figure>
+
+      <h3>Co se mění u vody z kohoutku</h3>
+
+      <p>
+        Dnešní § 5 zákona o ochraně veřejného zdraví ukládá výrobci nebo dovozci, aby si před uvedením výrobku na trh nechal u akreditované nebo autorizované laboratoře ověřit, že výrobek vodu nežádoucím způsobem neovlivní. Hygienické požadavky stanoví česká vyhláška. Návrh tento paragraf přepisuje a přidává k němu § 5a až 5h. Výrobce a dovozce budou muset zajistit tři věci: že při výrobě použili jen látky z evropského seznamu, že výrobek prošel zkouškami podle evropské metodiky a že nese evropské označení. Distributor smí dodat na trh jen výrobek, ke kterému existuje EU prohlášení o shodě.
+      </p>
+      <p>
+        Stejná podmínka platí pro ty, kdo výrobky používají. Provozovatelé vodovodů, odběratelé a výrobci teplé vody mohou k jímání, dopravě, úpravě, rozvodu a měření vody používat jen výrobky s EU prohlášením o shodě, správným označením a návodem. Povinnost používat jen vyhovující výrobky mají tyto osoby už dnes, mění se doklad, kterým se shoda prokazuje.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avPvnWhoH">
+        <figcaption class="av-figure-h" id="avPvnWhoH">Koho se část novely o vodě týká a jak</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr><th scope="col">Kdo</th><th scope="col">Co návrh stanoví</th><th scope="col">Ustanovení</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Výrobce a dovozce</strong></td><td>látky jen z evropského seznamu, zkoušky podle evropské metodiky, evropské označení; výrobce zajistí český překlad EU prohlášení o shodě</td><td>§ 5a odst. 1 a 2</td></tr>
+              <tr><td><strong>Distributor</strong></td><td>dodá na trh jen výrobek s EU prohlášením o shodě a označením; při riziku pro zdraví informuje hygienu</td><td>§ 5a odst. 3 a 4</td></tr>
+              <tr><td><strong>Provozovatel vodovodu, odběratel, výrobce teplé vody</strong></td><td>používá jen výrobky s EU prohlášením o shodě, označením a návodem</td><td>§ 5a odst. 6</td></tr>
+              <tr><td><strong>Zkušebny</strong></td><td>shodu posuzují jen akreditované subjekty oznámené Evropské komisi</td><td>§ 5e až 5h</td></tr>
+              <tr><td><strong>Ministerstvo zdravotnictví</strong></td><td>nově oznamující orgán pro zkušebny; dál povoluje chemické látky a vodárenské technologie mimo vyhlášku</td><td>§ 5b, 5c, 5e až 5g</td></tr>
+              <tr><td><strong>Krajské hygienické stanice</strong></td><td>kontrolují výrobky jako dosud</td><td>důvodová zpráva</td></tr>
+              <tr><td><strong>Stávající rozvody</strong></td><td>nové požadavky se jich týkají až při opravě nebo rekonstrukci</td><td>čl. II bod 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> vládní návrh zákona a důvodová zpráva, VeKLEP ALBSDRVH64TT, projednaná verze z 22. 7. 2026 (přes Hlídač státu, dotaz 3. 12. 2026). Přehled sestavila redakce z textu návrhu.</p>
+      </figure>
+
+      <p>
+        Pro majitele domů a bytů je podstatné přechodné ustanovení. Nové požadavky se vztahují na výrobky pro zařízení uvedená do provozu po účinnosti zákona a na opravy a rekonstrukce těch starších. Podle důvodové zprávy se povinnost <em>„neuplatní na historicky instalované prvky bez provedení zásahu“</em>. Výrobky uvedené na trh podle dosavadních pravidel mají dobíhat nejdéle do 31. prosince 2032.
+      </p>
+      <p>
+        Mimo evropskou harmonizaci zůstávají chemikálie na úpravu vody, filtrační média, vodárenské technologie a zařízení na úpravu vody v budovách a v místě spotřeby. Tady návrh zpřesňuje národní úpravu. Výrobce zařízení na úpravu pitné vody má nově zajistit, aby neodstraňovalo z vody <em>„neodůvodněně nebo nadměrným způsobem zdraví prospěšné minerální látky“</em> a aby jeho účinnost odpovídala účelu. Důvodová zpráva k tomu píše, že se tím má omezit uvádění na trh <em>„zázračných“</em> technologií, jejichž účinnost nelze prokázat.
+      </p>
+
+      <aside class="av-aside">
+        <div class="av-counter-block av-counter-block-neutral">
+          <span class="av-counter" data-value="26">26</span>
+          <span class="av-counter-label">z 6 387 stanovení olova ve veřejných vodovodech bylo v roce 2024 nad limitem</span>
+          <span class="av-counter-foot">SZÚ, Zpráva o kvalitě pitné vody za rok 2024, tabulka A3a</span>
+        </div>
+      </aside>
+
+      <h3>Co o vodě v Česku říkají data</h3>
+
+      <p>
+        Státní zdravotní ústav vyhodnocuje rozbory pitné vody každý rok. Za rok 2024 šlo o 39&nbsp;068 odběrů z veřejných vodovodů ve 4&nbsp;182 zásobovaných oblastech a téměř 1,5 milionu naměřených hodnot. Limit zdravotně významných ukazatelů, takzvaná nejvyšší mezní hodnota, byl překročen v 1&nbsp;932 případech. Z 829 tisíc stanovení těchto ukazatelů je to 0,23&nbsp;% (výpočet redakce). Četnost překročení klesá s velikostí vodovodu: v oblastech do tisíce obyvatel činila 0,35&nbsp;%, v oblastech nad 100 tisíc obyvatel 0,01&nbsp;%. Žádnou nákazu ani otravu spojenou s pitnou vodou ze sledovaných vodovodů a studní hygienici za rok 2024 nenahlásili.
+      </p>
+      <p>
+        Nejčastější problémy nesouvisejí s potrubím, ale se zdrojem vody a její dezinfekcí. V menších vodovodech to byly chlorečnany, dusičnany (1,30&nbsp;% stanovení nad limitem) a uran, plošně pak pesticidní látky. Výjimka z limitů platila v 88 oblastech, nejčastěji kvůli metabolitu herbicidu alachloru (24 oblastí s 11&nbsp;158 obyvateli). Zákaz užívat vodu jako pitnou platil aspoň část roku ve 20 oblastech s 3&nbsp;861 obyvateli.
+      </p>
+      <p>
+        S materiály souvisí hlavně kovy. Olovo překročilo limit ve 26 z 6&nbsp;387 stanovení, tedy v 0,41&nbsp;% (výpočet redakce); ve větších oblastech v 0,64&nbsp;%, v menších v 0,34&nbsp;%. U niklu to bylo v menších oblastech 0,40&nbsp;%. Zpráva neuvádí, zda kov pocházel z rozvodů, nebo ze zdroje. Evropská směrnice přitom limit olova zpřísňuje: nejpozději od 12. ledna 2036 má platit 5 mikrogramů na litr, do té doby 10. Právě hodnotu 5 mikrogramů v kohoutku musí splnit látky schválené podle národních pravidel, mají-li se používat do konce roku 2032. Požadavek, aby materiály nepodporovaly růst mikroorganismů, se týká i teplé vody. HSPA Monitor sleduje legionelózu, nákazu vázanou na vodní systémy: v roce 2025 bylo v Česku hlášeno 5,9 případu na 100 tisíc obyvatel, hodnota za EU za rok 2024 byla 3,4. Souvislosti popisuje <a href="clanek-legioneloza-nad-eu-2026.html">článek o legionelóze</a>. Důvodová zpráva novely s těmito daty nepracuje.
+      </p>
+      <div class="av-aside-clear"></div>
+
+      <h3>V jaké fázi návrh je</h3>
+
+      <p>
+        Ministerstvo zdravotnictví rozeslalo návrh k připomínkám 6. března 2026, ve zkráceném řízení na deset pracovních dnů. Zásadní připomínky uplatnilo 11 míst, mezi nimi ministerstva financí, vnitra, obrany, školství a práce, ombudsman, Hospodářská komora a Česká lékárnická komora. Podle předkládací zprávy šel návrh vládě bez rozporu. Hodnocení dopadů regulace (RIA) ministerstvo nezpracovalo, mělo na to výjimku. Vláda návrh schválila 13. července 2026. V registru VeKLEP je materiál k 3. prosinci ve stavu „B - signováno“ a jeho projednávání pokračuje ve Sněmovně.
+      </p>
+      <p>
+        Průběh ve Sněmovně jsme na jejím webu ověřit nemohli, stránka tisku byla z našeho prostředí nedostupná. Vycházíme proto z legislativního newsletteru ministerstva. Říjnové vydání uvádí, že návrh byl přikázán výborům a další projednávání je možné od 7. srpna. Podle listopadového vydání bylo první čtení navrženo na pořad 34. schůze od 13. října, podle prosincového na pořad 37. schůze od 24. listopadu. V obou případech newsletter uvádí projednání podle § 90 odst. 2 jednacího řádu, tedy režim, ve kterém lze návrh schválit už v prvním čtení. Prováděcí vyhláška, která má nahradit vyhlášku č. 409/2005 Sb., je podle newsletteru ve fázi vypořádání vnitřního připomínkového řízení na ministerstvu.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avPvnTimeH">
+        <figcaption class="av-figure-h" id="avPvnTimeH">Od směrnice k českému zákonu (stav k 3. 12. 2026)</figcaption>
+        <ol class="av-timeline">
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">16. 12. 2020</time>
+            <h4 class="av-timeline-title">Směrnice (EU) 2020/2184</h4>
+            <p class="av-timeline-desc">Článek 11 zavádí minimální hygienické požadavky na materiály. Lhůta pro převzetí směrnice: 12. 1. 2023.</p>
+            <span class="av-timeline-tag">EU</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">23. 1. 2024</time>
+            <h4 class="av-timeline-title">Šest předpisů Komise</h4>
+            <p class="av-timeline-desc">Seznamy látek, zkoušky, posuzování shody a označení. V Úředním věstníku 23. 4. 2024.</p>
+            <span class="av-timeline-tag">EU</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">6.–20. 3. 2026</time>
+            <h4 class="av-timeline-title">Meziresortní připomínkové řízení</h4>
+            <p class="av-timeline-desc">Zkrácené na deset pracovních dnů, zásadní připomínky od 11 míst.</p>
+            <span class="av-timeline-tag">VeKLEP</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">13. 7. 2026</time>
+            <h4 class="av-timeline-title">Vláda návrh schválila</h4>
+            <p class="av-timeline-desc">Bez rozporu; ministr žádá zařazení na nejbližší schůzi Sněmovny.</p>
+            <span class="av-timeline-tag">vláda</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">13. 10. 2026</time>
+            <h4 class="av-timeline-title">První čtení navrženo na 34. schůzi</h4>
+            <p class="av-timeline-desc">Podle newsletteru ministerstva 11/2026.</p>
+            <span class="av-timeline-tag">Sněmovna</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">24. 11. 2026</time>
+            <h4 class="av-timeline-title">První čtení navrženo na 37. schůzi</h4>
+            <p class="av-timeline-desc">Podle newsletteru ministerstva 12/2026.</p>
+            <span class="av-timeline-tag">Sněmovna</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-future">
+            <time class="av-timeline-date">31. 12. 2026</time>
+            <h4 class="av-timeline-title">Evropské předpisy se začnou používat</h4>
+            <p class="av-timeline-desc">Nařízení platí přímo, bez ohledu na stav českého zákona.</p>
+            <span class="av-timeline-tag">EU</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-future">
+            <time class="av-timeline-date">1. 1. 2027</time>
+            <h4 class="av-timeline-title">Navržená účinnost novely</h4>
+            <p class="av-timeline-desc">Článek V vládního návrhu.</p>
+            <span class="av-timeline-tag">čl. V</span>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> směrnice (EU) 2020/2184, čl. 24; předpisy Komise z 23. 1. 2024; VeKLEP ALBSDRVH64TT (předkládací zpráva, průvodní dopis ministra a vládní návrh, přes Hlídač státu, dotaz 3. 12. 2026); MZ ČR, Legislativní newsletter 11/2026 a 12/2026. Stav ve Sněmovně redakce na psp.cz neověřila.</p>
+      </figure>
+
+      <h3>Co dalšího se v tisku veze</h3>
+
+      <p>
+        Novela není jen o vodě. Část změn přidalo ministerstvo samo, část vzešla z připomínek.
+      </p>
+      <ul>
+        <li><strong>Azbest.</strong> Od ledna 2026 musí hygiena práce s azbestem povolovat rozhodnutím. Návrh postup popisuje krok za krokem: zaměstnavatel práce ohlásí, hygienická stanice rozhodne o povolení a do právní moci rozhodnutí nelze práce zahájit. Když se změní podmínky tak, že může vzrůst expozice, musí zaměstnavatel práce přerušit a změnu ohlásit. Podle důvodové zprávy se úprava věcně zásadně nemění, má řízení zjednodušit a zrychlit.</li>
+        <li><strong>Kosmetika.</strong> Nový § 27a zavádí certifikát volného prodeje pro vývoz kosmetických přípravků mimo EU. Ministerstvo ho podle důvodové zprávy vydává už dnes, jen bez výslovné opory v zákoně.</li>
+        <li><strong>Žlutá zimnice.</strong> Paragraf o tom, kdo smí očkovat, se přepisuje přehledněji a pojem „certifikovaný kurz“ nahrazuje „kurz“. Poskytovatel má ministerstvu oznámit zahájení i ukončení očkování do sedmi dnů.</li>
+        <li><strong>Rizikové práce.</strong> Zaměstnavatelé mají údaje o zaměstnancích v třetí a čtvrté kategorii prací posílat ministerstvu a hygienickým stanicím přes jednotné měsíční hlášení. Důvodová zpráva uvádí, že se data plánují propojit s Národním onkologickým registrem. Za nesplnění hrozí pokuta do 100 tisíc korun. Téma souvisí s tím, co jsme popsali v článku <a href="clanek-nemoci-z-povolani-mizi.html">o nemocech z povolání</a>.</li>
+        <li><strong>Další body.</strong> Zdravotníkem na dětském táboře může být nově i farmaceut a dětská sestra. Za hluk se nemá považovat zvuk z běžného užívání sportovního náčiní venku ani oznamování času a náboženských obřadů.</li>
+      </ul>
+
+      <aside class="article-callout article-callout-caveat" aria-label="Upozornění na limity použitých údajů">
+        <p class="article-callout-h">Co z podkladů vyčíst nejde</p>
+        <p>
+          Jde o návrh, který se může ve Sněmovně změnit. Zda první čtení na 37. schůzi proběhlo, nevíme: web Sněmovny byl pro redakci nedostupný a údaje o schůzích přebíráme z newsletteru ministerstva. Dopad na výrobce a zkušebny důvodová zpráva nevyčísluje, píše, že ho <em>„nelze odhadnout“</em>, a hodnocení dopadů regulace k návrhu neexistuje. Text prováděcí vyhlášky, o které newsletter píše, není veřejný; známe jen pracovní verzi přiloženou k návrhu zákona pro vládu. Zpráva Státního zdravotního ústavu popisuje vodu ve veřejných vodovodech a ve sledovaných studních, ne v domácích studních, a neříká, kolik překročení limitů způsobily materiály rozvodů. Údaje o počtu zásobovaných obyvatel podle zprávy <em>„nemusí být úplně přesná“</em>. Indikátor legionelózy vychází z hlášených případů a s novelou ho spojuje jen téma, ne doložená příčinná souvislost.
+        </p>
+      </aside>
+
+      <h3>Co s tím</h3>
+
+      <ul>
+        <li><strong>Pro domácnosti se nic nemění ze dne na den.</strong> Stávající rozvody novela neotvírá. Nové požadavky se uplatní u nových instalací, oprav a rekonstrukcí.</li>
+        <li><strong>Pro výrobce, dovozce a prodejce</strong> platí evropská nařízení od 31. prosince 2026 přímo. Výrobky s platným národním certifikátem mají přechodné období do konce roku 2032. Podle důvodové zprávy mají o roli oznámené zkušebny zatím zájem dvě zkušebny.</li>
+        <li><strong>Pro provozovatele vodovodů a správce budov</strong> se mění doklad, který mají u nových výrobků vyžadovat: EU prohlášení o shodě a označení „vhodné pro pitnou vodu“.</li>
+        <li><strong>Co sledovat dál.</strong> Zařazení tisku 274 na pořad schůze, vydání prováděcí vyhlášky a to, zda zákon stihne navrženou účinnost. Stav tisku si můžete ověřit na <a href="https://www.psp.cz/sqw/historie.sqw?t=274" target="_blank" rel="noopener">stránce Sněmovny ↗</a>.</li>
+      </ul>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=legioneloza_incidence"><strong>Incidence legionelózy</strong></a> — 5,9 případu na 100 000 obyvatel (2025, ECDC Surveillance Atlas; EU 3,4 za rok 2024)</li>
+      </ul>
+      <p>Indikátor jakosti pitné vody HSPA Monitor zatím nemá. Čísla o vodě v tomto článku pocházejí přímo ze zprávy Státního zdravotního ústavu za rok 2024.</p>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Legislativa</h5>
+        <ul class="article-sources-list">
+          <li><strong>Hlídač státu — VeKLEP, vládní návrh novely zákona č. 258/2000 Sb.</strong> — záznam ALBSDRVH64TT, čj. MZDR 5480/2026-2/LEP: stav „B - signováno“, autorizováno 6. 3. 2026, připomínky do 20. 3. 2026, schůze vlády 13. 7. 2026; přílohy ve třech verzích včetně vládního návrhu s důvodovou zprávou (22. 7. 2026), předkládací zprávy a vypořádání připomínek (30. 4. 2026). Dotaz redakce 3. 12. 2026. <a href="https://www.hlidacstatu.cz/data/Detail/veklep/ALBSDRVH64TT" target="_blank" rel="noopener">hlidacstatu.cz ↗</a></li>
+          <li><strong>VeKLEP (Úřad vlády ČR)</strong> — detail materiálu ALBSDRVH64TT. <a href="https://odok.cz/portal/veklep/material/ALBSDRVH64TT/" target="_blank" rel="noopener">odok.cz ↗</a></li>
+          <li><strong>Ministerstvo zdravotnictví ČR — Legislativní newsletter 12/2026</strong> — stav sněmovního tisku 274 a prováděcí vyhlášky; předchozí stav podle vydání 10/2026 a 11/2026. <a href="https://mzd.gov.cz/wp-content/uploads/2026/11/Legislativni-newsletter-12-2026.pdf" target="_blank" rel="noopener">mzd.gov.cz (PDF) ↗</a></li>
+          <li><strong>Poslanecká sněmovna — sněmovní tisk 274</strong> — průběh projednávání (redakce stránku nečetla, odkaz slouží k ověření aktuálního stavu). <a href="https://www.psp.cz/sqw/historie.sqw?t=274" target="_blank" rel="noopener">psp.cz ↗</a></li>
+          <li><strong>Zákon č. 258/2000 Sb., o ochraně veřejného zdraví</strong> — platné znění § 3 a § 5, čteno 3. 12. 2026. <a href="https://www.e-sbirka.cz/sb/2000/258" target="_blank" rel="noopener">e-sbirka.cz ↗</a></li>
+          <li><strong>Vyhláška č. 409/2005 Sb.</strong> — o hygienických požadavcích na výrobky přicházející do přímého styku s vodou a na úpravu vody. <a href="https://www.zakonyprolidi.cz/cs/2005-409" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Předpisy EU</h5>
+        <ul class="article-sources-list">
+          <li><strong>Směrnice Evropského parlamentu a Rady (EU) 2020/2184</strong> ze dne 16. 12. 2020 o jakosti vody určené k lidské spotřebě — čl. 11, čl. 24 a příloha I část B (olovo). <a href="https://eur-lex.europa.eu/eli/dir/2020/2184/oj" target="_blank" rel="noopener">eur-lex.europa.eu ↗</a></li>
+          <li><strong>Prováděcí rozhodnutí Komise (EU) 2024/365</strong> — metodiky pro zkoušky a schvalování výchozích látek. <a href="http://data.europa.eu/eli/dec_impl/2024/365/oj" target="_blank" rel="noopener">data.europa.eu ↗</a></li>
+          <li><strong>Prováděcí rozhodnutí Komise (EU) 2024/367</strong> — evropské seznamy povolených látek; čl. 3 přechodná ustanovení. <a href="http://data.europa.eu/eli/dec_impl/2024/367/oj" target="_blank" rel="noopener">data.europa.eu ↗</a></li>
+          <li><strong>Prováděcí rozhodnutí Komise (EU) 2024/368</strong> — zkoušky a schvalování konečných materiálů. <a href="http://data.europa.eu/eli/dec_impl/2024/368/oj" target="_blank" rel="noopener">data.europa.eu ↗</a></li>
+          <li><strong>Nařízení Komise v přenesené pravomoci (EU) 2024/369</strong> — zařazování látek na evropské seznamy. <a href="http://data.europa.eu/eli/reg_del/2024/369/oj" target="_blank" rel="noopener">data.europa.eu ↗</a></li>
+          <li><strong>Nařízení Komise v přenesené pravomoci (EU) 2024/370</strong> — posuzování shody; čl. 11 použitelnost. <a href="http://data.europa.eu/eli/reg_del/2024/370/oj" target="_blank" rel="noopener">data.europa.eu ↗</a></li>
+          <li><strong>Nařízení Komise v přenesené pravomoci (EU) 2024/371</strong> — označování výrobků. <a href="http://data.europa.eu/eli/reg_del/2024/371/oj" target="_blank" rel="noopener">data.europa.eu ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Data</h5>
+        <ul class="article-sources-list">
+          <li><strong>Státní zdravotní ústav — Zpráva o kvalitě pitné vody v ČR za rok 2024</strong> (Praha 2025; data z informačního systému PiVo) — souhrn na s. 1–3, hodnocení ukazatelů na s. 14–16, tabulka A3a na s. 84. Staženo 3. 12. 2026. <a href="https://szu.gov.cz/wp-content/uploads/2025/08/voda_2024.pdf" target="_blank" rel="noopener">szu.gov.cz (PDF) ↗</a></li>
+          <li><strong>ECDC Surveillance Atlas</strong> — hlášené případy legionelózy, podle indikátoru Incidence legionelózy. <a href="https://atlas.ecdc.europa.eu/public/index.aspx" target="_blank" rel="noopener">atlas.ecdc.europa.eu ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Citace z návrhu zákona, důvodové zprávy a zprávy SZÚ jsou doslovné. Podíl 0,23 % (1 932 překročení z 829 038 stanovení ukazatelů s nejvyšší mezní hodnotou) a podíl 0,41 % u olova (26 z 6 387) spočítala redakce z čísel zprávy SZÚ. Počet 11 míst se zásadními připomínkami je spočítán z výčtu v předkládací zprávě. Údaje o schůzích Sněmovny pocházejí z legislativního newsletteru ministerstva zdravotnictví.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+</main>
+<footer class="bottom" id="siteFooter"></footer>
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
