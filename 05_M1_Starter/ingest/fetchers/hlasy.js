@@ -240,7 +240,6 @@ export function toMarkdown(result) {
 }
 
 export const MAX_ARCHIV = 6000;
-export const MAX_NA_ZDROJ = 8;
 export const MAX_TITULEK = 200;
 
 // Témata přehledu: první shoda vyhrává (bez diakritiky, začátek slova).
@@ -287,9 +286,10 @@ export function vaha(k, zdroj) {
 
 /**
  * Položky pro stránku hlasy.html: titulek, odkaz, zdroj, téma a váha.
- * Nejvýš MAX_NA_ZDROJ položek na zdroj a běh, aby jeden kanál nepřehlušil ostatní.
+ * Strop na zdroj není (rozhodnutí vydavatele z 3. 12. 2026): do přehledu jde každý kandidát,
+ * aby se seznam v týdenním issue a stránka nerozcházely. perZdroj zůstává jen jako volitelný parametr.
  */
-export function toDebaty(result, data, { perZdroj = MAX_NA_ZDROJ } = {}) {
+export function toDebaty(result, data, { perZdroj = Infinity } = {}) {
   const byId = new Map((data.zdroje ?? []).map(z => [z.id, z]));
   const pocet = new Map();
   const seen = new Set();

@@ -445,7 +445,7 @@ schvaluje vydavatel. Právo na odpověď a opravy podle § 6 platí stejně.
 Stránka `hlasy.html` ukazuje titulky ze zdrojů v režimu `auto` za zvolené období (dnes a včera, týden, měsíc, dva měsíce, celý archiv). Data jsou v `data/hlasy-debaty.json`; workflow `hlasy.yml` je jednou denně doplní a otevře PR.
 
 1. **Co se ukládá.** Jen `kdy`, `titulek` (nejvýš 200 znaků), `url`, `zdroj`, `tema`, `vaha` a případně `osoby`. Jiné pole validátor odmítne. Text článků, perexy ani obrázky se nestahují a neukládají. Piktogramy témat jsou naše vlastní.
-2. **Archiv roste.** Nové položky se přidávají ke starým podle `url`, nic se nemaže až do stropu 6 000 položek. Z jednoho zdroje vstoupí za běh nejvýš 8 položek.
+2. **Archiv roste.** Nové položky se přidávají ke starým podle `url`, nic se nemaže až do stropu 6 000 položek. Strop na jeden zdroj není: do přehledu jde každý titulek, který sběrač vybral (do 3. 12. 2026 to bylo nejvýš 8 na zdroj a běh).
 3. **Téma** určuje první shoda klíčového slova v titulku (`TEMATA` ve sběrači); bez shody je téma `ostatni`.
 4. **Váha** je odhad dopadu na zdravotní politiku spočítaný jen z titulku a zdroje: +3, když titulek jmenuje osobu ze seznamu funkcí; +2 za každé slovo z okruhu zákon, novela, vyhláška, Sněmovna, vláda, ministr, rozpočet, úhrady, pojistné, reforma, dohodovací řízení, stávka (nejvýš +4); +2, když zdrojem je instituce, která rozhoduje nebo vyjednává; +1 za komentář. Rutinní úřední oznámení (výběrová řízení, volná místa, pozvánky, výroční zprávy) mají váhu 0. Bez jazykového modelu. Mezi „nejdůležitějšími“ jsou nejvýš dvě položky z jednoho zdroje.
 5. **Co váha není.** Neříká nic o pravdivosti ani kvalitě textu. Zařazení titulku není naše tvrzení o jeho obsahu ani o osobě, kterou jmenuje.
