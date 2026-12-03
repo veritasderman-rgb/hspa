@@ -116,7 +116,7 @@ export function parseDayPage(html) {
   return { datum, odkazy };
 }
 
-const POZDRAV = /^(Děkuj|Vážen|Dobr[ýé]|Hezk|Pane před|Paní před|Krásn)/;
+const POZDRAV = /^(Děkuj|Vážen|(Dobr[ýé]|Hezk[ýé]|Krásn[ýé]) (den|ráno|dopoledne|poledne|odpoledne|podvečer|večer))/;
 
 /** Krátký doslovný úryvek: přeskočí úvodní pozdravy, zkrátí na hranici slova. */
 export function uryvek(text, max = 300) {

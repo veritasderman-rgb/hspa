@@ -54,71 +54,90 @@
   <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
 </header>
 
-<aside class="masthead-strip" aria-label="Aktuální datum vydání">
-  <span class="masthead-date" id="mastheadDate"></span>
-</aside>
-
-<main id="main">
-  <section class="hl-wrap" aria-labelledby="hlHeading">
-    <div class="leg-plan-head">
-      <div class="ed-kicker">Zdravotnictví dnes</div>
-      <h1 id="hlHeading">O čem se ve zdravotnictví právě mluví</h1>
-      <p class="leg-plan-lead">
-        Titulky z ministerstva, pojišťoven, komor, odborných médií a podcastů na jednom místě. Řadíme je podle toho, jak moc se týkají zdravotní politiky. Cizí texty nepřebíráme: u každého je jen titulek, zdroj a odkaz na originál.
-      </p>
-      <p class="leg-plan-lead" id="hlStav"></p>
-      <div class="hl-tabs" role="group" aria-label="Období">
-        <button type="button" class="hl-tab" data-dny="2" aria-pressed="true">Dnes a včera</button>
-        <button type="button" class="hl-tab" data-dny="7" aria-pressed="false">Týden</button>
-        <button type="button" class="hl-tab" data-dny="30" aria-pressed="false">Měsíc</button>
-        <button type="button" class="hl-tab" data-dny="60" aria-pressed="false">Dva měsíce</button>
-        <button type="button" class="hl-tab" data-dny="0" aria-pressed="false">Celý archiv</button>
-      </div>
+<main id="main" class="nv">
+  <header class="nv-hlava">
+    <div class="nv-usi">
+      <span>Denní přehled · HSPA monitor</span>
+      <span>Cizí texty nepřebíráme: titulek, zdroj a odkaz</span>
     </div>
+    <h1 class="nv-titul" id="hlHeading">Zdravotnictví dnes</h1>
+    <p class="nv-podtitul">O čem se ve zdravotnictví právě mluví: ministerstvo, pojišťovny, komory, Sněmovna, odborná média a podcasty</p>
+    <div class="nv-lista">
+      <span id="nvDatum"></span>
+      <span id="hlStav"></span>
+      <span data-nv-ik="ven">Každý odkaz se otevře v nové záložce</span>
+    </div>
+  </header>
 
-    <h2 class="hl-h" id="hlTopHeading">Nejdůležitější</h2>
-    <div class="hl-top" id="hlTop"></div>
+  <nav class="nv-rubriky" aria-label="Rubriky přehledu">
+    <a href="#titulni" data-nv-ik="hvezda">Titulní strana</a>
+    <a href="#kdo" data-nv-ik="citat">Kdo co řekl</a>
+    <a href="#snemovna" data-nv-ik="snemovna">Ze Sněmovny</a>
+    <a href="#temata" data-nv-ik="stitek">Podle témat</a>
+    <a href="#texty" data-nv-ik="graf">Texty s daty</a>
+    <a href="#legenda" data-nv-ik="tecky">Jak číst přehled</a>
+  </nav>
 
-    <h2 class="hl-h">Kdo co řekl</h2>
-    <p class="leg-plan-lead hl-pad">Titulky, které jmenují někoho z našeho seznamu funkcí.</p>
-    <ul class="hl-list" id="hlKdo"></ul>
+  <div class="nv-vydani">
+    <span class="nv-vydani-label" data-nv-ik="kalendar">Vydání</span>
+    <div class="hl-tabs" role="group" aria-label="Období">
+      <button type="button" class="hl-tab" data-dny="2" aria-pressed="true">Dnes a včera</button>
+      <button type="button" class="hl-tab" data-dny="7" aria-pressed="false">Týden</button>
+      <button type="button" class="hl-tab" data-dny="30" aria-pressed="false">Měsíc</button>
+      <button type="button" class="hl-tab" data-dny="60" aria-pressed="false">Dva měsíce</button>
+      <button type="button" class="hl-tab" data-dny="0" aria-pressed="false">Celý archiv</button>
+    </div>
+  </div>
 
-    <h2 class="hl-h" id="hlVyborHeading">Výbor pro zdravotnictví Sněmovny</h2>
-    <p class="leg-plan-lead hl-pad">Členové výboru, jejich profil na webu Sněmovny a vystoupení na plénu ze stenozáznamů (Hlídač státu). Jednání výboru samotného se stenograficky nezaznamenává.</p>
-    <details class="hl-pad">
-      <summary id="hlVyborSummary">Zobrazit členy</summary>
-      <ul class="hl-list" id="hlVybor" aria-labelledby="hlVyborHeading"></ul>
+  <section class="nv-sekce" id="titulni" aria-labelledby="hlTopHeading">
+    <h2 class="nv-h" id="hlTopHeading" data-nv-ik="hvezda">Titulní strana</h2>
+    <div class="nv-titulni" id="hlTop"></div>
+  </section>
+
+  <section class="nv-sekce" id="kdo" aria-labelledby="hlKdoHeading">
+    <h2 class="nv-h" id="hlKdoHeading" data-nv-ik="citat">Kdo co řekl</h2>
+    <p class="nv-perex">Titulky, které jmenují někoho z našeho seznamu funkcí.</p>
+    <ul class="nv-sloupce nv-sloupce-2" id="hlKdo"></ul>
+  </section>
+
+  <section class="nv-sekce" id="snemovna" aria-labelledby="hlSnemovnaHeading">
+    <h2 class="nv-h" id="hlSnemovnaHeading" data-nv-ik="snemovna">Ze Sněmovny</h2>
+    <p class="nv-perex">Co řekli členové Výboru pro zdravotnictví na plénu za poslední dva týdny. Úryvky jsou doslovné ze stenoprotokolu Sněmovny; novější části nemusí být jazykově korigované ani autorizované. Slova předsedajícího, který schůzi řídí, a vstupy kratší než 40 slov vynecháváme. <span id="hlProjevyStav"></span></p>
+    <div id="hlProjevy"></div>
+
+    <h3 class="nv-mezititulek" id="hlVyborHeading" data-nv-ik="video">Jednání výboru ve videoarchivu Sněmovny</h3>
+    <p class="nv-perex">Jednání výboru se stenograficky nezaznamenává. Kde Sněmovna zveřejnila záznam, vedeme na něj. Zdroj: Kancelář Poslanecké sněmovny (VIDEO: KPS).</p>
+    <ul class="nv-sloupce nv-sloupce-2" id="hlZaznamy"></ul>
+
+    <details class="nv-vybor">
+      <summary id="hlVyborSummary">Všichni členové výboru</summary>
+      <ul class="nv-sloupce nv-sloupce-3" id="hlVybor" aria-labelledby="hlVyborHeading"></ul>
     </details>
+  </section>
 
-    <h2 class="hl-h">Podle témat</h2>
-    <div class="hl-tabs hl-pad" id="hlTemata" role="group" aria-label="Téma"></div>
-    <ul class="hl-list" id="hlVse"></ul>
-    <div class="hl-pad"><button type="button" class="hl-tab hidden" id="hlDalsi">Zobrazit další</button></div>
+  <section class="nv-sekce" id="temata" aria-labelledby="hlTemataHeading">
+    <h2 class="nv-h" id="hlTemataHeading" data-nv-ik="stitek">Podle témat</h2>
+    <div class="hl-tabs" id="hlTemata" role="group" aria-label="Téma"></div>
+    <ul class="nv-sloupce nv-sloupce-3" id="hlVse"></ul>
+    <div class="nv-dalsi"><button type="button" class="hl-tab hidden" id="hlDalsi">Zobrazit další</button></div>
     <div class="empty-state hidden" id="hlEmpty">V tomto období zatím nic nemáme.</div>
   </section>
 
-  <section aria-labelledby="hlasyHeading">
-    <div class="leg-plan-head leg-radar-head">
-      <div class="ed-kicker">Hlasy ze zdravotnictví</div>
-      <h2 id="hlasyHeading">Texty, ke kterým máme data</h2>
-      <p class="leg-plan-lead">
-        Vybrané texty lidí, kteří zdravotnictví řídí, zastupují nebo komentují. U každého uvádíme, o čem je, a indikátory, které k tématu měříme. Kde text obsahuje ověřitelné faktické tvrzení, přidáváme verdikt podle pravidel <a href="barometr.html">Ověřovny</a>.
-      </p>
-      <p class="leg-plan-lead" id="hlasyZdroje"></p>
-      <div class="filters-actions" style="padding:8px 0 0;">
-        <span class="badge" id="hlasyCount">0</span>
-      </div>
-    </div>
+  <section class="nv-sekce" id="texty" aria-labelledby="hlasyHeading">
+    <h2 class="nv-h" id="hlasyHeading" data-nv-ik="graf">Texty, ke kterým máme data</h2>
+    <p class="nv-perex">
+      Vybrané texty lidí, kteří zdravotnictví řídí, zastupují nebo komentují. U každého uvádíme, o čem je, a indikátory, které k tématu měříme. Kde text obsahuje ověřitelné faktické tvrzení, přidáváme verdikt podle pravidel <a href="barometr.html">Ověřovny</a>.
+    </p>
+    <p class="nv-perex"><span id="hlasyZdroje"></span> <span class="badge" id="hlasyCount">0</span></p>
     <div class="bar-list" id="hlasyList"></div>
     <div class="empty-state hidden" id="hlasyEmpty">Zatím žádné texty.</div>
   </section>
 
-  <section class="bar-method" aria-labelledby="hlMethodHeading">
-    <div class="bar-method-inner">
-      <div class="ed-kicker">Jak přehled vzniká</div>
-      <h2 id="hlMethodHeading">Co tu je a co ne</h2>
-      <p>Automat jednou denně přečte veřejné kanály RSS zdrojů, které to dovolují, a uloží titulek, datum a odkaz. Text článků nečte a neukládá. Zdroje, které si strojové čtení nepřejí, vynecháváme. Pořadí určuje jednoduché pravidlo: výš jsou titulky, které jmenují člověka z našeho seznamu funkcí, mluví o zákonech, úhradách nebo rozpočtu, nebo pocházejí od instituce, která rozhoduje. Zařazení titulku není naše hodnocení jeho obsahu. Chybu nebo nesouhlas pište na <a href="mailto:josef@josefpavlovic.cz">josef@josefpavlovic.cz</a>. Podrobně v <a href="https://github.com/veritasderman-rgb/hspa/blob/main/docs/metodika-barometr.md">metodice, § 8</a>.</p>
-    </div>
+  <section class="nv-sekce nv-legenda" id="legenda" aria-labelledby="hlMethodHeading">
+    <h2 class="nv-h" id="hlMethodHeading" data-nv-ik="tecky">Jak číst přehled</h2>
+    <div id="nvLegenda"></div>
+    <p class="nv-perex"><strong>Odkazy.</strong> Každá zpráva se otevře v nové záložce, přehled zůstane otevřený. Chcete-li záložku otevřít na pozadí a číst dál, klikněte kolečkem myši nebo s klávesou Ctrl (na Macu ⌘). Titulky, které jste už otevřeli, zešednou.</p>
+    <p class="nv-perex"><strong>Jak přehled vzniká.</strong> Automat jednou denně přečte veřejné kanály RSS zdrojů, které to dovolují, a uloží titulek, datum a odkaz. Text článků nečte a neukládá. Zdroje, které si strojové čtení nepřejí, vynecháváme. Pořadí určuje jednoduché pravidlo: výš jsou titulky, které jmenují člověka z našeho seznamu funkcí, mluví o zákonech, úhradách nebo rozpočtu, nebo pocházejí od instituce, která rozhoduje. Zařazení titulku není naše hodnocení jeho obsahu. Vystoupení na plénu bereme ze stenoprotokolů Sněmovny, mluvčího určuje odkaz na poslance přímo ve stenoprotokolu. Chybu nebo nesouhlas pište na <a href="mailto:josef@josefpavlovic.cz">josef@josefpavlovic.cz</a>. Podrobně v <a href="https://github.com/veritasderman-rgb/hspa/blob/main/docs/metodika-barometr.md" target="_blank" rel="noopener">metodice, § 8</a>.</p>
   </section>
 
   <section class="tool-siblings" id="toolSiblings" aria-label="Související nástroje"></section>

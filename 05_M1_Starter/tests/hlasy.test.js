@@ -372,7 +372,10 @@ test('stránka: položka přehledu escapuje titulek a odkazuje ven', () => {
     { zdrojeById: new Map([['a', { nazev: 'Zdroj A', druh: 'podcast' }]]), osobyById: new Map([['k', { jmeno: 'Jan Novák' }]]) });
   assert.ok(!html.includes('<b>X</b>'));
   assert.match(html, /rel="noopener nofollow"/);
-  assert.match(html, /Zdroj A · podcast · Jan Novák/);
+  assert.match(html, /Zdroj A · podcast/);
+  assert.match(html, /Jan Novák/);
+  assert.match(html, /target="_blank"/);
+  assert.match(html, /<svg class="nv-ik"/);
 });
 
 test('matchOsoby: příjmení, které je i běžné slovo, chce křestní jméno', () => {
@@ -391,4 +394,80 @@ test('výbor: 25 členů s profilem na psp.cz a odkazem na plénum', async () =>
   assert.equal(vybor.filter(o => /^místopředsed/.test(o.funkce)).length, 6);
   assert.match(plenumUrl('Jiří Mašek'), /stenozaznamy-psp\?Q=celeJmeno%3A%22Ji/);
   assert.match(renderClenVyboru(vybor[1]), /profil na psp\.cz/);
+});
+
+// ── Novinová sazba a vystoupení na plénu ───────────────────────────────────
+
+test('stránka: každé téma má piktogram a všechny odkazy ven se otevírají v nové záložce', async () => {
+  const { ikona, renderLegenda, vahaStupen, renderZaznamVyboru } = await import('../src/hlasy.js');
+  for (const t of Object.values(TEMA_LABELS)) assert.ok(ikona(t.ikona).includes('<path') || ikona(t.ikona).includes('<circle') || ikona(t.ikona).includes('<rect'), t.label);
+  assert.equal(new Set(Object.values(TEMA_LABELS).map(t => ikona(t.ikona))).size, Object.keys(TEMA_LABELS).length);
+  assert.match(renderLegenda(), /otevře se v nové záložce/);
+  assert.deepEqual([0, 1, 4, 7, 12].map(vahaStupen), [0, 1, 2, 3, 3]);
+  const z = renderZaznamVyboru({ nazev: 'Seminář <x>', url: 'https://videoarchiv.psp.cz/playa.php?cast=1', datum: '2026-11-10', minut: 135, kategorie: 'Semináře' });
+  assert.match(z, /2 h 15 min/);
+  assert.match(z, /VIDEO: KPS/);
+  assert.ok(!z.includes('<x>'));
+  const html = fs.readFileSync(path.join(ROOT, 'hlasy.html'), 'utf8');
+  for (const id of ['hlTop', 'hlKdo', 'hlProjevy', 'hlZaznamy', 'hlVybor', 'hlTemata', 'hlVse', 'hlasyList', 'nvLegenda']) assert.match(html, new RegExp(`id="${id}"`), id);
+  const js = fs.readFileSync(path.join(ROOT, 'src', 'hlasy.js'), 'utf8');
+  for (const m of js.matchAll(/<a [^>]*href=[^>]*>/g)) assert.match(m[0], /target="_blank"|NOVA_ZALOZKA/, m[0]);
+});
+
+test('projevy: stránka stenoprotokolu → řečníci podle odkazu na poslance', async () => {
+  const { parseStenPage, parseIndex, parseDayPage, uryvek, jeRidici, roleZOznaceni, ceskeDatum, pocetSlov, slouc } = await import('../ingest/fetchers/psp-projevy.js');
+  const html = `<title>PČR, PS 2025-..., 37. schůze, část 299 (1. 12. 2026)</title><!-- ex -->
+<!-- sttm -->(19.00 hodin)<!-- ettm --><br>(pokračuje David Kasal)<br><br><p align="justify">A&nbsp;ještě jedna věc.</p>
+<p align="justify"><b><a href="/sqw/detail.sqw?id=6105" id="r1">Předseda PSP Tomio Okamura</a></b>: Prosím. </p>
+<p align="justify"><b><a href="/sqw/detail.sqw?id=6534" id="r2">Poslanec Jiří Mašek</a></b>: Děkuji. Pane předsedo, nejsme v&nbsp;rozporu &ndash; zákon oceňuji.</p>
+<p>Druhý odstavec.</p><!-- sy --><a href="/sqw/detail.sqw?id=1" id="r9">mimo</a>`;
+  const p = parseStenPage(html);
+  assert.equal(p.datum, '2026-12-01');
+  assert.equal(p.pokracuje, 'David Kasal');
+  assert.equal(p.uvod, 'A ještě jedna věc.');
+  assert.deepEqual(p.projevy.map(x => [x.pspId, x.kotva, x.oznaceni]), [['6105', 'r1', 'Předseda PSP Tomio Okamura'], ['6534', 'r2', 'Poslanec Jiří Mašek']]);
+  assert.equal(p.projevy[1].text, 'Děkuji. Pane předsedo, nejsme v rozporu – zákon oceňuji. Druhý odstavec.');
+  assert.equal(uryvek(p.projevy[1].text), '… Pane předsedo, nejsme v rozporu – zákon oceňuji. Druhý odstavec.');
+  assert.ok(uryvek('Slovo '.repeat(200)).length <= 302);
+  assert.equal(jeRidici('Místopředseda PSP Jan Novák'), true);
+  assert.equal(jeRidici('Poslanec Jiří Mašek'), false);
+  assert.equal(roleZOznaceni('Ministr zdravotnictví ČR Adam Vojtěch', 'Adam Vojtěch'), 'Ministr zdravotnictví ČR');
+  assert.equal(ceskeDatum('Úterý 1. prosince 2026'), '2026-12-01');
+  assert.equal(pocetSlov('Zákon č. 48/1997 Sb.'), 5);
+
+  const ix = parseIndex(`<a href="37-1.html">24.</a> <a href="37-5.html">1.</a><a href="37-1.html#q4">Zahájení schůze</a>
+<a name="b39" id="b39"></a><b>39. Vládní návrh zákona o návykových látkách /sněmovní tisk <a href="/sqw/historie.sqw?T=321&O=10">321</a>/ &ndash; prvé čtení</b><br><a href="37-5.html#q671">Projednávání</a>`);
+  assert.deepEqual(ix.dny, ['37-1.html', '37-5.html']);
+  assert.equal(ix.mapa['37-1.html#q4'].bod, 'Zahájení schůze');
+  assert.equal(ix.mapa['37-5.html#q671'].tisk, 321);
+  const den = parseDayPage(`<title>Úterý 1. prosince 2026</title><a name="q671"></a><a href="s037299.htm#r2">Poslanec Jiří Mašek</a>`);
+  assert.deepEqual(den, { datum: '2026-12-01', odkazy: [{ strana: 's037299.htm', kotva: 'r2', oznaceni: 'Poslanec Jiří Mašek', q: 'q671' }] });
+
+  const a = { id: 'a', datum: '2026-12-01' };
+  assert.deepEqual(slouc([{ id: 'stary', datum: '2026-09-01' }, { ...a, slov: 1 }], [{ ...a, slov: 2 }, { id: 'b', datum: '2026-12-02' }], '2026-12-03').map(x => [x.id, x.slov]), [['b', undefined], ['a', 2]]);
+});
+
+test('projevy: validátor a seskupení podle bodu pořadu', async () => {
+  const { validateProjevy } = await import('../ingest/validate-hlasy.js');
+  const { skupinyProjevu, jeZdravotniBod, kratkyBod, renderSkupinaProjevu } = await import('../src/hlasy.js');
+  const clen = data.osoby.find(o => o.psp_url);
+  const ok = { id: 's037299-r10', osoba: clen.id, datum: '2026-12-01', schuze: 37, bod: '39. Vládní návrh zákona o návykových látkách /sněmovní tisk 321/ – prvé čtení', tisk: 321, role: 'Poslanec', slov: 297, uryvek: 'Úryvek <b>.', url: 'https://www.psp.cz/eknih/2025ps/stenprot/037schuz/s037299.htm#r10' };
+  const v = projevy => validateProjevy({ generated_at: 'x', projevy }, data);
+  assert.deepEqual(v([ok]), []);
+  assert.match(v([{ ...ok, osoba: data.osoby.find(o => !o.psp_url).id }]).join(), /není poslanec/);
+  assert.match(v([{ ...ok, url: 'https://example.org/x#r1' }]).join(), /stenoprotokolu/);
+  assert.match(v([{ ...ok, uryvek: 'x'.repeat(400) }]).join(), /uryvek/);
+  assert.match(v([{ ...ok, shrnuti: 'výklad' }]).join(), /nepovolené pole 'shrnuti'/);
+  assert.match(v([ok, ok]).join(), /duplicitní/);
+  if (fs.existsSync(path.join(ROOT, 'data', 'hlasy-projevy.json'))) assert.deepEqual(validateProjevy(read('hlasy-projevy.json'), data), []);
+
+  assert.equal(jeZdravotniBod(ok.bod), true);
+  assert.equal(jeZdravotniBod('1. Vládní návrh zákona o státním rozpočtu'), false);
+  assert.equal(kratkyBod(ok.bod), '39. Vládní návrh zákona o návykových látkách');
+  const g = skupinyProjevu([{ ...ok, id: 'x', bod: 'Rozpočet', datum: '2026-12-02' }, ok, { ...ok, id: 'y', datum: '2026-11-30' }]);
+  assert.deepEqual(g.map(x => [x.zdravotni, x.projevy.length, x.posledni]), [[true, 2, '2026-12-01'], [false, 1, '2026-12-02']]);
+  const html = renderSkupinaProjevu(g[0], new Map(data.osoby.map(o => [o.id, o])));
+  assert.ok(html.includes(clen.jmeno));
+  assert.ok(!html.includes('<b>.'));
+  assert.match(html, /sněmovní tisk 321/);
 });

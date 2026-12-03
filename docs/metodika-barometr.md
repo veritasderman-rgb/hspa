@@ -452,3 +452,38 @@ Stránka `hlasy.html` ukazuje titulky ze zdrojů v režimu `auto` za zvolené ob
 6. **Podcasty** se berou stejně: z kanálu RSS jen název dílu, datum a odkaz. Zvuk se nestahuje ani nepřepisuje.
 7. **Třída změny.** Úprava `data/hlasy-debaty.json` je třída A (pravidlo `prehled-debat` v `scripts/pr-gate.js`), protože soubor nese jen titulky a odkazy a validátor nic jiného nepustí. Registr osob a zdrojů `data/hlasy.json` zůstává třída C.
 
+
+### 8.8 Ze Sněmovny: vystoupení členů zdravotního výboru na plénu
+
+Sekce „Ze Sněmovny“ na `hlasy.html` čte `data/hlasy-projevy.json`. Plní ho
+`ingest/fetchers/psp-projevy.js` (workflow `hlasy-projevy.yml`, jednou týdně).
+
+- **Zdroj.** Stenoprotokoly pléna na `www.psp.cz/eknih/<období>/stenprot/`.
+  `robots.txt` Sněmovny tyto cesty strojově číst dovoluje. Zvuk (`/*.mp3$`)
+  a dokumenty (`/doc/`, `orig2.sqw`) sběrač nečte.
+- **Kdo.** Jen poslanci ze seznamu `osoby[]` s polem `psp_url` (členové Výboru
+  pro zdravotnictví). Mluvčího určuje odkaz `detail.sqw?id=…` u jména přímo ve
+  stenoprotokolu, ne shoda jména v textu.
+- **Co se ukládá.** Datum, schůze, bod pořadu a číslo tisku (z pořadu schůze),
+  role uvedená u jména, počet slov, doslovný úryvek do 320 znaků a odkaz na
+  vystoupení. Úryvek začíná první větou po úvodních pozdravech („Děkuji za
+  slovo“, „Vážené kolegyně“); vynechaný začátek značí výpustka. Úryvek se
+  neupravuje ani neshrnuje.
+- **Co se vynechává.** Slova předsedajícího, který schůzi řídí (označení
+  „Předseda PSP“, „Místopředseda PSP“), a vstupy kratší než 40 slov.
+- **Řazení.** Vystoupení jsou seskupená podle bodu pořadu. Napřed body, jejichž
+  název obsahuje zdravotnický výraz (zdraví, pojištění, léky, návykové látky,
+  nemocnice a podobně), potom ostatní. Zařazení bodu je pravidlo nad názvem,
+  ne hodnocení obsahu vystoupení.
+- **Upozornění.** Novější části stenoprotokolu nesou poznámku Sněmovny
+  „Neprošlo jazykovou korekturou, neautorizováno“. Stránka to u sekce uvádí.
+- **Uchování.** V souboru zůstává posledních 60 dní.
+- **Třída změny.** Soubor nese jména a doslovné výroky, PR je třída C.
+
+### 8.9 Odkazy a piktogramy na `hlasy.html`
+
+Každý odkaz na zprávu, stenozáznam, tisk, indikátor i článek se otevírá
+v nové záložce, aby přehled zůstal otevřený. Piktogramy jsou vlastní čárové
+kresby (téma, druh zdroje, jmenovaná osoba, datum, váha v řazení); jejich
+význam je ve vysvětlivkách na konci stránky. Barvu nenesou: červená zůstává
+hrotu střelky kompasu.

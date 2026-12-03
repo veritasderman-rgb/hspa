@@ -15,18 +15,49 @@ const VERDIKT_LABELS = {
   neoveritelne:       { label: 'Neověřitelné',       cls: 'bar-badge-neutral' },
 };
 
-// Témata přehledu: popisek a vlastní piktogram (cizí obrázky nepřebíráme).
+// Piktogramy: vlastní čárové SVG (24 × 24, barva textu). Cizí obrázky nepřebíráme.
+const IKONY = {
+  vahy: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>',
+  mince: '<circle cx="9" cy="9" r="6"/><path d="M14.5 10.2a6 6 0 1 1-4.3 4.3M9 6.8v4.4M7.4 9h3.2"/>',
+  lide: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.3c2.8.2 5 2.6 5 5.7"/>',
+  kapsle: '<g transform="rotate(-40 12 12)"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></g>',
+  stit: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
+  nemocnice: '<rect x="4" y="4" width="16" height="17" rx="1"/><path d="M12 7.5v5M9.5 10h5M9.5 21v-4h5v4"/>',
+  hlava: '<path d="M12 3a7 7 0 0 0-7 7c0 2.3 1.1 4.3 2.8 5.6V21h7v-3h2a1 1 0 0 0 1-1v-3l2-1-2-3.5A7 7 0 0 0 12 3z"/><path d="M9.5 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
+  glob: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+  tecky: '<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',
+  noviny: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h4"/>',
+  mikrofon: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>',
+  osoba: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
+  citat: '<path d="M5 17c2.5-1 3.5-3 3.5-6H5V6h5v5c0 4-1.8 6.3-5 7zM14 17c2.5-1 3.5-3 3.5-6H14V6h5v5c0 4-1.8 6.3-5 7z"/>',
+  kalendar: '<rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  ven: '<path d="M14 5h5v5M19 5l-8 8M11 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-5"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="1.5"/><path d="M16 10.5l5-3v9l-5-3"/>',
+  snemovna: '<path d="M4 20h16M6 20v-7M10 20v-7M14 20v-7M18 20v-7M4 13h16M6 13a6 6 0 0 1 12 0M12 7V4"/>',
+  hvezda: '<path d="M12 4l2.3 5 5.4.6-4 3.700 1.1 5.4L12 16l-4.8 2.700 1.1-5.4-4-3.700 5.4-.6z"/>',
+  stitek: '<path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.2"/>',
+  graf: '<path d="M4 20h16M7 20v-6M12 20V8M17 20v-9"/>',
+  text: '<path d="M6 3h9l4 4v14H6V3z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',
+};
+
+/** Piktogram podle názvu; dekorativní (aria-hidden), popisek nese text vedle. */
+export function ikona(nazev, cls = '') {
+  return `<svg class="nv-ik${cls ? ` ${cls}` : ''}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IKONY[nazev] ?? IKONY.tecky}</svg>`;
+}
+
+// Témata přehledu: popisek a vlastní piktogram.
 export const TEMA_LABELS = {
-  legislativa:      { label: 'Zákony a vláda',  ikona: '§' },
-  penize:           { label: 'Peníze',          ikona: 'Kč' },
-  personal:         { label: 'Lidé v systému',  ikona: '☤' },
-  leky:             { label: 'Léky a očkování', ikona: '℞' },
-  prevence:         { label: 'Prevence',        ikona: '✓' },
-  nemocnice:        { label: 'Péče a nemocnice', ikona: 'H' },
-  dusevni:          { label: 'Duševní zdraví',  ikona: 'Ψ' },
-  digitalizace:     { label: 'Digitalizace',    ikona: '⌘' },
-  'verejne-zdravi': { label: 'Veřejné zdraví',  ikona: '◎' },
-  ostatni:          { label: 'Ostatní',         ikona: '·' },
+  legislativa:      { label: 'Zákony a vláda',  ikona: 'vahy' },
+  penize:           { label: 'Peníze',          ikona: 'mince' },
+  personal:         { label: 'Lidé v systému',  ikona: 'lide' },
+  leky:             { label: 'Léky a očkování', ikona: 'kapsle' },
+  prevence:         { label: 'Prevence',        ikona: 'stit' },
+  nemocnice:        { label: 'Péče a nemocnice', ikona: 'nemocnice' },
+  dusevni:          { label: 'Duševní zdraví',  ikona: 'hlava' },
+  digitalizace:     { label: 'Digitalizace',    ikona: 'monitor' },
+  'verejne-zdravi': { label: 'Veřejné zdraví',  ikona: 'glob' },
+  ostatni:          { label: 'Ostatní',         ikona: 'tecky' },
 };
 
 export const TOP_N = 7;
@@ -67,19 +98,89 @@ export function pocetTemat(polozky) {
   return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
+/** Váha řazení → 0–3 značky (0 = bez váhy). */
+export function vahaStupen(vaha) {
+  const v = vaha ?? 0;
+  return v >= 7 ? 3 : v >= 4 ? 2 : v >= 1 ? 1 : 0;
+}
+
+const NOVA_ZALOZKA = 'target="_blank" rel="noopener nofollow"';
+
+/** Jedna zpráva přehledu. Celá plocha je odkaz na originál, otevírá se v nové záložce. */
 export function renderPolozka(p, { zdrojeById, osobyById }, velka = false) {
   const t = TEMA_LABELS[p.tema] ?? TEMA_LABELS.ostatni;
   const z = zdrojeById.get(p.zdroj);
+  const podcast = z?.druh === 'podcast';
   const kdo = (p.osoby ?? []).map(id => osobyById.get(id)?.jmeno).filter(Boolean);
-  const meta = [fmtDate(p.kdy), z?.nazev ?? p.zdroj, z?.druh === 'podcast' ? 'podcast' : '', ...kdo].filter(Boolean).map(escapeHtml).join(' · ');
-  return `<${velka ? 'article' : 'li'} class="hl-item${velka ? ' hl-item-top' : ''}" data-tema="${escapeHtml(p.tema)}">
-      <span class="hl-ikona" aria-hidden="true">${escapeHtml(t.ikona)}</span>
-      <div class="hl-body">
-        <span class="hl-tema">${escapeHtml(t.label)}</span>
-        <a class="hl-titulek" href="${escapeHtml(p.url)}" target="_blank" rel="noopener nofollow">${escapeHtml(p.titulek)} ↗</a>
-        <span class="hl-meta">${meta}</span>
-      </div>
-    </${velka ? 'article' : 'li'}>`;
+  const stupen = vahaStupen(p.vaha);
+  const tag = velka ? 'article' : 'li';
+  return `<${tag} class="nv-clanek${velka ? ' nv-clanek-top' : ''}" data-tema="${escapeHtml(p.tema)}">
+      <span class="nv-rubrika">${ikona(t.ikona)}<span>${escapeHtml(t.label)}</span>${stupen ? `<span class="nv-vaha" title="Váha v řazení: ${Number(p.vaha)}" aria-label="Váha v řazení ${stupen} ze 3">${'<i></i>'.repeat(stupen)}</span>` : ''}</span>
+      <a class="nv-titulek" href="${escapeHtml(p.url)}" ${NOVA_ZALOZKA}>${escapeHtml(p.titulek)}<span class="nv-ven">${ikona('ven')}<span class="sr-only"> (otevře se v nové záložce)</span></span></a>
+      <span class="nv-pata">
+        <span class="nv-zdroj">${ikona(podcast ? 'mikrofon' : 'noviny')}${escapeHtml(z?.nazev ?? p.zdroj)}${podcast ? ' · podcast' : ''}</span>
+        <span class="nv-kdy">${ikona('kalendar')}<time datetime="${escapeHtml(p.kdy)}">${escapeHtml(fmtDate(p.kdy))}</time></span>
+        ${kdo.map(j => `<span class="nv-osoba">${ikona('osoba')}${escapeHtml(j)}</span>`).join('')}
+      </span>
+    </${tag}>`;
+}
+
+// ── Vystoupení členů výboru na plénu (data/hlasy-projevy.json) ─────────────
+
+const ZDRAV_BOD = /zdrav|pojišt|pojist|léč|léka|lékař|návykov|nemocn|ošetřovat|pacient|hygien|tabák|alkohol|psychomodul|kratom|sociální(ch)? služ|očkov|záchran/i;
+
+/** Týká se bod pořadu zdravotnictví? Jednoduché pravidlo podle názvu bodu. */
+export const jeZdravotniBod = bod => ZDRAV_BOD.test(bod ?? '');
+
+/** Název bodu zkrácený pro nadpis (bez „/sněmovní tisk N/ – čtení“). */
+export function kratkyBod(bod, max = 150) {
+  let t = String(bod ?? '').replace(/\s*\/sněmovní tisk[^/]*\/.*$/i, '').replace(/,\s*ve znění pozdějších předpisů/gi, '').trim();
+  if (t.length > max) t = `${t.slice(0, max).replace(/\s+\S*$/, '')}…`;
+  return t;
+}
+
+/** Seskupí vystoupení podle bodu pořadu: zdravotnické body napřed, pak podle posledního data. */
+export function skupinyProjevu(projevy) {
+  const m = new Map();
+  for (const p of projevy ?? []) {
+    const k = `${p.schuze}|${p.bod ?? ''}`;
+    if (!m.has(k)) m.set(k, { bod: p.bod ?? null, tisk: p.tisk ?? null, schuze: p.schuze, zdravotni: jeZdravotniBod(p.bod), projevy: [] });
+    m.get(k).projevy.push(p);
+  }
+  const out = [...m.values()];
+  for (const g of out) {
+    g.projevy.sort((a, b) => b.datum.localeCompare(a.datum) || a.id.localeCompare(b.id));
+    g.posledni = g.projevy[0].datum;
+    g.slov = g.projevy.reduce((s, p) => s + (p.slov ?? 0), 0);
+  }
+  return out.sort((a, b) => Number(b.zdravotni) - Number(a.zdravotni) || b.posledni.localeCompare(a.posledni) || b.projevy.length - a.projevy.length);
+}
+
+export function renderProjev(p, osobyById) {
+  const o = osobyById.get(p.osoba) ?? {};
+  const kdo = [o.klub, p.role && !/^Poslan/.test(p.role) ? p.role : ''].filter(Boolean).map(escapeHtml).join(' · ');
+  return `<li class="nv-projev">
+      <span class="nv-projev-kdo">${ikona('osoba')}<strong>${escapeHtml(o.jmeno ?? p.osoba)}</strong>${kdo ? ` <span class="nv-meta">${kdo}</span>` : ''}</span>
+      <blockquote class="nv-uryvek">${escapeHtml(p.uryvek)}</blockquote>
+      <span class="nv-pata">
+        <span class="nv-kdy">${ikona('kalendar')}<time datetime="${escapeHtml(p.datum)}">${escapeHtml(fmtDate(p.datum))}</time></span>
+        <span>${ikona('text')}${Number(p.slov).toLocaleString('cs-CZ')} slov</span>
+        <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">celé vystoupení ve stenozáznamu${ikona('ven')}</a>
+      </span>
+    </li>`;
+}
+
+export function renderSkupinaProjevu(g, osobyById) {
+  const n = g.projevy.length;
+  const recnici = new Set(g.projevy.map(p => p.osoba)).size;
+  const tisk = g.tisk ? ` · <a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;T=${Number(g.tisk)}" target="_blank" rel="noopener">sněmovní tisk ${Number(g.tisk)}${ikona('ven')}</a>` : '';
+  return `<details class="nv-bod"${g.zdravotni ? ' open' : ''}>
+      <summary><span class="nv-rubrika">${ikona(g.zdravotni ? 'nemocnice' : 'snemovna')}<span>${g.schuze}. schůze${g.zdravotni ? ' · zdravotnictví' : ''}</span></span>
+        <span class="nv-bod-nazev">${escapeHtml(g.bod ? kratkyBod(g.bod) : 'Bod pořadu se nepodařilo určit')}</span>
+        <span class="nv-meta">${n} ${plural(n, 'vystoupení', 'vystoupení', 'vystoupení')} · ${recnici} ${plural(recnici, 'člen výboru', 'členové výboru', 'členů výboru')} · ${g.slov.toLocaleString('cs-CZ')} slov</span></summary>
+      <p class="nv-meta nv-bod-odkazy">Naposledy ${escapeHtml(fmtDate(g.posledni))}${tisk}</p>
+      <ul class="nv-projevy">${g.projevy.map(p => renderProjev(p, osobyById)).join('')}</ul>
+    </details>`;
 }
 
 export const KATEGORIE_LABELS = {
@@ -140,8 +241,8 @@ export function plenumUrl(jmeno) {
 /** Řádek člena výboru: jméno, funkce, klub, profil na psp.cz, vystoupení na plénu. */
 export function renderClenVyboru(o) {
   const meta = [o.funkce, o.klub].filter(Boolean).map(escapeHtml).join(' · ');
-  return `<li class="hl-item"><div><strong>${escapeHtml(o.jmeno)}</strong> <span class="hl-meta">${meta}</span><br>
-    <span class="hl-meta"><a href="${escapeHtml(o.psp_url)}" target="_blank" rel="noopener">profil na psp.cz</a> · <a href="${escapeHtml(plenumUrl(o.jmeno))}" target="_blank" rel="noopener">vystoupení na plénu</a></span></div></li>`;
+  return `<li class="nv-clen">${ikona('osoba')}<div><strong>${escapeHtml(o.jmeno)}</strong> <span class="nv-meta">${meta}</span><br>
+    <span class="nv-meta"><a href="${escapeHtml(o.psp_url)}" target="_blank" rel="noopener">profil na psp.cz${ikona('ven')}</a> · <a href="${escapeHtml(plenumUrl(o.jmeno))}" target="_blank" rel="noopener">všechna vystoupení na plénu${ikona('ven')}</a></span></div></li>`;
 }
 
 export function renderZaznam(z, { osobyById, indicatorsById, articlesById, now }) {
@@ -152,12 +253,12 @@ export function renderZaznam(z, { osobyById, indicatorsById, articlesById, now }
     : { label: 'Téma a data', cls: 'bar-badge-neutral' };
   const indChips = (z.linked_indicators ?? []).map(id => {
     const ind = indicatorsById.get(id);
-    return `<a class="bar-chip" href="indikator-${encodeURIComponent(id)}.html">${escapeHtml(ind?.name ?? id)}${escapeHtml(fmtValue(ind))}</a>`;
+    return `<a class="bar-chip" href="indikator-${encodeURIComponent(id)}.html" target="_blank" rel="noopener">${escapeHtml(ind?.name ?? id)}${escapeHtml(fmtValue(ind))}</a>`;
   });
   const artChips = visibleArticles(z.linked_articles, articlesById, now).map(a =>
-    `<a class="bar-chip" href="${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a>`);
+    `<a class="bar-chip" href="${escapeHtml(a.slug)}" target="_blank" rel="noopener">${escapeHtml(a.title)}</a>`);
   const srcChips = (z.zdroje ?? []).filter(s => s?.url).map(s =>
-    `<a class="bar-chip bar-chip-src" href="${escapeHtml(s.url)}"${/^https?:/.test(s.url) ? ' target="_blank" rel="noopener"' : ''}>${escapeHtml(s.nazev ?? s.url)}</a>`);
+    `<a class="bar-chip bar-chip-src" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.nazev ?? s.url)}</a>`);
   const chips = [...indChips, ...artChips, ...srcChips];
 
   return `
@@ -189,10 +290,85 @@ function plural(n, one, few, many) {
   return n === 1 ? one : (n >= 2 && n <= 4 ? few : many);
 }
 
+const DNY = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
+const MESICE = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
+
+/** „čtvrtek 3. prosince 2026“ pro hlavičku. */
+export function datumSlovy(iso) {
+  const d = new Date(`${iso}T12:00:00Z`);
+  return `${DNY[d.getUTCDay()]} ${d.getUTCDate()}. ${MESICE[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+/** Vysvětlivky piktogramů (témata, druh zdroje, značky u zpráv). */
+export function renderLegenda() {
+  const temata = Object.values(TEMA_LABELS).map(t => `<li>${ikona(t.ikona)}${escapeHtml(t.label)}</li>`).join('');
+  return `<ul class="nv-legenda-list">${temata}</ul>
+    <ul class="nv-legenda-list">
+      <li>${ikona('noviny')}text na webu</li>
+      <li>${ikona('mikrofon')}podcast</li>
+      <li>${ikona('osoba')}titulek jmenuje člověka z našeho seznamu funkcí</li>
+      <li>${ikona('kalendar')}datum zveřejnění</li>
+      <li>${ikona('snemovna')}vystoupení na plénu Sněmovny</li>
+      <li>${ikona('video')}záznam jednání výboru</li>
+      <li><span class="nv-vaha"><i></i><i></i><i></i></span>váha v řazení (víc značek = výš)</li>
+      <li>${ikona('ven')}otevře se v nové záložce</li>
+    </ul>`;
+}
+
+/** Záznam jednání výboru z videoarchivu Sněmovny (data/vybor-zaznamy.json). */
+export function renderZaznamVyboru(z) {
+  const delka = z.minut ? `${Math.floor(z.minut / 60)} h ${String(z.minut % 60).padStart(2, '0')} min` : '';
+  return `<li class="nv-clanek">
+      <span class="nv-rubrika">${ikona('video')}<span>${escapeHtml(z.kategorie ?? 'Záznam')}</span></span>
+      <a class="nv-titulek" href="${escapeHtml(z.url)}" target="_blank" rel="noopener">${escapeHtml(z.nazev)}<span class="nv-ven">${ikona('ven')}<span class="sr-only"> (otevře se v nové záložce)</span></span></a>
+      <span class="nv-pata">
+        <span class="nv-kdy">${ikona('kalendar')}<time datetime="${escapeHtml(z.datum)}">${escapeHtml(fmtDate(z.datum))}</time></span>
+        ${delka ? `<span>${ikona('video')}${delka}</span>` : ''}
+        <span>VIDEO: KPS</span>
+      </span>
+    </li>`;
+}
+
+async function nacti(url) {
+  try {
+    const res = await fetch(url);
+    return res.ok ? await res.json() : null;
+  } catch { return null; }
+}
+
+async function initSnemovna(hlasy) {
+  const wrap = document.getElementById('hlProjevy');
+  if (!wrap) return;
+  const osobyById = new Map((hlasy.osoby ?? []).map(o => [o.id, o]));
+  const [data, zaznamy] = await Promise.all([nacti('data/hlasy-projevy.json'), nacti('data/vybor-zaznamy.json')]);
+  const stav = document.getElementById('hlProjevyStav');
+  const skupiny = skupinyProjevu(data?.projevy);
+  if (!skupiny.length) {
+    wrap.innerHTML = '<p class="nv-meta">Za poslední dva týdny nemáme ze stenoprotokolů žádné vystoupení člena výboru.</p>';
+  } else {
+    const zdrav = skupiny.filter(g => g.zdravotni);
+    const ost = skupiny.filter(g => !g.zdravotni);
+    const n = data.projevy.length;
+    if (stav) stav.textContent = `${n.toLocaleString('cs-CZ')} ${plural(n, 'vystoupení', 'vystoupení', 'vystoupení')} od ${fmtDate(data.projevy.at(-1).datum)} do ${fmtDate(data.projevy[0].datum)}, z toho ${zdrav.reduce((s, g) => s + g.projevy.length, 0)} k bodům o zdravotnictví. Načteno ${fmtDate(String(data.generated_at).slice(0, 10))}.`;
+    wrap.innerHTML = (zdrav.map(g => renderSkupinaProjevu(g, osobyById)).join('') || '<p class="nv-meta">K bodům o zdravotnictví v tomto období nikdo z výboru nevystoupil.</p>')
+      + (ost.length ? `<h3 class="nv-mezititulek">Ostatní body, kde členové výboru vystoupili</h3>${ost.map(g => renderSkupinaProjevu(g, osobyById)).join('')}` : '');
+  }
+  const zEl = document.getElementById('hlZaznamy');
+  if (zEl) {
+    const list = (zaznamy?.zaznamy ?? []).slice(0, 12);
+    zEl.innerHTML = list.map(renderZaznamVyboru).join('') || '<li class="nv-meta">Ve videoarchivu Sněmovny zatím žádný záznam výboru nemáme.</li>';
+  }
+}
+
 async function initNoviny(hlasy) {
   const top = document.getElementById('hlTop');
   if (!top) return;
   const el = id => document.getElementById(id);
+  const today = new Date().toISOString().slice(0, 10);
+  if (el('nvDatum')) el('nvDatum').textContent = datumSlovy(today);
+  if (el('nvLegenda')) el('nvLegenda').innerHTML = renderLegenda();
+  document.querySelectorAll('[data-nv-ik]').forEach(n => { n.insertAdjacentHTML('afterbegin', ikona(n.dataset.nvIk)); });
+  initSnemovna(hlasy).catch(err => console.error('projevy load failed:', err));
   const res = await fetch('data/hlasy-debaty.json');
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const deb = await res.json();
@@ -203,21 +379,20 @@ async function initNoviny(hlasy) {
   const vybor = (hlasy.osoby ?? []).filter(o => o.jmeno && o.psp_url);
   if (el('hlVybor')) {
     el('hlVybor').innerHTML = vybor.map(renderClenVyboru).join('');
-    el('hlVyborSummary').textContent = `Zobrazit členy (${vybor.length})`;
+    el('hlVyborSummary').textContent = `Všichni členové výboru (${vybor.length})`;
   }
-  const today = new Date().toISOString().slice(0, 10);
   const state = { dny: 2, tema: '', limit: STRANKA };
   const stav = el('hlStav');
-  if (stav) stav.textContent = `Naposledy načteno ${fmtDate(String(deb.generated_at).slice(0, 10))}. V archivu je ${deb.polozky.length.toLocaleString('cs-CZ')} titulků.`;
+  if (stav) stav.textContent = `Načteno ${fmtDate(String(deb.generated_at).slice(0, 10))} · ${deb.polozky.length.toLocaleString('cs-CZ')} titulků v archivu`;
 
   const draw = () => {
     const obd = vObdobi(deb.polozky, state.dny, today);
-    top.innerHTML = nejdulezitejsi(obd).map(p => renderPolozka(p, ctx, true)).join('') || '<p class="leg-plan-lead">V tomto období nic výrazného.</p>';
-    const kdo = obd.filter(p => p.osoby?.length).slice(0, 15);
-    el('hlKdo').innerHTML = kdo.map(p => renderPolozka(p, ctx)).join('') || '<li class="hl-item"><span class="hl-meta">V tomto období nikoho ze seznamu titulky nejmenují.</span></li>';
+    top.innerHTML = nejdulezitejsi(obd).map(p => renderPolozka(p, ctx, true)).join('') || '<p class="nv-meta">V tomto období nic výrazného.</p>';
+    const kdo = obd.filter(p => p.osoby?.length).slice(0, 16);
+    el('hlKdo').innerHTML = kdo.map(p => renderPolozka(p, ctx)).join('') || '<li class="nv-meta">V tomto období nikoho ze seznamu titulky nejmenují.</li>';
     const temata = pocetTemat(obd);
     el('hlTemata').innerHTML = [['', obd.length], ...temata].map(([id, n]) =>
-      `<button type="button" class="hl-tab" data-tema="${escapeHtml(id)}" aria-pressed="${state.tema === id}">${escapeHtml(id ? (TEMA_LABELS[id] ?? TEMA_LABELS.ostatni).label : 'Vše')} (${n})</button>`).join('');
+      `<button type="button" class="hl-tab" data-tema="${escapeHtml(id)}" aria-pressed="${state.tema === id}">${id ? ikona((TEMA_LABELS[id] ?? TEMA_LABELS.ostatni).ikona) : ''}${escapeHtml(id ? (TEMA_LABELS[id] ?? TEMA_LABELS.ostatni).label : 'Vše')} <span class="nv-pocet">${n}</span></button>`).join('');
     const vse = state.tema ? obd.filter(p => p.tema === state.tema) : obd;
     el('hlVse').innerHTML = vse.slice(0, state.limit).map(p => renderPolozka(p, ctx)).join('');
     el('hlDalsi').classList.toggle('hidden', vse.length <= state.limit);
