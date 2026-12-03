@@ -469,7 +469,7 @@ součást `npm run validate:all`) kontroluje:
 ### Publikační fronta — výběr článku dne
 
 Cron `scripts/publish-scheduled.js` (`.github/workflows/publish-articles.yml`,
-04:00 UTC) publikuje **nejvýše jeden článek denně**. Každý běh projde všechny
+03:17 UTC, záchranný běh 09:47 UTC) publikuje **nejvýše jeden článek denně**. Každý běh projde všechny
 připravené články (včetně nově přidaných) a vybere jeden podle pravidla:
 
 1. **Aktuálnost má přednost** — má-li některý kandidát pole `topical_until`

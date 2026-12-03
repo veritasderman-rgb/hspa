@@ -247,9 +247,23 @@ async function generateAndInjectCover(article) {
   }
 }
 
+/**
+ * Slug článku, který už dnes vyšel, jinak null. Pojistka pro záchranný běh cronu:
+ * workflow se spouští dvakrát denně a druhý běh nesmí vydat druhý článek.
+ */
+export function publishedToday(articles, today) {
+  return (articles ?? []).find(a => a.published !== false && a.date === today)?.slug ?? null;
+}
+
 async function main() {
   const data = JSON.parse(fs.readFileSync(ARTICLES, 'utf8'));
   const today = todayUtc();
+  const force = process.argv.includes('--force') || process.env.PUBLISH_FORCE === '1';
+  const dnes = publishedToday(data.articles, today);
+  if (dnes && !force) {
+    console.log(`[${today}] Dnes už vyšel ${dnes} — další článek se nevydává (druhý článek vynutí --force).`);
+    process.exit(0);
+  }
   let changed = false;
 
   const candidates = [];   // připravené + scheduled_for už nastalo

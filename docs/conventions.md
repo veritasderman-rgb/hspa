@@ -204,7 +204,7 @@ jako fallback — rozhodnutí redakce k issue #1184.
 - `date` dnes, ale před 06:00 lokálního času → skrytý.
 - `date` v minulosti / dnes po 06:00 → viditelný.
 
-Cron 04:00 UTC promotuje 1 draft na publikovaný den; o 06:00 lokálního času (≈ 04:00 UTC v ČR) se článek objeví napříč webem.
+Cron 03:17 UTC (záchranný běh 09:47 UTC, který nic nevydá, když už dnes článek vyšel) promotuje 1 draft na publikovaný den; o 06:00 lokálního času (≈ 04:00 UTC v ČR) se článek objeví napříč webem.
 
 ### Publikační fronta
 

@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assessHtml, holdReason, pickArticleToPublish, promoteStatusForPublish, assignPublicationNumber } from '../scripts/publish-scheduled.js';
+import { assessHtml, holdReason, pickArticleToPublish, promoteStatusForPublish, assignPublicationNumber, publishedToday } from '../scripts/publish-scheduled.js';
 
 test('assessHtml: čistý publikovatelný článek nemá draft markery', () => {
   const html = '<title>Něco zajímavého · HSPA Monitor</title>'
@@ -172,4 +172,16 @@ test('assignPublicationNumber: dvě publikace po sobě nikdy nedají stejné č�
   assignPublicationNumber(second, all);
   assert.notEqual(first.number, second.number);
   assert.deepEqual([first.number, second.number], [3, 4]);
+});
+
+test('publishedToday: záchranný běh pozná, že dnes už článek vyšel', () => {
+  const articles = [
+    { slug: 'clanek-a.html', published: true, date: '2026-12-02' },
+    { slug: 'clanek-b.html', published: false, date: '2026-12-03' },
+    { slug: 'clanek-c.html', date: '2026-12-03' },
+  ];
+  assert.equal(publishedToday(articles, '2026-12-03'), 'clanek-c.html');
+  assert.equal(publishedToday(articles, '2026-12-04'), null);
+  assert.equal(publishedToday([{ slug: 'x', published: false, date: '2026-12-03' }], '2026-12-03'), null);
+  assert.equal(publishedToday(undefined, '2026-12-03'), null);
 });

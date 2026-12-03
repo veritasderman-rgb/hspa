@@ -1,6 +1,6 @@
 {
   "_doc": "Mapování stavu materiálu ve VeKLEP (pole stavMaterialuText z API Hlídače státu, dataset veklep) na fázi Legislativního radaru (VALID_PHASES v ingest/validate-legislation.js: pripominky | vyporadani | vlada | parlament | dokonceno | stazeno; stazeno se nepřekládá z kódu — nastavuje se ručně, když je stažení doloženo mimo registr, viz docs/data-model.md). Tabulka vznikla z kódů, které radar dosud potkal (data/legislativa.json), a z rozhodnutí redakce k issue #1139 (kód 4) a #1178 (kód 6). Pravidlo: fáze se mění jen na doložený stav registru; nejednoznačný kód zůstává v poslední bezpečné fázi a položka dostane phase_note. Kódy, které tu nejsou, se nepřekládají automaticky — noční rutina je má nahlásit jako issue.",
-  "updated_at": "2026-10-05",
+  "updated_at": "2026-12-03",
   "statuses": {
     "1": {
       "text": "připomínkové řízení",
@@ -37,6 +37,11 @@
       "phase": "vlada",
       "note": "Materiál je zařazen na program schůze vlády; datumSchuzeVlady je vyplněné. Fáze je táž jako u kódu 7, takže překlad nerozhoduje nic nového — vede na ni i pravidlo „datumSchuzeVlady vyplněné → nejméně fáze vlada“. Do fáze parlament přechází materiál až s přiděleným sněmovním tiskem. Doklad: KORNDVEC8EF8 a ALBSDUUFQ5OR — oba k 10. 9. 2026 stav 8 s datem schůze vlády 14. 9. 2026 (dotazy Hlídač státu 11. 9. 2026); u KORNDVEC8EF8 je pozorovaná posloupnost 4 → 6 → 7 → 8."
     },
+    "9": {
+      "text": "projednáno",
+      "phase": "vlada",
+      "note": "Vláda materiál projednala; kód bez suffixu PK. Fáze zůstává vlada, do parlament přechází návrh zákona až s kódem B (signováno) nebo s přiděleným cisloSnemovnihoTisku. Rozhodnutí vydavatele k issue #1389 (3. 12. 2026). Doklad: ALBSDVLDLD32 (novela zákona o elektronizaci zdravotnictví) — stav „9 - projednáno“, poslední úprava 9. 11. 2026, datumSchuzeVlady ani cisloSnemovnihoTisku nevyplněny (dotaz Hlídač státu 11. 11. 2026); schválení vládou potvrzuje tisková zpráva MZ z 9. 11. 2026."
+    },
     "9PK": {
       "text": "projednáno PK",
       "phase": "vyporadani",
@@ -64,6 +69,7 @@
     "Kód 4 nikdy sám o sobě nezvyšuje fázi; radar ho zobrazuje s poznámkou, že verze pro vládu byla odmítnuta.",
     "Kód 6 nikdy sám o sobě nezvyšuje fázi na vlada (rozhodnutí k issue #1178); k tomu je potřeba kód 7, kód 8 nebo vyplněné datumSchuzeVlady.",
     "Kódy se suffixem PK (6PK, 8PK, 9PK…) označují dráhu pracovních komisí Legislativní rady vlády. Mapují se na fázi stejně jako jejich číselný základ, ale NIKDY samy o sobě nezvyšují fázi na vlada ani parlament — k tomu je potřeba kód 7, kód 8 bez suffixu, vyplněné datumSchuzeVlady, nebo přidělený cisloSnemovnihoTisku. Nezaznamenaný PK kód proto radar řeší konzervativně jako vyporadani a jeho verbatim text zapíše do phase_note. Doplněno 5. 10. 2026 (issue #1233) — kód 8PK byl pozorován 2. 10. 2026, ale jeho verbatim text nebyl zachycen, proto nemá samostatný záznam.",
-    "Kód A („zapracovány změny“) u NÁVRHU ZÁKONA neznamená dokonceno: před přidělením sněmovního tisku nemůže být zákon vyhlášen, takže fáze zůstává vlada a do parlament přejde až s kódem B (signováno) nebo s přiděleným cisloSnemovnihoTisku. Fáze dokonceno je u kódu A vyhrazena vyhláškám a nařízením po vyhlášení ve Sbírce (nutno ověřit). Doloženo: KORNDVEC8EF8 (Lex Kratom) — kód A od 25. 9. 2026 bez sněmovního tisku, radar ponechal vlada; tisk 321 přidělen až 29. 9. 2026. Doplněno 5. 10. 2026 (issue #1233, bod 1)."
+    "Kód A („zapracovány změny“) u NÁVRHU ZÁKONA neznamená dokonceno: před přidělením sněmovního tisku nemůže být zákon vyhlášen, takže fáze zůstává vlada a do parlament přejde až s kódem B (signováno) nebo s přiděleným cisloSnemovnihoTisku. Fáze dokonceno je u kódu A vyhrazena vyhláškám a nařízením po vyhlášení ve Sbírce (nutno ověřit). Doloženo: KORNDVEC8EF8 (Lex Kratom) — kód A od 25. 9. 2026 bez sněmovního tisku, radar ponechal vlada; tisk 321 přidělen až 29. 9. 2026. Doplněno 5. 10. 2026 (issue #1233, bod 1).",
+    "Kód 9 („projednáno“, bez suffixu PK) drží fázi vlada; sám o sobě ji nezvyšuje na parlament (rozhodnutí k issue #1389)."
   ]
 }
