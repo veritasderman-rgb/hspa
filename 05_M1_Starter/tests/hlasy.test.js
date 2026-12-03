@@ -1,0 +1,281 @@
+// Testy Hlasů ze zdravotnictví: dataset data/hlasy.json, validátor
+// ingest/validate-hlasy.js, sběrač ingest/fetchers/hlasy.js a čistá logika src/hlasy.js.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { validateHlasy, VALID_KATEGORIE, MAX_CITACE } from '../ingest/validate-hlasy.js';
+import {
+  parseRobots, robotsAllows, parseFeed, matchOsoby, selectKandidati, jeZdravotnicke, toMarkdown, fetchHlasy,
+} from '../ingest/fetchers/hlasy.js';
+import { sortZaznamy, visibleArticles, computeHlasyStats, renderZaznam, KATEGORIE_LABELS } from '../src/hlasy.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+
+const data = read('hlasy.json');
+const indicatorIds = new Set(read('indicators.json').indicators.map(i => i.id));
+const articleIds = new Set(read('articles.json').articles.map(a => a.id));
+const refs = { indicatorIds, articleIds };
+const clone = () => structuredClone(data);
+
+// ── Dataset ────────────────────────────────────────────────────────────────
+
+test('hlasy: dataset je validní', () => {
+  assert.deepEqual(validateHlasy(data, refs), []);
+});
+
+test('hlasy: každá kategorie osob má český popisek', () => {
+  for (const k of VALID_KATEGORIE) assert.ok(KATEGORIE_LABELS[k], `chybí popisek pro ${k}`);
+});
+
+test('hlasy: LinkedIn je v registru jen jako ruční zdroj', () => {
+  const li = data.zdroje.filter(z => /linkedin\.com/.test(z.url));
+  assert.ok(li.length >= 1);
+  for (const z of li) assert.equal(z.rezim, 'rucni');
+});
+
+test('hlasy: automat čte jen kanály s ověřeným robots.txt', () => {
+  for (const z of data.zdroje.filter(z => z.rezim === 'auto')) {
+    assert.equal(z.typ, 'rss', z.id);
+    assert.equal(z.robots.dovoleno, true, z.id);
+  }
+});
+
+// ── Validátor: co musí odmítnout ───────────────────────────────────────────
+
+test('validátor: osoba se jménem bez dokladu funkce neprojde', () => {
+  const d = clone();
+  const o = d.osoby.find(x => x.jmeno);
+  delete o.funkce_doklad;
+  assert.ok(validateHlasy(d, refs).some(e => /funkce_doklad/.test(e)));
+});
+
+test('validátor: záznam nesmí odkazovat na funkci bez ověřeného držitele', () => {
+  const d = clone();
+  d.osoby.push({ id: 'test-bez-drzitele', jmeno: null, funkce: 'předseda', instituce: 'Testovací svaz', kategorie: 'komora', poznamka: 'stránka nedostupná' });
+  d.zaznamy.push({ ...structuredClone(d.zaznamy[0]), id: 'test-zaznam', osoba: 'test-bez-drzitele', kde: { nazev: 'Test', url: 'https://example.org/a' } });
+  assert.ok(validateHlasy(d, refs).some(e => /nemá ověřeného držitele/.test(e)));
+});
+
+test('validátor: záznam bez indikátoru neprojde', () => {
+  const d = clone();
+  d.zaznamy[0].linked_indicators = [];
+  assert.ok(validateHlasy(d, refs).some(e => /linked_indicators/.test(e)));
+});
+
+test('validátor: stav tema nesmí nést verdikt', () => {
+  const d = clone();
+  const z = d.zaznamy.find(x => x.stav === 'tema');
+  z.verdikt = 'nesedi';
+  assert.ok(validateHlasy(d, refs).some(e => /stav tema nesmí nést verdikt/.test(e)));
+});
+
+test('validátor: stav overeno vyžaduje tvrzení, verdikt s čísly a zdroje', () => {
+  const d = clone();
+  const z = d.zaznamy[0];
+  z.stav = 'overeno';
+  z.tvrzeni = 'Tvrzení';
+  z.verdikt = 'sedi_s_daty';
+  z.verdikt_zduvodneni = 'Bez čísel.';
+  z.zdroje = [];
+  const errs = validateHlasy(d, refs);
+  assert.ok(errs.some(e => /konkrétní čísla/.test(e)));
+  assert.ok(errs.some(e => /vyžaduje zdroje/.test(e)));
+});
+
+test('validátor: dlouhá citace a motivy ve zdůvodnění neprojdou', () => {
+  const d = clone();
+  const z = d.zaznamy[0];
+  z.citace = 'x'.repeat(MAX_CITACE + 1);
+  assert.ok(validateHlasy(d, refs).some(e => /citace smí mít/.test(e)));
+  z.citace = null;
+  Object.assign(z, { stav: 'overeno', tvrzeni: 'T', verdikt: 'nesedi', verdikt_zduvodneni: 'Autor lže, hodnota je 5.', zdroje: [{ nazev: 'Z', url: 'indicator.html?id=x' }] });
+  assert.ok(validateHlasy(d, refs).some(e => /motivy/.test(e)));
+});
+
+test('validátor: LinkedIn v režimu auto a auto bez povolení v robots neprojdou', () => {
+  const d = clone();
+  d.zdroje.push({ id: 'test-li', nazev: 'LI', url: 'https://www.linkedin.com/feed/', typ: 'rss', rezim: 'auto', robots: { dovoleno: true, overeno: '2026-12-03', poznamka: 'x' } });
+  d.zdroje.push({ id: 'test-auto', nazev: 'A', url: 'https://example.org/feed', typ: 'rss', rezim: 'auto', robots: { dovoleno: false, overeno: '2026-12-03', poznamka: 'x' } });
+  const errs = validateHlasy(d, refs);
+  assert.ok(errs.some(e => /LinkedIn smí být jen v režimu rucni/.test(e)));
+  assert.ok(errs.some(e => /robots\.dovoleno === true/.test(e)));
+});
+
+test('validátor: dva záznamy ke stejnému textu neprojdou', () => {
+  const d = clone();
+  d.zaznamy.push({ ...structuredClone(d.zaznamy[0]), id: 'test-duplicitni-text' });
+  assert.ok(validateHlasy(d, refs).some(e => /stejný původní text/.test(e)));
+});
+
+// ── Sběrač: robots.txt ─────────────────────────────────────────────────────
+
+const ROBOTS_AI = 'User-agent: *\nDisallow: /hledani\n\n# AI\nUser-agent: AI\nDisallow: /\n';
+const ROBOTS_GPT = 'User-agent: GPTBot\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n';
+const ROBOTS_OPEN = 'User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n';
+
+test('robots: skupiny se sdílenými agenty se čtou správně', () => {
+  const g = parseRobots(ROBOTS_GPT);
+  assert.deepEqual(g[0].agents, ['gptbot', 'ccbot']);
+  assert.deepEqual(g[0].rules, [{ type: 'disallow', path: '/' }]);
+});
+
+test('robots: výhrada proti AI zdroj vyřadí, i když „*“ čtení dovoluje', () => {
+  assert.equal(robotsAllows(ROBOTS_AI, '/rss').allowed, false);
+  assert.match(robotsAllows(ROBOTS_AI, '/rss').reason, /proti AI/);
+  assert.equal(robotsAllows(ROBOTS_GPT, '/feed/').allowed, false);
+});
+
+test('robots: otevřený web a prázdný robots.txt čtení dovolují', () => {
+  assert.equal(robotsAllows(ROBOTS_OPEN, '/feed/').allowed, true);
+  assert.equal(robotsAllows('', '/feed/').allowed, true);
+  assert.equal(robotsAllows(ROBOTS_OPEN, '/wp-admin/x').allowed, false);
+  assert.equal(robotsAllows(ROBOTS_OPEN, '/wp-admin/admin-ajax.php').allowed, true);
+});
+
+test('robots: obecný zákaz a zákaz přímo pro nás platí', () => {
+  assert.equal(robotsAllows('User-agent: *\nDisallow: /\n', '/feed').allowed, false);
+  assert.equal(robotsAllows('User-agent: ZdraveCesko-HSPA\nDisallow: /feed\n\nUser-agent: *\nAllow: /\n', '/feed').allowed, false);
+});
+
+// ── Sběrač: kanály a párování ──────────────────────────────────────────────
+
+const RSS = `<?xml version="1.0"?><rss><channel><title>Test</title>
+<item><title><![CDATA[Kubek: úhradová vyhláška ohrozí ambulance]]></title><link>https://example.org/a</link><pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate><dc:creator>Redakce</dc:creator></item>
+<item><title>Letenky do Itálie zlevňují</title><link>https://example.org/b</link><pubDate>Wed, 02 Dec 2026 08:00:00 +0000</pubDate></item>
+<item><title>Nemocnice hlásí rekordn&#237; rok</title><link>https://example.org/c</link><pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate><dc:creator>Jana Nováková</dc:creator></item>
+<item><title>Starý text o pacientech</title><link>https://example.org/d</link><pubDate>Mon, 02 Nov 2026 09:00:00 +0000</pubDate></item>
+</channel></rss>`;
+const ATOM = `<feed xmlns="http://www.w3.org/2005/Atom"><title>T</title><entry><title>Stanovisko k očkování</title><link rel="alternate" href="https://example.org/e"/><published>2026-12-01T10:00:00Z</published><author><name>Petr Vzorný</name></author></entry></feed>`;
+const OSOBY = [
+  { id: 'kubek', jmeno: 'Milan Kubek' },
+  { id: 'vzorny', jmeno: 'Petr Vzorný' },
+  { id: 'bez-jmena', jmeno: null },
+];
+
+test('kanál: RSS i Atom dávají titulek, odkaz, datum a autora', () => {
+  const rss = parseFeed(RSS);
+  assert.equal(rss.length, 4);
+  assert.deepEqual(rss[0], { titulek: 'Kubek: úhradová vyhláška ohrozí ambulance', url: 'https://example.org/a', kdy: '2026-12-01', autor: 'Redakce' });
+  assert.equal(rss[2].titulek, 'Nemocnice hlásí rekordní rok');
+  const atom = parseFeed(ATOM);
+  assert.deepEqual(atom[0], { titulek: 'Stanovisko k očkování', url: 'https://example.org/e', kdy: '2026-12-01', autor: 'Petr Vzorný' });
+});
+
+test('párování: příjmení v titulku nebo autorovi, i skloňované a bez diakritiky', () => {
+  assert.deepEqual(matchOsoby({ titulek: 'Kubek: úhradová vyhláška', autor: '' }, OSOBY), ['kubek']);
+  assert.deepEqual(matchOsoby({ titulek: 'Rozhovor s Kubkem', autor: '' }, OSOBY), ['kubek']);
+  assert.deepEqual(matchOsoby({ titulek: 'Kubelík hraje v Rudolfinu', autor: '' }, OSOBY), []);
+  assert.deepEqual(matchOsoby({ titulek: 'Podle Vzorného to nejde', autor: '' }, OSOBY), ['vzorny']);
+  assert.deepEqual(matchOsoby({ titulek: 'Stanovisko', autor: 'Petr Vzorny' }, OSOBY), ['vzorny']);
+  assert.deepEqual(matchOsoby({ titulek: 'Cokoli', autor: '' }, OSOBY, { osoby: ['kubek'] }), ['kubek']);
+  // Příjmení, které je i křestním jménem: autor jen celým jménem, v titulku ne před dalším jménem.
+  const V = [{ id: 'ministr', jmeno: 'Adam Vojtěch' }];
+  assert.deepEqual(matchOsoby({ titulek: 'Zemřel Warren Buffett', autor: 'Vojtěch Kristen' }, V), []);
+  assert.deepEqual(matchOsoby({ titulek: 'Vojtěch Dyk vydal desku', autor: '' }, V), []);
+  assert.deepEqual(matchOsoby({ titulek: 'Vojtěcha kárá vlastní úřad', autor: '' }, V), ['ministr']);
+  assert.deepEqual(matchOsoby({ titulek: 'Rozhovor', autor: 'Adam Vojtěch' }, V), ['ministr']);
+});
+
+test('filtr tématu: zdravotnický titulek ano, ostatní ne', () => {
+  assert.equal(jeZdravotnicke('Vojtěch chce změnit úhradovou vyhlášku'), true);
+  assert.equal(jeZdravotnicke('Očkování v lékárnách'), true);
+  assert.equal(jeZdravotnicke('Letenky do Itálie zlevňují'), false);
+  assert.equal(jeZdravotnicke('Kolekce podzimních šperků'), false);
+});
+
+test('výběr kandidátů: okno dní, známé odkazy a zaměření zdroje', () => {
+  const items = parseFeed(RSS);
+  const base = { osoby: OSOBY, knownUrls: new Set(), days: 8, today: '2026-12-03' };
+  const obecne = selectKandidati(items, { ...base, zdroj: { id: 'z', zamereni: 'obecne' } });
+  assert.deepEqual(obecne.map(k => k.url), ['https://example.org/a', 'https://example.org/c']);
+  assert.deepEqual(obecne[0].osoby, ['kubek']);
+  assert.equal(obecne[1].autor, 'Jana Nováková');
+  const zdrav = selectKandidati(items, { ...base, zdroj: { id: 'z', zamereni: 'zdravotnictvi' } });
+  assert.equal(zdrav.length, 3);
+  const known = selectKandidati(items, { ...base, knownUrls: new Set(['https://example.org/a']), zdroj: { id: 'z', zamereni: 'obecne' } });
+  assert.deepEqual(known.map(k => k.url), ['https://example.org/c']);
+});
+
+test('sběr: ruční zdroj se nečte, zdroj s výhradou proti AI se přeskočí', async () => {
+  const calls = [];
+  const fetchImpl = async url => {
+    calls.push(url);
+    const body = url.endsWith('/robots.txt') ? (url.includes('zakaz') ? ROBOTS_AI : ROBOTS_OPEN) : RSS;
+    return { ok: true, status: 200, text: async () => body };
+  };
+  const d = {
+    osoby: OSOBY,
+    zaznamy: [],
+    zdroje: [
+      { id: 'rucni', url: 'https://rucni.example/feed', rezim: 'rucni' },
+      { id: 'zakaz', url: 'https://zakaz.example/feed', rezim: 'auto', zamereni: 'zdravotnictvi' },
+      { id: 'ok', url: 'https://ok.example/feed', rezim: 'auto', zamereni: 'obecne' },
+    ],
+  };
+  const res = await fetchHlasy(d, { days: 8, today: '2026-12-03', fetchImpl, delayMs: 0 });
+  assert.deepEqual(res.zdroje.map(z => [z.id, z.stav]), [['rucni', 'rucni'], ['zakaz', 'zakazano'], ['ok', 'precteno']]);
+  assert.ok(!calls.some(u => u.startsWith('https://rucni.example')));
+  assert.ok(!calls.includes('https://zakaz.example/feed'));
+  assert.equal(res.kandidati.length, 2);
+  const md = toMarkdown(res);
+  assert.match(md, /\*\*kubek\*\*/);
+  assert.match(md, /`zakaz`: robots\.txt vyhrazuje obsah proti AI/);
+});
+
+test('sběrač: když robots.txt nejde ověřit (503, síť), zdroj se nečte; 404 znamená bez omezení', async () => {
+  const calls = [];
+  const fetchImpl = async url => {
+    calls.push(url);
+    if (url === 'https://pad.example/robots.txt') return { ok: false, status: 503, text: async () => '' };
+    if (url === 'https://sit.example/robots.txt') throw new Error('ECONNRESET');
+    if (url === 'https://bez.example/robots.txt') return { ok: false, status: 404, text: async () => '' };
+    return { ok: true, status: 200, text: async () => '<rss><channel></channel></rss>' };
+  };
+  const z = (id) => ({ id, nazev: id, url: `https://${id}.example/feed`, typ: 'rss', rezim: 'auto', zamereni: 'zdravotnictvi' });
+  const res = await fetchHlasy({ osoby: [], zaznamy: [], zdroje: [z('pad'), z('sit'), z('bez')] }, { days: 8, today: '2026-12-03', fetchImpl, delayMs: 0 });
+  assert.deepEqual(res.zdroje.map(x => [x.id, x.stav]), [['pad', 'chyba'], ['sit', 'chyba'], ['bez', 'precteno']]);
+  assert.ok(!calls.includes('https://pad.example/feed'));
+  assert.ok(!calls.includes('https://sit.example/feed'));
+  assert.match(toMarkdown(res), /`pad`: robots\.txt nejde ověřit/);
+});
+
+// ── Stránka ────────────────────────────────────────────────────────────────
+
+test('stránka: řazení od nejnovějšího a souhrn', () => {
+  const s = sortZaznamy([{ id: 'b', kdy: '2026-01-01' }, { id: 'a', kdy: '2026-03-01' }]);
+  assert.deepEqual(s.map(x => x.id), ['a', 'b']);
+  const st = computeHlasyStats(data);
+  assert.equal(st.zaznamu, data.zaznamy.length);
+  assert.equal(st.zdrojuAuto + st.zdrojuRucni, data.zdroje.length);
+});
+
+test('stránka: odkaz na nevydaný článek se nevykreslí', () => {
+  const byId = new Map([
+    ['vydany', { id: 'vydany', slug: 'clanek-a.html', title: 'A', published: true, date: '2026-01-01' }],
+    ['draft', { id: 'draft', slug: 'clanek-b.html', title: 'B', published: false }],
+    ['budouci', { id: 'budouci', slug: 'clanek-c.html', title: 'C', published: true, date: '2099-01-01' }],
+  ]);
+  const vis = visibleArticles(['vydany', 'draft', 'budouci', 'neexistuje'], byId, new Date('2026-12-03T12:00:00'));
+  assert.deepEqual(vis.map(a => a.id), ['vydany']);
+});
+
+test('stránka: záznam se vykreslí s odkazem na originál a bez neescapovaného HTML', () => {
+  const z = { id: 'x', osoba: 'o', kdy: '2026-12-01', kde: { nazev: 'Web', url: 'https://example.org/a' }, titulek: '<b>Titulek</b>', tema: 'Téma', linked_indicators: ['i1'], stav: 'tema' };
+  const html = renderZaznam(z, {
+    osobyById: new Map([['o', { jmeno: 'Jan Vzor', funkce: 'předseda', instituce: 'Svaz' }]]),
+    indicatorsById: new Map([['i1', { name: 'Ukazatel', value: 12.5, unit: '%', year: 2025 }]]),
+    articlesById: new Map(),
+    now: new Date(),
+  });
+  assert.match(html, /href="https:\/\/example\.org\/a"/);
+  assert.match(html, /&lt;b&gt;Titulek&lt;\/b&gt;/);
+  assert.match(html, /Jan Vzor · předseda, Svaz · 1\. 12\. 2026/);
+  assert.match(html, /Ukazatel · 12,5 % \(2025\)/);
+  assert.match(html, /Téma a data/);
+});

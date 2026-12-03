@@ -920,6 +920,7 @@ agreguje typované vazby napříč datasety:
 | články | `data/articles.json` (`linked_indicators`) |
 | kvantitativní tvrzení | `data/claims.json` |
 | závazky a výroky Barometru | `data/barometr.json` |
+| Hlasy ze zdravotnictví (osoby podle funkcí, registr zdrojů, záznamy textů) | `data/hlasy.json` — schéma a pravidla v `docs/metodika-barometr.md` § 8, validátor `ingest/validate-hlasy.js` |
 
 Konzumuje `barometr.html` a blok „Souvislosti" na detailu indikátoru.
 

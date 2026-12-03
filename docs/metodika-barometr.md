@@ -342,3 +342,82 @@ Doplňující invarianty plynoucí z metodiky (vynucuje validátor):
 - `stav_duvod` je povinný u všech stavů kromě `ceka_na_data`;
   `verdikt_zduvodneni` je povinné vždy (§ 3.6, § 4.4 bod 5).
 - Každá položka `historie[]` a `meta.changelog[]` nese datum a důvod (§ 6).
+
+---
+
+## 8. Hlasy ze zdravotnictví
+
+Třetí část Barometru (`data/hlasy.json`, sekce 3 na `barometr.html`). Ověřovna
+hodnotí výroky politiků; Hlasy sledují veřejné **texty** lidí, kteří
+zdravotnictví řídí, zastupují nebo komentují: komentáře, stanoviska, tiskové
+zprávy, blogy, rozhovory.
+
+### 8.1 Co záznam obsahuje
+
+| Pole | Obsah |
+|---|---|
+| `osoba` | odkaz do `osoby[]`: jméno, funkce, instituce a **veřejný doklad funkce** (`funkce_doklad {url, citace, overeno}`) |
+| `kdy`, `kde {nazev, url}` | datum a odkaz na původní text |
+| `titulek` | titulek původního textu |
+| `tema` | o čem text je, vlastními slovy redakce (1–2 věty) |
+| `citace` | nepovinná krátká doslovná citace, nejvýš 300 znaků |
+| `linked_indicators` | aspoň jeden indikátor z kontraktu, který se k tématu váže; hodnota se na stránce čte živě |
+| `linked_articles` | naše články k tématu; stránka ukáže jen vydané |
+| `stav` | `tema` nebo `overeno` |
+
+Záznam ve stavu **`tema`** říká jen: tenhle člověk o tomhle píše, tady je
+originál a tady jsou data, která k tomu měříme. Nehodnotí, jestli má autor pravdu.
+
+Záznam ve stavu **`overeno`** navíc nese `tvrzeni` (jedno ověřitelné faktické
+tvrzení z textu), `verdikt`, `verdikt_zduvodneni` a `zdroje`. Platí pro něj celá
+§ 4: stejný výčet verdiktů, tolerance, steel-man, data doby vzniku textu, žádné
+motivy. Názor, doporučení a prognóza se nehodnotí.
+
+### 8.2 Koho sledujeme
+
+Seznam `osoby[]` je sestavený **podle funkcí**, ne podle jmen: ministr, ředitelé
+pojišťoven a státních ústavů, prezidenti komor, předsedové odborných společností,
+odborů, asociací poskytovatelů a pacientských organizací, a komentátoři, kteří
+o zdravotnictví soustavně publikují. Funkce, u které se držitele nepodařilo
+ověřit na stránce instituce, má `jmeno: null` a záznam na ni odkázat nesmí.
+Bez veřejného dokladu funkce se jméno do datasetu nedostane (GOVERNANCE § 6 bod 1).
+
+### 8.3 Odkud bereme a odkud ne
+
+Registr `zdroje[]` rozlišuje dva režimy:
+
+- **`auto`** — veřejný kanál RSS/Atom, který strojové čtení dovoluje. Týdenní
+  workflow `hlasy.yml` (`ingest/fetchers/hlasy.js`) z něj čte jen titulek, odkaz,
+  datum a autora položek. Před každým čtením kontroluje `robots.txt`; text článků
+  nestahuje. Výstupem je seznam kandidátů v průběžné issue, nic se nepublikuje.
+- **`rucni`** — zdroj, který automat číst nesmí. Patří sem LinkedIn (podmínky
+  služby zakazují automatický přístup bez ohledu na to, zda se text kopíruje,
+  nebo parafrázuje), weby, jejichž `robots.txt` vyhrazuje obsah proti AI robotům
+  (`User-agent: AI`, `GPTBot`, `CCBot` apod.), a weby, které automatický požadavek
+  odmítají. Text z takového zdroje zařadí člověk: vloží odkaz a to, co se má ověřit.
+
+Výhradu v `robots.txt` čteme široce: stačí zákaz pro kteréhokoli z běžných AI
+robotů, i když nás výslovně nejmenuje. Je to konzervativní výklad; zúžit ho
+(nebo si od vydavatele vyžádat souhlas) může jen vydavatel portálu.
+
+### 8.4 Co se s cizím textem smí
+
+Odkaz, titulek, vlastní shrnutí tématu a krátká citace. Nepřebíráme odstavce,
+perexy ani celé texty. Záznam nikdy netvrdí o autorovi víc, než je v jeho textu.
+
+### 8.5 Kdo rozhoduje
+
+`data/hlasy.json` nese jména a hodnocení jmenovaných osob, proto je každá jeho
+změna **třída C** (`scripts/pr-gate.js`): záznam připraví rutina nebo redakce,
+schvaluje vydavatel. Právo na odpověď a opravy podle § 6 platí stejně.
+
+### 8.6 Invarianty (vynucuje `ingest/validate-hlasy.js`)
+
+- Osoba se jménem má `funkce_doklad` s https odkazem, citací a datem ověření.
+- Záznam odkazuje na osobu s ověřeným držitelem funkce a má https odkaz na originál;
+  jeden původní text = nejvýš jeden záznam.
+- Každý záznam má aspoň jeden existující indikátor.
+- `stav: tema` nenese tvrzení ani verdikt; `stav: overeno` nese tvrzení, verdikt
+  z výčtu § 4.2, zdůvodnění s konkrétními čísly a zdroje.
+- Zdroj v režimu `auto` je kanál RSS/Atom s `robots.dovoleno: true`; LinkedIn smí
+  být jen `rucni`.
