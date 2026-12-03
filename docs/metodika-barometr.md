@@ -421,3 +421,16 @@ schvaluje vydavatel. Právo na odpověď a opravy podle § 6 platí stejně.
   z výčtu § 4.2, zdůvodnění s konkrétními čísly a zdroje.
 - Zdroj v režimu `auto` je kanál RSS/Atom s `robots.dovoleno: true`; LinkedIn smí
   být jen `rucni`.
+
+### 8.7 Zdravotnictví dnes: přehled debat (`hlasy.html`)
+
+Stránka `hlasy.html` ukazuje titulky ze zdrojů v režimu `auto` za zvolené období (dnes a včera, týden, měsíc, dva měsíce, celý archiv). Data jsou v `data/hlasy-debaty.json`; workflow `hlasy.yml` je jednou denně doplní a otevře PR.
+
+1. **Co se ukládá.** Jen `kdy`, `titulek` (nejvýš 200 znaků), `url`, `zdroj`, `tema`, `vaha` a případně `osoby`. Jiné pole validátor odmítne. Text článků, perexy ani obrázky se nestahují a neukládají. Piktogramy témat jsou naše vlastní.
+2. **Archiv roste.** Nové položky se přidávají ke starým podle `url`, nic se nemaže až do stropu 6 000 položek. Z jednoho zdroje vstoupí za běh nejvýš 8 položek.
+3. **Téma** určuje první shoda klíčového slova v titulku (`TEMATA` ve sběrači); bez shody je téma `ostatni`.
+4. **Váha** je odhad dopadu na zdravotní politiku spočítaný jen z titulku a zdroje: +3, když titulek jmenuje osobu ze seznamu funkcí; +2 za každé slovo z okruhu zákon, novela, vyhláška, Sněmovna, vláda, ministr, rozpočet, úhrady, pojistné, reforma, dohodovací řízení, stávka (nejvýš +4); +2, když zdrojem je instituce, která rozhoduje nebo vyjednává; +1 za komentář. Rutinní úřední oznámení (výběrová řízení, volná místa, pozvánky, výroční zprávy) mají váhu 0. Bez jazykového modelu. Mezi „nejdůležitějšími“ jsou nejvýš dvě položky z jednoho zdroje.
+5. **Co váha není.** Neříká nic o pravdivosti ani kvalitě textu. Zařazení titulku není naše tvrzení o jeho obsahu ani o osobě, kterou jmenuje.
+6. **Podcasty** se berou stejně: z kanálu RSS jen název dílu, datum a odkaz. Zvuk se nestahuje ani nepřepisuje.
+7. **Třída změny.** Úprava `data/hlasy-debaty.json` je třída A (pravidlo `prehled-debat` v `scripts/pr-gate.js`), protože soubor nese jen titulky a odkazy a validátor nic jiného nepustí. Registr osob a zdrojů `data/hlasy.json` zůstává třída C.
+
