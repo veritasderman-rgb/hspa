@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "popis": "Slovník tagů pro Zdravotnictví dnes. Vzory jsou bez diakritiky a malými písmeny; platí od začátku slova, znak $ na konci znamená celé slovo, znak + spojuje části, které musí být v textu všechny. Pořadí = přednost.",
+  "popis": "Slovník tagů pro Zdravotnictví dnes. Vzory jsou bez diakritiky a malými písmeny; platí od začátku slova, znak $ na konci znamená celé slovo, znak + spojuje části, které musí být v textu všechny. Pořadí = přednost. Nepovinné pole indikatory = ručně vybrané indikátory pro spis tagu; bez něj se indikátory hledají podle vzorů v názvu.",
   "druhy": {
     "kauza": "Kauzy",
     "nemoc": "Nemoci a obory",
@@ -98,7 +98,8 @@
       "id": "platy-zdravotniku",
       "nazev": "Platy zdravotníků",
       "druh": "kauza",
-      "vzory": ["rust platu", "platu a mezd", "plat+zdravotni", "platy+sestr", "platy+lekar", "tarif"]
+      "vzory": ["rust platu", "platu a mezd", "plat+zdravotni", "platy+sestr", "platy+lekar", "tarif"],
+      "indikatory": ["odmenovani_lekaru_nasobek_mzdy", "odmenovani_sester_nasobek_mzdy", "plat_sestry_platova_sfera", "gender_pay_gap_zdravotnictvi"]
     },
     {
       "id": "spadovost-onkologie",
@@ -128,7 +129,8 @@
       "id": "antibiotika",
       "nazev": "Antibiotika a rezistence",
       "druh": "kauza",
-      "vzory": ["antibioti", "antimikrob", "rezistenc"]
+      "vzory": ["antibioti", "antimikrob", "rezistenc"],
+      "indikatory": ["podil_access_antibiotik", "rezistence_mrsa", "rezistence_ecoli_3gc", "rezistence_klebsiella_karbapenem", "rezistence_vre"]
     },
     {
       "id": "poplatky-a-nadstandard",
@@ -338,13 +340,15 @@
       "id": "financovani",
       "nazev": "Peníze a úhrady",
       "druh": "tema",
-      "vzory": ["miliard", "milion", "rozpoc", "deficit", "uhrad", "naklad", "pojistne$"]
+      "vzory": ["miliard", "milion", "rozpoc", "deficit", "uhrad", "naklad", "pojistne$"],
+      "indikatory": ["uhrada_zp_per_pojistenec", "platba_z_kapsy_pct", "podil_vydaje_luzkova_pece", "podil_vydaje_ambulantni_pece", "podil_vydaje_leky", "vydaje_prevence_pct"]
     },
     {
       "id": "personal",
       "nazev": "Lidé ve zdravotnictví",
       "druh": "tema",
-      "vzory": ["lekari", "lekaru", "lekarum", "lekarka", "sestra", "sestry", "sester", "sestram", "atestac", "medik", "chirurg", "zdravotnik"]
+      "vzory": ["lekari", "lekaru", "lekarum", "lekarka", "sestra", "sestry", "sester", "sestram", "atestac", "medik", "chirurg", "zdravotnik"],
+      "indikatory": ["lekari_per_1000", "sestry_per_1000", "podil_lekaru_55plus", "podil_sester_55plus", "absolventi_lekarstvi_per_100k", "absolventi_osetrovatelstvi_per_100k"]
     },
     {
       "id": "odbory",
@@ -356,7 +360,8 @@
       "id": "prakticti-lekari",
       "nazev": "Praktičtí lékaři",
       "druh": "tema",
-      "vzory": ["praktick", "praktik"]
+      "vzory": ["praktick", "praktik"],
+      "indikatory": ["podil_prakticti_lekari", "registrovani_na_uvazek_pld", "pldd_podil_65plus", "prohlidka_prakticky_lekar"]
     },
     {
       "id": "leky",
@@ -374,7 +379,8 @@
       "id": "pece-a-nemocnice",
       "nazev": "Nemocnice a péče",
       "druh": "tema",
-      "vzory": ["nemocnic", "klinik", "operac", "operov", "ambulanc", "ordinac", "lecb", "pacient", "homolce"]
+      "vzory": ["nemocnic", "klinik", "operac", "operov", "ambulanc", "ordinac", "lecb", "pacient", "homolce"],
+      "indikatory": ["postele_akutni_per_1000", "obloznost_interna_standard_pct", "infekce_nosokomialni", "bezpecnost_padu_nemocnice", "mortalita_inhosp_ami", "podfinancovani_oblastni_interna_cm"]
     },
     {
       "id": "pohotovost-a-zachranka",
@@ -398,19 +404,22 @@
       "id": "kvalita-pece",
       "nazev": "Kvalita péče",
       "druh": "tema",
-      "vzory": ["kvalit", "sepse", "umrtnost", "bezpecnost pacient"]
+      "vzory": ["kvalit", "sepse", "umrtnost", "bezpecnost pacient"],
+      "indikatory": ["mortalita_inhosp_ami", "mortalita_inhosp_cmp", "infekce_nosokomialni", "bezpecnost_padu_nemocnice", "dekubity_hospitalizace", "operace_zlomenina_kycle_48h"]
     },
     {
       "id": "dostupnost-pece",
       "nazev": "Dostupnost péče",
       "druh": "tema",
-      "vzory": ["dostupnost", "cekac", "kapacit", "smluvni sit", "prijimani novych pacient"]
+      "vzory": ["dostupnost", "cekac", "kapacit", "smluvni sit", "prijimani novych pacient"],
+      "indikatory": ["cekaci_doba_kycel", "cekaci_doby_specialist", "spokojenost_pece", "cekaci_doba_toks_kolonoskopie", "lpod_share_critical"]
     },
     {
       "id": "verejne-zdravi",
       "nazev": "Veřejné zdraví",
       "druh": "tema",
-      "vzory": ["hygien", "epidemi", "verejne zdravi", "verejneho zdravi", "surveillance", "public health", "mrazy"]
+      "vzory": ["hygien", "epidemi", "verejne zdravi", "verejneho zdravi", "surveillance", "public health", "mrazy"],
+      "indikatory": ["nadeje_doziti_total", "pyll_potencialne_ztracene_roky", "vydaje_prevence_pct"]
     },
     {
       "id": "nebezpecne-vyrobky",
@@ -458,19 +467,22 @@
       "id": "evropa-a-svet",
       "nazev": "Evropa a svět",
       "druh": "tema",
-      "vzory": ["evrop", "eu$", "who$", "europe", "european", "britani", "lucembur", "mezinarodni", "svetov"]
+      "vzory": ["evrop", "eu$", "who$", "europe", "european", "britani", "lucembur", "mezinarodni", "svetov"],
+      "indikatory": []
     },
     {
       "id": "pojistovny",
       "nazev": "Zdravotní pojišťovny",
       "druh": "tema",
-      "vzory": ["pojistov", "klient", "pojistenc"]
+      "vzory": ["pojistov", "klient", "pojistenc"],
+      "indikatory": ["uhrada_zp_per_pojistenec", "podil_vydaje_luzkova_pece", "podil_vydaje_ambulantni_pece", "podil_vydaje_leky", "registrovani_na_uvazek_pld"]
     },
     {
       "id": "socialni-system",
       "nazev": "Sociální systém",
       "druh": "tema",
-      "vzory": ["socialni", "davk", "prispevku na", "vychovne"]
+      "vzory": ["socialni", "davk", "prispevku na", "vychovne"],
+      "indikatory": ["prispevek_na_peci_prijemci", "pecovatelska_sluzba_klienti_per_1000_65plus"]
     },
     {
       "id": "ruzne",

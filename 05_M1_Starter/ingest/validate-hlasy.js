@@ -182,7 +182,7 @@ export function validateDebaty(deb, hlasy, slovnikData = null) {
 export const VALID_DRUH_TAGU = ['kauza', 'nemoc', 'tema', 'instituce', 'forma', 'rutina'];
 
 /** Validace data/hlasy-tagy.json: jedinečná id, známý druh, vzory bez diakritiky a záložní tag pro každé téma. */
-export function validateTagy(sl) {
+export function validateTagy(sl, indikatory = null) {
   const errors = [];
   if (!Array.isArray(sl?.tagy) || !sl.tagy.length) return ['tagy: chybí pole tagy'];
   const ids = new Set();
@@ -193,6 +193,10 @@ export function validateTagy(sl) {
     ids.add(t?.id);
     if (!str(t?.nazev)) errors.push(`${tag}: chybí nazev`);
     if (!VALID_DRUH_TAGU.includes(t?.druh)) errors.push(`${tag}: druh '${t?.druh}' není v seznamu`);
+    if (t?.indikatory != null) {
+      if (!Array.isArray(t.indikatory)) errors.push(`${tag}: indikatory musí být pole id indikátorů`);
+      else if (indikatory) for (const id of t.indikatory) if (!indikatory.has(id)) errors.push(`${tag}: indikátor '${id}' není v data/indicators.json`);
+    }
     if (!Array.isArray(t?.vzory)) errors.push(`${tag}: vzory musí být pole`);
     else for (const v of t.vzory) {
       if (!str(v) || v !== bezDiakritiky(v) || v.trim().replace(/\$$/, '').length < 2) errors.push(`${tag}: vzor '${v}' musí být malými písmeny bez diakritiky a mít aspoň dva znaky`);
@@ -200,6 +204,36 @@ export function validateTagy(sl) {
   }
   for (const d of VALID_DRUH_TAGU) if (!str(sl.druhy?.[d])) errors.push(`tagy: druh '${d}' nemá popisek`);
   for (const t of VALID_TEMA) if (!ids.has(sl.zalozni?.[t])) errors.push(`tagy: téma '${t}' nemá záložní tag ze slovníku`);
+  return errors;
+}
+
+// ── Hlasování členů výboru k bodům pléna (data/hlasy-hlasovani.json) ───────
+export const VALID_VOLBA = ['ano', 'ne', 'zdrzel', 'nehlasoval', 'neprihlasen', 'omluven', 'pred-slibem'];
+const POLE_HLASOVANI = new Set(['id', 'schuze', 'cislo', 'bod', 'datum', 'nazev', 'vysledek', 'pro', 'proti', 'zdrzel', 'nehlasoval', 'url', 'hlasy']);
+
+/** Jen fakta z otevřených dat: žádné hodnocení, hlasující musí být poslanec ze seznamu, odkaz vede na hlasování na psp.cz. */
+export function validateHlasovani(data, hlasy) {
+  const errors = [];
+  const osoby = new Map((hlasy?.osoby ?? []).map(o => [o.id, o]));
+  if (!str(data?.generated_at)) errors.push('hlasovani: chybí generated_at');
+  if (!Array.isArray(data?.hlasovani)) return [...errors, 'hlasovani: chybí pole hlasovani'];
+  const seen = new Set();
+  data.hlasovani.forEach((h, i) => {
+    const tag = `hlasovani[${i}]`;
+    for (const k of Object.keys(h ?? {})) if (!POLE_HLASOVANI.has(k)) errors.push(`${tag}: nepovolené pole '${k}'`);
+    if (!Number.isInteger(h?.id) || seen.has(h.id)) errors.push(`${tag}: id chybí nebo je duplicitní`);
+    seen.add(h?.id);
+    for (const k of ['schuze', 'cislo', 'bod']) if (!Number.isInteger(h?.[k]) || h[k] < 1) errors.push(`${tag}: ${k} musí být kladné celé číslo`);
+    for (const k of ['pro', 'proti', 'zdrzel', 'nehlasoval']) if (!Number.isInteger(h?.[k]) || h[k] < 0) errors.push(`${tag}: ${k} musí být nezáporné celé číslo`);
+    if (!DATE_RE.test(h?.datum ?? '')) errors.push(`${tag}: datum není YYYY-MM-DD`);
+    if (!str(h?.nazev)) errors.push(`${tag}: chybí nazev`);
+    if (!['prijato', 'zamitnuto'].includes(h?.vysledek)) errors.push(`${tag}: vysledek musí být prijato nebo zamitnuto`);
+    if (h?.url !== `https://www.psp.cz/sqw/hlasy.sqw?g=${h?.id}`) errors.push(`${tag}: url musí vést na toto hlasování na psp.cz`);
+    for (const [o, v] of Object.entries(h?.hlasy ?? {})) {
+      if (!osoby.get(o)?.psp_url) errors.push(`${tag}: osoba '${o}' není poslanec ze seznamu`);
+      if (!VALID_VOLBA.includes(v)) errors.push(`${tag}: volba '${v}' není v seznamu`);
+    }
+  });
   return errors;
 }
 
@@ -288,11 +322,13 @@ function main() {
   const deb = fs.existsSync(debPath) ? read('hlasy-debaty.json') : null;
   const tagyPath = path.join(ROOT, 'data', 'hlasy-tagy.json');
   const slovnik = fs.existsSync(tagyPath) ? read('hlasy-tagy.json') : null;
-  if (slovnik) errors.push(...validateTagy(slovnik));
+  if (slovnik) errors.push(...validateTagy(slovnik, indicatorIds));
   if (deb) errors.push(...validateDebaty(deb, data, slovnik));
   const proPath = path.join(ROOT, 'data', 'hlasy-projevy.json');
   const pro = fs.existsSync(proPath) ? read('hlasy-projevy.json') : null;
   if (pro) errors.push(...validateProjevy(pro, data));
+  const hlPath = path.join(ROOT, 'data', 'hlasy-hlasovani.json');
+  if (fs.existsSync(hlPath)) errors.push(...validateHlasovani(read('hlasy-hlasovani.json'), data));
   const zazPath = path.join(ROOT, 'data', 'vybor-zaznamy.json');
   if (fs.existsSync(zazPath)) errors.push(...validateZaznamy(read('vybor-zaznamy.json')));
   const prepDir = path.join(ROOT, 'data', 'vybor-prepisy');

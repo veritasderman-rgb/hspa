@@ -739,3 +739,138 @@ test('stránka tagu: existuje, je v mapě webu a v navigaci', () => {
   assert.match(fs.readFileSync(path.join(ROOT, 'scripts', 'generate-sitemap.js'), 'utf8'), /hlasy-tema\.html/);
   assert.match(fs.readFileSync(path.join(ROOT, 'src', 'page-shared.js'), 'utf8'), /'hlasy-snemovna\.html', 'hlasy-tema\.html'/);
 });
+
+test('spis tagu: ručně vybrané indikátory mají přednost, jinak se hledá podle vzorů; články jen vydané', async () => {
+  const { nastavSlovnik, spisTagu, renderSpis } = await import('../src/hlasy.js');
+  const sl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy-tagy.json'), 'utf8'));
+  nastavSlovnik(sl);
+  const indikatory = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'indicators.json'), 'utf8')).indicators;
+  const platy = sl.tagy.find(t => t.id === 'platy-zdravotniku');
+  assert.ok(Array.isArray(platy.indikatory) && platy.indikatory.length);
+  const s1 = spisTagu(platy, { indikatory });
+  assert.deepEqual(s1.indikatory.map(i => i.id), platy.indikatory);
+  assert.ok(!s1.indikatory.some(i => i.id === 'platba_z_kapsy_pct'), 'platby pacientů nejsou platy zdravotníků');
+  const diab = sl.tagy.find(t => t.id === 'diabetes');
+  const now = new Date('2026-12-03T12:00:00Z');
+  const s2 = spisTagu(diab, {
+    indikatory,
+    clanky: [{ slug: 'clanek-a.html', title: 'Diabetes v datech', date: '2026-11-01', published: true }, { slug: 'clanek-b.html', title: 'Diabetes zítra', date: '2027-01-01', published: true }, { slug: 'clanek-c.html', title: 'Diabetes draft', date: '2026-10-01', published: false }],
+    legislativa: [{ title_short: 'Novela o léčbě diabetu', submitter: 'MZ', veklep_status: 'v připomínkách' }, { title_short: 'Novela o odpadech' }],
+    now,
+  });
+  assert.ok(s2.indikatory.length >= 1 && s2.indikatory.length <= 6);
+  assert.deepEqual(s2.clanky.map(a => a.slug), ['clanek-a.html']);
+  assert.equal(s2.legislativa.length, 1);
+  const html = renderSpis(s2);
+  assert.match(html, /Co k tomu měříme/);
+  assert.match(html, /Vybráno strojově/);
+  assert.equal(renderSpis({ indikatory: [], legislativa: [], body: [], clanky: [] }), '');
+});
+
+test('matice kdo o čem mluví: jen členové výboru, nula zůstává v řádku a text ji nevykládá jako nezájem', async () => {
+  const { nastavSlovnik, maticeTemat, renderMatice } = await import('../src/hlasy.js');
+  nastavSlovnik(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy-tagy.json'), 'utf8')));
+  const osoby = [
+    { id: 'a', jmeno: 'Anna A', funkce: 'členka Výboru pro zdravotnictví', psp_url: 'https://www.psp.cz/sqw/detail.sqw?id=1' },
+    { id: 'b', jmeno: 'Boris B', funkce: 'člen Výboru pro zdravotnictví', psp_url: 'https://www.psp.cz/sqw/detail.sqw?id=2' },
+    { id: 'm', jmeno: 'Ministr M', funkce: 'ministr zdravotnictví ČR' },
+  ];
+  const m = maticeTemat(
+    [{ id: 'p1', osoba: 'a', datum: '2026-12-01', schuze: 1, bod: 'Novela o léčbě diabetu', uryvek: 'diabetes' }],
+    [{ kdy: '2026-12-01', osoby: ['a', 'm'], tagy: ['diabetes', 'vyberova-rizeni'] }], osoby);
+  assert.deepEqual(m.radky.map(r => r.osoba.id), ['a', 'b']);
+  assert.ok(m.sloupce.includes('diabetes') && !m.sloupce.includes('vyberova-rizeni'));
+  assert.equal(m.radky[0].hodnoty[m.sloupce.indexOf('diabetes')], 2);
+  assert.equal(m.radky[1].soucet, 0);
+  const html = renderMatice(m);
+  assert.match(html, /<caption/);
+  assert.match(html, /prázdné pole neznamená/);
+});
+
+test('RSS kanál tagu: platné XML, jen položky s tagem do dneška, neznámý tag 404', async () => {
+  const { feedPolozky, rss, xml } = await import('../src/hlasy-feed.js');
+  assert.equal(xml('a<b>&"\''), 'a&lt;b&gt;&amp;&quot;&apos;');
+  const polozky = feedPolozky({ tag: 'diabetes' }, {
+    titulky: [
+      { kdy: '2026-12-02', titulek: 'A & B', url: 'https://x.cz/a', zdroj: 'z', tagy: ['diabetes'] },
+      { kdy: '2026-12-09', titulek: 'Budoucí', url: 'https://x.cz/b', zdroj: 'z', tagy: ['diabetes'] },
+      { kdy: '2026-12-01', titulek: 'Jiný', url: 'https://x.cz/c', zdroj: 'z', tagy: ['leky'] },
+    ],
+    projevy: [{ id: 'p', osoba: 'o', datum: '2026-12-03', bod: 'Bod', uryvek: 'Citace', url: 'https://www.psp.cz/eknih/x#r1' }],
+    osobyById: new Map([['o', { jmeno: 'Jan Novák' }]]), zdrojeById: new Map([['z', { nazev: 'Zdroj' }]]),
+    tagyProjevu: () => ['diabetes'], today: '2026-12-03',
+  });
+  assert.deepEqual(polozky.map(p => p.url), ['https://www.psp.cz/eknih/x#r1', 'https://x.cz/a']);
+  const out = rss({ nazev: 'Diabetes', popis: 'p', stranka: 'https://skorezdravotnictvi.cz/hlasy-tema?tag=diabetes', self: 'https://skorezdravotnictvi.cz/api/hlasy-feed?tag=diabetes', polozky, generovano: '2026-12-03T10:00:00Z' });
+  assert.match(out, /^<\?xml version="1\.0"/);
+  assert.match(out, /<title>A &amp; B<\/title>/);
+  assert.match(out, /Jan Novák ve Sněmovně/);
+  assert.equal((out.match(/<item>/g) ?? []).length, 2);
+  const { default: handler } = await import('../api/hlasy-feed.js');
+  const res = () => ({ h: {}, setHeader(k, v) { this.h[k] = v; }, status(c) { this.c = c; return this; }, send(b) { this.b = b; return this; } });
+  const ok = res(); handler({ method: 'GET', query: { tag: 'skolni-stravovani' } }, ok);
+  assert.equal(ok.c, 200);
+  assert.match(ok.h['Content-Type'], /rss\+xml/);
+  const ne = res(); handler({ method: 'GET', query: { tag: 'neexistuje' } }, ne);
+  assert.equal(ne.c, 404);
+  const post = res(); handler({ method: 'POST', query: {} }, post);
+  assert.equal(post.c, 405);
+  assert.match(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'), /api\/hlasy-feed\.js/);
+});
+
+test('hlasování: data se ověřují sama o sebe (součty, jména, název bodu) a zmatečná hlasování vypadnou', async () => {
+  const { mapaPoslancu, hlasovaniKBodum, nazevSediNaBod, cisloBodu, idOsobyZUrl } = await import('../ingest/lib/psp-hlasovani.js');
+  assert.equal(cisloBodu('7. Vládní návrh zákona'), 7);
+  assert.equal(cisloBodu('Zahájení schůze'), null);
+  assert.equal(idOsobyZUrl('https://www.psp.cz/sqw/detail.sqw?id=6447'), '6447');
+  assert.ok(nazevSediNaBod('Vl. n. z. o regulaci reklamy - 2. čtení', '7. Vládní návrh zákona, kterým se mění zákon o regulaci reklamy'));
+  assert.ok(!nazevSediNaBod('Návrh zákona o myslivosti', '7. Vládní návrh zákona, kterým se mění zákon o regulaci reklamy'), 'obecná slova bod neurčí');
+  const osoby = [{ id: 'a', jmeno: 'Anna Nováková', psp_url: 'https://www.psp.cz/sqw/detail.sqw?id=11' }, { id: 'b', jmeno: 'Boris Malý', psp_url: 'https://www.psp.cz/sqw/detail.sqw?id=12' }];
+  const poslanec = [['501', '11', '', '', '174'], ['502', '12', '', '', '174'], ['401', '11', '', '', '173']];
+  const osobyRows = [['11', '', 'Nováková', 'Anna'], ['12', '', 'Malý', 'Boris']];
+  const { mapa, chyby } = mapaPoslancu(osoby, poslanec, osobyRows, 174);
+  assert.deepEqual(chyby, []);
+  assert.deepEqual([...mapa], [['501', 'a'], ['502', 'b']]);
+  assert.match(mapaPoslancu(osoby, poslanec, [['11', '', 'Jiná', 'Anna'], ['12', '', 'Malý', 'Boris']], 174).chyby.join(), /nesedí/);
+  const radek = (id, bod, pro, proti, vysl, nazev) => [String(id), '174', '38', String(id - 80000), String(bod), '03.12.2026', '10:00', String(pro), String(proti), '0', '0', '3', '2', 'N', vysl, nazev, ''];
+  const hlasovaniRows = [
+    radek(80001, 7, 2, 1, 'A', 'Vl. n. z. o regulaci reklamy - závěrečné hlasování'),
+    radek(80002, 7, 1, 2, 'R', 'Vl. n. z. o regulaci reklamy - pozměňovací návrh'),
+    radek(80003, 7, 3, 0, 'A', 'Vl. n. z. o regulaci reklamy - zpochybněné'),
+    radek(80004, 7, 3, 0, 'A', 'Návrh zákona o myslivosti'),
+    radek(80005, 9, 3, 0, 'A', 'Vl. n. z. o regulaci reklamy - jiný bod'),
+  ];
+  const jmenovite = [
+    ['501', '80001', 'A'], ['502', '80001', 'B'], ['900', '80001', 'A'],
+    ['501', '80002', 'N'], ['502', '80002', 'M'], ['900', '80002', 'A'], ['901', '80002', 'B'],
+    ['501', '80003', 'A'], ['501', '80004', 'A'], ['501', '80005', 'A'],
+  ];
+  const body = [{ schuze: 38, cislo: 7, bod: '7. Vládní návrh zákona, kterým se mění zákon o regulaci reklamy' }];
+  const r = hlasovaniKBodum({ body, hlasovaniRows, jmenoviteRows: jmenovite, mapa, organObdobi: 174, zmatecna: new Set(['80003']) });
+  assert.deepEqual(r.chyby, []);
+  assert.deepEqual(r.hlasovani.map(h => h.id), [80001, 80002]);
+  assert.deepEqual(r.hlasovani[0].hlasy, { a: 'ano', b: 'ne' });
+  assert.deepEqual(r.hlasovani[1].hlasy, { a: 'ne', b: 'omluven' });
+  assert.equal(r.hlasovani[0].datum, '2026-12-03');
+  assert.equal(r.vynechano.length, 2);
+  // Posunutý sloupec nebo chybějící řádek → součet nesedí → chyba, ne tichý nesmysl.
+  const spatne = hlasovaniKBodum({ body, hlasovaniRows, jmenoviteRows: jmenovite.slice(1), mapa, organObdobi: 174, zmatecna: new Set(['80003']) });
+  assert.match(spatne.chyby.join(), /jmenovitě 1 pro a 1 proti, souhrn říká 2 a 1/);
+  const { validateHlasovani } = await import('../ingest/validate-hlasy.js');
+  const hlasy = { osoby };
+  assert.deepEqual(validateHlasovani({ generated_at: 'x', hlasovani: r.hlasovani }, hlasy), []);
+  assert.match(validateHlasovani({ generated_at: 'x', hlasovani: [{ ...r.hlasovani[0], verdikt: 'rozpor', hlasy: { x: 'ano', a: 'mozna' } }] }, hlasy).join(), /nepovolené pole 'verdikt'.*není poslanec.*volba 'mozna'/s);
+  assert.deepEqual(validateHlasovani(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy-hlasovani.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy.json'), 'utf8'))), []);
+  const { hlasovaniBodu, renderHlasovaniBodu } = await import('../src/hlasy.js');
+  const seznam = hlasovaniBodu(r.hlasovani, { schuze: 38, bod: body[0].bod });
+  assert.equal(seznam.length, 2);
+  const html = renderHlasovaniBodu(seznam, new Map(osoby.map(o => [o.id, o])));
+  assert.match(html, /nehodnotíme/);
+  assert.match(html, /hlasy\.sqw\?g=80001/);
+  assert.match(html, /Omluveni/);
+  assert.ok(html.indexOf('80002') < html.indexOf('80001'), 'nejnovější hlasování je nahoře');
+  assert.equal(renderHlasovaniBodu([], new Map()), '');
+  const { rozdelArchiv } = await import('../ingest/fetchers/psp-hlasovani.js');
+  assert.deepEqual(rozdelArchiv(new Map([['hl2025s.unl', 1], ['hl2025h1.unl', 1], ['hl2025h2.unl', 1], ['hl2025z.unl', 1], ['hl2025v.unl', 1]])), { souhrn: 'hl2025s.unl', jmenovite: ['hl2025h1.unl', 'hl2025h2.unl'], zpochybneni: 'hl2025z.unl' });
+  assert.throws(() => rozdelArchiv(new Map([['jine.unl', 1]])), /jinou stavbu/);
+});

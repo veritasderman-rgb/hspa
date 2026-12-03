@@ -418,8 +418,41 @@ export function renderRejstrikBodu(skupiny) {
     + (ost.length ? `<h3 class="nv-mezititulek">Ostatní body, kde členové výboru vystoupili</h3><ul class="nv-body">${ost.map(renderBodOdkaz).join('')}</ul>` : '');
 }
 
+const VOLBA_LABELS = { ano: 'Pro', ne: 'Proti', zdrzel: 'Zdrželi se', nehlasoval: 'Nehlasovali', omluven: 'Omluveni', neprihlasen: 'Nepřihlášeni', 'pred-slibem': 'Před složením slibu' };
+export const HLASOVANI_UKAZAT = 3;
+
+/** Hlasování pléna k jednomu bodu (schůze + číslo bodu), v pořadí, jak proběhla. */
+export function hlasovaniBodu(hlasovani, g) {
+  const cislo = Number(String(g?.bod ?? '').match(/^(\d+)\./)?.[1]);
+  if (!cislo) return [];
+  return (hlasovani ?? []).filter(h => h.schuze === g.schuze && h.bod === cislo).sort((a, b) => a.cislo - b.cislo);
+}
+
+function renderHlasovani(h, osobyById) {
+  const skupiny = Object.keys(VOLBA_LABELS).map(v => ({ v, lide: Object.entries(h.hlasy ?? {}).filter(([, x]) => x === v).map(([id]) => osobyById.get(id)).filter(o => o?.jmeno).sort((a, b) => a.jmeno.localeCompare(b.jmeno, 'cs')) })).filter(s => s.lide.length);
+  return `<li class="nv-hlasovani">
+      <p class="nv-hlasovani-nazev"><a href="${escapeHtml(h.url)}" target="_blank" rel="noopener">${escapeHtml(h.nazev)}${ikona('ven')}<span class="sr-only"> (otevře se v nové záložce)</span></a></p>
+      <p class="nv-meta">${escapeHtml(fmtDate(h.datum))} · hlasování č. ${h.cislo} · <strong>${h.vysledek === 'prijato' ? 'návrh přijat' : 'návrh zamítnut'}</strong> · celá Sněmovna: ${h.pro} pro, ${h.proti} proti</p>
+      <dl class="nv-hlasovani-volby">${skupiny.map(s => `<div data-volba="${s.v}"><dt>${VOLBA_LABELS[s.v]} <span class="nv-pocet">${s.lide.length}</span></dt><dd>${s.lide.map(o => `<a href="${escapeHtml(osobaUrl(o.id))}">${escapeHtml(o.jmeno)}</a>${o.klub ? ` <span class="nv-meta">${escapeHtml(o.klub)}</span>` : ''}`).join(', ')}</dd></div>`).join('')}</dl>
+    </li>`;
+}
+
+/** Sekce „Jak k bodu hlasovali členové výboru“. Poslední hlasování napřed viditelná, starší pod rozbalením. */
+export function renderHlasovaniBodu(seznam, osobyById) {
+  if (!seznam.length) return '';
+  const odKonce = [...seznam].reverse();
+  const hned = odKonce.slice(0, HLASOVANI_UKAZAT);
+  const dalsi = odKonce.slice(HLASOVANI_UKAZAT);
+  return `<section class="nv-hlasovani-sekce" aria-labelledby="nvHlasH">
+      <h3 class="nv-mezititulek" id="nvHlasH">Jak k bodu hlasovali členové výboru</h3>
+      <p class="nv-perex">Hlasování pléna k tomuto bodu z otevřených dat Sněmovny, nejnovější nahoře. Ukazujeme vystoupení a hlasování vedle sebe; jestli si odpovídají, nehodnotíme. K jednomu bodu se hlasuje víckrát (procedurální návrhy, pozměňovací návrhy, zákon jako celek), o čem se hlasovalo, říká název.</p>
+      <ul class="nv-hlasovani-seznam">${hned.map(h => renderHlasovani(h, osobyById)).join('')}</ul>
+      ${dalsi.length ? `<details class="nv-vybor"><summary>Dalších ${dalsi.length} ${plural(dalsi.length, 'hlasování', 'hlasování', 'hlasování')} k bodu</summary><ul class="nv-hlasovani-seznam">${dalsi.map(h => renderHlasovani(h, osobyById)).join('')}</ul></details>` : ''}
+    </section>`;
+}
+
 /** Podstránka jednoho bodu: všechna vystoupení v pořadí, jak zazněla. */
-export function renderBodStranka(g, osobyById) {
+export function renderBodStranka(g, osobyById, hlasovani = []) {
   const n = g.projevy.length;
   const tisk = g.tisk ? ` · <a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;T=${Number(g.tisk)}" target="_blank" rel="noopener">sněmovní tisk ${Number(g.tisk)}${ikona('ven')}</a>` : '';
   const poradi = [...g.projevy].sort((a, b) => a.datum.localeCompare(b.datum) || a.id.localeCompare(b.id, 'cs', { numeric: true }));
@@ -428,7 +461,8 @@ export function renderBodStranka(g, osobyById) {
     <p class="nv-meta">${n} ${plural(n, 'vystoupení', 'vystoupení', 'vystoupení')} členů výboru · ${g.slov.toLocaleString('cs-CZ')} slov · ${poradi[0].datum === g.posledni ? escapeHtml(fmtDate(g.posledni)) : `od ${escapeHtml(fmtDate(poradi[0].datum))} do ${escapeHtml(fmtDate(g.posledni))}`}${tisk}</p>
     ${renderRecnici(g.projevy, osobyById, 'Kdo z výboru k bodu mluvil nejvíc')}
     <h3 class="nv-mezititulek">Vystoupení v pořadí, jak zazněla</h3>
-    <ul class="nv-tvare nv-tvare-projevy">${poradi.map(p => renderProjev(p, osobyById)).join('')}</ul>`;
+    <ul class="nv-tvare nv-tvare-projevy">${poradi.map(p => renderProjev(p, osobyById)).join('')}</ul>
+    ${renderHlasovaniBodu(hlasovaniBodu(hlasovani, g), osobyById)}`;
 }
 
 export function renderSkupinaProjevu(g, osobyById) {
@@ -649,7 +683,7 @@ async function initSnemovna(hlasy) {
 }
 
 async function initBod(el) {
-  const [hlasy, pRes, data, tRes] = await Promise.all([nacti('data/hlasy.json'), nacti('data/hlasy-portrety.json'), nacti('data/hlasy-projevy.json'), nacti('data/hlasy-tagy.json')]);
+  const [hlasy, pRes, data, tRes, hl] = await Promise.all([nacti('data/hlasy.json'), nacti('data/hlasy-portrety.json'), nacti('data/hlasy-projevy.json'), nacti('data/hlasy-tagy.json'), nacti('data/hlasy-hlasovani.json')]);
   nastavPortrety(pRes?.portrety);
   if (tRes) nastavSlovnik(tRes);
   document.body.insertAdjacentHTML('afterbegin', kresbyDefs());
@@ -662,7 +696,7 @@ async function initBod(el) {
   if (!data) { el.innerHTML = '<p class="nv-meta">Vystoupení se nepodařilo načíst.</p>'; return; }
   if (g) {
     document.title = `${kratkyBod(g.bod ?? 'Bod pořadu', 70)} · Ze Sněmovny · HSPA Monitor`;
-    el.innerHTML = renderBodStranka(g, osobyById) + `<p class="nv-dalsi"><a class="hl-tab" href="hlasy-snemovna.html">Všechny body</a></p>`;
+    el.innerHTML = renderBodStranka(g, osobyById, hl?.hlasovani ?? []) + `<p class="nv-dalsi"><a class="hl-tab" href="hlasy-snemovna.html">Všechny body</a></p>`;
     return;
   }
   const n = (data.projevy ?? []).length;
@@ -789,9 +823,93 @@ export function renderRejstrikTagu(pocty) {
   }).join('');
 }
 
+const SPIS_N = 6;
+const maTag = (text, id) => tagyTextu(text, slovnik, { bez: ['rutina', 'forma'], max: 99 }).includes(id);
+
+/**
+ * Spis tagu: co k němu máme mimo titulky. Indikátory (ručně vybrané v poli „indikatory“ slovníku,
+ * jinak podle vzorů v názvu), materiály v legislativě, body pořadu Sněmovny a naše vydané články.
+ */
+export function spisTagu(tag, { indikatory = [], clanky = [], legislativa = [], projevy = [], now = new Date() } = {}) {
+  const byId = new Map(indikatory.map(i => [i.id, i]));
+  const inds = Array.isArray(tag.indikatory)
+    ? tag.indikatory.map(id => byId.get(id)).filter(Boolean)
+    : indikatory.filter(i => maTag(i.name + ' ' + (i.subdomain ?? ''), tag.id));
+  return {
+    indikatory: inds.slice(0, SPIS_N),
+    legislativa: legislativa.filter(l => maTag(l.title_short ?? l.title ?? '', tag.id)).slice(0, SPIS_N),
+    body: skupinyProjevu(projevy.filter(p => tagyProjevu(p).includes(tag.id))).slice(0, SPIS_N),
+    clanky: clanky.filter(a => a.slug && isArticleVisible(a, now) && maTag(a.title ?? '', tag.id))
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(a.slug).localeCompare(String(b.slug))).slice(0, SPIS_N),
+  };
+}
+
+export function renderSpis(spis) {
+  const hodnota = i => (typeof i.value === 'number' ? i.value.toLocaleString('cs-CZ', { maximumFractionDigits: 2 }) + (i.unit ? ' ' + i.unit : '') : '–');
+  const casti = [
+    spis.indikatory.length ? '<div class="nv-spis-cast"><span class="nv-k">' + ikona('graf') + 'Co k tomu měříme</span><ul class="nv-spis-ind">' + spis.indikatory.map(i =>
+      '<li><a href="indikator-' + encodeURIComponent(i.id) + '.html" target="_blank" rel="noopener"><b>' + escapeHtml(hodnota(i)) + '</b><span>' + escapeHtml(i.name) + (i.year ? ' (' + i.year + ')' : '') + '</span></a>' + krivka(i.trend, 110, 26) + '</li>').join('') + '</ul></div>' : '',
+    spis.legislativa.length ? '<div class="nv-spis-cast"><span class="nv-k">' + ikona('vahy') + 'V legislativě</span><ul class="nv-spis-seznam">' + spis.legislativa.map(l =>
+      '<li><a href="legislativa.html" target="_blank" rel="noopener">' + escapeHtml(l.title_short ?? l.title) + '</a><span class="nv-meta">' + escapeHtml([l.submitter, l.veklep_status].filter(Boolean).join(' · ')) + '</span></li>').join('') + '</ul></div>' : '',
+    spis.body.length ? '<div class="nv-spis-cast"><span class="nv-k">' + ikona('snemovna') + 'Ve Sněmovně</span><ul class="nv-spis-seznam">' + spis.body.map(g =>
+      '<li><a href="' + escapeHtml(bodUrl(g.klic)) + '">' + escapeHtml(g.bod ? kratkyBod(g.bod, 110) : 'Bod pořadu se nepodařilo určit') + '</a><span class="nv-meta">' + g.schuze + '. schůze · ' + g.projevy.length + ' vystoupení členů výboru · naposledy ' + escapeHtml(fmtDate(g.posledni)) + '</span></li>').join('') + '</ul></div>' : '',
+    spis.clanky.length ? '<div class="nv-spis-cast"><span class="nv-k">' + ikona('noviny') + 'Naše články</span><ul class="nv-spis-seznam">' + spis.clanky.map(a =>
+      '<li><a href="' + escapeHtml(a.slug) + '" target="_blank" rel="noopener">' + escapeHtml(a.title) + '</a><span class="nv-meta">' + escapeHtml(fmtDate(a.date)) + '</span></li>').join('') + '</ul></div>' : '',
+  ].filter(Boolean);
+  if (!casti.length) return '';
+  return '<section class="nv-spis" aria-labelledby="nvSpisH"><h3 class="nv-mezititulek" id="nvSpisH">Spis: co k tomu máme mimo titulky</h3><div class="nv-spis-mriz">' + casti.join('') + '</div><p class="nv-meta">Vybráno strojově podle názvu, ne podle obsahu. Zařazení neznamená, že indikátor nebo článek dává někomu za pravdu.</p></section>';
+}
+
+const MATICE_BEZ = new Set(['ruzne', 'legislativa', 'vlada-a-parlament']);
+export const jeClenVyboru = o => Boolean(o?.psp_url) && /Výboru pro zdravotnictví/.test(o?.funkce ?? '');
+
+/**
+ * Kdo o čem mluví: členové výboru × nejčastější tagy. Buňka = vystoupení na plénu + titulky, které člena jmenují.
+ * Nula znamená jen to, že v našich datech nic není.
+ */
+export function maticeTemat(projevy, titulky, osoby, n = 8) {
+  const clenove = (osoby ?? []).filter(jeClenVyboru);
+  const ids = new Set(clenove.map(o => o.id));
+  const bunky = new Map();
+  const celkem = new Map();
+  const pridej = (osoba, tagy) => {
+    if (!ids.has(osoba)) return;
+    for (const t of new Set(tagy)) {
+      const d = slovnik.byId.get(t)?.druh;
+      if (!d || d === 'rutina' || d === 'forma' || MATICE_BEZ.has(t)) continue;
+      const k = osoba + '|' + t;
+      bunky.set(k, (bunky.get(k) ?? 0) + 1);
+      celkem.set(t, (celkem.get(t) ?? 0) + 1);
+    }
+  };
+  for (const p of projevy ?? []) pridej(p.osoba, tagyProjevu(p));
+  for (const p of titulky ?? []) for (const o of p.osoby ?? []) pridej(o, p.tagy ?? []);
+  const sloupce = [...celkem.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, n).map(([id]) => id);
+  const max = Math.max(1, ...sloupce.flatMap(t => clenove.map(o => bunky.get(o.id + '|' + t) ?? 0)));
+  const radky = clenove.map(o => {
+    const hodnoty = sloupce.map(t => bunky.get(o.id + '|' + t) ?? 0);
+    return { osoba: o, hodnoty, soucet: hodnoty.reduce((a, b) => a + b, 0) };
+  }).sort((a, b) => b.soucet - a.soucet || a.osoba.jmeno.localeCompare(b.osoba.jmeno, 'cs'));
+  return { sloupce, radky, max };
+}
+
+export function renderMatice(m) {
+  if (!m.sloupce.length) return '<p class="nv-meta">V datech zatím není dost vystoupení na matici.</p>';
+  const stupen = v => (v === 0 ? 0 : Math.min(4, 1 + Math.floor(3 * (v - 1) / Math.max(1, m.max - 1))));
+  const bez = m.radky.filter(r => r.soucet === 0).length;
+  return '<div class="nv-matice-obal"><table class="nv-matice"><caption class="sr-only">Členové Výboru pro zdravotnictví a počet jejich vystoupení a jmenování v titulcích podle tématu</caption><thead><tr><th scope="col">Člen výboru</th>'
+    + m.sloupce.map(t => '<th scope="col"><a href="' + escapeHtml(tagUrl(t)) + '">' + escapeHtml(slovnik.byId.get(t).nazev) + '</a></th>').join('') + '<th scope="col">Celkem</th></tr></thead><tbody>'
+    + m.radky.map(r => '<tr><th scope="row"><a href="' + escapeHtml(osobaUrl(r.osoba.id)) + '">' + escapeHtml(r.osoba.jmeno) + '</a>' + (r.osoba.klub ? ' <span class="nv-meta">' + escapeHtml(r.osoba.klub) + '</span>' : '') + '</th>'
+      + r.hodnoty.map(v => '<td data-s="' + stupen(v) + '">' + (v || '<span class="sr-only">0</span>') + '</td>').join('') + '<td class="nv-matice-soucet">' + r.soucet + '</td></tr>').join('')
+    + '</tbody></table></div><p class="nv-meta">' + (bez ? bez + ' ' + plural(bez, 'člen výboru nemá', 'členové výboru nemají', 'členů výboru nemá') + ' v těchto tématech v našich datech žádné vystoupení ani titulek. ' : '')
+    + 'Počítáme vystoupení na plénu Sněmovny za posledních 60 dní a titulky, které člena jmenují. Jednání výboru, písemné interpelace ani práce mimo plénum tu nejsou, takže prázdné pole neznamená, že se poslanec tématu nevěnuje.</p>';
+}
+
+export const feedUrl = (klic, id) => '/api/hlasy-feed?' + klic + '=' + encodeURIComponent(id);
+
 async function initTema(el) {
-  const [hlasy, pRes, tRes, deb, pro, ind, art] = await Promise.all([nacti('data/hlasy.json'), nacti('data/hlasy-portrety.json'), nacti('data/hlasy-tagy.json'),
-    nacti('data/hlasy-debaty.json'), nacti('data/hlasy-projevy.json'), nacti('data/indicators.json'), nacti('data/articles.json')]);
+  const [hlasy, pRes, tRes, deb, pro, ind, art, leg] = await Promise.all([nacti('data/hlasy.json'), nacti('data/hlasy-portrety.json'), nacti('data/hlasy-tagy.json'),
+    nacti('data/hlasy-debaty.json'), nacti('data/hlasy-projevy.json'), nacti('data/indicators.json'), nacti('data/articles.json'), nacti('data/legislativa.json')]);
   if (!hlasy || !tRes || !deb) { el.innerHTML = '<p class="nv-meta">Data se nepodařilo načíst.</p>'; return; }
   nastavPortrety(pRes?.portrety);
   nastavBudovy(pRes?.budovy);
@@ -814,9 +932,19 @@ async function initTema(el) {
   const osoba = osobyById.get(q.get('osoba') ?? '');
   const h1 = document.getElementById('hlHeading');
   const pod = document.getElementById('nvTemaPod');
+  if (q.get('pohled') === 'kdo-o-cem') {
+    document.title = 'Kdo o čem mluví · Zdravotnictví dnes · HSPA Monitor';
+    if (h1) h1.textContent = 'Kdo o čem mluví';
+    if (pod) pod.textContent = 'Členové Výboru pro zdravotnictví a témata, ke kterým se ozývají';
+    el.innerHTML = '<p class="nv-perex">Řádek je člen výboru, sloupec téma. Číslo říká, kolikrát k tématu vystoupil na plénu nebo ho jmenoval titulek. Čím tmavší pole, tím víc.</p>'
+      + renderMatice(maticeTemat((pro?.projevy ?? []).filter(p => p.datum <= today), titulky, hlasy.osoby))
+      + '<p class="nv-dalsi"><a class="hl-tab" href="hlasy-tema.html">Rejstřík všech tagů</a> <a class="hl-tab" href="hlasy.html">Zdravotnictví dnes</a></p>';
+    return;
+  }
   if (!tag && !osoba?.jmeno) {
     el.innerHTML = (q.get('tag') || q.get('osoba') ? '<p class="nv-meta">Takový tag ve slovníku není. Tady je celý rejstřík.</p>' : '')
       + `<p class="nv-perex">Každý titulek dostane při sběru tagy podle slovníku: kauzu, téma, nemoc nebo instituci. Tag otevře všechno, co k němu máme, seřazené v čase: titulky, texty s daty i vystoupení ve Sněmovně. Číslo u tagu je počet titulků v archivu a datum posledního.</p>`
+      + '<p class="nv-dalsi"><a class="hl-tab" href="hlasy-tema.html?pohled=kdo-o-cem">Kdo o čem mluví: členové výboru podle témat</a></p>'
       + renderRejstrikTagu(pocetTagu(titulky));
     return;
   }
@@ -848,8 +976,13 @@ async function initTema(el) {
     </div>
     ${spolu.length ? `<p class="nv-tema-spolu"><span class="nv-k">${tag ? 'Objevuje se spolu s' : 'O čem mluví'}</span>${renderTagy(spolu.map(r => r.id), 10)}</p>` : ''}
     ${lideTop.length ? `<p class="nv-tema-spolu"><span class="nv-k">Kdo je u toho jmenován</span><span class="nv-tagy">${lideTop.map(([id, k]) => `<a class="nv-tag" href="${escapeHtml(osobaUrl(id))}">${escapeHtml(osobyById.get(id).jmeno)} ${k}</a>`).join('')}</span></p>` : ''}
+    ${tag ? renderSpis(spisTagu(tag, { indikatory: ind?.indicators ?? [], clanky: art?.articles ?? [], legislativa: leg?.items ?? [], projevy: (pro?.projevy ?? []).filter(p => p.datum <= today), now: ctx.now })) : ''}
+    <p class="nv-tema-odber"><a class="hl-tab" target="_blank" rel="noopener" href="${escapeHtml(feedUrl(tag ? 'tag' : 'osoba', tag ? tag.id : osoba.id))}">${ikona('noviny')}Odebírat přes RSS</a> <span class="nv-meta">Nové titulky a vystoupení k tomuto ${tag ? 'tagu' : 'jménu'} ve čtečce, bez e-mailu a bez registrace.</span></p>
     ${osa.length ? renderOsa(casovaOsa(osa)) : '<p class="nv-meta">K tomuto tagu v archivu zatím nic není.</p>'}
     <p class="nv-dalsi"><a class="hl-tab" href="hlasy-tema.html">Rejstřík všech tagů</a> <a class="hl-tab" href="hlasy.html">Zdravotnictví dnes</a></p>`;
+  const alt = document.createElement('link');
+  alt.rel = 'alternate'; alt.type = 'application/rss+xml'; alt.title = `${nazev} · Zdravotnictví dnes`; alt.href = feedUrl(tag ? 'tag' : 'osoba', tag ? tag.id : osoba.id);
+  document.head.appendChild(alt);
   oziv();
 }
 

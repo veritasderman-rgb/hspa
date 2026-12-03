@@ -548,3 +548,21 @@ Každý titulek v přehledu debat dostane při sběru jeden až šest tagů. Slo
 8. **Záznamy a vystoupení ve Sněmovně** tagy uložené nemají; stránka je dopočítá stejnou funkcí z titulku, tématu a bodu pořadu.
 9. **Šum.** Položka z obecného zdroje (ne zdravotnického), která nemá zdravotnické klíčové slovo ani jmenovanou osobu, do přehledu nejde. Krátké zkratky se porovnávají jako celá slova, aby „VZP“ nebo „sestra“ nechytaly cizí slova.
 
+### 8.13 Spis tagu, kdo o čem mluví a odběr přes RSS
+
+1. **Spis tagu.** Stránka `hlasy-tema.html?tag=<id>` ukazuje nad časovou osou, co k tagu máme mimo titulky: indikátory, materiály v legislativě, body pořadu Sněmovny a naše vydané články. Vybírá se strojově: stejné vzory tagu se porovnají s názvem indikátoru, materiálu nebo článku. U širokých tagů, kde by shoda názvu zaváděla (například „Platy zdravotníků“ a „Přímé platby pacientů“), jsou indikátory vybrané ručně v poli `indikatory` slovníku; validátor hlídá, že existují.
+2. **Co spis není.** Zařazení indikátoru nebo článku ke kauze neříká, že data dávají někomu za pravdu. Verdikt nese jen záznam s ověřením (§ 8.1).
+3. **Kdo o čem mluví** (`hlasy-tema.html?pohled=kdo-o-cem`). Tabulka členů Výboru pro zdravotnictví a osmi nejčastějších tagů. Číslo je počet vystoupení na plénu za posledních 60 dní plus počet titulků, které člena jmenují. Obecné tagy (zákony, vláda a parlament) a úřední deska se nepočítají.
+4. **Nula není hodnocení.** Prázdné pole znamená jen to, že v našich datech nic není. Jednání výboru, písemné interpelace ani práci mimo plénum nesledujeme a stránka to říká přímo pod tabulkou.
+5. **RSS.** Každý tag a každá osoba má kanál `/api/hlasy-feed?tag=<id>` nebo `?osoba=<id>` (serverová funkce `api/hlasy-feed.js`, logika `src/hlasy-feed.js`). Nese totéž co stránka: titulek, odkaz na původní text, datum, zdroj a u vystoupení doslovný úryvek ze stenoprotokolu. O čtenáři nic neukládá: žádný e-mail, registrace ani cookies.
+
+### 8.14 Vystoupení a hlasování vedle sebe
+
+1. **Co ukazujeme.** Na stránce bodu pořadu (`hlasy-snemovna.html?bod=<klíč>`) je pod vystoupeními sekce „Jak k bodu hlasovali členové výboru“: každé hlasování pléna k bodu s názvem, datem, výsledkem a volbou každého člena Výboru pro zdravotnictví (pro, proti, zdržel se, nehlasoval, omluven, nepřihlášen). Odkaz vede na hlasování na psp.cz.
+2. **Co nehodnotíme.** Stránka neříká, jestli hlasování odpovídá tomu, co poslanec řekl. K jednomu bodu se hlasuje víckrát (procedurální návrhy, pozměňovací návrhy, zákon jako celek) a hlas proti pozměňovacímu návrhu není hlas proti zákonu. Validátor nedovolí v datech žádné pole navíc, tedy ani verdikt.
+3. **Zdroj.** Otevřená data Sněmovny (`hl-2025ps.zip`, `poslanci.zip`), sběrač `ingest/fetchers/psp-hlasovani.js`, logika `ingest/lib/psp-hlasovani.js`, výstup `data/hlasy-hlasovani.json`. Běží v týdenním workflow `hlasy-projevy.yml`; výsledek jde do PR třídy C.
+4. **Vazba na bod.** Hlasování se k bodu přiřadí podle čísla schůze a čísla bodu pořadu. Navíc musí název hlasování sdílet s názvem bodu aspoň jedno významové slovo; jinak se hlasování vynechá a vypíše do logu.
+5. **Samokontrola dat.** Stavbu otevřených dat nešlo z prostředí agenta ověřit na živých datech. Sběrač proto před zápisem kontroluje, že součet jmenovitých hlasů pro a proti sedí u každého hlasování na souhrn a že jméno poslance z otevřených dat sedí na jméno v našem seznamu. Při jediné neshodě skončí chybou a soubor nepřepíše.
+6. **Zpochybněná hlasování** se vynechávají; platí až opakované.
+7. **První běh** zkontroluje vydavatel ručně proti psp.cz, než PR s daty zmerguje.
+

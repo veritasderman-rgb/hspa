@@ -921,6 +921,7 @@ agreguje typované vazby napříč datasety:
 | kvantitativní tvrzení | `data/claims.json` |
 | závazky a výroky Barometru | `data/barometr.json` |
 | Hlasy ze zdravotnictví (osoby podle funkcí, registr zdrojů, záznamy textů) | `data/hlasy.json` — schéma a pravidla v `docs/metodika-barometr.md` § 8, validátor `ingest/validate-hlasy.js` |
+| Hlasování členů zdravotního výboru k bodům pléna (jen fakta z otevřených dat Sněmovny) | `data/hlasy-hlasovani.json` — pravidla v `docs/metodika-barometr.md` § 8.14, validátor `ingest/validate-hlasy.js` |
 | Slovník tagů pro Zdravotnictví dnes (kauzy, nemoci, témata, instituce, formy, úřední rutina; vzory pro mechanické přiřazení) | `data/hlasy-tagy.json` — pravidla v `docs/metodika-barometr.md` § 8.12, přiřazení `src/hlasy-tagy.js`, validátor `ingest/validate-hlasy.js` |
 
 Konzumuje `barometr.html` a blok „Souvislosti" na detailu indikátoru.
