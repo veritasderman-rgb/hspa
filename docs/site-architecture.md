@@ -26,7 +26,7 @@ zdrave-cesko.cz/
 ├── /pracovni-ukoly         pracovni-ukoly.html     (dashboard úkolů z jednání: hledání, termíny, časová osa)
 ├── /barometr               barometr.html           (Barometr politických prohlášení)
 ├── /hlasy                  hlasy.html              (Zdravotnictví dnes: přehled debat + Hlasy ze zdravotnictví)
-├── /hlasy-tema             hlasy-tema.html         (Sledované téma: ?tag=<id> = titulky, texty s daty a vystoupení k jednomu tagu na časové ose, ?osoba=<id> = totéž pro osobu, bez parametru rejstřík tagů, ?pohled=kdo-o-cem = členové výboru × témata; RSS každého tagu na /api/hlasy-feed)
+├── /hlasy-tema             hlasy-tema.html         (Sledované téma: ?tag=<id> = titulky, texty s daty a vystoupení k jednomu tagu na časové ose, ?osoba=<id> = totéž pro osobu, bez parametru rejstřík tagů, ?pohled=kdo-o-cem = členové výboru × témata; RSS každého tagu na /api/hlasy-feed, odběr tagu e-mailem přes /api/hlasy-odber)
 ├── /hlasy-tyden            hlasy-tyden.html        (Týden v číslech: generovaná statická stránka s počty za sedm dní, zdroj faktů pátečního videa; scripts/build-hlasy-tyden.js → data/hlasy-tyden.json)
 ├── /hlasy-snemovna         hlasy-snemovna.html     (Ze Sněmovny: rejstřík bodů pořadu, ?bod=<klíč> = všechna vystoupení členů výboru k jednomu bodu)
 ├── /glosar                 glosar.html             (110 termínů)

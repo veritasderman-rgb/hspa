@@ -905,6 +905,45 @@ export function renderMatice(m) {
     + 'Počítáme vystoupení na plénu Sněmovny za posledních 60 dní a titulky, které člena jmenují. Jednání výboru, písemné interpelace ani práce mimo plénum tu nejsou, takže prázdné pole neznamená, že se poslanec tématu nevěnuje.</p>';
 }
 
+/** Formulář odběru tagu e-mailem. Ukládá se jen adresa a tag (api/hlasy-odber.js). */
+export function renderOdberForm(tag) {
+  return `<form class="nv-odber" id="nvOdber" data-tag="${escapeHtml(tag.id)}" novalidate>
+      <label class="nv-k" for="nvOdberEmail">Posílat e-mailem</label>
+      <span class="nv-odber-radek"><input type="email" id="nvOdberEmail" name="email" autocomplete="email" required placeholder="vas@email.cz">
+      <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="nv-odber-past">
+      <button type="submit" class="hl-tab">Odebírat tag ${escapeHtml(tag.nazev)}</button></span>
+      <span class="nv-meta">Nejvýš jeden e-mail denně, jen když k tagu něco přibude: titulky a odkazy, sestavené automatem. Uložíme vaši adresu a tento tag, nic dalšího. Odběr začne po potvrzení z e-mailu a každá zpráva má odkaz na odhlášení, které adresu smaže.</span>
+      <span class="nv-odber-stav" role="status" aria-live="polite"></span>
+    </form>`;
+}
+
+/** Odeslání formuláře odběru; `posli` jde v testu nahradit. */
+export async function odesliOdber({ email, tag, web = '' }, posli = fetch) {
+  try {
+    const r = await posli('/api/hlasy-odber', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, tag, web }) });
+    const d = await r.json().catch(() => ({}));
+    return { ok: r.ok && d.ok !== false, message: d.message ?? (r.ok ? 'Hotovo.' : 'Odběr e-mailem teď není dostupný. Použijte prosím RSS.') };
+  } catch {
+    return { ok: false, message: 'Odeslání se nepovedlo. Zkuste to prosím znovu, nebo použijte RSS.' };
+  }
+}
+
+function zapojOdber(form) {
+  if (!form) return;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const stav = form.querySelector('.nv-odber-stav');
+    const email = form.elements.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { stav.textContent = 'Zadejte prosím platnou e-mailovou adresu.'; return; }
+    const btn = form.querySelector('button');
+    btn.disabled = true; stav.textContent = 'Odesílám…';
+    const r = await odesliOdber({ email, tag: form.dataset.tag, web: form.elements.web.value });
+    stav.textContent = r.message;
+    btn.disabled = false;
+    if (r.ok) form.elements.email.value = '';
+  });
+}
+
 export const feedUrl = (klic, id) => '/api/hlasy-feed?' + klic + '=' + encodeURIComponent(id);
 
 async function initTema(el) {
@@ -978,11 +1017,13 @@ async function initTema(el) {
     ${lideTop.length ? `<p class="nv-tema-spolu"><span class="nv-k">Kdo je u toho jmenován</span><span class="nv-tagy">${lideTop.map(([id, k]) => `<a class="nv-tag" href="${escapeHtml(osobaUrl(id))}">${escapeHtml(osobyById.get(id).jmeno)} ${k}</a>`).join('')}</span></p>` : ''}
     ${tag ? renderSpis(spisTagu(tag, { indikatory: ind?.indicators ?? [], clanky: art?.articles ?? [], legislativa: leg?.items ?? [], projevy: (pro?.projevy ?? []).filter(p => p.datum <= today), now: ctx.now })) : ''}
     <p class="nv-tema-odber"><a class="hl-tab" target="_blank" rel="noopener" href="${escapeHtml(feedUrl(tag ? 'tag' : 'osoba', tag ? tag.id : osoba.id))}">${ikona('noviny')}Odebírat přes RSS</a> <span class="nv-meta">Nové titulky a vystoupení k tomuto ${tag ? 'tagu' : 'jménu'} ve čtečce, bez e-mailu a bez registrace.</span></p>
+    ${tag && tag.druh !== 'rutina' ? renderOdberForm(tag) : ''}
     ${osa.length ? renderOsa(casovaOsa(osa)) : '<p class="nv-meta">K tomuto tagu v archivu zatím nic není.</p>'}
     <p class="nv-dalsi"><a class="hl-tab" href="hlasy-tema.html">Rejstřík všech tagů</a> <a class="hl-tab" href="hlasy.html">Zdravotnictví dnes</a></p>`;
   const alt = document.createElement('link');
   alt.rel = 'alternate'; alt.type = 'application/rss+xml'; alt.title = `${nazev} · Zdravotnictví dnes`; alt.href = feedUrl(tag ? 'tag' : 'osoba', tag ? tag.id : osoba.id);
   document.head.appendChild(alt);
+  zapojOdber(document.getElementById('nvOdber'));
   oziv();
 }
 
