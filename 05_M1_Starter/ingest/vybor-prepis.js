@@ -68,6 +68,11 @@ async function json(url) {
   return res.json();
 }
 
+/** Výstupní volba ffmpeg, která úsek ořízne na zbývající rozpočet sekund. */
+export function limitUseku(zbyva) {
+  return Number.isFinite(zbyva) ? ['-t', String(Math.ceil(zbyva))] : [];
+}
+
 async function prepisSoubor(soubor, klic) {
   const form = new FormData();
   form.set('model_id', 'scribe_v1');
@@ -99,13 +104,15 @@ async function main() {
   for (const cast of z.casti) {
     const part = await json(`${BASE}part.php?cast=${cast}`);
     for (const [i, item] of (part.items ?? []).entries()) {
-      if (maxMinut && stazeno >= maxMinut * 60) break;
+      // Limit platí i uvnitř úseku: bez -t by první dlouhý úsek šel do přepisu celý.
+      const zbyva = maxMinut ? maxMinut * 60 - stazeno : Infinity;
+      if (zbyva <= 0) break;
       const src = item.sources?.[0]?.src;
       if (!src) continue;
       const mp3 = path.join(tmp, `${cast}-${String(i).padStart(3, '0')}.mp3`);
       const rez = [...(item.from > 0 ? ['-ss', String(item.from)] : []), ...(item.to > 0 ? ['-to', String(item.to)] : [])];
       console.error(`  část ${cast}, úsek ${i + 1}/${part.items.length} (${item.label})`);
-      execFileSync('ffmpeg', ['-loglevel', 'error', '-user_agent', UA, ...rez, '-i', new URL(src, BASE).href, '-vn', '-ac', '1', '-ar', '16000', '-b:a', '32k', '-y', mp3], { stdio: ['ignore', 'inherit', 'inherit'] });
+      execFileSync('ffmpeg', ['-loglevel', 'error', '-user_agent', UA, ...rez, '-i', new URL(src, BASE).href, '-vn', '-ac', '1', '-ar', '16000', '-b:a', '32k', ...limitUseku(zbyva), '-y', mp3], { stdio: ['ignore', 'inherit', 'inherit'] });
       stazeno += Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3]).toString().trim()) || 0;
       kusy.push(mp3);
     }

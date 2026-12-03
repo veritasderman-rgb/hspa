@@ -140,6 +140,15 @@ export function kratkyBod(bod, max = 150) {
 }
 
 /** Seskupí vystoupení podle bodu pořadu: zdravotnické body napřed, pak podle posledního data. */
+/** Počet dní, které sekce Ze Sněmovny ukazuje (soubor drží delší archiv). */
+export const PROJEVY_DNI = 14;
+
+/** Vystoupení za posledních `dny` dní včetně dneška, novější napřed. */
+export function projevyVOkne(projevy, today, dny = PROJEVY_DNI) {
+  const od = denPred(today, dny - 1);
+  return (projevy ?? []).filter(p => p.datum <= today && p.datum >= od).sort((a, b) => b.datum.localeCompare(a.datum));
+}
+
 export function skupinyProjevu(projevy) {
   const m = new Map();
   for (const p of projevy ?? []) {
@@ -342,14 +351,15 @@ async function initSnemovna(hlasy) {
   const osobyById = new Map((hlasy.osoby ?? []).map(o => [o.id, o]));
   const [data, zaznamy] = await Promise.all([nacti('data/hlasy-projevy.json'), nacti('data/vybor-zaznamy.json')]);
   const stav = document.getElementById('hlProjevyStav');
-  const skupiny = skupinyProjevu(data?.projevy);
+  const projevy = projevyVOkne(data?.projevy, new Date().toISOString().slice(0, 10));
+  const skupiny = skupinyProjevu(projevy);
   if (!skupiny.length) {
     wrap.innerHTML = '<p class="nv-meta">Za poslední dva týdny nemáme ze stenoprotokolů žádné vystoupení člena výboru.</p>';
   } else {
     const zdrav = skupiny.filter(g => g.zdravotni);
     const ost = skupiny.filter(g => !g.zdravotni);
-    const n = data.projevy.length;
-    if (stav) stav.textContent = `${n.toLocaleString('cs-CZ')} ${plural(n, 'vystoupení', 'vystoupení', 'vystoupení')} od ${fmtDate(data.projevy.at(-1).datum)} do ${fmtDate(data.projevy[0].datum)}, z toho ${zdrav.reduce((s, g) => s + g.projevy.length, 0)} k bodům o zdravotnictví. Načteno ${fmtDate(String(data.generated_at).slice(0, 10))}.`;
+    const n = projevy.length;
+    if (stav) stav.textContent = `${n.toLocaleString('cs-CZ')} ${plural(n, 'vystoupení', 'vystoupení', 'vystoupení')} od ${fmtDate(projevy.at(-1).datum)} do ${fmtDate(projevy[0].datum)}, z toho ${zdrav.reduce((s, g) => s + g.projevy.length, 0)} k bodům o zdravotnictví. Načteno ${fmtDate(String(data.generated_at).slice(0, 10))}.`;
     wrap.innerHTML = (zdrav.map(g => renderSkupinaProjevu(g, osobyById)).join('') || '<p class="nv-meta">K bodům o zdravotnictví v tomto období nikdo z výboru nevystoupil.</p>')
       + (ost.length ? `<h3 class="nv-mezititulek">Ostatní body, kde členové výboru vystoupili</h3>${ost.map(g => renderSkupinaProjevu(g, osobyById)).join('')}` : '');
   }

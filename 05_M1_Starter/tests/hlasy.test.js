@@ -502,3 +502,19 @@ test('výbor: záznamy z videoarchivu a strojový přepis', async () => {
   assert.match(validatePrepis({ ...p, mluvci: [{ oznaceni: 'mluvčí 1', jmeno: 'Někdo Neznámý' }, mluvci[1]] }, data).join(), /není v seznamu osob/);
   assert.match(validatePrepis({ ...p, upozorneni: '' }, data).join(), /strojový přepis/);
 });
+
+test('projevy: sekce ukazuje jen posledních 14 dní, archiv v souboru je delší', async () => {
+  const { projevyVOkne, PROJEVY_DNI } = await import('../src/hlasy.js');
+  assert.equal(PROJEVY_DNI, 14);
+  const p = d => ({ id: d, datum: d });
+  const okno = projevyVOkne([p('2026-11-19'), p('2026-12-03'), p('2026-11-20'), p('2026-12-04')], '2026-12-03');
+  assert.deepEqual(okno.map(x => x.datum), ['2026-12-03', '2026-11-20']);
+  assert.deepEqual(projevyVOkne(undefined, '2026-12-03'), []);
+});
+
+test('přepis: limit minut ořízne i první úsek', async () => {
+  const { limitUseku } = await import('../ingest/vybor-prepis.js');
+  assert.deepEqual(limitUseku(600), ['-t', '600']);
+  assert.deepEqual(limitUseku(12.2), ['-t', '13']);
+  assert.deepEqual(limitUseku(Infinity), []);
+});
