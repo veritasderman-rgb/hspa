@@ -411,6 +411,7 @@ export function renderZaznam(z, { osobyById, indicatorsById, articlesById, now }
         <p>${escapeHtml(z.tvrzeni)}</p>
         <span class="bar-label">Zdůvodnění verdiktu</span>
         <p>${escapeHtml(z.verdikt_zduvodneni)}</p>
+        ${(z.zdroje ?? []).length ? `<p class="nv-zdroje"><span class="bar-label">Zdroje</span> ${z.zdroje.map(s => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.nazev)} ↗</a>`).join(' · ')}</p>` : ''}
       </div>` : ''}
       ${chips.length ? `<div class="bar-chip-row">${chips.join('')}</div>` : ''}
     </article>`;
