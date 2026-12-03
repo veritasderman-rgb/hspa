@@ -32,7 +32,7 @@
   iniciativa patřila) je to nejvýš 9 z 20.
 - **Kde**: `05_M1_Starter/clanek-mor-sibir-rychlost-informaci-7-1-7.html`, sekce „Kolik je
   ‚včas‘: cíl 7-1-7“, odstavec o limitech studie · **Od kdy do kdy**: publikováno
-  18. 11. 2026 → oprava čeká (issue #1433, lhůta 48 h).
+  18. 11. 2026 → opraveno 3. 12. 2026 (15 dní expozice; lhůta 48 h z issue #1433 nedodržena).
 - **Dopad**: jeden publikovaný článek, jedna věta. Bez zdravotního rizika; týká se
   organizace a autorů studie, ne soukromé osoby. Jádro výhrady platí: první i korespondenční
   autor jsou z organizace, která cíl navrhla (Frieden et al., Lancet 2021, PMID 34242563).
@@ -43,6 +43,13 @@
 - **Oprava**: issue #1433 pro autorku (návrh formulace „Šest z dvaceti autorů, včetně prvního
   a korespondenčního…“, viditelná Oprava). Evidence-audit mezitím přepnul `audit-status` na
   `partial` (PR #1434), text neměnil.
+- **Doplněk (3. 12. 2026)**: věta opravena na „Šest z dvaceti autorů, včetně prvního
+  a korespondenčního, je z organizace Resolve to Save Lives, která cíl sama navrhla. Další
+  tři jsou z organizace Vital Strategies, pod kterou tato iniciativa vznikla.“ Afiliace znovu
+  ověřeny v PubMed (PMID 37060911, 3. 12. 2026). Článek dostal pod zdroji viditelnou poznámku
+  „Oprava (3. 12. 2026)“. `audit-status` se vrátil z `partial` na `review-pending`, tedy
+  na stav před evidence-auditem; záznam v `data/evidence-audit.json` nese opravenou větu
+  s verdiktem supported a historii původního nálezu v poznámce.
 - **Prevence**: bez změny pravidel. Chybu zachytil evidence-audit čtyři dny po publikaci,
   tedy kontrola, která na to je. Doporučení pro audit K: kvantifikátory o autorech studie
   („většina“, „všichni“) ověřit proti seznamu afiliací v PubMed stejně jako čísla.
