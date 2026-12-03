@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-03
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-03
+    creation_phase: rutina+article-write
+    form: article
+    primary_sources_count: 4
+    visual_elements_count: 5
+    notes: "Vytvořeno z discovery 2026-12-03 (HOT dění): TZ MZ ČR „Ministerstvo zdravotnictví otevírá prostor pro koordinované zavádění inovací. Oprávněné subjekty mohou předkládat návrhy“ (Vytvořeno: 2. 12. 2026), stažena curlem 3. 12. 2026. Doslova z TZ: název Poradní sbor pro vstup inovací do systému veřejného zdravotního pojištění; předkladatelé zdravotní pojišťovny, odborné společnosti, profesní organizace a další oprávněné subjekty; návrhy průběžně na inovace@mzd.gov.cz; kroky (posouzení klinického přínosu a bezpečnosti, nový zdravotní výkon, úprava klasifikace CZ-DRG, způsob úhrady, smluvní a organizační podmínky); zaměření (inovativní postupy v lůžkové péči včetně jednodenní, digitální technologie včetně telemedicíny a AI); kritéria (přínos pro pacienta, nenaplněná potřeba, bezpečnost, klinické důkazy, ekonomické dopady); návaznost na piloty pojišťoven; citace A. Vojtěch a M. Foldyna Hellová (funkce doslova z TZ). TZ NEUVÁDÍ: právní základ, datum zřízení, složení, lhůty pro vyřízení, zveřejňování stanovisek, závaznost závěrů. Stránku ppo.mzd.gov.cz/work-groups/241 (metodika, formulář) se 3. 12. 2026 nepodařilo načíst (WebFetch HTTP 503, curl connection reset) — obsah metodiky v textu proto není. data/ppo.json (stav k 2026-06-01, 103 skupin, nejvyšší id 238) skupinu 241 neobsahuje. KPI: jednodenni_chirurgie_triselna_kyla 1,4 % (2024; origin seed, verification_status verified 2026-11-30) — redakce znovu ověřila přímo v Eurostat API hlth_co_proc3 (CM530_531, NR) 3. 12. 2026: CZ TOT_PAT 18 741, DAY 263; EU27_2020 TOT_PAT 845 117, DAY 388 474 (46,0 %); SK TOT_PAT 13 524, DAY 5 058 (37,4 %); dataset updated 2026-11-20. Trend 2017 3,7 % z data/indicators.json. Sekundární: objednani_k_lekari_online 19,62 % vs EU 39,77 % (2024, Eurostat, origin live). Úhrady: vyhláška č. 432/2025 Sb., příloha č. 13 (51 568 Kč laparoskopická jednostranná 06-I16-03) a příloha č. 14 část E (06-I16 limitující pro úhradu hospitalizace), ověřeno na zakonyprolidi.cz 3. 12. 2026. Indikátor telemedicíny kontrakt nemá. Katarakta záměrně nepoužita: indikátor (98,7 %, OECD) a publikovaný článek clanek-jednodenni-chirurgie-katarakta (35,8 %) si odporují. Drafty clanek-triselna-kyla-jednodenni-chirurgie-2024 a clanek-resortni-strategie-ai-2026-2029 záměrně neodkazovány (nepublikované). Esej ne: chybí obrat ve výzkumu (8.2a). Bez PubMed (článek o instituci, ne o klinickém tvrzení). Nezávislý fact-check 2026-12-03: TZ, Eurostat API (CZ 263/18 741, EU27 388 474/845 117, SK 5 058/13 524, CZ 2017 691/18 580) a vyhláška 432/2025 Sb. (příl. 13 i 14 část E, 51 568 Kč) potvrzeny; opraveno: úplný název vyhlášky 432/2025, doplněno, že jednodenní úhradu 06-I16-03 měla už vyhláška 314/2024 Sb. pro rok 2025 (51 092 Kč), zmírněno „každý krok má jiného gestora“ (TZ: spolupráce více institucí), doplněno referenční období 3 měsíců u I_IUMAPP. ppo.mzd.gov.cz/work-groups/241 3. 12. 2026 stále nedostupné. Čeká na schválení redakce."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inovace mají nové dveře do úhrad. Tříselnou kýlu přitom Česko operuje jednodenně v 1,4 % případů, EU ve 46 % · HSPA Monitor</title>
+<meta name="description" content="Ministerstvo zdravotnictví zřídilo Poradní sbor pro vstup inovací do systému veřejného zdravotního pojištění. Pojišťovny, odborné společnosti, profesní organizace a další oprávněné subjekty mu mohou průběžně posílat návrhy na nové postupy v lůžkové a jednodenní péči a na digitální technologie včetně telemedicíny a umělé inteligence. Sbor má posuzovat přínos pro pacienta, bezpečnost, klinické důkazy a ekonomické dopady. Kolik prostoru v jednodenní péči zbývá, ukazuje tříselná kýla: v roce 2024 ji Česko operovalo jednodenně v 1,4 % případů, EU ve 46 %. Lhůty ani právní základ tisková zpráva neuvádí.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Inovace mají nové dveře do úhrad. Tříselnou kýlu přitom Česko operuje jednodenně v 1,4 % případů, EU ve 46 %">
+<meta property="og:description" content="Kdo může ministerskému poradnímu sboru pro inovace poslat návrh, co sbor posuzuje, co tisková zpráva neříká a proč na tom záleží.">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:section" content="Financování">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Inovace mají nové dveře do úhrad. Tříselnou kýlu přitom Česko operuje jednodenně v 1,4 % případů, EU ve 46 %",
+  "description": "Ministerstvo zdravotnictví zřídilo Poradní sbor pro vstup inovací do systému veřejného zdravotního pojištění. Pojišťovny, odborné společnosti, profesní organizace a další oprávněné subjekty mu mohou průběžně posílat návrhy na nové postupy v lůžkové a jednodenní péči a na digitální technologie včetně telemedicíny a umělé inteligence. Sbor má posuzovat přínos pro pacienta, bezpečnost, klinické důkazy a ekonomické dopady. Kolik prostoru v jednodenní péči zbývá, ukazuje tříselná kýla: v roce 2024 ji Česko operovalo jednodenně v 1,4 % případů, EU ve 46 %. Lhůty ani právní základ tisková zpráva neuvádí.",
+  "datePublished": "2026-12-05T06:00:00+01:00",
+  "dateModified": "2026-12-03",
+  "inLanguage": "cs",
+  "articleSection": "Financování",
+  "author": { "@type": "Organization", "name": "Redakce HSPA Monitoru" },
+  "publisher": { "@type": "Organization", "name": "HSPA Monitor · Skóre zdravotnictví", "url": "https://skorezdravotnictvi.cz" },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-poradni-sbor-inovace-2026.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Financování</span>
+        <span class="article-tag article-tag-muted">inovace · úhrady · jednodenní péče · telemedicína · CZ-DRG · pilotní projekty</span>
+      </div>
+      <h1 class="article-title">Inovace mají nové dveře do úhrad. Tříselnou kýlu přitom Česko operuje jednodenně v 1,4 % případů, EU ve 46 %</h1>
+      <p class="article-deck">
+        Ministerstvo zdravotnictví oznámilo 2. prosince 2026, že zřídilo <strong>Poradní sbor pro vstup inovací do systému veřejného zdravotního pojištění</strong>. Návrhy mu mohou průběžně posílat zdravotní pojišťovny, odborné společnosti, profesní organizace a další oprávněné subjekty. Sbor se má věnovat novým postupům v lůžkové péči včetně jednodenní a digitálním technologiím, mimo jiné telemedicíně a umělé inteligenci. Kolik prostoru v jednodenní péči zbývá, ukazují data Eurostatu: tříselnou kýlu Česko v roce 2024 operovalo jednodenně v <strong>1,4 %</strong> případů, průměr EU je <strong>46,0 %</strong>. Lhůty, složení sboru ani právní základ tisková zpráva neuvádí.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">5. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">6 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Nový léčebný postup se do běžné péče hrazené z pojištění nedostane jedním rozhodnutím. Někdo musí posoudit, zda pacientům pomáhá a je bezpečný. Často je potřeba nový kód výkonu, úprava klasifikace, podle které nemocnice dostávají zaplaceno, a smlouvy s pojišťovnami. Na jednotlivých krocích se často podílejí různé instituce. Ministerstvo teď pro takové případy zřídilo jedno místo, kam se dá s návrhem obrátit.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avHeroH">
+        <figcaption class="av-figure-h" id="avHeroH">Poradní sbor pro inovace a jednodenní chirurgie v číslech (MZ ČR, tisková zpráva 2. 12. 2026; Eurostat hlth_co_proc3, 2024)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="5">5</span>
+            <span class="av-counter-label">hlavních hledisek posouzení</span>
+            <span class="av-counter-foot">přínos pro pacienta, nenaplněná potřeba, bezpečnost, klinické důkazy, ekonomické dopady</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter">průběžně</span>
+            <span class="av-counter-label">lze posílat návrhy na adresu inovace@mzd.gov.cz</span>
+            <span class="av-counter-foot">uzávěrku tisková zpráva neuvádí</span>
+          </div>
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="1.4" data-decimals="1" data-suffix=" %">1,4 %</span>
+            <span class="av-counter-label">operací tříselné kýly proběhlo v Česku jako jednodenní případ</span>
+            <span class="av-counter-foot">263 z 18 741 operací, 2024</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="46.0" data-decimals="1" data-suffix=" %">46,0 %</span>
+            <span class="av-counter-label">stejný podíl v průměru EU</span>
+            <span class="av-counter-foot">Slovensko 37,4 %</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZ ČR, tisková zpráva z 2. 12. 2026, staženo 3. 12. 2026; Eurostat, hlth_co_proc3 (oprava tříselné kýly, CM530_531), rok 2024, staženo přes API 3. 12. 2026; indikátor <a href="indicator.html?id=jednodenni_chirurgie_triselna_kyla">Podíl operací tříselné kýly provedených jako jednodenní případ</a>. Podíly spočítala redakce z počtů výkonů.</p>
+      </figure>
+
+      <h3>Co ministerstvo oznámilo</h3>
+      <p>
+        Podle tiskové zprávy z 2. prosince má sbor „propojit odborné posouzení inovací s koordinací kroků potřebných pro jejich rychlejší zavedení do praxe“. Ministerstvo v ní vyjmenovává, co všechno může zavedení nového postupu vyžadovat. Vedle posouzení klinického přínosu a bezpečnosti to může být nový zdravotní výkon, úprava klasifikace CZ-DRG, vyřešení úhrady nebo smluvní a organizační podmínky. Sbor má podle zprávy tyto otázky projednávat společně s pojišťovnami, odbornými společnostmi a dalšími institucemi. Smyslem je podle ministerstva „předcházet roztříštěnému postupu a zbytečnému opakování již provedených hodnocení“.
+      </p>
+      <p>
+        „Chceme, aby se inovace s prokazatelným přínosem dostávaly k pacientům bez zbytečných průtahů,“ uvedl ministr zdravotnictví Adam Vojtěch.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avFlowH">
+        <figcaption class="av-figure-h" id="avFlowH">Co může zavedení inovace do veřejného zdravotního pojištění vyžadovat (schéma redakce podle tiskové zprávy MZ ČR z 2. 12. 2026)</figcaption>
+        <ol class="av-flow">
+          <li class="av-flow-step">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Posouzení přínosu a bezpečnosti</h4>
+            <p class="av-flow-desc">Pomáhá postup pacientům a je bezpečný?</p>
+          </li>
+          <li class="av-flow-step">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Nový zdravotní výkon</h4>
+            <p class="av-flow-desc">Kód, pod kterým se péče vykazuje.</p>
+          </li>
+          <li class="av-flow-step">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Úprava CZ-DRG</h4>
+            <p class="av-flow-desc">Klasifikace, podle které se platí nemocniční péče.</p>
+          </li>
+          <li class="av-flow-step">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Úhrada a smlouvy</h4>
+            <p class="av-flow-desc">Kolik se platí a kdo péči smí poskytovat.</p>
+            <span class="av-flow-tag">Kroky často vyžadují spolupráci více institucí</span>
+          </li>
+        </ol>
+      </figure>
+
+      <h3>Kdo může zaklepat a s čím</h3>
+      <p>
+        Návrhy podle zprávy mohou předkládat zdravotní pojišťovny, odborné společnosti, profesní organizace „a další oprávněné subjekty“. Kdo přesně mezi ně patří, zpráva nevypočítává. Posílají se průběžně na adresu <strong>inovace@mzd.gov.cz</strong>. Metodika a formulář jsou podle ministerstva zveřejněné na portálu pracovních a poradních orgánů ministerstva. Tuto stránku se nám 3. prosince nepodařilo načíst, server neodpovídal, a obsah metodiky proto v článku nepopisujeme.
+      </p>
+      <p>
+        Sbor se má zaměřit na dvě oblasti. První jsou inovativní medicínské postupy v lůžkové péči, „včetně jednodenní péče“. Druhou jsou zdravotnické intervence s digitálními technologiemi, včetně telemedicíny a umělé inteligence. Hodí se hlavně návrhy, jejichž zavedení vyžaduje spolupráci více institucí nebo navazující úhradové, klasifikační, smluvní, regulatorní či metodické kroky. Sbor se má zabývat především přínosem pro pacienta, nenaplněnou zdravotní potřebou, bezpečností, dostupnými klinickými důkazy a ekonomickými dopady.
+      </p>
+      <p>
+        Markéta Foldyna Hellová, vrchní ředitelka Sekce zdravotnických technologií ministerstva, ve zprávě zdůraznila vazbu na pilotní projekty pojišťoven. Pokud pilot přinese dost dat o přínosu, bezpečnosti a ekonomické udržitelnosti, „měla by existovat jasná cesta, jak tyto výsledky využít při rozhodování o jejím případném zavedení do systému veřejného zdravotního pojištění“. Úspěšné piloty podle ní nemají končit „pouze jako izolované projekty“. O <a href="clanek-platba-za-vysledek-vzp.html">pilotních projektech VZP s platbou za výsledek</a>, které pojišťovna tehdy chystala, jsme psali v červnu.
+      </p>
+
+      <h3>Co tisková zpráva neříká</h3>
+      <p>
+        Zpráva popisuje účel a zaměření sboru. Řadu věcí, podle kterých se dá posoudit, jak bude fungovat, ale neuvádí. Shrnujeme je v tabulce. Neznamená to, že odpovědi neexistují. Mohou být v metodice, kterou jsme nemohli přečíst.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avTabH">
+        <figcaption class="av-figure-h" id="avTabH">Co o poradním sboru pro inovace víme z tiskové zprávy MZ ČR z 2. 12. 2026 (stav k 3. 12. 2026)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Otázka</th>
+                <th scope="col">Co uvádí tisková zpráva</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Kdo může podat návrh</th><td class="av-good">pojišťovny, odborné společnosti, profesní organizace a další oprávněné subjekty</td></tr>
+              <tr><th scope="row">Kam a kdy</th><td class="av-good">inovace@mzd.gov.cz, průběžně</td></tr>
+              <tr><th scope="row">Co se posuzuje</th><td class="av-good">přínos pro pacienta, nenaplněná potřeba, bezpečnost, klinické důkazy, ekonomické dopady</td></tr>
+              <tr><th scope="row">Lhůta pro vyřízení návrhu</th><td class="av-mut">neuvádí</td></tr>
+              <tr><th scope="row">Složení sboru</th><td class="av-mut">neuvádí</td></tr>
+              <tr><th scope="row">Právní základ a datum zřízení</th><td class="av-mut">neuvádí</td></tr>
+              <tr><th scope="row">Zveřejňování návrhů a stanovisek</th><td class="av-mut">neuvádí</td></tr>
+              <tr><th scope="row">Závaznost závěrů pro pojišťovny a MZ</th><td class="av-mut">neuvádí; jde o poradní orgán</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZ ČR, tisková zpráva z 2. 12. 2026, staženo 3. 12. 2026. Metodiku na ppo.mzd.gov.cz se 3. 12. 2026 nepodařilo načíst.</p>
+      </figure>
+
+      <p>
+        Na transparentnosti záleží i proto, že návrhy mohou posílat pojišťovny, které o péči zároveň uzavírají smlouvy s poskytovateli. Kdo bude mít přehled, jaké návrhy přišly, jak byly posouzeny a proč, z tiskové zprávy nevyplývá. Náš <a href="pracovni-skupiny.html">přehled pracovních skupin ministerstva</a> vychází ze stavu portálu k 1. červnu 2026 a nový sbor v něm zatím není.
+      </p>
+
+      <h3>Proč na tom záleží: jednodenní chirurgie</h3>
+      <p>
+        Jednodenní péče je jedna ze dvou oblastí, které ministerstvo pro sbor jmenovalo. Data ukazují, že prostor tu je. Oprava tříselné kýly patří k nejčastějším plánovaným operacím. Podle Eurostatu, kterému data za Česko dodává ÚZIS, proběhlo v roce 2024 v českých nemocnicích 18 741 těchto operací a jako jednodenní případ jen 263 z nich, tedy 1,4 %. V roce 2017 to bylo 3,7 %. V průměru EU šlo v roce 2024 jednodenně o 46,0 % operací, na Slovensku o 37,4 %.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avBarH">
+        <figcaption class="av-figure-h" id="avBarH">Podíl operací tříselné kýly provedených jako jednodenní případ, 2024, % (Eurostat hlth_co_proc3)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="100">
+          <li class="av-bar-row" data-value="46.0" data-label="EU 27" data-display="46,0"></li>
+          <li class="av-bar-row" data-value="37.4" data-label="Slovensko" data-display="37,4"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="1.4" data-label="Česko" data-display="1,4"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Eurostat, hlth_co_proc3, kód CM530_531, počty jednodenních případů (DAY) a všech operací (TOT_PAT), rok 2024, staženo přes API 3. 12. 2026; podíly spočítala redakce.</p>
+      </figure>
+
+      <p>
+        Nejde o novou metodu. Jednodenní operace kýly je v Evropě běžná. Úhrada na ni v Česku také existuje: úhradová vyhláška na rok 2026 (č. 432/2025 Sb.) stanoví v příloze č. 13 jednodenní úhradu například 51 568 Kč za jednostrannou laparoskopickou operaci a v příloze č. 14 ji u skupin CZ-DRG pro tříselnou kýlu označuje jako „limitující pro úhradu hospitalizace“. Jednodenní úhradu pro tuto skupinu obsahovala už vyhláška na rok 2025 (č. 314/2024 Sb., 51 092 Kč). Zda se v praxi projevila, ukážou až data za roky 2025 a 2026, která Eurostat za Česko zatím nezveřejnil. Příklad ale ilustruje, o čem mluví i tisková zpráva: k tomu, aby se péče změnila, nemusí stačit jeden krok, třeba úhrada, pokud nenavážou další.
+      </p>
+
+      <aside class="article-callout-caveat">
+        <p><strong>Limity dat:</strong> Eurostat sleduje výkony v nemocnicích a Česko nevykazuje operace mimo ně, skutečný podíl může být vyšší. Mezinárodní statistika počítá jako jednodenní jen propuštění týž den, česká jednodenní péče je pobyt kratší než 24 hodin. Indikátor je v kontraktu HSPA Monitoru zatím veden jako ruční záznam ověřený redakcí; hodnoty jsme 3. 12. 2026 znovu ověřili přímo v datech Eurostatu.</p>
+      </aside>
+
+      <p>
+        U digitálních technologií, druhé oblasti sboru, je obrázek horší k měření. Ukazatel využití telemedicíny HSPA Monitor zatím nemá. Nejblíže má podíl lidí, kteří se k lékaři objednali přes internet: v roce 2024 to za poslední tři měsíce před šetřením bylo 19,6 % lidí ve věku 16 až 74 let, v průměru EU 39,8 % (Eurostat). To je ale jen objednání, ne péče na dálku. K digitálním tématům jsme psali i o <a href="clanek-ai-metodicky-pokyn-mz-2026.html">metodickém pokynu ministerstva k umělé inteligenci v klinické praxi</a> a o <a href="clanek-sdileny-zdravotni-zaznam-standard-2026.html">standardu sdíleného zdravotního záznamu</a>.
+      </p>
+
+      <h3>Co s tím</h3>
+      <p>
+        <strong>Zveřejnit pravidla sboru v jednom dokumentu.</strong> Kdo v něm sedí, na základě čeho jedná, za jak dlouho má návrh posoudit a jak řeší možný střet zájmů, pokud v něm budou zástupci institucí, které samy návrhy předkládají.
+      </p>
+      <p>
+        <strong>Zveřejňovat seznam návrhů a stanovisek.</strong> Předkladatel i veřejnost by měli vidět, v jaké fázi návrh je a proč byl přijat nebo odmítnut. Bez toho nepůjde zjistit, jestli sbor zavádění inovací opravdu zrychlil.
+      </p>
+      <p>
+        <strong>Měřit výsledek, ne jen počet projednaných návrhů.</strong> U jednodenní péče na to data existují. Podíl jednodenních operací tříselné kýly je jeden ukazatel, na kterém půjde za pár let vidět, jestli se péče pohnula.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=jednodenni_chirurgie_triselna_kyla"><strong>Podíl operací tříselné kýly provedených jako jednodenní případ</strong></a> — 1,4 % (ČR, 2024), EU 46,0 %; Eurostat hlth_co_proc3 (data ÚZIS ČR), ověřeno redakcí v API Eurostatu 3. 12. 2026.</li>
+        <li><a href="indicator.html?id=objednani_k_lekari_online"><strong>Objednání k lékaři přes internet</strong></a> — 19,62 % osob 16–74 let (ČR, 2024), EU 39,77 %; Eurostat.</li>
+      </ul>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroje (staženo 3. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>MZ ČR — Ministerstvo zdravotnictví otevírá prostor pro koordinované zavádění inovací. Oprávněné subjekty mohou předkládat návrhy</strong> — tisková zpráva z 2. 12. 2026: zřízení sboru, předkladatelé, adresa pro návrhy, zaměření, hlediska posouzení, piloty pojišťoven, citace. <a href="https://mzd.gov.cz/tiskove-centrum-mz/ministerstvo-zdravotnictvi-otevira-prostor-pro-koordinovane-zavadeni-inovaci-opravnene-subjekty-mohou-predkladat-navrhy/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>MZ ČR — Portál pracovních a poradních orgánů, skupina 241</strong> — podle tiskové zprávy metodika a formulář pro předložení návrhu; 3. 12. 2026 nedostupné. <a href="https://ppo.mzd.gov.cz/work-groups/241" target="_blank" rel="noopener">ppo.mzd.gov.cz ↗</a></li>
+          <li><strong>Eurostat — Surgical operations and procedures performed in hospitals by ICD-9-CM (hlth_co_proc3)</strong> — oprava tříselné kýly (CM530_531), jednodenní případy a všechny operace, ČR, EU27 a Slovensko, 2024. <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_co_proc3/default/table" target="_blank" rel="noopener">ec.europa.eu ↗</a></li>
+          <li><strong>Vyhláška č. 432/2025 Sb., o stanovení hodnot bodu, výše úhrad hrazených služeb, výše záloh na úhradu hrazených služeb a regulačních omezení pro rok 2026</strong> — příloha č. 13 (úhrady jednodenní péče) a příloha č. 14 část E (skupiny CZ-DRG 06-I16). <a href="https://www.zakonyprolidi.cz/cs/2025-432" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+          <li><strong>Vyhláška č. 314/2024 Sb., o stanovení hodnot bodu, výše úhrad za hrazené služby a regulačních omezení pro rok 2025</strong> — příloha č. 13: jednodenní úhrada 06-I16-03 (51 092 Kč) už v roce 2025. <a href="https://www.zakonyprolidi.cz/cs/2024-314" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> O poradním sboru víme jen to, co uvádí tisková zpráva. Metodiku a formulář na portálu ppo.mzd.gov.cz jsme 3. 12. 2026 nemohli přečíst. Data o jednodenní chirurgii končí rokem 2024; úhrady pro roky 2025 a 2026 se v nich projevit nemohou.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
