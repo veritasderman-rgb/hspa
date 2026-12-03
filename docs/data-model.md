@@ -2152,8 +2152,19 @@ Zprávy o síti smluvních poskytovatelů, které pojišťovny zveřejňují pod
   kolik pojišťoven hlásí zájem), `zebricek_okresu[]` (`oboru_vetsina` = obory, kde zájem hlásí víc než polovina pojišťoven, které ho u oboru po území uvádějí; `oboru_shoda3`, `oboru_shoda2`), `zmeny_cpzp`, `kvalita` (kontrolní součty proti řádkům „Celkem“).
 - **Hranice**: čísla pojišťoven se nepřepočítávají na pojištěnce (lékař má smlouvu s více pojišťovnami); jednotka
   „pracoviště“ se liší (VZP hlavní místo poskytování, ČPZP a ZP MV IČP, VoZP pracoviště, RBP a ZPŠ poskytovatelé). Jemnější členění se sčítá
-  nahoru, hrubší se dolů nerozpadá. ZP MV ČR: jen výchozí zobrazení reportu.
+  nahoru, hrubší se dolů nerozpadá. ZP MV ČR: celý report (všechny záložky, pohled Regiony, tabulky dorolované do konce; `T_*.okna.json`, parser `dsrOkna`).
 - **Validace**: `ingest/lib/validate-zpravy-siti.js` (součást `validate:pojistovny`), testy `tests/pojistovny-zpravy-siti.test.js`.
+
+### `data/pojistovny-zpravy-siti-registr.json`, `data/pojistovny-zpravy-siti-mista/`, `data/obce-uzemi.json` (sekce „Moje území“)
+- **Generuje**: `npm run data:pojistovny-zpravy-siti-registr` (`ingest/transform_pojistovny_zpravy_siti_registr.js`) z NRPZS (ÚZIS NR-01-06),
+  číselníku IČZ (ÚZIS NR-04-64, stav k 31. 12. 2024) a vazby ČSÚ ORP–obec. Vstupy jdou do `ingest/cache/`, do repa jen výstupy.
+- **Registr**: `obory[id] = { cr, uzemi: { název území: počet míst } }` na úrovni, na které se obor sleduje; `bez_protejsku` (obory, které
+  registr samostatně nevede: 128, 810); `okresy[okres] = { soubor, mist }`. Jednotka = místo poskytování s oprávněním v oboru a ambulantní
+  formou péče (925: forma „domácí péče“). Převod názvů oborů: `ingest/mapping/pojistovny_zpravy_siti_registr.json`, jen jednoznačné shody.
+- **Místa** (`pojistovny-zpravy-siti-mista/<okres>.json`, líný load): `mista[] = [název, obec, adresa, ORP, [obory], [ZP se smlouvou zařízení 2024]]`.
+- **Obce**: `obce[] = [název, index okresu, index ORP]` nad poli `okres[]` a `orp[]` (názvy shodné se zprávami).
+- **Hranice**: registr eviduje oprávnění, ne smlouvu ani úvazek; smlouva je na IČO zařízení, ne na odbornost, a končí rokem 2024.
+- **Testy**: `tests/zpravy-siti-registr.test.js`. Stránka: `src/zpravy-siti-uzemi.js`.
 
 ### `data/pojistovny-prispevky.json` (stránka Příspěvky)
 

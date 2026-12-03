@@ -51,6 +51,14 @@
       <div id="zpMojeZp" class="zpc-moje" aria-describedby="zpMojeLbl"></div>
     </div>
 
+    <h3 class="section-title zpc-h3" id="moje-uzemi"><span>Moje území: koho tu pojišťovny hledají</span></h3>
+    <p class="zpc-note">Zadejte obec. Uvidíte, ve kterých oborech u vás pojišťovny hlásí zájem o nového poskytovatele, jak velkou síť tam vykazují a kdo tam podle registru ÚZIS ordinuje.</p>
+    <div id="zpsMojeUzemi"></div>
+
+    <h3 class="section-title zpc-h3" id="jak-to-funguje"><span>Na co se díváte</span></h3>
+    <p class="zpc-note">Pojišťovna platí péči a musí zajistit, aby byla v dosahu. Zpráva o síti je její vlastní výkaz, jak se jí to daří: s kým má smlouvu, kolik lidí pojišťuje a kde síť doplňuje.</p>
+    <div id="zpsVysvetleni"></div>
+
     <h3 class="section-title zpc-h3" id="souhrn"><span>Co z porovnání plyne</span></h3>
     <div id="zpsSouhrn"><p class="zpc-note" role="status">Načítám zprávy o síti…</p></div>
 
@@ -81,12 +89,13 @@
 
     <div class="zpc-accs">
       <details class="zpc-acc">
-        <summary>Jak stránka vznikla a co neumí · 6</summary>
+        <summary>Jak stránka vznikla a co neumí · 7</summary>
         <div class="zpc-acc-body"><ul>
           <li><b>Zdroj.</b> Weby všech sedmi pojišťoven: VZP 48 PDF, VoZP 51 PDF, ČPZP 47 PDF, OZP 4 PDF, ZPŠ šest souborů XLSX, RBP čtyři soubory XLSX a webový filtr, ZP MV ČR report v Power BI. Pět zpráv jsme stáhli 30. 11. 2026; VoZP a ZPŠ je zveřejnily až během toho dne, staženy jsou 2. 12. 2026.</li>
           <li><b>Zpracování.</b> PDF převedl na text program pdftotext, tabulky čte skript, ne člověk ani jazykový model. Každý součet po územích se kontroluje proti řádku „Celkem“ nebo souhrnu ve zprávě; řádek, kterému skript nerozumí, zastaví zpracování.</li>
           <li><b>Obory.</b> Seznam 48 oborů a jejich členění přebíráme ze zprávy VZP, která kopíruje nařízení vlády. Když pojišťovna dvě odbornosti slučuje (ČPZP neurologii s dětskou neurologií), zůstanou sloučené u první z nich.</li>
-          <li><b>ZP MV ČR.</b> Z reportu bereme jen to, co ukáže bez rozbalování tabulek: celostátní čísla po oborech, ORP u praktiků a zubařů, pojištěnce a okresy se zájmem o smlouvu.</li>
+          <li><b>ZP MV ČR.</b> Report Power BI procházíme tak, jak ho vidí čtenář: všechny záložky, pohled „Regiony“ a tabulky dorolované do konce. Síť máme po ORP (praktici, zubaři, gynekologie) a po okresech u ostatních oborů; zájem o smlouvu pojišťovna uvádí jen po okresech.</li>
+          <li><b>Registr ÚZIS.</b> Počet míst poskytování v oboru je z Národního registru poskytovatelů zdravotních služeb (stav k 3. 12. 2026). Registr eviduje oprávnění, ne smlouvu ani úvazek. Smlouvu zařízení s pojišťovnou známe jen z číselníku ÚZIS ke konci roku 2024.</li>
           <li><b>Jednotky se liší.</b> VZP počítá pracoviště s hlavním místem poskytování, VoZP, ČPZP a ZP MV ČR pracoviště (IČP), OZP pracoviště, ZPŠ a RBP poskytovatele. Úvazky někde jen lékařů, jinde všech nositelů výkonu.</li>
           <li><b>Co stránka neříká.</b> Jak dostupná péče je. Zpráva popisuje smlouvy, ne čekací doby ani to, zda lékař přijímá nové pacienty.</li>
         </ul></div>

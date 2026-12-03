@@ -23658,6 +23658,55 @@ main .zps .zpv-mark, main[data-moje-zp] .zps .zpv-mark, main[data-porovnat-zp] .
 .prl-note { border-top: 1px solid var(--rule2); padding-top: 14px; margin-top: 8px; }
 .prl-note a { color: var(--red); }
 
+/* ---- Zprávy o síti: Moje území a vysvětlení (src/zpravy-siti-uzemi.js) ---- */
+.zpsu-form{position:relative;max-width:520px;margin:0 0 14px}
+.zpsu-form label{display:block;font-family:var(--sans);font-size:13px;font-weight:600;margin:0 0 6px}
+.zpsu-form input{width:100%;min-height:48px;padding:10px 14px;font-family:var(--sans);font-size:17px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:4px;box-sizing:border-box}
+.zpsu-form input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.zpsu-navrhy{position:absolute;z-index:5;left:0;right:0;margin:2px 0 0;padding:0;list-style:none;background:var(--paper);border:1px solid var(--ink);max-height:340px;overflow:auto}
+.zpsu-navrhy button{display:block;width:100%;min-height:44px;padding:8px 14px;text-align:left;font-family:var(--sans);font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);cursor:pointer}
+.zpsu-navrhy button:hover,.zpsu-navrhy button:focus-visible{background:var(--paper2);outline:0}
+.zpsu-navrhy small{display:block;font-size:12px;color:var(--ink-mut)}
+.zpsu-kde{display:flex;flex-wrap:wrap;gap:6px 28px;margin:6px 0 14px;font-family:var(--sans)}
+.zpsu-kde dt{font-size:11.5px;letter-spacing:.03em;color:var(--ink-mut)}
+.zpsu-kde dd{margin:0;font-size:16px;font-weight:600}
+.zpsu-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+.zpsu-tile{border:1px solid var(--rule2);padding:14px 16px;font-family:var(--sans)}
+.zpsu-tile b{display:block;font-family:var(--serif);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.zpsu-tile span{display:block;margin-top:6px;font-size:13px;color:var(--ink-mut);line-height:1.4}
+.zpsu-tile--hl{border:2px solid var(--ink)}
+.zpsu-h4{font-family:var(--sans);font-size:15px;font-weight:700;margin:22px 0 8px}
+.zpsu-tbl th small,.zpsu-tbl td small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-mut);white-space:normal}
+.zpsu-tbl tbody th{white-space:normal;min-width:190px}
+.zpsu-meter b{font-size:16px}
+.zpsu-zp{display:inline-block;padding:1px 7px;margin:1px 0;border:1px solid var(--rule2);border-radius:999px;font-size:12px;white-space:nowrap}
+.zpsu-zp--ano{border-color:var(--ink);font-weight:600}
+.zpsu-btn{margin-left:8px;min-height:32px;padding:4px 10px;font-family:var(--sans);font-size:12.5px;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:999px;cursor:pointer}
+.zpsu-btn:hover,.zpsu-btn[aria-expanded="true"]{background:var(--paper2)}
+.zpsu-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.zpc-tbl tr.zpsu-mista-tr td{text-align:left;white-space:normal;background:var(--paper2);padding:12px 16px}
+.zpsu-mista{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 20px;max-height:420px;overflow:auto}
+.zpsu-mista li{font-family:var(--sans);font-size:13px;line-height:1.35;padding:6px 0;border-bottom:1px solid var(--rule)}
+.zpsu-mista li b,.zpsu-mista li span{display:block}
+.zpsu-mista li span{color:var(--ink-mut)}
+.zpsu-mista .zpsu-sml{font-size:11.5px}
+.zpsu-schema-wrap{overflow-x:auto;border:1px solid var(--rule2);padding:10px;margin:0 0 6px}
+.zpsu-schema{display:block;width:100%;min-width:640px;height:auto}
+.zpsu-s-box{fill:var(--paper);stroke:var(--rule2);stroke-width:1.2}
+.zpsu-s-hl{fill:var(--paper2);stroke:var(--ink);stroke-width:2}
+.zpsu-s-t1{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--ink)}
+.zpsu-s-t2{font-family:var(--sans);font-size:11.5px;fill:var(--ink-mut)}
+.zpsu-s-ln{stroke:var(--ink);stroke-width:1.4;fill:none}
+.zpsu-s-ar{fill:var(--ink)}
+.zpsu-anat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:1px solid var(--rule2);margin:0 0 8px}
+.zpsu-anat-b{padding:14px 16px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--sans)}
+.zpsu-anat-b b{display:block;font-family:var(--serif);font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.zpsu-anat-b i{display:block;font-style:normal;font-size:12px;letter-spacing:.03em;color:var(--ink-mut);min-height:16px}
+.zpsu-anat-b p{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--ink)}
+.zpsu-proc{font-family:var(--serif);font-size:15.5px;line-height:1.5;max-width:74ch;padding-left:1.3em;margin:0 0 18px}
+.zpsu-proc li{margin-bottom:8px}
+@media print{.zpsu-form,.zpsu-btn{display:none}}
+
 /* ── Zdravotnictví dnes (hlasy.html) ─────────────────────────────────── */
 .hl-pad { padding-left: 40px; padding-right: 40px; }
 .hl-h { font-family: var(--serif); font-size: 1.5rem; margin: 28px 40px 8px; }

@@ -321,6 +321,30 @@ export function dsrRadky(odpoved) {
   return { radky, uplne: !ds.RT };
 }
 
+/**
+ * Složí okna jedné tabulky reportu Power BI (soubor T_<číslo>.okna.json) do jednoho seznamu řádků.
+ * Report vrací dlouhou tabulku po částech a sousední okna se překrývají: poslední řádek okna bývá
+ * jen záhlaví skupiny bez čísel a další okno ho zopakuje celý. Řádek se proto pozná podle textových
+ * sloupců (odbornost, kraj, okres, ORP, typ poskytovatele) a vyhrává ten, který nese víc čísel.
+ * `uplne` = poslední okno už nehlásí pokračování (RT).
+ */
+export function dsrOkna(soubor) {
+  const okna = soubor?.okna || [];
+  const mapa = new Map();
+  let uplne = okna.length > 0;
+  okna.forEach((o, i) => {
+    const d = dsrRadky(o);
+    if (i === okna.length - 1) uplne = d.uplne;
+    for (const r of d.radky) {
+      const klicR = Object.entries(r).filter(([k, v]) => typeof v === 'string' && !k.startsWith('Míry.')).map(([k, v]) => `${k}=${v}`).join('|');
+      const cisel = Object.values(r).filter((v) => typeof v === 'number').length + (r.X ? r.X.filter((x) => x != null).length : 0);
+      const ma = mapa.get(klicR);
+      if (!ma || cisel > ma.cisel) mapa.set(klicR, { r, cisel });
+    }
+  });
+  return { radky: [...mapa.values()].filter((x) => x.cisel > 0).map((x) => x.r), uplne, pohled: soubor?.pohled || null, oken: okna.length };
+}
+
 // ---------------------------------------------------------------------------------------------
 // VoZP (201) — pdftotext -layout, jedna odbornost = jeden soubor + tři přehledy preferovaných lokalit
 // ---------------------------------------------------------------------------------------------

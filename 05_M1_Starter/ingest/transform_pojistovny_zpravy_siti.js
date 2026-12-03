@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { KRAJE, klic, parseVzp, parseCpzp, parseCpzpZmeny, parseCpzpPojistenci, parseOzpTabulka, parseOzpZajem, dsrRadky, parseVozp, parseVozpLokality, parseZps } from './lib/zpravy-siti-parse.js';
+import { KRAJE, klic, parseVzp, parseCpzp, parseCpzpZmeny, parseCpzpPojistenci, parseOzpTabulka, parseOzpZajem, dsrRadky, dsrOkna, parseVozp, parseVozpLokality, parseZps } from './lib/zpravy-siti-parse.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MAPPING_FILE = path.resolve(__dirname, 'mapping', 'pojistovny_zpravy_siti.json');
@@ -77,7 +77,9 @@ export function sestav(srcDir, mapping) {
     if (!mekce) nenalezeno.add(`${zp}: ${uroven} „${nazev}“`);
     return null;
   };
-  for (const r of vzpOrp.radky) { const u = uzemi(r.uzemi, 'orp', '111'); if (u) krajUzemi.orp.set(u, r.kraj); }
+  // VZP píše v tabulce ORP „Královehradecký kraj“ — kraj se srovná na kanonický název
+  const kanonKraj = (k) => KRAJE.find((x) => klic(x) === klic(k || '')) || k;
+  for (const r of vzpOrp.radky) { const u = uzemi(r.uzemi, 'orp', '111'); if (u) krajUzemi.orp.set(u, kanonKraj(r.kraj)); }
   const krajOkresu = (okres) => krajUzemi.okres.get(okres);
 
   const poradiKraje = new Map(KRAJE.map((k, i) => [k, i]));
@@ -248,21 +250,100 @@ export function sestav(srcDir, mapping) {
     z.cr = { pracoviste: s.p, uvazky: r2(s.u), pojistenci: mvPojCelkem, uvazky_koho: 'nositelů výkonu', osob: s.osob };
     if (mvSlouceno[kod]) { z.pozn.push(`ZP MV ČR uvádí odbornosti ${mvSlouceno[kod].join(' a ')} dohromady.`); for (const d of mvSlouceno[kod].slice(1)) { const od = oborPodleKodu(d); if (od && od.id !== o.id) zaznam(od.id, '211').viz = o.id; } }
   }
-  // území sítě: jen tabulky, které report vrátil celé (praktici pro dospělé a zubaři po ORP)
-  for (const [t, kod] of [['2.1', '001'], ['2.3', '014']]) {
-    const d = pbi(t);
-    if (!d.uplne) continue;
-    const z = zaznam(kod, '211');
-    z.uroven = 'orp';
-    for (const r of d.radky) {
-      // pracoviště, která report nepřiřadil žádnému ORP: v součtu ČR jsou, v území ne
-      if (r['d_uj_zp_orp_obec.ORP'] === 'Nezařazeno') { z.cr.mimo_uzemi = (z.cr.mimo_uzemi || 0) + (mira(r, 'Počet IČP') || 0); continue; }
-      const u = uzemi(r['d_uj_zp_orp_obec.ORP'], 'orp', '211');
+  // ---- území sítě: všechna okna tabulek (pohled REGIONY tam, kde ho report má) --------------------
+  const okna = (t) => { const d = dsrOkna(JSON.parse(cti('zpmv', `T_${t}.okna.json`))); if (!d.uplne) chyby.push(`zpmv/T_${t}.okna: tabulka není dorolovaná do konce`); return d; };
+  const icp = (r) => mira(r, 'Počet IČP') || 0;
+  const uvz = (r) => mira(r, 'Počet úvazků') || 0;
+  // pojištěnci po ORP (T 1.3)
+  const mvPojOrp = new Map();
+  for (const r of okna('1.3').radky) {
+    if (r['DAX_region.ORP'] === 'Nezařazeno' || !r['DAX_region.ORP']) continue;
+    const u = uzemi(r['DAX_region.ORP'], 'orp', '211 pojištěnci');
+    if (u) mvPojOrp.set(u, (mvPojOrp.get(u) || 0) + r.X[r.X.length - 1]);
+  }
+  kontrola('211', 'pojištěnci: součet ORP + nezařazení = součet okresů', mvPojCelkem, soucet(okna('1.3').radky, (r) => r.X[r.X.length - 1]));
+  const mvPojKraj = new Map([...doKraju(new Map([...mvPojOkres].map(([u, poj]) => [u, { p: 0, u: 0, poj }])))].map(([k, v]) => [k, v.poj]));
+  // a) obory po ORP: praktici, PLDD, zubaři, gynekologie (T 2.1–T 2.5)
+  const mvOrp = (t) => {
+    const mapa = new Map(); let mimo = 0; let mimoU = 0;
+    for (const r of okna(t).radky) {
+      if (r['d_uj_zp_orp_obec.ORP'] === 'Nezařazeno') { mimo += icp(r); mimoU = r2(mimoU + uvz(r)); continue; } // v součtu ČR jsou, v území ne
+      const u = uzemi(r['d_uj_zp_orp_obec.ORP'], 'orp', `211 T ${t}`);
       if (!u) continue;
-      const s = z.uzemi.get(u) || { p: 0, u: 0, poj: null, z: null };
-      s.p += mira(r, 'Počet IČP') || 0; s.u = r2(s.u + (mira(r, 'Počet úvazků') || 0));
-      z.uzemi.set(u, s);
+      const x = mapa.get(u) || { p: 0, u: 0 };
+      x.p += icp(r); x.u = r2(x.u + uvz(r));
+      mapa.set(u, x);
     }
+    return { mapa, mimo, mimoU };
+  };
+  // T 2.4 je „ambulantní gynekologie“ = 603 + 604 dohromady, T 2.5 je samotná 604: 603 = rozdíl
+  const gyn = mvOrp('2.4'); const detGyn = mvOrp('2.5');
+  for (const [u, x] of detGyn.mapa) {
+    const g = gyn.mapa.get(u);
+    if (!g || g.p < x.p) { chyby.push(`zpmv: ${u} má víc pracovišť dětské gynekologie (T 2.5) než gynekologie celkem (T 2.4)`); continue; }
+    g.p -= x.p; g.u = r2(Math.max(0, g.u - x.u));
+  }
+  const zapisOrp = (kod, { mapa, mimo, mimoU }, pozn) => {
+    const z = zaznam(kod, '211');
+    z.uroven = 'orp'; delete z.viz;
+    if (mimo) z.cr.mimo_uzemi = mimo;
+    for (const u of seznamUzemiNazvy('orp')) { const x = mapa.get(u) || { p: 0, u: 0 }; z.uzemi.set(u, { p: x.p, u: x.u, poj: mvPojOrp.get(u) ?? null, z: null }); }
+    if (pozn) z.pozn.push(pozn);
+    const soucetP = soucet([...mapa.values()], (x) => x.p) + mimo;
+    kontrola('211', `${kod} IČP: součet ORP = souhrn (T 2.0)`, z.cr.pracoviste, soucetP);
+    kontrola('211', `${kod} úvazky: součet ORP = souhrn (T 2.0)`, z.cr.uvazky, soucet([...mapa.values()], (x) => x.u) + mimoU, Math.max(0.5, mapa.size * 0.02));
+  };
+  // 604 má vlastní obor (krajská úroveň): ze souhrnu 603+604 se odečte
+  const cr604 = { p: soucet([...detGyn.mapa.values()], (x) => x.p) + detGyn.mimo, u: r2(soucet([...detGyn.mapa.values()], (x) => x.u) + detGyn.mimoU) };
+  { const z603 = zaznam('603', '211'); z603.cr.pracoviste -= cr604.p; z603.cr.uvazky = r2(z603.cr.uvazky - cr604.u); z603.pozn = z603.pozn.filter((x) => !/dohromady/.test(x)); }
+  zapisOrp('001', mvOrp('2.1'));
+  zapisOrp('002', mvOrp('2.2'));
+  zapisOrp('014', mvOrp('2.3'));
+  zapisOrp('603', gyn, 'ZP MV ČR uvádí gynekologii včetně dětské (T 2.4); dětská gynekologie z T 2.5 je odečtena.');
+  { // dětská gynekologie: zpráva ji má po ORP, obor se sleduje po krajích
+    const o604 = oborPodleKodu('604');
+    if (o604) {
+      const z = zaznam(o604.id, '211'); delete z.viz;
+      z.cr = { pracoviste: cr604.p, uvazky: cr604.u, pojistenci: mvPojCelkem, uvazky_koho: 'nositelů výkonu' };
+      z.uroven = o604.uroven;
+      const poKrajich = new Map();
+      for (const r of okna('2.5').radky) { // kraj bere z řádku reportu
+        if (r['d_uj_zp_orp_obec.ORP'] === 'Nezařazeno') continue;
+        const k = KRAJE.find((x) => klic(x) === klic(r['d_uj_zp_okres.Kraj'] || ''));
+        if (!k) { chyby.push(`zpmv T 2.5: neznámý kraj „${r['d_uj_zp_okres.Kraj']}“`); continue; }
+        const c = poKrajich.get(k) || { p: 0, u: 0 }; c.p += icp(r); c.u = r2(c.u + uvz(r)); poKrajich.set(k, c);
+      }
+      if (detGyn.mimo) z.cr.mimo_uzemi = detGyn.mimo;
+      for (const k of KRAJE) { const x = poKrajich.get(k) || { p: 0, u: 0 }; z.uzemi.set(k, { p: x.p, u: x.u, poj: mvPojKraj.get(k) ?? null, z: null }); }
+      z.pozn.push('ZP MV ČR uvádí dětskou gynekologii po ORP (T 2.5); sečteno do krajů.');
+    }
+  }
+  // b) obory po okresech a krajích: pohled REGIONY (odbornost × kraj × okres × typ poskytovatele)
+  const mvOkres = new Map(); // oborId → Map(okres → {p,u})
+  const mvOkresMimo = new Map(); const mvOkresMimoU = new Map();
+  for (const t of ['2.6', '2.7', '2.8', '2.9', '2.10']) {
+    for (const r of okna(t).radky) {
+      const o = oborPodleKodu(kodZ(r['XLS_vybrane_odbornosti.pzs_odb_text']));
+      if (!o) continue;
+      if (r['d_uj_zp_okres.Okres'] === 'Nezařazeno' || !r['d_uj_zp_okres.Okres']) { mvOkresMimo.set(o.id, (mvOkresMimo.get(o.id) || 0) + icp(r)); mvOkresMimoU.set(o.id, r2((mvOkresMimoU.get(o.id) || 0) + uvz(r))); continue; }
+      const okres = uzemi(r['d_uj_zp_okres.Okres'], 'okres', `211 T ${t}`);
+      if (!okres) continue;
+      if (!mvOkres.has(o.id)) mvOkres.set(o.id, new Map());
+      const x = mvOkres.get(o.id).get(okres) || { p: 0, u: 0 };
+      x.p += icp(r); x.u = r2(x.u + uvz(r));
+      mvOkres.get(o.id).set(okres, x);
+    }
+  }
+  for (const [oborId, mapa] of mvOkres) {
+    const o = obory.find((x) => x.id === oborId);
+    const z = zaznam(oborId, '211');
+    if (z.viz || z.uroven === 'orp') continue;
+    z.uroven = o.uroven;
+    if (mvOkresMimo.get(oborId)) z.cr.mimo_uzemi = mvOkresMimo.get(oborId);
+    const radky = new Map(seznamUzemiNazvy('okres').map((u) => { const x = mapa.get(u) || { p: 0, u: 0 }; return [u, { p: x.p, u: x.u, poj: mvPojOkres.get(u) ?? null, z: null }]; }));
+    z.uzemi = o.uroven === 'kraj' ? new Map([...doKraju(radky)].map(([k, v]) => [k, { p: v.p, u: v.u, poj: v.poj, z: null }])) : radky;
+    kontrola('211', `${oborId} IČP: součet okresů = souhrn`, z.cr.pracoviste, soucet([...mapa.values()], (x) => x.p) + (mvOkresMimo.get(oborId) || 0));
+    kontrola('211', `${oborId} úvazky: součet okresů = souhrn`, z.cr.uvazky, soucet([...mapa.values()], (x) => x.u) + (mvOkresMimoU.get(oborId) || 0), Math.max(0.5, mapa.size * 0.02));
   }
   // zájem o smlouvu: u všech oborů po okresech
   const mvZajem = new Map(); // oborId → Set(okres)
@@ -279,13 +360,14 @@ export function sestav(srcDir, mapping) {
     const z = data[o.id]['211'];
     if (!z || z.viz) continue;
     if (!o.kody.some((k) => mvRozsahZajmu.has(k))) { z.pozn.push('ZP MV ČR u tohoto oboru území se zájmem o smlouvu neuvádí.'); continue; }
-    const okresy = [...(mvZajem.get(o.id) || [])];
-    z.zajem_okresy = okresy.length;
+    const okresy = new Set(mvZajem.get(o.id) || []);
+    z.zajem_okresy = okresy.size;
     if (o.uroven === 'orp') { z.zajem_uroven = 'okres'; continue; } // okresy nejdou převést na ORP
-    if (!z.uroven) { // síť po území nemáme, zájem ano: řádky nesou jen pojištěnce a zájem
-      z.uroven = o.uroven; z.jen_zajem = true;
-      const mapa = new Map([...mvPojOkres].map(([u, poj]) => [u, { p: null, u: null, poj, z: okresy.includes(u) }]));
-      z.uzemi = o.uroven === 'kraj' ? new Map([...doKraju(mapa)].map(([k, v]) => [k, { ...v, p: null, u: null }])) : mapa;
+    if (!z.uroven) z.uroven = o.uroven;
+    if (o.uroven === 'okres') {
+      for (const u of seznamUzemiNazvy('okres')) { const x = z.uzemi.get(u) || { p: 0, u: 0, poj: mvPojOkres.get(u) ?? null }; x.z = okresy.has(u); z.uzemi.set(u, x); }
+    } else {
+      for (const k of KRAJE) { const x = z.uzemi.get(k) || { p: 0, u: 0, poj: mvPojKraj.get(k) ?? null }; const cast = [...okresy].filter((ok) => krajOkresu(ok) === k).length; x.z = cast > 0; if (cast) x.z_cast = cast; z.uzemi.set(k, x); }
     }
   }
 

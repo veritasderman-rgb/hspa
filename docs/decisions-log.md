@@ -13,6 +13,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 - **Proč**: Workflow od 5. 11. 2026 padá na chybějících secretech `ANTHROPIC_API_KEY`/`BREVO_API_KEY`. Fallback přes MCP nechával kampaně jako koncept, který měl vydavatel naplánovat ručně. Vydání 6. a 13. 11. tak neodešla vůbec, vydání 20. 11. odejde až 29. 11.
 - **Důsledek**: Koncept čekající na ruční naplánování **nevracet**. Rutina neplánuje na jiný čas než 11:00 a nikdy neposílá hned. Čas, který vydavatel u kampaně ručně posunul, nepřepisuje. Po 10:00 místního času vydání nezakládá.
 
+## 2026-12-03 — Zprávy o síti: celý report ZP MV ČR, registr ÚZIS a „Moje území“
+
+- **PR**: `claude/optimistic-ptolemy-xux9fw`, třída B
+- **Co**: (1) Report Power BI ZP MV ČR se prochází celý (tlačítko Regiony, rolování tabulek): síť po území u 48 oborů místo 2, kontrolních součtů 281 místo 186. (2) Nový builder spojuje registr ÚZIS (NRPZS), číselník smluvních zařízení a převodník obcí; stránka má sekci „Moje území“ (obec → kdo tu koho hledá, kdo tu ordinuje) a vysvětlení se schématem. (3) `docs/zpravy-siti-metodika-a-106.md`: srovnatelnost zpráv a návrhy žádostí podle zákona č. 106/1999 Sb.
+- **Proč**: zadání vydavatele: ověřit, že je načteno vše, získat srovnatelná data po území, vysvětlit čtenáři, na co se dívá, a napojit registr.
+- **Důsledek**: (1) Do reportu Power BI se **neposílají vlastní dotazy**; fetcher jen kliká a roluje jako čtenář. (2) Počet míst z registru **není norma ani kontrola smluv**: registr eviduje oprávnění. Nepsat „mělo by jich být“. (3) Seznamy míst jsou v `data/pojistovny-zpravy-siti-mista/`, aby zůstaly za heslem srovnávače. (4) Název kraje ze zpráv se srovnává na kanonický (VZP píše „Královehradecký“).
+
 ## 2026-11-30 — Srovnávač: zprávy o síti podle § 52a jako strojově čtený dataset
 
 - **PR**: `claude/optimistic-ptolemy-xux9fw`, třída C (nová stránka pod heslem, tvrzení o pojmenovaných institucích)

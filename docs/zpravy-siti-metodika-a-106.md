@@ -1,0 +1,175 @@
+# Zprávy o síti (§ 52a): co je srovnatelné, co ne, a návrh žádostí podle zákona č. 106/1999 Sb.
+
+Stav k 3. 12. 2026. Podklad pro vydavatele; žádosti jsou návrhy, nic nebylo odesláno.
+Čísla pocházejí z `05_M1_Starter/data/pojistovny-zpravy-siti.json` (generuje
+`ingest/transform_pojistovny_zpravy_siti.js`), nejsou psaná ručně.
+
+## 1. Je načteno všechno?
+
+Prošli jsme znovu weby všech sedmi pojišťoven a porovnali je s uloženými snímky.
+
+| Pojišťovna | Co je na webu | Co čteme | Výsledek kontroly |
+|---|---|---|---|
+| VZP | 48 PDF | 48 PDF | beze změny od 30. 11. |
+| VoZP | 51 PDF | 51 PDF | beze změny od 2. 12. |
+| ČPZP | 47 PDF | 47 PDF | beze změny |
+| OZP | 4 PDF | 4 PDF | stejné soubory, jen jiný parametr v adrese |
+| ZPŠ | 6 XLSX | 6 XLSX | beze změny |
+| RBP | 4 XLSX a webový filtr | obojí | XLSX nahrány znovu se stejným obsahem |
+| ZP MV ČR | report Power BI | **nově celý** | viz níže |
+
+Skutečná mezera byla jen u ZP MV ČR. Report má u specialistů tlačítko „REGIONY“ a dlouhé tabulky
+vrací po částech při rolování. Původní stažení bralo jen první obrazovku každé záložky. Teď se
+report prochází celý: všechny záložky, pohled Regiony, tabulky dorolované do konce.
+
+| ZP MV ČR | před | po |
+|---|---|---|
+| obory se sítí po území | 2 ze 48 | 48 ze 48 |
+| mezery v auditu úplnosti srovnávače (všechny datasety) | 615 | 18, z toho 11 ve zprávách o síti |
+| kontrolní součty proti souhrnu reportu | 186 celkem | 281 celkem, všechny sedí |
+
+Zbylých 11 mezer u ZP MV ČR jsou údaje, které pojišťovna v reportu nemá (území zájmu u pěti oborů,
+změny za rok), ne chyba načtení.
+
+Při kontrole se našla i jedna chyba v našem převodu: zpráva VZP píše v tabulce po ORP
+„Královehradecký kraj“ (krátké e). Patnáct ORP tak mělo kraj, který neodpovídal ostatním tabulkám.
+Opraveno, hlídá test.
+
+## 2. Co zákon žádá a co neřeší
+
+§ 52a zákona č. 48/1997 Sb. ukládá pojišťovně zveřejnit do 30. listopadu zprávu se stavem
+k 1. říjnu. Zpráva má obsahovat:
+
+1. počet smluvních poskytovatelů ambulantní péče včetně úvazků nositelů výkonů, v oborech nařízení
+   vlády o místní dostupnosti, v členění na kraje, okresy nebo ORP podle dojezdové doby oboru;
+2. změny v síti za období 1. 10. předchozího roku až 30. 9.;
+3. počet pojištěnců v témže členění;
+4. území, kde má pojišťovna zájem uzavřít novou smlouvu, v témže členění;
+5. pravidla, podle kterých o smlouvách rozhoduje.
+
+Zákon **neurčuje**:
+
+- formát (PDF, tabulka, interaktivní report) ani strojovou čitelnost;
+- co přesně je „poskytovatel“ (IČO, zařízení IČZ, pracoviště IČP);
+- jak se počítá úvazek a čí (jen lékařů, nebo všech nositelů výkonu);
+- podle čeho pojišťovna území označí jako „se zájmem“;
+- kdo plnění kontroluje a kdo vydává metodiku.
+
+Znění § 52a jsme ověřili v plném textu; dozorovou pravomoc ministerstva nad pojišťovnami zde
+neposuzujeme a před odesláním žádosti je třeba ji ověřit v zákonech č. 551/1991 Sb. a č. 280/1992 Sb.
+
+## 3. V čem se zprávy liší
+
+| | VZP | VoZP | ČPZP | OZP | ZPŠ | ZP MV ČR | RBP |
+|---|---|---|---|---|---|---|---|
+| Jednotka sítě | pracoviště s hlavním místem | pracoviště (IČP) | zařízení i pracoviště | poskytovatelé i pracoviště | poskytovatelé | poskytovatelé, zařízení i pracoviště | poskytovatelé |
+| Úvazky | ano | ano | chybí u CT/MR | ano | ano | ano | ano |
+| Obory | 48 | 48 | 44 samostatně (část slučuje) | 47 | 48 | 48 | 48 |
+| Členění sítě | podle nařízení | podle nařízení | podle nařízení | podle nařízení | podle nařízení | podle nařízení | podle nařízení |
+| Změny za rok | ano | **ne** | ano | dva stavy vedle sebe, bez vyčíslení | **ne** | **ne** | ano |
+| Pojištěnci po území | u oboru, ne samostatně | ano | ano | ano | ano | ano | ano |
+| Zájem: členění | jako síť, navíc obce | jako síť | jako síť | jiné než síť (obce, okresy) | jako síť | jen okresy, i u oborů po ORP | až na ORP |
+| Zájem: chybí u oborů | 0 | 0 | 0 | 0 | 0 | 5 | 8 |
+| Zájem: kolik chybí | úvazky | ne | ne | ne | slovní hodnocení | ne | ne |
+| Podíl území se zájmem | 27 % | 38 % | 83 % | 9 % | 60 % | 14 % | 21 % |
+| Forma | PDF | PDF | PDF | PDF, neoznačeno jako zpráva | XLSX | Power BI, bez souboru | XLSX a web |
+
+Poslední řádek s procenty je nejsilnější doklad, že „zájem“ neznamená u pojišťoven totéž: ČPZP
+ho hlásí v 83 % území, OZP v 9 %. Sítě přitom mají podobné (u praktických lékařů 4 736 a 4 924
+pracovišť). Rozdíl není v dostupnosti péče, ale v tom, jak kdo pojem chápe.
+
+Žádná zpráva nesplňuje všech deset sledovaných náležitostí bez výhrady.
+
+## 4. Co z toho plyne pro srovnání
+
+- **Srovnatelné:** které území pojišťovna označila (ano/ne), počty pracovišť tam, kde pojišťovna
+  pracoviště uvádí, a pojištěnci.
+- **Srovnatelné s výhradou:** úvazky (různý okruh osob), počty u ZPŠ a RBP (poskytovatelé, ne pracoviště).
+- **Nesrovnatelné:** míra zájmu mezi pojišťovnami; meziroční změny (má je jen část).
+- **Nelze sčítat:** pracoviště ani úvazky přes pojišťovny. Tentýž lékař je ve zprávě každé
+  pojišťovny, se kterou má smlouvu.
+
+Stránka proto u území ukazuje, **kolik pojišťoven** zájem hlásí, a rozpětí jejich sítí, ne součet.
+Jako nezávislý jmenovatel přidává počet míst poskytování z registru ÚZIS (NRPZS). Registr eviduje
+oprávnění, ne smlouvy; je to kontext, ne kontrola.
+
+## 5. Návrh žádosti: Ministerstvo zdravotnictví
+
+Adresát: Ministerstvo zdravotnictví, podatelna nebo datová schránka. Žadatel doplní své údaje
+podle § 14 odst. 2 zákona č. 106/1999 Sb.
+
+> **Žádost o poskytnutí informací podle zákona č. 106/1999 Sb.**
+>
+> Zdravotní pojišťovny letos poprvé zveřejnily zprávy o síti smluvních poskytovatelů podle § 52a
+> zákona č. 48/1997 Sb. Zprávy se liší jednotkou (poskytovatel, zařízení, pracoviště), okruhem osob,
+> jejichž úvazky uvádějí, členěním území se zájmem o smlouvu i formou (PDF, XLSX, interaktivní
+> report bez souboru ke stažení). Tři ze sedmi zpráv neobsahují změny v síti za období
+> 1. 10. 2025 až 30. 9. 2026. Žádám proto o tyto informace:
+>
+> 1. Vydalo ministerstvo k § 52a metodický pokyn, výklad, vzor zprávy nebo jiný dokument určený
+>    pojišťovnám? Pokud ano, žádám o jeho kopii a datum, kdy byl pojišťovnám zaslán.
+> 2. Pokud ne: připravuje ho, a v jakém termínu?
+> 3. Projednávalo ministerstvo obsah nebo tvar zprávy s pojišťovnami nebo jejich svazem před
+>    30. 11. 2026? Žádám o zápisy nebo jiné záznamy z těchto jednání.
+> 4. Kontrolovalo nebo bude ministerstvo kontrolovat, zda zprávy obsahují náležitosti podle
+>    § 52a odst. 1 a 2? Podle jakého ustanovení a s jakým výsledkem?
+> 5. Co ministerstvo považuje za „smluvního poskytovatele“ ve smyslu § 52a: poskytovatele (IČO),
+>    zařízení (IČZ), nebo pracoviště (IČP)?
+> 6. Čí úvazky má zpráva podle ministerstva uvádět: jen lékařů, nebo všech nositelů výkonů?
+> 7. Má ministerstvo zprávy všech sedmi pojišťoven ve strojově čitelné podobě? Pokud ano, žádám
+>    o ně v této podobě.
+> 8. Využívá ministerstvo zprávy při hodnocení místní dostupnosti podle nařízení vlády
+>    č. 307/2012 Sb.? Jakým způsobem?
+>
+> Informace žádám elektronicky.
+
+## 6. Návrh žádosti: zdravotní pojišťovna
+
+Jeden text se společnou částí a odstavcem podle pojišťovny. Před odesláním ověřit, že je pojišťovna
+povinným subjektem podle § 2 odst. 1 zákona č. 106/1999 Sb. (veřejná instituce); u zaměstnaneckých
+pojišťoven to vyplývá z judikatury, kterou jsme v této rešerši neověřovali.
+
+> **Žádost o poskytnutí informací podle zákona č. 106/1999 Sb.**
+>
+> Žádost se týká zprávy o síti smluvních poskytovatelů, kterou jste zveřejnili podle § 52a zákona
+> č. 48/1997 Sb. se stavem k 1. 10. 2026.
+>
+> 1. Co ve zprávě počítáte jako smluvního poskytovatele: poskytovatele (IČO), zařízení (IČZ),
+>    nebo pracoviště (IČP)? Pokud jinou jednotku než ostatní pojišťovny, z jakého důvodu?
+> 2. Čí úvazky zpráva uvádí a z jakého zdroje (příloha č. 2 smlouvy, jiný)?
+> 3. Podle jakého pravidla označujete území jako území se zájmem o novou smlouvu? Žádám o vnitřní
+>    předpis, metodiku nebo jiný dokument, který pravidlo popisuje.
+> 4. Postupovali jste podle metodiky ministerstva nebo dohody mezi pojišťovnami? Pokud ano,
+>    žádám o její kopii.
+> 5. Žádám o data zprávy ve strojově čitelném formátu (CSV nebo XLSX) v členění, ve kterém jste
+>    je zveřejnili.
+> 6. *(odstavec podle pojišťovny, viz níže)*
+>
+> Informace žádám elektronicky.
+
+Odstavec 6 podle pojišťovny:
+
+| Pojišťovna | Otázka |
+|---|---|
+| VZP | Proč zpráva uvádí pracoviště s hlavním místem poskytování, ne počet poskytovatelů? Žádám o počty pojištěnců po ORP, okresech a krajích v samostatné tabulce. |
+| VoZP | Zpráva neobsahuje změny v síti za období 1. 10. 2025 až 30. 9. 2026 (§ 52a odst. 1). Žádám o ně v členění zprávy. |
+| ČPZP | U počítačové tomografie a magnetické rezonance chybí úvazky. Žádám o ně. Zájem hlásíte v 83 % území; žádám o pravidlo, podle kterého je území takto označeno. |
+| OZP | Dokumenty nejsou označené jako zpráva o síti a neodkazují na § 52a: jde o zprávu podle tohoto ustanovení? Chybí obor počítačová tomografie a magnetická rezonance. Území se zájmem jsou v jiném členění než síť. Žádám o vyčíslení změn v síti. |
+| ZPŠ | Zpráva neobsahuje změny v síti za období 1. 10. 2025 až 30. 9. 2026. Žádám o ně v členění zprávy. |
+| ZP MV ČR | Zpráva je jen interaktivní report bez souboru ke stažení. Území se zájmem uvádíte po okresech i u oborů, které se sledují po ORP, a u pěti oborů chybí. Zpráva neobsahuje změny v síti. Žádám o doplnění. |
+| RBP | U osmi oborů chybí území se zájmem o smlouvu. Žádám o ně, nebo o sdělení, že zájem v těchto oborech nemáte. |
+
+## 7. Dvě dřívější rozpracované žádosti
+
+V e-mailu vydavatele jsou z 30. 11. dva koncepty (VoZP, ZPŠ) s dotazem, kde zpráva je. Obě
+pojišťovny ji mezitím zveřejnily, koncepty jsou obsahem zastaralé a je namístě je smazat.
+
+## 8. Jak data obnovit
+
+```bash
+npm run data:pojistovny-zpravy-siti            # weby pojišťoven + Power BI (asi 25 minut)
+npm run data:pojistovny-zpravy-siti-registr    # registr ÚZIS, číselník IČZ, vazba ČSÚ (asi 100 MB stahování)
+```
+
+Registr se stahuje do `ingest/cache/` a do repa jdou jen výstupy:
+`data/pojistovny-zpravy-siti-registr.json`, `data/pojistovny-zpravy-siti-mista/*.json`, `data/obce-uzemi.json`.
