@@ -52,6 +52,22 @@ Všechno o hlasech, dialogu, hudbě, efektech a kreditech je v
 Němé video (žvatlání, titulky) je dál platný formát a záloha, když konektor
 ElevenLabs není k dispozici.
 
+## Páteční video z novin (od 3. 12. 2026)
+
+Týdenní dialog „Kompík a Florence“ o tom, co se za sedm dní psalo a říkalo:
+kolik titulků, které kauzy vedly, kolikrát mluvil zdravotní výbor na plénu.
+Zdrojem faktů není článek, ale stránka `hlasy-tyden.html`.
+
+1. `npm run build:hlasy-tyden -- --do <čtvrtek YYYY-MM-DD>` spočítá týden z dat
+   sběrače, připíše ho do `data/hlasy-tyden.json` a přegeneruje stránku. Starší
+   týdny na ní zůstávají, aby citace starších scénářů dál seděly.
+2. Scénář `scripts/duo-noviny-tyden-<do>.json` s `"article": "hlasy-tyden.html"`;
+   `facts[].quote` jsou věty a řádky seznamů z té stránky. Vzor:
+   `scripts/duo-noviny-tyden-2026-12-03.json`.
+3. Jen počty. Žádné jméno poslance ani autora, žádné hodnocení, kdo mluvil
+   „moc“ nebo „málo“, žádné srovnání s minulým týdnem (sběrač přibírá zdroje).
+   Při shodě počtů řekni obě témata.
+
 Než začneš, přečti podle potřeby:
 - [`references/postavy.md`](references/postavy.md) — kdo je Kompík, jak mluví, emoce a střelka, obsazení
 - [`references/florence.md`](references/florence.md) — styl „Florence komentuje": postava, nálady, gesta, beaty, dramaturgie
