@@ -146,3 +146,12 @@ test('Moje území: seznam míst u ORP přes hranici okresů sedí na počet v r
   assert.ok(registr.orp_okresy.Turnov.length >= 2);
   assert.deepEqual(okresyProMista(d, registr, 'okres', { okres: 'Trutnov' }), ['Trutnov']);
 });
+
+test('zprávy o síti: podíly zájmu napsané ve stránce (a ve videu) odpovídají datům', () => {
+  const html = fs.readFileSync(new URL('../pojistovny-zpravy-siti.html', import.meta.url), 'utf8');
+  const d = cti('data/pojistovny-zpravy-siti.json');
+  const cpzp = Math.round(d.souhrn['205'].podil_zajem);
+  const ozp = Math.round(d.souhrn['207'].podil_zajem);
+  assert.ok(html.includes(`ČPZP hlásí zájem o novou smlouvu v ${cpzp} % území, OZP v ${ozp} %.`),
+    `věta s podíly ve stránce neodpovídá datům (ČPZP ${cpzp} %, OZP ${ozp} %)`);
+});
