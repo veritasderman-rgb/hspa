@@ -231,6 +231,12 @@ export async function main(argv = process.argv.slice(2)) {
     mist_bez_uzemi: reg.bezUzemi,
     bez_protejsku: Object.fromEntries(bezProtejsku.map((id) => [id, mapping.bez_protejsku?.[id] || 'Registr tento obor samostatně nevede nebo ho nelze jednoznačně převést.'])),
     obory: Object.fromEntries(Object.keys(reg.cr).sort().map((id) => [id, { cr: reg.cr[id], uzemi: reg.pocty[id] }])),
+    // ORP, jehož místa leží ve více okresech: stránka musí pro seznam míst načíst všechny
+    orp_okresy: (() => {
+      const m = new Map();
+      for (const [okres, pole] of reg.mista) for (const x of pole) { if (!m.has(x[3])) m.set(x[3], new Set()); m.get(x[3]).add(okres); }
+      return Object.fromEntries([...m].filter(([, o]) => o.size > 1).sort((a, b) => a[0].localeCompare(b[0], 'cs')).map(([orp, o]) => [orp, [...o].sort((a, b) => a.localeCompare(b, 'cs'))]));
+    })(),
     okresy: Object.fromEntries([...reg.mista].sort((a, b) => a[0].localeCompare(b[0], 'cs')).map(([o, p]) => [o, { soubor: `${slugOkresu(o)}.json`, mist: p.length }])),
   };
   fs.writeFileSync(OUT, `${JSON.stringify(doc)}\n`);

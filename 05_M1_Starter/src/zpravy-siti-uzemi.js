@@ -113,6 +113,13 @@ export function mojeUzemiHtml(d, registr, uz) {
     + `Počet pracovišť se mezi pojišťovnami nesčítá, tentýž lékař má zpravidla smlouvu s několika z nich. ${registr ? `Registr ÚZIS: ${esc(registr.jednotka)}, stav k ${esc(registr.stav_k)}.` : ''}</p>`;
 }
 
+/** Okresní soubory, které je třeba načíst pro seznam míst: ORP může ležet ve více okresech. */
+export function okresyProMista(d, registr, uroven, uz) {
+  if (uroven === 'kraj') return d.obory.find((o) => o.uroven === 'okres').uzemi.filter((r) => r.k === uz.kraj).map((r) => r.u);
+  if (uroven === 'orp') return [...new Set([uz.okres, ...(registr?.orp_okresy?.[uz.orp] || [])])];
+  return [uz.okres];
+}
+
 /** Seznam míst z registru pro obor v území. `mista` = spojená pole z okresních souborů. */
 export function mistaHtml(mista, obor, uroven, uzemi, limit = 200) {
   const pole = mista.filter((m) => m[4].includes(obor) && (uroven !== 'orp' || m[3] === uzemi));
@@ -242,7 +249,7 @@ export function bootMojeUzemi(doc, d, nacti) {
     if (otevreny) { otevreny.remove(); m.setAttribute('aria-expanded', 'false'); return; }
     const obor = d.obory.find((o) => o.id === m.dataset.zpsuMista);
     if (!obor) return;
-    const okresy = obor.uroven === 'kraj' ? d.obory.find((o) => o.uroven === 'okres').uzemi.filter((r) => r.k === uz.kraj).map((r) => r.u) : [uz.okres];
+    const okresy = okresyProMista(d, registr, obor.uroven, uz);
     const radek = doc.createElement('tr');
     radek.className = 'zpsu-mista-tr';
     radek.innerHTML = '<td colspan="5"><p class="zpc-note" role="status">Načítám registr…</p></td>';

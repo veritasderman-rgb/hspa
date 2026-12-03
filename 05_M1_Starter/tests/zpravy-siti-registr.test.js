@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { oboryRegistru, prevodOboru, oboryMista, smlouvyPodleIco, sestavRegistr, sestavObce, slugOkresu } from '../ingest/transform_pojistovny_zpravy_siti_registr.js';
 import { klic } from '../ingest/lib/zpravy-siti-parse.js';
-import { hledejObce, uzemiObce, radkyUzemi, mojeUzemiHtml, mistaHtml, anatomieHtml, schemaSvg } from '../src/zpravy-siti-uzemi.js';
+import { hledejObce, uzemiObce, radkyUzemi, mojeUzemiHtml, mistaHtml, okresyProMista, anatomieHtml, schemaSvg } from '../src/zpravy-siti-uzemi.js';
 
 const cti = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const mapping = cti('ingest/mapping/pojistovny_zpravy_siti_registr.json');
@@ -133,4 +133,16 @@ test('ZP MV ČR: síť je po území u všech oborů a součty sedí na souhrn',
   assert.equal(d.kvalita.kontroly_ok, d.kvalita.kontroly_celkem);
   assert.ok(d.kvalita.kontroly_celkem > 250);
   assert.equal(new Set(d.obory.find((o) => o.id === '001').uzemi.map((r) => r.k)).size, 14);
+});
+
+test('Moje území: seznam míst u ORP přes hranici okresů sedí na počet v registru', () => {
+  for (const [orp, okresy] of Object.entries(registr.orp_okresy)) {
+    const uz = { orp, okres: okresy[0], kraj: null };
+    const nacist = okresyProMista(d, registr, 'orp', uz);
+    assert.deepEqual([...nacist].sort(), [...okresy].sort(), orp);
+    const mista = nacist.flatMap((ok) => cti(`data/pojistovny-zpravy-siti-mista/${registr.okresy[ok].soubor}`).mista);
+    for (const id of ['001', '014']) assert.equal(mista.filter((m) => m[4].includes(id) && m[3] === orp).length, registr.obory[id].uzemi[orp] || 0, `${orp} ${id}`);
+  }
+  assert.ok(registr.orp_okresy.Turnov.length >= 2);
+  assert.deepEqual(okresyProMista(d, registr, 'okres', { okres: 'Trutnov' }), ['Trutnov']);
 });
