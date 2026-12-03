@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { validateHlasy, validateDebaty, VALID_KATEGORIE, VALID_TEMA, MAX_CITACE } from '../ingest/validate-hlasy.js';
 import {
   parseRobots, robotsAllows, parseFeed, matchOsoby, selectKandidati, jeZdravotnicke, toMarkdown, fetchHlasy,
-  tema, vaha, toDebaty, mergeDebaty, TEMATA, MAX_NA_ZDROJ,
+  tema, vaha, toDebaty, mergeDebaty, TEMATA,
 } from '../ingest/fetchers/hlasy.js';
 import {
   sortZaznamy, visibleArticles, computeHlasyStats, renderZaznam, KATEGORIE_LABELS,
@@ -336,16 +336,17 @@ test('přehled: téma a váha z titulku', () => {
   assert.equal(tema('Vyhlášení výsledků ankety'), 'ostatni');
 });
 
-test('přehled: strop na zdroj a rostoucí archiv bez duplicit', () => {
+test('přehled: bez stropu na zdroj, rostoucí archiv bez duplicit', () => {
   const d = { zdroje: [{ id: 'a' }], osoby: [] };
-  const kandidati = Array.from({ length: MAX_NA_ZDROJ + 5 }, (_, i) => ({ zdroj: 'a', osoby: [], kdy: '2026-12-01', titulek: `T ${i}`, url: `https://a.example/${i}` }));
+  const kandidati = Array.from({ length: 30 }, (_, i) => ({ zdroj: 'a', osoby: [], kdy: '2026-12-01', titulek: `T ${i}`, url: `https://a.example/${i}` }));
   const nove = toDebaty({ kandidati }, d);
-  assert.equal(nove.length, MAX_NA_ZDROJ);
+  assert.equal(nove.length, 30);
+  assert.equal(toDebaty({ kandidati }, d, { perZdroj: 8 }).length, 8);
   const stejne = [1, 2, 3].map(i => ({ zdroj: 'a', osoby: [], kdy: '2026-12-01', titulek: 'Vyhlášení výběrového řízení', url: `https://a.example/v${i}` }));
   assert.equal(toDebaty({ kandidati: stejne }, d).length, 1);
   const stare = { polozky: [{ kdy: '2026-10-01', titulek: 'Stará', url: 'https://a.example/stara', zdroj: 'a', tema: 'ostatni', vaha: 0 }, nove[0]] };
   const m = mergeDebaty(stare, nove, '2026-12-03T00:00:00Z');
-  assert.equal(m.polozky.length, MAX_NA_ZDROJ + 1);
+  assert.equal(m.polozky.length, 31);
   assert.equal(m.polozky.at(-1).url, 'https://a.example/stara');
 });
 
