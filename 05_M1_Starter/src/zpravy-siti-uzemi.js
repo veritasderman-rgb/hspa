@@ -181,7 +181,7 @@ export function schemaSvg() {
 
 /** Statická část vysvětlení (schéma + tři věci, které je dobré vědět). */
 export function vysvetleniHtml(d) {
-  return `<div class="zpsu-schema-wrap">${schemaSvg()}</div>`
+  return `<div class="zpsu-schema-wrap" tabindex="0" role="region" aria-label="Schéma: jak vzniká zpráva o síti">${schemaSvg()}</div>`
     + '<h4 class="zpsu-h4">Co znamená jedno číslo</h4>'
     + `<div data-zpsu-anat>${anatomieHtml(d)}</div>`
     + '<h4 class="zpsu-h4">Proč čísla pojišťoven nejdou jednoduše srovnat</h4>'
