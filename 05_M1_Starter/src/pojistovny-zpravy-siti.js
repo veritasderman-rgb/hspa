@@ -28,6 +28,7 @@ import { rankedBars, heatmap, coverageMatrix, statTiles, isNum } from './zp-viz.
 import { ZP, ZP_BY_KOD } from './zp-palette.js';
 import { initZpInteract } from './zp-interact.js';
 import { loadJson } from './pojistovny-shared.js';
+import { bootMojeUzemi } from './zpravy-siti-uzemi.js';
 
 const esc = escapeHtml;
 export const DATA_URL = 'data/pojistovny-zpravy-siti.json';
@@ -346,6 +347,7 @@ export function bootZpravySiti(doc = globalThis.document) {
     for (const [id, h] of Object.entries(html)) { const el = doc.getElementById(id); if (el) el.innerHTML = h; }
     try { initZpInteract(doc); } catch (_) { /* interakce jsou vylepšení */ }
     if (!d) return;
+    try { bootMojeUzemi(doc, d, loadJson); } catch (_) { /* sekce Moje území je doplněk */ }
     root.addEventListener('change', (e) => {
       const t = e.target;
       if (t.matches?.('[data-zps-metrika]')) { const box = root.querySelector('[data-zps-sit]'); if (box) { box.innerHTML = sitHtml(d, t.value); try { initZpInteract(doc); } catch (_) { /* vylepšení */ } } }

@@ -81,6 +81,7 @@
     "audit:pojistovny-uplnost": "node scripts/pojistovny-uplnost.js",
     "data:pojistovny-zpravy-siti": "node ingest/fetchers/pojistovny_zpravy_siti.js && node ingest/fetchers/pojistovny_zpravy_siti_zpmv.js && node ingest/transform_pojistovny_zpravy_siti.js",
     "transform:pojistovny-zpravy-siti": "node ingest/transform_pojistovny_zpravy_siti.js",
+    "data:pojistovny-zpravy-siti-registr": "node ingest/transform_pojistovny_zpravy_siti_registr.js",
     "data:pojistovny-mz": "npm run fetch:pojistovny-mz && npm run transform:pojistovny-mz",
     "data:pojistovny-crp": "node ingest/transform_pojistovny_crp.js && node ingest/transform_pojistovny_standardizace.js && node ingest/transform_pojistovny_index_prerozdeleni.js",
     "export:dotaznik": "node scripts/export-dotaznik.js",
