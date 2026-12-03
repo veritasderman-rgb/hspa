@@ -11750,6 +11750,12 @@ html {
   color: var(--ink);
 }
 .theme-toggle svg { display: block; }
+/* Hledat + přepínač motivu tvoří jednu skupinu akcí: mezera mezi nimi je 12 px
+   místo 21 px mezery mezi záložkami. Bez toho se navigace na šířce 1280 px
+   nevejde na jeden řádek (11 položek, 8 z nich se šipkou podmenu) a přepínač
+   spadne sám na druhý řádek — celý obsah stránky se tím posune o 50 px.
+   Hlídá tests/e2e/visual.spec.js „desktopová navigace je na jednom řádku". */
+.site-search-trigger + .theme-toggle { margin-left: -9px; }
 
 @media (max-width: 600px) {
   .site-search-overlay {

@@ -98,6 +98,33 @@ function shot(page, file) {
   });
 }
 
+// Navigace se na desktopu musí vejít na jeden řádek. Když se nevejde (nová
+// položka, další šipka podmenu), přepínač motivu spadne na druhý řádek
+// a posune obsah všech stránek o 50 px — snímky pak padají na stránkách, kde
+// to o subpixel nevyjde, a z diffu není poznat proč (3. 12. 2026, PR #1462).
+// Tenhle test řekne příčinu rovnou.
+test('desktopová navigace je na jednom řádku', async ({ page }) => {
+  // Platí pro desktopovou šířku; na tabletu se navigace láme záměrně a na
+  // mobilu ji nahrazuje hamburger.
+  if (page.viewportSize().width < 1280) return;
+  for (const path of ['/', '/glosar.html', '/kraje.html', '/hlasy.html']) {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts && document.fonts.ready);
+    const rows = () => page.evaluate(() => {
+      const el = document.querySelector('.module-nav');
+      const mids = Array.from(el.children)
+        .map(c => c.getBoundingClientRect())
+        .filter(r => r.width > 0)
+        .map(r => Math.round(r.top + r.height / 2));
+      return new Set(mids).size;
+    });
+    expect(await rows(), `${path}: položky navigace na více řádcích`).toBe(1);
+    // Rezerva: poslední položku rozšíříme o 3 px a řádek se pořád nesmí zalomit.
+    await page.addStyleTag({ content: '.module-nav > :last-child { margin-right: 3px !important; }' });
+    expect(await rows(), `${path}: navigace je na doraz, o 3 px širší se zalomí`).toBe(1);
+  }
+});
+
 for (const { path, name } of PAGES) {
   test(`visual: ${name}`, async ({ page }) => {
     await page.goto(path, { waitUntil: 'networkidle' });
