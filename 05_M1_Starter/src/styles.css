@@ -23813,6 +23813,36 @@ main .zps .zpv-mark, main[data-moje-zp] .zps .zpv-mark, main[data-porovnat-zp] .
 .nv-legenda-list .nv-vaha { margin: 0 .2em; }
 .nv #hlasyList { padding-left: 0; padding-right: 0; }
 
+/* kresby a portréty: vlastní čárové ilustrace, portréty jako novinová rytina */
+.nv-kresby-defs { position: absolute; }
+.nv-kresba { display: block; width: 100%; height: auto; color: var(--ink); }
+.nv-h > .nv-kresba { width: 2.5em; flex: 0 0 auto; margin-right: .5em; }
+.nv-mezititulek > .nv-kresba { width: 2.1em; flex: 0 0 auto; margin-right: .5em; }
+.nv-mezititulek > .nv-ik { margin-right: .45em; }
+.nv-portret { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; mix-blend-mode: multiply; }
+:root[data-theme="dark"] .nv-portret:not(.nv-monogram) { filter: invert(1); mix-blend-mode: screen; }
+.nv-monogram { position: relative; display: grid; place-items: center; border: 1px solid var(--rule2); container-type: inline-size; mix-blend-mode: normal; overflow: hidden; }
+.nv-monogram .nv-kresba { position: absolute; inset: 0; margin: auto; width: 84%; opacity: .3; }
+.nv-monogram b { position: relative; font-family: var(--serif); font-weight: 800; font-size: 38cqw; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.nv-portret-s { width: 40px; flex: 0 0 40px; }
+.nv-portret-m { width: 64px; flex: 0 0 64px; }
+.nv-clanek-obr { display: grid; grid-template-columns: minmax(0, 1fr) 64px; column-gap: 14px; row-gap: 5px; align-content: start; }
+.nv-clanek-obr > * { grid-column: 1; }
+.nv-clanek-obr > .nv-obr { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+.nv-titulni .nv-clanek-obr { grid-template-columns: minmax(0, 1fr) 72px; }
+.nv-titulni .nv-clanek-top:nth-child(1) { grid-template-columns: minmax(0, 1fr) clamp(120px, 17vw, 210px); column-gap: 28px; align-content: center; row-gap: 12px; }
+.nv-titulni .nv-clanek-top:nth-child(2), .nv-titulni .nv-clanek-top:nth-child(3) { grid-template-columns: minmax(0, 1fr) 88px; }
+.nv-titulni .nv-clanek-top:nth-child(1) > .nv-obr { align-self: center; }
+.nv-vyrok { display: flow-root; }
+.nv-vyrok > .nv-portret { float: left; margin: 2px 14px 6px 0; }
+.nv-recnici { margin: 18px 0 8px; }
+.nv-recnici figcaption { margin-top: 0; }
+.nv-recnici-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.nv-recnici-list li { display: grid; grid-template-columns: 40px minmax(10em, 15em) minmax(60px, 1fr) minmax(11em, auto); align-items: center; column-gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--rule); }
+.nv-recnik-pruh { display: block; height: 12px; border-bottom: 1px solid var(--ink); }
+.nv-recnik-pruh i { display: block; height: 100%; background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 4px); border-right: 1px solid var(--ink); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); box-sizing: border-box; }
+.nv-recnici-list li > .nv-meta { text-align: right; white-space: nowrap; }
+
 @media (max-width: 1000px) {
   .nv-sloupce-3 { column-count: 2; }
   .nv-titulni .nv-clanek-top { grid-column: span 6; }
@@ -23829,6 +23859,11 @@ main .zps .zpv-mark, main[data-moje-zp] .zps .zpv-mark, main[data-porovnat-zp] .
   .nv-sloupce-2, .nv-sloupce-3, .nv-projevy { column-count: 1; }
   .nv-titulni { display: block; }
   .nv-projevy, .nv-bod-odkazy { margin-left: 0; }
+  .nv-titulni .nv-clanek-top:nth-child(1) { grid-template-columns: minmax(0, 1fr) 96px; column-gap: 14px; }
+  .nv-recnici-list li { grid-template-columns: 40px minmax(0, 1fr); row-gap: 3px; }
+  .nv-recnici-list li > .nv-portret { grid-row: 1 / span 3; align-self: start; }
+  .nv-recnici-list li > :not(.nv-portret) { grid-column: 2; }
+  .nv-recnici-list li > .nv-meta { text-align: left; }
 }
 @media print {
   .nv-rubriky, .nv-vydani, .nv-dalsi { display: none; }

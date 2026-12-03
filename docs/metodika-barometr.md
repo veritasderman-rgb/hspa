@@ -505,3 +505,28 @@ hrotu střelky kompasu.
   dostane jen po poslechu člověkem a s časem v záznamu.
 - **Co neděláme.** Jednání neshrnujeme jazykovým modelem a nepřipisujeme
   výroky podle odhadu.
+
+### 8.11 Obrázky na `hlasy.html`: vlastní kresby a portréty
+
+Stránka nepřebírá žádné fotografie z cizích článků (práva redakcí a agentur,
+žádné požadavky na cizí servery). Obrázky jsou dvojího druhu:
+
+- **Vlastní kresby** (`src/hlasy-kresby.js`): čárové ilustrace témat, institucí
+  a situací v jednom rukopisu (plátno 120 × 90, inkoustová linka, stín šrafurou).
+  Hlavní zprávy mají kresbu svého tématu, rubriky kresbu v záhlaví.
+- **Portréty členů Výboru pro zdravotnictví** (`assets/hlasy/portrety/`,
+  seznam `data/hlasy-portrety.json`): oficiální fotografie z webu Sněmovny
+  překreslená pevným grafickým filtrem na černobílou rytinu
+  (`scripts/build-hlasy-portrety.js`, ImageMagick). Filtr nic negeneruje ani
+  nedomýšlí, podoba odpovídá předloze. Původní fotografie se v repozitáři
+  neukládají. Užití fotografií Kanceláře Poslanecké sněmovny jako předlohy je
+  rozhodnutí vydavatele z 3. 12. 2026.
+- Kdo portrét nemá, má **monogram**: iniciály na kresbě své instituce.
+  Portrét generovaný umělou inteligencí u jmenované osoby nepoužíváme.
+
+Předlohy stahuje `ingest/fetchers/psp-fotky.js` (čte robots.txt, 1 požadavek
+za 3 s). Web Sněmovny je z prostředí agenta nedosažitelný, sběr proto běží
+z GitHub Actions (`psp-probe.yml`, vstup `fotky=ano`); po změně složení výboru
+se spustí znovu a portréty se přegenerují `npm run build:hlasy-portrety`.
+Portréty a jejich seznam jsou v bráně PR třída C (zobrazují konkrétní osoby).
+
