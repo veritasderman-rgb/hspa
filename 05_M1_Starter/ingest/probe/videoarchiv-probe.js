@@ -26,22 +26,14 @@ const arg = k => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1]
 const extra = (arg('urls') ?? '').split(',').map(s => s.trim()).filter(Boolean);
 const cast = arg('cast') ?? '5748';
 
-const index = await get(BASE);
-show('index.php (celé)', index, 20000);
-const scripts = [...index.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(m => new URL(m[1], BASE).href);
-console.log('SKRIPTY:', scripts);
-for (const s of scripts.filter(u => u.startsWith(BASE)).slice(0, 8)) {
-  const js = await get(s);
-  show(`řádky s endpointy v ${s}`, grepLines(js, /\.php|ajax|fetch\(|\.json|m3u8|\.mp4|XMLHttp|url\s*:/i), 8000);
-}
+const tryGet = async (u, o) => { for (let i = 0; i < 3; i++) { try { return await get(u, o); } catch (e) { console.log(`chyba ${u}: ${e.cause?.code ?? e.message}`); await sleep(15000); } } return ''; };
 
-const play = await get(`${BASE}playa.php?cast=${encodeURIComponent(cast)}`);
-show(`playa.php?cast=${cast} (celé)`, play, 20000);
-
-const podm = await get(`${BASE}podminky.php`);
+for (const js of ['js/va-index.js', 'js/va-player.js', 'js/va-player-ui.js']) show(js, await tryGet(BASE + js), 30000);
+for (const q of ['', '?limit=40&offset=0&sort=ts&order=desc', '?search=zdravotnictv%C3%AD&limit=60&offset=0', '?cat=3&obdobi=10&limit=40']) show(`akce_data.php${q}`, await tryGet(`${BASE}akce_data.php${q}`), 12000);
+show(`playa.php?cast=${cast}`, await tryGet(`${BASE}playa.php?cast=${encodeURIComponent(cast)}`), 25000);
+const podm = await tryGet(`${BASE}podminky.php`);
 show('podminky.php (text)', podm.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), 6000);
-
 for (const u of extra) {
   if (!u.startsWith(BASE) && !u.startsWith('https://www.psp.cz/eknih/')) { console.log(`přeskočeno (mimo povolené cesty): ${u}`); continue; }
-  try { show(u, await get(u), 20000); } catch (e) { console.log(`chyba ${u}: ${e.message}`); }
+  show(u, await tryGet(u), 25000);
 }
