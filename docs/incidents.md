@@ -56,8 +56,9 @@
   „nejsou samostatná měření“. V primárním zdroji se tato věta týká Švédska.
 - **Kde**: `05_M1_Starter/clanek-antibiotika-access-aware.html` (meta description,
   og:description, JSON-LD, perex, tělo, poznámka grafu, zdroje) a perex v
-  `data/articles.json` · **Od kdy do kdy**: publikováno 27. 8. 2026 → oprava čeká
-  (issue #1428, lhůta 48 h).
+  `data/articles.json` · **Od kdy do kdy**: publikováno 27. 8. 2026 → opraveno
+  3. 12. 2026 (issue #1428; expozice 98 dní, z toho 12 dní od zjištění, lhůta 48 h
+  překročena).
 - **Dopad**: jeden publikovaný článek, bez osob a bez zdravotního rizika. Hodnoty
   indikátoru (59,4 % za 2024, EU 60,3 %) jsou správně; chybný je jeden ze tří důvodů,
   proč článek odmítá číst trend. Závěr „směr z českých dat vyčíst nejde“ se tím oslabuje,
@@ -67,7 +68,13 @@
   2024“) přiřazena Česku, o kterém mluví věty těsně před ní a za ní. Článek vyšel se
   stavem `review-pending`, nezávislé ověření citace proti PDF neproběhlo (PDF tehdy
   vracelo 429, karta indikátoru to v poznámce přiznává).
-- **Oprava**: issue #1428 pro autorku (odstranit tvrzení ze všech míst, viditelná Oprava).
+- **Oprava**: issue #1428, oprava z 3. 12. 2026 (číslo PR doplní editor při merge).
+  Tvrzení odstraněno z meta description, og:description, JSON-LD, perexu, těla, poznámky
+  grafu, zdrojů i z auditního komentáře článku a z perexu v `data/articles.json`. Opatrnost
+  u trendu teď stojí jen na poznámce ECDC o změně sběru dat ČR a na přepočtu řady podle
+  AWaRe ze září 2025. Článek dostal viditelnou poznámku „Oprava (3. 12. 2026)“. Znění
+  ECDC znovu ověřeno v PDF rev2 dne 3. 12. 2026. Karta
+  `indicators/podil_access_antibiotik.json` ani `data/claims.json` tvrzení neobsahovaly.
 - **Prevence**: bez změny pravidel. Omyl zachytil audit K u nového článku (PR #1427),
   jen se oprava nepropsala do staršího textu se stejným tvrzením. Doporučení pro
   rutinu: když audit K opraví tvrzení převzaté z korpusu, prohledat korpus na totéž
