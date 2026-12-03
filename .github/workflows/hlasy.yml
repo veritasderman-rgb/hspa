@@ -88,6 +88,10 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: peter-evans/create-pull-request@v7
         with:
+          # PR založený výchozím GITHUB_TOKEN nespustí pr-gate ani CI (a tím ani
+          # auto-merge třídy A); s AUTOMERGE_TOKEN ano. Bez secretu vznikne PR
+          # bez kontrol a čeká na ruční zásah.
+          token: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
           branch: chore/hlasy-debaty
           base: main
           commit-message: 'data(hlasy): přehled debat — nové titulky'
