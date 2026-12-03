@@ -1,0 +1,82 @@
+name: Hlasy — vystoupení členů zdravotního výboru na plénu
+
+# Jednou týdně přečte stenoprotokoly pléna Sněmovny (www.psp.cz/eknih/…/stenprot/,
+# robots.txt je strojově číst dovoluje) a u každého vystoupení člena Výboru pro
+# zdravotnictví uloží datum, bod pořadu, počet slov, krátký doslovný úryvek a odkaz.
+# Mluvčího určuje odkaz na poslance přímo ve stenoprotokolu. Bez jazykového modelu.
+#
+# Proč přes Actions: www.psp.cz je z prostředí agenta nedosažitelný.
+# Výstup: PR s data/hlasy-projevy.json (jmenované osoby = třída C, merguje vydavatel).
+# Zátěž: jeden požadavek za 3 sekundy, jen stránky, kde člen výboru mluvil.
+
+on:
+  schedule:
+    - cron: '43 3 * * 1'    # pondělí 03:43 UTC
+  workflow_dispatch:
+    inputs:
+      schuze:
+        description: 'Čísla schůzí oddělená čárkou (prázdné = poslední známá a následující)'
+        required: false
+        default: ''
+      od:
+        description: 'Od data RRRR-MM-DD (prázdné = posledních 14 dní)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: hlasy-projevy
+  cancel-in-progress: false
+
+jobs:
+  projevy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: 05_M1_Starter
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Kill switch AI provozu
+        # Stav se čte VŽDY z main, ne z checkoutu (viz hlasy.yml).
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          git show origin/main:05_M1_Starter/data/ai-provoz.json > "$RUNNER_TEMP/ai-provoz.json"
+          AI_PROVOZ_STATE="$RUNNER_TEMP/ai-provoz.json" node scripts/ai-provoz.js check
+
+      - name: Sběr vystoupení (1 požadavek za 3 s)
+        # Vstupy jdou přes env, NIKOLI přes ${{ }} přímo do skriptu.
+        env:
+          PROJEVY_SCHUZE: ${{ inputs.schuze }}
+          PROJEVY_OD: ${{ inputs.od }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${PROJEVY_SCHUZE:-}" =~ ^([0-9]+(,[0-9]+)*)?$ ]]; then echo "::error::Neplatné 'schuze'."; exit 2; fi
+          if [[ ! "${PROJEVY_OD:-}" =~ ^([0-9]{4}-[0-9]{2}-[0-9]{2})?$ ]]; then echo "::error::Neplatné 'od'."; exit 2; fi
+          node ingest/fetchers/psp-projevy.js ${PROJEVY_SCHUZE:+--schuze "${PROJEVY_SCHUZE}"} ${PROJEVY_OD:+--od "${PROJEVY_OD}"}
+
+      - name: Validace
+        run: node ingest/validate-hlasy.js
+
+      - name: Otevřít PR
+        if: github.ref == 'refs/heads/main'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
+          branch: chore/hlasy-projevy
+          base: main
+          commit-message: 'data(hlasy): vystoupení členů zdravotního výboru na plénu'
+          title: 'data(hlasy): vystoupení členů zdravotního výboru na plénu'
+          add-paths: |
+            05_M1_Starter/data/hlasy-projevy.json
+          delete-branch: true
+          body: |
+            Rutina `hlasy-projevy.yml`: vystoupení členů Výboru pro zdravotnictví na plénu Sněmovny ze stenoprotokolů (datum, bod pořadu, počet slov, doslovný úryvek do 320 znaků, odkaz). Mluvčího určuje odkaz na poslance ve stenoprotokolu. Bez jazykového modelu. Metodika: `docs/metodika-barometr.md` § 8.4.

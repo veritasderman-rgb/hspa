@@ -170,6 +170,77 @@ export function validateDebaty(deb, hlasy) {
   return errors;
 }
 
+// ── Vystoupení členů výboru na plénu (data/hlasy-projevy.json) ─────────────
+export const MAX_URYVEK = 320;
+export const STENPROT_PREFIX = 'https://www.psp.cz/eknih/';
+const POLE_PROJEVU = new Set(['id', 'osoba', 'datum', 'schuze', 'bod', 'tisk', 'role', 'slov', 'uryvek', 'url']);
+
+/** Úryvky jsou doslovné ze stenoprotokolu: mluvčí musí být poslanec ze seznamu s profilem na psp.cz. */
+export function validateProjevy(data, hlasy) {
+  const errors = [];
+  const osoby = new Map((hlasy?.osoby ?? []).map(o => [o.id, o]));
+  if (!str(data?.generated_at)) errors.push('projevy: chybí generated_at');
+  if (!Array.isArray(data?.projevy)) return [...errors, 'projevy: chybí pole projevy'];
+  const seen = new Set();
+  data.projevy.forEach((p, i) => {
+    const tag = `projevy[${i}]`;
+    for (const k of Object.keys(p ?? {})) if (!POLE_PROJEVU.has(k)) errors.push(`${tag}: nepovolené pole '${k}'`);
+    if (!str(p?.id) || seen.has(p.id)) errors.push(`${tag}: id chybí nebo je duplicitní`);
+    seen.add(p?.id);
+    if (!osoby.get(p?.osoba)?.psp_url) errors.push(`${tag}: osoba '${p?.osoba}' není poslanec se seznamu (chybí psp_url)`);
+    if (!DATE_RE.test(p?.datum ?? '')) errors.push(`${tag}: datum není YYYY-MM-DD`);
+    if (!Number.isInteger(p?.schuze) || p.schuze < 1) errors.push(`${tag}: schuze musí být kladné celé číslo`);
+    if (!Number.isInteger(p?.slov) || p.slov < 1) errors.push(`${tag}: slov musí být kladné celé číslo`);
+    if (!str(p?.uryvek) || p.uryvek.length > MAX_URYVEK) errors.push(`${tag}: uryvek chybí nebo je delší než ${MAX_URYVEK} znaků`);
+    if (!str(p?.url) || !p.url.startsWith(STENPROT_PREFIX) || !/\/stenprot\/.+#r\d+$/.test(p.url)) errors.push(`${tag}: url musí vést na vystoupení ve stenoprotokolu Sněmovny`);
+    if (p?.bod != null && !str(p.bod)) errors.push(`${tag}: bod musí být text nebo null`);
+    if (p?.tisk != null && !Number.isInteger(p.tisk)) errors.push(`${tag}: tisk musí být celé číslo nebo null`);
+  });
+  return errors;
+}
+
+// ── Záznamy výboru z videoarchivu a strojové přepisy ───────────────────────
+export const VIDEOARCHIV_PREFIX = 'https://videoarchiv.psp.cz/';
+const POLE_ZAZNAMU = new Set(['id', 'nazev', 'kategorie', 'vybor', 'datum', 'od', 'do', 'minut', 'casti', 'url', 'prepis']);
+
+export function validateZaznamy(data) {
+  const errors = [];
+  if (!/VIDEO: KPS/.test(data?.zdroj?.nazev ?? '')) errors.push('zaznamy: zdroj musí uvádět „Kancelář Poslanecké sněmovny (VIDEO: KPS)“');
+  if (!Array.isArray(data?.zaznamy)) return [...errors, 'zaznamy: chybí pole zaznamy'];
+  const seen = new Set();
+  data.zaznamy.forEach((z, i) => {
+    const tag = `zaznamy[${i}]`;
+    for (const k of Object.keys(z ?? {})) if (!POLE_ZAZNAMU.has(k)) errors.push(`${tag}: nepovolené pole '${k}'`);
+    if (!Number.isInteger(z?.id) || seen.has(z.id)) errors.push(`${tag}: id chybí nebo je duplicitní`);
+    seen.add(z?.id);
+    if (!str(z?.nazev)) errors.push(`${tag}: chybí nazev`);
+    if (!DATE_RE.test(z?.datum ?? '')) errors.push(`${tag}: datum není YYYY-MM-DD`);
+    if (!str(z?.url) || !z.url.startsWith(VIDEOARCHIV_PREFIX)) errors.push(`${tag}: url musí vést do videoarchivu Sněmovny`);
+    if (z?.minut != null && (!Number.isInteger(z.minut) || z.minut < 1)) errors.push(`${tag}: minut musí být kladné celé číslo nebo null`);
+    if (!Array.isArray(z?.casti) || z.casti.some(c => !Number.isInteger(c))) errors.push(`${tag}: casti musí být seznam čísel`);
+  });
+  return errors;
+}
+
+/** Přepis: jméno u hlasu smí být jen jméno ze seznamu osob a úsek s jménem musí být ověřený člověkem. */
+export function validatePrepis(p, hlasy) {
+  const errors = [];
+  const jmena = new Set((hlasy?.osoby ?? []).map(o => o.jmeno).filter(Boolean));
+  if (!/strojový přepis/i.test(p?.upozorneni ?? '')) errors.push('prepis: chybí upozornění, že jde o strojový přepis');
+  if (!/VIDEO: KPS/.test(p?.zdroj?.nazev ?? '')) errors.push('prepis: zdroj musí uvádět „VIDEO: KPS“');
+  if (!str(p?.zaznam?.url) || !p.zaznam.url.startsWith(VIDEOARCHIV_PREFIX)) errors.push('prepis: zaznam.url musí vést do videoarchivu');
+  const mluvci = new Map((p?.mluvci ?? []).map(m => [m.oznaceni, m]));
+  for (const m of mluvci.values()) if (m.jmeno != null && !jmena.has(m.jmeno)) errors.push(`prepis: jméno '${m.jmeno}' není v seznamu osob`);
+  (p?.useky ?? []).forEach((u, i) => {
+    const tag = `prepis.useky[${i}]`;
+    if (typeof u?.od !== 'number' || typeof u?.do !== 'number' || u.do < u.od) errors.push(`${tag}: čas od/do`);
+    if (!str(u?.text)) errors.push(`${tag}: chybí text`);
+    if (!mluvci.has(u?.mluvci)) errors.push(`${tag}: neznámý mluvčí '${u?.mluvci}'`);
+    if (typeof u?.overeno !== 'boolean') errors.push(`${tag}: overeno musí být true/false`);
+  });
+  return errors;
+}
+
 function safeHost(u) {
   try { return new URL(u).hostname; } catch { return ''; }
 }
@@ -183,13 +254,20 @@ function main() {
   const debPath = path.join(ROOT, 'data', 'hlasy-debaty.json');
   const deb = fs.existsSync(debPath) ? read('hlasy-debaty.json') : null;
   if (deb) errors.push(...validateDebaty(deb, data));
+  const proPath = path.join(ROOT, 'data', 'hlasy-projevy.json');
+  const pro = fs.existsSync(proPath) ? read('hlasy-projevy.json') : null;
+  if (pro) errors.push(...validateProjevy(pro, data));
+  const zazPath = path.join(ROOT, 'data', 'vybor-zaznamy.json');
+  if (fs.existsSync(zazPath)) errors.push(...validateZaznamy(read('vybor-zaznamy.json')));
+  const prepDir = path.join(ROOT, 'data', 'vybor-prepisy');
+  if (fs.existsSync(prepDir)) for (const f of fs.readdirSync(prepDir).filter(x => x.endsWith('.json'))) errors.push(...validatePrepis(read(path.join('vybor-prepisy', f)), data).map(e => `${f}: ${e}`));
   if (errors.length) {
     console.error(`validate-hlasy: ${errors.length} chyb`);
     for (const e of errors) console.error(`  - ${e}`);
     process.exit(1);
   }
   const overeno = data.zaznamy.filter(z => z.stav === 'overeno').length;
-  console.log(`validate-hlasy: OK: ${data.osoby.length} funkcí (${data.osoby.filter(o => o.jmeno).length} s ověřeným držitelem), ${data.zdroje.length} zdrojů, ${data.zaznamy.length} záznamů (${overeno} s verdiktem), ${deb ? deb.polozky.length : 0} titulků v přehledu`);
+  console.log(`validate-hlasy: OK: ${data.osoby.length} funkcí (${data.osoby.filter(o => o.jmeno).length} s ověřeným držitelem), ${data.zdroje.length} zdrojů, ${data.zaznamy.length} záznamů (${overeno} s verdiktem), ${deb ? deb.polozky.length : 0} titulků v přehledu, ${pro ? pro.projevy.length : 0} vystoupení na plénu`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

@@ -1,6 +1,6 @@
 # Plán: přepis jednání Výboru pro zdravotnictví
 
-**Stav:** návrh, čeká na rozhodnutí vydavatele (§ 6). Nic z fáze 1–3 není postavené.
+**Stav:** vydavatel 3. 12. 2026 rozhodl jít cestou B (videoarchiv). Fáze 1 a sběr vystoupení na plénu jsou postavené, krok přepisu je napsaný a čeká na klíč a zkušební běh. Aktuální stav je v § 8; § 4 a § 6 jsou původní návrh.
 **Datum:** 3. 12. 2026
 **Navazuje na:** `hlasy.html`, `data/hlasy.json`, `docs/metodika-barometr.md` § 8.
 
@@ -123,3 +123,53 @@ Vše je třída C: nová stránka, nový workflow, jmenované osoby. Merguje vyd
 | 2 | Zkušební přepis jedné schůze, vyhodnocení kvality a ceny | rozhodnutí 1 a 4 |
 | 3 | Stránka schůze s přepisem, ověřené citace do Hlasů | rozhodnutí 5, výsledek fáze 2 |
 | 4 | Podvýbory (sedm) a další výbory | fáze 3 v provozu |
+
+## 8. Stav po rozhodnutí vydavatele (3. 12. 2026)
+
+Vydavatel rozhodl: brát záznamy z videoarchivu. Jednání výboru je výkon veřejné
+moci a podmínky videoarchivu stahování i sdělování veřejnosti výslovně dovolují.
+
+### Co ukázala druhá sonda videoarchivu
+
+- **Řádné schůze výboru v archivu jsou.** V kategorii „Jednání výborů“ je za
+  toto volební období 4., 5., 7., 8., 9., 10., 11. a 12. schůze Výboru pro
+  zdravotnictví (stav 3. 12. 2026). 13. schůze (11. 11. 2026) tam zatím není.
+- **Seznam** vrací `akce_data.php` jako JSON (celý archiv, 2 931 záznamů), části
+  záznamu `subakce_data.php?Id=<id>`, popis přehrávání `part.php?cast=<část>`.
+- **Titulky archiv nemá** (`captions` je u všech zkoušených záznamů prázdné),
+  přepis je tedy potřeba pořídit.
+- **Video** je po úsecích (MP4 po deseti minutách nebo HLS) na adrese
+  `stream.php?t=<token>`; token platí zhruba hodinu, takže se adresa bere vždy
+  čerstvá z `part.php`.
+- **Podmínky** (`podminky.php`, plné znění přečteno): záznamy „lze dále
+  stahovat, vkládat prostřednictvím přehrávače na jiné webové stránky a
+  platformy (rozmnožovat je) a sdělovat veřejnosti“. Povinné je uvést zdroj
+  „Kancelář Poslanecké sněmovny (VIDEO: KPS)“. Stříhat a krátit lze jen se
+  zachováním obsahu, smyslu a kontextu. Zakázána je monetizace „samotného
+  audiovizuálního obsahu“ a užití k náboru nebo v politické kampani;
+  zpravodajské a publicistické využití je dovoleno i v komerčních médiích.
+
+### Co je postavené
+
+| Část | Soubor | Stav |
+|---|---|---|
+| Seznam záznamů výboru | `ingest/fetchers/vybor-zaznamy.js` → `data/vybor-zaznamy.json`, workflow `vybor-zaznamy.yml` (týdně) | běží z Actions, jen metadata |
+| Sekce na stránce | `hlasy.html` → „Jednání výboru ve videoarchivu Sněmovny“ | odkaz na přehrávač, zdroj VIDEO: KPS |
+| Přepis | `ingest/vybor-prepis.js` → `data/vybor-prepisy/<id>.json`; ruční spuštění `vybor-zaznamy.yml` se vstupem `prepis` | napsáno, **neověřeno ostrým během** |
+| Vystoupení na plénu | `ingest/fetchers/psp-projevy.js` → `data/hlasy-projevy.json`, workflow `hlasy-projevy.yml` (týdně) | běží, 14 dní načteno |
+
+Přepis běží v GitHub Actions, protože videoarchiv je z prostředí agenta
+nedosažitelný. `ffmpeg` vytáhne z úseků jen zvuk, spojí ho do jednoho souboru
+a pošle ElevenLabs Scribe. Zvuk se neukládá. Výstup má úseky s časem, hlasem
+(„mluvčí 1, 2…“) a textem; jména nepřiřazuje.
+
+### Co zbývá
+
+1. **Klíč.** Do secrets repozitáře přidat `ELEVENLABS_API_KEY`. Bez něj krok
+   přepisu skončí chybou; seznam záznamů funguje i tak.
+2. **Zkušební přepis.** Spustit `vybor-zaznamy.yml` se vstupem `prepis=3199`
+   (11. schůze, 41 minut) a `max_minut=10`. Ukáže cenu a kvalitu.
+3. **Rozhodnutí 5 z § 6 platí dál:** zda plný strojový přepis zveřejnit, nebo
+   ho držet jako pracovní podklad a veřejně dávat jen ověřené citace. Do té
+   doby stránka přepis nezobrazuje, vede jen na záznam.
+4. **Stránka schůze s přepisem** (fáze 3) a doplnění jmen k hlasům člověkem.

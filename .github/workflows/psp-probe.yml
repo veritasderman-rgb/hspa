@@ -21,6 +21,22 @@ on:
         description: 'Čísla sněmovních dokumentů (PN) oddělená čárkou'
         required: false
         default: '1813,1796'
+      videoarchiv:
+        description: 'Průzkum videoarchiv.psp.cz místo tisků: číslo záznamu (cast), prázdné = běžný průzkum'
+        required: false
+        default: ''
+      urls:
+        description: 'Další URL na videoarchiv.psp.cz nebo www.psp.cz/eknih/ oddělené čárkou (jen s volbou videoarchiv)'
+        required: false
+        default: ''
+      projevy:
+        description: 'Zkušební sběr vystoupení členů výboru ze stenoprotokolů: čísla schůzí oddělená čárkou (výpis do logu)'
+        required: false
+        default: ''
+      od:
+        description: 'Sběr vystoupení: od data RRRR-MM-DD'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -32,7 +48,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: 05_M1_Starter
@@ -52,8 +68,27 @@ jobs:
         env:
           PROBE_TISK: ${{ inputs.tisk }}
           PROBE_SD: ${{ inputs.sd }}
+          PROBE_VA: ${{ inputs.videoarchiv }}
+          PROBE_URLS: ${{ inputs.urls }}
+          PROBE_PROJEVY: ${{ inputs.projevy }}
+          PROBE_OD: ${{ inputs.od }}
         run: |
           set -uo pipefail
+          if [ -n "${PROBE_VA:-}" ]; then
+            if ! printf '%s' "${PROBE_VA}" | grep -Eq '^[0-9]+$'; then echo "::error::Neplatný 'videoarchiv'."; exit 2; fi
+          fi
+          if [ -n "${PROBE_PROJEVY:-}" ]; then
+            if ! printf '%s' "${PROBE_PROJEVY}" | grep -Eq '^[0-9]+(,[0-9]+)*$'; then echo "::error::Neplatné 'projevy'."; exit 2; fi
+            if [[ ! "${PROBE_OD:-}" =~ ^([0-9]{4}-[0-9]{2}-[0-9]{2})?$ ]]; then echo "::error::Neplatné 'od'."; exit 2; fi
+            node ingest/fetchers/psp-projevy.js --schuze "${PROBE_PROJEVY}" ${PROBE_OD:+--od "${PROBE_OD}"} --stdout || true
+          fi
+          if [ -n "${PROBE_VA:-}" ]; then
+            # seznam záznamů výboru (jen metadata) a na konec čerstvý popis jedné části
+            node ingest/fetchers/vybor-zaznamy.js --stdout || true
+            node ingest/probe/videoarchiv-probe.js --cast "${PROBE_VA}" --part-only
+            exit $?
+          fi
+          if [ -n "${PROBE_PROJEVY:-}" ]; then exit 0; fi
           TISK="${PROBE_TISK:-235}"
           SD="${PROBE_SD:-1813,1796}"
           if ! printf '%s' "${TISK}" | grep -Eq '^[0-9]+$'; then echo "::error::Neplatný 'tisk'."; exit 2; fi
