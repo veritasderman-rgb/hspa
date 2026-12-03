@@ -295,7 +295,9 @@ test('stránka: záznam se vykreslí s odkazem na originál a bez neescapovanéh
   assert.match(html, /href="https:\/\/example\.org\/a"/);
   assert.match(html, /&lt;b&gt;Titulek&lt;\/b&gt;/);
   assert.match(html, /Jan Vzor · předseda, Svaz · 1\. 12\. 2026/);
-  assert.match(html, /Ukazatel · 12,5 % \(2025\)/);
+  assert.match(html, /12,5 <small>%<\/small>/);
+  assert.match(html, /Ukazatel \(2025\)/);
+  assert.match(html, /nv-razitko-tema/);
   assert.match(html, /Téma a data/);
 });
 
@@ -412,7 +414,7 @@ test('stránka: každé téma má piktogram a všechny odkazy ven se otevírají
   const html = fs.readFileSync(path.join(ROOT, 'hlasy.html'), 'utf8');
   for (const id of ['hlTop', 'hlKdo', 'hlProjevy', 'hlZaznamy', 'hlVybor', 'hlTemata', 'hlVse', 'hlasyList', 'nvLegenda']) assert.match(html, new RegExp(`id="${id}"`), id);
   const js = fs.readFileSync(path.join(ROOT, 'src', 'hlasy.js'), 'utf8');
-  for (const m of js.matchAll(/<a [^>]*href=[^>]*>/g)) assert.match(m[0], /target="_blank"|NOVA_ZALOZKA|hlasy-snemovna\.html|bodUrl\(/, m[0]);
+  for (const m of js.matchAll(/<a [^>]*href=[^>]*>/g)) assert.match(m[0], /target="_blank"|NOVA_ZALOZKA|hlasy-snemovna\.html|hlasy-tema\.html|href="hlasy\.html"|bodUrl\(|tagUrl\(|osobaUrl\(|href="#texty"/, m[0]);
 });
 
 test('projevy: stránka stenoprotokolu → řečníci podle odkazu na poslance', async () => {
@@ -610,7 +612,7 @@ test('Ze Sněmovny: klíč bodu, ukázka a podstránka bodu', async () => {
   assert.match(str, /Zákon o zdravotních službách/);
   // pořadí, jak vystoupení zazněla: starší napřed
   assert.ok(str.lastIndexOf('1. 12. 2026') < str.lastIndexOf('2. 12. 2026'));
-  assert.equal((str.match(/class="nv-projev"/g) ?? []).length, 3);
+  assert.equal((str.match(/class="nv-projev nv-karta"/g) ?? []).length, 3);
 
   const html = fs.readFileSync(path.join(ROOT, 'hlasy-snemovna.html'), 'utf8');
   assert.match(html, /id="nvBod"/);
@@ -645,4 +647,95 @@ test('budovy institucí: manifest má soubor, autora předlohy a licenci; zpráv
   assert.match(renderPolozka(p, ctx, true), /nv-budova/);
   assert.doesNotMatch(renderPolozka({ ...p, zdroj: 'x' }, ctx, true), /nv-budova/);
   nastavBudovy([]);
+});
+
+// ── Tagy a nová sazba ──────────────────────────────────────────────────────
+test('tagy: slovník je validní a každý titulek v archivu má tag ze slovníku', async () => {
+  const { validateTagy } = await import('../ingest/validate-hlasy.js');
+  const sl = read('hlasy-tagy.json');
+  assert.deepEqual(validateTagy(sl), []);
+  assert.ok(sl.tagy.length >= 80, 'tagů má být hodně, aby šly kauzy sledovat');
+  const deb = read('hlasy-debaty.json');
+  assert.deepEqual(validateDebaty(deb, data, sl), []);
+  assert.ok(deb.polozky.every(p => p.tagy?.length >= 1));
+  assert.match(validateDebaty({ generated_at: 'x', polozky: [{ ...deb.polozky[0], tagy: ['neexistuje'] }] }, data, sl).join(), /není ve slovníku/);
+  assert.match(validateDebaty({ generated_at: 'x', polozky: [{ ...deb.polozky[0], tagy: [] }] }, data, sl).join(), /1 až/);
+  assert.match(validateTagy({ ...sl, tagy: [...sl.tagy, { id: 'X y', nazev: 'A', druh: 'nic', vzory: ['Áno'] }] }).join(), /id musí.*druh 'nic'.*bez diakritiky/s);
+});
+
+test('tagy: vzory platí od začátku slova, $ znamená celé slovo a + všechny části', async () => {
+  const { sestavSlovnik, tagyTextu, jeRutina, pocetTagu, poTydnech } = await import('../src/hlasy-tagy.js');
+  const sl = sestavSlovnik(read('hlasy-tagy.json'));
+  const t = x => tagyTextu(x, sl);
+  assert.ok(t('Očkování na chřipku v lékárně: úřad souhlasí').includes('ockovani-v-lekarnach'));
+  assert.ok(!t('Lékárny hlásí výpadek sirupu').includes('ockovani-v-lekarnach'));
+  assert.ok(t('VZP zveřejnila první Zprávu o síti').includes('zprava-o-siti'));
+  assert.ok(t('VZP zveřejnila první Zprávu o síti').includes('vzp'));
+  assert.ok(!t('Vzpoura v nemocnici').includes('vzp'));
+  assert.ok(t('Vojtěcha kárá vlastní úřad kvůli školním obědům').includes('skolni-stravovani'));
+  assert.deepEqual(t('Podzimní koncert'), ['ruzne']);
+  assert.deepEqual(tagyTextu('Podzimní koncert', sl, { tema: 'penize' }), ['financovani']);
+  // úřední oznámení kauzu nesleduje a patří na úřední desku
+  const vr = t('Vyhlášení výběrového řízení na jednodenní péči v oboru chirurgie');
+  assert.ok(jeRutina(vr, sl) && !vr.includes('jednodenni-pece'));
+  assert.ok(t('Jednodenní péče se rozšíří do dalších oborů').includes('jednodenni-pece'));
+  assert.deepEqual(pocetTagu([{ kdy: '2026-12-01', tagy: ['a', 'b'] }, { kdy: '2026-12-03', tagy: ['a'] }]), [{ id: 'a', n: 2, posledni: '2026-12-03' }, { id: 'b', n: 1, posledni: '2026-12-01' }]);
+  const ty = poTydnech(['2026-12-03', '2026-11-30', '2026-11-29', '2026-12-09'], '2026-12-03', 2);
+  assert.deepEqual(ty, [{ od: '2026-11-23', n: 1 }, { od: '2026-11-30', n: 2 }]);
+});
+
+test('sběrač: zpráva obecného média o raketách nebo vzpouře není zdravotnická; archiv se přetaguje', async () => {
+  const { pretaguj } = await import('../ingest/fetchers/hlasy.js');
+  const { sestavSlovnik } = await import('../src/hlasy-tagy.js');
+  assert.equal(jeZdravotnicke('Sestřelit, či nesestřelit? Spojenci v NATO se rozcházejí'), false);
+  assert.equal(jeZdravotnicke('Návrat krále dálnic jako vzpoura proti bruselské křeči'), false);
+  assert.equal(jeZdravotnicke('Sestry chtějí větší pravomoci'), true);
+  assert.equal(jeZdravotnicke('VZP zveřejnila zprávu'), true);
+  const sl = sestavSlovnik(read('hlasy-tagy.json'));
+  const d = { zdroje: [{ id: 'o', zamereni: 'obecne' }, { id: 'z', zamereni: 'zdravotnictvi' }] };
+  const P = (zdroj, titulek, extra = {}) => ({ kdy: '2026-12-01', titulek, url: `https://a.example/${encodeURIComponent(titulek)}`, zdroj, tema: 'ostatni', vaha: 9, ...extra });
+  const out = pretaguj({ generated_at: 'x', polozky: [P('o', 'Rakety nad Ukrajinou'), P('o', 'Rakety a ministr', { osoby: ['m'] }), P('z', 'Pozvánka na webinář'), P('z', 'Novela zákona o úhradách')] }, d, sl).polozky;
+  assert.deepEqual(out.map(p => p.titulek), ['Rakety a ministr', 'Pozvánka na webinář', 'Novela zákona o úhradách']);
+  assert.equal(out[1].vaha, 0);
+  assert.ok(out[1].tagy.includes('akce-a-pozvanky'));
+  assert.equal(out[2].tema, 'legislativa');
+  assert.ok(out[2].tagy.includes('legislativa'));
+});
+
+test('sazba: titulní strana bez úřední desky a s jednou kauzou jen jednou, razítka, křivka a časová osa', async () => {
+  const m = await import('../src/hlasy.js');
+  m.nastavSlovnik(read('hlasy-tagy.json'));
+  const P = (i, vaha, tagy, zdroj = `z${i}`) => ({ kdy: '2026-12-03', titulek: `T${i}`, url: `https://a.example/${i}`, zdroj, tema: 'penize', vaha, tagy });
+  const obd = [P(1, 9, ['skolni-stravovani']), P(2, 8, ['skolni-stravovani', 'szu']), P(3, 7, ['vzp']), P(4, 6, ['vyberova-rizeni']), P(5, 0, ['szu']), P(6, 0, ['ruzne'])];
+  const r = m.rozvrhTitulni(obd);
+  assert.equal(r.hlavni.url, 'https://a.example/1');
+  assert.deepEqual(r.dalsi.map(p => p.titulek), ['T3']);
+  assert.ok(!r.telegraf.some(p => p.titulek === 'T4'), 'výběrové řízení na titulní stranu nepatří');
+  assert.ok(r.telegraf.some(p => p.titulek === 'T2'));
+  const ctx = { zdrojeById: new Map(), osobyById: new Map(), zaznamByUrl: new Map([['https://a.example/1', { stav: 'overeno', verdikt: 'sedi_s_daty', tvrzeni: 'Tvrzení <x>' }]]), pocetKauz: new Map([['skolni-stravovani', 2]]) };
+  const html = m.renderTitulni(obd, ctx);
+  assert.match(html, /hlavní zpráva/);
+  assert.match(html, /nv-razitko-sedi/);
+  assert.match(html, /Tvrzení &lt;x&gt;/);
+  assert.match(html, /hlasy-tema\.html\?tag=skolni-stravovani/);
+  assert.match(html, /Školní stravování: 2 titulky v archivu/);
+  assert.match(m.razitko({ stav: 'overeno', verdikt: 'nesedi' }), /nv-razitko-nesedi[^>]*>Nesedí s daty/);
+  assert.match(m.razitko({ stav: 'tema' }), /Téma a data/);
+  assert.equal(m.krivka([{ year: 2024, value: 1 }]), '');
+  assert.match(m.krivka([{ year: 2022, value: 1 }, { year: 2023, value: 3 }, { year: 2024, value: 2 }]), /<polyline points="3\.0,30\.0 75\.0,4\.0 147\.0,17\.0"[\s\S]*2022–2024/);
+  assert.equal(m.renderTagy(['ruzne']), '');
+  assert.match(m.renderTagy(['skolni-stravovani', 'szu']), /nv-tag nv-tag-kauza[^>]*>Školní stravování<[\s\S]*>Státní zdravotní ústav</);
+  const osa = m.casovaOsa([{ kdy: '2026-11-30', klic: 'a', druh: 'titulek', html: 'A' }, { kdy: '2026-12-02', klic: 'b', druh: 'text', html: 'B' }, { kdy: '2026-12-01', klic: 'c', druh: 'projev', html: 'C' }]);
+  assert.deepEqual(osa.map(x => [x.nazev, x.polozky.map(p => p.klic).join('')]), [['Prosinec 2026', 'bc'], ['Listopad 2026', 'a']]);
+  assert.match(m.renderOsa(osa), /data-druh="text"[\s\S]*Text s daty/);
+  assert.ok(m.tagyZaznamu({ titulek: 'Očkování na chřipku v lékárně', tema: 'x' }).includes('ockovani-v-lekarnach'));
+  m.nastavSlovnik({ tagy: [] });
+});
+
+test('stránka tagu: existuje, je v mapě webu a v navigaci', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'hlasy-tema.html'), 'utf8');
+  assert.match(html, /id="nvTema"/);
+  assert.match(html, /rel="canonical" href="https:\/\/skorezdravotnictvi\.cz\/hlasy-tema"/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'scripts', 'generate-sitemap.js'), 'utf8'), /hlasy-tema\.html/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src', 'page-shared.js'), 'utf8'), /'hlasy-snemovna\.html', 'hlasy-tema\.html'/);
 });

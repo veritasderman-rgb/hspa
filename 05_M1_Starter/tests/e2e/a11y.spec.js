@@ -21,6 +21,7 @@ const PAGES = [
   { path: '/barometr.html',        name: 'barometr' },
   { path: '/hlasy.html',           name: 'hlasy' },
   { path: '/hlasy-snemovna.html',  name: 'hlasy-snemovna' },
+  { path: '/hlasy-tema.html?tag=skolni-stravovani', name: 'hlasy-tema' },
   { path: '/pojistovny.html',      name: 'insurers' },
   { path: '/pojistovny-kmen.html',       name: 'insurers-kmen' },
   { path: '/pojistovny-penize.html',     name: 'insurers-penize' },

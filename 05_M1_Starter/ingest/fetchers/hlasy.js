@@ -22,6 +22,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { sestavSlovnik, tagyTextu, jeRutina } from '../../src/hlasy-tagy.js';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 
@@ -189,10 +191,11 @@ export function matchOsoby(item, osoby, zdroj = {}) {
 }
 
 // Zdravotnická témata pro filtr obecných médií (bez diakritiky, začátek slova).
+// „vzp“ a „sestra“ jen jako celé slovo: jinak projde „vzpoura“ nebo „sestřelit“.
 export const KLICOVA_SLOVA = [
   'zdravotni', 'zdravi', 'nemocnic', 'lekar', 'pacient', 'pojistov', 'ordinac', 'lecb', 'leciv', 'leku', 'leky',
-  'ockovan', 'vakcin', 'screening', 'prevenc', 'sestr', 'zachrank', 'hygien', 'epidemi', 'onkolog', 'rakovin',
-  'dusevni', 'psychiatr', 'dlouhodob', 'pecovatel', 'uhradov', 'vzp', 'uzis', 'sukl', 'erecept', 'ezdravi',
+  'ockovan', 'vakcin', 'screening', 'prevenc', 'sestra', 'sestry', 'sester', 'sestram', 'sestru(?![a-z])', 'zachrank', 'hygien', 'epidemi', 'onkolog', 'rakovin',
+  'dusevni', 'psychiatr', 'dlouhodob', 'pecovatel', 'uhradov', 'vzp(?![a-z])', 'uzis', 'sukl', 'erecept', 'ezdravi',
 ];
 
 /** Týká se titulek zdravotnictví? */
@@ -246,9 +249,9 @@ export const MAX_TITULEK = 200;
 export const TEMATA = [
   ['legislativa', ['zakon', 'novel', 'vyhlask', 'snemovn', 'senat', 'vlad', 'poslanc', 'legislativ', 'narizeni', 'ustavni']],
   ['penize', ['uhrad', 'rozpoc', 'pojistn', 'miliard', 'milion', 'financ', 'plat', 'odmen', 'dotac', 'deficit', 'cen']],
-  ['personal', ['lekar', 'sestr', 'personal', 'odbor', 'stavk', 'atestac', 'medik', 'zamestnan', 'prescas']],
+  ['personal', ['lekar', 'sestra', 'sestry', 'sester', 'sestram', 'personal', 'odbor', 'stavk', 'atestac', 'medik', 'zamestnan', 'prescas']],
   ['leky', ['lek', 'leciv', 'lekarn', 'sukl', 'vakcin', 'ockovan', 'antibiotik', 'farma']],
-  ['prevence', ['prevenc', 'screening', 'prohlidk', 'koureni', 'alkohol', 'obezit', 'zdravy zivotni']],
+  ['prevence', ['prevenc', 'screening', 'prohlidk', 'koureni', 'alkohol', 'obezit', 'zdravy zivotni', 'stravov', 'jidel', 'obed', 'vyziv']],
   ['nemocnice', ['nemocnic', 'zachrank', 'pohotovost', 'urgent', 'luzk', 'ambulanc', 'ordinac', 'operac', 'porodnic', 'pacient', 'pece', 'peci', 'klinik', 'lecb', 'chirurg', 'transplant', 'onkolog', 'rakovin', 'diabet', 'kardio']],
   ['dusevni', ['dusevni', 'psychiatr', 'psycholog', 'depres', 'sebevra', 'zavislost']],
   ['digitalizace', ['digital', 'ezdrav', 'erecept', 'ehr', 'telemedic', 'umela inteligenc', 'data', 'registr']],
@@ -273,9 +276,9 @@ const INSTITUCE = new Set(['mz', 'sukl', 'vzp', 'zpmv', 'zp-skoda', 'szp', 'kanc
  * +2 zdroj je instituce, která rozhoduje nebo vyjednává, +1 komentář.
  * Rutinní oznámení (výběrová řízení, volná místa, pozvánky) mají váhu 0.
  */
-export function vaha(k, zdroj) {
+export function vaha(k, zdroj, rutina = false) {
   const t = fold(k.titulek);
-  if (RUTINA.test(t)) return 0;
+  if (rutina || RUTINA.test(t)) return 0;
   let v = 0;
   if (k.osoby?.length) v += 3;
   v += Math.min(4, 2 * POLITIKA.filter(s => new RegExp(`(^|[^a-z])${s}`).test(t)).length);
@@ -289,7 +292,7 @@ export function vaha(k, zdroj) {
  * Strop na zdroj není (rozhodnutí vydavatele z 3. 12. 2026): do přehledu jde každý kandidát,
  * aby se seznam v týdenním issue a stránka nerozcházely. perZdroj zůstává jen jako volitelný parametr.
  */
-export function toDebaty(result, data, { perZdroj = Infinity } = {}) {
+export function toDebaty(result, data, { perZdroj = Infinity, slovnik = null } = {}) {
   const byId = new Map((data.zdroje ?? []).map(z => [z.id, z]));
   const pocet = new Map();
   const seen = new Set();
@@ -306,17 +309,44 @@ export function toDebaty(result, data, { perZdroj = Infinity } = {}) {
     seen.add(k.url);
     const titulek = k.titulek.replace(/\s+/g, ' ').trim();
     if (!titulek) continue;
+    const t = tema(titulek);
+    const tagy = slovnik ? tagyTextu(titulek, slovnik, { tema: t }) : null;
     polozky.push({
       kdy: k.kdy,
       titulek: titulek.length > MAX_TITULEK ? `${titulek.slice(0, MAX_TITULEK - 1)}…` : titulek,
       url: k.url,
       zdroj: k.zdroj,
-      tema: tema(titulek),
-      vaha: vaha(k, z),
+      tema: t,
+      vaha: vaha(k, z, tagy ? jeRutina(tagy, slovnik) : false),
+      ...(tagy ? { tagy } : {}),
       ...(k.osoby.length ? { osoby: k.osoby } : {}),
     });
   }
   return polozky;
+}
+
+/**
+ * Přepočet archivu podle dnešních pravidel: téma, tagy a váha se počítají znovu z titulku,
+ * takže nový tag ve slovníku platí i zpětně. Položka obecného média, která není
+ * o zdravotnictví a nikoho ze seznamu nejmenuje, z archivu vypadne.
+ */
+export function pretaguj(deb, data, slovnik) {
+  const byId = new Map((data.zdroje ?? []).map(z => [z.id, z]));
+  const polozky = [];
+  for (const p of deb.polozky ?? []) {
+    const z = byId.get(p.zdroj);
+    if (!z) continue;
+    if (z.zamereni !== 'zdravotnictvi' && !p.osoby?.length && !jeZdravotnicke(p.titulek)) continue;
+    const t = tema(p.titulek);
+    const tagy = tagyTextu(p.titulek, slovnik, { tema: t });
+    polozky.push({
+      kdy: p.kdy, titulek: p.titulek, url: p.url, zdroj: p.zdroj, tema: t,
+      vaha: vaha({ titulek: p.titulek, osoby: p.osoby ?? [] }, z, jeRutina(tagy, slovnik)),
+      tagy,
+      ...(p.osoby?.length ? { osoby: p.osoby } : {}),
+    });
+  }
+  return { ...deb, polozky };
 }
 
 /** Archiv roste: nové položky se přidají ke starým (klíč = url), nic se nemaže až do stropu. */
@@ -380,6 +410,17 @@ export async function fetchHlasy(data, { days = 14, today = new Date().toISOStri
 async function main() {
   const args = process.argv.slice(2);
   const opt = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
+  // --pretagovat soubor: jen přepočet archivu podle slovníku tagů, bez sítě.
+  const jen = opt('--pretagovat');
+  if (jen) {
+    const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy.json'), 'utf8'));
+    const slovnik = sestavSlovnik(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy-tagy.json'), 'utf8')));
+    const deb = JSON.parse(fs.readFileSync(jen, 'utf8'));
+    const nove = pretaguj(deb, data, slovnik);
+    fs.writeFileSync(jen, JSON.stringify(nove, null, 2) + '\n');
+    console.log(`Přetagováno ${nove.polozky.length} položek (vypadlo ${deb.polozky.length - nove.polozky.length}).`);
+    return;
+  }
   const days = Number(opt('--days') ?? 14);
   if (!Number.isInteger(days) || days < 1 || days > 90) { console.error('--days musí být celé číslo 1–90'); process.exit(2); }
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy.json'), 'utf8'));
@@ -388,8 +429,9 @@ async function main() {
   if (out) fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
   const deb = opt('--debaty');
   if (deb) {
+    const slovnik = sestavSlovnik(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy-tagy.json'), 'utf8')));
     const stare = fs.existsSync(deb) ? JSON.parse(fs.readFileSync(deb, 'utf8')) : { polozky: [] };
-    fs.writeFileSync(deb, JSON.stringify(mergeDebaty(stare, toDebaty(result, data), result.generated_at), null, 2) + '\n');
+    fs.writeFileSync(deb, JSON.stringify(pretaguj(mergeDebaty(stare, toDebaty(result, data, { slovnik }), result.generated_at), data, slovnik), null, 2) + '\n');
   }
   const md = opt('--markdown');
   if (md) fs.writeFileSync(md, toMarkdown(result));
