@@ -135,6 +135,18 @@ test('robots: výhrada proti AI zdroj vyřadí, i když „*“ čtení dovoluje
   assert.equal(robotsAllows(ROBOTS_GPT, '/feed/').allowed, false);
 });
 
+test('robots: výjimka vydavatele přeskočí jen jmenované AI roboty, obecný zákaz platí dál', () => {
+  assert.equal(robotsAllows(ROBOTS_GPT, '/feed/', { vyjimkaAI: true }).allowed, true);
+  assert.equal(robotsAllows('User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nDisallow: /rss/\n', '/rss/', { vyjimkaAI: true }).allowed, false);
+  assert.equal(robotsAllows('User-agent: ZdraveCesko-HSPA\nDisallow: /\n', '/feed', { vyjimkaAI: true }).allowed, false);
+});
+
+test('validátor: výjimka z výhrady proti AI musí nést rozhodnutí vydavatele', () => {
+  const d = clone();
+  d.zdroje.push({ id: 'test-vyj', nazev: 'V', url: 'https://example.org/feed', typ: 'rss', rezim: 'auto', robots: { dovoleno: true, overeno: '2026-12-03', poznamka: 'x', vyjimka: { rozhodl: 'agent', datum: '2026-12-03', rozsah: 'x' } } });
+  assert.ok(validateHlasy(d, refs).some(e => /robots\.vyjimka/.test(e)));
+});
+
 test('robots: otevřený web a prázdný robots.txt čtení dovolují', () => {
   assert.equal(robotsAllows(ROBOTS_OPEN, '/feed/').allowed, true);
   assert.equal(robotsAllows('', '/feed/').allowed, true);

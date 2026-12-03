@@ -17,6 +17,12 @@
         "polozka": "zdroje",
         "zmena": "Přidáno 9 podcastů pro automat (kanály RSS s názvy dílů), názorová rubrika Zdravotnického deníku a kanál LOK-SČL; podcasty Českého rozhlasu a Medicína srdcem jsou ruční. Registr má 86 zdrojů (55 pro automat). Přidán Tomáš Cikrt (šéfredaktor Zdravotnického deníku).",
         "duvod": "Zadání vydavatele z 3. 12. 2026: přehled aktuálních debat včetně podcastů a dalších komentátorů."
+      },
+      {
+        "datum": "2026-12-03",
+        "polozka": "zdroje",
+        "zmena": "Deník N, iROZHLAS (domácí zprávy a komentáře) a Hospodářské noviny (domácí a názory) přešly do automatu: pět kanálů RSS, z nichž se bere jen titulek, odkaz a datum. Aktuálně.cz zůstává ruční, jeho robots.txt zakazuje cestu /rss/ všem robotům.",
+        "duvod": "Rozhodnutí vydavatele z 3. 12. 2026: výjimka z výhrady proti jmenovaným AI robotům pro čtyři jmenovaná média (metodika § 8.3)."
       }
     ]
   },
@@ -978,7 +984,7 @@
       "robots": {
         "dovoleno": false,
         "overeno": "2026-12-03",
-        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+        "poznamka": "robots.txt zakazuje cestu /rss/ všem robotům (User-agent: *) a vyhrazuje obsah proti AI (GPTBot). Zákaz pro „*“ výjimka vydavatele nepokrývá, zdroj zůstává ruční."
       },
       "druh": "web"
     },
@@ -992,7 +998,7 @@
       "robots": {
         "dovoleno": false,
         "overeno": "2026-12-03",
-        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+        "poznamka": "robots.txt zakazuje cestu /rss/ všem robotům (User-agent: *) a vyhrazuje obsah proti AI (GPTBot). Zákaz pro „*“ výjimka vydavatele nepokrývá, zdroj zůstává ruční."
       },
       "druh": "web"
     },
@@ -1006,51 +1012,104 @@
       "robots": {
         "dovoleno": false,
         "overeno": "2026-12-03",
-        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+        "poznamka": "robots.txt zakazuje cestu /rss/ všem robotům (User-agent: *) a vyhrazuje obsah proti AI (GPTBot). Zákaz pro „*“ výjimka vydavatele nepokrývá, zdroj zůstává ruční."
       },
       "druh": "web"
     },
     {
       "id": "hn",
       "nazev": "Hospodářské noviny",
-      "url": "https://hn.cz/",
-      "typ": "web",
-      "rezim": "rucni",
+      "url": "https://domaci.hn.cz/?m=rss",
+      "typ": "rss",
+      "rezim": "auto",
       "zamereni": "obecne",
       "robots": {
-        "dovoleno": false,
+        "dovoleno": true,
         "overeno": "2026-12-03",
-        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+        "poznamka": "robots.txt zakazuje GPTBot; pro „*“ platí Allow: /. Čteno na výjimku vydavatele.",
+        "vyjimka": {
+          "rozhodl": "vydavatel",
+          "datum": "2026-12-03",
+          "rozsah": "Jen titulek, odkaz a datum z kanálu RSS; text článků se nestahuje ani strojově nezpracovává."
+        }
       },
       "druh": "web"
     },
     {
+      "id": "hn-nazory",
+      "nazev": "Hospodářské noviny: názory",
+      "url": "https://nazory.hn.cz/?m=rss",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "druh": "web",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt zakazuje GPTBot; pro „*“ platí Allow: /. Čteno na výjimku vydavatele.",
+        "vyjimka": {
+          "rozhodl": "vydavatel",
+          "datum": "2026-12-03",
+          "rozsah": "Jen titulek, odkaz a datum z kanálu RSS; text článků se nestahuje ani strojově nezpracovává."
+        }
+      }
+    },
+    {
       "id": "denik-n",
       "nazev": "Deník N",
-      "url": "https://denikn.cz/",
-      "typ": "web",
-      "rezim": "rucni",
+      "url": "https://denikn.cz/feed/",
+      "typ": "rss",
+      "rezim": "auto",
       "zamereni": "obecne",
       "robots": {
-        "dovoleno": false,
+        "dovoleno": true,
         "overeno": "2026-12-03",
-        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+        "poznamka": "robots.txt zakazuje jmenované AI roboty (GPTBot, ClaudeBot a další); pro „*“ kanál /feed/ nezakazuje. Čteno na výjimku vydavatele.",
+        "vyjimka": {
+          "rozhodl": "vydavatel",
+          "datum": "2026-12-03",
+          "rozsah": "Jen titulek, odkaz a datum z kanálu RSS; text článků se nestahuje ani strojově nezpracovává."
+        }
       },
       "druh": "web"
     },
     {
       "id": "irozhlas",
       "nazev": "iROZHLAS",
-      "url": "https://www.irozhlas.cz/",
-      "typ": "web",
-      "rezim": "rucni",
+      "url": "https://www.irozhlas.cz/rss/irozhlas/section/zpravy-domov",
+      "typ": "rss",
+      "rezim": "auto",
       "zamereni": "obecne",
       "robots": {
-        "dovoleno": false,
+        "dovoleno": true,
         "overeno": "2026-12-03",
-        "poznamka": "robots.txt vyhrazuje obsah proti AI (User-agent: gptbot)"
+        "poznamka": "robots.txt zakazuje jmenované AI roboty (GPTBot, ClaudeBot a další); pro „*“ platí Allow: /. Čteno na výjimku vydavatele.",
+        "vyjimka": {
+          "rozhodl": "vydavatel",
+          "datum": "2026-12-03",
+          "rozsah": "Jen titulek, odkaz a datum z kanálu RSS; text článků se nestahuje ani strojově nezpracovává."
+        }
       },
       "druh": "web"
+    },
+    {
+      "id": "irozhlas-komentare",
+      "nazev": "iROZHLAS: komentáře",
+      "url": "https://www.irozhlas.cz/rss/irozhlas/section/komentare",
+      "typ": "rss",
+      "rezim": "auto",
+      "zamereni": "obecne",
+      "druh": "web",
+      "robots": {
+        "dovoleno": true,
+        "overeno": "2026-12-03",
+        "poznamka": "robots.txt zakazuje jmenované AI roboty (GPTBot, ClaudeBot a další); pro „*“ platí Allow: /. Čteno na výjimku vydavatele.",
+        "vyjimka": {
+          "rozhodl": "vydavatel",
+          "datum": "2026-12-03",
+          "rozsah": "Jen titulek, odkaz a datum z kanálu RSS; text článků se nestahuje ani strojově nezpracovává."
+        }
+      }
     },
     {
       "id": "echo24",

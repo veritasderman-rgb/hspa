@@ -84,6 +84,11 @@ export function validateHlasy(data, refs = {}) {
     if (z.rezim === 'auto' && z.typ !== 'rss') errors.push(`${tag}: automat čte jen kanály RSS/Atom (typ rss)`);
     const r = z.robots;
     if (!r || typeof r !== 'object' || !DATE_RE.test(r.overeno ?? '') || !str(r.poznamka)) errors.push(`${tag}: robots {overeno, poznamka} je povinné`);
+    if (r?.vyjimka !== undefined) {
+      const v = r.vyjimka;
+      if (!v || typeof v !== 'object' || v.rozhodl !== 'vydavatel' || !DATE_RE.test(v.datum ?? '') || !str(v.rozsah)) errors.push(`${tag}: robots.vyjimka musí mít {rozhodl: 'vydavatel', datum, rozsah}`);
+      if (z.rezim !== 'auto') errors.push(`${tag}: robots.vyjimka má smysl jen u zdroje v režimu auto`);
+    }
     if (z.rezim === 'auto' && r?.dovoleno !== true) errors.push(`${tag}: režim auto vyžaduje robots.dovoleno === true`);
     if (/(^|\.)linkedin\.com$/i.test(safeHost(z.url)) && z.rezim !== 'rucni') errors.push(`${tag}: LinkedIn smí být jen v režimu rucni`);
     for (const id of z.osoby ?? []) if (!osobyById.has(id)) errors.push(`${tag}: neznámá osoba '${id}'`);
