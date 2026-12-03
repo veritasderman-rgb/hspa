@@ -228,6 +228,23 @@ test('sběr: ruční zdroj se nečte, zdroj s výhradou proti AI se přeskočí'
   assert.match(md, /`zakaz`: robots\.txt vyhrazuje obsah proti AI/);
 });
 
+test('sběrač: když robots.txt nejde ověřit (503, síť), zdroj se nečte; 404 znamená bez omezení', async () => {
+  const calls = [];
+  const fetchImpl = async url => {
+    calls.push(url);
+    if (url === 'https://pad.example/robots.txt') return { ok: false, status: 503, text: async () => '' };
+    if (url === 'https://sit.example/robots.txt') throw new Error('ECONNRESET');
+    if (url === 'https://bez.example/robots.txt') return { ok: false, status: 404, text: async () => '' };
+    return { ok: true, status: 200, text: async () => '<rss><channel></channel></rss>' };
+  };
+  const z = (id) => ({ id, nazev: id, url: `https://${id}.example/feed`, typ: 'rss', rezim: 'auto', zamereni: 'zdravotnictvi' });
+  const res = await fetchHlasy({ osoby: [], zaznamy: [], zdroje: [z('pad'), z('sit'), z('bez')] }, { days: 8, today: '2026-12-03', fetchImpl, delayMs: 0 });
+  assert.deepEqual(res.zdroje.map(x => [x.id, x.stav]), [['pad', 'chyba'], ['sit', 'chyba'], ['bez', 'precteno']]);
+  assert.ok(!calls.includes('https://pad.example/feed'));
+  assert.ok(!calls.includes('https://sit.example/feed'));
+  assert.match(toMarkdown(res), /`pad`: robots\.txt nejde ověřit/);
+});
+
 // ── Stránka ────────────────────────────────────────────────────────────────
 
 test('stránka: řazení od nejnovějšího a souhrn', () => {

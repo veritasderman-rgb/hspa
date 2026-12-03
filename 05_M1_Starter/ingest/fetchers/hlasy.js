@@ -258,9 +258,16 @@ export async function fetchHlasy(data, { days = 14, today = new Date().toISOStri
       if (!robotsCache.has(u.origin)) {
         if (!first) await sleep(delayMs);
         first = false;
-        robotsCache.set(u.origin, await get(`${u.origin}/robots.txt`, fetchImpl).catch(() => ''));
+        // Chybějící robots.txt (404/410) = žádné omezení. Cokoli jiného (5xx, síť)
+        // znamená, že pravidla ověřit nejde → zdroj se nečte.
+        robotsCache.set(u.origin, await get(`${u.origin}/robots.txt`, fetchImpl).catch(err => {
+          if (/^HTTP (404|410)$/.test(err?.message ?? '')) return '';
+          return { chyba: String(err?.message ?? err) };
+        }));
       }
-      const verdict = robotsAllows(robotsCache.get(u.origin), u.pathname + u.search);
+      const robots = robotsCache.get(u.origin);
+      if (typeof robots !== 'string') { result.zdroje.push({ id: zdroj.id, stav: 'chyba', duvod: `robots.txt nejde ověřit (${robots.chyba})` }); continue; }
+      const verdict = robotsAllows(robots, u.pathname + u.search);
       if (!verdict.allowed) { result.zdroje.push({ id: zdroj.id, stav: 'zakazano', duvod: verdict.reason }); continue; }
       await sleep(delayMs);
       const items = parseFeed(await get(zdroj.url, fetchImpl));
