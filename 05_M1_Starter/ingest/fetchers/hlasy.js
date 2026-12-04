@@ -417,8 +417,10 @@ export async function fetchHlasy(data, { days = 14, today = new Date().toISOStri
       if (archiv && dalsiStrana(zdroj.url, 2)) {
         const since = new Date(new Date(`${today}T00:00:00Z`).getTime() - days * 86400000).toISOString().slice(0, 10);
         const videno = new Set(items.map(i => i.url));
-        const nejstarsi = list => list.reduce((m, i) => (i.kdy && (!m || i.kdy < m) ? i.kdy : m), null);
-        let posledni = nejstarsi(items);
+        // Stop, až je celá stránka starší než okno: rozhoduje nejnovější položka stránky,
+        // ne nejstarší (jedna stará položka mezi novými by jinak čtení utnula).
+        const nejnovejsi = list => list.reduce((m, i) => (i.kdy && (!m || i.kdy > m) ? i.kdy : m), null);
+        let posledni = nejnovejsi(items);
         while (stran < maxStran && (!posledni || posledni.slice(0, 10) >= since)) {
           await sleep(delayMs);
           const url = new URL(dalsiStrana(zdroj.url, stran + 1));
@@ -430,7 +432,7 @@ export async function fetchHlasy(data, { days = 14, today = new Date().toISOStri
           if (!nove.length) break;
           stran += 1;
           for (const i of nove) { videno.add(i.url); items.push(i); }
-          posledni = nejstarsi(nove);
+          posledni = nejnovejsi(nove);
         }
       }
       const kandidati = selectKandidati(items, { zdroj, osoby, knownUrls, days, today });

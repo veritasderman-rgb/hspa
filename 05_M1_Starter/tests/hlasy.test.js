@@ -918,7 +918,7 @@ test('sběrač: archiv projde starší stránky kanálu WordPressu, dokud nepře
   assert.equal(dalsiStrana('https://a.example/rss', 2), null);
   const polozka = (n, den) => `<item><title>Nemocnice a zdravotnictví ${n}</title><link>https://a.example/c${n}</link><pubDate>${den}</pubDate></item>`;
   const strany = {
-    'https://a.example/feed/': polozka(1, 'Wed, 02 Dec 2026 10:00:00 +0000'),
+    'https://a.example/feed/': polozka(1, 'Wed, 02 Dec 2026 10:00:00 +0000') + polozka(9, 'Thu, 01 Jan 2026 10:00:00 +0000'),
     'https://a.example/feed/?paged=2': polozka(2, 'Mon, 02 Nov 2026 10:00:00 +0000'),
     'https://a.example/feed/?paged=3': polozka(3, 'Fri, 02 Oct 2026 10:00:00 +0000'),
     'https://a.example/feed/?paged=4': polozka(4, 'Wed, 02 Sep 2026 10:00:00 +0000'),
@@ -935,7 +935,7 @@ test('sběrač: archiv projde starší stránky kanálu WordPressu, dokud nepře
   assert.equal(bez.kandidati.length, 1);
   calls.length = 0;
   const res = await fetchHlasy(d, { days: 45, today: '2026-12-03', fetchImpl, delayMs: 0, archiv: true });
-  // Stránka 3 (2. 10.) je už starší než okno, dál se nečte.
+  // Stará položka (1. 1.) mezi novými čtení neutne; stránka 3 (2. 10.) je celá starší než okno, dál se nečte.
   assert.ok(calls.includes('https://a.example/feed/?paged=3'));
   assert.ok(!calls.includes('https://a.example/feed/?paged=4'));
   assert.deepEqual(res.kandidati.map(k => k.url).sort(), ['https://a.example/c1', 'https://a.example/c2']);
