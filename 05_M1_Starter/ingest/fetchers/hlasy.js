@@ -16,7 +16,8 @@
 //     se nepoužije výhrada mířená na jmenované AI roboty (GPTBot, ClaudeBot…).
 //     Pravidla pro „*“ a pro nás platí dál. Bere se jen titulek a odkaz z RSS.
 //
-// Spuštění: node ingest/fetchers/hlasy.js [--days 14] [--out soubor.json] [--markdown soubor.md]
+// Spuštění: node ingest/fetchers/hlasy.js [--days 14] [--archiv] [--out soubor.json] [--markdown soubor.md]
+// --archiv: u kanálů WordPressu (/feed/) projde i starší stránky ?paged=N, okno až 200 dní.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -369,7 +370,21 @@ async function get(url, fetchImpl) {
  * Projde zdroje v režimu „auto“ a vrátí kandidáty.
  * @param {object} data — obsah data/hlasy.json
  */
-export async function fetchHlasy(data, { days = 14, today = new Date().toISOString().slice(0, 10), fetchImpl = fetch, delayMs = DELAY_MS } = {}) {
+/** Nejvýš tolik stránek starších položek na jeden kanál v režimu archivu. */
+export const MAX_STRAN = 400;
+
+/**
+ * URL další stránky kanálu, nebo null, když kanál stránkovat neumí.
+ * Stránkujeme jen kanály WordPressu (cesta končí /feed/), které berou ?paged=N.
+ */
+export function dalsiStrana(feedUrl, n) {
+  const u = new URL(feedUrl);
+  if (!/\/feed\/?$/.test(u.pathname)) return null;
+  u.searchParams.set('paged', String(n));
+  return u.toString();
+}
+
+export async function fetchHlasy(data, { days = 14, today = new Date().toISOString().slice(0, 10), fetchImpl = fetch, delayMs = DELAY_MS, archiv = false, maxStran = MAX_STRAN } = {}) {
   const osoby = Array.isArray(data.osoby) ? data.osoby : [];
   const knownUrls = new Set((data.zaznamy ?? []).map(z => z?.kde?.url).filter(Boolean));
   const result = { generated_at: new Date().toISOString(), days, zdroje: [], kandidati: [] };
@@ -396,9 +411,33 @@ export async function fetchHlasy(data, { days = 14, today = new Date().toISOStri
       if (!verdict.allowed) { result.zdroje.push({ id: zdroj.id, stav: 'zakazano', duvod: verdict.reason }); continue; }
       await sleep(delayMs);
       const items = parseFeed(await get(zdroj.url, fetchImpl));
+      // Archiv: starší stránky kanálu, dokud nejsou všechny položky starší než okno,
+      // stránka je prázdná, neopakuje jen to, co už máme (kanál ?paged ignoruje), nebo nevrátí chybu.
+      let stran = 1;
+      if (archiv && dalsiStrana(zdroj.url, 2)) {
+        const since = new Date(new Date(`${today}T00:00:00Z`).getTime() - days * 86400000).toISOString().slice(0, 10);
+        const videno = new Set(items.map(i => i.url));
+        // Stop, až je celá stránka starší než okno: rozhoduje nejnovější položka stránky,
+        // ne nejstarší (jedna stará položka mezi novými by jinak čtení utnula).
+        const nejnovejsi = list => list.reduce((m, i) => (i.kdy && (!m || i.kdy > m) ? i.kdy : m), null);
+        let posledni = nejnovejsi(items);
+        while (stran < maxStran && (!posledni || posledni.slice(0, 10) >= since)) {
+          await sleep(delayMs);
+          const url = new URL(dalsiStrana(zdroj.url, stran + 1));
+          // Stránka s ?paged má vlastní cestu s dotazem; robots.txt může dotazy zakazovat.
+          if (!robotsAllows(robots, url.pathname + url.search, { vyjimkaAI: Boolean(zdroj.robots?.vyjimka) }).allowed) break;
+          let dalsi;
+          try { dalsi = parseFeed(await get(url.toString(), fetchImpl)); } catch { break; }
+          const nove = dalsi.filter(i => i.url && !videno.has(i.url));
+          if (!nove.length) break;
+          stran += 1;
+          for (const i of nove) { videno.add(i.url); items.push(i); }
+          posledni = nejnovejsi(nove);
+        }
+      }
       const kandidati = selectKandidati(items, { zdroj, osoby, knownUrls, days, today });
       result.kandidati.push(...kandidati);
-      result.zdroje.push({ id: zdroj.id, stav: 'precteno', duvod: `${items.length} položek, ${kandidati.length} kandidátů` });
+      result.zdroje.push({ id: zdroj.id, stav: 'precteno', duvod: `${items.length} položek${stran > 1 ? ` z ${stran} stránek` : ''}, ${kandidati.length} kandidátů` });
     } catch (err) {
       result.zdroje.push({ id: zdroj.id, stav: 'chyba', duvod: String(err.message ?? err) });
     }
@@ -422,9 +461,12 @@ async function main() {
     return;
   }
   const days = Number(opt('--days') ?? 14);
-  if (!Number.isInteger(days) || days < 1 || days > 90) { console.error('--days musí být celé číslo 1–90'); process.exit(2); }
+  // --archiv: u kanálů WordPressu projde i starší stránky (?paged=N), okno až 200 dní.
+  const archiv = args.includes('--archiv');
+  const strop = archiv ? 200 : 90;
+  if (!Number.isInteger(days) || days < 1 || days > strop) { console.error(`--days musí být celé číslo 1–${strop}`); process.exit(2); }
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy.json'), 'utf8'));
-  const result = await fetchHlasy(data, { days });
+  const result = await fetchHlasy(data, { days, archiv });
   const out = opt('--out');
   if (out) fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
   const deb = opt('--debaty');

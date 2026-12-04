@@ -911,3 +911,33 @@ test('Týden v číslech: souhrn počítá sedm dní, věty nesou čísla a str�
   assert.equal(fs.readFileSync(path.join(ROOT, 'hlasy-tyden.html'), 'utf8'), renderStranka(data.tydny));
   assert.match(fs.readFileSync(path.join(ROOT, 'scripts', 'generate-sitemap.js'), 'utf8'), /hlasy-tyden\.html/);
 });
+
+test('sběrač: archiv projde starší stránky kanálu WordPressu, dokud nepřekročí okno', async () => {
+  const { dalsiStrana } = await import('../ingest/fetchers/hlasy.js');
+  assert.equal(dalsiStrana('https://a.example/feed/', 3), 'https://a.example/feed/?paged=3');
+  assert.equal(dalsiStrana('https://a.example/rss', 2), null);
+  const polozka = (n, den) => `<item><title>Nemocnice a zdravotnictví ${n}</title><link>https://a.example/c${n}</link><pubDate>${den}</pubDate></item>`;
+  const strany = {
+    'https://a.example/feed/': polozka(1, 'Wed, 02 Dec 2026 10:00:00 +0000') + polozka(9, 'Thu, 01 Jan 2026 10:00:00 +0000'),
+    'https://a.example/feed/?paged=2': polozka(2, 'Mon, 02 Nov 2026 10:00:00 +0000'),
+    'https://a.example/feed/?paged=3': polozka(3, 'Fri, 02 Oct 2026 10:00:00 +0000'),
+    'https://a.example/feed/?paged=4': polozka(4, 'Wed, 02 Sep 2026 10:00:00 +0000'),
+  };
+  const calls = [];
+  const fetchImpl = async url => {
+    calls.push(url);
+    if (url.endsWith('/robots.txt')) return { ok: false, status: 404, text: async () => '' };
+    if (!strany[url]) return { ok: false, status: 404, text: async () => '' };
+    return { ok: true, status: 200, text: async () => `<rss><channel>${strany[url]}</channel></rss>` };
+  };
+  const d = { osoby: [], zaznamy: [], zdroje: [{ id: 'a', url: 'https://a.example/feed/', rezim: 'auto', zamereni: 'zdravotnictvi' }] };
+  const bez = await fetchHlasy(d, { days: 45, today: '2026-12-03', fetchImpl, delayMs: 0 });
+  assert.equal(bez.kandidati.length, 1);
+  calls.length = 0;
+  const res = await fetchHlasy(d, { days: 45, today: '2026-12-03', fetchImpl, delayMs: 0, archiv: true });
+  // Stará položka (1. 1.) mezi novými čtení neutne; stránka 3 (2. 10.) je celá starší než okno, dál se nečte.
+  assert.ok(calls.includes('https://a.example/feed/?paged=3'));
+  assert.ok(!calls.includes('https://a.example/feed/?paged=4'));
+  assert.deepEqual(res.kandidati.map(k => k.url).sort(), ['https://a.example/c1', 'https://a.example/c2']);
+  assert.match(res.zdroje[0].duvod, /z 3 stránek/);
+});
