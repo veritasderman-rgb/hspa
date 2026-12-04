@@ -18,6 +18,10 @@ on:
         description: 'Kolik dní zpět hledat nové texty'
         required: false
         default: '8'
+      archiv:
+        description: 'Projít i starší stránky kanálů WordPressu (ano = zpětné doplnění, okno až 200 dní)'
+        required: false
+        default: 'ne'
 
 permissions:
   contents: write
@@ -54,11 +58,14 @@ jobs:
       - name: Sběr kandidátů (1 požadavek za 3 s)
         env:
           HLASY_DAYS: ${{ inputs.days }}
+          HLASY_ARCHIV: ${{ inputs.archiv }}
         run: |
           set -euo pipefail
           DAYS="${HLASY_DAYS:-8}"
           if ! printf '%s' "${DAYS}" | grep -Eq '^[0-9]+$'; then echo "::error::Neplatné 'days'."; exit 2; fi
-          node ingest/fetchers/hlasy.js --days "${DAYS}" --out "$RUNNER_TEMP/hlasy-kandidati.json" --markdown "$RUNNER_TEMP/hlasy-kandidati.md" --debaty data/hlasy-debaty.json
+          ARCHIV=""
+          if [ "${HLASY_ARCHIV:-ne}" = "ano" ]; then ARCHIV="--archiv"; fi
+          node ingest/fetchers/hlasy.js --days "${DAYS}" ${ARCHIV} --out "$RUNNER_TEMP/hlasy-kandidati.json" --markdown "$RUNNER_TEMP/hlasy-kandidati.md" --debaty data/hlasy-debaty.json
 
       - name: Validace
         run: node ingest/validate-hlasy.js
