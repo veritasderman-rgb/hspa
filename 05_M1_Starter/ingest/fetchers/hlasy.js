@@ -371,7 +371,7 @@ async function get(url, fetchImpl) {
  * @param {object} data — obsah data/hlasy.json
  */
 /** Nejvýš tolik stránek starších položek na jeden kanál v režimu archivu. */
-export const MAX_STRAN = 400;
+export const MAX_STRAN = 2500;
 
 /**
  * URL další stránky kanálu, nebo null, když kanál stránkovat neumí.
@@ -384,7 +384,7 @@ export function dalsiStrana(feedUrl, n) {
   return u.toString();
 }
 
-export async function fetchHlasy(data, { days = 14, today = new Date().toISOString().slice(0, 10), fetchImpl = fetch, delayMs = DELAY_MS, archiv = false, maxStran = MAX_STRAN } = {}) {
+export async function fetchHlasy(data, { days = 14, today = new Date().toISOString().slice(0, 10), fetchImpl = fetch, delayMs = DELAY_MS, archiv = false, maxStran = MAX_STRAN, odStrany = 2 } = {}) {
   const osoby = Array.isArray(data.osoby) ? data.osoby : [];
   const knownUrls = new Set((data.zaznamy ?? []).map(z => z?.kde?.url).filter(Boolean));
   const result = { generated_at: new Date().toISOString(), days, zdroje: [], kandidati: [] };
@@ -415,6 +415,8 @@ export async function fetchHlasy(data, { days = 14, today = new Date().toISOStri
       // stránka je prázdná, neopakuje jen to, co už máme (kanál ?paged ignoruje), nebo nevrátí chybu.
       let stran = 1;
       if (archiv && dalsiStrana(zdroj.url, 2)) {
+        // Navázání na dřívější běh: stránky 2 … odStrany−1 už jsou přečtené.
+        if (odStrany > 2) stran = odStrany - 1;
         const since = new Date(new Date(`${today}T00:00:00Z`).getTime() - days * 86400000).toISOString().slice(0, 10);
         const videno = new Set(items.map(i => i.url));
         // Stop, až je celá stránka starší než okno: rozhoduje nejnovější položka stránky,
@@ -466,7 +468,12 @@ async function main() {
   const strop = archiv ? 200 : 90;
   if (!Number.isInteger(days) || days < 1 || days > strop) { console.error(`--days musí být celé číslo 1–${strop}`); process.exit(2); }
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy.json'), 'utf8'));
-  const result = await fetchHlasy(data, { days, archiv });
+  // --zdroje a,b: jen vybrané zdroje; --max-stran N a --od-strany N: strop a navázání archivu.
+  const vyber = opt('--zdroje');
+  if (vyber) { const ids = new Set(vyber.split(',')); data.zdroje = data.zdroje.filter(z => ids.has(z.id)); }
+  const maxStran = Number(opt('--max-stran') ?? MAX_STRAN);
+  const odStrany = Number(opt('--od-strany') ?? 2);
+  const result = await fetchHlasy(data, { days, archiv, maxStran, odStrany });
   const out = opt('--out');
   if (out) fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
   const deb = opt('--debaty');
