@@ -470,10 +470,12 @@ async function main() {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hlasy.json'), 'utf8'));
   // --zdroje a,b: jen vybrané zdroje; --max-stran N a --od-strany N: strop a navázání archivu.
   const vyber = opt('--zdroje');
-  if (vyber) { const ids = new Set(vyber.split(',')); data.zdroje = data.zdroje.filter(z => ids.has(z.id)); }
+  // Výběr platí jen pro čtení; archiv se přetagovává s celým katalogem, jinak by
+  // pretaguj() zahodil položky nevybraných zdrojů.
+  const kCteni = vyber ? { ...data, zdroje: data.zdroje.filter(z => new Set(vyber.split(',')).has(z.id)) } : data;
   const maxStran = Number(opt('--max-stran') ?? MAX_STRAN);
   const odStrany = Number(opt('--od-strany') ?? 2);
-  const result = await fetchHlasy(data, { days, archiv, maxStran, odStrany });
+  const result = await fetchHlasy(kCteni, { days, archiv, maxStran, odStrany });
   const out = opt('--out');
   if (out) fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
   const deb = opt('--debaty');
