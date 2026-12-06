@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-11-22T00:00:00Z",
+  "generated_at": "2026-12-06T00:00:00Z",
   "_doc": "Registr evidence-auditu (PROMPT_EVIDENCE_AUDIT.md): pro každý ověřený článek / indikátor seznam tvrzení, které studie z PubMed/Consensus je řeší, a verdikt (supported / partial / contradicted / no-evidence / not-applicable / unclear). Zapisuje jen orchestrace (Sonnet hledá, Opus rozhoduje), mění se výhradně commitem. content_hash = sha1 souboru v době kontroly; scripts/evidence-audit-queue.js podle něj pozná, že se obsah změnil (stale). Consensus i PubMed jsou nástroje, ne zdroje — do registru patří jen ověřené studie s PMID/DOI, nikdy provozní texty nástrojů.",
   "items": [
     {
@@ -24641,6 +24641,1999 @@
         }
       ],
       "notes": "PubMed 8 volání (3 vyhledávání bez/ s nálezem, 2 bez výsledků kvůli příliš úzkému dotazu, 2 ověření kandidátů z Consensu, 2 dávky metadat). Consensus 1 dotaz (medical_mode, bez preprintů), bez 429; kandidáti Maslyankov 2024 (PMID 39471180) a Moran 2021 (PMID 34344682) ověřeni v PubMed. Karta necituje žádnou literaturu, proto found_via article nepoužito. Směr a prahy (good 5 / warn 15) karta z literatury neodvozuje, nehodnoceno. Nenalezen systematický přehled k validitě EHIS ukazatele; tvrzení o ČR opřena jen o zahraniční EHIS studie (přenositelnost). Eurostat metodika (hlth_det_esms) není v PubMed a nebyla ověřována. | Adjudikace použila 2 volání PubMed: get_article_metadata pro PMID 34344682, 39471180 a 28893735 (všechny existují, jsou to výzkumné články, žádná retrakce ani erratum) a get_full_text_article pro PMC8336210 (Moran 2021). Plný text rozhodl tvrzení 3: výhradu o roli očekávání a o chybějící definici „dlouhého“ čekání v EHIS doslova obsahuje oddíl Study limitations, verdikt se proto mění z unclear na supported (medium). Tvrzení 1 zůstává supported. Dvanáctiměsíční období pochází z metadat Eurostatu, která jsou administrativní definicí, a karta je ověřila 12. 11. 2026. Tvrzení 2 zůstává partial: validační studie EHIS položky proti objektivním čekacím dobám nenalezena, evidence je jen zahraniční, superlativ o ČR je tvrzení o dostupnosti dat. Upřesňující věta se nenavrhuje, protože limitations už výhradu k sebehodnocení obsahují. Sakellariou 2017 zůstává jen v registru jako kontext, do karty se nepřidává. Směr ani prahy (good 5 / warn 15) karta z literatury neodvozuje, proto se nehodnotí. Souhrn: supported 2, partial 1, contradicted 0. | Zápis (Opus): karta dostala pole literature se 2 studiemi (Moran 2021, Maslyankov 2024), prose karty beze změny, claims.json beze změny."
+    },
+    {
+      "id": "clanek-ockovani-lekarny-poslanecky-navrh-2026.html",
+      "type": "article",
+      "checked_at": "2026-12-06",
+      "run_id": "ea-2026-12-06-01",
+      "content_hash": "9d199d61d1bd1ebc3fc90f5ccddee0e96bbbd24f",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "write": "sonnet"
+      },
+      "calls": {
+        "pubmed": 1,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "text": "Souhrnné přehledy obvykle ukazují, že když lékárníci očkují, očkovaných přibývá.",
+          "location": "Pomůže lékárna? Co ukazují studie (úvod sekce)",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "27450138",
+              "doi": "10.1016/j.japh.2016.03.006",
+              "title": "The impact of pharmacist immunization programs on adult immunization rates: A systematic review and meta-analysis.",
+              "year": 2016,
+              "journal": "Journal of the American Pharmacists Association",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "27765379",
+              "doi": "10.1016/j.vaccine.2016.08.085",
+              "title": "Impact of pharmacists as immunizers on vaccination rates: A systematic review and meta-analysis.",
+              "year": 2016,
+              "journal": "Vaccine",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "32674753",
+              "doi": "10.1071/AH19196",
+              "title": "Does policy change to allow pharmacist provision of influenza vaccination increase population uptake? A systematic review.",
+              "year": 2020,
+              "journal": "Australian Health Review",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "29462344",
+              "doi": "10.1093/pubmed/fdy021",
+              "title": "Do community pharmacists add value to routine immunization programmes? A review of the evidence from the UK.",
+              "year": 2018,
+              "journal": "Journal of Public Health",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Baroy, Isenor a Spinks (abstrakty) ukazují nárůst očkování; Perman (UK) opak, což text článku sám uvádí dále. Formulace 'obvykle' je vyvážená."
+        },
+        {
+          "text": "Metaanalýza Baroy et al. (2016) našla u chřipky relativní riziko 2,23 proti běžné péči, výsledky jednotlivých studií se ale velmi lišily.",
+          "location": "Pomůže lékárna? Co ukazují studie",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "27450138",
+              "doi": "10.1016/j.japh.2016.03.006",
+              "title": "The impact of pharmacist immunization programs on adult immunization rates: A systematic review and meta-analysis.",
+              "year": 2016,
+              "journal": "Journal of the American Pharmacists Association",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: pro chřipku RR 2,23 (P<0,001); celkové RR 2,95, heterogenita I2 = 93,28 %. 8 studií / 11 ramen, srovnání proti usual care. Heterogenita je uvedena celkově, ne zvlášť pro chřipku; věcně sedí."
+        },
+        {
+          "text": "Přehled Isenor et al. (2016) zahrnul 36 studií, z toho 14 o lékárnících, kteří sami očkují, a 22 o lékárnících jako osvětářích či zprostředkovatelích. Všechny našly vyšší proočkovanost, autoři ale upozorňují, že většina nebyla randomizovaná.",
+          "location": "Pomůže lékárna? Co ukazují studie",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "27765379",
+              "doi": "10.1016/j.vaccine.2016.08.085",
+              "title": "Impact of pharmacists as immunizers on vaccination rates: A systematic review and meta-analysis.",
+              "year": 2016,
+              "journal": "Vaccine",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 36 studií, 22 educators/facilitators, 14 administrators; všechny našly nárůst pokrytí; limity: velký počet nerandomizovaných studií a heterogenita. 'Většina' je mírná interpretace formulace 'large number'."
+        },
+        {
+          "text": "Největší nárůst po povolení očkování v lékárnách byl 10 %, nejmenší žádný měřitelný. Víc pomohlo tam, kde lékárníci měli víc samostatnosti. Část lidí se jen přesunula od lékaře do lékárny.",
+          "location": "Pomůže lékárna? Co ukazují studie",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "32674753",
+              "doi": "10.1071/AH19196",
+              "title": "Does policy change to allow pharmacist provision of influenza vaccination increase population uptake? A systematic review.",
+              "year": 2020,
+              "journal": "Australian Health Review",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: největší rozdíl +10 %, nejmenší bez patrného efektu; efekt odstupňovaný podle autonomie lékárníků; substituce prokázána, ale malá. Přehled se týká očkování proti chřipce (ne covidu)."
+        },
+        {
+          "text": "Hodnocení londýnského pilotu (Atkins et al., 2016) nenašlo v žádné rizikové skupině významnou změnu proočkovanosti.",
+          "location": "Pomůže lékárna? Co ukazují studie",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "26883237",
+              "doi": "10.1136/bmjopen-2015-009739",
+              "title": "Seasonal influenza vaccination delivery through community pharmacists in England: evaluation of the London pilot.",
+              "year": 2016,
+              "journal": "BMJ Open",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: no significant change in uptake in any of the risk groups. Jde o evaluaci pilotu, ne RCT."
+        },
+        {
+          "text": "Přehled britských evaluací (Perman et al., 2018) nenašel doklad o zvýšení, jen to, že lidé lékárny berou jako pohodlné místo.",
+          "location": "Pomůže lékárna? Co ukazují studie",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "29462344",
+              "doi": "10.1093/pubmed/fdy021",
+              "title": "Do community pharmacists add value to routine immunization programmes? A review of the evidence from the UK.",
+              "year": 2018,
+              "journal": "Journal of Public Health",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 28 evaluací, jen 3 recenzované; žádný doklad o vyšší proočkovanosti, dobrý doklad o přijatelnosti a pohodlnosti. Nejde o systematický přehled s metaanalýzou; text článku to odpovídá."
+        },
+        {
+          "text": "Cochranův přehled intervencí u lidí nad 60 let (Thomas a Lorenzetti, 2018) zjistil, že vakcína zdarma místo placené zvyšuje šanci na očkování zhruba dvaapůlkrát (poměr šancí 2,36).",
+          "location": "Pomůže lékárna? Co ukazují studie",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "29845606",
+              "doi": "10.1002/14651858.CD005188.pub4",
+              "title": "Interventions to increase influenza vaccination rates of those 60 years and older in the community.",
+              "year": 2018,
+              "journal": "Cochrane Database of Systematic Reviews",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: metaanalýza 2 studií, free vaccine vs patient payment OR 2,36 (95% CI 1,98-2,82). 'Dvaapůlkrát' je mírné zaokrouhlení nahoru (2,4). Opírá se jen o 2 RCT; medium kvůli malému počtu studií."
+        },
+        {
+          "text": "Zvaní dopisem nebo pohlednicí mělo menší, ale také měřitelný efekt.",
+          "location": "Pomůže lékárna? Co ukazují studie",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "29845606",
+              "doi": "10.1002/14651858.CD005188.pub4",
+              "title": "Interventions to increase influenza vaccination rates of those 60 years and older in the community.",
+              "year": 2018,
+              "journal": "Cochrane Database of Systematic Reviews",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: připomínka dopisem plus leták/pohlednice vs. připomínka OR 1,11 (95% CI 1,07-1,15; 3 studie, 64 200 účastníků). Menší efekt než u bezplatné vakcíny, statisticky významný."
+        }
+      ],
+      "summary": {
+        "supported": 8,
+        "partial": 0,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [],
+      "followup": "Všech 6 citovaných studií je zahraničních (Kanada, USA, Austrálie, UK) a řeší chřipku; přenositelnost na ČR a covid-19 není doložena. Vynecháno jako neodborné: data ÚZIS/OECD o proočkovanosti, údaje ze sněmovního tisku (vč. SÚKL 116 hlášení bez anafylaxe), náklady, počty lékáren.",
+      "notes": "Všechny studie už článek cituje s DOI a PMID v article-sources, nic nebylo přidáno. Consensus nebyl potřeba."
+    },
+    {
+      "id": "clanek-onkologie-spadova-odpovednost-koc-2027.html",
+      "type": "article",
+      "checked_at": "2026-12-06",
+      "run_id": "ea-2026-12-06-01",
+      "content_hash": "aac8fddd1350d020b0de4363dca59181fac4e745",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 11,
+        "consensus": 1
+      },
+      "claims": [
+        {
+          "text": "Ze 179 srovnávacích studií jich 37 s 56 187 pacienty uvádělo poměr rizik úmrtí. Všech 37 našlo u pacientů probraných týmem nižší riziko. Velikost účinku se ale mezi studiemi velmi lišila, od snížení rizika o 4 % po 90 %, a heterogenita byla vysoká (I² 87 %).",
+          "location": "sekce „Co říkají studie o poradách specialistů“, 1. odstavec",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "40714369",
+              "doi": "10.1016/j.ctrv.2025.102997",
+              "title": "Management changes and survival outcomes for cancer patients after multidisciplinary team discussion; a systematic review and meta-analysis",
+              "year": 2025,
+              "journal": "Cancer Treat Rev",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Adjudikace potvrzuje. Abstrakt (PubMed, znovu přečten 6. 12. 2026): 179 comparative studies; HR pro úmrtí z multivariabilních analýz ve 37 studiích s 56 187 pacienty; I² 87 %; všech 37 nižší riziko úmrtí; v závěru snížení rizika o 4 až 90 % (HR 0,1–0,96). Všechna čísla v článku sedí."
+        },
+        {
+          "text": "U karcinomu prsu vyšel souhrnný poměr rizik 0,86.",
+          "location": "sekce „Co říkají studie o poradách specialistů“, 1. odstavec",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "40714369",
+              "doi": "10.1016/j.ctrv.2025.102997",
+              "title": "Management changes and survival outcomes for cancer patients after multidisciplinary team discussion; a systematic review and meta-analysis",
+              "year": 2025,
+              "journal": "Cancer Treat Rev",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Adjudikace potvrzuje. Abstrakt: karcinom prsu HR 0,86 (95% CI 0,79–0,93; I² 56 %). Podskupinu hepatocelulárního karcinomu (HR 0,82) článek neuvádí, to chyba není."
+        },
+        {
+          "text": "U nemalobuněčného karcinomu plic shrnul 20 studií Stirling et al. (2024) ... Pacienti probraní týmem měli častěji histologicky potvrzenou diagnózu a určené stadium, častěji byli operováni a jejich celkové přežití bylo lepší (poměr rizik 0,63). Autoři ale upozorňují na rozdíly mezi pacienty i zásahy.",
+          "location": "sekce „Co říkají studie o poradách specialistů“, 2. odstavec",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "38719736",
+              "doi": "10.1183/16000617.0157-2023",
+              "title": "Multidisciplinary meeting review in nonsmall cell lung cancer: a systematic review and meta-analysis",
+              "year": 2024,
+              "journal": "Eur Respir Rev",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Adjudikace potvrzuje. Abstrakt: 20 studií; histologické potvrzení OR 3,01; dokumentované klinické stadium OR 2,55; operace OR 2,01; celkové přežití HR 0,63 (0,55–0,72); klinická heterogenita v souborech pacientů i v zásazích. Navazující větu „Kdo se k poradě dostane, může být už předem v lepší kondici“ podporuje plný text (PMC11078104): podle zahrnuté studie Lin 2022 se k poradě dostávali méně často pacienti nad 80 let, s ECOG 4, ve IV. stadiu nebo odeslaní z regionálních či soukromých nemocnic. Riziko zkreslení podle ROBINS-I bylo střední u 7 studií a vážné u 13, hlavně kvůli confoundingu a výběru účastníků."
+        },
+        {
+          "text": "Systematický přehled Gupta et al. (2025) v Current Oncology Reports o metastázách kolorektálního karcinomu do jater zmiňuje jednu studii, v níž virtuální porady zabránily zbytečnému odeslání u 43,9 % pacientů. Je to jedna studie, ne souhrnný důkaz.",
+          "location": "sekce „Co říkají studie o poradách specialistů“, 3. odstavec",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "41166039",
+              "doi": "10.1007/s11912-025-01724-9",
+              "title": "The Role of Radiologists in Multidisciplinary Tumor Boards for Colorectal Cancer with Liver Metastases: a Systematic Review",
+              "year": 2025,
+              "journal": "Curr Oncol Rep",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Adjudikace potvrzuje na základě abstraktu, který ověřila rešerše: 9 studií (8 retrospektivních, 1 prospektivní), 2 342 pacientů. Abstrakt uvádí doslova: „In one study, virtual MDTs prevented unnecessary referrals in 43.9% of patients“. Článek údaj reprodukuje přesně a výslovně ho omezuje na jednu studii."
+        },
+        {
+          "text": "Multidisciplinární tým je dnes v onkologii standard, ale jeho přínos se dá prokazovat těžko: náhodně rozdělit pacienty na „s poradou“ a „bez porady“ by bylo neetické. Proto jde skoro výhradně o observační studie.",
+          "location": "sekce „Co říkají studie o poradách specialistů“, úvod; Limity",
+          "kind": "measurement",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "38719736",
+              "doi": "10.1183/16000617.0157-2023",
+              "title": "Multidisciplinary meeting review in nonsmall cell lung cancer: a systematic review and meta-analysis",
+              "year": 2024,
+              "journal": "Eur Respir Rev",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "40714369",
+              "doi": "10.1016/j.ctrv.2025.102997",
+              "title": "Management changes and survival outcomes for cancer patients after multidisciplinary team discussion; a systematic review and meta-analysis",
+              "year": 2025,
+              "journal": "Cancer Treat Rev",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Že jde skoro výhradně o observační studie, je doloženo. Plný text Stirling 2024 (PMC11078104, open access, přečten 6. 12. 2026): z 20 zahrnutých studií je 18 retrospektivních kohortových, 1 smíšená retrospektivně-prospektivní observační a 1 kvalitativní, randomizovaná studie žádná. Autoři píší o „wealth of observational study data and a paucity of prospective randomised trial evidence“. Williams 2025 uvádí, že MDT je rutinou, a pracuje se 179 srovnávacími studiemi s HR z multivariabilních analýz. Zdůvodnění, že randomizace by byla neetická, ale ani jeden z přehledů neuvádí. Je to výklad redakce, prověřenou literaturou nedoložený. Slabý nesoulad, upřesňující věta není nutná: odstavec Limity už správně říká, že studie ukazují souvislost, ne kauzalitu. K posouzení redakcí, zda formulaci „by bylo neetické“ zmírnit (např. „považuje se za neetické“)."
+        },
+        {
+          "text": "Pro online porady je evidence tenčí. ... Silná srovnávací evidence pro rovnocennost online a prezenční porady zatím chybí; jde hlavně o organizační rozhodnutí.",
+          "location": "sekce „Co říkají studie o poradách specialistů“, 3. odstavec",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "37972143",
+              "doi": "10.1371/journal.pone.0294635",
+              "title": "How well does the virtual format of oncology multidisciplinary team meetings work? An assessment of participants' perspectives and limitations: A scoping review",
+              "year": 2023,
+              "journal": "PLoS One",
+              "study_type": "systematic review",
+              "found_via": "consensus",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "41166039",
+              "doi": "10.1007/s11912-025-01724-9",
+              "title": "The Role of Radiologists in Multidisciplinary Tumor Boards for Colorectal Cancer with Liver Metastases: a Systematic Review",
+              "year": 2025,
+              "journal": "Curr Oncol Rep",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "38198151",
+              "doi": "10.1093/bjs/znad429",
+              "title": "Are multidisciplinary team meetings remotely efficient?",
+              "year": 2024,
+              "journal": "Br J Surg",
+              "study_type": "other",
+              "found_via": "consensus",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Adjudikace potvrzuje se střední jistotou. Scoping review Abdul Rehman et al. 2023 (PLoS One 18(11):e0294635, abstrakt ověřen v PubMed 6. 12. 2026) mapuje jen pohled účastníků virtuálních porad: vysoká spokojenost, ale přednost hybridnímu modelu. Klinické výsledky ani shodu rozhodnutí online a prezenčně nesrovnává. Stirling 2024 v plném textu konstatuje, že optimální způsob prezentace na poradě je třeba teprve zkoumat. BJS 2024 (Dharanikota) je komentář, v PubMed bez abstraktu, slouží jen jako kontext. Žádná nalezená práce rovnocennost nedokládá. Tvrzení o tom, že evidence chybí, ale omezená rešerše plně prokázat nemůže."
+        }
+      ],
+      "summary": {
+        "supported": 5,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "Abdul Rehman 2023 (PLoS One, PMID 37972143, DOI 10.1371/journal.pone.0294635) přidán do existující skupiny „Recenzované studie (ověřeno v PubMed 1. 12. 2026)“ k větě o chybějící srovnávací evidenci pro rovnocennost online a prezenční porady.",
+          "ref": "clanek-onkologie-spadova-odpovednost-koc-2027.html"
+        },
+        {
+          "type": "card-note",
+          "detail": "Do audit: komentáře článku (klíč evidence_audit_2026-12-06) a do data/articles.json → audit.notes připojeno: „evidence-audit 2026-12-06: 6 tvrzení, 5 supported, 1 partial (zdůvodnění neetičnosti randomizace v citovaných přehledech není, observační povaha evidence doložena plným textem Stirling 2024); viz data/evidence-audit.json“. audit.last_reviewed ani audit-status (review-pending) nezměněny.",
+          "ref": "clanek-onkologie-spadova-odpovednost-koc-2027.html"
+        },
+        {
+          "type": "none",
+          "detail": "Žádné contradicted, proto žádný flagged ani issue. claim-note se neprovádí: data/claims.json pro tento článek žádné záznamy nemá a nové audit nezakládá."
+        }
+      ],
+      "followup": "Rovnocennost online a prezenční porady MDT neprověřena cílenou rešerší srovnávacích studií (shoda rozhodnutí virtuální vs. prezenční MDT, klinické výsledky); strop volání rešerše byl vyčerpán. Dharanikota 2024 (Br J Surg, PMID 38198151) je komentář bez abstraktu v PubMed, obsah znám jen z výňatku Consensus, do zdrojů nepřidán. Zdůvodnění neetičnosti randomizace (partial) k posouzení redakcí.",
+      "notes": "Claims v data/claims.json pro tento článek neexistují (claim_id prázdný). Vybráno 5 odborných tvrzení; vynechána administrativní data (Eurostat úmrtnost, OECD/CONCORD-3 přežití, MZ tisková zpráva, Výzva KOC, HPB pokyn, 3 týdny). Tři studie citované v článku ověřeny v PubMed (PMID 40714369, 38719736, 41166039; existují, nejsou retrahované, čísla v abstraktech sedí). Čtyři PubMed dotazy na virtuální MDT: první tři bez relevantního nálezu (špatná syntaxe/0 výsledků, jeden dal nerelevantní telemedicínské práce, nepoužity), pak Consensus (1 dotaz, medical_mode, bez preprintů, bez rate-limitu) a ověření v PubMed přes DOI. Dharanikota 2024 má v PubMed abstrakt nedostupný, obsah pochází z Consensus excerptu. Čeští data o MDT nehledána (strop). Strop 8 PubMed volání vyčerpán; Gupta a online tvrzení je dobré, aby Opus případně posoudil formulaci 'jen observační studie'. | Adjudikace (Opus), 3 volání PubMed: metadata 40714369 a 38719736, plný text PMC11078104 (Stirling 2024) a metadata 37972143. Pět tvrzení supported, jedno partial. Partial: observační povahu evidence potvrdil plný text Stirling 2024 (18 z 20 studií jsou retrospektivní kohorty, randomizovaná studie žádná, autoři výslovně píší o nedostatku RCT). Argument „randomizace by byla neetická“ je ale výklad redakce, který žádný z přehledů neuvádí. Upřesňující větu nenavrhuji. Rozsah tvrzení není lékařsky širší než evidence a odstavec Limity souvislost vs. kauzalitu už vysvětluje. Případné zmírnění formulace je na redakci. Plný text Stirling navíc doložil výhradu o selekci pacientů (Lin 2022: starší pacienti, s ECOG 4 a ve IV. stadiu se k poradě dostávali méně často). Navržen source-added Abdul Rehman 2023 (scoping review, abstrakt ověřen v PubMed) k tvrzení o online poradách. Dharanikota 2024 (BJS) se nepřidává: je to komentář bez abstraktu v PubMed a obsah známe jen z excerptu Consensus. Článek je publikovaný se statusem review-pending. Status se nemění, prose_change je prázdný. Followup: rovnocennost online a prezenční porady by šlo ještě prohledat cíleně, např. srovnávací studie shody rozhodnutí virtuální vs. prezenční MDT. V tomto běhu to strop nedovolil, k příštímu běhu volitelně. | Zápis (Opus): Abdul Rehman 2023 přidán do skupiny „Recenzované studie (ověřeno v PubMed 1. 12. 2026)“; poznámka evidence-auditu připojena do audit: komentáře článku (evidence_audit_2026-12-06) a do data/articles.json → audit.notes; audit-status review-pending, last_reviewed, published, date a number beze změny."
+    },
+    {
+      "id": "clanek-slinivka-casny-zachyt-pilot-2027.html",
+      "type": "article",
+      "checked_at": "2026-12-06",
+      "run_id": "ea-2026-12-06-01",
+      "content_hash": "248be8b65b909e748b8211b102336c97a47e468a",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 2,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "V populační kohortě 2 122 obyvatel města Rochester ve věku od 50 let, u kterých se poprvé objevila cukrovka, dostalo do tří let diagnózu rakoviny slinivky 18 lidí, tedy 0,85 %. Bylo to 7,94krát víc, než by odpovídalo běžné populaci, a u 10 z 18 se nádor našel do šesti měsíců od zjištění cukrovky.",
+          "location": "Cukrovka jako možný signál",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "16083707",
+              "doi": "10.1016/j.gastro.2005.05.007",
+              "title": "Probability of pancreatic cancer following diabetes: a population-based study.",
+              "year": 2005,
+              "journal": "Gastroenterology",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt potvrzuje všechna čísla doslova: 2 122 osob 50+, 18 (0,85 %) do 3 let, 10 z 18 (56 %) do 6 měsíců, O/E 7,94 (95% CI 4,70–12,55). Kohorta zahrnuje diabetiky z let 1950–1994. Článek netvrdí, že jde o aktuální data, a hned navazuje prospektivní studií z roku 2026, takže zásah není potřeba."
+        },
+        {
+          "claim_id": "",
+          "text": "Americká studie stejného hlavního autora (Chari et al., Gastroenterology 2026, průběžná analýza) sledovala v elektronických záznamech 18 838 lidí od 50 let s laboratorně zjištěnou nově vzniklou cukrovkou. Za medián 2,3 roku sledování se u nich objevilo 82 případů rakoviny slinivky. Tříletá incidence po přepočtu na etnické složení amerických diabetiků vyšla 0,62 %, u bílých pacientů nehispánského původu 0,84 %. Cukrovka se v průměru objevila osm měsíců před diagnózou nádoru, u 30,5 % případů ale méně než čtyři měsíce předem.",
+          "location": "Cukrovka jako možný signál",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "40633624",
+              "doi": "10.1053/j.gastro.2025.06.025",
+              "title": "Risk of Pancreatic Cancer in Glycemically Defined New-Onset Diabetes: A Prospective Cohort Study.",
+              "year": 2026,
+              "journal": "Gastroenterology",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt potvrzuje 18 838 osob, 82 případů, medián sledování 2,3 roku, race-adjusted 0,62 %, non-Hispanic White 0,84 % (95% CI 0,60–1,07), průměrný odstup 8 měsíců a 0–4 měsíce u 30,5 %. Jde o prospektivní observační průběžnou analýzu z USA. Článek ji jako průběžnou výslovně označuje."
+        },
+        {
+          "claim_id": "",
+          "text": "V nezávislé validační kohortě zachytil skóre 3 a víc sedm z devíti lidí, u kterých se rakovina slinivky do tří let objevila, a mezi lidmi s takovým skóre měla rakovinu 3,6 %.",
+          "location": "Cukrovka jako možný signál (model ENDPAC)",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "29775599",
+              "doi": "10.1053/j.gastro.2018.05.023",
+              "title": "Model to Determine Risk of Pancreatic Cancer in Patients With New-Onset Diabetes.",
+              "year": 2018,
+              "journal": "Gastroenterology",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: validační kohorta 1 096 osob, skóre ≥ 3 zachytilo 7 z 9 (78 %) při specificitě 85 %, prevalence rakoviny při skóre ≥ 3 byla 3,6 %. Odhad citlivosti stojí jen na 9 případech, je tedy velmi nejistý. Článek to vyvažuje hned následující větou o systematickém přehledu (Li 2026)."
+        },
+        {
+          "claim_id": "",
+          "text": "Systematický přehled čínských autorů (Li et al., Frontiers in Oncology 2026) ale upozorňuje, že ze 17 modelů zahrnutých do přehledu má většina vysoké riziko zkreslení v analytické části a jen málo z nich prošlo nezávislým ověřením. Před zavedením do screeningu podle autorů chybějí prospektivní studie dopadu na pacienty.",
+          "location": "Cukrovka jako možný signál (ENDPAC a přehled)",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "42683279",
+              "doi": "10.3389/fonc.2026.1868121",
+              "title": "Performance of risk prediction models for pancreatic cancer in patients with new-onset diabetes: a systematic review and meta-analysis.",
+              "year": 2026,
+              "journal": "Frontiers in oncology",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 14 studií, 17 modelů, většina s vysokým rizikem zkreslení v analytické doméně, omezená nezávislá externí validace a doporučení prospektivní validace a studií klinického dopadu před zavedením do screeningu. Slova „jen málo“ jsou věrným převodem „limited independent external validation“. Přesný počet nezávisle ověřených modelů abstrakt neuvádí, článek ho ale ani neuvádí."
+        },
+        {
+          "claim_id": "",
+          "text": "Metaanalýza pěti studií (Jain et al., Pancreas 2025) uvádí o 40 % vyšší riziko rakoviny slinivky než u lidí s normální hladinou cukru, ve studiích s lidmi od 60 let efekt 1,83.",
+          "location": "Cukrovka jako možný signál (prediabetes)",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "39324961",
+              "doi": "10.1097/MPA.0000000000002391",
+              "title": "Pancreatic Cancer Risk in Prediabetes: A Systematic Meta-analysis Approach.",
+              "year": 2025,
+              "journal": "Pancreas",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 5 studií (5,4 mil. prediabetiků, 16,1 mil. normoglykemiků, 5 zemí), adjustovaný ES 1,40 (1,23–1,59), podskupina 60+ ES 1,83 (1,28–2,62). Závěr autorů zní doslova „40% higher risk“. Jde o malý počet studií, mezi zeměmi se výsledky liší (Japonsko 1,89, USA 1,32) a ES kombinuje OR a HR."
+        },
+        {
+          "claim_id": "",
+          "text": "Americká pracovní skupina pro preventivní služby USPSTF v roce 2019 znovu potvrdila doporučení proti screeningu rakoviny slinivky u dospělých bez příznaků (stupeň D; Owens et al., JAMA 2019). Nenašla žádný důkaz, že by screening nebo léčba takto zachycených nádorů snižovaly úmrtnost. Přínos podle ní nemůže být víc než malý, škody přitom odhaduje jako nejméně střední.",
+          "location": "Proč se nevyšetřují všichni",
+          "kind": "policy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "31386141",
+              "doi": "10.1001/jama.2019.10232",
+              "title": "Screening for Pancreatic Cancer: US Preventive Services Task Force Reaffirmation Recommendation Statement.",
+              "year": 2019,
+              "journal": "JAMA",
+              "study_type": "guideline",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Odpovídá abstraktu: stupeň D, žádný důkaz zlepšení morbidity ani mortality, přínos „no greater than small“, škody „at least moderate“. Doporučení se týká asymptomatických dospělých v běžné populaci, ne cíleného vyšetřování rizikových skupin. Článek tento rozdíl (cílené hledání vs. plošný screening) sám zdůrazňuje."
+        },
+        {
+          "claim_id": "",
+          "text": "I v této rizikové skupině má rakovinu slinivky jen necelé jedno procento lidí. [...] I v této skupině má podle dostupných studií rakovinu slinivky do tří let méně než jeden člověk ze sta.",
+          "location": "Cukrovka jako možný signál; Pro čtenáře",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "40633624",
+              "doi": "10.1053/j.gastro.2025.06.025",
+              "title": "Risk of Pancreatic Cancer in Glycemically Defined New-Onset Diabetes: A Prospective Cohort Study.",
+              "year": 2026,
+              "journal": "Gastroenterology",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "16083707",
+              "doi": "10.1016/j.gastro.2005.05.007",
+              "title": "Probability of pancreatic cancer following diabetes: a population-based study.",
+              "year": 2005,
+              "journal": "Gastroenterology",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Obě kohorty uvádějí tříleté riziko pod 1 %: 0,62 % (race-adjusted) a 0,84 % (bílí nehispánci) v Chari 2026, 0,85 % v Chari 2005. Autoři roku 2005 to zaokrouhlují na „approximately 1 %“. Formulace „podle dostupných studií“ je přiměřeně opatrná. Omezení pro přenos na pilot (60–78 let): horní mez CI u bílých nehispánců v Chari 2026 je 1,07 % a v Chari 2005 měli nemocní častěji cukrovku zjištěnou po 69. roce (OR 4,52). U starší podskupiny proto riziko může 1 % mírně přesáhnout. U prediabetu bude podle relativního rizika (1,40) nižší. Evidence je jen americká, přenositelnost na ČR není ověřena. Zásah do textu není nutný."
+        },
+        {
+          "claim_id": "",
+          "text": "Prediabetes, druhá vstupní skupina pilotu, je slabší signál. [...] To je výrazně méně než u nově vzniklé cukrovky a prediabetes je v populaci velmi častý. Zahrnutí prediabetiků proto skupinu rozšíří víc, než kolik nádorů do ní přidá.",
+          "location": "Cukrovka jako možný signál (prediabetes)",
+          "kind": "effect",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "39324961",
+              "doi": "10.1097/MPA.0000000000002391",
+              "title": "Pancreatic Cancer Risk in Prediabetes: A Systematic Meta-analysis Approach.",
+              "year": 2025,
+              "journal": "Pancreas",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "16083707",
+              "doi": "10.1016/j.gastro.2005.05.007",
+              "title": "Probability of pancreatic cancer following diabetes: a population-based study.",
+              "year": 2005,
+              "journal": "Gastroenterology",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Evidence podporuje směr: adjustovaný ES 1,40 u prediabetu (60+: 1,83) proti O/E 7,94 (Chari 2005) a SIR 2,4–6,4 (Chari 2026) u nově vzniklé cukrovky. Jde ovšem o různé míry z různých populací, které nejsou přímo srovnatelné. Poznámka pod tabulkou článku to uvádí. Vysoká prevalence prediabetu ani závěr o poměru „přírůstek skupiny vs. přírůstek nádorů“ v abstraktech nejsou. Jde o logickou úvahu redakce (nízké relativní riziko × vysoká prevalence = nižší výtěžnost), nikoli o tvrzení přesahující evidenci, proto bez upřesňující věty."
+        },
+        {
+          "claim_id": "",
+          "text": "Proto odborný garant projektu Miroslav Zavoral z Ústřední vojenské nemocnice v tiskové zprávě říká, že „nejrizikovější je první rok od stanovení diagnózy diabetu“",
+          "location": "Cukrovka jako možný signál",
+          "kind": "mechanism",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "16083707",
+              "doi": "10.1016/j.gastro.2005.05.007",
+              "title": "Probability of pancreatic cancer following diabetes: a population-based study.",
+              "year": 2005,
+              "journal": "Gastroenterology",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "40633624",
+              "doi": "10.1053/j.gastro.2025.06.025",
+              "title": "Risk of Pancreatic Cancer in Glycemically Defined New-Onset Diabetes: A Prospective Cohort Study.",
+              "year": 2026,
+              "journal": "Gastroenterology",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Jde o doslovnou citaci odborníka z TZ MZ, ne o vlastní tvrzení redakce. Kohortová data ji podporují. V Chari 2005 bylo 56 % případů (10 z 18) diagnostikováno do 6 měsíců z tříletého sledování. V Chari 2026 připadlo 30,5 % na 0–4 měsíce a 31,3 % na 4–12 měsíců, dohromady asi 62 % případů v prvním roce z 36 měsíců. Výskyt je tedy v prvním roce nejvyšší. V Chari 2026 je pozdější interval podhodnocen cenzurou (medián sledování 2,3 roku), Chari 2005 má ale úplné tříleté sledování. Proti rešerši povýšeno z partial na supported."
+        }
+      ],
+      "summary": {
+        "supported": 8,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "none",
+          "detail": "source-added: všech 6 studií (PMID 16083707, 40633624, 29775599, 42683279, 39324961, 31386141) už článek uvádí v sekci „Recenzovaná literatura“ s DOI a PMID, nová položka se nepřidává.",
+          "ref": ""
+        },
+        {
+          "type": "none",
+          "detail": "claim-note: data/claims.json nemá pro tento slug žádný záznam, audit nové claims nezakládá.",
+          "ref": ""
+        },
+        {
+          "type": "card-note",
+          "detail": "Do audit: komentáře článku (pole notes) a do data/articles.json → audit.notes připojeno: „evidence-audit 2026-12-06: 9 tvrzení, 8 supported, 1 partial; viz data/evidence-audit.json“. audit.last_reviewed ani audit-status (review-pending) nezměněny.",
+          "ref": "clanek-slinivka-casny-zachyt-pilot-2027.html"
+        },
+        {
+          "type": "none",
+          "detail": "Žádné tvrzení není contradicted: audit-status se nemění (zůstává review-pending), issue se nezakládá, prose_change je prázdný (žádná upřesňující věta).",
+          "ref": ""
+        }
+      ],
+      "notes": "Claims.json neobsahuje záznamy pro tento slug (claim_id prázdné). Rešerše ověřila jedním voláním get_article_metadata všech 6 citovaných PMID (existují, žádná retrakce v metadatech, čísla v abstraktech odpovídají). Consensus nepoužit, protože PubMed stačil a všechny studie už článek cituje. Vynecháno jako neodborné/administrativní: ČSÚ/ÚZIS/NOR čísla přežití a incidence, GLOBOCAN, SVOD, OECD počty MR/CT, parametry pilotu z TZ MZ, dopočty redakce (31 případů, podíly stadií), úvaha o falešných poplaších a tvrzení o přenositelnosti. Adjudikace (Opus): 1 volání PubMed (get_article_metadata pro 40633624, 16083707 a 39324961), abstrakty znovu přečteny. Proti rešerši se změnil jeden verdikt: Zavoralova citace („nejrizikovější je první rok“) povýšena z partial na supported/medium. Tvrzení o prediabetu zůstává partial bez upřesňující věty (úvaha redakce, rozsah není očividně širší než evidence, poznámka pod tabulkou už upozorňuje na nesrovnatelnost měr). Nic se needitovalo."
+    },
+    {
+      "id": "clanek-stafylokok-penicilin-navrat.html",
+      "type": "article",
+      "checked_at": "2026-12-06",
+      "run_id": "ea-2026-12-06-01",
+      "content_hash": "c4ebf1f539e2a5bf2e02d94bdba9f12efcc54129",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "sonnet"
+      },
+      "calls": {
+        "pubmed": 2,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Mezi kmeny, které nejsou rezistentní na meticilin (MSSA), bylo na penicilin citlivých 47,6 %.",
+          "location": "perex; sekce Co přesně studie našla",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "43021630",
+              "doi": "10.1093/jac/dkag371",
+              "title": "Molecular epidemiology of MRSA and MSSA in Czech hospitals, 2023: complex genomic epidemiology of CC398 in humans and resurgence of penicillin susceptibility.",
+              "year": 2026,
+              "journal": "J Antimicrob Chemother",
+              "study_type": "cross-sectional",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 47,6 % MSSA citlivých na penicilin, potvrzeno nepřítomností blaZ. Plný text (PMC13759972, Results, Re-emerging PSSA) uvádí i 131/275 a blaZ chyběl u 69/144 sekvenovaných (47,9 %), takže čísla v odstavci jsou správně. Vzorek tvoří 14 velkých nemocnic, září až prosinec 2023, a článek to výslovně uvádí."
+        },
+        {
+          "claim_id": "",
+          "text": "Nemocniční linie MRSA CC5 s klonem ST225, která dřív tvořila 80 až 90 % všech MRSA, klesla na 59 %.",
+          "location": "perex; sekce Ústup jednoho klonu, nástup mnoha",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "43021630",
+              "doi": "10.1093/jac/dkag371",
+              "title": "Molecular epidemiology of MRSA and MSSA in Czech hospitals, 2023: complex genomic epidemiology of CC398 in humans and resurgence of penicillin susceptibility.",
+              "year": 2026,
+              "journal": "J Antimicrob Chemother",
+              "study_type": "cross-sectional",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: pokles z 80–90 % na 59 % MRSA. Diskuse v plném textu: 81,4 % (359/441) v průzkumu 2017–18, až 91,4 % (565/618) v bakteriemickém průzkumu, 59,4 % (104/175) v roce 2023."
+        },
+        {
+          "claim_id": "",
+          "text": "Pod jedním jménem CC398 se skrývá linie, která koluje mezi lidmi, linie z jihovýchodní Asie s toxinem PVL a linie z chovů zvířat; komunitní MRSA s PVL v jedenácti nemocnicích.",
+          "location": "sekce Ústup jednoho klonu, nástup mnoha; tabulka Tři tváře CC398",
+          "kind": "mechanism",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "43021630",
+              "doi": "10.1093/jac/dkag371",
+              "title": "Molecular epidemiology of MRSA and MSSA in Czech hospitals, 2023: complex genomic epidemiology of CC398 in humans and resurgence of penicillin susceptibility.",
+              "year": 2026,
+              "journal": "J Antimicrob Chemother",
+              "study_type": "cross-sectional",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt potvrzuje tři odlišné subpopulace CC398 a PVL+ MRSA v 11 nemocnicích. Plný text (Table 2 a oddíl CC398) uvádí počty 26/11/5 a o ST1232 píše „common in Southeast Asia“. Formulace „linie z jihovýchodní Asie“ je drobné zjednodušení: studie píše o linii rozšířené v jihovýchodní Asii, ne o prokázaném původu. Zásah do textu to nevyžaduje."
+        },
+        {
+          "claim_id": "",
+          "text": "Studie nenašla rozdíl mezi citlivými a rezistentními kmeny v tom, jak často způsobily skutečnou infekci (52,7 % proti 52,1 %), ani ve věku, pohlaví nebo typu oddělení. Citlivé kmeny se rozprostírají přes řadu linií, nejvýrazněji CC398 a CC97.",
+          "location": "sekce Co přesně studie našla",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "43021630",
+              "doi": "10.1093/jac/dkag371",
+              "title": "Molecular epidemiology of MRSA and MSSA in Czech hospitals, 2023: complex genomic epidemiology of CC398 in humans and resurgence of penicillin susceptibility.",
+              "year": 2026,
+              "journal": "J Antimicrob Chemother",
+              "study_type": "cross-sectional",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Rešerše dala partial, protože čísla v abstraktu nejsou. Ověřeno v open-access plném textu (PMC13759972, Results a Table 3): podíl klinických izolátů je 69/131 (52,67 %) u PSSA a 75/144 (52,08 %) u PR-MSSA, P = 1,000. Pohlaví, věk ani typ péče se nelišily. PSSA byly obohacené o CC398 (30,5 % proti 8,3 %) a CC97 (12,2 % proti 3,5 %). Výrok „jak často způsobily skutečnou infekci“ je věrná parafráze podílu klinických izolátů proti nosičským. Podle pravidla o doslovné doložitelnosti v open-access plném textu je verdikt povýšen na supported."
+        },
+        {
+          "claim_id": "",
+          "text": "Randomizovaná studie v 67 nemocnicích v osmi zemích, 281 dospělých s bakteriémií penicilin-citlivým stafylokokem. Do 90 dnů zemřelo 14 % léčených benzylpenicilinem a 22 % flukloxacilinem či kloxacilinem. Akutní poškození ledvin 11 % proti 22 %. Nábor zastaven dřív kvůli poškození ledvin.",
+          "location": "sekce Proč na tom záleží",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "42309115",
+              "doi": "10.1016/S0140-6736(26)00761-0",
+              "title": "Benzylpenicillin versus flucloxacillin or cloxacillin for the treatment of penicillin-susceptible Staphylococcus aureus bacteraemia (SNAP): an international, multicentre, open-label, non-inferiority randomised controlled trial.",
+              "year": 2026,
+              "journal": "Lancet",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt SNAP: 67 nemocnic, 8 zemí, 281 randomizovaných; mortalita 21/152 (14 %) proti 26/121 (22 %); AKI 17/153 (11 %) proti 27/124 (22 %); DSMC doporučila ukončit nábor kvůli AKI. Nesporné, potvrzeno."
+        },
+        {
+          "claim_id": "",
+          "text": "Studie je otevřená a předem stanovené kritérium non-inferiority u úmrtnosti formálně nesplnila. Pravděpodobnost, že benzylpenicilin není horší, vyšla 96,1 % a autoři uzavírají, že by u dospělých s touto bakteriémií měl mít přednost.",
+          "location": "sekce Proč na tom záleží",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "42309115",
+              "doi": "10.1016/S0140-6736(26)00761-0",
+              "title": "Benzylpenicillin versus flucloxacillin or cloxacillin for the treatment of penicillin-susceptible Staphylococcus aureus bacteraemia (SNAP): an international, multicentre, open-label, non-inferiority randomised controlled trial.",
+              "year": 2026,
+              "journal": "Lancet",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "42396858",
+              "doi": "10.1093/jac/dkag215",
+              "title": "A review of the randomized clinical trial results from the Staphylococcus aureus network adaptive platform (SNAP) meticillin-susceptible (MSSA) and penicillin-susceptible (PSSA) domains and CloCeBa.",
+              "year": 2026,
+              "journal": "J Antimicrob Chemother",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt SNAP: otevřená studie, kritérium non-inferiority nesplněno, posteriorní pravděpodobnost non-inferiority 96,1 %, závěr „benzylpenicillin should be preferred“. Goodman 2026 je narativní přehled, slouží jen jako kontext. Článek limity uvádí férově, i v poznámce k údajům."
+        },
+        {
+          "claim_id": "",
+          "text": "Švédská studie z roku 2025 (Kihlberg) porovnala u 258 kmenů z krve diskový difuzní test podle EUCAST s přítomností genu blaZ a našla shodu téměř v 98 %. Citlivých kmenů tam bylo 35,1 %.",
+          "location": "sekce Proč na tom záleží; flow diagram (laboratoř)",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "40492523",
+              "doi": "10.1093/jac/dkaf187",
+              "title": "Reliability of disc diffusion testing and molecular epidemiology of penicillin-susceptible Staphylococcus aureus bacteraemia.",
+              "year": 2025,
+              "journal": "J Antimicrob Chemother",
+              "study_type": "cross-sectional",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 258 bakteriemických izolátů z jednoho švédského regionu (2018–2019), shoda fenotypu s nepřítomností blaZ téměř 98 %, prevalence PSSA 35,1 %. Článek tvrzení správně připisuje jedné studii. Česká studie (plný text, diskuse) souhlasně uvádí, že shoda fenotypu a genotypu vylučuje skrytý blaZ."
+        },
+        {
+          "claim_id": "",
+          "text": "Španělsko Mama O. M. et al., J Antimicrob Chemother 2021 (redakční přepočet 151 ze 754 MSSA bez genu blaZ).",
+          "location": "graf Podíl stafylokoků citlivých na penicilin ve vybraných studiích; poznámka k údajům",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "34245259",
+              "doi": "10.1093/jac/dkab208",
+              "title": "Penicillin susceptibility among invasive MSSA infections: a multicentre study in 16 Spanish hospitals.",
+              "year": 2021,
+              "journal": "J Antimicrob Chemother",
+              "study_type": "cross-sectional",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 754 MSSA z 1 011 izolátů, 151 blaZ-negativních MSSA-PENS. Přepočet 151/754 = 20,0 % je aritmeticky správný a článek ho otevřeně označuje jako redakční přepočet."
+        },
+        {
+          "claim_id": "",
+          "text": "Autoři v diskusi připomínají, že koncem osmdesátých let byla v USA na penicilin citlivá méně než desetina izolátů a že globální surveillance TEST uváděla 9,8 % s jen mírným nárůstem do roku 2011.",
+          "location": "sekce Co přesně studie našla; graf (sloupec TEST 9,8)",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "43021630",
+              "doi": "10.1093/jac/dkag371",
+              "title": "Molecular epidemiology of MRSA and MSSA in Czech hospitals, 2023: complex genomic epidemiology of CC398 in humans and resurgence of penicillin susceptibility.",
+              "year": 2026,
+              "journal": "J Antimicrob Chemother",
+              "study_type": "cross-sectional",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Plný text (PMC13759972, Discussion) obsahuje doslova: „Fewer than 10% of US isolates were susceptible in the late 1980s, and the global TEST survey reported 9.8% with only a slight rise to 2011.“ Supported platí pro věrnost převzetí. Primární zdroje (ref. 56 a 57 české studie) audit samostatně neověřoval; medium confidence odráží právě to."
+        }
+      ],
+      "summary": {
+        "supported": 9,
+        "partial": 0,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "none",
+          "detail": "Všech 5 dohledaných studií (PMID 43021630, 42309115, 40492523, 34245259, 42396858) článek už cituje, source-added odpadá. data/claims.json pro článek tvrzení nemá. Nic contradicted ani partial. Připojena věta do hlavičky audit: a do articles.json audit.notes.",
+          "ref": ""
+        }
+      ],
+      "followup": "Primární zdroje údaje o USA z 80. let a surveillance TEST (reference 56 a 57 české studie) neověřeny; ECDC/EARS-Net, WHO AWaRe, veterinární spotřeba a národní antibiotický program jsou surveillance a administrativní údaje mimo rozsah auditu.",
+      "notes": "PubMed: 1 volání get_article_metadata pro 5 PMID citovaných v článku, všechna existují, žádná retrakce. Adjudikace: 1 volání get_full_text_article (PMC13759972, open access) doložilo čísla chybějící v abstraktu, proto původně partial/unclear položky přešly na supported. Drobnost pro redakci bez nutnosti zásahu: studie o ST1232 píše „common in Southeast Asia“, článek „linie z jihovýchodní Asie“."
+    },
+    {
+      "id": "clanek-ai-metodicky-pokyn-mz-2026.html",
+      "type": "article",
+      "checked_at": "2026-12-06",
+      "run_id": "ea-2026-12-06-01",
+      "content_hash": "4a26ddecd69bd267c6c3091ddeff1c66545274f5",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "write": "sonnet"
+      },
+      "calls": {
+        "pubmed": 1,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Systematický přehled Goddardové a kolegů v časopise Journal of the American Medical Informatics Association (2012) shrnul 74 studií o tzv. automatizační předpojatosti, sklonu příliš spoléhat na automat.",
+          "location": "Co o lidském dohledu říká výzkum, 1. odstavec",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "21685142",
+              "doi": "10.1136/amiajnl-2011-000089",
+              "title": "Automation bias: a systematic review of frequency, effect mediators, and mitigators.",
+              "year": 2012,
+              "journal": "J Am Med Inform Assoc",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "PubMed: typ Systematic Review; z 13 821 nalezených prací splnilo kritéria 74. Goddard, Roudsari, Wyatt; JAMIA 2012;19(1):121-7. Bez retrakce. Tvar 'Goddardové' je jen skloňování příjmení první autorky Kate Goddard."
+        },
+        {
+          "claim_id": "",
+          "text": "Riziko podle něj zvyšuje pracovní zátěž, složitost úkolu a časový tlak. Mezi opatřeními, která ho mohou snížit, autoři jmenují školení, důraz na odpovědnost uživatele a návrh systému, například to, zda nástroj dává informaci, nebo hotové doporučení.",
+          "location": "Co o lidském dohledu říká výzkum, 1. odstavec",
+          "kind": "mechanism",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "21685142",
+              "doi": "10.1136/amiajnl-2011-000089",
+              "title": "Automation bias: a systematic review of frequency, effect mediators, and mitigators.",
+              "year": 2012,
+              "journal": "J Am Med Inform Assoc",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: mediátory workload, task complexity, time constraint; mitigátory training, emphasizing user accountability a design DSS včetně provision of information versus recommendation. Odpovídá parafrázi."
+        },
+        {
+          "claim_id": "",
+          "text": "U nádorů, které AI nezachytila, klesl medián citlivosti hodnotitelů ze 71 % bez AI na 39 % s AI. Jde o malou studii na připraveném souboru 60 vyšetření, ne o běžný provoz.",
+          "location": "Co o lidském dohledu říká výzkum, 2. odstavec (Taib et al., Radiology 2026)",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "42446361",
+              "doi": "10.1148/radiol.252590",
+              "title": "Automation Bias in Action: Eye Tracking of Humans Reading Screening Mammograms with and without AI Prompts.",
+              "year": 2026,
+              "journal": "Radiology",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 10 čtenářů NHS Breast Screening Programme, 6 týdnů mezi koly, soubor n = 60; medián citlivosti u FN návrhu AI 39 % vs 71 % bez AI (P = .002). Čísla i omezení (malý připravený soubor) v textu odpovídají; experimentální čtení, ne RCT."
+        },
+        {
+          "claim_id": "",
+          "text": "Recenzovanou verzi rámce se stejnými šesti principy publikovalo mezinárodní konsorcium vedené Karimem Lekadirem v BMJ v únoru 2025.",
+          "location": "Co tento text neříká, odstavec o FUTURE-AI",
+          "kind": "other",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "39909534",
+              "doi": "10.1136/bmj-2024-081554",
+              "title": "FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare.",
+              "year": 2025,
+              "journal": "BMJ",
+              "study_type": "guideline",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "BMJ 2025;388:e081554, 5. 2. 2025; konsorcium FUTURE-AI (117 expertů z 50 zemí), šest principů, 30 doporučených postupů. Lekadir je první autor; vedoucí roli abstrakt výslovně nepíše. Bibliografická kontrola Tjoa et al. 2021 se v tomto běhu neověřovala."
+        }
+      ],
+      "summary": {
+        "supported": 4,
+        "partial": 0,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [],
+      "followup": "Věta o chybné atribuci Tjoa et al. 2021 (FUTURE-AI) nebyla v tomto běhu znovu hledána (redakce 23. 10. 2026: 0 výsledků v PubMed); Consensus nepoužit.",
+      "notes": "1 volání PubMed (get_article_metadata pro PMID 21685142, 42446361, 39909534; všechny existují, bez retrakce). Všechny studie článek už cituje, zdroje nepřidány. Vyřazeno jako neodborné: obsah a srovnání verzí pokynu MZ, AI Act a nařízení 2026/1744, zákony a vyhlášky, doporučení redakce, indikátory ehealth_adoption a kyberneticke_incidenty (seed)."
+    },
+    {
+      "id": "clanek-pneumonie-umrtnost-nad-eu-2026.html",
+      "type": "article",
+      "checked_at": "2026-12-06",
+      "run_id": "ea-2026-12-06-01",
+      "content_hash": "3f6047901e342800a425570eff916cfd8bb9dfd3",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 7,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Studie úmrtních listů v New Yorku z let 2010–2014 (Falci et al. 2018, American Journal of Epidemiology) hodnotila 66,8 % listů s pneumonií jako základní příčinou jako listy omezené kvality; 45,9 % všech listů s pneumonií obsahovalo jen tolik informací, že šlo přiřadit pouze kód pro neurčenou pneumonii.",
+          "location": "Mezinárodní srovnání: Co lékař zapíše, to statistika započítá",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "28595293",
+              "doi": "10.1093/aje/kwx207",
+              "title": "Examination of Cause-of-Death Data Quality Among New York City Deaths Due to Cancer, Pneumonia, or Diabetes From 2010 to 2014",
+              "year": 2018,
+              "journal": "American Journal of Epidemiology",
+              "study_type": "cross-sectional",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno: obě čísla (66,8 % omezená kvalita, 45,9 % jen J18.9) jsou v abstraktu. Data z New Yorku; článek přenositelnost na ČR netvrdí."
+        },
+        {
+          "claim_id": "",
+          "text": "Klasická studie zemí Evropského společenství (Mackenbach et al. 1987, Journal of Epidemiology and Community Health) ukázala na stejných modelových případech chronické obstrukční plicní nemoci, že podíl případů, kde ji národní statistika zachytila jako základní příčinu, se mezi zeměmi lišil od 60 do 92 %.",
+          "location": "Mezinárodní srovnání: Co lékař zapíše, to statistika započítá",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "3655636",
+              "doi": "10.1136/jech.41.2.156",
+              "title": "Certification and coding of two underlying causes of death in The Netherlands and other countries of the European Community",
+              "year": 1987,
+              "journal": "Journal of Epidemiology and Community Health",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno: rozpětí 60–92 % u CHOPN je v abstraktu; článek správně říká, že jde o modelové případy CHOPN, ne pneumonii."
+        },
+        {
+          "claim_id": "",
+          "text": "Největší randomizovaná studie u seniorů, nizozemská CAPITA s 84 496 lidmi nad 65 let (Bonten et al. 2015, New England Journal of Medicine), ukázala, že třináctivalentní konjugovaná vakcína chrání před pneumokokovou pneumonií způsobenou sérotypy, které vakcína obsahuje (účinnost 45,6 %), a ještě silněji před invazivním pneumokokovým onemocněním (75,0 %). Před pneumonií z jakékoli příčiny ochrana statisticky prokázána nebyla (5,1 %, interval spolehlivosti −5,1 až 14,2 %) a počty úmrtí byly v obou skupinách podobné.",
+          "location": "Co za číslem stojí: Očkování seniorů",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "25785969",
+              "doi": "10.1056/NEJMoa1408544",
+              "title": "Polysaccharide conjugate vaccine against pneumococcal pneumonia in adults",
+              "year": 2015,
+              "journal": "New England Journal of Medicine",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno: N, 45,6 %, 75,0 %, 5,1 % (CI −5,1 až 14,2) i podobná úmrtnost jsou v abstraktu. Přívlastek „největší“ abstrakt neuvádí; jádro tvrzení se ho netýká."
+        },
+        {
+          "claim_id": "",
+          "text": "Cochranův přehled polysacharidových vakcín (Moberley et al. 2013) došel ke shodnému obrazu: silná ochrana před invazivním onemocněním (OR 0,26), ale bez doloženého podstatného snížení celkové úmrtnosti (OR 0,90, interval spolehlivosti 0,74–1,09) a bez prokázané ochrany před pneumonií obecně ve vysokopříjmových zemích.",
+          "location": "Co za číslem stojí: Očkování seniorů",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "23440780",
+              "doi": "10.1002/14651858.CD000422.pub3",
+              "title": "Vaccines for preventing pneumococcal infection in adults",
+              "year": 2013,
+              "journal": "Cochrane Database of Systematic Reviews",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno: OR 0,26 pro IPD, OR 0,90 (0,74–1,09) pro celkovou úmrtnost a chybějící účinek na pneumonii z jakékoli příčiny ve vysokopříjmových zemích jsou v abstraktu. Přehled je z roku 2013 (rešerše do 06/2012)."
+        },
+        {
+          "claim_id": "",
+          "text": "Zápal plic je u starých a polymorbidních lidí často terminální diagnózou: posledním článkem řetězce, který začal demencí, mozkovou mrtvicí, srdečním selháním nebo nádorem. Pravidla MKN-10 mají vybrat nemoc, která řetězec spustila, ale výsledek záleží na tom, co a v jakém pořadí lékař na úmrtní list zapíše.",
+          "location": "Mezinárodní srovnání: Co lékař zapíše, to statistika započítá",
+          "kind": "mechanism",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "22809739",
+              "doi": "10.1017/S0950268812001562",
+              "title": "What really happened with pneumonia mortality in Finland in 2000-2008?: a cohort study",
+              "year": 2013,
+              "journal": "Epidemiology and Infection",
+              "study_type": "cohort",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "28595293",
+              "doi": "10.1093/aje/kwx207",
+              "title": "Examination of Cause-of-Death Data Quality Among New York City Deaths Due to Cancer, Pneumonia, or Diabetes From 2010 to 2014",
+              "year": 2018,
+              "journal": "American Journal of Epidemiology",
+              "study_type": "cross-sectional",
+              "found_via": "article",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Druhou větu podporuje finská kohorta (Manderbacka 2013): poté, co WHO doporučila u řady chronických nemocí nevybírat pneumonii jako základní příčinu, klesla ve Finsku úmrtnost s pneumonií jako základní příčinou z 32 na 6/100 000 osoboroků, ačkoli pneumonie zůstávala zapsaná jako bezprostřední příčina. Výběr základní příčiny tedy silně závisí na pravidlech a zápisu. Konkrétní řetězce (demence, mrtvice, srdeční selhání, nádor) žádný ověřený abstrakt nevyjmenovává; ve fázi 3 jsem k nim hledal v PubMed, ale abstrakt jsem v rámci stropu neověřil. Proto partial. Text je opatrný a výslovně netvrdí, kolik z odstupu od EU připadá na kódování, takže upřesňující věta není potřeba."
+        },
+        {
+          "claim_id": "",
+          "text": "Tak velké rozdíly vypovídají i o tom, jak se vyplňují úmrtní listy.",
+          "location": "perex",
+          "kind": "mechanism",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "22809739",
+              "doi": "10.1017/S0950268812001562",
+              "title": "What really happened with pneumonia mortality in Finland in 2000-2008?: a cohort study",
+              "year": 2013,
+              "journal": "Epidemiology and Infection",
+              "study_type": "cohort",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "3655636",
+              "doi": "10.1136/jech.41.2.156",
+              "title": "Certification and coding of two underlying causes of death in The Netherlands and other countries of the European Community",
+              "year": 1987,
+              "journal": "Journal of Epidemiology and Community Health",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Obecnou zásadu podporuje závěr finské studie („Changes in coding practices need to be considered when comparing different countries or time periods in pneumonia mortality“) a rozptyl zachycení příčiny smrti mezi zeměmi u Mackenbacha 1987. Evidence je jen zahraniční (Finsko, ES 1987, New York) a přímou studii pro Česko jsem v PubMed nenašel. Na ČR ji jde přenést jen jako obecný mechanismus, ne jako míru jeho podílu. Perex formuluje opatrně („i o tom“) a tělo článku výslovně říká, že podíl kódování nezná. Upřesňující věta proto není potřeba."
+        }
+      ],
+      "summary": {
+        "supported": 4,
+        "partial": 2,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "Manderbacka K et al. Epidemiol Infect 2013 (PMID 22809739, DOI 10.1017/S0950268812001562) přidáno do article-sources, skupina Evidence (plní roli Recenzované literatury), za položku Mackenbach 1987; k větám o vlivu zápisu na úmrtní list a o vyplňování úmrtních listů.",
+          "ref": "22809739"
+        },
+        {
+          "type": "none",
+          "detail": "Standardní záznam bez změny statusu: věta „evidence-audit 2026-12-06: 6 tvrzení, 4 supported, 2 partial; viz data/evidence-audit.json“ připojena do audit: komentáře v HTML a do data/articles.json → audit.notes. audit-status zůstává review-pending, audit.last_reviewed beze změny. claims.json k článku žádné tvrzení nemá, claim-note odpadá. Žádné contradicted, takže ani flagged, ani issue. Prose beze změny.",
+          "ref": ""
+        }
+      ],
+      "followup": "Konkrétní řetězce příčin smrti (demence, CMP, srdeční selhání, nádor → terminální pneumonie) zůstávají neověřené; kandidáti ze studií vícečetných příčin smrti PMID 28962575 a 3499247 (abstrakty neověřeny v rámci stropu). Kandidáti z Consensus zmínění v auditní hlavičce (Kelson & Heller 1983, Marshall et al. 2018, Respir Res) v PubMed neověřeni. Vynecháno z rozpočtu: chřipka jako předchůdce pneumonie a proočkovanost seniorů proti chřipce (nalezené přehledy jen k vakcíně MF59, mimo téma). Přímá česká evidence o kvalitě kódování pneumonie na úmrtních listech nenalezena.",
+      "notes": "Rešerše (Sonnet): PubMed 4 volání (metadata 4 citovaných studií, 1 tematické hledání kódování pneumonie, 1 hledání chřipkové vakcíny u seniorů, metadata 3 kandidátů); Consensus nepoužit. claims.json neobsahuje žádné tvrzení tohoto článku, claim_id prázdné. Vyřazeno jako administrativní / mimo PubMed: statistiky Eurostat/ÚZIS/OECD, pokyny WHO ke kódování covidu. Všechny čtyři citované studie existují, nejsou retrahované, DOI/PMID sedí s článkem; Mackenbach je v PubMed Comparative Study (study_type other). Adjudikace (Opus): 3 volání PubMed (metadata finské studie 22809739 s ověřeným abstraktem, jedno hledání bez výsledku, jedno hledání ke konkrétním řetězcům příčin smrti, jehož výsledky nebyly ověřeny ani použity). Verdikty 4 supported (Falci, Mackenbach, CAPITA, Cochrane 2013), 2 partial (mechanismus terminální diagnózy a vliv zápisu; perex o úmrtních listech) — chybí přímá česká evidence a konkrétní řetězce nemocí, text je ale opatrný a podíl kódování na odstupu od EU netvrdí, proto bez upřesňující věty a beze změny statusu."
+    },
+    {
+      "id": "indicator:hiv_nove_diagnozy",
+      "type": "indicator",
+      "checked_at": "2026-12-06",
+      "run_id": "ea-2026-12-06-01",
+      "content_hash": "05a6358bb239cc95a3ffec85912b6b5278b9d221",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 9,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Nově diagnostikovaný případ není totéž co nově nakažený — část záchytů je opožděná (pozdní záchyt s nízkým CD4), takže ukazatel je směsí incidence a kvality/dostupnosti testování.",
+          "location": "limitations (2)",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "26214334",
+              "doi": "10.1097/EDE.0000000000000324",
+              "title": "Estimating HIV Incidence, Time to Diagnosis, and the Undiagnosed HIV Epidemic Using Routine Surveillance Data.",
+              "year": 2015,
+              "journal": "Epidemiology (Cambridge, Mass.)",
+              "study_type": "methodological",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "30786803",
+              "doi": "10.1080/23744235.2019.1565415",
+              "title": "People who inject drugs remain hard-to-reach population across all HIV continuum stages in Central, Eastern and South Eastern Europe - data from Euro-guidelines in Central and Eastern Europe Network.",
+              "year": 2019,
+              "journal": "Infectious diseases (London, England)",
+              "study_type": "cross-sectional",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "29550449",
+              "doi": "10.1016/j.ijid.2018.03.007",
+              "title": "HIV care in Central and Eastern Europe: How close are we to the target?",
+              "year": 2018,
+              "journal": "International journal of infectious diseases",
+              "study_type": "cross-sectional",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "33297654",
+              "doi": "10.3760/cma.j.cn112338-20200317-00369",
+              "title": "[Estimation of newly HIV infection trend by using the back-calculation method in Honghe Hani and Yi autonomous prefecture]",
+              "year": 2020,
+              "journal": "Zhonghua liu xing bing xue za zhi",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Adjudikace: metodická věta je obecná a podložená. Van Sighem 2015 (model ECDC zpětného výpočtu ze surveillance dat nových diagnóz) ukazuje, že diagnózy za infekcemi zaostávají o roky (Nizozemsko, MSM: průměrná doba od infekce do diagnózy 6,1 roku v 1984–1995, 2,6 roku v 2011) a že incidenci je nutné z diagnóz teprve odhadovat; zkracování doby do diagnózy odráží testování. Balayan 2019 (síť ECEE, za ČR respondent z Plzně) uvádí podíl pozdních záchytů mezi nově diagnostikovanými ve střední Evropě 20–55 % (data 2016), Gokengin 2018 průměr 40,3 % ve 24 zemích SVE. Konkrétní podíl pro ČR abstrakty neuvádějí; věta karty žádné číslo netvrdí. Verdikt povýšen z partial na supported."
+        },
+        {
+          "claim_id": "",
+          "text": "věděl, že tabletka denně by ho před HIV ochránila s účinností přes 95 %",
+          "location": "patient_story, 1. odstavec",
+          "kind": "efficacy",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "35545381",
+              "doi": "10.1136/bmjopen-2020-048478",
+              "title": "Oral pre-exposure prophylaxis (PrEP) to prevent HIV: a systematic review and meta-analysis of clinical effectiveness, safety, adherence and risk compensation in all populations.",
+              "year": 2022,
+              "journal": "BMJ open",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "38564213",
+              "doi": "10.1097/JNC.0000000000000460",
+              "title": "A Systematic Review of Oral Pre-exposure Prophylaxis HIV Adherence Interventions.",
+              "year": 2024,
+              "journal": "The Journal of the Association of Nurses in AIDS Care",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Metaanalýza 15 RCT (O Murchu 2022, GRADE) uvádí pro MSM v modifikované intention-to-treat analýze RR 0,25 (95% CI 0,1–0,61), tj. snížení rizika asi o 75 %, a silnou závislost účinnosti na adherenci (p<0,01). Číslo „přes 95 %“ v abstraktu není; odpovídá jen situaci při pravidelném užívání, kterou věta neuvádí. Podle pravidla (číslo mimo abstrakt) nejvýš partial. Patient_story leží mimo pole karty, která audit smí měnit, proto žádná vložená věta; doplnění podmínky („při pravidelném užívání“) je na redakci. Studie s hodnotami podle adherence (např. iPrEx OLE) nebyly kvůli stropu volání ověřeny."
+        },
+        {
+          "claim_id": "",
+          "text": "Preexpoziční profylaxe (PrEP) — vysoce účinný nástroj prevence u MSM a dalších rizikových skupin.",
+          "location": "determinants, odstavec Preexpoziční profylaxe (PrEP)",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "35545381",
+              "doi": "10.1136/bmjopen-2020-048478",
+              "title": "Oral pre-exposure prophylaxis (PrEP) to prevent HIV: a systematic review and meta-analysis of clinical effectiveness, safety, adherence and risk compensation in all populations.",
+              "year": 2022,
+              "journal": "BMJ open",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Doplněno při adjudikaci, opírá se o stejnou metaanalýzu: PrEP je účinná u MSM (RR 0,25), serodiskordantních párů (RR 0,25) a lidí, kteří si injekčně aplikují drogy (RR 0,51); u heterosexuálů se účinnost neprokázala (RR 0,77, CI zahrnuje 1). Formulace „MSM a další rizikové skupiny“ je tím podložená."
+        },
+        {
+          "claim_id": "",
+          "text": "Léčba jako prevence (U=U) — včasné nasazení antiretrovirové léčby vede k nedetekovatelné virové náloži (Undetectable = Untransmittable), čímž se přerušuje přenos.",
+          "location": "determinants, odstavec Léčba jako prevence (U=U)",
+          "kind": "mechanism",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "37490935",
+              "doi": "10.1016/S0140-6736(23)00877-2",
+              "title": "The risk of sexual transmission of HIV in individuals with low-level HIV viraemia: a systematic review.",
+              "year": 2023,
+              "journal": "Lancet",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "40652949",
+              "doi": "10.1016/S0140-6736(25)00765-2",
+              "title": "Estimating the effect of maternal viral load on perinatal and postnatal HIV transmission: a systematic review and meta-analysis.",
+              "year": 2025,
+              "journal": "Lancet",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno. Broyles 2023 (8 studií, 7 762 serodiskordantních párů, střední jistota důkazů): žádný přenos u osob stabilně suprimovaných na ART, při virové nálože pod 1 000 kopií/ml riziko téměř nulové. Platí pro sexuální přenos, který v ČR tvoří 86 % případů; perinatální přenos je jen kontext."
+        }
+      ],
+      "summary": {
+        "supported": 3,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "indicators/hiv_nove_diagnozy.json → literature: {\"pmid\":\"26214334\",\"doi\":\"10.1097/EDE.0000000000000324\",\"title\":\"Estimating HIV Incidence, Time to Diagnosis, and the Undiagnosed HIV Epidemic Using Routine Surveillance Data\",\"year\":2015,\"journal\":\"Epidemiology\",\"study_type\":\"methodological\",\"note\":\"Model ECDC zpětného výpočtu incidence z nových diagnóz HIV a AIDS: diagnóza zaostává za infekcí o roky (Nizozemsko, MSM: průměrně 6,1 roku v 1984–1995, 2,6 roku v 2011), incidenci je nutné z diagnóz odhadovat. Podklad pro limitaci (2): nová diagnóza není nová infekce.\",\"verified_at\":\"2026-12-06\"}",
+          "ref": ""
+        },
+        {
+          "type": "source-added",
+          "detail": "indicators/hiv_nove_diagnozy.json → literature: {\"pmid\":\"30786803\",\"doi\":\"10.1080/23744235.2019.1565415\",\"title\":\"People who inject drugs remain hard-to-reach population across all HIV continuum stages in Central, Eastern and South Eastern Europe - data from Euro-guidelines in Central and Eastern Europe Network\",\"year\":2019,\"journal\":\"Infectious Diseases (London)\",\"study_type\":\"cross-sectional\",\"note\":\"Dotazník sítě ECEE (data 2016, za ČR respondent z FN Plzeň): pozdní záchyty tvořily ve střední Evropě 20–55 % nově diagnostikovaných. Podklad pro limitaci (2) a odstavec o testování; konkrétní podíl pro ČR abstrakt neuvádí.\",\"verified_at\":\"2026-12-06\"}",
+          "ref": ""
+        },
+        {
+          "type": "source-added",
+          "detail": "indicators/hiv_nove_diagnozy.json → literature: {\"pmid\":\"35545381\",\"doi\":\"10.1136/bmjopen-2020-048478\",\"title\":\"Oral pre-exposure prophylaxis (PrEP) to prevent HIV: a systematic review and meta-analysis of clinical effectiveness, safety, adherence and risk compensation in all populations\",\"year\":2022,\"journal\":\"BMJ Open\",\"study_type\":\"meta-analysis\",\"note\":\"15 RCT, přes 25 000 účastníků: PrEP účinná u MSM (RR 0,25), serodiskordantních párů (RR 0,25) a injekčních uživatelů drog (RR 0,51), u heterosexuálů neprokázána; účinnost silně závisí na adherenci. Podklad pro odstavec PrEP v determinantech. Číslo „přes 95 %“ z příběhu pacienta abstrakt neobsahuje; v ITT analýze u MSM jde asi o 75 %.\",\"verified_at\":\"2026-12-06\"}",
+          "ref": ""
+        },
+        {
+          "type": "source-added",
+          "detail": "indicators/hiv_nove_diagnozy.json → literature: {\"pmid\":\"37490935\",\"doi\":\"10.1016/S0140-6736(23)00877-2\",\"title\":\"The risk of sexual transmission of HIV in individuals with low-level HIV viraemia: a systematic review\",\"year\":2023,\"journal\":\"Lancet\",\"study_type\":\"systematic review\",\"note\":\"8 studií, 7 762 serodiskordantních párů z 25 zemí: žádný sexuální přenos u osob stabilně suprimovaných na ART, při nálože pod 1 000 kopií/ml riziko téměř nulové. Podklad pro odstavec U=U v determinantech.\",\"verified_at\":\"2026-12-06\"}",
+          "ref": ""
+        },
+        {
+          "type": "card-note",
+          "detail": "patient_story, 1. odstavec: „účinnost přes 95 %“ platí jen při pravidelném užívání; metaanalýza RCT (PMID 35545381) uvádí u MSM v ITT analýze snížení rizika asi o 75 % a silnou závislost na adherenci. Navrženo, aby redakce doplnila podmínku, např. „při pravidelném užívání by ho tabletka denně ochránila s účinností přes 95 %“. Audit text příběhu neměnil (pole mimo rozsah úprav karty).",
+          "ref": ""
+        }
+      ],
+      "followup": "Neověřeno: tvrzení o nákladové efektivitě (importance/patient_story: „PrEP a U=U jsou levnější než desetiletí ART“) nebylo rešeršováno; studie s hodnotami účinnosti PrEP podle adherence (iPrEx OLE apod.), které by mohly doložit číslo „přes 95 %“ v patient_story, nebyly ověřeny kvůli stropu volání.",
+      "notes": "Karta nemá odkaz na literaturu; hledáno z vět karty. PubMed 6 volání (3 search + 1 search pozdní záchyt + 2 metadata). Consensus nepoužit (PubMed dal studie k tvrzením 2 a 3; u tvrzení 1 jen kontextové práce, strop dotazů nevyčerpán, ale Consensus nebyl volán dle pokynu 'jen když PubMed nedal nic nebo jedinou studii'). Tvrzení o směru a prazích (lower_is_better, signal_thresholds) se na literaturu neodvolává, nezařazeno. Čísla ČR (293 případů, 2,7/100 000, ECDC 5,3) jsou data surveillance, ne předmět rešerše. | Adjudikace (Opus, 3 volání PubMed: metadata 4 PMID, 1 hledání, metadata 2 PMID). Tvrzení 1 (measurement) povýšeno na supported/medium díky Van Sighem 2015 (PMID 26214334). Tvrzení 2 (PrEP přes 95 %) zůstává partial: číslo v abstraktu není a platí jen při adherenci. Patient_story audit u karty měnit nesmí, proto prose_change zůstává prázdné a doporučení jde redakci jako card-note. Doplněno tvrzení o PrEP z determinant (supported/high, stejná metaanalýza). U=U potvrzeno jako supported/high. Pro followup: tvrzení o nákladové efektivitě (importance/patient_story: „PrEP a U=U jsou levnější než desetiletí ART“) neověřeno. Neověřeny ani studie s hodnotami podle adherence (iPrEx OLE apod.), které by číslo přes 95 % mohly doložit; důvodem byl strop volání. Čísla surveillance (293 případů, 2,7/100 000, ECDC 5,3) jsou data, rešerši nepodléhají."
+    },
+    {
+      "id": "indicator:prezit_karcinom_plic_5let",
+      "type": "indicator",
+      "checked_at": "2026-12-06",
+      "run_id": "ea-2026-12-06-01",
+      "content_hash": "c61a372eab593892629aef9ef0846663ec5b9be9",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 11,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "text": "Pětileté přežití je shrnujícím výstupním ukazatelem celého řetězce péče: časný záchyt, přesná diagnostika, dostupnost moderní léčby a její organizace.",
+          "location": "importance",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "29395269",
+              "doi": "10.1016/S0140-6736(17)33326-3",
+              "title": "Global surveillance of trends in cancer survival 2000-14 (CONCORD-3): analysis of individual records for 37 513 025 patients diagnosed with one of 18 cancers from 322 population-based registries in 71 countries.",
+              "year": 2018,
+              "journal": "Lancet",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Adjudikace potvrzuje verdikt rešerše. Abstrakt CONCORD-3 popisuje pětileté čisté věkově standardizované přežití jako měřítko účinnosti zdravotního systému a uvádí, že CONCORD je od roku 2017 oficiálním benchmarkem OECD v indikátorech kvality péče. To kryje jádro věty, tedy výstupní ukazatel výkonu péče. Rozpis na jednotlivé články řetězce (záchyt, diagnostika, léčba, organizace) abstrakt nekvantifikuje; je to výklad karty, se zdrojem ve sporu není. České hodnoty (10,6 %, trend) audit neověřuje, patří do administrativní statistiky OECD/ÚZIS."
+        },
+        {
+          "text": "kdyby stejný nádor odhalilo nízkodávkové CT o dva roky dřív ve stadiu I, šance na pětileté přežití by se blížila třem čtvrtinám.",
+          "location": "patient_story",
+          "kind": "effect",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "32583338",
+              "doi": "10.1007/s11606-020-05951-7",
+              "title": "Lung Cancer Screening with Low-Dose CT: a Meta-Analysis.",
+              "year": 2020,
+              "journal": "Journal of general internal medicine",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "34198856",
+              "doi": "10.3390/diagnostics11061040",
+              "title": "Lung Cancer Screening with Low-Dose CT in Smokers: A Systematic Review and Meta-Analysis.",
+              "year": 2021,
+              "journal": "Diagnostics (Basel)",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "31994634",
+              "doi": "10.1590/1806-9282.65.12.1508",
+              "title": "Low-dose CT screening can reduce cancer mortality: A meta-analysis.",
+              "year": 2019,
+              "journal": "Revista da Associacao Medica Brasileira",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "39803135",
+              "doi": "10.7759/cureus.75515",
+              "title": "Lung Cancer Screening With Low-Dose CT: A Systematic Review.",
+              "year": 2024,
+              "journal": "Cureus",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "26762738",
+              "doi": "10.1016/j.jtho.2015.09.009",
+              "title": "The IASLC Lung Cancer Staging Project: Proposals for Revision of the TNM Stage Groupings in the Forthcoming (Eighth) Edition of the TNM Classification for Lung Cancer.",
+              "year": 2016,
+              "journal": "Journal of thoracic oncology",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Směr evidence sedí: metaanalýzy RCT ukazují, že LDCT screening zvyšuje záchyt ve stadiu I (RR 2,93; 95% CI 2,16–3,98, Hoffman 2020; RR 3,45, Tang 2019) a snižuje úmrtnost na karcinom plic (RR 0,84; 0,75–0,93, Hoffman 2020; RR 0,88; 0,79–0,97, Hunger 2021), celkovou úmrtnost ale nesnižuje. Číslo „blížila by se třem čtvrtinám“ (pětileté přežití ve stadiu I) v žádném načteném abstraktu není. Adjudikace dohledala abstrakt IASLC 8. vydání TNM (Goldstraw 2016), který přežití podle stadií popisuje, jenže čísla v abstraktu nejsou. Proto nejvýš partial. Věta je navíc hypotetická (týž nádor o dva roky dřív) a evidence ze zahraničních RCT je pro ČR jen kontextová. Hunger 2021 upozorňuje na 84–96 % falešně pozitivních nálezů a nadměrnou diagnostiku 19–69 %. Text beze změny: příběh je ilustrativní a pravidla pro karty nedovolují upřesňující větu mimo limitations u measurement."
+        },
+        {
+          "text": "Přežití u rakoviny plic je silně závislé na stadiu při diagnóze — mezinárodní srovnání proto odráží i rozdíly v záchytu, ne jen v účinnosti léčby.",
+          "location": "limitations",
+          "kind": "mechanism",
+          "verdict": "unclear",
+          "confidence": "low",
+          "evidence": [
+            {
+              "pmid": "26762738",
+              "doi": "10.1016/j.jtho.2015.09.009",
+              "title": "The IASLC Lung Cancer Staging Project: Proposals for Revision of the TNM Stage Groupings in the Forthcoming (Eighth) Edition of the TNM Classification for Lung Cancer.",
+              "year": 2016,
+              "journal": "Journal of thoracic oncology",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "26536193",
+              "doi": "10.1097/JTO.0000000000000673",
+              "title": "The IASLC Lung Cancer Staging Project: Proposals for the Revision of the M Descriptors in the Forthcoming Eighth Edition of the TNM Classification of Lung Cancer.",
+              "year": 2015,
+              "journal": "Journal of thoracic oncology",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "34732425",
+              "doi": "10.21873/anticanres.15368",
+              "title": "Lung Cancer in Non-smokers in Czech Republic: Data from LUCAS Lung Cancer Clinical Registry.",
+              "year": 2021,
+              "journal": "Anticancer research",
+              "study_type": "cohort",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "K posouzení redakcí. Jde o běžnou klinickou znalost, ale ani po adjudikaci ji nedokládá žádný načtený abstrakt. Abstrakt IASLC 8. vydání (Goldstraw 2016, 94 708 případů) popisuje metodiku skupin stadií bez čísel přežití. Eberhardt 2015 řeší prognózu jen uvnitř M1. LUCAS (ČR) uvádí pozdější diagnózu u nekuřáků, gradient podle stadia nekvantifikuje. Že mezinárodní rozdíly v přežití vznikají z rozdílů ve stadiu při diagnóze, rozebírá populační studie ICBP (Walters a spol., PMID 22623157, nalezena vyhledáváním v PubMed). Její abstrakt už se do stropu volání nevešel, proto není v evidenci. Patří do followup."
+        }
+      ],
+      "summary": {
+        "supported": 1,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 1
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "indicators/prezit_karcinom_plic_5let.json → pole literature (založeno): CONCORD-3 (PMID 29395269, DOI 10.1016/S0140-6736(17)33326-3, Lancet 2018) — zdroj metodiky a hodnot indikátoru, pětileté čisté věkově standardizované přežití jako měřítko účinnosti zdravotního systému, od roku 2017 benchmark OECD (importance); verified_at 2026-12-06.",
+          "ref": "29395269"
+        },
+        {
+          "type": "source-added",
+          "detail": "indicators/prezit_karcinom_plic_5let.json → pole literature: Hoffman 2020 (PMID 32583338, DOI 10.1007/s11606-020-05951-7, J Gen Intern Med, meta-analysis) — LDCT zvyšuje záchyt ve stadiu I (RR 2,93) a snižuje úmrtnost na karcinom plic (RR 0,84), celková úmrtnost beze změny; k patient_story a determinantu screening_plicni; verified_at 2026-12-06.",
+          "ref": "32583338"
+        },
+        {
+          "type": "source-added",
+          "detail": "indicators/prezit_karcinom_plic_5let.json → pole literature: Hunger 2021 (PMID 34198856, DOI 10.3390/diagnostics11061040, Diagnostics (Basel), meta-analysis) — u kuřáků LDCT snižuje úmrtnost na karcinom plic (RR 0,88) za cenu 84–96 % falešně pozitivních nálezů a nadměrné diagnostiky 19–69 %; kontext k patient_story; verified_at 2026-12-06.",
+          "ref": "34198856"
+        },
+        {
+          "type": "card-note",
+          "detail": "patient_story, věta o stadiu I a pětiletém přežití „blížícím se třem čtvrtinám“: evidence-audit 2026-12-06 – partial. Metaanalýzy RCT (PMID 32583338, 34198856) potvrzují posun záchytu do stadia I a nižší úmrtnost na karcinom plic, konkrétní číslo pro přežití ve stadiu I v abstraktech není (abstrakt IASLC 8. vydání, PMID 26762738, je bez čísel). Text beze změny; přeformulovat nebo doplnit zdroj čísla, nebo ponechat jako ilustrativní, rozhodne redakce.",
+          "ref": "indicator:prezit_karcinom_plic_5let"
+        },
+        {
+          "type": "card-note",
+          "detail": "limitations, věta „Přežití u rakoviny plic je silně závislé na stadiu při diagnóze — mezinárodní srovnání proto odráží i rozdíly v záchytu…“: evidence-audit 2026-12-06 – unclear, k posouzení redakcí. V načtených abstraktech nedoloženo. Kandidát do followup: populační studie ICBP o přežití a stadiu při diagnóze (PMID 22623157), ověřit abstrakt v PubMed v příštím běhu; případně plný text IASLC 8. vydání (PMID 26762738) kvůli přežití podle stadií.",
+          "ref": "indicator:prezit_karcinom_plic_5let"
+        }
+      ],
+      "followup": "Neověřeno / k dořešení: (1) tvrzení v limitations (přežití silně závisí na stadiu při diagnóze, mezinárodní srovnání odráží i rozdíly v záchytu) zůstává unclear: kandidát populační studie ICBP (Walters a spol., PMID 22623157) se do stropu volání nevešel, v příštím běhu ověřit její abstrakt v PubMed (registr ji už má ověřenou u položky indicator:prezit_rakoviny_5let); (2) číslo v patient_story o pětiletém přežití ve stadiu I „blížícím se třem čtvrtinám“ nemá v načtených abstraktech zdroj, dohledat ho v plném textu IASLC 8. vydání TNM (Goldstraw 2016, PMID 26762738) nebo jiné stadiově specifické analýze; (3) vyčerpán strop volání PubMed v rešerši, Consensus nepoužit; (4) české hodnoty (10,6 %, trend, srovnání zemí) audit neověřoval, patří do administrativní statistiky OECD/ÚZIS.",
+      "notes": "Karta nemá odkaz na literaturu (žádné DOI/PMID), proto found_via je vždy pubmed. Vyčerpán strop 8 volání PubMed. Consensus nepoužit (PubMed dal u tvrzení 1 a 2 více studií; u tvrzení 3 Consensus nezkoušen kvůli rozpočtu, lze doplnit v adjudikaci). PMID 26762738 (IASLC 8. vydání, skupiny stadií) se objevil ve vyhledávání, ale abstrakt jsem nenačetl, proto není v evidenci. České hodnoty (10,6 %, trend, srovnání zemí) v abstraktech nejsou, nebyla ověřována. Směr (higher_is_better) a prahy 3/8 % karta z literatury neodvozuje, proto nezpracováno. | Adjudikace (Opus), 3 volání PubMed: metadata PMID 26762738 (IASLC 8. vydání, Goldstraw 2016; abstrakt bez čísel přežití podle stadií) a 2 vyhledávání populační studie ICBP o přežití a stadiu (nalezen PMID 22623157, abstrakt se do stropu nevešel, proto není v evidenci ani ve zdrojích). Finální verdikty: 1× supported (importance, measurement), 1× partial (patient_story, číslo „tři čtvrtiny“ není v abstraktech; RCT jsou zahraniční, pro ČR kontextové), 1× unclear (limitations, k posouzení redakcí). Žádné contradicted, takže žádný flag ani issue. prose_change prázdný: tvrzení partial je typu effect v ilustrativním příběhu, pravidla pro karty dovolují jen větu do limitations u measurement, a ta je supported. Followup pro zápis: (a) ověřit v PubMed abstrakt PMID 22623157 k tvrzení v limitations, (b) zdroj čísla pro pětileté přežití ve stadiu I (plný text IASLC, PMID 26762738). Consensus nepoužit. Karta nemá pole literature, zápis ho založí. | Zápis (Opus): karta dostala pole literature se třemi studiemi (CONCORD-3, Hoffman 2020, Hunger 2021); prose, čísla ani limitations se neměnily."
+    },
+    {
+      "id": "indicator:centra_dusevniho_zdravi_per_100k",
+      "type": "indicator",
+      "checked_at": "2026-12-06",
+      "run_id": "ea-2026-12-06-01",
+      "content_hash": "26c4aee41a13e516a863a46e3ed3d6d234f33f51",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 9,
+        "consensus": 1
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Centrum duševního zdraví je nosným prvkem této změny — multidisciplinární tým, který dokáže člověka podržet v jeho prostředí, předejít opakovaným hospitalizacím a pomoci mu zůstat součástí společnosti.",
+          "location": "importance (odstavec 1)",
+          "kind": "effect",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "17636625",
+              "doi": "10.1002/14651858.CD000270.pub2",
+              "title": "Community mental health teams (CMHTs) for people with severe mental illnesses and disordered personality.",
+              "year": 2007,
+              "journal": "Cochrane Database Syst Rev",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "11388964",
+              "doi": "10.1192/bjp.178.6.497",
+              "title": "Community mental health team management in severe mental illness: a systematic review.",
+              "year": 2001,
+              "journal": "Br J Psychiatry",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Směr potvrzen, rozsah ne. Cochrane 2007 (RCT, týmová komunitní péče vs. běžná péče bez týmu): méně přijetí do nemocnice (n=587, 3 RCT, RR 0,81, CI 0,7–1,0, NNT 17), větší přijetí léčby a menší nespokojenost; autoři píší jen „may also be superior in reducing hospital admission“ a evidenci označují za „insubstantial“. SR 2001: kratší hospitalizace a nižší náklady, ale „no gains in clinical symptomatology or social functioning“, takže část věty o zapojení do společnosti abstrakty nedokládají. Studie hodnotí komunitní týmy obecně, ne česká CDZ; přenositelnost na ČR je předpoklad. Cochrane přehled o ACT (PMID 21491382) byl stažen (WITHDRAWN), proto ho jako evidenci neuvádíme."
+        },
+        {
+          "claim_id": "",
+          "text": "komunitní péče je při dobrém nastavení levnější než dlouhé hospitalizace",
+          "location": "importance (odstavec 2, dimenze efektivity)",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "30415938",
+              "doi": "10.1016/S2215-0366(18)30388-2",
+              "title": "Cost-effectiveness of care for people with psychosis in the community and psychiatric hospitals in the Czech Republic: an economic analysis.",
+              "year": 2018,
+              "journal": "Lancet Psychiatry",
+              "study_type": "cohort",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "11388964",
+              "doi": "10.1192/bjp.178.6.497",
+              "title": "Community mental health team management in severe mental illness: a systematic review.",
+              "year": 2001,
+              "journal": "Br J Psychiatry",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt Winkler 2018 (ČR, prospektivní, n=115, lidé s chronickou psychózou, srovnání s hospitalizací trvající aspoň 3 měsíce) to doslova dokládá: roční společenské náklady 8 503 EUR po propuštění do komunity vs. 16 425 EUR bez propuštění (rozdíl 7 922 EUR, 95% CI 4 497–11 346), QALY bez významného rozdílu (0,77 vs. 0,80), pravděpodobnost nákladové efektivity ≥ 97 %. SR 2001: „costs of care are less“. Omezení: studie není randomizovaná, vzorek je malý a hodnotí komunitní služby obecně, ne přímo CDZ. Formulace „při dobrém nastavení“ odpovídá opatrnosti evidence."
+        },
+        {
+          "claim_id": "",
+          "text": "Měření hustoty center je nejlepším dostupným indikátorem strukturální připravenosti systému plnit slib reformy.",
+          "location": "importance (odstavec 2)",
+          "kind": "measurement",
+          "verdict": "no-evidence",
+          "confidence": "low",
+          "evidence": [
+            {
+              "pmid": "22433251",
+              "doi": "10.1186/1471-2458-12-214",
+              "title": "Performance indicators for public mental healthcare: a systematic international inventory.",
+              "year": 2012,
+              "journal": "BMC Public Health",
+              "study_type": "systematic review",
+              "found_via": "consensus",
+              "relation": "context",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "27717265",
+              "doi": "10.1002/wps.20349",
+              "title": "Community mental health care worldwide: current status and further developments.",
+              "year": 2016,
+              "journal": "World Psychiatry",
+              "study_type": "other",
+              "found_via": "consensus",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Žádná studie nehodnotí hustotu CDZ (ani komunitních center obecně) jako validní míru připravenosti systému, takže výrok „nejlepší dostupný“ je redakční úsudek. Kontext: Lauriks 2012 (106 publikací, 1 480 ukazatelů) uvádí, že u ukazatelů výkonu péče o duševní zdraví je doložena obsahová validita a proveditelnost, ale spolehlivost dat a kriteriální a konstruktová validita se hodnotí jen zřídka. Thornicroft 2016 je přehled vývoje komunitní péče ve světě, ne validace ukazatele. Dotazy rešerše: community mental health centres density indicator validity; mental health service performance indicators structural capacity."
+        }
+      ],
+      "summary": {
+        "supported": 1,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 1,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "indicators/centra_dusevniho_zdravi_per_100k.json → pole literature (založeno): Malone et al. 2007, Cochrane Database Syst Rev (PMID 17636625, DOI 10.1002/14651858.CD000270.pub2, meta-analysis) — komunitní týmy vs. běžná péče: méně přijetí do nemocnice (3 RCT, n=587, RR 0,81, CI 0,7–1,0), větší přijetí léčby; podklad (partial) k větě o předcházení hospitalizacím v importance; verified_at 2026-12-06.",
+          "ref": "17636625"
+        },
+        {
+          "type": "source-added",
+          "detail": "indicators/centra_dusevniho_zdravi_per_100k.json → pole literature: Simmonds et al. 2001, Br J Psychiatry (PMID 11388964, DOI 10.1192/bjp.178.6.497, systematic review) — kratší hospitalizace, nižší náklady, bez zlepšení příznaků a sociálního fungování; k větám o hospitalizacích (partial) a nákladech (supported) v importance; verified_at 2026-12-06.",
+          "ref": "11388964"
+        },
+        {
+          "type": "source-added",
+          "detail": "indicators/centra_dusevniho_zdravi_per_100k.json → pole literature: Winkler et al. 2018, Lancet Psychiatry (PMID 30415938, DOI 10.1016/S2215-0366(18)30388-2, cohort) — ČR, n=115, roční společenské náklady 8 503 vs. 16 425 EUR, QALY bez významného rozdílu; k větě, že komunitní péče je levnější než dlouhé hospitalizace; verified_at 2026-12-06.",
+          "ref": "30415938"
+        },
+        {
+          "type": "source-added",
+          "detail": "indicators/centra_dusevniho_zdravi_per_100k.json → pole literature: Lauriks et al. 2012, BMC Public Health (PMID 22433251, DOI 10.1186/1471-2458-12-214, systematic review) — inventář 1 480 ukazatelů výkonu péče o duševní zdraví, kriteriální a konstruktová validita se ověřuje jen zřídka; zdroj k nové větě v limitations; verified_at 2026-12-06.",
+          "ref": "22433251"
+        },
+        {
+          "type": "card-note",
+          "detail": "indicators/centra_dusevniho_zdravi_per_100k.json → limitations: na konec připojena jedna věta s citací (verdikt measurement = no-evidence): „8. **Validita ukazatele** — hustota center je strukturální ukazatel dostupnosti, ne doložená míra výkonu nebo připravenosti systému; u ukazatelů výkonu péče o duševní zdraví se kriteriální a konstruktová validita ověřuje jen zřídka (Lauriks et al., BMC Public Health 2012, PMID 22433251).“",
+          "ref": "22433251"
+        },
+        {
+          "type": "card-note",
+          "detail": "Návrh pro redakci, do prose karty audit NEZAPISUJE (u karty smí audit jen pole literature a větu do limitations u verdiktu measurement): za první odstavec importance lze doplnit upřesňující větu k verdiktu partial: „Randomizované studie komunitních týmů ukazují hlavně mírně méně přijetí do nemocnice a lepší přijetí léčby, zlepšení příznaků ani sociálního fungování zatím nedokládají (Malone et al., Cochrane 2007; Simmonds et al., Br J Psychiatry 2001).“ Rozhodne redakce.",
+          "ref": "indicator:centra_dusevniho_zdravi_per_100k"
+        }
+      ],
+      "notes": "Adjudikace Opus (1 volání PubMed get_article_metadata pro PMID 17636625, 11388964, 30415938, 22433251, 27717265; všech pět existuje, abstrakty odpovídají rešerši). Karta necituje žádnou studii (jen NKÚ a MZ). Stažený Cochrane přehled o ACT (PMID 21491382, WITHDRAWN) z evidence vyřazen. Thornicroft 2016 (PMID 27717265) jen jako kontext v registru, do literature karty nepatří. Žádný záznam v data/claims.json neodpovídá ověřovaným větám (claims karty pokrývají jen administrativní počty z MZ a NKÚ), proto claim-note není. Upřesňující věta z adjudikace (prose_change) do importance zapsána nebyla — u indikátorové karty ji pravidla nepovolují; je jako návrh v card-note. Nic contradicted, žádný flagged ani issue. Do literature přidány 4 studie, do limitations jedna věta (bod 8)."
+    },
+    {
+      "id": "indicator:ehealth_adoption",
+      "type": "indicator",
+      "checked_at": "2026-12-06",
+      "run_id": "ea-2026-12-06-01",
+      "content_hash": "a7ba9cfbc3e4a206368a2e692c8d51f90e0b8bec",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 5,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Evropská komise tuto schopnost hodnotí skórem 0–100 složeným z 12 dílčích ukazatelů.",
+          "location": "patient_story, 2. odstavec (a definition): validita ukazatele jako míry výkonu",
+          "kind": "measurement",
+          "verdict": "no-evidence",
+          "confidence": "medium",
+          "evidence": [],
+          "note": "Opus potvrzuje verdikt rešerše. Samotné složení skóre (0–100, 12 dílčích ukazatelů, desi_aehr) je metodický údaj Evropské komise. Karta ho dokládá stažením z DESI API (data_source.verification), recenzovaná literatura tu nerozhoduje. Validitu složeného skóre jako míry výkonu systému nezávisle neověřila žádná studie: dotaz rešerše v PubMed na validaci složených eHealth benchmarků (přístup občanů k záznamům, EU) nevrátil nic. Pole limitations už uvádí hlavní metodickou výhradu: skóre měří nabídku služby, ne užívání. Rozpor to není. Do limitations nic nepřidáváme, protože pro větu není citace."
+        },
+        {
+          "claim_id": "",
+          "text": "Přístup k vlastním zdravotním záznamům je základní služba digitálního zdravotnictví, kterou pacient pozná na vlastní kůži: výsledky vyšetření, propouštěcí zprávy a recepty na jednom místě, bez papírů a bez obvolávání ordinací.",
+          "location": "importance (a direction higher_is_better)",
+          "kind": "effect",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "33634854",
+              "doi": "10.1002/14651858.CD012707.pub2",
+              "title": "Adult patient access to electronic health records.",
+              "year": 2021,
+              "journal": "Cochrane Database Syst Rev",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "25200561",
+              "doi": "10.1136/bmjopen-2014-006021",
+              "title": "Patients' online access to their electronic health records and linked online services: a systematic interpretative review.",
+              "year": 2014,
+              "journal": "BMJ Open",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "33840342",
+              "doi": "10.1080/17538157.2021.1879810",
+              "title": "Impact of patient access to their electronic health record: systematic review.",
+              "year": 2021,
+              "journal": "Inform Health Soc Care",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Ověřeno v abstraktech všech tří přehledů. De Lusignan 2014 (143 studií, primární péče): online přístup přináší pohodlí a spokojenost, hlavně pacientům ve výhodnějším postavení; žádná studie nehlásila změnu zdravotních výsledků. Tapuria 2021: 54 ze 74 prací hlásí přínosy (klid, lepší vztah lékař–pacient, adherence), 3 studie bez významného účinku na zdravotní výsledky; kvalita studií hodnocena není. Cochrane 2021 (Ammenwerth, 10 RCT, kvalita nízká až velmi nízká): účinky na zdravotní výsledky, spokojenost i čerpání péče jsou většinou nejisté, mírně se zlepšuje jen adherence k monitorování rizikových faktorů a k preventivním službám. Evidence tedy dokládá pohodlí jako přínos služby. Prokázaný zdravotní přínos nedokládá a nejsilnější přehled nenašel ani jednoznačný vliv na spokojenost. Věta v kartě zdravotní účinek netvrdí, takže prose zůstává beze změny. Směr higher_is_better vychází z cíle Digitální dekády EU, ne z prokázaného účinku na zdraví."
+        },
+        {
+          "claim_id": "",
+          "text": "Jestli se mezera zavře, rozhodne to, kolik druhů dokumentace se do pacientského přístupu skutečně dostane a jak snadno se k ní dostanou i lidé, kteří si sami neporadí.",
+          "location": "patient_story, závěr (rovnost přístupu)",
+          "kind": "epidemiology",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "29980499",
+              "doi": "10.2196/jmir.7858",
+              "title": "The Impact of Patient Online Access to Computerized Medical Records and Services on Type 2 Diabetes: Systematic Review.",
+              "year": 2018,
+              "journal": "J Med Internet Res",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "25200561",
+              "doi": "10.1136/bmjopen-2014-006021",
+              "title": "Patients' online access to their electronic health records and linked online services: a systematic interpretative review.",
+              "year": 2014,
+              "journal": "BMJ Open",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "33634854",
+              "doi": "10.1002/14651858.CD012707.pub2",
+              "title": "Adult patient access to electronic health records.",
+              "year": 2021,
+              "journal": "Cochrane Database Syst Rev",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Mold 2018 (28 studií, diabetes 2. typu): využití online přístupu se liší podle věku, pohlaví, etnicity, vzdělání a počtu komorbidit a v současné podobě může nerovnosti zvětšovat. De Lusignan 2014: pohodlí mají hlavně pacienti ve výhodnějším postavení, autoři doporučují upravit systém kvůli rovnému přístupu. Cochrane 2021 v závěru vyzývá sledovat riziko prohlubování nerovností. Evidence podporuje, že na snadnosti přístupu pro méně zdatné záleží. Je ale zahraniční (hlavně UK a USA, primární péče) a přenositelnost na ČR není ověřena. Druhá část věty, tedy co rozhodne o uzavření mezery ve skóre DESI, vyplývá z konstrukce skóre (kategorie údajů, přístup pro zástupce), ne z literatury. Proto partial."
+        }
+      ],
+      "summary": {
+        "supported": 0,
+        "partial": 2,
+        "contradicted": 0,
+        "no_evidence": 1,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "Cochrane 2021 (Ammenwerth, PMID 33634854, DOI 10.1002/14651858.CD012707.pub2) do pole literature karty indicators/ehealth_adoption.json, k poli importance a ke směru higher_is_better",
+          "ref": ""
+        },
+        {
+          "type": "source-added",
+          "detail": "de Lusignan 2014 (PMID 25200561, DOI 10.1136/bmjopen-2014-006021) do pole literature karty indicators/ehealth_adoption.json, k poli importance a k závěru patient_story",
+          "ref": ""
+        },
+        {
+          "type": "source-added",
+          "detail": "Mold 2018 (PMID 29980499, DOI 10.2196/jmir.7858) do pole literature karty indicators/ehealth_adoption.json, k závěru patient_story (rovnost přístupu)",
+          "ref": ""
+        },
+        {
+          "type": "none",
+          "detail": "Tvrzení o konstrukci skóre (measurement, no-evidence) zůstává jen v registru. Do limitations nic nepřidáno: chybí recenzovaná citace a výhradu „nabídka, ne užívání“ karta už obsahuje.",
+          "ref": ""
+        }
+      ],
+      "notes": "Karta nemá citace literatury (0 studií ke kontrole found_via article). PubMed: 4 volání (3 vyhledávání, 1 metadata pro 5 PMID). Dotaz na eHealth benchmarking / validitu složeného skóre vrátil 0 záznamů, proto measurement = no-evidence. Consensus nepoužit (PubMed dal několik systematických přehledů k tématu). Hledání nebylo specifické pro ČR; české studie nedohledány. Vyřazeno z kandidátů (nezařazeno): 32960182 (Alturkistani 2020, jen diabetes, kontext). | Adjudikace (Opus) použila 1 volání PubMed: get_article_metadata pro 33634854, 25200561, 33840342 a 29980499. Abstrakty potvrdily výtahy z rešerše. Finální verdikty: 0 supported, 2 partial, 0 contradicted, 1 no-evidence. Bez flagu a bez issue. prose_change je prázdné. Věta v importance netvrdí zdravotní účinek, tvrdí pohodlí, a to evidence dokládá ve směru, takže rozsah tvrzení není očividně širší než evidence. Výhradu, že zdravotní přínos prokázán není, nese pole note u nových položek literature. Tapuria 2021 do literature nepřidávat: kvalitu studií nehodnotí a Cochrane 2021 i de Lusignan 2014 pokrývají totéž silněji. V registru zůstává jako evidence u tvrzení 2. Česká studie nebyla dohledána. Followup: žádný. | Zápis (Opus): do pole literature karty přidány 3 přehledy (Cochrane 2021, de Lusignan 2014, Mold 2018); karta předtím pole literature neměla, žádná studie se tedy neduplikuje. limitations ani prose beze změny."
     }
   ]
 }
