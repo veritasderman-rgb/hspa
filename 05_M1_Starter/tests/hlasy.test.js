@@ -389,6 +389,56 @@ test('matchOsoby: příjmení, které je i běžné slovo, chce křestní jméno
   assert.deepEqual(matchOsoby({ titulek: 'Hřibův návrh: Hřib chce rychlejší eRecept' }, osoby), ['hrib']);
 });
 
+test('matchOsoby: válka není Válek, jmenovec s jiným křestním jménem není náš člověk', async () => {
+  const { najdiOsoby, jeKrestniJmeno } = await import('../ingest/fetchers/hlasy.js');
+  const osoby = [
+    { id: 'valek', jmeno: 'Vlastimil Válek', nejasne_tvary: ['Válka', 'Války', 'Válku', 'Válkou'] },
+    { id: 'dusek', jmeno: 'Ladislav Dušek', jmenovec_mimo_zdravotnictvi: true },
+    { id: 'hrib', jmeno: 'Zdeněk Hřib' },
+  ];
+  const obecne = { zamereni: 'obecne' };
+  const zdrav = { zamereni: 'zdravotnictvi' };
+  // Válka jako slovo, ne příjmení.
+  assert.deepEqual(matchOsoby({ titulek: 'Válka na Ukrajině je v patu' }, osoby, obecne), []);
+  assert.deepEqual(matchOsoby({ titulek: 'Války nesou zbrojařům rekordní zisky' }, osoby, obecne), []);
+  assert.deepEqual(matchOsoby({ titulek: 'Válek varuje před miliardovým chaosem' }, osoby, zdrav), ['valek']);
+  assert.deepEqual(matchOsoby({ titulek: 'Rozhovor s Válkem o rozpočtu' }, osoby, obecne), ['valek']);
+  assert.deepEqual(matchOsoby({ titulek: 'Podle Vlastimila Válka je rozpočet krátký' }, osoby, obecne), ['valek']);
+  // Jmenovec: jiné křestní jméno před příjmením.
+  assert.deepEqual(matchOsoby({ titulek: 'Jan Dušek: Téměř 3000 let staré nápisy konečně dávají smysl' }, osoby, obecne), []);
+  assert.deepEqual(matchOsoby({ titulek: 'Jaroslav Dušek o čtyřech dohodách' }, osoby, zdrav), []);
+  assert.deepEqual(matchOsoby({ titulek: 'Ladislav Dušek: data o porodnosti' }, osoby, obecne), ['dusek']);
+  // Známý jmenovec: v obecném médiu samotné příjmení jen u zdravotnického titulku.
+  assert.deepEqual(matchOsoby({ titulek: 'Dušek: Pravda je jen jedna, jde o vědomí' }, osoby, obecne), []);
+  assert.deepEqual(matchOsoby({ titulek: 'Dušek: nemocnice vykazují víc pacientů' }, osoby, obecne), ['dusek']);
+  assert.deepEqual(matchOsoby({ titulek: 'Dušek popsal cenu za úspěch kardiologie' }, osoby, zdrav), ['dusek']);
+  // Vlastní křestní jméno v pádě s pohyblivým e není jmenovec.
+  assert.deepEqual(matchOsoby({ titulek: '„Neměli jsme Zdeňka Hřiba.“ Co stojí za neúspěchem' }, osoby, obecne), ['hrib']);
+  assert.deepEqual(najdiOsoby({ titulek: 'Válka na Ukrajině' }, osoby, obecne), { ids: [], odmitnute: ['valek'] });
+  assert.equal(jeKrestniJmeno('janem'), true);
+  assert.equal(jeKrestniJmeno('exministr'), false);
+});
+
+test('sběrač: přetagování archivu smaže chybně přiřazenou osobu, přiřazení podle autora nechá', async () => {
+  const { pretaguj } = await import('../ingest/fetchers/hlasy.js');
+  const { sestavSlovnik } = await import('../src/hlasy-tagy.js');
+  const sl = sestavSlovnik(read('hlasy-tagy.json'));
+  const d = {
+    zdroje: [{ id: 'o', zamereni: 'obecne' }, { id: 'z', zamereni: 'zdravotnictvi' }],
+    osoby: [{ id: 'valek', jmeno: 'Vlastimil Válek', nejasne_tvary: ['Válka'] }, { id: 'cikrt', jmeno: 'Tomáš Cikrt' }],
+  };
+  const P = (zdroj, titulek, osoby) => ({ kdy: '2026-12-01', titulek, url: `https://a.example/${encodeURIComponent(titulek)}`, zdroj, tema: 'ostatni', vaha: 9, osoby });
+  const out = pretaguj({ generated_at: 'x', polozky: [
+    P('o', 'Válka s Íránem zanechala jizvy', ['valek']),
+    P('z', 'Válka o hranici 600 porodů', ['valek']),
+    P('z', 'Telemedicína v Česku', ['cikrt']),
+  ] }, d, sl).polozky;
+  assert.deepEqual(out.map(p => [p.titulek, p.osoby ?? []]), [
+    ['Válka o hranici 600 porodů', []],
+    ['Telemedicína v Česku', ['cikrt']],
+  ]);
+});
+
 test('výbor: 25 členů s profilem na psp.cz a odkazem na plénum', async () => {
   const { renderClenVyboru, plenumUrl } = await import('../src/hlasy.js');
   const vybor = data.osoby.filter(o => o.psp_url);

@@ -390,6 +390,24 @@ plénu ve stenozáznamech. Příjmení, které je zároveň běžné slovo („M
 s křestním jménem. Jednání výboru samotného se zatím nesleduje, viz
 `05_M1_Starter/PLAN-HLASY-VYBOR.md`.
 
+Jmenovci a tvary shodné s běžným slovem (od 7. 12. 2026):
+
+- Stojí-li před příjmením **jiné** běžné křestní jméno, jde o jmenovce
+  a titulek se osobě nepřiřadí („Jan Dušek“ není Ladislav Dušek, „Petr Kolář“
+  není David Kolář). Seznam jmen je `KRESTNI_JMENA` v `ingest/fetchers/hlasy.js`.
+- `nejasne_tvary` — tvary příjmení, které jsou i běžným slovem, platí jen
+  s křestním jménem. U Vlastimila Válka jsou to „Válka“, „Války“, „Válku“,
+  „Válkou“ (titulky o válkách mu jinak padaly na profil); „Válek“, „Válkem“,
+  „Válkovi“ platí samy.
+- `jmenovec_mimo_zdravotnictvi` — osoba má známého jmenovce mimo obor (herec,
+  vědec, diplomat). V obecném médiu se samotné příjmení uzná jen u titulku
+  o zdravotnictví; ve zdravotnickém médiu a s křestním jménem platí vždy.
+
+Pravidla platí zpětně: denní běh `hlasy.yml` při zápisu do
+`data/hlasy-debaty.json` přepočítá osoby celého archivu (`pretaguj`). Chybné
+přiřazení z titulku zmizí, přiřazení podle autora kanálu zůstane. Ručně bez
+sítě: `npm run data:hlasy-pretagovat`.
+
 ### 8.3 Odkud bereme a odkud ne
 
 Registr `zdroje[]` rozlišuje dva režimy:
