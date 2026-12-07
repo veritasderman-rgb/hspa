@@ -157,17 +157,49 @@ function fold(s) {
   return String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
+// Běžná česká křestní jména (bez diakritiky). Stojí-li jiné z nich před příjmením,
+// jde o jmenovce: „Jan Dušek“ není Ladislav Dušek, „Petr Kolář“ není David Kolář.
+export const KRESTNI_JMENA = new Set(`
+adam ales alexandr antonin bedrich bohumil bohuslav bohdan boris bretislav ctibor ctirad cyril dalibor daniel david dominik dusan eduard emil erik evzen filip frantisek hynek ignac igor ivan ivo jakub jan jaromir jaroslav jindrich jiri josef jozef kamil karel kristian kryštof kvetoslav ladislav leo leopold libor lubomir lubos ludek ludvik lukas marcel marek marian martin matej matous michal milan milos miloslav miroslav mojmir norbert oldrich ondrej oskar otakar otto patrik pavel petr premysl radek radim radko radomir radovan robert roman rostislav rudolf samuel slavomir stanislav stepan svatopluk tadeas teodor tobias tomas vaclav valdemar vavrinec viktor vilem vit vitezslav vladimir vladislav vlastimil vojtech vratislav zbynek zdenek zikmund
+alena alexandra alice alzbeta andrea anezka aneta anna barbora bara blanka bozena dagmar dana daniela denisa diana dita dominika drahomira eliska ema emilie eva gabriela hana helena irena iva ivana jana jarmila jaroslava jirina jitka jindriska johana jolana jana julie kamila karolina katerina klara kristyna lada lenka libuse lucie ludmila magdalena marcela marie marketa marta martina michaela milada milena miloslava miroslava monika nada natalie nikola olga pavla pavlina petra radka renata romana ruzena sabina silvie simona sona stanislava svetlana sarka tatana tereza vendula vera veronika viktorie vladimira vlasta zdenka zdenka zuzana
+`.trim().split(/\s+/));
+
+const PADY_JMENA = ['', 'a', 'u', 'e', 'i', 'o', 'y', 'em', 'ou', 'ovi', 'ho', 'mu'];
+
+/** Je slovo (bez diakritiky) tvarem běžného křestního jména? „Janem“, „Pavla“, „Marka“ ano. */
+export function jeKrestniJmeno(slovo) {
+  const w = String(slovo ?? '').toLowerCase();
+  if (KRESTNI_JMENA.has(w)) return true;
+  for (const n of KRESTNI_JMENA) {
+    for (const kmen of new Set([n, n.replace(/[aeiouy]$/, ''), n.replace(/e([klr])$/, '$1')])) {
+      if (w.length > kmen.length && w.startsWith(kmen) && PADY_JMENA.includes(w.slice(kmen.length))) return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Najde osoby ze seznamu, které položka zmiňuje. U zdroje s pevně danými
  * osobami (zdroj.osoby) se položka přiřadí jim; jinak se hledá příjmení
  * v autorovi a titulku (bez diakritiky, na hranici slova).
  */
 export function matchOsoby(item, osoby, zdroj = {}) {
-  if (Array.isArray(zdroj.osoby) && zdroj.osoby.length) return [...zdroj.osoby];
-  const strip = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return najdiOsoby(item, osoby, zdroj).ids;
+}
+
+/**
+ * Jako matchOsoby, ale vrátí i osoby, jejichž příjmení v titulku stojí, ale pravidla
+ * ho odmítla (jmenovec, tvar shodný s běžným slovem). Přetagování archivu podle toho
+ * maže staré chybné přiřazení a nesahá na přiřazení podle autora.
+ */
+export function najdiOsoby(item, osoby, zdroj = {}) {
+  if (Array.isArray(zdroj.osoby) && zdroj.osoby.length) return { ids: [...zdroj.osoby], odmitnute: [] };
+  const strip = v => String(v ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '');
   const autor = fold(item.autor);
   const titulek = strip(item.titulek);
+  const zdravotnickyZdroj = zdroj.zamereni === 'zdravotnictvi';
   const out = [];
+  const odmitnute = [];
   for (const o of osoby) {
     if (!o?.jmeno) continue;
     // Autor kanálu: jen celé jméno. Příjmení samo nestačí — „Vojtěch“ je i křestní jméno.
@@ -178,17 +210,36 @@ export function matchOsoby(item, osoby, zdroj = {}) {
     // Skloňování: kmen bez koncové samohlásky + česká pádová koncovka (ne libovolné znaky: „English“ není Engel).
     // Pohyblivé e: Kubek → Kubkovi, Engel → Englem.
     const kmen = prijmeni.replace(/[aeiouy]$/, '').replace(/e([kcl])$/, 'e?$1');
-    // Příjmení, které je i běžné slovo („Malá“, „Síla“): jen s křestním jménem před ním.
-    const krestni = o.jen_cele_jmeno ? `${casti[0].replace(/[aeiouy]$/, '')}[a-z]{0,3}\\s+` : '';
-    const re = new RegExp(`(^|[^A-Za-z])${krestni}(${kmen}(?:|a|u|e|i|o|y|em|ou|om|ho|mu|ym|eho|emu|ych|ymi|ovi|ova|ove|ovu|ovou))(?![A-Za-z])(\\s+[A-Z][a-z]+)?`, 'g');
+    // Vlastní křestní jméno v libovolném pádě, i s pohyblivým e („Zdeňka“ od Zdeněk, „Pavla“ od Pavel).
+    const krestniRe = new RegExp(`^${casti[0].replace(/[aeiouy]$/, '').replace(/e([kclr])$/, 'e?$1')}[a-z]{0,3}$`, 'i');
+    // Tvary příjmení, které jsou i běžným slovem („Válka“, „Války“): jen s křestním jménem.
+    const nejasne = new Set((o.nejasne_tvary ?? []).map(t => strip(t).toLowerCase()));
+    const re = new RegExp(`(^|[^A-Za-z])(${kmen}(?:|a|u|e|i|o|y|em|ou|om|ho|mu|ym|eho|emu|ych|ymi|ovi|ova|ove|ovu|ovou))(?![A-Za-z])(\\s+[A-Z][a-z]+)?`, 'g');
+    let zmineno = false;
+    let shoda = false;
     for (const m of titulek.matchAll(re)) {
-      // Za příjmením jde další jméno s velkým písmenem („Vojtěch Dyk“) → je to křestní jméno někoho jiného.
-      if (m[3] && m[2].toLowerCase() === prijmeni.toLowerCase()) continue;
-      out.push(o.id);
+      zmineno = true;
+      // Za příjmením jde další jméno s velkým písmenem („Vojtěch Dyk“, „Vojtěchem Filipem“) → je to křestní jméno někoho jiného.
+      if (m[3] && (m[2].toLowerCase() === prijmeni.toLowerCase() || jeKrestniJmeno(prijmeni.toLowerCase()))) continue;
+      const pred = titulek.slice(0, m.index + m[1].length).match(/([A-Za-z]+)\s+$/)?.[1];
+      const sKrestnim = Boolean(pred && krestniRe.test(pred));
+      // Před příjmením stojí jiné křestní jméno → jmenovec („Jan Dušek“, „Petr Kolář“).
+      if (!sKrestnim && pred && /^[A-Z]/.test(pred) && jeKrestniJmeno(pred.toLowerCase())) continue;
+      if (!sKrestnim) {
+        // Příjmení, které je i běžné slovo („Malá“, „Síla“): jen s křestním jménem před ním.
+        if (o.jen_cele_jmeno) continue;
+        if (nejasne.has(m[2].toLowerCase())) continue;
+        // Známý jmenovec mimo zdravotnictví (herec, vědec, diplomat): v obecném médiu
+        // samotné příjmení platí jen u titulku o zdravotnictví.
+        if (o.jmenovec_mimo_zdravotnictvi && !zdravotnickyZdroj && !jeZdravotnicke(item.titulek)) continue;
+      }
+      shoda = true;
       break;
     }
+    if (shoda) out.push(o.id);
+    else if (zmineno) odmitnute.push(o.id);
   }
-  return out;
+  return { ids: out, odmitnute };
 }
 
 // Zdravotnická témata pro filtr obecných médií (bez diakritiky, začátek slova).
@@ -327,7 +378,7 @@ export function toDebaty(result, data, { perZdroj = Infinity, slovnik = null } =
 }
 
 /**
- * Přepočet archivu podle dnešních pravidel: téma, tagy a váha se počítají znovu z titulku,
+ * Přepočet archivu podle dnešních pravidel: téma, tagy, osoby a váha se počítají znovu z titulku,
  * takže nový tag ve slovníku platí i zpětně. Položka obecného média, která není
  * o zdravotnictví a nikoho ze seznamu nejmenuje, z archivu vypadne.
  */
@@ -337,14 +388,18 @@ export function pretaguj(deb, data, slovnik) {
   for (const p of deb.polozky ?? []) {
     const z = byId.get(p.zdroj);
     if (!z) continue;
-    if (z.zamereni !== 'zdravotnictvi' && !p.osoby?.length && !jeZdravotnicke(p.titulek)) continue;
+    // Osoby podle dnešních pravidel: chybné přiřazení z titulku (jmenovec, „Válka“ jako Válek)
+    // vypadne, přiřazení podle autora kanálu (titulek ho neobsahuje) zůstane.
+    const nalez = najdiOsoby({ titulek: p.titulek }, data.osoby ?? [], z);
+    const osoby = [...new Set([...(p.osoby ?? []).filter(id => !nalez.odmitnute.includes(id)), ...nalez.ids])];
+    if (z.zamereni !== 'zdravotnictvi' && !osoby.length && !jeZdravotnicke(p.titulek)) continue;
     const t = tema(p.titulek);
     const tagy = tagyTextu(p.titulek, slovnik, { tema: t });
     polozky.push({
       kdy: p.kdy, titulek: p.titulek, url: p.url, zdroj: p.zdroj, tema: t,
-      vaha: vaha({ titulek: p.titulek, osoby: p.osoby ?? [] }, z, jeRutina(tagy, slovnik)),
+      vaha: vaha({ titulek: p.titulek, osoby }, z, jeRutina(tagy, slovnik)),
       tagy,
-      ...(p.osoby?.length ? { osoby: p.osoby } : {}),
+      ...(osoby.length ? { osoby } : {}),
     });
   }
   return { ...deb, polozky };

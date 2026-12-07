@@ -56,6 +56,8 @@ export function validateHlasy(data, refs = {}) {
     if (!VALID_KATEGORIE.includes(o.kategorie)) errors.push(`${tag}: kategorie '${o.kategorie}' není v [${VALID_KATEGORIE.join(', ')}]`);
     if (o.psp_url !== undefined && !/^https:\/\/www\.psp\.cz\/sqw\/detail\.sqw\?id=\d+$/.test(o.psp_url)) errors.push(`${tag}: psp_url musí být profil poslance na psp.cz`);
     if (o.jen_cele_jmeno !== undefined && o.jen_cele_jmeno !== true) errors.push(`${tag}: jen_cele_jmeno smí být jen true`);
+    if (o.jmenovec_mimo_zdravotnictvi !== undefined && o.jmenovec_mimo_zdravotnictvi !== true) errors.push(`${tag}: jmenovec_mimo_zdravotnictvi smí být jen true`);
+    if (o.nejasne_tvary !== undefined && (!Array.isArray(o.nejasne_tvary) || !o.nejasne_tvary.length || !o.nejasne_tvary.every(str))) errors.push(`${tag}: nejasne_tvary musí být neprázdný seznam tvarů příjmení`);
     // Osoba se jménem MUSÍ mít veřejný doklad funkce (GOVERNANCE § 6 bod 1).
     // Funkce bez ověřeného držitele má jmeno: null a nesmí na ni odkazovat záznam.
     if (o.jmeno != null) {
