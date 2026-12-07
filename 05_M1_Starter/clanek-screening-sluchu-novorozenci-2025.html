@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-07
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-07
+    creation_phase: rutina+indicator-add
+    form: article
+    primary_sources_count: 4
+    visual_elements_count: 6
+    notes: "Vytvořeno k novému indikátoru screening_sluchu_novorozenci (Procesy · Preventivní péče · Screening smyslových vad u dětí, framework hspa, dimension dostupnost, direction higher_is_better, signal neutral, benchmark narrative_only). KPI: pokrytí 2025 = 97,5 % (74 809 / 76 703), přepočteno z otevřené sady ÚZIS NZIS Open PPS-06-01 (CSV staženo 2026-12-07, CC BY 4.0), řada 2016–2025: 85,4 / 87,3 / 89,4 / 91,8 / 93,2 / 94,2 / 94,8 / 96,1 / 96,4 / 97,5; bez screeningu 1 894; kraje 2025 Olomoucký 95,6 % až Jihočeský 98,5 %; okresy Přerov 90,3 % až Český Krumlov 99,8 %, pod 95 % 5 ze 77; pozitivní výsledek 2023 3 612 (4,2 %), 2024 2 998 (3,7 %), 2025 2 558 (3,4 % vyšetřených). Součet 2025 a 2 558 pozitivních potvrzuje TZ MZ ČR 8. 10. 2026 (staženo 2026-12-07), odtud i modul vrozených vad sluchu (1 020 dětí s diagnózou k září 2026, 13 dětských audiologických center) a rozšíření screeningu na 5–7 let od 1. 1. 2027. Metodika ÚZIS (Mimrová et al., verze 2025-01.01): čitatel = novorozenci s jasným výsledkem, výsledky až od 2023, kategorie nejasný zahrnuje i neprovedený screening. Bench: žádný oficiální (OECD/Eurostat ne); orientačně medián pokrytí 96 % v šetření EUSCREEN (Mackey et al., Int J Audiol 2021, PMID 33686919). Evidence ověřena v PubMed 2026-12-07: PMID 33686919, 33688794, 32011197, 9794949, 28864712, 36259421, 29912824. Consensus nepoužit. Hodnoty pro DE/AT/PL/SK ověřit nešlo, proto nejsou uvedeny. Esej ne: chybí doložená scéna s konkrétními lidmi a obrat ve výzkumu (8.2a). Čeká na schválení redakce."
+    limits: "SEBEOMEZENÍ, která nesmí zmizet při revizi: (1) Pozitivní screening není diagnóza; text nesmí psát o 2 558 dětech s vadou sluchu. (2) Část růstu 2016–2025 je růst evidence v registru. (3) Medián 96 % z EUSCREEN je z let a definic jiných než česká data, srovnání je orientační. (4) Podíl pozitivních (3,4 %) nelze srovnávat s mírou odeslání k diagnostice v zahraničí (0,8–2,1 %), protože sada neuvádí, po kterém kroku screeningu se výsledek zapisuje. (5) V roce 2025 nedává součet negativních a pozitivních (73 958) počet vyšetřených (74 809); v letech 2023 a 2024 se shoduje."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Na porodnici prošlo screeningem sluchu 97,5 % dětí. O pět let později jen čtvrtina · HSPA Monitor</title>
+<meta name="description" content="V roce 2025 prošlo screeningem sluchu na porodnici 74 809 ze 76 703 živě narozených dětí, tedy 97,5 %, nejvíc od roku 2016, kdy ho začal zapisovat registr. Pozitivní výsledek mělo 2 558 dětí; to ještě není vada sluchu, jen důvod k dalšímu vyšetření. Druhý stupeň téhož systému, screening ve věku 5 let, zastihl v roce 2024 jen 24,5 % ročníku. Nový indikátor HSPA Monitoru z otevřených dat ÚZIS ukazuje, co dělá rozdíl a co ještě chybí: data o tom, co se s dětmi po pozitivním výsledku děje.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Na porodnici prošlo screeningem sluchu 97,5 % dětí. O pět let později jen čtvrtina">
+<meta property="og:description" content="Novorozenecký screening sluchu: 85,4 % (2016) → 97,5 % (2025). Screening v pěti letech: 24,5 % (2024). Proč jeden program zasáhne skoro všechny a druhý čtvrtinu, a co se děje po pozitivním výsledku.">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:section" content="Dětské zdraví">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Na porodnici prošlo screeningem sluchu 97,5 % dětí. O pět let později jen čtvrtina",
+  "description": "V roce 2025 prošlo screeningem sluchu na porodnici 74 809 ze 76 703 živě narozených dětí, tedy 97,5 %, nejvíc od roku 2016, kdy ho začal zapisovat registr. Pozitivní výsledek mělo 2 558 dětí; to ještě není vada sluchu, jen důvod k dalšímu vyšetření. Druhý stupeň téhož systému, screening ve věku 5 let, zastihl v roce 2024 jen 24,5 % ročníku. Nový indikátor HSPA Monitoru z otevřených dat ÚZIS ukazuje, co dělá rozdíl a co ještě chybí: data o tom, co se s dětmi po pozitivním výsledku děje.",
+  "datePublished": "2026-12-12T06:00:00+01:00",
+  "dateModified": "2026-12-07",
+  "inLanguage": "cs",
+  "articleSection": "Dětské zdraví",
+  "author": { "@type": "Organization", "name": "Redakce HSPA Monitoru" },
+  "publisher": { "@type": "Organization", "name": "HSPA Monitor · Skóre zdravotnictví", "url": "https://skorezdravotnictvi.cz" },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-screening-sluchu-novorozenci-2025.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Dětské zdraví</span>
+        <span class="article-tag article-tag-muted">screening sluchu · novorozenci · ÚZIS · porodnice · prevence</span>
+      </div>
+      <h1 class="article-title">Na porodnici prošlo screeningem sluchu 97,5 % dětí. O pět let později jen čtvrtina</h1>
+      <p class="article-deck">
+        V roce 2025 se v Česku živě narodilo 76 703 dětí a <strong>74 809 z nich prošlo na porodnici screeningem sluchu</strong>, tedy 97,5 %. Je to nejvyšší pokrytí od roku 2016, kdy screening začal zapisovat registr ÚZIS. Pozitivní výsledek mělo 2 558 dětí, což ještě neznamená vadu sluchu, jen důvod k dalšímu vyšetření. Druhý stupeň téhož systému, screening ve věku 5 let, zastihl v roce 2024 jen 24,5 % ročníku. Nový indikátor HSPA Monitoru vychází z otevřených dat ÚZIS a ukazuje, proč jeden program dosáhne skoro na všechny děti a druhý na čtvrtinu.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">12. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">9 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Na porodnici se to stane skoro mimochodem. Den nebo dva po porodu, ještě před propuštěním domů, dítě projde krátkým vyšetřením sluchu a výsledek se zapíše do zprávy o novorozenci. Rodiče se nemusí nikam objednávat ani nikam jezdit. Právě proto je novorozenecký screening sluchu jedním z nejúspěšnějších preventivních programů v Česku: v roce 2025 zastihl 97,5 % živě narozených dětí. Ministerstvo zdravotnictví v tiskové zprávě z 8. října 2026 napsalo, že jde o „dosud nejvyšší zaznamenané pokrytí“. O pět let později stejný systém sluchu dětí funguje jinak a dosáhne jen na čtvrtinu ročníku.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avNovH">
+        <figcaption class="av-figure-h" id="avNovH">Screening sluchu u dětí v Česku: novorozenci 2025 a pětiletí 2024 (ÚZIS, NZIS Open PPS-06-01 a PPS-06-02)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-good">
+            <span class="av-counter" data-value="97.5" data-decimals="1" data-suffix=" %">97,5 %</span>
+            <span class="av-counter-label">živě narozených prošlo screeningem sluchu na porodnici</span>
+            <span class="av-counter-foot">rok narození 2025</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="74809">74 809</span>
+            <span class="av-counter-label">vyšetřených novorozenců</span>
+            <span class="av-counter-foot">ze 76 703 živě narozených</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter" data-value="2558">2 558</span>
+            <span class="av-counter-label">dětí s pozitivním výsledkem screeningu</span>
+            <span class="av-counter-foot">3,4 % vyšetřených; není to diagnóza</span>
+          </div>
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="24.5" data-decimals="1" data-suffix=" %">24,5 %</span>
+            <span class="av-counter-label">dětí ročníku prošlo screeningem sluchu v pěti letech</span>
+            <span class="av-counter-foot">rok 2024, druhý stupeň systému</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS ČR, NZIS Open PPS-06-01 (novorozenci, CSV staženo 7. 12. 2026) a PPS-06-02 (pětiletí, staženo 28. 8. 2026); hodnoty přepočteny redakcí. Celostátní čísla za rok 2025 shodně uvádí tisková zpráva MZ ČR z 8. 10. 2026.</p>
+      </figure>
+
+      <h3>Co ukazují data</h3>
+      <p>
+        Otevřená datová sada ÚZIS „Screening sluchu – novorozenci“ (PPS-06-01) pochází z modulu novorozenců Národního registru reprodukčního zdraví. Pro každý rok narození, okres bydliště a pohlaví uvádí, kolik dětí se živě narodilo (bez dětí nalezených v babyboxu) a kolik z nich má zapsaný screening sluchu s jasným výsledkem. Podíl těchto dvou čísel je náš nový indikátor.
+      </p>
+      <p>
+        Řada začíná rokem 2016 na 85,4 % (94 771 vyšetřených ze 111 021 živě narozených). Od té doby pokrytí rostlo každý rok: 87,3 %, 89,4 %, 91,8 %, 93,2 %, 94,2 %, 94,8 %, 96,1 % v roce 2023, 96,4 % v roce 2024 a 97,5 % v roce 2025. Bez zapsaného screeningu s jasným výsledkem zůstalo v roce 2025 1 894 dětí, zhruba jedno ze čtyřiceti.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avTrendH">
+        <figcaption class="av-figure-h" id="avTrendH">Pokrytí živě narozených novorozeneckým screeningem sluchu podle roku narození, 2016–2025, % (ÚZIS, NZIS Open PPS-06-01)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="100">
+          <li class="av-bar-row" data-value="85.4" data-label="2016" data-display="85,4 %"></li>
+          <li class="av-bar-row" data-value="87.3" data-label="2017" data-display="87,3 %"></li>
+          <li class="av-bar-row" data-value="89.4" data-label="2018" data-display="89,4 %"></li>
+          <li class="av-bar-row" data-value="91.8" data-label="2019" data-display="91,8 %"></li>
+          <li class="av-bar-row" data-value="93.2" data-label="2020" data-display="93,2 %"></li>
+          <li class="av-bar-row" data-value="94.2" data-label="2021" data-display="94,2 %"></li>
+          <li class="av-bar-row" data-value="94.8" data-label="2022" data-display="94,8 %"></li>
+          <li class="av-bar-row" data-value="96.1" data-label="2023" data-display="96,1 %"></li>
+          <li class="av-bar-row" data-value="96.4" data-label="2024" data-display="96,4 %"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="97.5" data-label="2025" data-display="97,5 %"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS ČR, NZIS Open PPS-06-01, CSV staženo 7. 12. 2026; podíl = počet novorozenců s provedeným screeningem a jasným výsledkem / živě narození mimo babybox. Přepočet redakce.</p>
+      </figure>
+
+      <p>
+        Absolutní počty vyšetřených dětí přitom klesají, protože se rodí méně dětí. V roce 2021 prošlo screeningem 103 854 novorozenců, v roce 2025 74 809. Jmenovatel se za deset let zmenšil ze 111 021 na 76 703 živě narozených. Proto indikátor sleduje podíl, ne počet.
+      </p>
+      <p>
+        Rozdíly mezi kraji jsou malé. V roce 2025 měl nejnižší pokrytí Olomoucký kraj (95,6 %), nejvyšší Jihočeský (98,5 %). Mezi okresy je rozptyl větší: od 90,3 % v Přerově po 99,8 % v Českém Krumlově. Pod 95 % je pět ze 77 okresů. Chlapci a dívky jsou na tom stejně (97,5 % a 97,6 %).
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avKrajeH">
+        <figcaption class="av-figure-h" id="avKrajeH">Pokrytí novorozeneckým screeningem sluchu podle kraje bydliště, rok narození 2025 (ÚZIS, NZIS Open PPS-06-01)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Kraj</th>
+                <th scope="col">Vyšetřených</th>
+                <th scope="col">Živě narozených</th>
+                <th scope="col">Pokrytí</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Jihočeský</th><td>4 384</td><td>4 449</td><td><strong>98,5 %</strong></td></tr>
+              <tr><th scope="row">Plzeňský</th><td>3 735</td><td>3 796</td><td><strong>98,4 %</strong></td></tr>
+              <tr><th scope="row">Hlavní město Praha</th><td>10 070</td><td>10 246</td><td><strong>98,3 %</strong></td></tr>
+              <tr><th scope="row">Karlovarský</th><td>1 715</td><td>1 748</td><td><strong>98,1 %</strong></td></tr>
+              <tr><th scope="row">Pardubický</th><td>3 610</td><td>3 683</td><td><strong>98,0 %</strong></td></tr>
+              <tr><th scope="row">Zlínský</th><td>3 849</td><td>3 929</td><td><strong>98,0 %</strong></td></tr>
+              <tr><th scope="row">Vysočina</th><td>3 720</td><td>3 801</td><td><strong>97,9 %</strong></td></tr>
+              <tr><th scope="row">Královéhradecký</th><td>3 660</td><td>3 748</td><td><strong>97,7 %</strong></td></tr>
+              <tr><th scope="row">Středočeský</th><td>9 410</td><td>9 645</td><td><strong>97,6 %</strong></td></tr>
+              <tr><th scope="row">Moravskoslezský</th><td>7 658</td><td>7 851</td><td><strong>97,5 %</strong></td></tr>
+              <tr><th scope="row">Liberecký</th><td>2 939</td><td>3 023</td><td><strong>97,2 %</strong></td></tr>
+              <tr><th scope="row">Ústecký</th><td>5 089</td><td>5 249</td><td><strong>97,0 %</strong></td></tr>
+              <tr><th scope="row">Jihomoravský</th><td>8 043</td><td>8 318</td><td><strong>96,7 %</strong></td></tr>
+              <tr><th scope="row">Olomoucký</th><td>4 266</td><td>4 464</td><td><strong>95,6 %</strong></td></tr>
+              <tr><th scope="row">Bydliště neznámé</th><td>2 661</td><td>2 753</td><td><strong>96,7 %</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS ČR, NZIS Open PPS-06-01, CSV staženo 7. 12. 2026; přepočet redakce. „Bydliště neznámé“ jsou podle metodiky ÚZIS děti matek bez domova nebo cizinek s vízem do 90 dní.</p>
+      </figure>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Co data neřeknou.</strong>
+        Registr zapisuje screening sluchu od roku 2016, kdy byl podle metodiky ÚZIS zaveden. Část růstu z 85,4 % na 97,5 % proto odráží úplnější zápis, ne jen víc vyšetřených dětí, a z dat to oddělit nejde. Sada neuvádí metodu vyšetření, počet kroků ani důvod, proč screening chybí. Výsledky (negativní a pozitivní) obsahuje až od roku narození 2023. Kategorie „nejasný výsledek“ podle metodiky zahrnuje i děti, u kterých screening neproběhl.
+      </div>
+
+      <h3>Pozitivní neznamená nemocné</h3>
+      <p>
+        Screening je síto, ne diagnóza. Pozitivní výsledek znamená, že dítě testem neprošlo a má jít na další vyšetření. Ministerstvo to v tiskové zprávě formuluje přesně: takový výsledek „ještě neznamená potvrzenou sluchovou vadu, ale je důvodem k navazujícímu vyšetření“. Pozitivních výsledků bylo v roce 2023 3 612 (4,2 % vyšetřených), v roce 2024 2 998 (3,7 %) a v roce 2025 2 558 (3,4 %). Podíl tedy dva roky po sobě klesá.
+      </p>
+      <p>
+        Kolik z těchto dětí má skutečně trvalou vadu sluchu, otevřená data neříkají. Pro představu o řádu: souhrnná meta-analýza 35 studií odhaduje výskyt trvalé jednostranné nebo oboustranné vady sluchu horší než 40 dB na 2,21 na 1 000 novorozenců (Bussé et al., <em>Int J Audiol</em> 2020). Pozitivních výsledků screeningu je tedy mnohonásobně víc, než kolik dětí nakonec vadu má. To je u screeningu běžné a správné: test má radši zachytit víc dětí, než aby nějaké přehlédl.
+      </p>
+      <p>
+        Co se s dětmi po pozitivním výsledku děje, začal stát sledovat teprve nedávno. Národní screeningové centrum ÚZIS vyvinulo podle ministerstva „modul vrozených vad sluchu, který je součástí Národního registru reprodukčního zdraví“. Propojuje screening na porodnici, opakované vyšetření a výsledky z dětských audiologických center, kterých do modulu zapisuje všech 13. K září 2026 obsahoval záznamy o diagnóze 1 020 dětí. Toto číslo ale není roční počet nových případů a nedá se z něj spočítat, kolik dětí s pozitivním screeningem se k diagnostice dostalo.
+      </p>
+
+      <h3>Dva stupně, dvě úplně jiná čísla</h3>
+      <p>
+        Český systém záchytu sluchových vad u dětí má dva stupně. Novorozenecký screening má najít vady vrozené. Screening ve věku 5 let má zachytit vady, které vznikly nebo se zhoršily po narození, například po opakovaných zánětech středouší, a to ještě před nástupem do školy. O druhém stupni jsme psali podrobně v článku <a href="clanek-screening-sluchu-deti.html">Lékařka řekne, kam jít. Zbytek je na rodičích</a>.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avFlowH">
+        <figcaption class="av-figure-h" id="avFlowH">Dva stupně screeningu sluchu u dětí v Česku a kde se děti ztrácejí (ÚZIS, MZ ČR; pokrytí 2025 a 2024)</figcaption>
+        <ol class="av-flow">
+          <li class="av-flow-step av-flow-step-good">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Porodnice: screening před propuštěním</h4>
+            <p class="av-flow-desc">Vyšetření proběhne tam, kde dítě je, bez objednání. Pokrytí 97,5 % (2025).</p>
+          </li>
+          <li class="av-flow-step av-flow-step-warn">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Pozitivní výsledek: navazující vyšetření</h4>
+            <p class="av-flow-desc">2 558 dětí v roce 2025. Diagnostika v dětském audiologickém centru; sleduje ji nový modul registru, otevřená data zatím nejsou.</p>
+          </li>
+          <li class="av-flow-step av-flow-step-warn">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Pět let: dětský praktik informuje</h4>
+            <p class="av-flow-desc">Při preventivní prohlídce lékař rodičům doporučí vyšetření sluchu a řekne, kde se dělá.</p>
+          </li>
+          <li class="av-flow-step av-flow-step-bad">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">ORL nebo foniatr: tónová audiometrie</h4>
+            <p class="av-flow-desc">Samostatně sjednaná návštěva u jiného lékaře. Pokrytí 24,5 % ročníku (2024).</p>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS ČR, NZIS Open PPS-06-01 a PPS-06-02; MZ ČR, tisková zpráva z 8. 10. 2026; vyhláška č. 70/2012 Sb. ve znění vyhlášky č. 45/2021 Sb. Pokrytí přepočteno redakcí.</p>
+      </figure>
+
+      <p>
+        Oba stupně mají stejný cíl a fungují ve stejném zdravotním systému. Liší se tím, kde a jak se vyšetření dělá. Na porodnici je test součástí péče, kterou dítě dostává tak jako tak, a dělá ho personál, který dítě má právě na starosti. V pěti letech dětský praktik podle vyhlášky č. 70/2012 Sb., o preventivních prohlídkách, ve znění vyhlášky č. 45/2021 Sb. rodiče o vyšetření jen informuje. Samotnou tónovou audiometrii dělá ORL lékař nebo foniatr při další návštěvě, kterou si rodič musí sám sjednat. Na porodnici se ztratí zhruba jedno dítě ze čtyřiceti, v pěti letech tři ze čtyř. Ministerstvo v téže tiskové zprávě uvádí novější číslo: u dětí, které dovršily šest let v roce 2025, bylo pokrytí 26,1 %, a pokud se započítá i tónová audiometrie vykázaná omylem místo screeningového výkonu, 40,1 %. Ani při tomto širším počítání se k vyšetření nedostane víc než polovina ročníku.
+      </p>
+      <p>
+        Kontrast je důležitý i pro výklad dat. Kdo by se díval jen na novorozenecký indikátor, mohl by usoudit, že screening sluchu u dětí v Česku funguje skoro dokonale. Kdo by se díval jen na pětiletý, mohl by usoudit, že rodiče o sluch dětí nedbají. Oba indikátory vedle sebe ukazují něco jiného: o pokrytí rozhoduje hlavně to, jestli program přijde za dítětem, nebo jestli musí dítě s rodičem přijít za programem.
+      </p>
+
+      <h3>Mezinárodní srovnání</h3>
+      <p>
+        Oficiální mezinárodní ukazatel pokrytí novorozeneckým screeningem sluchu neexistuje. OECD ani Eurostat ho nesledují. Nejbližší srovnání nabízí projekt EUSCREEN, který dotazníkem oslovil odborníky ze 47 zemí a regionů, převážně evropských. Pokrytí prvním krokem screeningu dokázalo uvést jen 26 z nich a jejich medián byl 96 % (Mackey et al., <em>Int J Audiol</em> 2021). Česko s 97,5 % v roce 2025 leží nad tímto mediánem. Srovnání je ale jen orientační: údaje v šetření pocházejí z různých let a země počítají pokrytí různě.
+      </p>
+      <p>
+        Druhá studie z téhož šetření popisuje, jak se programy liší. Ve většině zemí se děti poprvé vyšetřují na porodnici, programy se ale liší počtem kroků, použitou metodou (otoakustické emise, OAE, nebo automatizované vyšetření kmenových evokovaných potenciálů, aABR) i tím, zda mají zvláštní postup pro rizikové novorozence. Celostátní zavedení novorozeneckého screeningu trvalo v průměru šest let. A autoři opakovaně upozorňují, že data potřebná k hodnocení programů se v mnoha zemích vůbec nesbírají (Bussé et al., <em>Int J Audiol</em> 2021).
+      </p>
+      <p>
+        Srovnatelná čísla pro Německo, Rakousko, Polsko a Slovensko jsme v primárních ani recenzovaných zdrojích ověřit nedokázali, proto je neuvádíme. Nesrovnáváme ani český podíl pozitivních výsledků (3,4 %) se zahraničními mírami odeslání k diagnostice. EUSCREEN uvádí průměrně 0,8 až 2,1 % podle počtu kroků a metody, česká sada ale neříká, po kterém kroku screeningu se výsledek zapisuje. Česko má naopak v jedné věci náskok: celostátní otevřená data s okresním členěním, která podle EUSCREEN v mnoha zemích chybějí.
+      </p>
+
+      <h3>Proč záleží na čase</h3>
+      <p>
+        Smysl novorozeneckého screeningu stojí na předpokladu, že dřívější záchyt vede k lepšímu vývoji řeči. Klasická americká studie srovnala 72 dětí, jejichž vada sluchu byla zjištěna do šesti měsíců věku, se 78 dětmi zjištěnými později. Děti zachycené dřív měly výrazně lepší výsledky v porozumění i vyjadřování (Yoshinaga-Itano et al., <em>Pediatrics</em> 1998). Systematický přehled a meta-analýza autorů spolupracujících se Světovou zdravotnickou organizací potvrdily, že plošný screening vede k dřívější identifikaci oboustranné trvalé vady sluchu. Jistota důkazů je ale nízká a o přínosu pro vývoj řeči svědčí jen málo studií (Edmond et al., <em>J Glob Health</em> 2022).
+      </p>
+      <p>
+        Důležitou komplikaci přinesla australská prospektivní studie 350 dětí. Pětileté děti, které dostaly sluchadlo ve třech měsících, měly lepší řeč než ty, které ho dostaly ve dvou letech. Přínos rostl se závažností vady a u kochleárních implantátů byl rozdíl ještě větší. Samotný screening ale ve studii neměl na výsledky statisticky významný vliv (Ching et al., <em>Pediatrics</em> 2017). Z toho plyne praktický závěr: screening pomáhá jen tehdy, když po něm rychle následuje diagnostika a léčba. Vysoké pokrytí na porodnici je nutná, ne postačující podmínka.
+      </p>
+      <p>
+        Novorozenecký screening také nemůže zachytit všechno. Systematický přehled o vrozené infekci cytomegalovirem uvádí, že 9 až 68 % vad sluchu způsobených touto infekcí se objeví až později a u 7 až 71 % případů se vada postupně zhoršuje (Fletcher et al., <em>Otol Neurotol</em> 2018). Dítě, které na porodnici testem prošlo, tak může mít v pěti letech vadu, kterou nikdo nehledá. Proto druhý stupeň systému není přepych.
+      </p>
+
+      <h3>Co se mění</h3>
+      <p>
+        Ministerstvo zdravotnictví 8. října 2026 oznámilo dvě změny. První je zmíněný modul vrozených vad sluchu, který poprvé propojí screening, opakované vyšetření a diagnózu u jednoho dítěte. Druhou je rozšíření druhého stupně: „Screening sluchu pětiletých dětí se od 1. 1. 2027 rozšiřuje na děti předškolní, a to ve věku od 5 do 7 let.“ Připravovaný metodický pokyn má podle ministerstva sjednotit vyšetření i navazující péči. Z tiskové zprávy ale neplyne, že by se změnilo to hlavní: vyšetření dál provádí ORL lékař nebo foniatr tónovou audiometrií. Delší okno může pomoct dětem, které se k vyšetření nedostaly do šesti let. Předávací bod mezi dětským praktikem a jiným lékařem ale zůstává.
+      </p>
+
+      <h3>Co s tím</h3>
+      <p>
+        <strong>Zveřejnit data o tom, co se děje po pozitivním výsledku.</strong> Modul vrozených vad sluchu už sbírá, kolik dětí po pozitivním screeningu prošlo diagnostikou, v jakém věku a s jakým výsledkem. Otevřená sada podobná PPS-06-01 by ukázala, jestli se děti ke specialistům dostávají včas a jestli se po cestě neztrácejí. To je podle australských dat pro výsledek důležitější než samotné pokrytí.
+      </p>
+      <p>
+        <strong>Dohledat zbývající mezeru po okresech.</strong> Okresy s nejnižším pokrytím, především Přerov s 90,3 %, a kraje pod průměrem, například Olomoucký s 95,6 %, jsou v otevřených datech vidět. Krajští koordinátoři screeningu a porodnice mohou ověřit, zda jde o skutečně nevyšetřené děti, nebo o chyby v zápisu.
+      </p>
+      <p>
+        <strong>Přenést poučení z porodnice do pěti let.</strong> Novorozenecký program ukazuje, co pokrytí zvedá nejvíc: vyšetření tam, kde dítě už je. U předškoláků to může znamenat vyšetření přímo při preventivní prohlídce u dětského praktika, nebo aspoň adresné připomenutí rodičům, kteří vyšetření nevyužili. Otevřená data ÚZIS umožní účinek každé takové změny změřit do roka.
+      </p>
+      <p>
+        <strong>Sledovat oba indikátory spolu.</strong> HSPA Monitor proto od dnešního dne ukazuje vedle sebe pokrytí novorozenců i pětiletých. Až ÚZIS zveřejní data za rok 2026, uvidíme, jestli první stupeň udrží svou úroveň a jestli se druhý po rozšíření na 5 až 7 let pohne.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=screening_sluchu_novorozenci"><strong>Novorozenecký screening sluchu — pokrytí živě narozených</strong></a> — 97,5 % (ČR, rok narození 2025), ÚZIS NZIS Open PPS-06-01. Nový indikátor; mezinárodní benchmark neexistuje, signál je proto neutrální.</li>
+        <li><a href="indicator.html?id=screening_sluchu_5let"><strong>Screening sluchu v 5 letech — pokrytí cílové populace</strong></a> — 24,5 % (ČR, 2024), ÚZIS NZIS Open PPS-06-02. Druhý stupeň téhož systému.</li>
+      </ul>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Česká data (staženo 7. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>ÚZIS ČR — NZIS Open, Screening sluchu – novorozenci (PPS-06-01)</strong> — otevřená data (CSV, CC BY 4.0): živě narození, vyšetření a výsledky screeningu podle roku narození, okresu a pohlaví, 2016–2025. <a href="https://datanzis.uzis.gov.cz/data/PPS-06-SLUCH/PPS-06-01/Otevrena-data-PPS-06-01-screening-sluchu-novorozenci.csv" target="_blank" rel="noopener">datanzis.uzis.gov.cz ↗</a> · <a href="https://www.nzip.cz/data/2577-screening-sluchu-novorozenci-otevrena-data" target="_blank" rel="noopener">katalog na nzip.cz ↗</a></li>
+          <li><strong>Mimrová D, Chloupková R, Dokoupilová D et al. Pokrytí novorozenců screeningem sluchu a podíl dle výsledků u cílové populace. Metodický popis, verze 2025-01.01</strong> — definice čitatele a jmenovatele, výsledky od roku 2023, význam kategorie nejasný výsledek. <a href="https://www.nzip.cz/data/screening-sluch/metodicke-popisy/Otevrena-data-PPS-06-01-screening-sluchu-novorozenci-2025-01.pdf" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+          <li><strong>MZ ČR — Sluch se mění celý život. Česko rozšiřuje jeho screening u dětí a posiluje kontroly po padesátce</strong> — tisková zpráva z 8. 10. 2026: pokrytí novorozenců 2025, pozitivní výsledky, modul vrozených vad sluchu, rozšíření screeningu na 5–7 let od 1. 1. 2027. <a href="https://mzd.gov.cz/tiskove-centrum-mz/sluch-se-meni-cely-zivot-cesko-rozsiruje-jeho-screening-u-deti-a-posiluje-kontroly-po-padesatce/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>ÚZIS ČR — NZIS Open, Screening sluchu ve věku 5 let: pokrytí cílové populace (PPS-06-02)</strong> — zdroj indikátoru screening_sluchu_5let. <a href="https://www.nzip.cz/data/2619-sluch-screening-5-let-pokryti-populace-otevrena-data" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Recenzované studie (ověřeno v PubMed 7. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>Mackey AR, Bussé AML, Hoeve HLJ et al. Assessment of hearing screening programmes across 47 countries or regions II: coverage, referral, follow-up and detection rates from newborn hearing screening.</strong> <em>Int J Audiol</em> 2021;60(11):831–840. DOI 10.1080/14992027.2021.1886351. PMID 33686919. <a href="https://doi.org/10.1080/14992027.2021.1886351" target="_blank" rel="noopener">doi.org ↗</a></li>
+          <li><strong>Bussé AML, Mackey AR, Hoeve HLJ et al. Assessment of hearing screening programmes across 47 countries or regions I: provision of newborn hearing screening.</strong> <em>Int J Audiol</em> 2021;60(11):821–830. DOI 10.1080/14992027.2021.1886350. PMID 33688794. <a href="https://doi.org/10.1080/14992027.2021.1886350" target="_blank" rel="noopener">doi.org ↗</a></li>
+          <li><strong>Bussé AML, Hoeve HLJ, Nasserinejad K et al. Prevalence of permanent neonatal hearing impairment: systematic review and Bayesian meta-analysis.</strong> <em>Int J Audiol</em> 2020;59(6):475–485. DOI 10.1080/14992027.2020.1716087. PMID 32011197. <a href="https://doi.org/10.1080/14992027.2020.1716087" target="_blank" rel="noopener">doi.org ↗</a></li>
+          <li><strong>Yoshinaga-Itano C, Sedey AL, Coulter DK, Mehl AL. Language of early- and later-identified children with hearing loss.</strong> <em>Pediatrics</em> 1998;102(5):1161–1171. DOI 10.1542/peds.102.5.1161. PMID 9794949. <a href="https://doi.org/10.1542/peds.102.5.1161" target="_blank" rel="noopener">doi.org ↗</a></li>
+          <li><strong>Edmond K, Chadha S, Hunnicutt C et al. Effectiveness of universal newborn hearing screening: A systematic review and meta-analysis.</strong> <em>J Glob Health</em> 2022;12:12006. DOI 10.7189/jogh.12.12006. PMID 36259421. <a href="https://doi.org/10.7189/jogh.12.12006" target="_blank" rel="noopener">doi.org ↗</a></li>
+          <li><strong>Ching TYC, Dillon H, Button L et al. Age at Intervention for Permanent Hearing Loss and 5-Year Language Outcomes.</strong> <em>Pediatrics</em> 2017;140(3):e20164274. DOI 10.1542/peds.2016-4274. PMID 28864712. <a href="https://doi.org/10.1542/peds.2016-4274" target="_blank" rel="noopener">doi.org ↗</a></li>
+          <li><strong>Fletcher KT, Horrell EMW, Ayugi J et al. The Natural History and Rehabilitative Outcomes of Hearing Loss in Congenital Cytomegalovirus: A Systematic Review.</strong> <em>Otol Neurotol</em> 2018;39(7):854–864. DOI 10.1097/MAO.0000000000001861. PMID 29912824. <a href="https://doi.org/10.1097/MAO.0000000000001861" target="_blank" rel="noopener">doi.org ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Pokrytí je podíl novorozenců se zapsaným screeningem a jasným výsledkem ze všech živě narozených mimo babybox podle registru, ne podle demografické statistiky ČSÚ. Pozitivní výsledek je výsledek screeningového testu, ne diagnóza. Mezinárodní medián 96 % pochází z jiných let a jiných definic a slouží jen k orientaci.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
