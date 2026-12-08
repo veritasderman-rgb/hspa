@@ -402,6 +402,7 @@ Jmenovci a tvary shodné s běžným slovem (od 7. 12. 2026):
 - `jmenovec_mimo_zdravotnictvi` — osoba má známého jmenovce mimo obor (herec,
   vědec, diplomat). V obecném médiu se samotné příjmení uzná jen u titulku
   o zdravotnictví; ve zdravotnickém médiu a s křestním jménem platí vždy.
+  Nastaveno u Ladislava Duška, Davida Koláře a Jiřího Maška.
 
 Pravidla platí zpětně: denní běh `hlasy.yml` při zápisu do
 `data/hlasy-debaty.json` přepočítá osoby celého archivu (`pretaguj`). Chybné
