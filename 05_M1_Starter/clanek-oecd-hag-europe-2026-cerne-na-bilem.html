@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-08
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-08
+    creation_phase: zadani-vydavatele+article-write
+    form: analysis
+    primary_sources_count: 9
+    visual_elements_count: 4
+    notes: "Zadání vydavatele 2026-12-08: série článků z OECD/EK Health at a Glance: Europe 2026 (listopad 2026) s glosou o stavu českého zdravotnictví a o oficiálním českém HSPA. Díl 1/4 (úvod a glosa). ZPRÁVA HAG Europe 2026: čísla za EU převzata z executive summary a z kapitol ukazatelů (WebFetch 2026-12-08): naděje dožití EU 81,5 (2024), přírůstek 0,9 roku za 2014–2024 vs. 2,3 za 2004–2014; preventabilní 151 a léčitelná 87 na 100 000 (2023); výdaje 10,2 % HDP (2024), 16 % z kapsy, prevence kolem 3 % (vrchol 6,3 % v 2021); nedostatek ~1,2 mil. lékařů, sester a porodních asistentek (2024). Text zprávy Česko jmenuje jen v poznámkách: PaRIS (Česko mezi 13 zeměmi), obr. 1.4 a 1.5 (chybí data o online přístupu k záznamům 2022 a 2024), obr. 8.2 (Česko v průzkumu připravenosti 2023, ne 2025), věková struktura lékařů (zlom v řadě), lékaři vzdělaní v zahraničí 5 % (2014) → 9 % (2024). Grafy jsou obrázky, česká čísla z nich nečteme. ČESKÉ HODNOTY: z indikátorů kontraktu se statusem verified (nadeje_doziti_total 80,1 Eurostat 2024; nadeje_doziti_zdravi_65 8,0 vs EU 10,3; mortalita_preventabilni 173,86; mortalita_lecitelna 107,19; mortalita_kardiovaskularni 463,75 vs 312,95; vydaje_zdravotnictvi_hdp 8,6 ČSÚ 2024; platba_z_kapsy_pct 13,6; lekari_per_1000 4,29 vs EU 4,36; sestry_per_1000 9,09 vs 8,56; podil_lekaru_55plus 40,1 vs 33,7; alkohol_spotreba 10,6 l OECD 2024 vs EU 9,4 dle HAG). Eurostat isoc_ci_ac_i, I_IUAPR (online přístup k záznamům) staženo 2026-12-08: ČR 1,66 % (2020), 2022 a 2024 bez hodnoty; EU 10,29 / 24,35 / 27,65 %. HSPA ČR: OECD (2023) Rámec pro hodnocení výkonnosti zdravotního systému v ČR — spuštění 24. 5. 2023, 122 ukazatelů, první úplná zpráva plánována na leden 2025, poté čtyřleté cykly, Rada HSPA příkazem ministra (shrnutí a odd. 5–6 české verze). nzip.cz/hspa (ověřeno 2026-12-08): garant obsahu MZ, garant vývoje ÚZIS, banner „v rozvoji“, rozcestník 64 odkazů na ukazatele hspa.uzis.cz, 4 skupiny „v přípravě“, žádná zpráva ani Rada HSPA. Slovensko: OECD rámec HSPA 2026 (duben 2026), slovenské MZ zahájilo přípravu 2024. Zdraví 2035: ukazatel veřejných výdajů na prevenci 2,7 % (2017) → 4,5 % v rámcové tabulce, ale 5,2 % (2023) → 4,5 % v tabulce SC 1 (podle data/zdravi2035-plneni.json, přepis z PDF). Čeká na schválení redakce."
+    limits: "SEBEOMEZENÍ, která nesmí zmizet při revizi: (1) Česká čísla nejsou čtena z grafů zprávy, ale z indikátorů HSPA Monitoru ze stejných primárních zdrojů (OECD Health Statistics, Eurostat, ČSÚ); roky se u některých ukazatelů liší od průměru EU ve zprávě (uvedeno u každé hodnoty). (2) Výdaje 8,6 % HDP jsou finální ČSÚ; Eurostat k 16. 9. 2026 vykazoval předběžných 8,46 % (viz článek dve-cisla-vydaje-2024). (3) Že první zpráva HSPA nevyšla, tvrdíme jako ‚veřejně dohledatelná není‘ (web MZ, nzip.cz/hspa) — ne jako jistotu. (4) Počet 64 je počet odkazů na rozcestníku nzip.cz/hspa k 8. 12. 2026, ne oficiální počet hotových ukazatelů. (5) Podíl lékařů 55+ srovnáváme jen v jednom roce; OECD upozorňuje na zlom v české řadě, trend z něj nedělat."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Černé na bílém. Co o českém zdravotnictví ví OECD a proč by to mělo vědět i ministerstvo · HSPA Monitor</title>
+<meta name="description" content="Nová zpráva OECD a Evropské komise Health at a Glance: Europe 2026 ukazuje Česko jako zemi s dostatkem lékařů a sester, nízkými platbami z kapsy a horšími výsledky: naděje dožití 80,1 roku proti 81,5 v EU, v 65 letech jen 8 let ve zdraví proti 10,3. Na některých místech Česko v datech chybí úplně. Český rámec HSPA existuje od roku 2023, oficiální portál je ve vývoji, ale slíbená první zpráva z ledna 2025 veřejně dohledatelná není. Úvod série o tom, co OECD o Česku ví.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Černé na bílém. Co o českém zdravotnictví ví OECD a proč by to mělo vědět i ministerstvo">
+<meta property="og:description" content="Health at a Glance: Europe 2026 o Česku: dost lékařů, málo peněz z kapsy, kratší život ve zdraví. A několik bílých míst, kde česká čísla chybí. Proč potřebujeme oficiální HSPA se zprávou a radou, ne jen tabulku.">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:section" content="Legislativa a reforma">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Černé na bílém. Co o českém zdravotnictví ví OECD a proč by to mělo vědět i ministerstvo",
+  "description": "Nová zpráva OECD a Evropské komise Health at a Glance: Europe 2026 ukazuje Česko jako zemi s dostatkem lékařů a sester, nízkými platbami z kapsy a horšími výsledky: naděje dožití 80,1 roku proti 81,5 v EU, v 65 letech jen 8 let ve zdraví proti 10,3. Na některých místech Česko v datech chybí úplně. Český rámec HSPA existuje od roku 2023, oficiální portál je ve vývoji, ale slíbená první zpráva z ledna 2025 veřejně dohledatelná není. Úvod série o tom, co OECD o Česku ví.",
+  "datePublished": "2026-12-08T06:00:00+01:00",
+  "dateModified": "2026-12-08",
+  "inLanguage": "cs",
+  "articleSection": "Legislativa a reforma",
+  "author": { "@type": "Organization", "name": "Redakce HSPA Monitoru" },
+  "publisher": { "@type": "Organization", "name": "HSPA Monitor · Skóre zdravotnictví", "url": "https://skorezdravotnictvi.cz" },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-oecd-hag-europe-2026-cerne-na-bilem.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Legislativa a reforma</span>
+        <span class="article-tag article-tag-muted">OECD · Health at a Glance: Europe 2026 · HSPA · mezinárodní srovnání · ministerstvo zdravotnictví</span>
+      </div>
+      <h1 class="article-title">Černé na bílém. Co o českém zdravotnictví ví OECD a proč by to mělo vědět i ministerstvo</h1>
+      <p class="article-deck">
+        V listopadu vyšla zpráva <em>Health at a Glance: Europe 2026</em>, kterou OECD připravuje s Evropskou komisí. Česko v ní vychází jako země, která má dost lékařů i sester a kde lidé platí z vlastní kapsy méně než jinde v Evropě. Žijí ale kratší dobu: <strong>80,1 roku proti 81,5 v EU</strong>, a po pětašedesátce jen <strong>8 let ve zdraví proti 10,3</strong>. Na několika místech Česko v evropských grafech chybí úplně. Úvod série o tom, co o nás OECD ví, a glosa k tomu, proč by stejný pohled měl mít i stát.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">8. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">10 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Tenhle web vznikl kvůli jedné jednoduché otázce: jak si české zdravotnictví stojí, když ho položíme vedle ostatních zemí OECD podle stejných pravidel? Rámec pro takové srovnání má jméno, hodnocení výkonnosti zdravotního systému (HSPA), a Česko si ho nechalo od OECD navrhnout už v roce 2023. Nová evropská zpráva OECD je teď pro tu otázku nejlepší zrcadlo, jaké máme. Odpovídá na ni černě na bílém. A tam, kde neodpovídá, je to skoro stejně zajímavé.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avHeroH">
+        <figcaption class="av-figure-h" id="avHeroH">Česko a průměr EU ve čtyřech číslech (Eurostat, ČSÚ; průměr EU podle OECD/EK, Health at a Glance: Europe 2026)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter" data-value="80.1" data-decimals="1" data-suffix=" let">80,1 let</span>
+            <span class="av-counter-label">naděje dožití při narození v Česku</span>
+            <span class="av-counter-foot">rok 2024; průměr EU 81,5 roku</span>
+          </div>
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="8" data-decimals="0" data-suffix=" let">8 let</span>
+            <span class="av-counter-label">zbývá Čechovi v 65 letech prožít ve zdraví</span>
+            <span class="av-counter-foot">rok 2024; průměr EU 10,3 roku</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="8.6" data-decimals="1" data-suffix=" %">8,6 %</span>
+            <span class="av-counter-label">HDP jde na zdravotnictví</span>
+            <span class="av-counter-foot">rok 2024 (ČSÚ); průměr EU 10,2 %</span>
+          </div>
+          <div class="av-counter-block av-counter-block-good">
+            <span class="av-counter" data-value="13.6" data-decimals="1" data-suffix=" %">13,6 %</span>
+            <span class="av-counter-label">výdajů platí domácnosti přímo z kapsy</span>
+            <span class="av-counter-foot">rok 2024 (ČSÚ); průměr EU 16 %</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Česko: Eurostat (naděje dožití, roky ve zdraví v 65 letech), ČSÚ, Zdravotnické účty 2024 (výdaje, platby z kapsy) — indikátory HSPA Monitoru. Průměry EU za rok 2024: OECD/Evropská komise, <em>Health at a Glance: Europe 2026</em>, shrnutí a kapitoly 3 a 5; roky ve zdraví Eurostat.</p>
+      </figure>
+
+      <h3>Co zpráva říká o Evropě</h3>
+      <p>
+        <em>Health at a Glance: Europe</em> vychází každé dva roky v rámci cyklu <em>State of Health in the EU</em>, ve kterém vycházejí i zdravotní profily jednotlivých zemí. Letošní vydání má dvě hlavní kapitoly, o digitálním zdravotnictví a o antimikrobiální rezistenci, a pak přes šedesát srovnávacích ukazatelů. Pět zpráv ze shrnutí:
+      </p>
+      <ul>
+        <li><strong>Prodlužování života zpomalilo.</strong> Průměrná naděje dožití v EU dosáhla v roce 2024 81,5 roku. Za posledních deset let přibylo 0,9 roku, v předchozí dekádě 2,3 roku.</li>
+        <li><strong>Antibiotik se spotřebovává méně, ale pomalu.</strong> V roce 2025 klesla spotřeba asi o 7 % a je 5 % pod úrovní roku 2019. Na cíl snížit ji do roku 2030 o pětinu by tempo muselo být víc než třikrát vyšší.</li>
+        <li><strong>Digitální infrastruktura roste rychleji než její používání.</strong> Členské státy jsou na 87 % cíle pro online přístup k elektronickým záznamům, ale do svých záznamů se v roce 2024 podívalo jen 28 % lidí mezi 16 a 74 lety.</li>
+        <li><strong>Chybí lidé.</strong> Lékařů za deset let přibylo o čtvrtinu, přesto EU v roce 2024 podle odhadu chybělo skoro 1,2 milionu lékařů, sester a porodních asistentek. Třetina lékařů a čtvrtina sester je starší 55 let.</li>
+        <li><strong>Peníze se vrátily, prevence ne.</strong> Výdaje na zdravotnictví dosáhly 10,2 % HDP, víc než před pandemií. Podíl prevence ale klesl na zhruba 3 % výdajů z covidového vrcholu 6,3 % v roce 2021.</li>
+      </ul>
+
+      <h3>Kde v tom je Česko</h3>
+      <p>
+        Grafy zprávy jsou obrázky a česká čísla z nich nečteme. Vzali jsme je ze stejných primárních zdrojů, ze kterých zprávu skládá OECD (OECD Health Statistics, Eurostat, ČSÚ), a sledujeme je v indikátorech tohoto webu. Kde se rok české hodnoty liší od roku evropského průměru, říká to tabulka.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avTabH">
+        <figcaption class="av-figure-h" id="avTabH">Vybrané ukazatele: Česko vs. průměr EU (indikátory HSPA Monitoru; průměr EU podle zdroje u ukazatele)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Ukazatel</th>
+                <th scope="col">Česko</th>
+                <th scope="col">EU</th>
+                <th scope="col">Rok</th>
+                <th scope="col">Jak na tom jsme</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Naděje dožití při narození (roky)</th><td>80,1</td><td>81,5</td><td>2024</td><td>pod průměrem</td></tr>
+              <tr><th scope="row">Roky ve zdraví v 65 letech</th><td>8,0</td><td>10,3</td><td>2024</td><td>výrazně pod průměrem</td></tr>
+              <tr><th scope="row">Preventabilní úmrtnost (na 100 000)</th><td>173,9</td><td>151</td><td>2023</td><td>o 15 % hůř</td></tr>
+              <tr><th scope="row">Léčitelná úmrtnost (na 100 000)</th><td>107,2</td><td>87</td><td>2023</td><td>o 23 % hůř</td></tr>
+              <tr><th scope="row">Úmrtnost na nemoci srdce a cév (stand., na 100 000)</th><td>463,8</td><td>313,0</td><td>2023</td><td>skoro o polovinu hůř</td></tr>
+              <tr><th scope="row">Spotřeba alkoholu (litry čistého alkoholu na osobu 15+)</th><td>10,6</td><td>9,4</td><td>2024</td><td>nad průměrem</td></tr>
+              <tr><th scope="row">Praktikující lékaři (na 1 000 obyvatel)</th><td>4,29</td><td>4,36</td><td>2024</td><td>na průměru</td></tr>
+              <tr><th scope="row">Lékaři ve věku 55+ (%)</th><td>40,1</td><td>33,7</td><td>2024</td><td>starší lékařský stav</td></tr>
+              <tr><th scope="row">Praktikující sestry (na 1 000 obyvatel)</th><td>9,09</td><td>8,56</td><td>2024</td><td>nad průměrem</td></tr>
+              <tr><th scope="row">Výdaje na zdravotnictví (% HDP)</th><td>8,6</td><td>10,2</td><td>2024</td><td>pod průměrem</td></tr>
+              <tr><th scope="row">Platby z kapsy (% výdajů)</th><td>13,6</td><td>16</td><td>2024</td><td>lepší ochrana</td></tr>
+              <tr><th scope="row">Online přístup k vlastním záznamům (% osob 16–74)</th><td>bez dat</td><td>27,7</td><td>2024</td><td>Česko nevykazuje</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Česko — indikátory HSPA Monitoru (Eurostat; OECD Health Statistics; ČSÚ, Zdravotnické účty). EU — <em>Health at a Glance: Europe 2026</em> (naděje dožití, odvratitelná úmrtnost, alkohol, výdaje, platby z kapsy), Eurostat (roky ve zdraví, kardiovaskulární úmrtnost, online přístup k záznamům: isoc_ci_ac_i, staženo 8. 12. 2026), OECD Health Statistics (lékaři, sestry, věk lékařů; průměr zemí EU s daty). Hodnocení ve sloupci vpravo je redakční.</p>
+      </figure>
+
+      <p>
+        Z tabulky vychází obraz, který se v českých debatách často obrací naruby. Systém nemá málo lidí ani nemocničních kapacit a domácnosti chrání před velkými účty lépe než evropský průměr. Lékařů máme na hlavu prakticky stejně jako průměr EU, sester víc. Do zdravotnictví ale jde menší podíl HDP a hlavně se to všechno nepromítá do výsledků. Na nemoci srdce a cév umírá Čech skoro o polovinu častěji než průměrný Evropan. Léčitelná úmrtnost, tedy úmrtí, kterým by měla zabránit včasná a kvalitní péče, je o čtvrtinu vyšší. A po pětašedesátce prožije průměrný Čech ve zdraví o víc než dva roky méně.
+      </p>
+      <p>
+        Systém toho dělá hodně, lidem z toho ale zůstává méně let ve zdraví než jinde. Peníze tečou hlavně do lůžkové péče a výkonů, na prevenci jde podle OECD 2,7 % výdajů (2023), pod evropských zhruba 3 %. Kde přesně to drhne, rozebíráme v dalších dílech série.
+      </p>
+
+      <h3>Bílá místa: kde o nás OECD neví nic</h3>
+      <p>
+        Nejzajímavější české zmínky ve zprávě nejsou v textu, ale v poznámkách pod grafy. Tam, kde chybí data, píše OECD suše: Česko není zobrazeno.
+      </p>
+      <ul>
+        <li><strong>Elektronické záznamy.</strong> Graf o tom, kolik lidí se online podívalo do svých zdravotních záznamů, Česko vynechává, protože za roky 2022 ani 2024 nemá hodnotu. Poslední české číslo v databázi Eurostatu je z roku 2020: 1,7 %. Průměr EU od té doby vyskočil z 10 na 28 %. Jestli Češi svou dokumentaci online používají, nevíme z evropských dat vůbec.</li>
+        <li><strong>Připravenost na krize.</strong> V průzkumu OECD o tom, jestli lidé věří, že stát zvládne velkou mimořádnou událost, bylo Česko v roce 2023, ale v roce 2025 už ne.</li>
+        <li><strong>Stárnutí lékařů.</strong> Podíl lékařů nad 55 let OECD v čase pro Česko nesrovnává, protože česká řada má zlom v metodice.</li>
+        <li><strong>Obezita a pohyb.</strong> Nejnovější srovnatelná česká čísla o nadváze a pohybové aktivitě jsou z evropského šetření EHIS z roku 2019.</li>
+      </ul>
+      <p>
+        Kde chybí číslo, chybí i otázka. Nikdo se ve Sněmovně nezeptá, proč Češi nepoužívají své elektronické záznamy, když to nikde nestojí v tabulce. Bílé místo v evropském grafu přitom není technická drobnost. Je to signál, že tenhle údaj nikdo v Česku nesbírá, nebo ho nikdo neposílá dál.
+      </p>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Kde jsme naopak dobře vidět.</strong>
+        Česko se zapojilo do mezinárodního šetření OECD PaRIS, které se ptá přímo pacientů primární péče ve věku 45+. Zpráva ho v digitální kapitole používá (13 zemí EU a EHP). Česká data tedy existovat umí, když se stát rozhodne, že je chce mít.
+      </div>
+
+      <h3>Rámec máme od roku 2023. Co se s ním stalo</h3>
+      <p>
+        Mezinárodní srovnání je užitečné, ale na řízení českého zdravotnictví nestačí. OECD vybírá ukazatele, které jdou srovnat mezi zeměmi, ne ty, které potřebuje ministr při rozhodování o úhradách, síti nemocnic nebo prevenci. Proto si státy budují vlastní rámce HSPA. Belgie vydává zprávu o výkonnosti svého systému od roku 2010 a k ní veřejný portál Healthy Belgium, podle kterého se jmenuje i inspirace tohoto webu.
+      </p>
+      <p>
+        Česko svůj rámec má. Navrhla ho OECD s ministerstvem zdravotnictví v letech 2021–2023 z evropského nástroje technické podpory a obsahuje 122 ukazatelů. Dokument počítal se třemi kroky: zřídit příkazem ministra Radu HSPA se zástupci ministerstev zdravotnictví a financí, ÚZIS, VZP, Svazu zdravotních pojišťoven, ČSÚ a Státního zdravotního ústavu; vydat první úplnou zprávu v lednu 2025; a pak ji opakovat ve čtyřletých cyklech.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avTimeH">
+        <figcaption class="av-figure-h" id="avTimeH">Český rámec HSPA: od návrhu k portálu (OECD 2023; nzip.cz; stav k 8. 12. 2026)</figcaption>
+        <ol class="av-timeline">
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">září 2021</time>
+            <h4 class="av-timeline-title">Začíná projekt OECD a ministerstva</h4>
+            <p class="av-timeline-desc">Financuje ho Evropská unie z nástroje technické podpory (DG REFORM).</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">24. 5. 2023</time>
+            <h4 class="av-timeline-title">Rámec představen v Praze</h4>
+            <p class="av-timeline-desc">122 ukazatelů, návrh řízení s Radou HSPA a plán implementace.</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-warn">
+            <time class="av-timeline-date">leden 2025</time>
+            <h4 class="av-timeline-title">Plánovaná první zpráva HSPA</h4>
+            <p class="av-timeline-desc">Veřejně dohledatelná není, stejně jako Rada HSPA.</p>
+            <span class="av-timeline-tag">Nesplněno</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">duben 2026</time>
+            <h4 class="av-timeline-title">Svůj rámec dostává Slovensko</h4>
+            <p class="av-timeline-desc">OECD vydává slovenský rámec HSPA, přípravu tamní ministerstvo zahájilo v roce 2024.</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-now">
+            <time class="av-timeline-date">2026</time>
+            <h4 class="av-timeline-title">Oficiální portál na nzip.cz „v rozvoji“</h4>
+            <p class="av-timeline-desc">Obsah garantuje ministerstvo, vyvíjí ÚZIS. Na rozcestníku je 64 odkazů na ukazatele, čtyři skupiny jsou v přípravě.</p>
+            <span class="av-timeline-tag">Teď</span>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> OECD (2023), <em>Rámec pro hodnocení výkonnosti zdravotního systému v České republice</em>, shrnutí a oddíly 1, 5 a 6; nzip.cz/hspa (ověřeno 8. 12. 2026); OECD (2026), <em>Health System Performance Assessment Framework for the Slovak Republic</em>.</p>
+      </figure>
+
+      <p>
+        Je férové říct, že se něco děje. ÚZIS na Národním zdravotnickém informačním portálu postupně zveřejňuje ukazatele z českého rámce a nabízí je i ke stažení. To je přesně ta část, kterou rámec doporučoval: mít ukazatele na webu a aktualizovat je, jakmile přijdou nová data. Chybí ale to podstatné. Tabulka čísel ještě není hodnocení. Hodnocení vzniká, když někdo čísla vyloží, řekne, co je dobře a co špatně, kdo za to odpovídá, a když se z toho stane podklad pro rozhodnutí. Pro to rámec navrhoval zprávu a radu. Ani jedno veřejně dohledatelné není.
+      </p>
+
+      <h3>Proč na tom záleží: strategie bez páteře</h3>
+      <p>
+        Ministerstvo mezitím píše strategie. Strategický rámec Zdraví 2035, který vláda schválila v listopadu 2025, má vlastní sadu ukazatelů a cílových hodnot. Na jednom z nich je vidět, proč by měly strategie stát na společném rámci. Podíl veřejných výdajů na prevenci má ve stejném dokumentu dvě různé výchozí hodnoty: v rámcové tabulce 2,7 % (rok 2017), v tabulce specifického cíle 5,2 % (rok 2023). Cíl je v obou případech 4,5 %. Podle jedné tabulky má tedy prevence do roku 2035 posílit, podle druhé oslabit. (Podrobně to ukazujeme na stránce <a href="zdravi-2035.html">Plní se Zdraví 2035?</a>)
+      </p>
+      <p>
+        To není chyba jednoho úředníka. Je to důsledek toho, že každá strategie si ukazatele vybírá a definuje sama, bez společné páteře, se kterou by se musela srovnat. Oficiální HSPA by takovou páteří byl: jedna definice, jeden správce dat, jedna řada. Strategie by z něj braly ukazatele a nastavovaly k nim cíle, místo aby je vymýšlely znovu.
+      </p>
+
+      <h3>Co s tím</h3>
+      <p>
+        <strong>Vydat první zprávu HSPA.</strong> Ne další strategii, ale zprávu o tom, jak si systém stojí: co se zlepšilo, co se zhoršilo, proč. Ukazatele na nzip.cz jsou dobrý základ. Rámec počítal s první zprávou v lednu 2025, nový termín by měl ministr veřejně říct.
+      </p>
+      <p>
+        <strong>Zřídit Radu HSPA.</strong> Příkazem ministra, jak navrhovala OECD, a podle nás rozšířenou o zástupce poskytovatelů a pacientů. Bez ní nemá hodnocení majitele a výsledek se stane ozdobou webu.
+      </p>
+      <p>
+        <strong>Postavit na HSPA strategie.</strong> Zdraví 2035, onkologický plán, kardiovaskulární strategie i plán pro duševní zdraví by měly brát ukazatele z jednoho rámce a k nim nastavit cíle. Pak se dá po čtyřech letech říct, jestli strategie fungovala.
+      </p>
+      <p>
+        <strong>Zaplnit bílá místa.</strong> Česko má poslat do Eurostatu data o online přístupu k záznamům, účastnit se srovnávacích průzkumů a opravit zlomy v řadách. Každý ukazatel, který chybí v evropském grafu, chybí i v české debatě.
+      </p>
+      <p>
+        <strong>Nechat výklad i někomu nezávislému.</strong> V Belgii zprávu připravují společně Sciensano, zdravotní pojišťovací ústav INAMI a odborné centrum KCE, které stojí mimo ministerstvo. Měření a jeho vyhodnocení nemá být v rukou jen toho, kdo za výsledek odpovídá.
+      </p>
+      <p>
+        HSPA Monitor tu do té doby zůstane jako občanská náhrada: s ukazateli podle rámce OECD, s výkladem a s tím, co se o nás dá zjistit z mezinárodních dat. Byli bychom rádi, kdyby ho jednou oficiální HSPA udělal zbytečným. Co nová zpráva říká o zdraví Čechů, o digitálním zdravotnictví a o lidech a penězích v systému, rozebíráme v dalších třech dílech.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=nadeje_doziti_total"><strong>Naděje dožití při narození</strong></a> — 80,1 roku (ČR, 2024), Eurostat; EU 81,5.</li>
+        <li><a href="indicator.html?id=nadeje_doziti_zdravi_65"><strong>Naděje dožití ve zdraví (65 let)</strong></a> — 8,0 roku (ČR, 2024), Eurostat; EU 10,3.</li>
+        <li><a href="indicator.html?id=mortalita_preventabilni"><strong>Preventovatelná mortalita</strong></a> — 173,9 na 100 000 (ČR, 2023), Eurostat; EU 151.</li>
+        <li><a href="indicator.html?id=mortalita_lecitelna"><strong>Léčitelná mortalita</strong></a> — 107,2 na 100 000 (ČR, 2023), Eurostat; EU 87.</li>
+        <li><a href="indicator.html?id=mortalita_kardiovaskularni"><strong>Mortalita na kardiovaskulární nemoci</strong></a> — 463,8 na 100 000 (ČR, 2023), Eurostat; EU 313,0.</li>
+        <li><a href="indicator.html?id=alkohol_spotreba"><strong>Spotřeba alkoholu</strong></a> — 10,6 l na osobu 15+ (ČR, 2024), OECD Health Statistics.</li>
+        <li><a href="indicator.html?id=lekari_per_1000"><strong>Praktikující lékaři</strong></a> — 4,29 na 1 000 (ČR, 2024), OECD; EU 4,36.</li>
+        <li><a href="indicator.html?id=podil_lekaru_55plus"><strong>Podíl lékařů ve věku 55+</strong></a> — 40,1 % (ČR, 2024), OECD; EU 33,7 %.</li>
+        <li><a href="indicator.html?id=sestry_per_1000"><strong>Praktikující sestry</strong></a> — 9,09 na 1 000 (ČR, 2024), OECD; EU 8,56.</li>
+        <li><a href="indicator.html?id=vydaje_zdravotnictvi_hdp"><strong>Výdaje na zdravotnictví / HDP</strong></a> — 8,6 % (ČR, 2024), ČSÚ.</li>
+        <li><a href="indicator.html?id=platba_z_kapsy_pct"><strong>Přímé platby pacientů</strong></a> — 13,6 % výdajů (ČR, 2024), ČSÚ.</li>
+        <li><a href="indicator.html?id=vydaje_prevence_pct"><strong>Výdaje na prevenci</strong></a> — 2,7 % běžných výdajů (ČR, 2023), OECD.</li>
+      </ul>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Mezinárodní zprávy a databáze (staženo 8. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>OECD/European Commission (2026), Health at a Glance: Europe 2026 — State of Health in the EU Cycle</strong> — shrnutí, kapitola 1 (digitální zdravotnictví, poznámky k obr. 1.4 a 1.5), kapitoly 3 a 5 (naděje dožití, odvratitelná úmrtnost, výdaje), ukazatel 8 (připravenost na krize, poznámka k obr. 8.2; věk a původ lékařů). <a href="https://www.oecd.org/en/publications/2026/11/health-at-a-glance-europe-2026_9f30332f/full-report.html" target="_blank" rel="noopener">oecd.org ↗</a></li>
+          <li><strong>Eurostat — Individuals using the internet for accessing personal health records online (isoc_ci_ac_i, I_IUAPR)</strong> — ČR 1,66 % (2020), roky 2022 a 2024 bez hodnoty; EU 10,3 % (2020), 24,4 % (2022), 27,7 % (2024). <a href="https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_ac_i/default/table" target="_blank" rel="noopener">ec.europa.eu ↗</a></li>
+          <li><strong>OECD Health Statistics</strong> — lékaři, sestry, věková struktura lékařů, spotřeba alkoholu, výdaje na prevenci (viz metodické karty indikátorů). <a href="https://data-explorer.oecd.org/" target="_blank" rel="noopener">data-explorer.oecd.org ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Český rámec HSPA a strategie</h5>
+        <ul class="article-sources-list">
+          <li><strong>OECD (2023), Rámec pro hodnocení výkonnosti zdravotního systému v České republice</strong> — 122 ukazatelů, Rada HSPA, plán první zprávy na leden 2025 a čtyřleté cykly (shrnutí, oddíly 5 a 6). <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/05/health-system-performance-assessment-framework-for-the-czech-republic_70b1f068/health-system-performance-assessment-framework-czech-republic-cz.pdf" target="_blank" rel="noopener">oecd.org (PDF) ↗</a> · <a href="https://doi.org/10.1787/5d59b667-en" target="_blank" rel="noopener">anglická verze, DOI ↗</a></li>
+          <li><strong>NZIP — Hodnocení výkonnosti zdravotního systému v České republice (HSPA)</strong> — oficiální portál ve vývoji, garant obsahu MZ ČR, garant vývoje ÚZIS ČR (ověřeno 8. 12. 2026). <a href="https://www.nzip.cz/hspa" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+          <li><strong>OECD (2026), Health System Performance Assessment Framework for the Slovak Republic</strong> — slovenský rámec, příprava od roku 2024. <a href="https://www.oecd.org/sk/publications/2026/04/health-system-performance-assessment-framework-for-the-slovak-republic_70a037cd/full-report.html" target="_blank" rel="noopener">oecd.org ↗</a></li>
+          <li><strong>MZ ČR — Strategický rámec rozvoje péče o zdraví v ČR do roku 2035</strong> — schválen usnesením vlády č. 862/25 z 12. 11. 2025; ukazatel veřejných výdajů na prevenci v rámcové tabulce a v tabulce specifického cíle 1. <a href="https://mzd.gov.cz/wp-content/uploads/2025/12/Strategicky-ramec-rozvoje-pece-o-zdravi-v-Ceske-republice-do-roku-2035.pdf" target="_blank" rel="noopener">mzd.gov.cz (PDF) ↗</a></li>
+          <li><strong>Sciensano / KCE — Healthy Belgium</strong> — belgický portál výkonnosti zdravotního systému a série zpráv od roku 2010. <a href="https://www.healthybelgium.be/" target="_blank" rel="noopener">healthybelgium.be ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Česká čísla nejsou čtena z grafů zprávy OECD, ale z indikátorů HSPA Monitoru ze stejných primárních zdrojů; rok je uveden u každé hodnoty. Výdaje 8,6 % HDP jsou finální údaj ČSÚ, Eurostat k září 2026 vykazoval předběžných 8,46 % (rozdíl vysvětlujeme v článku <a href="clanek-dve-cisla-vydaje-2024-csu-eurostat.html">o dvou číslech za rok 2024</a>). Že první zpráva HSPA nevyšla, uvádíme podle toho, že na webu MZ ani na nzip.cz/hspa dohledatelná není.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
