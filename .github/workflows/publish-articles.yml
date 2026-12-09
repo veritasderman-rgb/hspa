@@ -3,11 +3,12 @@ name: Publish scheduled articles
 # Spouští se každý den v 03:17 UTC (= 05:17 CEST / 04:17 CET v zimě), mimo celou
 # hodinu, kde GitHub plánované běhy nejvíc zpožďuje (issue #1454: běhy z 04:00
 # startovaly až odpoledne a 2. 12. 2026 běh nepřišel vůbec). Druhý běh v 09:47 UTC
-# je záchranný: když už dnes článek vyšel, skript skončí bez změny
-# (publishedToday v scripts/publish-scheduled.js).
-# Vybere a publikuje NEJVÝŠE JEDEN článek z fronty data/articles.json —
-# nejaktuálnější (nejbližší topical_until), jinak nejdéle připravený
-# (nejstarší ready_since). scheduled_for funguje jako „ne dřív než".
+# je záchranný: doplní jen dnešní kvótu, když už je splněná, skončí bez změny
+# (publishedTodayCount v scripts/publish-scheduled.js).
+# Kolik denně: jeden článek; je-li ve frontě víc než 5 připravených, vyjde
+# přebytek, nejvýš 3 denně (dailyQuota). Pořadí: nejaktuálnější (nejbližší
+# topical_until), jinak nejdéle připravený (nejstarší ready_since).
+# scheduled_for funguje jako „ne dřív než".
 # Pokud něco změnil, commitne změnu zpět do main → Vercel se rebuildne.
 # Detaily výběrového pravidla viz scripts/publish-scheduled.js.
 
@@ -17,8 +18,12 @@ on:
     - cron: '47 9 * * *'
   workflow_dispatch:  # umožní manuální spuštění z GitHub UI
     inputs:
+      pocet:
+        description: 'Kolik článků vydat: auto = podle fronty (1–3 denně), číslo, nebo vse = všechny připravené'
+        required: false
+        default: 'auto'
       force:
-        description: 'Vydat článek, i když už dnes jeden vyšel (ano = druhý článek dne)'
+        description: 'Vydat jeden článek navíc nad dnešní kvótu (ano/ne)'
         required: false
         default: 'ne'
 
@@ -68,6 +73,7 @@ jobs:
       - name: Run publish-scheduled
         env:
           PUBLISH_FORCE: ${{ inputs.force == 'ano' && '1' || '0' }}
+          PUBLISH_COUNT: ${{ inputs.pocet || 'auto' }}
         run: node scripts/publish-scheduled.js | tee /tmp/publish-out.txt
 
       - name: Regenerate RSS feed

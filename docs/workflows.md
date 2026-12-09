@@ -105,7 +105,7 @@ Standardní layout sekcí:
 > si sáhly pro totéž číslo a kolidovaly na stejném řádku `articles.json` — první
 > šel zmergovat, druhý ne, a když se konflikt vyřešil „vezmi obojí", zůstaly dva
 > články se stejným číslem (v korpusu jich takhle bylo 18). Publikace je naopak
-> sériová, nejvýš jeden článek denně, takže tam kolize nastat nemůže.
+> sériová (cron čísluje články jeden po druhém), takže tam kolize nastat nemůže.
 > Validátor `validate:articles` duplicitu i chybějící číslo u publikovaného
 > článku odmítne.
 
