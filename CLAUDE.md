@@ -473,8 +473,12 @@ součást `npm run validate:all`) kontroluje:
 ### Publikační fronta — výběr článku dne
 
 Cron `scripts/publish-scheduled.js` (`.github/workflows/publish-articles.yml`,
-03:17 UTC, záchranný běh 09:47 UTC) publikuje **nejvýše jeden článek denně**. Každý běh projde všechny
-připravené články (včetně nově přidaných) a vybere jeden podle pravidla:
+03:17 UTC, záchranný běh 09:47 UTC) publikuje **jeden článek denně; když je ve frontě víc než
+5 připravených článků, vyjde přebytek, nejvýš 3 denně** (`dailyQuota`: 15 ve frontě → 3 denně,
+7 → 2, 6 a méně → 1). Fronta se tak sama stahuje zpátky na 5 a články v ní nevisí týdny.
+Záchranný běh jen doplní dnešní kvótu. Ruční spuštění (*Run workflow*) má volbu `pocet`:
+`auto`, číslo, nebo `vse` = všechny připravené najednou. Každý běh projde všechny
+připravené články (včetně nově přidaných) a pořadí určí podle pravidla:
 
 1. **Aktuálnost má přednost** — má-li některý kandidát pole `topical_until`
    (datum, do kdy je téma aktuální), vyhrává ten s **nejbližším** `topical_until`.

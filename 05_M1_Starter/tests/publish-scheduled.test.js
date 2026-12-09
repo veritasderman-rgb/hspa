@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assessHtml, holdReason, pickArticleToPublish, promoteStatusForPublish, assignPublicationNumber, publishedToday } from '../scripts/publish-scheduled.js';
+import { assessHtml, holdReason, pickArticleToPublish, promoteStatusForPublish, assignPublicationNumber, publishedToday, dailyQuota, pickArticlesToPublish, publishedTodayCount, parseCountOverride } from '../scripts/publish-scheduled.js';
 
 test('assessHtml: čistý publikovatelný článek nemá draft markery', () => {
   const html = '<title>Něco zajímavého · HSPA Monitor</title>'
@@ -184,4 +184,43 @@ test('publishedToday: záchranný běh pozná, že dnes už článek vyšel', ()
   assert.equal(publishedToday(articles, '2026-12-04'), null);
   assert.equal(publishedToday([{ slug: 'x', published: false, date: '2026-12-03' }], '2026-12-03'), null);
   assert.equal(publishedToday(undefined, '2026-12-03'), null);
+});
+
+test('dailyQuota: 1 denně, nad 5 ve frontě víc, nejvýš 3', () => {
+  assert.equal(dailyQuota(0), 0);
+  assert.equal(dailyQuota(1), 1);
+  assert.equal(dailyQuota(5), 1);
+  assert.equal(dailyQuota(6), 1);
+  assert.equal(dailyQuota(7), 2);
+  assert.equal(dailyQuota(8), 3);
+  assert.equal(dailyQuota(15), 3);
+});
+
+test('pickArticlesToPublish: vrátí až N článků v pořadí fronty, bez opakování', () => {
+  const c = [
+    { slug: 'c', ready_since: '2026-11-03' },
+    { slug: 'a', ready_since: '2026-11-01' },
+    { slug: 't', ready_since: '2026-12-08', topical_until: '2027-01-01' },
+    { slug: 'b', ready_since: '2026-11-02' },
+  ];
+  assert.deepEqual(pickArticlesToPublish(c, 3).map(p => p.article.slug), ['t', 'a', 'b']);
+  assert.deepEqual(pickArticlesToPublish(c, Infinity).map(p => p.article.slug), ['t', 'a', 'b', 'c']);
+  assert.deepEqual(pickArticlesToPublish(c, 0), []);
+  assert.equal(c.length, 4, 'vstupní fronta se nemění');
+});
+
+test('publishedTodayCount + parseCountOverride: záchranný běh a ruční přebití', () => {
+  const today = '2026-12-09';
+  const arts = [
+    { slug: 'x', published: true, date: today },
+    { slug: 'y', published: true, date: today },
+    { slug: 'z', published: false, date: today },
+  ];
+  assert.equal(publishedTodayCount(arts, today), 2);
+  assert.equal(parseCountOverride('auto'), null);
+  assert.equal(parseCountOverride(''), null);
+  assert.equal(parseCountOverride('vse'), Infinity);
+  assert.equal(parseCountOverride('vše'), Infinity);
+  assert.equal(parseCountOverride('4'), 4);
+  assert.equal(parseCountOverride('nic'), null);
 });

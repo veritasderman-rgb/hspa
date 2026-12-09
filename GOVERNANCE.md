@@ -69,7 +69,7 @@ médiím s novým tvrzením, slib, smlouva, platba.
 
 Pravidla oddělení: **jedna session drží jednu roli.** Kdo text napsal, ten ho
 neschvaluje. Kdo schvaluje, ten neopravuje. Publikaci provádí deterministický cron
-(`publish-articles.yml`, nejvýše jeden článek denně) podle fronty — žádná role
+(`publish-articles.yml`, jeden článek denně, při frontě nad 5 článků až tři) podle fronty — žádná role
 nenastavuje `published: true` ručně.
 
 ## 5. Kill switch a návrat zpět

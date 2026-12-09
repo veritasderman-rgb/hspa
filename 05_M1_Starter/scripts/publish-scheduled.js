@@ -1,6 +1,11 @@
 #!/usr/bin/env node
-// Cron-driven publisher: každý den vybere a publikuje NEJVÝŠE JEDEN článek
-// z fronty připravených článků v data/articles.json.
+// Cron-driven publisher: každý den vybere a publikuje články z fronty
+// připravených článků v data/articles.json.
+//
+// Kolik denně (dailyQuota): normálně jeden. Když je ve frontě víc než
+// QUEUE_BUFFER (5) připravených článků, vyjde jich víc, nejvýš MAX_PER_DAY (3),
+// aby se fronta stáhla zpátky na 5. Ruční běh smí počet přebít
+// (PUBLISH_COUNT=číslo nebo „vse“).
 //
 // Výběrové pravidlo (každý běh projde VŠECHNY články včetně nově přidaných):
 //   1. Kandidát = článek s published:false, který je připravený (projde
@@ -35,7 +40,8 @@
 // nikdy nenese status draft), HTML se srovná na robots index (applyPublishToHtml).
 // Uplatní se pravidlo viditelnosti v 06:00.
 //
-// Spouští se přes .github/workflows/publish-articles.yml každý den 04:00 UTC.
+// Spouští se přes .github/workflows/publish-articles.yml každý den 03:17 UTC
+// (záchranný běh 09:47 UTC doplní, co ranní běh nestihl).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -60,6 +66,45 @@ const HOLD_STATUSES = new Set(['draft-flagged', 'flagged', 'needs-rewrite']);
 const PUBLISH_STATUS = 'review-pending';
 
 const FAR_FUTURE = '9999-99-99';
+
+// Kadence fronty: kolik připravených článků smí čekat, než se začne vydávat
+// víc než jeden denně, a strop článků za den.
+export const QUEUE_BUFFER = 5;
+export const MAX_PER_DAY = 3;
+
+/**
+ * Kolik článků má dnes vyjít celkem. Čistá funkce.
+ *
+ * Základ je jeden článek denně. Když ranní fronta (připravené kandidáty plus
+ * to, co dnes už vyšlo) přesahuje QUEUE_BUFFER, vydá se přebytek, nejvýš
+ * MAX_PER_DAY za den. Příklad: 15 ve frontě → 3 denně, 7 → 2, 6 a méně → 1.
+ *
+ * @param {number} queueSize  ranní velikost fronty (kandidáti + dnes vydané)
+ * @returns {number}
+ */
+export function dailyQuota(queueSize, { buffer = QUEUE_BUFFER, max = MAX_PER_DAY } = {}) {
+  const n = Number(queueSize) || 0;
+  if (n <= 0) return 0;
+  return Math.min(max, Math.max(1, n - buffer), n);
+}
+
+/**
+ * Vybere až `count` článků v pořadí publikace (opakovaně pickArticleToPublish
+ * nad zmenšující se frontou). Čistá funkce.
+ *
+ * @returns {Array<{ article: object, basis: 'topical'|'queue' }>}
+ */
+export function pickArticlesToPublish(candidates, count) {
+  const pool = [...(candidates ?? [])];
+  const picks = [];
+  while (picks.length < count && pool.length) {
+    const pick = pickArticleToPublish(pool);
+    if (!pick) break;
+    picks.push(pick);
+    pool.splice(pool.indexOf(pick.article), 1);
+  }
+  return picks;
+}
 
 function todayUtc() {
   return new Date().toISOString().slice(0, 10); // YYYY-MM-DD
@@ -169,8 +214,8 @@ export function promoteStatusForPublish(article) {
  * konfliktu, a když se konflikt vyřešil „vezmi obojí", vznikly dva články se
  * stejným číslem (v korpusu jich takhle přibylo 18, než se to podchytilo).
  *
- * Publikace je naopak sériová — cron pouští nejvýš jeden článek denně, takže
- * v tomhle bodě o číslo nikdo nesoupeří. Draft `number` prostě nemá a dostane
+ * Publikace je naopak sériová — cron čísluje články jeden po druhém v jednom
+ * běhu, takže v tomhle bodě o číslo nikdo nesoupeří. Draft `number` prostě nemá a dostane
  * ho tady.
  *
  * Články, které číslo už mají (celý stávající korpus i drafty připravené před
@@ -248,22 +293,38 @@ async function generateAndInjectCover(article) {
 }
 
 /**
- * Slug článku, který už dnes vyšel, jinak null. Pojistka pro záchranný běh cronu:
- * workflow se spouští dvakrát denně a druhý běh nesmí vydat druhý článek.
+ * Slug článku, který už dnes vyšel, jinak null.
  */
 export function publishedToday(articles, today) {
   return (articles ?? []).find(a => a.published !== false && a.date === today)?.slug ?? null;
+}
+
+/**
+ * Kolik článků dnes už vyšlo. Pojistka pro záchranný běh cronu: workflow se
+ * spouští dvakrát denně a druhý běh jen doplní dnešní kvótu, nepřidá další.
+ */
+export function publishedTodayCount(articles, today) {
+  return (articles ?? []).filter(a => a.published !== false && a.date === today).length;
+}
+
+/**
+ * Ruční přebití počtu z workflow_dispatch: číslo, „vse“/„all“, nebo null (auto).
+ */
+export function parseCountOverride(value) {
+  const v = String(value ?? '').trim().toLowerCase();
+  if (!v || v === 'auto') return null;
+  if (v === 'vse' || v === 'vše' || v === 'all') return Infinity;
+  const n = Number.parseInt(v, 10);
+  return Number.isFinite(n) && n > 0 ? n : null;
 }
 
 async function main() {
   const data = JSON.parse(fs.readFileSync(ARTICLES, 'utf8'));
   const today = todayUtc();
   const force = process.argv.includes('--force') || process.env.PUBLISH_FORCE === '1';
-  const dnes = publishedToday(data.articles, today);
-  if (dnes && !force) {
-    console.log(`[${today}] Dnes už vyšel ${dnes} — další článek se nevydává (druhý článek vynutí --force).`);
-    process.exit(0);
-  }
+  const countArg = process.argv.find(a => a.startsWith('--count='))?.slice('--count='.length);
+  const override = parseCountOverride(countArg ?? process.env.PUBLISH_COUNT);
+  const alreadyToday = publishedTodayCount(data.articles, today);
   let changed = false;
 
   const candidates = [];   // připravené + scheduled_for už nastalo
@@ -301,7 +362,21 @@ async function main() {
     candidates.push(a);
   }
 
-  const pick = pickArticleToPublish(candidates);
+  // Kolik dnes vydat: ruční přebití, jinak doplnit dnešní kvótu podle fronty.
+  const quota = dailyQuota(candidates.length + alreadyToday);
+  let toPublish;
+  let quotaText;
+  if (override != null) {
+    toPublish = Math.min(override, candidates.length);
+    quotaText = override === Infinity ? 'ruční běh: všechny připravené' : `ruční běh: ${override}`;
+  } else if (force) {
+    toPublish = Math.min(1, candidates.length);
+    quotaText = 'ruční běh: jeden navíc (--force)';
+  } else {
+    toPublish = Math.max(0, quota - alreadyToday);
+    quotaText = `kvóta dne ${quota} (fronta ${candidates.length + alreadyToday}, nad ${QUEUE_BUFFER} se vydává víc, nejvýš ${MAX_PER_DAY}), dnes už vyšlo ${alreadyToday}`;
+  }
+  const picks = pickArticlesToPublish(candidates, toPublish);
 
   if (held.length > 0) {
     console.log(`[${today}] ${held.length} článek/ů zadrženo v review hold:`);
@@ -312,46 +387,51 @@ async function main() {
     for (const w of waiting) console.log(`  · ${w.slug} (scheduled_for ${w.scheduled_for})`);
   }
 
-  if (!pick) {
+  if (!picks.length) {
+    const why = candidates.length ? `dnešní kvóta je splněná (${quotaText})` : 'fronta je prázdná';
     if (changed) {
       data.generated_at = new Date().toISOString();
       fs.writeFileSync(ARTICLES, JSON.stringify(data, null, 2) + '\n');
-      console.log(`[${today}] Nic k publikaci — orazítkováno ready_since.`);
+      console.log(`[${today}] Nic k publikaci (${why}) — orazítkováno ready_since.`);
     } else {
-      console.log(`[${today}] Nic k publikaci.`);
+      console.log(`[${today}] Nic k publikaci (${why}).`);
     }
     process.exit(0);
   }
 
-  const { article: winner, basis } = pick;
-  winner.published = true;
-  winner.date = today; // článek se zveřejní s dnešním datem (pravidlo 06:00)
-  const promoted = promoteStatusForPublish(winner); // draft → review-pending
-  const assignedNumber = assignPublicationNumber(winner, data.articles); // sériově → bez kolizí
-  changed = true;
+  const published = [];
+  for (const { article: winner, basis } of picks) {
+    winner.published = true;
+    winner.date = today; // článek se zveřejní s dnešním datem (pravidlo 06:00)
+    const promoted = promoteStatusForPublish(winner); // draft → review-pending
+    const assignedNumber = assignPublicationNumber(winner, data.articles); // sériově → bez kolizí
 
-  // HTML do konzistentního publikovaného stavu (status + robots).
-  let htmlChanges = [];
-  try {
-    htmlChanges = applyPublishToHtml(path.join(ROOT, winner.slug));
-  } catch (e) {
-    console.warn(`  ⚠ HTML článku se nepodařilo upravit (${e.message}) — publikováno, zkontroluj ručně.`);
+    // HTML do konzistentního publikovaného stavu (status + robots).
+    let htmlChanges = [];
+    try {
+      htmlChanges = applyPublishToHtml(path.join(ROOT, winner.slug));
+    } catch (e) {
+      console.warn(`  ⚠ HTML článku ${winner.slug} se nepodařilo upravit (${e.message}) — publikováno, zkontroluj ručně.`);
+    }
+    published.push({ winner, basis, promoted, assignedNumber, htmlChanges });
   }
 
   data.generated_at = new Date().toISOString();
   fs.writeFileSync(ARTICLES, JSON.stringify(data, null, 2) + '\n');
 
-  const reasonText = basis === 'topical'
-    ? `nejaktuálnější (topical_until ${winner.topical_until})`
-    : `nejdéle připraven (ready_since ${winner.ready_since})`;
-  console.log(`[${today}] Publikováno 1 článek/ů (${candidates.length} kandidát/ů ve frontě):`);
-  console.log(`  - ${winner.slug} :: ${winner.title} — ${reasonText}`);
-  if (promoted) console.log(`    audit-status → ${promoted} (publikováno s bannerem „čeká na ověření")`);
-  if (assignedNumber) console.log(`    number → #${assignedNumber} (přiděleno až při publikaci)`);
-  if (htmlChanges.length) console.log(`    HTML: ${htmlChanges.join(', ')}`);
+  console.log(`[${today}] Publikováno ${published.length} článek/ů (${candidates.length} kandidát/ů ve frontě; ${quotaText}):`);
+  for (const { winner, basis, promoted, assignedNumber, htmlChanges } of published) {
+    const reasonText = basis === 'topical'
+      ? `nejaktuálnější (topical_until ${winner.topical_until})`
+      : `nejdéle připraven (ready_since ${winner.ready_since})`;
+    console.log(`  - ${winner.slug} :: ${winner.title} — ${reasonText}`);
+    if (promoted) console.log(`    audit-status → ${promoted} (publikováno s bannerem „čeká na ověření")`);
+    if (assignedNumber) console.log(`    number → #${assignedNumber} (přiděleno až při publikaci)`);
+    if (htmlChanges.length) console.log(`    HTML: ${htmlChanges.join(', ')}`);
+  }
 
   // Náhledová grafika se generuje až teď — s aktuálním datem publikace.
-  await generateAndInjectCover(winner);
+  for (const { winner } of published) await generateAndInjectCover(winner);
 }
 
 // main() jen při přímém spuštění — kvůli importu z testů.
