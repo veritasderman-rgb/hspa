@@ -140,26 +140,6 @@
 
   <p class="poh-offline" id="pohOffline" role="status" hidden></p>
 
-  <!-- ── HERO ─────────────────────────────────────────────────────── -->
-  <section class="ed-hero ed-hero-slim" aria-labelledby="pohHeroHeadline">
-    <div class="ed-hero-content">
-      <div class="ed-kicker">Servisní stránka · Pohotovosti</div>
-      <h1 class="ed-hero-headline" id="pohHeroHeadline">Kde je nejbližší pohotovost, která má teď otevřeno</h1>
-      <p class="ed-hero-lead">
-        Napište město nebo použijte polohu telefonu. Vyhledávání pokrývá celou republiku a u každého
-        místa počítá, jestli má <em>právě teď</em> otevřeno — včetně svátků a nočních služeb
-        přesahujících půlnoc. A protože pohotovost ze zákona slouží až po ordinačních hodinách,
-        stránka podle denní doby poradí i to, kam jít, když ještě nemá otevřeno.
-      </p>
-      <p class="poh-hero-note" id="pohHeroStats">Načítám data o pohotovostech…</p>
-      <p class="poh-hero-links">
-        Nevíte, kam s tím patří? <a href="#pohRozH">Rozcestník</a> — otrava, zub, dítě,
-        psychická krize, bez praktika · <a href="#pohIntlBody" lang="en">English</a> ·
-        <a href="#pohIntlBody" lang="uk">Українська</a>
-      </p>
-    </div>
-  </section>
-
   <!-- ── VYHLEDÁVÁNÍ ──────────────────────────────────────────────── -->
   <section class="poh-finder" aria-labelledby="pohFinderH">
     <h2 class="sr-only" id="pohFinderH">Vyhledání pohotovosti</h2>
@@ -219,6 +199,29 @@
     <p class="poh-empty" id="pohEmpty" hidden></p>
     <button class="poh-more" type="button" id="pohMore" hidden>Zobrazit další</button>
     <div class="poh-fallback" id="pohFallback" hidden></div>
+  </section>
+
+  <!-- ── HERO ──────────────────────────────────────────────────────
+    Pod výsledky, ne nad vyhledáváním: na mobilu musí být pole pro město
+    a „Moje poloha“ vidět hned pod triáží bez rolování (10. 12. 2026).
+    Název webu nese hlavička, H1 zůstává pro vyhledávače a čtečky. -->
+  <section class="ed-hero ed-hero-slim" aria-labelledby="pohHeroHeadline">
+    <div class="ed-hero-content">
+      <div class="ed-kicker">Servisní stránka · Pohotovosti</div>
+      <h1 class="ed-hero-headline" id="pohHeroHeadline">Kde je nejbližší pohotovost, která má teď otevřeno</h1>
+      <p class="ed-hero-lead">
+        Napište město nebo použijte polohu telefonu. Vyhledávání pokrývá celou republiku a u každého
+        místa počítá, jestli má <em>právě teď</em> otevřeno — včetně svátků a nočních služeb
+        přesahujících půlnoc. A protože pohotovost ze zákona slouží až po ordinačních hodinách,
+        stránka podle denní doby poradí i to, kam jít, když ještě nemá otevřeno.
+      </p>
+      <p class="poh-hero-note" id="pohHeroStats">Načítám data o pohotovostech…</p>
+      <p class="poh-hero-links">
+        Nevíte, kam s tím patří? <a href="#pohRozH">Rozcestník</a> — otrava, zub, dítě,
+        psychická krize, bez praktika · <a href="#pohIntlBody" lang="en">English</a> ·
+        <a href="#pohIntlBody" lang="uk">Українська</a>
+      </p>
+    </div>
   </section>
 
   <!-- ── ROZCESTNÍK „KAM S TÍM?“ ──────────────────────────────────── -->
