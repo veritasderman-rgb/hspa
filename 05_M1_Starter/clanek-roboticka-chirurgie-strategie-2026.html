@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-10
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-10
+    creation_phase: rutina+article-write
+    form: article
+    primary_sources_count: 4
+    visual_elements_count: 5
+    notes: "Vytvoreno z discovery 2026-12-10: TZ MZ z 9. 12. 2026 Roboticka chirurgie v Cesku nabira na tempu, narodni strategie ma nastavit pravidla jejiho rozvoje (stazena 10. 12. 2026, cisla prevzata doslova; citace T. Hauera doslova). KPI: 12 534 robotickych vykonu a 9 863 hospitalizaci v roce 2025, 9 702 vykonu v roce 2024 (+29 %), 36 systemu v siti + 16 schvalenych Komisi pro pristroje, 25 pracovist (pet nejvetsich 41 %), 1 305 vykonu (asi 10 %) v indikacich bez prokazaneho prinosu oproti laparoskopii, model 400 vykonu na system rocne = orientacne 22 systemu, 5 405 vykonu v 1. pololeti 2026 (43 % objemu 2025, data neuplna), Praha 308 vykonu na 100 000, Karlovarsky kraj zadny (podle sidla pracoviste), 44 ze 77 okresu se systemem do 30 km vzdusnou carou. VLASTNI VYPOCTY REDAKCE (v textu oznaceny): 12 534 / 36 = asi 348 vykonu na system; 36 + 16 = 52 systemu; 12 534 - 9 863 = 2 671. BENCH: mezinarodni srovnani vynechano, primarni zdroj nebyl dohledan. Indikatory z data/indicators.json: laparoskopicka_apendektomie_podil 64,7 % (2023) vs EU 80,9 %; centralizace_cvsp_podil 92,3 % (2025, UZIS). Studie overeny v PubMed 2026-12-10: Jayne 2017 ROLARR (PMID 29067426), Yaxley 2016 (PMID 27474375), Lawrie 2019 Cochrane (PMID 30985921). Ceka na schvaleni redakce."
+    limits: "SEBEOMEZENI, ktera nesmi zmizet pri revizi: (1) Krajske udaje jsou podle sidla pracoviste, ne bydliste pacienta; Karlovarsky kraj bez vykonu neznamena, ze tamni pacienti robotickou operaci nedostavaji. (2) Data za 1. pololeti 2026 jsou podle MZ neuplna; text z nich nevyvozuje mezirocni rust. (3) Prumer 348 vykonu na system je hruby vlastni vypocet, pocet systemu se behem roku menil. (4) Yaxley 2016 srovnava robota s otevrenou operaci, ne s laparoskopii. (5) Pracovni navrh strategie MZ nezverejnilo; text vychazi jen z tiskove zpravy."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotických operací přibylo za rok o 29 %. Ministerstvo chce strategií určit, kde má robot přednost před laparoskopií · HSPA Monitor</title>
+<meta name="description" content="V roce 2025 vykázaly české nemocnice 12 534 robotických výkonů, o 29 % víc než rok předtím. V síti je 36 robotických systémů a dalších 16 schválila Komise pro přístroje, modelový výpočet ministerstva přitom pro indikace s prokázaným nebo pravděpodobným přínosem počítá orientačně s 22. Zhruba desetina výkonů připadá na indikace, u nichž důkazy neprokazují lepší výsledky než laparoskopie. Ministerstvo zdravotnictví proto připravuje Národní robotickou strategii, která má úhrady navázat na klinické důkazy. Co data ukazují, co říkají randomizované studie a na co se může zeptat pacient.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Robotických operací přibylo za rok o 29 %. Ministerstvo chce strategií určit, kde má robot přednost před laparoskopií">
+<meta property="og:description" content="12 534 robotických výkonů, 36 systémů v síti a modelová potřeba 22. Národní robotická strategie má rozdělit indikace do kategorií A, B, C a X podle důkazů.">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:section" content="Nemocniční péče">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Robotických operací přibylo za rok o 29 %. Ministerstvo chce strategií určit, kde má robot přednost před laparoskopií",
+  "description": "V roce 2025 vykázaly české nemocnice 12 534 robotických výkonů, o 29 % víc než rok předtím. V síti je 36 robotických systémů a dalších 16 schválila Komise pro přístroje, modelový výpočet ministerstva přitom pro indikace s prokázaným nebo pravděpodobným přínosem počítá orientačně s 22. Zhruba desetina výkonů připadá na indikace, u nichž důkazy neprokazují lepší výsledky než laparoskopie. Ministerstvo zdravotnictví proto připravuje Národní robotickou strategii, která má úhrady navázat na klinické důkazy. Co data ukazují, co říkají randomizované studie a na co se může zeptat pacient.",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "inLanguage": "cs",
+  "articleSection": "Nemocniční péče",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-roboticka-chirurgie-strategie-2026.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Nemocniční péče</span>
+        <span class="article-tag article-tag-muted">robotická chirurgie · laparoskopie · úhrady · centralizace · zdravotnické přístroje</span>
+      </div>
+      <h1 class="article-title">Robotických operací přibylo za rok o 29 %. Ministerstvo chce strategií určit, kde má robot přednost před laparoskopií</h1>
+      <p class="article-deck">
+        V roce 2025 vykázaly české nemocnice 12 534 robotických výkonů, o 29 % víc než rok předtím. V síti je 36 robotických systémů a dalších 16 schválila Komise pro přístroje, modelový výpočet ministerstva přitom pro indikace s prokázaným nebo pravděpodobným přínosem počítá orientačně s 22. Zhruba desetina výkonů připadá na indikace, u nichž důkazy neprokazují lepší výsledky než laparoskopie. Ministerstvo zdravotnictví proto připravuje Národní robotickou strategii, která má úhrady navázat na klinické důkazy. Co data ukazují, co říkají randomizované studie a na co se může zeptat pacient.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">15. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">8 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Robotických operací v českých nemocnicích za jediný rok přibyla víc než čtvrtina. Chirurg při ní neoperuje přímo u stolu, ale ovládá nástroje z konzole. Ministerstvo zdravotnictví 9. prosince zveřejnilo první souhrnná čísla a ohlásilo Národní robotickou strategii. Ta má říct, kde robot pacientovi prokazatelně pomáhá, kde jen zdražuje operaci, která jde stejně dobře laparoskopicky, a kolik přístrojů Česko vlastně potřebuje.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avRobHeroH">
+        <figcaption class="av-figure-h" id="avRobHeroH">Robotická chirurgie v Česku ve čtyřech číslech (tisková zpráva MZ, 9. 12. 2026; rok 2025)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="12534">12 534</span>
+            <span class="av-counter-label">vykázaných robotických výkonů v roce 2025</span>
+            <span class="av-counter-foot">9 863 hospitalizací s robotickou operací</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="29" data-prefix="+" data-suffix=" %">+29 %</span>
+            <span class="av-counter-label">meziroční nárůst počtu výkonů</span>
+            <span class="av-counter-foot">2024: 9 702 výkonů</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter" data-value="36">36</span>
+            <span class="av-counter-label">robotických systémů evidovaných v síti</span>
+            <span class="av-counter-foot">dalších 16 schválila Komise pro přístroje</span>
+          </div>
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="1305">1 305</span>
+            <span class="av-counter-label">výkonů (asi 10 %) v indikacích bez prokázaného přínosu oproti laparoskopii</span>
+            <span class="av-counter-foot">rok 2025</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Ministerstvo zdravotnictví, tisková zpráva Robotická chirurgie v Česku nabírá na tempu (9. 12. 2026), staženo 10. 12. 2026.</p>
+      </figure>
+
+      <h3>Co data ukazují: růst o čtvrtinu za rok, většinou u nádorů</h3>
+      <p>
+        V roce 2024 vykázaly české nemocnice 9 702 robotických výkonů, v roce 2025 už 12 534. Hospitalizací s robotickou operací bylo loni 9 863. Výkonů je tedy o 2 671 víc než hospitalizací (vlastní výpočet redakce). Tisková zpráva rozdíl nevysvětluje, obě čísla proto nelze zaměňovat.
+      </p>
+      <p>
+        Robotická chirurgie je v Česku hlavně urologická a onkologická. Polovina výkonů připadá na urologii, čtvrtina na jedinou operaci, radikální prostatektomii, tedy odstranění prostaty u karcinomu. U 71 % operací je hlavní diagnózou zhoubný nádor. Nejrychleji podle ministerstva roste počet výkonů v gynekologii, hrudní chirurgii, kardiochirurgii a otorinolaryngologii.
+      </p>
+      <p>
+        Za první pololetí roku 2026 bylo vykázáno 5 405 výkonů, tedy 43 % objemu celého roku 2025. Ministerstvo upozorňuje, že data zatím nejsou kompletní, takže z nich nelze usuzovat, zda růst zpomalil.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avRobTimeH">
+        <figcaption class="av-figure-h" id="avRobTimeH">Robotické výkony a příprava strategie v čase (tisková zpráva MZ, 9. 12. 2026)</figcaption>
+        <ol class="av-timeline">
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">2024</time>
+            <h4 class="av-timeline-title">9 702 výkonů</h4>
+            <p class="av-timeline-desc">Výchozí rok srovnání.</p>
+            <span class="av-timeline-tag">data</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">2025</time>
+            <h4 class="av-timeline-title">12 534 výkonů na 25 pracovištích</h4>
+            <p class="av-timeline-desc">Meziročně +29 %; pět největších pracovišť zajistilo 41 % výkonů.</p>
+            <span class="av-timeline-tag">data</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">1. pololetí 2026</time>
+            <h4 class="av-timeline-title">5 405 výkonů, dvě nová pracoviště</h4>
+            <p class="av-timeline-desc">Přidaly se FN Bulovka a Městská nemocnice Ostrava. Data nejsou kompletní.</p>
+            <span class="av-timeline-tag">data</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">9. 12. 2026</time>
+            <h4 class="av-timeline-title">Ministerstvo ohlásilo strategii</h4>
+            <p class="av-timeline-desc">Zapracovává připomínky zdravotních pojišťoven.</p>
+            <span class="av-timeline-tag">MZ</span>
+          </li>
+          <li class="av-timeline-item">
+            <time class="av-timeline-date">do konce 2026</time>
+            <h4 class="av-timeline-title">Projednání v resortu a s pojišťovnami</h4>
+            <p class="av-timeline-desc">Dokončení projednávání pracovního návrhu.</p>
+            <span class="av-timeline-tag">plán</span>
+          </li>
+          <li class="av-timeline-item">
+            <time class="av-timeline-date">poté</time>
+            <h4 class="av-timeline-title">Diskuse s odbornými společnostmi</h4>
+            <p class="av-timeline-desc">Širší odborná diskuse nad návrhem.</p>
+            <span class="av-timeline-tag">plán</span>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Ministerstvo zdravotnictví, tisková zpráva z 9. 12. 2026, staženo 10. 12. 2026.</p>
+      </figure>
+
+      <h3>Kde roboti stojí: Praha vede, Karlovarský kraj nemá žádný</h3>
+      <p>
+        Robotické výkony vykazovalo v roce 2025 celkem 25 pracovišť. Pět největších z nich zajistilo 41 % všech výkonů, péče je tedy už dnes do značné míry soustředěná. V Praze připadá 308 výkonů na 100 000 obyvatel, v Karlovarském kraji žádný. Ve 44 ze 77 okresů je nejbližší robotický systém do 30 kilometrů vzdušnou čarou.
+      </p>
+      <p>
+        Krajská čísla je potřeba číst opatrně. Vycházejí ze sídla pracoviště, ne z bydliště pacienta. Pražská čísla tak mohou zahrnovat i pacienty, kteří do Prahy přijeli z jiných krajů, a nula v Karlovarském kraji neznamená, že tamní pacienti robotickou operaci nedostávají. Znamená jen, že ji nedostávají doma.
+      </p>
+      <p>
+        Soustředění specializované péče do center je obecně žádoucí. Indikátor HSPA Monitoru <a href="indicator.html?id=centralizace_cvsp_podil">péče určená k centralizaci provedená v centrech vysoce specializované péče</a> ukazuje podle ÚZIS za rok 2025 92,3 %. Jak se centralizace daří po jednotlivých diagnózách, jsme rozebírali v článku <a href="clanek-centralizace-cvsp-data-2025.html">Infarkt jede do centra, nádor často ne</a>, plánované stěhování onkologických operací do center popisuje text <a href="clanek-centralizace-onkochirurgie-2030.html">Čtyři tisíce operací se stěhují do center</a>.
+      </p>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Co data unesou a co ne</strong>
+        Všechna čísla pocházejí z tiskové zprávy ministerstva; samotný pracovní návrh strategie zatím zveřejněn nebyl. Krajské údaje jsou podle sídla pracoviště, ne bydliště pacientů. Data za první pololetí 2026 jsou podle ministerstva neúplná. Podíl přibližně 10 % výkonů bez prokázaného přínosu vychází z klasifikace indikací, kterou ministerstvo použilo; tisková zpráva neuvádí, o které výkony jde.
+      </div>
+
+      <h3>Co říká evidence: robot je hlavně jiný způsob, jak dělat laparoskopii</h3>
+      <p>
+        Robotická operace je technicky také operace z malých vpichů, jen nástroje vede robotické rameno. Proto se srovnává hlavně s klasickou laparoskopií. Randomizované studie, které obě metody porovnaly přímo, přinášejí střízlivější obraz, než by napovídal rychlý růst.
+      </p>
+      <p>
+        Mezinárodní studie ROLARR porovnala u 471 pacientů s nádorem konečníku na 29 pracovištích v deseti zemích robotickou a klasickou laparoskopickou operaci. Převedení na otevřenou operaci bylo potřeba u 8,1 % pacientů operovaných robotem a u 12,2 % operovaných laparoskopicky, rozdíl ale nebyl statisticky významný. Žádný z dalších předem stanovených ukazatelů včetně komplikací, třicetidenní úmrtnosti a poruch močení a sexuálních funkcí se mezi skupinami významně nelišil. Autoři uzavírají, že robot při operaci rakoviny konečníku v rukou chirurgů s různou zkušeností nepřináší výhodu (<em>Jayne et al.</em> (2017), <em>JAMA</em>, <a href="https://pubmed.ncbi.nlm.nih.gov/29067426/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a>).
+      </p>
+      <p>
+        U radikální prostatektomie, nejčastější robotické operace v Česku, randomizovaná studie z australského Brisbane srovnala robota s otevřenou operací, ne s laparoskopií. U 326 mužů nebyl po 6 ani 12 týdnech významný rozdíl v močových ani sexuálních funkcích. Pooperační komplikace mělo 9 % pacientů po otevřené operaci a 4 % po robotické, rozdíl byl na hranici statistické významnosti. Autoři pacientům doporučují vybírat si spíš zkušeného chirurga, kterému důvěřují, než konkrétní operační přístup (<em>Yaxley et al.</em> (2016), <em>Lancet</em>, <a href="https://pubmed.ncbi.nlm.nih.gov/27474375/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a>).
+      </p>
+      <p>
+        V gynekologii, kde podle ministerstva počet robotických výkonů roste nejrychleji, shrnul Cochranův systematický přehled 12 randomizovaných studií s 1 016 ženami. U hysterektomie, tedy odstranění dělohy, nenašel mezi robotickou a laparoskopickou operací rozdíl v komplikacích (relativní riziko 0,92), s nízkou jistotou důkazů. Operace robotem trvala v průměru o 41 minut déle, důkazy jsou ale velmi nejisté. Autoři robotickou chirurgii označují za drahou technologii, jejíž výsledky silně závisí na operatérovi (<em>Lawrie et al.</em> (2019), <em>Cochrane Database of Systematic Reviews</em>, <a href="https://pubmed.ncbi.nlm.nih.gov/30985921/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a>).
+      </p>
+      <p>
+        Žádná z těchto prací neříká, že robot je horší. Říkají, že u řady operací není prokazatelně lepší. A to je přesně rozlišení, na kterém chce ministerstvo stavět úhrady.
+      </p>
+
+      <h3>Co navrhuje strategie: úhrady podle důkazů a strop pro přístroje</h3>
+      <p>
+        „Robot je nástroj, ne cíl. Národní robotická strategie má zajistit, aby se moderní technologie využívaly tam, kde mají prokazatelný přínos pro pacienty, a aby tomu odpovídalo i jejich financování. Úspěch robotické chirurgie neměříme počtem instalovaných přístrojů, ale výsledky léčby,“ uvedl gestor a koordinátor Národní robotické strategie z ministerstva zdravotnictví Tomáš Hauer.
+      </p>
+      <p>
+        Strategie stojí na pěti principech. Robotickou chirurgii nad rámec konvenčních postupů mají poskytovat komplexní onkologická centra, vybraná centra vysoce specializované onkochirurgické péče a kardiovaskulární centra. Návrh nepočítá s rušením systémů, které už jsou v provozu. Nejvíc pro pacienty i rozpočet znamená druhý princip: rozdělení indikací do čtyř kategorií.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avRobKatH">
+        <figcaption class="av-figure-h" id="avRobKatH">Kategorie indikací v návrhu Národní robotické strategie (tisková zpráva MZ, 9. 12. 2026)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Kategorie</th>
+                <th scope="col">Co znamená</th>
+                <th scope="col">Úhrada podle návrhu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>prokázaný přínos</td><td>tisková zpráva podrobnosti neuvádí</td></tr>
+              <tr><th scope="row">B</th><td>podmíněné zařazení se sběrem dat</td><td>tisková zpráva podrobnosti neuvádí</td></tr>
+              <tr class="av-row-highlight"><th scope="row">C</th><td>bez prokázaného přínosu</td><td>stejně jako laparoskopická operace, bez doplatku pacienta</td></tr>
+              <tr><th scope="row">X</th><td>prokázaná škoda</td><td>tisková zpráva úhradu neuvádí</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Ministerstvo zdravotnictví, tisková zpráva z 9. 12. 2026, staženo 10. 12. 2026. Konkrétní seznam indikací v jednotlivých kategoriích tisková zpráva neuvádí.</p>
+      </figure>
+
+      <p>
+        Třetí princip se týká nákupu přístrojů. Komise pro přístroje má při schvalování posuzovat statut pracoviště, využití stávajících systémů, regionální potřeby a náklady po celou dobu životnosti přístroje. Modelový výpočet ministerstva při 400 výkonech na systém ročně ukazuje orientační potřebu 22 systémů pro indikace s prokázaným nebo pravděpodobným přínosem.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avRobSysH">
+        <figcaption class="av-figure-h" id="avRobSysH">Robotické systémy: kolik jich je, kolik přibude a kolik jich podle modelu stačí (tisková zpráva MZ, 9. 12. 2026; součet vlastní výpočet redakce)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="52">
+          <li class="av-bar-row" data-value="52" data-label="V síti + schválené (36 + 16, výpočet redakce)" data-display="52"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="36" data-label="Evidováno v síti" data-display="36"></li>
+          <li class="av-bar-row" data-value="22" data-label="Modelová potřeba MZ (400 výkonů na systém ročně)" data-display="22"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Ministerstvo zdravotnictví, tisková zpráva z 9. 12. 2026. Modelová potřeba se týká jen indikací s prokázaným nebo pravděpodobným přínosem.</p>
+      </figure>
+
+      <p>
+        Pro srovnání: při 12 534 výkonech a 36 systémech vychází v průměru zhruba 348 výkonů na systém ročně (vlastní výpočet redakce). Jde o hrubé číslo, protože počet systémů se během roku měnil a ne každý výkon patří do indikací, se kterými model počítá. Ukazuje ale, proč se ministerstvo zabývá využitím přístrojů, které už stojí, dřív než schvalováním dalších.
+      </p>
+      <p>
+        O zařazování nových indikací mají podle návrhu rozhodovat randomizované studie a hodnocení zdravotnických technologií (HTA), včetně zahraničních hodnocení. Poslední princip ponechává prostor pro inovace: nové výkony a technologie lze ověřovat v pilotních programech nejvýše na třech pracovištích pro jednu indikaci, po dobu tří let a s předem stanoveným rozpočtem. Návrh se věnuje také jednotnému vykazování robotických operací.
+      </p>
+      <p>
+        Pro kontext: i u obyčejné laparoskopie má Česko co dohánět. Podle indikátoru <a href="indicator.html?id=laparoskopicka_apendektomie_podil">podílu laparoskopických apendektomií</a> se v Česku laparoskopicky operovalo v roce 2023 64,7 % zánětů slepého střeva, v EU 80,9 % (<a href="clanek-laparoskopie-slepe-strevo-2026.html">podrobně v samostatném článku</a>). Laparoskopie je přitom metoda, se kterou se robotická operace v kategorii C cenově srovnává.
+      </p>
+
+      <h3>Co s tím</h3>
+      <p>
+        <strong>Pro pacienty:</strong> když vám lékař nabídne robotickou operaci, je namístě se zeptat, proč právě robot a ne laparoskopie, a jaké výsledky má robotická operace u vaší diagnózy. Studie z Brisbane radí vybírat podle zkušenosti chirurga víc než podle přístroje, ptejte se proto i na to, kolik takových operací chirurg a pracoviště ročně dělá. Strategie je zatím jen návrh. Pokud ale projde v podobě popsané v tiskové zprávě, robotická operace v indikacích kategorie C bude hrazená jako laparoskopická, bez doplatku pacienta. Kdo by měl za takovou operaci něco doplácet, má se ptát, za co přesně.
+      </p>
+      <p>
+        <strong>Pro ministerstvo:</strong> zveřejnit pracovní návrh strategie i seznam indikací v kategoriích A, B, C a X, aby se k nim mohli vyjádřit lékaři i pacienti. A začít vykazovat robotické výkony podle bydliště pacienta, nejen podle sídla pracoviště; bez toho se o regionální dostupnosti nedá spolehlivě mluvit.
+      </p>
+      <p>
+        <strong>Pro zdravotní pojišťovny a nemocnice:</strong> sledovat výsledky robotických operací po pracovištích, ne jen jejich počty. Přesně to říká i citovaný koordinátor strategie: úspěch se nemá měřit počtem přístrojů, ale výsledky léčby.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=centralizace_cvsp_podil"><strong>Péče určená k centralizaci provedená v centrech vysoce specializované péče</strong></a> — 92,3 % (2025, ÚZIS · NZIP)</li>
+        <li><a href="indicator.html?id=laparoskopicka_apendektomie_podil"><strong>Podíl laparoskopických apendektomií</strong></a> — 64,7 % (2023, Eurostat), EU 80,9 %</li>
+      </ul>
+      <p>Související: <a href="clanek-centralizace-cvsp-data-2025.html">Infarkt jede do centra, nádor často ne</a> · <a href="clanek-centralizace-onkochirurgie-2030.html">Čtyři tisíce operací se stěhují do center</a> · <a href="clanek-obcan-v-siti-centralizace-2026.html">Na operaci do centra, na zbytek domů</a></p>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroje dat</h5>
+        <ul class="article-sources-list">
+          <li><strong>Ministerstvo zdravotnictví — Robotická chirurgie v Česku nabírá na tempu, národní strategie má nastavit pravidla jejího rozvoje</strong> (tisková zpráva, 9. 12. 2026) — počty výkonů a hospitalizací 2024–2026, systémy, pracoviště, regionální údaje, pět principů strategie, citace T. Hauera. Staženo 10. 12. 2026. <a href="https://mzd.gov.cz/tiskove-centrum-mz/roboticka-chirurgie-v-cesku-nabira-na-tempu-narodni-strategie-ma-nastavit-pravidla-jejiho-rozvoje/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>ÚZIS · NZIP — Hospitalizační případy dle CZ-DRG a provedení v CVSP</strong> (OIS-11-51) — hodnota indikátoru centralizace za rok 2025. <a href="https://www.nzip.cz/data/2762-hospitalizacni-pripady-alp-cz-drg-cvsp-datovy-souhrn" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Recenzovaná literatura</h5>
+        <ul class="article-sources-list">
+          <li><strong>Jayne D, Pigazzi A, Marshall H et al.</strong> Effect of Robotic-Assisted vs Conventional Laparoscopic Surgery on Risk of Conversion to Open Laparotomy Among Patients Undergoing Resection for Rectal Cancer: The ROLARR Randomized Clinical Trial. JAMA. 2017;318(16):1569–1580. DOI 10.1001/jama.2017.7219. PMID 29067426. Ověřeno v PubMed 2026-12-10. <a href="https://pubmed.ncbi.nlm.nih.gov/29067426/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+          <li><strong>Yaxley JW, Coughlin GD, Chambers SK et al.</strong> Robot-assisted laparoscopic prostatectomy versus open radical retropubic prostatectomy: early outcomes from a randomised controlled phase 3 study. Lancet. 2016;388(10049):1057–1066. DOI 10.1016/S0140-6736(16)30592-X. PMID 27474375. Ověřeno v PubMed 2026-12-10. <a href="https://pubmed.ncbi.nlm.nih.gov/27474375/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+          <li><strong>Lawrie TA, Liu H, Lu D et al.</strong> Robot-assisted surgery in gynaecology. Cochrane Database Syst Rev. 2019;4(4):CD011422. DOI 10.1002/14651858.CD011422.pub2. PMID 30985921. Ověřeno v PubMed 2026-12-10. <a href="https://pubmed.ncbi.nlm.nih.gov/30985921/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Průměr výkonů na systém, součet systémů v síti a schválených a rozdíl mezi počtem výkonů a hospitalizací spočítala redakce HSPA Monitoru z čísel tiskové zprávy. Mezinárodní srovnání počtu robotických systémů článek neuvádí, protože jsme k němu nenašli srovnatelný primární zdroj.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
