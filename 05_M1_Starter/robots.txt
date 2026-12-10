@@ -13,6 +13,13 @@ Disallow: /embed.html
 Disallow: /indicator.html
 Disallow: /rubrika.html
 
+# Srovnávač zdravotních pojišťoven je pracovní verze pod heslem (middleware.js
+# vrací 401). Bez tohoto zákazu ho Google zkouší procházet a Search Console
+# hlásí „Blocked due to unauthorised request (401)". Po zveřejnění smazat.
+Disallow: /pojistovny
+Disallow: /pojistovna
+Disallow: /data/pojistovny
+
 # AI / generativní odpovědní enginy (GEO) — explicitně povoleno, ať mohou
 # web citovat jako zdroj. Pokud byste chtěli některý zablokovat, přepište
 # příslušný blok na `Disallow: /`.
