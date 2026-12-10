@@ -1,7 +1,7 @@
-// Návrh nové homepage (navrh-homepage.html): titulní strana z vlastních článků,
+// Homepage (index.html): titulní strana z vlastních článků,
 // telegraf z cizích titulků, číslo dne a sedm datových otázek.
 //
-// Čisté funkce jsou exportované kvůli testům (tests/navrh-home.test.js):
+// Čisté funkce jsou exportované kvůli testům (tests/okruhy.test.js):
 //   seradClanky   — viditelné články od nejnovějšího (článek dne = první)
 //   vyberTelegraf — nejvýraznější cizí titulky za poslední dny, jeden zdroj jen jednou
 //   cisloDne      — indikátor dne: mění se s datem, stejný den vždy stejný
@@ -10,7 +10,7 @@ import './analytics.js';
 import { renderFooter, renderModuleNav, renderMastheadDate, isArticleVisible, escapeHtml, formatNumberCz } from './page-shared.js';
 import { benchOf, okruhVerdikt } from './stav-okruhy.js';
 
-const DATA_PAGE = 'navrh-data.html';
+const DATA_PAGE = 'stav.html';
 const MESICE = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
 
 export function datumCz(iso) {
@@ -102,6 +102,16 @@ function renderLead(a) {
       </div>`;
 }
 
+/**
+ * Kolik článků se vejde vedle hlavního: výška hlavního článku dělená
+ * průměrnou výškou jedné položky seznamu, zaokrouhleno (raději o kus delší
+ * sloupec než prázdné místo), v mezích min–max.
+ */
+export function pocetVedle(vyskaHlavniho, vyskaSeznamu, pocet, { min = 4, max = 8 } = {}) {
+  if (!(vyskaHlavniho > 0) || !(vyskaSeznamu > 0) || !(pocet > 0)) return Math.min(max, Math.max(min, pocet || min));
+  return Math.min(max, Math.max(min, Math.round(vyskaHlavniho / (vyskaSeznamu / pocet))));
+}
+
 function renderNext(list) {
   const el = document.getElementById('hnNext');
   if (!el) return;
@@ -114,8 +124,11 @@ function renderNext(list) {
 }
 
 function renderMore(list) {
-  const el = document.getElementById('hnMore');
+  // #homeArticlesGrid: v HTML jsou zapečené statické karty (scripts/prerender-homepage.js),
+  // tady je nahradí texty, které nejsou nahoře.
+  const el = document.getElementById('homeArticlesGrid');
   if (!el) return;
+  el.className = 'hn-more-list';
   el.innerHTML = list.map(a => `
       <li><a href="${escapeHtml(a.slug)}">
         <span class="hn-next-tag">${escapeHtml(a.tag ?? '')} · ${escapeHtml(datumCz(a.date))}</span>
@@ -174,7 +187,7 @@ async function renderRubriky(visible) {
 }
 
 async function init() {
-  renderModuleNav('indicators');
+  renderModuleNav('home');
   renderMastheadDate();
   renderFooter();
   const json = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
@@ -187,8 +200,24 @@ async function init() {
 
   const clanky = seradClanky(art?.articles, now);
   renderLead(clanky[0]);
-  renderNext(clanky.slice(1, 5));
-  renderMore(clanky.slice(5, 11));
+  // Vedle hlavního článku tolik dalších, aby sloupec nezůstal prázdný:
+  // nejdřív pět, po změření výšek se počet dorovná (4–8).
+  const rozloz = (n) => { renderNext(clanky.slice(1, 1 + n)); renderMore(clanky.slice(1 + n, 7 + n)); };
+  rozloz(5);
+  const dorovnej = () => {
+    const lead = document.getElementById('hnLead');
+    const next = document.getElementById('hnNext');
+    if (!lead || !next || !next.children.length) return;
+    const a = lead.getBoundingClientRect(), b = next.getBoundingClientRect();
+    if (b.left < a.right - 1) return; // sloupce pod sebou (mobil): nic nedorovnávat
+    // Mřížka sloupce roztahuje na výšku řádku, proto se měří obsah, ne box:
+    // spodek posledního prvku hlavního článku a spodek poslední položky seznamu.
+    const dno = (el) => el.lastElementChild?.getBoundingClientRect().bottom ?? el.getBoundingClientRect().bottom;
+    const n = pocetVedle(dno(lead) - b.top, dno(next) - b.top, next.children.length);
+    if (n !== next.children.length) rozloz(n);
+  };
+  requestAnimationFrame(dorovnej);
+  document.fonts?.ready?.then(dorovnej).catch(() => {});
   renderRubriky(clanky);
 
   const zdrojeById = new Map((hlasy?.zdroje ?? []).map(z => [z.id, z]));

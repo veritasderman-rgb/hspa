@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { benchOf, okruhVerdikt, sparkPath, clankyProOkruh } from '../src/stav-okruhy.js';
-import { seradClanky, vyberTelegraf, cisloDne, leadVizHtml, datumCz } from '../src/navrh-home.js';
+import { seradClanky, vyberTelegraf, cisloDne, leadVizHtml, datumCz, pocetVedle } from '../src/home.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const json = (p) => JSON.parse(readFileSync(resolve(ROOT, p), 'utf8'));
@@ -96,10 +96,29 @@ test('leadVizHtml: sloupce a velké číslo, jinak nic; text se escapuje', () =>
   assert.equal(datumCz('2026-12-09'), '9. prosince 2026');
 });
 
-test('návrhy jsou noindex a nejsou v navigaci', () => {
-  const nav = readFileSync(resolve(ROOT, 'src/page-shared.js'), 'utf8');
-  for (const f of ['navrh-homepage.html', 'navrh-data.html']) {
-    assert.match(readFileSync(resolve(ROOT, f), 'utf8'), /<meta name="robots" content="noindex/);
-    assert.ok(!nav.includes(f), `${f} nesmí být v navigaci`);
+test('homepage a datová stránka: správné moduly, indexovatelné, bez zbytků návrhu', () => {
+  const home = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
+  const stav = readFileSync(resolve(ROOT, 'stav.html'), 'utf8');
+  assert.match(home, /<script type="module" src="src\/home\.js">/);
+  assert.match(home, /<h1 [^>]*id="hnLeadH"/, 'h1 homepage je článek dne');
+  assert.match(home, /href="stav\.html"/, 'homepage odkazuje na datovou stránku');
+  assert.match(stav, /src="src\/app\.js"/);
+  assert.match(stav, /src="src\/stav-okruhy\.js"/);
+  for (const [f, html] of [['index.html', home], ['stav.html', stav]]) {
+    assert.match(html, /<meta name="robots" content="index, follow">/, `${f} má být indexovatelná`);
+    assert.match(html, /href="src\/home\.css"/, `${f} načítá home.css`);
+    assert.ok(!/navrh/.test(html), `${f} nesmí odkazovat na návrh`);
   }
+  for (const id of ['indicatorsSection', 'okruhy', 'edHeroStats']) {
+    assert.ok(stav.includes(`id="${id}"`), `stav.html má #${id}`);
+  }
+});
+
+test('homepage · počet článků vedle hlavního se řídí jeho výškou (4–8)', () => {
+  assert.equal(pocetVedle(900, 500, 5), 8);   // 100 px na položku, vešlo by se 9 → strop 8
+  assert.equal(pocetVedle(620, 500, 5), 6);
+  assert.equal(pocetVedle(660, 500, 5), 7);   // 6,6 → raději o položku víc než díra
+  assert.equal(pocetVedle(300, 500, 5), 4);   // krátký hlavní článek → aspoň 4
+  assert.equal(pocetVedle(0, 0, 0), 4);       // bez rozměrů (prerender) výchozí minimum
+  assert.equal(pocetVedle(NaN, 500, 5), 5);
 });

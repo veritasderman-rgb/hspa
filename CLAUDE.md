@@ -81,7 +81,7 @@ git push -u origin claude/<branch>
 
 ```
 05_M1_Starter/
-├── index.html                  ← Homepage (hub matrix, dimensions, finance, podcasts)
+├── index.html                  ← Homepage: článek dne, další texty (počet podle výšky článku dne), telegraf z cizích titulků, pás pohotovosti, číslo dne a sedm datových otázek (→ stav.html), rozcestník; src/home.js + src/home.css; #homeArticlesGrid zapéká scripts/prerender-homepage.js
 ├── clanky.html                 ← Hub všech článků (matrix + filtry)
 ├── clanek-*.html               ← 212+ článků (long-form journalism, roste ~1/den)
 ├── hspa-prehled.html           ← HSPA 4 oblasti × domény (přehled indikátorů)
@@ -91,7 +91,7 @@ git push -u origin claude/<branch>
 ├── glosar.html                 ← 110 odborných pojmů (definice + odkazy)
 ├── prevence.html               ← Vakcinace + screeningy
 ├── pohotovosti.html            ← Nejbližší pohotovost (vyhledávání podle obce/polohy, otevřeno teď, dojezdová analýza, rozcestník „Kam s tím?“, poradní linky ZZS, EN/UK, offline)
-├── navrh-homepage.html, navrh-data.html ← NÁVRH nové homepage (novinky v hlavě, data jako sedm otázek) a datové stránky; noindex, mimo navigaci a sitemapu; src/navrh-home.js, src/stav-okruhy.js, src/navrh.css, data/okruhy.json; čeká na schválení vydavatele
+├── stav.html                   ← Datová stránka: stav zdravotnictví v sedmi okruzích (otázka, 4 indikátory, srovnání), dimenze, přehled indikátorů, kraje, peníze; src/app.js + src/stav-okruhy.js, data/okruhy.json, styly src/home.css
 ├── pohotovost-*.html           ← 75 generovaných okresních stránek (scripts/build-pohotovosti-okresy.js, statický výpis + JSON-LD)
 ├── poplatky.html               ← Poplatky u lékaře: metodické stanovisko MZ z 8. 10. 2026 v plném znění (přepis 9 PDF), kontrola poplatku (data/poplatky.json + src/poplatky-engine.js), průvodce stížností s generátorem
 ├── strategie.html              ← Národní strategické dokumenty
@@ -185,7 +185,7 @@ git push -u origin claude/<branch>
 │   ├── pohotovosti-okresy.json ← Manifest 75 generovaných okresních stránek pohotovost-*.html (sitemap + rozcestník)
 │   ├── pohotovosti-site.json   ← Konfigurace samostatného webu pohotovostí (doména pohotovost.app, název, odkazy zpět na HSPA, Plausible)
 │   ├── pohotovosti-seo.json    ← Rešerše hledaných dotazů (našeptávač, 10. 12. 2026) a seznam poptávaných měst bez pracoviště; vstup scripts/pohotovosti-seo.js
-│   ├── okruhy.json             ← Sedm okruhů datové stránky (otázka, úvod bez čísel, 4 indikátory); návrh navrh-data.html, src/stav-okruhy.js
+│   ├── okruhy.json             ← Sedm okruhů datové stránky (otázka, úvod bez čísel, 4 indikátory); stav.html, src/stav-okruhy.js
 │   ├── pohotovosti-akutni.json ← Urgentní příjmy, akutní chirurgie a základny ZZS z NRPZS (líný load)
 │   ├── obce-gps.json           ← Gazetteer 6 256 obcí ČR pro vyhledávání podle města
 │   ├── regions.json            ← Krajská data (multi-dataset, v2 formát)
