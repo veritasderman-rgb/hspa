@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { benchOf, okruhVerdikt, sparkPath, clankyProOkruh } from '../src/stav-okruhy.js';
-import { seradClanky, vyberTelegraf, cisloDne, leadVizHtml, datumCz } from '../src/navrh-home.js';
+import { seradClanky, vyberTelegraf, cisloDne, leadVizHtml, datumCz, pocetVedle } from '../src/navrh-home.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const json = (p) => JSON.parse(readFileSync(resolve(ROOT, p), 'utf8'));
@@ -102,4 +102,13 @@ test('návrhy jsou noindex a nejsou v navigaci', () => {
     assert.match(readFileSync(resolve(ROOT, f), 'utf8'), /<meta name="robots" content="noindex/);
     assert.ok(!nav.includes(f), `${f} nesmí být v navigaci`);
   }
+});
+
+test('homepage · počet článků vedle hlavního se řídí jeho výškou (4–8)', () => {
+  assert.equal(pocetVedle(900, 500, 5), 8);   // 100 px na položku, vešlo by se 9 → strop 8
+  assert.equal(pocetVedle(620, 500, 5), 6);
+  assert.equal(pocetVedle(660, 500, 5), 7);   // 6,6 → raději o položku víc než díra
+  assert.equal(pocetVedle(300, 500, 5), 4);   // krátký hlavní článek → aspoň 4
+  assert.equal(pocetVedle(0, 0, 0), 4);       // bez rozměrů (prerender) výchozí minimum
+  assert.equal(pocetVedle(NaN, 500, 5), 5);
 });

@@ -102,6 +102,16 @@ function renderLead(a) {
       </div>`;
 }
 
+/**
+ * Kolik článků se vejde vedle hlavního: výška hlavního článku dělená
+ * průměrnou výškou jedné položky seznamu, zaokrouhleno (raději o kus delší
+ * sloupec než prázdné místo), v mezích min–max.
+ */
+export function pocetVedle(vyskaHlavniho, vyskaSeznamu, pocet, { min = 4, max = 8 } = {}) {
+  if (!(vyskaHlavniho > 0) || !(vyskaSeznamu > 0) || !(pocet > 0)) return Math.min(max, Math.max(min, pocet || min));
+  return Math.min(max, Math.max(min, Math.round(vyskaHlavniho / (vyskaSeznamu / pocet))));
+}
+
 function renderNext(list) {
   const el = document.getElementById('hnNext');
   if (!el) return;
@@ -187,8 +197,24 @@ async function init() {
 
   const clanky = seradClanky(art?.articles, now);
   renderLead(clanky[0]);
-  renderNext(clanky.slice(1, 5));
-  renderMore(clanky.slice(5, 11));
+  // Vedle hlavního článku tolik dalších, aby sloupec nezůstal prázdný:
+  // nejdřív pět, po změření výšek se počet dorovná (4–8).
+  const rozloz = (n) => { renderNext(clanky.slice(1, 1 + n)); renderMore(clanky.slice(1 + n, 7 + n)); };
+  rozloz(5);
+  const dorovnej = () => {
+    const lead = document.getElementById('hnLead');
+    const next = document.getElementById('hnNext');
+    if (!lead || !next || !next.children.length) return;
+    const a = lead.getBoundingClientRect(), b = next.getBoundingClientRect();
+    if (b.left < a.right - 1) return; // sloupce pod sebou (mobil): nic nedorovnávat
+    // Mřížka sloupce roztahuje na výšku řádku, proto se měří obsah, ne box:
+    // spodek posledního prvku hlavního článku a spodek poslední položky seznamu.
+    const dno = (el) => el.lastElementChild?.getBoundingClientRect().bottom ?? el.getBoundingClientRect().bottom;
+    const n = pocetVedle(dno(lead) - b.top, dno(next) - b.top, next.children.length);
+    if (n !== next.children.length) rozloz(n);
+  };
+  requestAnimationFrame(dorovnej);
+  document.fonts?.ready?.then(dorovnej).catch(() => {});
   renderRubriky(clanky);
 
   const zdrojeById = new Map((hlasy?.zdroje ?? []).map(z => [z.id, z]));
