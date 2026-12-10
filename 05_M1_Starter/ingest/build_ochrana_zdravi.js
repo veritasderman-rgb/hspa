@@ -1,14 +1,15 @@
 // Ochrana veřejného zdraví — výpočet indikátorů, krajských datasetů a souvislostí.
 //
 // Vstup:  ingest/cache/ochrana_zdravi_raw.json (ingest/fetchers/ochrana_zdravi.js)
-// Výstup: ingest/cache/ochrana_zdravi.json   — extrakty indikátorů pro transform.js
-//                                              (commitovaný, malý; viz .gitignore)
+// Výstup: data/ochrana-zdravi-extrakty.json  — extrakty indikátorů pro transform.js
+//                                              (v data/, aby ho commitoval i refresh.yml)
 //         data/indicators.json               — upsert živých hodnot (jen ID z INDICATORS)
 //         data/regions.json                  — upsert krajských datasetů
 //         data/ochrana-zdravi.json           — data stránky ochrana-zdravi.html
 //
-// Princip: žádná hodnota se nepřepíše prázdnou. Když chybí zdroj, indikátor
-// zůstane, jak byl (transform pak vezme seed / poslední cache).
+// Princip: žádná hodnota se nepřepíše prázdnou. Když zdroj selže, převezme se
+// jeho blok z předchozího data/ochrana-zdravi.json i s původním časem stažení
+// (pole aktualizace) a extrakty se jen doplňují, nikdy nemažou.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +21,7 @@ import { buildIndicator } from './transform.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const RAW = path.join(ROOT, 'ingest', 'cache', 'ochrana_zdravi_raw.json');
-const EXTRACT = path.join(ROOT, 'ingest', 'cache', 'ochrana_zdravi.json');
+const EXTRACT = path.join(ROOT, 'data', 'ochrana-zdravi-extrakty.json');
 const IND_FILE = path.join(ROOT, 'data', 'indicators.json');
 const REG_FILE = path.join(ROOT, 'data', 'regions.json');
 const PAGE_FILE = path.join(ROOT, 'data', 'ochrana-zdravi.json');
@@ -498,16 +499,40 @@ export function buildMatice(datasets) {
 }
 
 const CHYBI = [
-  { co: 'Kvalita pitné vody po zásobovaných oblastech (IS PiVo)', kdo: 'MZd ČR (provozovatel), SZÚ (zpracovatel)', stav: 'Do IS PiVo jdou ze zákona všechny rozbory pitné vody (za rok 2024 přes 1,47 mil. hodnot), veřejně vychází jen roční souhrnná zpráva SZÚ v PDF. SZÚ žádost o data v roce 2025 odmítl s odkazem na práva pořizovatele databáze a odkázal na MZd.', krok: 'Žádost podle zák. 106/1999 Sb. na MZd o výpis z IS PiVo po zásobovaných oblastech (limitní překročení, výjimky, zákazy užívání).' },
-  { co: 'Výkon státního zdravotního dozoru po krajských hygienických stanicích', kdo: 'KHS → MZd (statistický výkaz H (MZ) 2-01)', stav: 'Každá KHS ročně vykazuje počty kontrol, rozhodnutí, pokut a zaměstnanců. Výkaz se sbírá, ale ve srovnatelné podobě se nezveřejňuje — každá KHS píše vlastní výroční zprávu jinak.', krok: 'Žádost na MZd o výkazy H (MZ) 2-01 za všechny KHS 2015–2025.' },
-  { co: 'Výsledky kontrol letních táborů', kdo: 'KHS (geoportál MZd, vrstva LetniTabory_View)', stav: 'Seznam táborů s výsledkem poslední kontroly je na mapě MZd jen v sezóně; mimo ni je vrstva prázdná a historie se nikde nearchivuje.', krok: 'Sběr se pustí v sezóně každý týden; data si archivujeme sami.' },
-  { co: 'Legionely v teplé vodě nemocnic, domovů a bazénů', kdo: 'KHS (dozor), provozovatelé (vlastní kontroly)', stav: 'Výsledky kontrol jsou jen v protokolech KHS; ISIN publikuje legionelózu sloučenou pod A48.', krok: 'Žádost o souhrn nálezů legionel z dozoru KHS podle typu zařízení.' },
-  { co: 'Kategorizace prací po krajích', kdo: 'ÚZIS (KAPR)', stav: 'Datový souhrn NZIP má jen celou ČR a odvětví; registr přitom zná kraj i zaměstnavatele.', krok: 'Žádost na ÚZIS o krajský rozpad KAPR.' },
+  { co: 'Kvalita pitné vody po zásobovaných oblastech (IS PiVo)', kdo: 'MZd ČR (provozovatel), SZÚ (zpracovatel)', stav: 'Do IS PiVo jdou ze zákona všechny rozbory pitné vody (za rok 2024 přes 1,47 mil. hodnot), veřejně vychází jen roční souhrnná zpráva SZÚ v PDF. SZÚ žádost o data v roce 2025 odmítl s odkazem na práva pořizovatele databáze a odkázal na MZd.' },
+  { co: 'Výkon státního zdravotního dozoru po krajských hygienických stanicích', kdo: 'KHS → MZd (statistický výkaz H (MZ) 2-01)', stav: 'Každá KHS ročně vykazuje počty kontrol, rozhodnutí, pokut a zaměstnanců. Výkaz se sbírá, ale ve srovnatelné podobě se nezveřejňuje — každá KHS píše vlastní výroční zprávu jinak.' },
+  { co: 'Výsledky kontrol letních táborů', kdo: 'KHS (geoportál MZd, vrstva LetniTabory_View)', stav: 'Seznam táborů s výsledkem poslední kontroly je na mapě MZd jen v sezóně; mimo ni je vrstva prázdná a historie se nikde nearchivuje.' },
+  { co: 'Legionely v teplé vodě nemocnic, domovů a bazénů', kdo: 'KHS (dozor), provozovatelé (vlastní kontroly)', stav: 'Výsledky kontrol jsou jen v protokolech KHS; ISIN publikuje legionelózu sloučenou pod A48.' },
+  { co: 'Kategorizace prací po krajích', kdo: 'ÚZIS (KAPR)', stav: 'Datový souhrn NZIP má jen celou ČR a odvětví; registr přitom zná kraj i zaměstnavatele.' },
 ];
 
-export function build({ raw = JSON.parse(fs.readFileSync(RAW, 'utf8')), write = true } = {}) {
+// Blok výpočtu → cesta v data/ochrana-zdravi.json (pro převzetí při výpadku zdroje).
+const BLOK_V_PAGE = {
+  isin: ['infekce'], koupaci: ['koupaci_vody'], ari: ['respirace', 'ari'], ili: ['respirace', 'ili'],
+  hluk: ['hluk'], kapr: ['prace', 'kapr'], nrnp: ['prace', 'nrnp'], voda: ['voda'],
+};
+const getPath = (o, p) => p.reduce((x, k) => (x == null ? x : x[k]), o);
+
+/**
+ * Doplní bloky, které se v tomto běhu nespočítaly (zdroj selhal), z předchozího
+ * snímku stránky. Vrací i čas stažení každého bloku.
+ */
+export function mergeLastGood(b, prevPage, fetchedAt) {
+  const out = { ...b };
+  const aktualizace = {};
+  for (const [k, p] of Object.entries(BLOK_V_PAGE)) {
+    if (out[k] != null) { aktualizace[k] = fetchedAt; continue; }
+    const prev = getPath(prevPage, p);
+    if (prev != null) { out[k] = prev; aktualizace[k] = prevPage?.aktualizace?.[k] ?? prevPage?.generated_at ?? null; }
+  }
+  return { b: out, aktualizace };
+}
+
+const readJson = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fb; } };
+
+export function build({ raw = JSON.parse(fs.readFileSync(RAW, 'utf8')), write = true, prevPage = readJson(PAGE_FILE, null), prevExtracts = readJson(EXTRACT, null) } = {}) {
   const pop = makePop(raw.voda?.vodovody?.['Střední stav obyvatel']);
-  const b = {
+  const fresh = {
     isin: isinBlok(raw, pop),
     koupaci: koupaciBlok(raw),
     ari: respBlok(raw, 'ari'),
@@ -517,7 +542,9 @@ export function build({ raw = JSON.parse(fs.readFileSync(RAW, 'utf8')), write = 
     nrnp: nrnpBlok(raw),
     voda: vodaBlok(raw),
   };
-  const extracts = buildExtracts(b, raw.fetched_at);
+  const { b, aktualizace } = mergeLastGood(fresh, prevPage, raw.fetched_at);
+  // Extrakty: nové přepíší staré, ale indikátor, který se tentokrát nespočítal, zůstane.
+  const extracts = { ...(prevExtracts?.indicators ?? {}), ...buildExtracts(fresh, raw.fetched_at) };
   const regional = buildRegional(b);
 
   const regions = JSON.parse(fs.readFileSync(REG_FILE, 'utf8'));
@@ -526,6 +553,7 @@ export function build({ raw = JSON.parse(fs.readFileSync(RAW, 'utf8')), write = 
 
   const page = {
     generated_at: raw.fetched_at,
+    aktualizace,
     zdroje: SRC,
     chyby_zdroju: raw.errors ?? [],
     respirace: { ari: b.ari, ili: b.ili },

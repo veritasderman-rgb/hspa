@@ -6,12 +6,19 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-10 — Přepisy Týdenního monitoringu zdravotních hrozeb MZd, okénko „Co se děje“, pryč „Další krok“
+
+- **PR**: `claude/zpravy-infekce`, třída C (nový workflow)
+- **Co**: Fetcher `ingest/fetchers/mzd_monitoring.js` a generátor `scripts/build-zpravy-mzd.js` převádějí bulletin MZd z PDF na statické stránky `zprava-mzd-<slug>.html` (přepis po stranách s odkazem na stránku originálu, poděkování MZd, citace). Na `ochrana-zdravi.html` přibylo nahoře okénko „Co se děje“ s posledním číslem a archivem. Workflow `zpravy-mzd.yml` každý pátek otevře PR s novým číslem. Ze sekce „Co stát má, ale nezveřejňuje“ zmizel řádek „Další krok“ (pole `krok` v `CHYBI` i v datech).
+- **Proč**: Přání vydavatele: místo veřejně slibovaných kroků (žádosti podle 106) ukázat, co stát zveřejňuje, a ocenit to. Přepis dělá z PDF text, který jde číst na mobilu, hledat a odkazovat.
+- **Důsledek**: Nevracet `krok` do sekce „Chybí“ bez souhlasu vydavatele. Přepis je strojový a vždy musí mít viditelný odkaz na originál a poděkování MZd. Krátkou zprávu „Česká republika“ z druhé strany automaticky nevytahovat (prolínání sloupců lepí text z vedlejšího sloupce). Článek `clanek-data-ktera-stat-nezverejnuje.html` (díl 7 série, draft) dál mluví o záměru podat žádosti podle 106; rozhodnutí o něm je na vydavateli.
+
 ## 2026-12-10 — Ochrana veřejného zdraví: data hygienické služby jako živá vrstva
 
 - **PR**: `claude/ochrana-verejneho-zdravi`, třída B
 - **Co**: Nový fetcher `ingest/fetchers/ochrana_zdravi.js` a výpočet `ingest/build_ochrana_zdravi.js` (`npm run data:ochrana-zdravi`, zapojeno i do `ingest/run.js`). Zdroje: ArcGIS REST geoportálu MZd (koupací vody s historií hodnocení od 2004, týdenní ARI/ILI po krajích od sezóny 2001/02, strategické hlukové mapy 2022), ISIN otevřená data ÚZIS, datové souhrny KAPR a NRNP z NZIP, ČSÚ ZPR10/ZPR14. 13 nových indikátorů, 11 krajských datasetů, stránka `ochrana-zdravi.html` a nový typ zdroje `mzcr_ochrana_zdravi` v transformu. `klistova_encefalitida` a `spalnicky` přešly ze seedu na ISIN.
 - **Proč**: zadání vydavatele: napojit maximum dat hygienické služby a dát je do souvislostí. SZÚ a MZd je publikují jako PDF a mapy bez stažení; geoportál MZd přitom má za mapami dotazovatelné vrstvy.
-- **Důsledek**: (1) `pertuse_incidence` **zůstává na seedu**: karta je definovaná na A37.0, otevřená data ISIN mají jen třímístné A37 (vč. parapertuse), hodnoty se liší. Nepřepínat bez úpravy definice. (2) Spalničky: dřívější hodnoty z ECDC se od ISIN liší řádově (2023: 0,9 vs. 0,01 na 100 tis.); karta nese `_review_note` pro editora. (3) Krajské korelace se publikují **jen s q-hodnotou po Benjamini–Hochberg**; bez korekce se nezveřejňují a nikdy se nepopisují jako příčina. (4) Kraje se v matici **nesčítají do složeného indexu** (různé jednotky a rizika). (5) `ingest/cache/ochrana_zdravi.json` je v repu (výjimka v `.gitignore`), surová data `ochrana_zdravi_raw.json` ne. (6) Vrstva táborů na geoportálu je mimo sezónu prázdná; sběr táborů patří do letního běhu.
+- **Důsledek**: (1) `pertuse_incidence` **zůstává na seedu**: karta je definovaná na A37.0, otevřená data ISIN mají jen třímístné A37 (vč. parapertuse), hodnoty se liší. Nepřepínat bez úpravy definice. (2) Spalničky: dřívější hodnoty z ECDC se od ISIN liší řádově (2023: 0,9 vs. 0,01 na 100 tis.); karta nese `_review_note` pro editora. (3) Krajské korelace se publikují **jen s q-hodnotou po Benjamini–Hochberg**; bez korekce se nezveřejňují a nikdy se nepopisují jako příčina. (4) Kraje se v matici **nesčítají do složeného indexu** (různé jednotky a rizika). (5) Extrakty leží v `data/ochrana-zdravi-extrakty.json`, aby je commitoval i `refresh.yml`; surová data `ingest/cache/ochrana_zdravi_raw.json` v repu nejsou. Když zdroj selže, build převezme jeho blok z předchozího snímku (pole `aktualizace` drží čas stažení každého bloku) a extrakty jen doplňuje. (6) Vrstva táborů na geoportálu je mimo sezónu prázdná; sběr táborů patří do letního běhu.
 
 ## 2026-11-27 — Newsletter: pevný čas pátek 11:00 i přes MCP, kampaň se plánuje hned (rozhodnutí vydavatele)
 
