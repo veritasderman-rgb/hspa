@@ -2201,3 +2201,21 @@ hodnocení pojišťovny (rozhodnutí PS 7. 10. 2026); příspěvky jsou nenárok
   `category` `money`, `linked_indicators` `uhrada_zp_per_pojistenec`, `linked_strategies` `inst_vzp`, `inst_szp`,
   `verification_status` `needs_verification`, `verified_at` 2026-11-03). Text popisuje tentýž mechanismus jako
   `pojistovny-prerozdeleni.json`.
+
+## 26. Ochrana veřejného zdraví — `data/ochrana-zdravi.json` (generovaný)
+
+Generuje `ingest/build_ochrana_zdravi.js` z `ingest/cache/ochrana_zdravi_raw.json` (fetcher `ingest/fetchers/ochrana_zdravi.js`). Čte ho jen `ochrana-zdravi.html` (`src/ochrana-zdravi.js`). Po každém běhu se přepíše celý; ručně se needituje.
+
+| Klíč | Obsah |
+|---|---|
+| `respirace.ari`, `respirace.ili` | aktuální týden, poměr k obvyklému pásmu (p10/p50/p90 ze sezón 2001→, bez 2020/21), body aktuální a předchozí sezóny (`[i, na100k]`, i = týden sezóny od 36. týdne), vrcholy sezón, kraje |
+| `infekce` | ISIN: pro 14 diagnóz roční řada (počet, na 100 tis.), měsíční počty, kraje posledního roku, věk posledního roku |
+| `koupaci_vody` | sezóny 2006→ (výsledky 1–5, podíl nevhodná/zákaz, lokality se zákazem), kraje za 3 poslední sezóny, lokality s nejvíc zákazy |
+| `hluk` | SHM 2022, Ln ≥ 55 dB a Ldvn ≥ 55 dB po krajích, školská a zdravotnická zařízení |
+| `prace` | KAPR (osoby v rizikové práci, faktory, odvětví NACE), NRNP (kraje, kapitoly) |
+| `voda` | ČSÚ: % zásobovaných z vodovodu, % napojených na kanalizaci a na ČOV |
+| `matice` | kraj × ukazatel: hodnota, pořadí, počet ukazatelů v horší třetině (bez složeného indexu) |
+| `souvislosti` | Spearman přes kraje, permutační p, BH q; jen páry s aspoň jedním novým ukazatelem |
+| `chybi` | data, která stát má, ale nezveřejňuje, s navrženým krokem |
+
+Extrakty pro `data/indicators.json` jsou v `ingest/cache/ochrana_zdravi.json` (`indicators[id] = {value, year, trend, source, fetched_at}`); čte je `extractFromOchranaZdravi()` v transformu pro karty s `data_source.primary.type = "mzcr_ochrana_zdravi"`.

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-10
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-10
+    creation_phase: serie-verejne-zdravi
+    form: article
+    primary_sources_count: 5
+    visual_elements_count: 4
+    notes: "Dil 2/7 serie Verejne zdravi v datech. OVERENA CISLA A JEJICH ZDROJ: vsechna cisla o ARI a ILI jsou z data/ochrana-zdravi.json (respirace.ari, respirace.ili; zdroj geoportal MZd, vrstvy ARI_View a ILI_View, hlaseni KHS), stav dat 10. 12. 2026. 49. tyden 2026 (30. 11.-6. 12.): ARI 1 403, pasmo p10 1 122 / median 1 231 / p90 1 543, pomer 1,14, v pasmu; ILI 55, p10 20 / median 33 / p90 54, pomer 1,67, nad p90; stejny tyden loni (predchozi, i=13) ARI 1 242, ILI 33; ILI v tydnech 47-49 (i=11-13): 30, 43, 55; vek ARI 4 531 / 2 038 / 1 271 / 928 / 456, vek ILI 127 / 80 / 53 / 45 / 15. Vrcholy (pole vrcholy): ARI 1 150 (2013/14) az 3 039 (2004/05), 663 (2020/21), 1 583 (2025/26, tyden od 5. 1. 2026); ILI 40 (2013/14) az 834 (2004/05), 18 a 29 (2020/21, 2021/22), 97 (2025/26, tyden od 15. 12. 2025). Tydny vrcholu ARI: liche sezony 2001-2011 tydny 48-51, sude 2002-2010 tydny 5-9, 2012-2019 tydny 4-9 (vsech osm sezon); ILI: 14 z 22 sezon vrcholilo v tydnech 4-7. Kraje ARI (pomer_k_medianu): Pardubicky 1,34, Olomoucky 1,27, Karlovarsky 1,25, Plzensky 0,96. VLASTNI VYPOCTY REDAKCE z tydennich dat geoportalu (ingest/cache/ochrana_zdravi_raw.json, ve verejnem data/ochrana-zdravi.json nejsou): (a) hodnoty ILI ve 49. tydnu minulych sezon (2004/05 54, 2005/06 61, 2009/10 393, 2011/12 51, 2022/23 53; 2013/14 24, 2017/18 24) a jejich vrcholy; (b) kraje ILI: median tehoz tydne v sezonach 2004/05-2025/26 bez 2020/21 (soubor data/ochrana-zdravi.json pocita kraje s medianem, do ktereho vstupuji i nesbirane sezony 2001/02-2003/04 s nulami, pomery k medianu jsou proto v souboru vyssi; poradi tri nejvyssich kraju zustava stejne). SZU, tiskova zprava Cr stoji na prahu chripkove epidemie, 7. 12. 2026 (stazeno 10. 12. 2026): prah epidemie ARI zhruba 1 500-1 600 na 100 000, ARI +9,4 %, ILI +28 % (shoduje se s daty: 1 282 -> 1 403, 43 -> 55), nejvetsi narust ILI u deti 6-14 let (+48,2 %), podil pozitivnich detekci chripky 33,8 %, SARS-CoV-2 neobvykle vysoky. vakcinace_chripka_65: 24,6 % (sezona 2025/26, UZIS NR-28-02), OECD 51 / EU 41 (2024, neprumer; indikator verified 2026-10-30 v indicators.json, metodicka karta ma stale verification_status preliminary)."
+    limits: "SEBEOMEZENI, ktera nesmi zmizet pri revizi: (1) ILI je klinicky syndrom, ne laboratorne potvrzena chripka. (2) Hlaseni zavisi na tom, kolik lidi navstivi lekare. (3) Krajske hodnoty ILI jsou male a vyrazne kolisaji; karlovarsky pomer stoji na 89 pripadech. (4) Jeden tyden neni trend; text nepredpovida vysku vrcholu. (5) Mezinarodni srovnani vrcholu neni souměritelne (viz metodicke karty)."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chřipce podobných onemocnění je v 49. týdnu nad obvyklým pásmem, ale z 25 let sledování nevyčteme výšku letošního vrcholu · HSPA Monitor</title>
+<meta name="description" content="V 49. týdnu 2026 hlásila hygienická služba 55 případů chřipce podobných onemocnění na 100 000 obyvatel, tedy nad 90. percentilem hodnot, které k tomuto týdnu naměřily sezóny od roku 2004/05. Celková nemocnost akutními respiračními infekcemi (1 403) zůstává v obvyklém pásmu. Čtvrt století týdenních dat ukazuje, kdy sezóny vrcholí a jak moc se vrcholy liší. Časný nástup ale o výšce letošního vrcholu nic nevypovídá.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Chřipce podobných onemocnění je v 49. týdnu nad obvyklým pásmem, ale z 25 let sledování nevyčteme výšku letošního vrcholu">
+<meta property="og:description" content="ILI 55 na 100 000 (nad 90. percentilem), ARI 1 403 (v pásmu). Vrcholy sezón od roku 2001 a proč časný nástup neříká nic o výšce vrcholu.">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:section" content="Infekční nemoci">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Chřipce podobných onemocnění je v 49. týdnu nad obvyklým pásmem, ale z 25 let sledování nevyčteme výšku letošního vrcholu",
+  "description": "V 49. týdnu 2026 hlásila hygienická služba 55 případů chřipce podobných onemocnění na 100 000 obyvatel, tedy nad 90. percentilem hodnot, které k tomuto týdnu naměřily sezóny od roku 2004/05. Celková nemocnost akutními respiračními infekcemi (1 403) zůstává v obvyklém pásmu. Čtvrt století týdenních dat ukazuje, kdy sezóny vrcholí a jak moc se vrcholy liší. Časný nástup ale o výšce letošního vrcholu nic nevypovídá.",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "inLanguage": "cs",
+  "articleSection": "Infekční nemoci",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-respiracni-sezony-25-let.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Infekční nemoci</span>
+        <span class="article-tag article-tag-muted">ARI · ILI · chřipka · sezónní vrchol · očkování</span>
+      </div>
+      <h1 class="article-title">Chřipce podobných onemocnění je v 49. týdnu nad obvyklým pásmem, ale z 25 let sledování nevyčteme výšku letošního vrcholu</h1>
+      <p class="article-deck">
+        V 49. týdnu 2026 hlásila hygienická služba 55 případů chřipce podobných onemocnění na 100 000 obyvatel, tedy nad 90. percentilem hodnot, které k tomuto týdnu naměřily sezóny od roku 2004/05. Celková nemocnost akutními respiračními infekcemi (1 403) zůstává v obvyklém pásmu. Čtvrt století týdenních dat ukazuje, kdy sezóny vrcholí a jak moc se vrcholy liší. Časný nástup ale o výšce letošního vrcholu nic nevypovídá.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">15. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">7 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Chřipce podobných onemocnění (ILI) přibývá. V 49. týdnu roku 2026, od 30. listopadu do 6. prosince, jich hygienická služba hlásila 55 na 100 000 obyvatel, o jeden případ víc, než činí 90. percentil téhož týdne v minulých sezónách. Celková nemocnost akutními respiračními infekcemi (ARI) je 1 403 na 100 000 a zůstává v obvyklém pásmu. Údaje jsou k 10. prosinci 2026, týden 50 v nich zatím není.
+      </p>
+
+      <h3>Vývoj: vrcholy ARI se za 25 sezón liší víc než dvojnásobně</h3>
+      <p>
+        Hygienická služba hlásí nemocnost ARI i ILI týdně a ministerstvo zdravotnictví ji zveřejňuje na geoportálu od sezóny 2001/02. ILI zdroj eviduje až od sezóny 2004/05. V prvních třech sezónách se nesbíralo, zdroj tam ukazuje nuly a výpočty je vyřazují. Sezóna se počítá od 36. týdne roku, takže rok v textu je rok jejího začátku.
+      </p>
+      <p>
+        Vrchol ARI se pohybuje od 1 150 případů na 100 000 za týden v sezóně 2013/14 do 3 039 v sezóně 2004/05. Mimo tuto škálu je sezóna 2020/21 s vrcholem 663, kterou změnila protiepidemická opatření. Poslední dokončená sezóna, 2025/26, vrcholila na 1 583 v týdnu od 5. ledna 2026.
+      </p>
+
+      <figure class="av-trend">
+        <figcaption class="av-trend-h">Vrchol týdenní nemocnosti ARI v sezóně, ČR (na 100 000 obyvatel; rok = začátek sezóny)</figcaption>
+        <div class="av-trend-chart"
+             data-points='[{"year": 2001, "value": 1297}, {"year": 2002, "value": 2079}, {"year": 2003, "value": 1839}, {"year": 2004, "value": 3039}, {"year": 2005, "value": 1612}, {"year": 2006, "value": 2377}, {"year": 2007, "value": 1678}, {"year": 2008, "value": 1846}, {"year": 2009, "value": 1910}, {"year": 2010, "value": 1904}, {"year": 2011, "value": 1333}, {"year": 2012, "value": 1819}, {"year": 2013, "value": 1150}, {"year": 2014, "value": 2020}, {"year": 2015, "value": 1470}, {"year": 2016, "value": 1887}, {"year": 2017, "value": 1983}, {"year": 2018, "value": 1757}, {"year": 2019, "value": 1896}, {"year": 2020, "value": 663}, {"year": 2021, "value": 1576}, {"year": 2022, "value": 2403}, {"year": 2023, "value": 1943}, {"year": 2024, "value": 2251}, {"year": 2025, "value": 1583}]'
+             data-min="0" data-max="3200"
+             data-break-year="2020" data-break-label="covid"></div>
+        <p class="av-trend-note">Zdroj: MZd ČR, geoportál (vrstva ARI_View, hlášení KHS), indikátor <a href="indicator.html?id=ari_sezonni_vrchol">vrchol nemocnosti ARI v sezóně</a>, stav k 10. 12. 2026.</p>
+      </figure>
+
+      <p>
+        Víc než výška zaujme načasování. Do sezóny 2011/12 se ARI střídala podle roku. Sezóny začínající v lichém roce vrcholily koncem listopadu nebo v prosinci (týdny 48 až 51), sezóny v sudém roce v lednu a v únoru (týdny 5 až 9). Od sezóny 2012/13 do 2019/20 vrcholilo všech osm sezón mezi 4. a 9. týdnem. Z dat nevyplývá, proč se vzorec změnil.
+      </p>
+      <p>
+        Po covidu se řada rozpadla. Sezóna 2022/23 vrcholila v týdnu od 19. prosince, sezóny 2023/24 a 2024/25 koncem ledna a sezóna 2025/26 už 5. ledna. ILI se drží víc zimního vzoru: čtrnáct z 22 sezón s údaji vrcholilo mezi 4. a 7. týdnem. Ostatní vybočují.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avRespSezonyH">
+        <figcaption class="av-figure-h" id="avRespSezonyH">Vrcholy ARI a ILI v posledních šesti sezónách (na 100 000 obyvatel za týden; datum = pondělí týdne vrcholu)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Sezóna</th>
+                <th scope="col" class="av-num">Vrchol ARI</th>
+                <th scope="col">Týden vrcholu ARI</th>
+                <th scope="col" class="av-num">Vrchol ILI</th>
+                <th scope="col">Týden vrcholu ILI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2020/21</th><td class="av-num">663</td><td>14. 9. 2020 (týden 38)</td><td class="av-num">18</td><td>19. 10. 2020 (týden 43)</td></tr>
+              <tr><th scope="row">2021/22</th><td class="av-num">1 576</td><td>18. 10. 2021 (týden 42)</td><td class="av-num">29</td><td>18. 4. 2022 (týden 16)</td></tr>
+              <tr><th scope="row">2022/23</th><td class="av-num">2 403</td><td>19. 12. 2022 (týden 51)</td><td class="av-num">231</td><td>26. 12. 2022 (týden 52)</td></tr>
+              <tr><th scope="row">2023/24</th><td class="av-num">1 943</td><td>29. 1. 2024 (týden 5)</td><td class="av-num">276</td><td>5. 2. 2024 (týden 6)</td></tr>
+              <tr><th scope="row">2024/25</th><td class="av-num">2 251</td><td>27. 1. 2025 (týden 5)</td><td class="av-num">257</td><td>27. 1. 2025 (týden 5)</td></tr>
+              <tr class="av-row-highlight"><th scope="row">2025/26</th><td class="av-num">1 583</td><td>5. 1. 2026 (týden 2)</td><td class="av-num">97</td><td>15. 12. 2025 (týden 51)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZd ČR, geoportál (vrstvy ARI_View a ILI_View, hlášení KHS), stav k 10. 12. 2026. Sezóny 2020/21 a 2021/22 ovlivnila protiepidemická opatření.</p>
+      </figure>
+
+      <p>
+        V sezóně 2022/23 vrcholilo ILI v týdnu od 26. prosince na 231 případech, v sezóně 2025/26 už v týdnu od 15. prosince 2025, ale jen na 97. To je nejnižší vrchol od sezóny 2021/22, kdy dosáhl 29. Mimo covidové sezóny se vrchol ILI pohybuje od 40 (2013/14) do 834 (2004/05). Nízký vrchol může znamenat mírnou sezónu, ale i sezónu rozprostřenou bez výrazné špičky, jak upozorňuje metodická karta indikátoru.
+      </p>
+
+      <h3>Stav: ILI těsně nad pásmem, ARI v pásmu</h3>
+      <p>
+        Pásmo obvyklé sezóny tvoří 10. až 90. percentil hodnot téhož týdne ze všech dokončených sezón kromě 2020/21. U ILI jde o sezóny od 2004/05. V 49. týdnu je ARI 1 403 proti mediánu 1 231, tedy 1,14násobek, a leží uvnitř pásma. ILI je 55 proti mediánu 33, tedy 1,67násobek, a o jediný případ přesahuje 90. percentil.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avRespPasmoH">
+        <figcaption class="av-figure-h" id="avRespPasmoH">49. týden 2026 (30. 11.–6. 12.) proti obvyklému pásmu téhož týdne (na 100 000 obyvatel)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Ukazatel</th>
+                <th scope="col" class="av-num">2026</th>
+                <th scope="col" class="av-num">Loni, týden 49</th>
+                <th scope="col" class="av-num">10. percentil</th>
+                <th scope="col" class="av-num">Medián</th>
+                <th scope="col" class="av-num">90. percentil</th>
+                <th scope="col" class="av-num">Poměr k mediánu</th>
+                <th scope="col">Poloha</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">ARI</th><td class="av-num">1 403</td><td class="av-num">1 242</td><td class="av-num">1 122</td><td class="av-num">1 231</td><td class="av-num">1 543</td><td class="av-num">1,14×</td><td>v pásmu</td></tr>
+              <tr class="av-row-highlight"><th scope="row">ILI</th><td class="av-num">55</td><td class="av-num">33</td><td class="av-num">20</td><td class="av-num">33</td><td class="av-num">54</td><td class="av-num">1,67×</td><td>nad 90. percentilem</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZd ČR, geoportál (ARI_View, ILI_View), stav k 10. 12. 2026; pásmo = sezóny od 2001/02 (ILI od 2004/05) bez 2020/21. Loni = sezóna 2025/26.</p>
+      </figure>
+
+      <p>
+        ILI roste: ve 47. týdnu to bylo 30 případů, ve 48. týdnu 43 a v 49. týdnu 55. Stejný týden loni měl 33. Státní zdravotní ústav v tiskové zprávě ze 7. prosince uvádí nárůst ARI o 9,4 % a ILI téměř o 28 % proti předchozímu týdnu, což odpovídá datům. Titulek zprávy zní „ČR stojí na prahu chřipkové epidemie“. Práh epidemie ARI vidí epidemiolog Jan Kynčl „zhruba na počtech 1500–1600 nemocných na 100 000 obyvatel“, aktuální hodnota je tedy o 100 až 200 případů pod ním. Podíl pozitivních detekcí viru chřipky v primární i sekundární péči je podle SZÚ téměř 34 % (33,8 %) a za neobvyklý SZÚ považuje i přetrvávající vysoký počet detekcí SARS-CoV-2.
+      </p>
+      <p>
+        Nemocnost je nejvyšší u nejmladších. U ARI je to 4 531 případů na 100 000 ve věku 0 až 5 let, 2 038 ve věku 6 až 14, 1 271 ve věku 15 až 24, 928 ve věku 25 až 59 a 456 ve věku od 60 let. U ILI jde o 127, 80, 53, 45 a 15. Podle SZÚ roste ILI nejvíc u dětí od 6 do 14 let (o 48,2 %), což podle SZÚ bývá typické právě před začátkem chřipkové epidemie.
+      </p>
+      <p>
+        Mezi kraji je u ILI pořadí podle poměru k mediánu téhož týdne v sezónách 2004/05 až 2025/26 (bez 2020/21; vlastní přepočet redakce) vedené Jihomoravským krajem, následují Karlovarský, Praha a Jihočeský kraj. Plzeňský kraj je jako jediný pod mediánem. U ARI jsou nejvýš nad mediánem Pardubický (1,34násobek), Olomoucký (1,27násobek) a Karlovarský kraj (1,25násobek), pod mediánem je opět jen Plzeňský (0,96násobek).
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avRespKrajeH">
+        <figcaption class="av-figure-h" id="avRespKrajeH">Nemocnost ILI v 49. týdnu 2026 jako násobek mediánu téhož týdne v minulých sezónách, po krajích</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="6">
+          <li class="av-bar-row av-bar-row-highlight" data-value="5.80" data-label="Jihomoravský" data-display="5,8×"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="4.24" data-label="Karlovarský" data-display="4,2×"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="4.07" data-label="Praha" data-display="4,1×"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="3.99" data-label="Jihočeský" data-display="4,0×"></li>
+          <li class="av-bar-row" data-value="2.67" data-label="Liberecký" data-display="2,7×"></li>
+          <li class="av-bar-row" data-value="2.48" data-label="Středočeský" data-display="2,5×"></li>
+          <li class="av-bar-row" data-value="1.68" data-label="Vysočina" data-display="1,7×"></li>
+          <li class="av-bar-row" data-value="1.67" data-label="Pardubický" data-display="1,7×"></li>
+          <li class="av-bar-row" data-value="1.59" data-label="Zlínský" data-display="1,6×"></li>
+          <li class="av-bar-row" data-value="1.51" data-label="Ústecký" data-display="1,5×"></li>
+          <li class="av-bar-row" data-value="1.16" data-label="Královéhradecký" data-display="1,2×"></li>
+          <li class="av-bar-row" data-value="1.13" data-label="Olomoucký" data-display="1,1×"></li>
+          <li class="av-bar-row" data-value="1.09" data-label="Moravskoslezský" data-display="1,1×"></li>
+          <li class="av-bar-row" data-value="0.92" data-label="Plzeňský" data-display="0,9×"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZd ČR, geoportál (ILI_View), stav k 10. 12. 2026. Medián téhož týdne v sezónách 2004/05–2025/26 bez 2020/21, vlastní přepočet redakce. Krajská data ILI mají na geoportálu jiný základ přepočtu než celostátní řada (průměr krajů vychází zhruba sedmkrát výš než ČR), proto ukazujeme jen poměr kraje k jeho vlastní obvyklé hodnotě, ne absolutní čísla. Kraje se nesčítají do žádného souhrnného ukazatele.</p>
+      </figure>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Co data unesou a co ne</strong>
+        ILI je klinický syndrom, ne laboratorně potvrzená chřipka. Krajské hodnoty ILI jsou malé a týden od týdne kolísají, Karlovarský kraj má 89 případů proti mediánu 21. Poměr k mediánu je snímek jednoho týdne, ne trvalá vlastnost kraje, a o příčinách rozdílů data nic neříkají. Hlášení navíc závisí na tom, kolik lidí s příznaky navštíví lékaře, a ta ochota se v čase mění.
+      </div>
+
+      <h3>Výhled: časný nástup neříká nic o výšce vrcholu</h3>
+      <p>
+        Na otázku, jak vysoký bude letošní vrchol, řada neodpovídá. Před letošní sezónou měly 51 a víc případů v 49. týdnu čtyři další sezóny: 2004/05 (54), 2005/06 (61), 2011/12 (51) a 2022/23 (53). Jejich vrcholy byly 834, 123, 109 a 231, tedy od 109 do 834. Pátá sezóna, 2009/10, měla v 49. týdnu 393 případů a ten týden byl zároveň jejím vrcholem. Čísla jsou vlastní výpočet redakce z týdenních dat geoportálu.
+      </p>
+      <p>
+        Opačný směr dopadá stejně. V sezónách 2013/14 a 2017/18 bylo v 49. týdnu shodně 24 případů, vrchol ale byl 40 v jedné a 358 ve druhé. Medián ILI v tomto týdnu je 33, vrcholy sezón se pohybují mezi 40 a 834. Z jednoho týdne se dá říct, že sezóna začala dřív nebo později, ne jak vysoko vyleze. Hodnota 55 je vyšší, než bývá v devíti z deseti sezón, a znamená tedy jen to, že nárůst přišel dřív než obvykle.
+      </p>
+      <p>
+        Na co se v dalších týdnech dívat? Na ARI vůči prahu epidemie, který SZÚ odhaduje na 1 500 až 1 600. Na to, zda nárůst ILI pokračuje i ve věkových skupinách nad 15 let, nebo zůstává u dětí. A na poměr chřipky a covidu: SZÚ čeká kromě chřipky i vyšší výskyt covidu-19 v předvánočním období. SZÚ také uvádí, že vzestup nemocnosti ARI včetně chřipky lze čekat i v následujících týdnech. Kolem svátků je třeba číst údaje opatrněji, protože hlášení vychází z návštěv u lékaře a jejich počet může kolísat i z jiných důvodů než kvůli nemocem.
+      </p>
+      <p>
+        Roli očkování z těchto dat změřit nejde. Metodická karta indikátoru výslovně uvádí, že z řady nelze oddělit vliv očkování od vlivu kmenů viru a imunity po předchozích sezónách. Proočkovanost lidí od 65 let proti chřipce byla v sezóně 2025/26 podle ÚZIS 24,6 %. Nevážený průměr zemí OECD za rok 2024 je podle výpočtu redakce 51 %, průměr EU 41 %. Vakcína začne podle SZÚ chránit zhruba 14 dní po podání. Více o vakcínách pro letošní sezónu je v článku <a href="clanek-chripka-sezona-2026-vakciny-proockovanost.html">Vakcín proti chřipce je o 15 % víc než loni</a>, souhrn dat o infekcích a dalších environmentálních rizicích je na stránce <a href="ochrana-zdravi.html">Ochrana veřejného zdraví</a>.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=ari_sezonni_vrchol"><strong>Vrchol nemocnosti akutními respiračními infekcemi v sezóně</strong></a> — 1 583 na 100 000 za týden (sezóna 2025/26, MZd)</li>
+        <li><a href="indicator.html?id=chripka_ili_sezonni_vrchol"><strong>Vrchol nemocnosti chřipce podobnými onemocněními v sezóně</strong></a> — 97 na 100 000 za týden (sezóna 2025/26, MZd)</li>
+        <li><a href="indicator.html?id=vakcinace_chripka_65"><strong>Proočkovanost proti chřipce (65+)</strong></a> — 24,6 % (sezóna 2025/26, ÚZIS), OECD 51 %, EU 41 % (2024)</li>
+      </ul>
+      <p>Související: <a href="ochrana-zdravi.html">Ochrana veřejného zdraví: aktuální data</a> · <a href="clanek-chripka-sezona-2026-vakciny-proockovanost.html">Vakcín proti chřipce je o 15 % víc než loni</a></p>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroje dat</h5>
+        <ul class="article-sources-list">
+          <li><strong>Ministerstvo zdravotnictví ČR — geoportál, nemocnost ARI a ILI</strong> (hlášení krajských hygienických stanic, týdenní řada po krajích a věkových skupinách od sezóny 2001/02) — vrcholy sezón, týdenní hodnoty, pásmo obvyklé sezóny, kraje, věkové skupiny. Stav k 10. 12. 2026. <a href="https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/ARI_View/MapServer" target="_blank" rel="noopener">ARI_View ↗</a> · <a href="https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/ILI_View/MapServer" target="_blank" rel="noopener">ILI_View ↗</a></li>
+          <li><strong>Státní zdravotní ústav — ČR stojí na prahu chřipkové epidemie</strong> (tisková zpráva, 7. 12. 2026) — práh epidemie ARI, týdenní změny, podíl pozitivních detekcí chřipky, očekávaný vývoj. Staženo 10. 12. 2026. <a href="https://szu.gov.cz/aktuality/cr-stoji-na-prahu-chripkove-epidemie-2/" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+          <li><strong>ÚZIS · NZIP — Přehled proočkovanosti na chřipku v rámci krajů a okresů ČR</strong> (datový souhrn NR-28-02) — proočkovanost 65+ v sezóně 2025/26. <a href="https://www.nzip.cz/data/1702-proockovanost-chripka-kraje-okresy-datovy-souhrn" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+          <li><strong>OECD Health Statistics — Immunisation (DF_IMMUN)</strong> — nevážený průměr národních hodnot za rok 2024 (OECD 51 %, EU 41 %), počítala redakce. <a href="https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&amp;df[id]=DSD_HEALTH_PROC%40DF_IMMUN&amp;df[ag]=OECD.ELS.HD" target="_blank" rel="noopener">data-explorer.oecd.org ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Hodnoty ILI ve 49. týdnu minulých sezón a poměry krajů k mediánu spočítala redakce HSPA Monitoru z týdenních dat geoportálu MZd. Pásmo obvyklé sezóny vynechává sezónu 2020/21, ILI sezóny 2001/02 až 2003/04 jsou vyřazeny jako nesbírané. Mezinárodní srovnání vrcholů ARI a ILI neuvádíme, protože země používají různé definice a různé sentinelové systémy. Indikátory vrcholů ARI a ILI jsou zatím předběžné. Kdo chce týdenní zprávy v průběhu sezóny, najde je na <a href="https://szu.gov.cz/" target="_blank" rel="noopener">webu SZÚ ↗</a>.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>

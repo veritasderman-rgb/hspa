@@ -1,0 +1,45 @@
+{
+  "id": "koupaci_vody_zakazy",
+  "name": "Koupací vody se zákazem koupání v sezóně",
+  "area": "Výsledky",
+  "domain": "Zdravotní rizika",
+  "subdomain": "Rizika životního prostředí",
+  "definition": "Počet lokalit koupacích vod, u kterých krajská hygienická stanice v dané koupací sezóně alespoň jednou vydala výsledek hodnocení 5 (zákaz koupání) podle vyhlášky č. 238/2011 Sb. Lokalita se počítá jednou za sezónu bez ohledu na to, kolikrát byl zákaz vydán.",
+  "unit": "lokalit",
+  "direction": "lower_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "arcgis_rest",
+      "endpoint": "https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/KoupaciVody_View/MapServer",
+      "dataset": "Geoportál MZd, vrstva KoupaciVody_View (https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/KoupaciVody_View/MapServer): vrstva 0 obsahuje 311 lokalit, tabulka 1 historii hodnocení jakosti vody od roku 2004. Jakost hodnotí krajské hygienické stanice podle vyhlášky č. 238/2011 Sb.",
+      "note": "Hodnota za sezónu je počet různých lokalit, které mají v dané sezóně alespoň jedno hodnocení s výsledkem 5 (zákaz koupání)."
+    },
+    "name": "MZd ČR, Koupací vody (geoportál MZd, hodnocení krajských hygienických stanic)",
+    "url": "https://www.koupaci-vody.cz/",
+    "year": 2026
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Mezinárodní srovnání počtu lokalit se zákazem není souměřitelné: závisí na počtu sledovaných lokalit, na tom, jak hygienické služby zákazy vydávají, a na typech vod, které stát hodnotí. Do karty se žádné srovnávací číslo nepřebírá a hodnota se hodnotí proti vlastní časové řadě.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "Ministerstvo zdravotnictví ČR (provozovatel veřejné aplikace Koupací vody)",
+    "Krajské hygienické stanice (vydávání zákazů koupání)",
+    "Provozovatelé koupališť a obce (opatření v lokalitě)"
+  ],
+  "method_notes": "Hodnocení má pět stupňů: 1 vhodná, 2 zhoršené smyslové vlastnosti, 3 zhoršená jakost, 4 nevhodná ke koupání, 5 zákaz koupání. Rok je rok data hodnocení, tedy koupací sezóna. Řada se počítá jen ze sezón s alespoň 200 hodnoceními, to je od roku 2006. Hodnocení bez vazby na lokalitu (zhruba 8 tisíc ze 42 tisíc v tabulce) do krajských výpočtů nevstupuje; ke krajskému srovnání se berou tři poslední sezóny dohromady, protože v jednom kraji bývá jen několik desítek lokalit. Hodnota za sezónu 2026: 12 lokalit se zákazem koupání. Tento počet souhlasí s tiskovou zprávou MZd „Kvalita koupacích vod v sezóně 2026: Hygienici vydali 12 zákazů koupání“ (https://mzd.gov.cz/kvalita-koupacich-vod-v-sezone-2026-hygienici-vydali-12-zakazu-koupani/), což slouží jako ověření výpočtu. Řada 2006–2026 (lokalit se zákazem): 2006: 12; 2007: 18; 2008: 10; 2009: 7; 2010: 9; 2011: 11; 2012: 18; 2013: 7; 2014: 6; 2015: 9; 2016: 11; 2017: 14; 2018: 27; 2019: 10; 2020: 7; 2021: 8; 2022: 15; 2023: 19; 2024: 21; 2025: 17; 2026: 12. Maximum řady je rok 2018 (27 lokalit), nejnižší hodnota rok 2014 (6 lokalit).",
+  "limitations": "Počet lokalit je absolutní číslo a závisí na tom, kolik lokalit se v dané sezóně sleduje; vrstva obsahuje aktuálně 311 lokalit a historický počet sledovaných míst se v čase mění, proto se hodnota nepřepočítává na podíl. Zákaz je reakcí hygienické stanice na konkrétní nález (nejčastěji sinice nebo bakteriální znečištění), takže počet zákazů ovlivňuje i rychlost a ochota stanice zákaz vydat. Z dat nelze určit příčinu zákazu. Hodnocení bez vazby na lokalitu se nepoužívá. Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Zákazy koupání vznikají hlavně při přemnožení sinic a při bakteriálním znečištění, které závisejí na teplotě, srážkách, živinách v nádrži a přítoku znečištění z povodí. Dlouhodobě se na výsledku podílí čištění odpadních vod, zemědělské hospodaření v okolí nádrží a stav rybníků a přehrad, krátkodobě počasí. Dalším faktorem je, jak často a kdy se vzorky odebírají, a jak rychle se zákaz oznámí veřejnosti. Opakovaně problémové lokality ukazují na strukturální příčinu, a ne jen na horké léto, a proto je užitečné sledovat jejich seznam samostatně (je na stránce ochrany zdraví).",
+  "importance": "Zákaz koupání je nejviditelnější zásah hygienické služby, který občan v létě vnímá. Počet lokalit se zákazem ukazuje, jak často se jakost vody dostane do stavu, kdy hrozí zdravotní riziko, a jestli se situace v čase zlepšuje, nebo zhoršuje. Řada ukazuje, že 2018 bylo mimořádné (27 lokalit) a že v letech 2022 až 2025 se počet lokalit se zákazem pohyboval od 15 do 21, tedy výše než v letech 2019 až 2021 (7 až 10). Příčinu data neukazují, stojí ale za sledování v kontextu klimatické změny a čištění odpadních vod v povodí.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}

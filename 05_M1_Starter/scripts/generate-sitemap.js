@@ -87,6 +87,7 @@ export const STATIC_PAGES = [
   { loc: '/hspa-prehled.html', priority: '0.9', changefreq: 'weekly' },
   { loc: '/tematicke-linie.html', priority: '0.8', changefreq: 'weekly' },
   { loc: '/kraje.html', priority: '0.8', changefreq: 'weekly' },
+  { loc: '/ochrana-zdravi.html', priority: '0.8', changefreq: 'weekly' },
   { loc: '/pracovni-skupiny.html', priority: '0.7', changefreq: 'weekly' },
   { loc: '/pracovni-osoby.html', priority: '0.6', changefreq: 'weekly' },
   { loc: '/pracovni-ukoly.html', priority: '0.6', changefreq: 'weekly' },

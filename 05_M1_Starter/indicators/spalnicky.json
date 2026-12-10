@@ -4,17 +4,20 @@
   "area": "Výsledky",
   "domain": "Přenosné nemoci",
   "subdomain": "Infekční nemoci",
-  "definition": "Počet hlášených případů spalniček na 100 000 obyvatel za rok (ECDC surveillance).",
+  "definition": "Počet hlášených případů spalniček (B05 dle MKN-10) na 100 000 obyvatel za kalendářní rok podle Informačního systému infekčních nemocí (ISIN).",
   "unit": "na 100 000 obyvatel",
   "direction": "lower_is_better",
   "data_source": {
     "primary": {
-      "type": "ecdc_atlas",
-      "note": "ECDC Surveillance Atlas, measure MEASLES.ALLCASES.RATE (populace „All cases\", dataset 421, healthtopic 37). ČR ověřeno přes REST API 2026-06-01: 2023 = 0.9/100k (N=86)."
+      "type": "mzcr_ochrana_zdravi",
+      "format": "csv",
+      "endpoint": "https://datanzis.uzis.gov.cz/data/NR-27-ISIN/NR-27-01/Otevrena-data-NR-27-01-infekcni-nemoci.csv",
+      "dataset": "ÚZIS ČR, Informační systém infekčních nemocí (ISIN), otevřená data NR-27-01 „Infekční nemoci v ČR“ (licence CC BY 4.0), diagnóza B05 (spalničky); agregované počty po měsících, krajích bydliště, třímístných diagnózách MKN-10, věku a pohlaví od roku 2018. Zdroj: https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data",
+      "note": "Hodnota je počet případů diagnózy B05 v otevřených datech ISIN za kalendářní rok, přepočtený na 100 000 obyvatel (střední stav obyvatel ČSÚ), zaokrouhlený na dvě desetinná místa."
     },
     "fallback": {
-      "type": "szu",
-      "note": "SZÚ — národní surveillance přenosných nemocí (EpiDat / hlášení ECDC)."
+      "type": "ecdc_atlas",
+      "note": "ECDC Surveillance Atlas, measure MEASLES.ALLCASES.RATE (populace „All cases\", dataset 421, healthtopic 37). ČR ověřeno přes REST API 2026-06-01: 2023 = 0.9/100k (N=86)."
     }
   },
   "benchmark_source": {
@@ -32,10 +35,10 @@
     "SZÚ",
     "ECDC"
   ],
-  "method_notes": "Spalničky jsou citlivým ukazatelem proočkovanosti (MMR). Výskyt nad eliminační práh signalizuje mezery v očkovacím pokrytí. WHO cílí na eliminaci spalniček v evropském regionu.",
+  "method_notes": "Spalničky jsou citlivým ukazatelem proočkovanosti (MMR). Výskyt nad eliminační práh signalizuje mezery v očkovacím pokrytí. WHO cílí na eliminaci spalniček v evropském regionu. Karta nově vychází z národního registru ISIN (otevřená data ÚZIS NR-27-01), původní hodnoty z ECDC Surveillance Atlas jsou ponechány jako záložní zdroj. Dřívější hodnoty karty (ECDC) se od národního registru liší řádově: za rok 2023 uváděl ECDC 0,9 na 100 000 obyvatel, zatímco v ISIN je 1 případ, tedy 0,01 na 100 000. Řada ISIN: 2018: 1,95 (207 případů); 2019: 5,53 (590); 2020: 0,04 (4); 2021: 0; 2022: 0; 2023: 0,01 (1); 2024: 0,32 (35); 2025: 0,37 (40).",
   "limitations": "Surveillance data podléhají rozdílům v hlášení mezi zeměmi; změny definice případu mohou ovlivnit trend.",
   "framework": "monitoring",
   "dimension": "zdravi",
-  "verification_status": "verified",
-  "verified_at": "2026-06-01"
+  "verification_status": "preliminary",
+  "_review_note": "Zdroj karty se změnil z ECDC Surveillance Atlas na národní ISIN (otevřená data ÚZIS NR-27-01) a definice se zpřesnila na kód B05. Hodnoty obou zdrojů se řádově liší (2023: ECDC 0,9 vs. ISIN 0,01 na 100 000), proto je karta vrácena do stavu preliminary. Editor by měl před návratem na verified ověřit rozdíl u ECDC (např. do hlášení mohly být zahrnuty jiné případy nebo jiné období) a potvrdit, že ISIN B05 odpovídá definici případu."
 }

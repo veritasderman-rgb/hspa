@@ -1,0 +1,46 @@
+{
+  "id": "cov_podil_obyvatel",
+  "name": "Obyvatelé napojení na kanalizaci s čistírnou odpadních vod",
+  "area": "Struktury",
+  "domain": "Sociální determinanty zdraví",
+  "subdomain": "Pitná voda a sanitace",
+  "definition": "Podíl obyvatel ČR napojených na veřejnou kanalizaci zakončenou čistírnou odpadních vod (ČOV). Je to strukturální ukazatel sanitace a ochrany vod před fekálním znečištěním, tedy i ochrany před nákazami z vody.",
+  "unit": "% obyvatel",
+  "direction": "higher_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "csv",
+      "endpoint": "https://data.csu.gov.cz/opendata/sady/ZPR14/distribuce/csv",
+      "dataset": "ČSÚ, Vodovody, kanalizace a vodní toky 2025 (https://csu.gov.cz/produkty/vodovody-kanalizace-a-vodni-toky-2025), otevřená data ZPR10 (https://data.csu.gov.cz/opendata/sady/ZPR10/distribuce/csv) a ZPR14.",
+      "note": "Hodnota je počet obyvatel napojených na kanalizaci s ČOV (ČSÚ, otevřená data ZPR14) vydělený středním stavem obyvatel (ZPR10), za celou ČR."
+    },
+    "name": "ČSÚ, Vodovody, kanalizace a vodní toky (otevřená data ZPR14)",
+    "url": "https://csu.gov.cz/produkty/vodovody-kanalizace-a-vodni-toky-2025",
+    "year": 2025
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Mezinárodní srovnání podílu obyvatel napojených na kanalizaci s čistírnou se do karty nepřebírá, protože nebylo ze zdroje ověřeno souměřitelné vymezení (úroveň čištění a typ čistírny se mezi zeměmi liší). Hodnota se hodnotí proti vlastní časové řadě.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "Český statistický úřad (statistika vodovodů a kanalizací)",
+    "Ministerstvo zemědělství ČR (správa vodovodů a kanalizací)",
+    "Ministerstvo zdravotnictví ČR (ochrana zdraví, kvalita pitné vody)",
+    "Krajské hygienické stanice (dozor nad kvalitou pitné vody)"
+  ],
+  "method_notes": "Zdrojem jsou otevřené datové sady ČSÚ ZPR14 (počet obyvatel napojených na kanalizaci s ČOV) a ZPR10 (střední stav obyvatel). V otevřené datové sadě jsou jen roky 2024 a 2025. Hodnota za rok 2025: 87,2 % (2024: 86,6 %). Podíl obyvatel napojených na kanalizaci bez ohledu na ČOV je vyšší (90,8 % v roce 2025, 90,3 % v roce 2024), rozdíl tvoří kanalizace bez čistírny. Krajské hodnoty jsou v datovém souboru stránky ochrany zdraví.",
+  "limitations": "Řada obsahuje jen dva roky (2024 a 2025), takže vývoj nelze hodnotit. Indikátor měří napojení, ne účinnost čištění ani stav technologie čistírny. Část obyvatel mimo kanalizaci využívá žumpy a domovní čistírny, jejichž stav se v údaji neodráží. Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Podíl napojených určuje investiční politika obcí a státu do kanalizací a čistíren, včetně evropských dotací a požadavků směrnice o čištění městských odpadních vod, dále struktura osídlení, protože v malých a rozptýlených obcích je kanalizace nákladnější, a stav stávajících čistíren. Důležité je také, zda čistírna splňuje požadované parametry čištění. Rozdíl mezi podílem napojených na kanalizaci a podílem napojených na kanalizaci s čistírnou ukazuje, kde se odpadní voda dosud vypouští nečištěná.",
+  "importance": "Sanitace chrání zdraví tím, že odvádí a čistí odpadní vody a brání fekálnímu znečištění vodních zdrojů a koupacích vod. Je to dlouhodobě investičně náročná oblast, kde se výsledky projevují s velkým zpožděním. Indikátor je strukturální zástupný ukazatel (proxy) pro ochranu před nákazami z vody a pro jakost koupacích vod a doplňuje ukazatele nákaz z vody a potravin.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}

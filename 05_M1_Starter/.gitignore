@@ -4,6 +4,9 @@ ingest/cache/*
 # neběží v denním cronu (timeout), takže cache musí být v repu, jinak transform
 # degraduje indikátory zpět na seed (Codex #570). Obnova: npm run ingest:nzip.
 !ingest/cache/nzip_*.json
+# Ochrana veřejného zdraví: spočtené extrakty indikátorů (~16 kB), ne surová data.
+# Obnova: npm run data:ochrana-zdravi.
+!ingest/cache/ochrana_zdravi.json
 .env
 .env.local
 .DS_Store

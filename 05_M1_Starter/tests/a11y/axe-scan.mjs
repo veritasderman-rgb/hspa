@@ -34,6 +34,7 @@ const PAGES = [
   'hspa-prehled.html',
   'tematicke-linie.html',
   'kraje.html',
+  'ochrana-zdravi.html',
   'pojistenci.html',
   'prevence.html',
   'pohotovosti.html',

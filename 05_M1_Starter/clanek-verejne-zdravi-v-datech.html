@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-10
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-10
+    creation_phase: serie-verejne-zdravi
+    form: article
+    primary_sources_count: 8
+    visual_elements_count: 3
+    notes: "Dil 1/7 serie Verejne zdravi v datech. Vsechna cisla z data/ochrana-zdravi.json (generated_at 2026-12-10) a data/indicators.json: hepatitida_a_incidence 29,9 (2025; 5,8 v 2024; 0,6 v 2023; 3 253 pripadu B15 v 2025), salmoneloza_incidence 52,6 (2025; 106,8 v 2018), strevni_infekce_bakterialni_incidence 180,5 (2025; 300,5 v 2018), klistova_encefalitida 6,5 (2025; 6,3; 4,7 v 2023), lymeska_borelioza_incidence 104,5 (11 384 pripadu A69 v 2025; 4 029 v 2024; 37,0), spalnicky 0,37 (40 pripadu 2025; 0,32 v 2024), pertuse_incidence 33,9 (A37.0, 2025; 343,3 v 2024) vs ISIN A37 celkem 36,88 a 348,3, ari_sezonni_vrchol 1583 (2025/26; 2251 v 2024/25), chripka_ili_sezonni_vrchol 97 (2025/26; 257 v 2024/25), koupaci_vody_nevhodna_podil 6,6 % (2026; 5,2 % 2025; 8,8 % 2024), koupaci_vody_zakazy 12 (2026; 21 v 2024), hluk_noc_55db_podil 7,16 % (770 771 osob; Praha 20,41 %; 14,34 % pri 50 dB; 1 616 skol + 111 zdravotnickych zarizeni = 1 727), rizikova_prace_osoby 549 971 (2025; 557 275; 562 295 v 2023), nemoci_z_povolani_neinfekcni 14,4 (2025; 10,1 v 2024), vodovod_podil_obyvatel 95,6 % (95,1 % 2024), cov_podil_obyvatel 87,2 % (86,6 %). Aktualni sezona 2026/27 tyden 49 (30. 11. az 6. 12. 2026): ILI 55 na 100 tis. (median 33, p90 54), ARI 1 403 (median 1 231, p90 1 543,4). Matice: pole matice.kraje[*].horsi_tretina (36 celkem = 9 ukazatelu x 4 horsi pozice z 14; horsi tretina = poradi 11 az 14 podle build_ochrana_zdravi.js buildMatice). Souvislosti: 187 testovanych dvojic, 40 v poli pary, z toho 13 s p pod 0,05, nejnizsi q 0,2337 (hepatitida A x MMR, rho -0,79, p 0,0017; hluk x lekari, rho 0,75). Pole chybi: 5 polozek. Pravni opora: zakon 258/2000 Sb. par. 78 odst. 1 a 2 a par. 86 odst. 2 (cteno pres Paragrafiq k 2026-12-10). Pocty KHS a konkretni pocet pracovniku hygienicke sluzby zamerne neuvedeny, nebyly overeny."
+    limits: "SEBEOMEZENI: (1) Krajska srovnani jsou podle kraje bydliste, koupaci vody podle tri sezon dohromady, hluk jen podle strategickych hlukovych map 2022 (hlavni komunikace a 7 aglomeraci). (2) Skok boreliozy 2025 (4 029 na 11 384) ma nejasnou priciny. (3) ILI se v sezonach 2001/02 az 2003/04 nesbiralo. (4) Dily 2 az 7 serie jsou v dobe psani drafty, odkazy na ne jsou plánované. (5) Rozpor v datech: v ochrana-zdravi.json ma rada prace.nrnp.neinfekcni_cz za 2025 hodnotu 70,1, zatimco indikator nemoci_z_povolani_neinfekcni 14,4; clanek pouziva jen indikator."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hepatitida A za rok vyskočila z 5,8 na 29,9 případu na 100 tisíc, salmonelóz ubývá. Patnáct ukazatelů ochrany veřejného zdraví v jedné tabulce · HSPA Monitor</title>
+<meta name="description" content="Hygienická služba měří, kolik lidí onemocní, čím se nadýchají, napijí a co snášejí v práci. Patnáct živých ukazatelů ukazuje, že hepatitidy A je víc než pětinásobek loňského počtu, salmonelóz o polovinu méně než v roce 2018 a hluk nad 55 dB v noci snáší 7,16 % obyvatel. Žádný kraj není v horší třetině ve všech oblastech a po korekci na vícenásobné testování neobstojí žádná souvislost mezi kraji. Přehled stavu a vývoje, plus pět údajů, které stát sbírá, ale nezveřejňuje.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Hepatitida A za rok vyskočila z 5,8 na 29,9 případu na 100 tisíc, salmonelóz ubývá. Patnáct ukazatelů ochrany veřejného zdraví v jedné tabulce">
+<meta property="og:description" content="Co hygienická služba dělá, co z její práce jde změřit a co stát neukazuje. Patnáct ukazatelů, kraje vedle sebe a test, který žádnou krajskou souvislost nepotvrdil.">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:section" content="Veřejné zdraví">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Hepatitida A za rok vyskočila z 5,8 na 29,9 případu na 100 tisíc, salmonelóz ubývá. Patnáct ukazatelů ochrany veřejného zdraví v jedné tabulce",
+  "description": "Hygienická služba měří, kolik lidí onemocní, čím se nadýchají, napijí a co snášejí v práci. Patnáct živých ukazatelů ukazuje, že hepatitidy A je víc než pětinásobek loňského počtu, salmonelóz o polovinu méně než v roce 2018 a hluk nad 55 dB v noci snáší 7,16 % obyvatel. Žádný kraj není v horší třetině ve všech oblastech a po korekci na vícenásobné testování neobstojí žádná souvislost mezi kraji. Přehled stavu a vývoje, plus pět údajů, které stát sbírá, ale nezveřejňuje.",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "inLanguage": "cs",
+  "articleSection": "Veřejné zdraví",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-verejne-zdravi-v-datech.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Veřejné zdraví</span>
+        <span class="article-tag article-tag-muted">ochrana veřejného zdraví · hygienická služba · infekční nemoci · životní prostředí · hygiena práce</span>
+      </div>
+      <h1 class="article-title">Hepatitida A za rok vyskočila z 5,8 na 29,9 případu na 100 tisíc, salmonelóz ubývá. Patnáct ukazatelů ochrany veřejného zdraví v jedné tabulce</h1>
+      <p class="article-deck">
+        Hygienická služba měří, kolik lidí onemocní, čím se nadýchají, napijí a co snášejí v práci. Patnáct živých ukazatelů ukazuje, že hepatitidy A je víc než pětinásobek loňského počtu, salmonelóz o polovinu méně než v roce 2018 a hluk nad 55 dB v noci snáší 7,16 % obyvatel. Žádný kraj není v horší třetině ve všech oblastech a po korekci na vícenásobné testování neobstojí žádná souvislost mezi kraji. Přehled stavu a vývoje, plus pět údajů, které stát sbírá, ale nezveřejňuje.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">14. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">9 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        O zdraví se obvykle mluví tam, kde se léčí: v ordinacích, nemocnicích, u pojišťoven. Veřejné zdraví se řeší dřív, než se někdo ocitne v čekárně. Je to otázka, jestli je voda v kohoutku nezávadná, jestli se v rybníku dá koupat, kolik lidí v zimě leží s chřipkou a kolik jich v práci dýchá prach nebo chemikálie. Tímto dílem začíná série o tom, co z toho umíme změřit.
+      </p>
+
+      <h3>Kdo to dělá a co z toho jde změřit</h3>
+      <p>
+        Státní správu v ochraně veřejného zdraví podle zákona 258/2000 Sb. vykonává Ministerstvo zdravotnictví a krajské hygienické stanice (KHS), vedle nich i několik dalších ministerstev a krajské úřady (<a href="https://www.paragrafiq.cz/sb/2000/258#par_78-odst_1" target="_blank" rel="noopener">§ 78 odst. 1 ↗</a>). Soustavu orgánů ochrany veřejného zdraví ale tvoří jen ministerstvo zdravotnictví, hygienické stanice a ministerstva obrany a vnitra. KHS vykonávají státní zdravotní dozor a z jejich hlášení vznikají data o infekcích i o respiračních nemocech. Státní zdravotní ústav (SZÚ) je odborné zázemí: podle zákona připravuje podklady pro národní zdravotní politiku, monitoruje vztah životních podmínek a zdraví a zajišťuje metodickou a referenční činnost (<a href="https://www.paragrafiq.cz/sb/2000/258#par_86" target="_blank" rel="noopener">§ 86 odst. 2 ↗</a>). Zřizovatelem je ministerstvo.
+      </p>
+      <p>
+        Z jejich práce jde změřit hlavně stav populace a prostředí: kolik lidí onemocnělo, jak často vyšel koupací rozbor špatně, kolik obyvatel bydlí u hlučné silnice nebo pracuje v rizikovém provozu. Hůř se měří samotný výkon úřadů, tedy počet kontrol, pokut nebo zákazů. Ten se sbírá, ale veřejně se neukazuje (viz poslední část).
+      </p>
+
+      <h3>Patnáct ukazatelů v osmi oblastech</h3>
+      <p>
+        HSPA Monitor drží patnáct živých ukazatelů z otevřených dat ÚZIS, MZd a ČSÚ, k nim dva starší (černý kašel a nemoci z povolání). Tabulka dává ke každé oblasti jednu větu o stavu a jednu o vývoji a odkazuje na díl série, který ji rozebírá.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avVzdOblastiH">
+        <figcaption class="av-figure-h" id="avVzdOblastiH">Ochrana veřejného zdraví: stav a vývoj po oblastech (poslední dostupný rok)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Oblast</th>
+                <th scope="col">Stav</th>
+                <th scope="col">Vývoj</th>
+                <th scope="col">Díl série</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Respirační nákazy</th>
+                <td>Vrchol <a href="indicator.html?id=ari_sezonni_vrchol">akutních respiračních infekcí</a> v sezóně 2025/26: 1 583 na 100 000 za týden; <a href="indicator.html?id=chripka_ili_sezonni_vrchol">chřipkových onemocnění</a> 97.</td>
+                <td>Sezóny 2023/24 a 2024/25 měly vrchol ARI 1 943 a 2 251, chřipky 276 a 257; sezóna 2025/26 byla slabší.</td>
+                <td><a href="clanek-respiracni-sezony-25-let.html">Respirační sezóny za 25 let</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Infekce předcházitelné očkováním</th>
+                <td><a href="indicator.html?id=spalnicky">Spalničky</a> 0,37 na 100 000 (40 případů, 2025); <a href="indicator.html?id=pertuse_incidence">černý kašel</a> 33,9 na 100 000.</td>
+                <td>Spalniček bylo v roce 2023 jedno hlášení, v roce 2024 35 a v roce 2025 40. Černý kašel klesl z 343,3 na 33,9.</td>
+                <td><a href="clanek-infekce-ktere-se-vraceji.html">Infekce, které se vracejí</a></td>
+              </tr>
+              <tr class="av-row-highlight">
+                <th scope="row">Nákazy z vody a jídla</th>
+                <td><a href="indicator.html?id=hepatitida_a_incidence"><strong>Hepatitida A</strong></a> 29,9 na 100 000 (3 253 případů), <a href="indicator.html?id=salmoneloza_incidence">salmonelóza</a> 52,6, <a href="indicator.html?id=strevni_infekce_bakterialni_incidence">bakteriální střevní infekce</a> 180,5.</td>
+                <td>Hepatitida A: 0,6 (2023), 5,8 (2024), 29,9 (2025). Salmonelóza 106,8 (2018) → 52,6; střevní infekce 300,5 → 180,5.</td>
+                <td><a href="clanek-nakazy-z-jidla-a-klistat.html">Nákazy z jídla a klíšťat</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Klíšťata</th>
+                <td><a href="indicator.html?id=klistova_encefalitida">Klíšťová encefalitida</a> 6,5 na 100 000; <a href="indicator.html?id=lymeska_borelioza_incidence">lymeská borelióza</a> 104,5 (11 384 případů).</td>
+                <td>Encefalitida kolísá mezi 4,7 (2023) a 8,0 (2020). Borelióza stoupla ze 37,0 na 104,5, příčina skoku je nejasná.</td>
+                <td><a href="clanek-nakazy-z-jidla-a-klistat.html">Nákazy z jídla a klíšťat</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Koupací vody</th>
+                <td>V sezóně 2026 bylo <a href="indicator.html?id=koupaci_vody_nevhodna_podil">6,6 % hodnocení</a> „nevhodná“ nebo „zákaz“; <a href="indicator.html?id=koupaci_vody_zakazy">zákaz koupání</a> platil na 12 lokalitách.</td>
+                <td>Podíl byl 8,8 % (2024), 5,2 % (2025) a 6,6 % (2026); zákazů ubylo z 21 na 12.</td>
+                <td><a href="clanek-voda-a-hluk.html">Voda a hluk</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Pitná voda a čistírny</th>
+                <td>Z <a href="indicator.html?id=vodovod_podil_obyvatel">veřejných vodovodů</a> pije 95,6 % obyvatel, na <a href="indicator.html?id=cov_podil_obyvatel">kanalizaci s čistírnou</a> je napojeno 87,2 %.</td>
+                <td>O rok dřív to bylo 95,1 % a 86,6 %; řada má zatím jen dva roky.</td>
+                <td><a href="clanek-voda-a-hluk.html">Voda a hluk</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Noční hluk</th>
+                <td><a href="indicator.html?id=hluk_noc_55db_podil">7,16 % obyvatel</a> (770 771 lidí) bydlí v nočním hluku 55 dB a víc; 1 727 škol a zdravotnických zařízení je <a href="indicator.html?id=hluk_noc_skoly_zz">v pásmu 55 dB</a> a víc.</td>
+                <td>Vývoj nelze posoudit, mapy z roku 2022 jsou zatím jediné kolo.</td>
+                <td><a href="clanek-voda-a-hluk.html">Voda a hluk</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Riziková práce a nemoci z povolání</th>
+                <td>V <a href="indicator.html?id=rizikova_prace_osoby">rizikových kategoriích</a> (2R, 3 a 4) pracovalo v roce 2025 průměrně 549 971 lidí; <a href="indicator.html?id=nemoci_z_povolani_neinfekcni">neinfekčních nemocí z povolání</a> bylo 14,4 na 100 000 pojištěnců.</td>
+                <td>Počet lidí v riziku je od roku 2019 skoro stálý (557 275 v roce 2024, 562 295 v roce 2023). Nemocí z povolání bylo v roce 2024 10,1.</td>
+                <td><a href="clanek-prace-ktera-skodi.html">Práce, která škodí</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS (ISIN, KAPR), MZd (geoportál: ARI/ILI, koupací vody, strategické hlukové mapy 2022), ČSÚ (vodovody a kanalizace), SZÚ (nemoci z povolání); data HSPA Monitoru, stav z 10. 12. 2026. Údaje o respiračních nákazách jsou za sezónu 2025/26, o hluku za rok 2022, o koupacích vodách za sezónu 2026, ostatní za rok 2025. Černý kašel je v indikátoru kód A37.0; ISIN za celý kód A37 uvádí 36,9 (2025) a 348,3 (2024).</p>
+      </figure>
+
+      <p>
+        Nejvýraznější změnu ukazuje hepatitida A: 3 253 případů v roce 2025 proti 636 o rok dřív. U boreliózy (z 4 029 na 11 384 případů) příčinu skoku zatím nikdo nevysvětlil, a hodnotu proto čtěte opatrně.
+      </p>
+
+      <h3>Co čekat v nejbližších měsících</h3>
+      <p>
+        Předpověď čísel z patnácti ukazatelů seriózně nejde. Jde říct, na co se dívat. U respiračních infekcí běží sezóna 2026/27. V týdnu od 30. 11. do 6. 12. 2026 hlásily hygienické stanice 55 chřipkových onemocnění na 100 000 obyvatel, medián srovnatelného týdne je 33 a devadesátý percentil 54, takže jde o hodnotu těsně nad obvyklým pásmem. U akutních respiračních infekcí je 1 403 na 100 000, tedy v běžném pásmu (medián 1 231, devadesátý percentil 1 543). Loňský vrchol chřipky přišel v týdnu od 15. 12. 2025, takže o tom, zda je letošní sezóna výjimečná, rozhodnou následující týdny.
+      </p>
+      <p>
+        U hepatitidy A bude zlomové, zda rok 2026 vrátí číslo k jednotkám, nebo se udrží v desítkách. Podobně u boreliózy: pokud 2026 zůstane kolem sta případů na 100 000, půjde o novou úroveň, ne o ojedinělý skok. Koupací vody ukáže teprve sezóna 2027 a u hluku další kolo map, bez něj zůstane jediná hodnota.
+      </p>
+
+      <h3>Kraje vedle sebe: kdo kolikrát vychází hůř</h3>
+      <p>
+        Pro kraje máme devět srovnatelných ukazatelů: pět infekčních (klíšťová encefalitida, hepatitida A, salmonelóza, bakteriální střevní infekce, borelióza), koupací vody, noční hluk, vodovody a čistírny. U každého se kraje seřadí od nejlepšího (1) po nejhoršího (14). „Horší třetina“ znamená pořadí 11 až 14. Obrázek ukazuje, v kolika z devíti ukazatelů je kraj v ní.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avVzdKrajeH">
+        <figcaption class="av-figure-h" id="avVzdKrajeH">Kolikrát je kraj v horší třetině (z devíti ukazatelů)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="9">
+          <li class="av-bar-row av-bar-row-highlight" data-value="5" data-label="Jihočeský" data-display="5"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="5" data-label="Vysočina" data-display="5"></li>
+          <li class="av-bar-row" data-value="3" data-label="Praha" data-display="3"></li>
+          <li class="av-bar-row" data-value="3" data-label="Karlovarský" data-display="3"></li>
+          <li class="av-bar-row" data-value="3" data-label="Královéhradecký" data-display="3"></li>
+          <li class="av-bar-row" data-value="3" data-label="Moravskoslezský" data-display="3"></li>
+          <li class="av-bar-row" data-value="2" data-label="Středočeský" data-display="2"></li>
+          <li class="av-bar-row" data-value="2" data-label="Plzeňský" data-display="2"></li>
+          <li class="av-bar-row" data-value="2" data-label="Liberecký" data-display="2"></li>
+          <li class="av-bar-row" data-value="2" data-label="Pardubický" data-display="2"></li>
+          <li class="av-bar-row" data-value="2" data-label="Jihomoravský" data-display="2"></li>
+          <li class="av-bar-row" data-value="2" data-label="Olomoucký" data-display="2"></li>
+          <li class="av-bar-row" data-value="2" data-label="Zlínský" data-display="2"></li>
+          <li class="av-bar-row av-bar-row-good" data-value="0" data-label="Ústecký" data-display="0"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> HSPA Monitor, data/ochrana-zdravi.json (pole matice). Infekce podle kraje bydliště 2025, koupací vody tři sezóny 2024–2026 dohromady, hluk 2022, vodovody a čistírny 2025. Pořadí se řadí podle směru ukazatele (nižší je lepší u nemocí, hluku a koupání, vyšší u vodovodů a čistíren).</p>
+      </figure>
+
+      <p>
+        Nejčastěji vycházejí hůř Jihočeský kraj a Vysočina, každý v pěti ukazatelích. Ústecký kraj není v horší třetině ani jednou. Sedm krajů je v horší třetině dvakrát, čtyři třikrát.
+      </p>
+      <p>
+        Tabulka není žebříček a z jejích čísel se nepočítá žádný souhrnný index. Praha je první v pěti ukazatelích (klíšťová encefalitida, salmonelóza, borelióza, vodovody i čistírny) a zároveň čtrnáctá v hepatitidě A i v nočním hluku (98,4 případu na 100 000, respektive 20,41 % obyvatel v hluku). Vysočina je první v hepatitidě A a čtrnáctá v borelióze i v koupacích vodách. Ukazatele měří různé věci v různých letech a nemají společnou váhu.
+      </p>
+
+      <h3>Souvislosti mezi kraji: žádná neobstála</h3>
+      <p>
+        Redakce zkusila u všech dvojic ukazatelů zjistit, zda se kraje s horšími hodnotami v jednom shodují s horšími v druhém. Z 187 testovaných dvojic mělo 13 nominální p-hodnotu pod 0,05. To samo o sobě nic neznamená: kdo testuje 187 dvojic, očekává pouhou náhodou kolem devíti takových výsledků (187 × 0,05, výpočet redakce). Proto se p-hodnoty opravují. Použili jsme Benjaminiho–Hochbergovu korekci, která odhaduje, jaký podíl „nálezů“ by byl při dané hranici jen šumem.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avVzdSouvH">
+        <figcaption class="av-figure-h" id="avVzdSouvH">Nejsilnější krajské souvislosti a jejich hodnota po korekci</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Dvojice ukazatelů</th>
+                <th scope="col" class="av-num">Spearmanovo rho</th>
+                <th scope="col" class="av-num">p</th>
+                <th scope="col" class="av-num">q po korekci</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="av-row-highlight">
+                <th scope="row">Hepatitida A × proočkovanost MMR u dětí</th>
+                <td class="av-num">−0,79</td>
+                <td class="av-num">0,0017</td>
+                <td class="av-num av-bad">0,23</td>
+              </tr>
+              <tr>
+                <th scope="row">Noční hluk × lékaři na 1 000 obyvatel</th>
+                <td class="av-num">0,75</td>
+                <td class="av-num">0,0025</td>
+                <td class="av-num av-bad">0,23</td>
+              </tr>
+              <tr>
+                <th scope="row">Salmonelóza × proočkovanost MMR u dětí</th>
+                <td class="av-num">0,72</td>
+                <td class="av-num">0,005</td>
+                <td class="av-num av-bad">0,31</td>
+              </tr>
+              <tr>
+                <th scope="row">Hepatitida A × kanalizace s čistírnou</th>
+                <td class="av-num">0,68</td>
+                <td class="av-num">0,0087</td>
+                <td class="av-num av-bad">0,38</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> HSPA Monitor, data/ochrana-zdravi.json (pole souvislosti): 14 krajů, Spearmanova korelace, p-hodnota permutačním testem (4 000 permutací), q po korekci Benjamini–Hochberg na všech 187 dvojic.</p>
+      </figure>
+
+      <p>
+        Nejnižší q ze všech je 0,23. Obvyklá hranice je 0,05. Číslo 0,23 znamená, že kdybychom i tuto nejsilnější dvojici prohlásili za nález, vycházelo by u přibližně každého čtvrtého takového nálezu, že vznikl jen náhodou. Žádná dvojice tedy neobstála.
+      </p>
+      <p>
+        Že to je správný výsledek, ukazuje i obsah nejsilnější dvojice. Kraje s vyšší proočkovaností proti spalničkám, příušnicím a zarděnkám mají méně hepatitidy A, ale vakcína MMR před hepatitidou A nechrání. Podobně noční hluk a počet lékařů: oboje je nejvyšší v Praze, což ale neznamená, že lékaři hluk přinášejí. S čtrnácti kraji se takové shody najdou snadno. Test „nic“ je tu poctivá odpověď: na úrovni krajů z těchto dat nevyplývá, co co způsobuje. Proto v seriálu neinterpretujeme krajské rozdíly jako příčiny.
+      </p>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Co data unesou a co ne</strong>
+        Krajské hodnoty jsou podle bydliště (u infekcí) a podle lokality (u koupacích vod a hluku). Koupací vody v kraji jsou tři sezóny dohromady, hluk pokrývá jen hlavní komunikace a sedm aglomerací.
+      </div>
+
+      <h3>Co stát neukazuje</h3>
+      <p>
+        Dvě věci, které by hygienickou službu nejlépe popsaly, v datech chybí. Za prvé samotný výkon dozoru: každá KHS ročně vykazuje ministerstvu kontroly, rozhodnutí a pokuty (výkaz H (MZ) 2-01), ale ve srovnatelné podobě se výkaz nezveřejňuje. Za druhé kvalita pitné vody: do informačního systému PiVo jdou ze zákona všechny rozbory, za rok 2024 přes 1,47 milionu hodnot, veřejně vychází jen souhrnná zpráva SZÚ v PDF. Státní zdravotní ústav žádost o data v roce 2025 odmítl a odkázal na ministerstvo.
+      </p>
+      <p>
+        K tomu přibývají tři další mezery: výsledky kontrol letních táborů se na mapě ministerstva ukazují jen v sezóně a nearchivují se, legionely v teplé vodě nemocnic, domovů a bazénů jsou jen v protokolech KHS a kategorizace prací po krajích se v datovém souhrnu ÚZIS nevyskytuje, i když registr kraj zná. Každou z pěti položek, kdo ji drží a jaký krok je možný, rozebírá poslední díl série <a href="clanek-data-ktera-stat-nezverejnuje.html">Data, která stát nezveřejňuje</a>.
+      </p>
+      <p>
+        Všechny ukazatele, mapy a vyhledávač obcí najdete na datové stránce <a href="ochrana-zdravi.html">Ochrana veřejného zdraví</a>.
+      </p>
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=hepatitida_a_incidence"><strong>Akutní hepatitida A na 100 tisíc obyvatel</strong></a> — 29,9 (2025, ÚZIS · ISIN)</li>
+        <li><a href="indicator.html?id=salmoneloza_incidence"><strong>Salmonelóza na 100 tisíc obyvatel</strong></a> — 52,6 (2025, ÚZIS · ISIN)</li>
+        <li><a href="indicator.html?id=klistova_encefalitida"><strong>Incidence klíšťové encefalitidy</strong></a> — 6,5 na 100 000 (2025, ÚZIS · ISIN)</li>
+        <li><a href="indicator.html?id=koupaci_vody_nevhodna_podil"><strong>Koupací vody: podíl hodnocení „nevhodná“ nebo „zákaz“</strong></a> — 6,6 % (2026, MZd)</li>
+        <li><a href="indicator.html?id=hluk_noc_55db_podil"><strong>Obyvatelé vystavení nočnímu hluku 55 dB a víc</strong></a> — 7,16 % (2022, MZd)</li>
+        <li><a href="indicator.html?id=rizikova_prace_osoby"><strong>Lidé v rizikové práci (kategorie 2R, 3 a 4)</strong></a> — 549 971 osob (2025, ÚZIS · KAPR)</li>
+        <li><a href="indicator.html?id=chripka_ili_sezonni_vrchol"><strong>Vrchol nemocnosti chřipce podobnými onemocněními</strong></a> — 97 na 100 000 za týden (sezóna 2025/26, MZd)</li>
+        <li><a href="indicator.html?id=vodovod_podil_obyvatel"><strong>Obyvatelé zásobovaní pitnou vodou z veřejných vodovodů</strong></a> — 95,6 % (2025, ČSÚ)</li>
+      </ul>
+      <p>Datová stránka: <a href="ochrana-zdravi.html">Ochrana veřejného zdraví</a></p>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroje dat</h5>
+        <ul class="article-sources-list">
+          <li><strong>ÚZIS ČR — Infekční nemoci v ČR, otevřená data (NR-27-01, ISIN)</strong> — hepatitida A, salmonelóza, střevní infekce, klíšťová encefalitida, borelióza, spalničky, černý kašel. <a href="https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+          <li><strong>MZd ČR — nemocnost ARI a ILI</strong> (geoportál, hlášení KHS). <a href="https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/ARI_View/MapServer" target="_blank" rel="noopener">geoportal.mzcr.cz ↗</a></li>
+          <li><strong>MZd ČR — Koupací vody</strong> (hodnocení KHS). <a href="https://www.koupaci-vody.cz/" target="_blank" rel="noopener">koupaci-vody.cz ↗</a></li>
+          <li><strong>MZd ČR — Strategické hlukové mapy 2022</strong>. <a href="https://geoportal.mzcr.cz/server/rest/services/SHM2022/Obce_Pocty_zasazenych_osob_zarizeni/MapServer" target="_blank" rel="noopener">geoportal.mzcr.cz ↗</a></li>
+          <li><strong>ÚZIS ČR — Registr kategorizace prací (KAPR), NR-32-01</strong>. <a href="https://www.nzip.cz/data/2666-kategorizace-praci-datovy-souhrn" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+          <li><strong>SZÚ — Nemoci z povolání v České republice v roce 2025</strong> (Národní registr nemocí z povolání). <a href="https://szu.gov.cz/wp-content/uploads/2026/04/Hlaseni-NzP-2025_-1.pdf" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+          <li><strong>ČSÚ — Vodovody, kanalizace a vodní toky</strong>. <a href="https://csu.gov.cz/produkty/vodovody-kanalizace-a-vodni-toky-2025" target="_blank" rel="noopener">csu.gov.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Metodika a právní rámec</h5>
+        <ul class="article-sources-list">
+          <li><strong>Zákon č. 258/2000 Sb., o ochraně veřejného zdraví</strong>, § 78 (orgány ochrany veřejného zdraví) a § 86 (zdravotní ústavy a Státní zdravotní ústav), znění k 10. 12. 2026. <a href="https://www.paragrafiq.cz/sb/2000/258" target="_blank" rel="noopener">paragrafiq.cz ↗</a></li>
+          <li><strong>HSPA Monitor — krajská matice a test souvislostí</strong>: postup viz <a href="ochrana-zdravi.html">datová stránka Ochrana veřejného zdraví</a>.</li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Počet očekávaných náhodných výsledků (187 × 0,05) a poměr nárůstu hepatitidy A spočítala redakce HSPA Monitoru z čísel v datech. Skok boreliózy v roce 2025 má nejasnou příčinu. ILI se v sezónách 2001/02 až 2003/04 nesbíralo. Hlukové mapy pokrývají jen hlavní komunikace a sedm aglomerací.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+  </article>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>

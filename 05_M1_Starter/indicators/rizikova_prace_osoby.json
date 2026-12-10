@@ -1,0 +1,46 @@
+{
+  "id": "rizikova_prace_osoby",
+  "name": "Lidé v rizikové práci (kategorie 2R, 3 a 4)",
+  "area": "Výsledky",
+  "domain": "Zdravotní rizika",
+  "subdomain": "Hygiena práce",
+  "definition": "Průměrný roční počet osob profesně exponovaných v rizikových kategoriích prací 2R, 3 a 4 podle Registru kategorizace prací (KAPR). Osoba se počítá jednou, i když je vystavena více rizikovým faktorům. O zařazení prací do kategorií 3 a 4 rozhoduje krajská hygienická stanice.",
+  "unit": "osob",
+  "direction": "lower_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "xlsx",
+      "endpoint": "https://www.nzip.cz/data/2666-kategorizace-praci-datovy-souhrn",
+      "dataset": "ÚZIS ČR, Registr kategorizace prací (KAPR), datový souhrn NR-32-01 „Kategorizace prací“ (https://www.nzip.cz/data/2666-kategorizace-praci-datovy-souhrn), roky 2019 až 2025, řádek „Celkový počet osob“.",
+      "note": "Hodnota je řádek „Celkový počet osob“ v datovém souhrnu KAPR (NR-32-01), průměrný roční počet osob v rizikových kategoriích 2R, 3 a 4 za rok."
+    },
+    "name": "ÚZIS ČR, Registr kategorizace prací (KAPR), datový souhrn NR-32-01",
+    "url": "https://www.nzip.cz/data/2666-kategorizace-praci-datovy-souhrn",
+    "year": 2025
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Mezinárodní srovnání počtu osob v rizikových kategoriích prací se do karty nepřebírá: každá země má jiný systém kategorizace prací a jiná kritéria rizika. Hodnota se hodnotí proti vlastní časové řadě.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "ÚZIS ČR (správce Registru kategorizace prací)",
+    "Krajské hygienické stanice (rozhodování o zařazení prací do kategorie 3 a 4)",
+    "Zaměstnavatelé (zařazování prací do kategorií a oznamování)",
+    "Ministerstvo zdravotnictví ČR (právní rámec ochrany zdraví při práci)"
+  ],
+  "method_notes": "Zdrojem je datový souhrn KAPR NR-32-01 na portálu NZIP. Hodnota je řádek „Celkový počet osob“, tedy průměrný roční počet osob v rizikových kategoriích 2R, 3 a 4; osoba se započítá jednou i při více rizikových faktorech. Hodnota za rok 2025: 549 971 osob (370 391 mužů a 179 580 žen). Řada 2019–2025: 2019: 558 685; 2020: 557 544; 2021: 560 466; 2022: 559 061; 2023: 562 295; 2024: 557 275; 2025: 549 971. Počet osob je v celém období téměř stabilní, nejvyšší v roce 2023 (562 295) a nejnižší v roce 2025. O zařazení do kategorie 3 a 4 rozhoduje krajská hygienická stanice.",
+  "limitations": "Indikátor měří počet osob v rizikových kategoriích, ne počet poškození zdraví. Zařazení do kategorie závisí na tom, jak zaměstnavatel práce kategorizuje a jak důsledně to kontroluje hygienická služba, takže pokles počtu může znamenat jak odstranění rizik, tak nižší důslednost zařazování. Průměrný roční počet osob není stav ke konkrétnímu dni. Neodlišuje závažnost expozice uvnitř kategorie. Řada začíná rokem 2019. Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Počet osob v rizikových kategoriích určuje struktura zaměstnanosti (podíl průmyslu, stavebnictví, zdravotnictví a dalších odvětví s rizikovými faktory), technologie a opatření, kterými zaměstnavatel riziko snižuje, a způsob kategorizace prací. Odstranění nebo omezení rizika, například tišší stroje nebo uzavřené technologie, přesune práci do nižší kategorie, zatímco přísnější dohled hygienické služby zařazení do vyšší kategorie naopak posílí. Dlouhodobě stabilní počet naznačuje, že struktura rizikových prací se mění pomalu. Muži tvoří v roce 2025 většinu osob v rizikových kategoriích (370 391 mužů a 179 580 žen).",
+  "importance": "Rizikové práce jsou základem, ze kterého vznikají nemoci z povolání. Dashboard dosud sledoval nemoci z povolání (jejich důsledek), ale ne to, kolik lidí je ohroženo. Indikátor doplňuje druhou polovinu příčinné řady, tedy expozici, a dává možnost porovnat, zda počet ohrožených klesá rychleji než počet uznaných onemocnění. Je to i ukazatel, kde mohou hygienická služba a pracovnělékařské služby zasáhnout dříve, než se nemoc vyvine.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}

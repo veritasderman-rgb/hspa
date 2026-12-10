@@ -1,0 +1,46 @@
+{
+  "id": "strevni_infekce_bakterialni_incidence",
+  "name": "Bakteriální střevní infekce (vč. kampylobakteriózy) na 100 tisíc obyvatel",
+  "area": "Výsledky",
+  "domain": "Přenosné nemoci",
+  "subdomain": "Nákazy z vody a potravin",
+  "definition": "Počet hlášených případů kampylobakteriózy a jiných bakteriálních střevních infekcí (A04 dle MKN-10) na 100 000 obyvatel za kalendářní rok podle Informačního systému infekčních nemocí (ISIN). Třímístný kód A04 zahrnuje kampylobakteriózu, ale i další bakteriální střevní infekce, otevřená data je v rámci kódu nerozlišují. V praxi tvoří většinu případů kampylobakterióza, která se přenáší hlavně nedostatečně tepelně zpracovaným drůbežím masem a kontaminovanými potravinami.",
+  "unit": "na 100 000 obyvatel",
+  "direction": "lower_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "csv",
+      "endpoint": "https://datanzis.uzis.gov.cz/data/NR-27-ISIN/NR-27-01/Otevrena-data-NR-27-01-infekcni-nemoci.csv",
+      "dataset": "ÚZIS ČR, Informační systém infekčních nemocí (ISIN), otevřená data NR-27-01 „Infekční nemoci v ČR“ (licence CC BY 4.0), diagnóza A04 (kampylobakterióza a jiné bakteriální střevní infekce); agregované počty po měsících, krajích bydliště, třímístných diagnózách MKN-10, věku a pohlaví od roku 2018.",
+      "note": "Hodnota je počet případů diagnózy A04 v otevřených datech ISIN za kalendářní rok, přepočtený na 100 000 obyvatel. Kód A04 je třímístný a nerozlišuje kampylobakteriózu od jiných bakteriálních střevních infekcí."
+    },
+    "name": "ÚZIS ČR, Informační systém infekčních nemocí (ISIN), otevřená data NR-27-01",
+    "url": "https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data",
+    "year": 2025
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Srovnání s EU/EEA by šlo opřít o ECDC Surveillance Atlas, do karty se ale zatím nepřebírá: hlásicí praxe, definice případu a laboratorní diagnostika se mezi zeměmi liší a souměřitelné období se zatím neověřilo. Hodnota proto nemá mezinárodní srovnávací číslo a signál se počítá jen z vývoje vlastní řady a ze zvolených prahů.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "ÚZIS ČR (správce otevřených dat ISIN, NR-27-01)",
+    "SZÚ (provozovatel ISIN, epidemiologická surveillance)",
+    "Krajské hygienické stanice (epidemiologické šetření a hlášení případů)",
+    "MZ ČR (odborný garant ochrany veřejného zdraví)"
+  ],
+  "method_notes": "Zdrojem jsou otevřená data ÚZIS NR-27-01 (licence CC BY 4.0): agregované počty hlášených případů po měsících, krajích bydliště, třímístných diagnózách MKN-10, věku a pohlaví od roku 2018. Roční počet se získá sečtením měsíčních počtů za všechny kraje. Jmenovatelem je střední stav obyvatel ČSÚ (z datové sady ZPR10), přepočet na 100 000 obyvatel je zaokrouhlen na jedno desetinné místo. Hodnota za rok 2025: 180,5 případu na 100 000 obyvatel (19 657 hlášených případů). Řada 2018–2025 (na 100 000 / počet případů): 2018: 300,5 / 31 936; 2019: 293,8 / 31 341; 2020: 222,7 / 23 831; 2021: 230,2 / 24 174; 2022: 214,3 / 23 057; 2023: 193,2 / 21 017; 2024: 197,8 / 21 537; 2025: 180,5 / 19 657. Skupina A04 zahrnuje kampylobakteriózu i jiné bakteriální střevní infekce, takže indikátor nelze číst jako čistou incidenci kampylobakteriózy.",
+  "limitations": "Kód A04 je širší než kampylobakterióza, čísla proto nejsou přímo srovnatelná s evropskými údaji o kampylobakterióze. Hlášené případy závisejí na vyhledání lékaře, laboratorním vyšetření stolice a ochotě lékařů a laboratoří případ nahlásit. Pokles v roce 2020 a jeho následný pozvolný vývoj může částečně odrážet změny v chování a hlášení. Z dat nelze určit původce ani zdroj nákazy. Otevřená data začínají rokem 2018. Mezinárodní srovnání chybí (viz benchmark_source). Rozpis čtyřmístných kódů ve Zprávách CEM SZÚ (2025;34(11–12)) ukazuje, že v roce 2025 tvořila kód A04 zhruba ze dvou třetin kampylobakterióza (A04.5: 13 027 případů) a zhruba z čtvrtiny enterokolitida způsobená Clostridium difficile (A04.7: 4 497), která souvisí hlavně s léčbou antibiotiky a pobytem ve zdravotnických zařízeních, ne s potravinami; zbytek připadá na STEC/VTEC a ostatní bakteriální střevní infekce. Indikátor proto neměří čistě nákazy z potravin a jeho pokles od roku 2018 je převážně poklesem kampylobakteriózy (A04.5: 23 778 → 13 027).",
+  "determinants": "Výskyt bakteriálních střevních infekcí je dán hlavně bezpečností potravin, zejména drůbežího masa, a hygienou přípravy pokrmů. Rozhodují zacházení s čerstvým masem v kuchyni, oddělení syrových a tepelně zpracovaných potravin, dostatečná tepelná úprava, ale také kvalita pitné vody a hygiena v kolektivních zařízeních. Pozvolný pokles hlášených případů po roce 2018 může odrážet jak lepší prevenci, tak změny stravovacích návyků, cestování a zvyklostí v diagnostice a hlášení. Nákazy z potravin bývají sezónní, s vyšším výskytem v teplejších měsících. Významný je i dozor nad chovy a masným průmyslem a osvěta spotřebitelů.",
+  "importance": "Bakteriální střevní infekce jsou s odstupem nejčetnější hlášenou skupinou nákaz z potravin a vody, takže ukazují zátěž, kterou nese zdravotnictví i pracovní síla. I když onemocnění zpravidla končí uzdravením, způsobuje pracovní neschopnost, hospitalizace u zranitelných skupin a může vést k pozdním komplikacím. Sledování řady umožňuje posoudit, zda opatření v potravinovém řetězci a hygienický dozor dávají měřitelný výsledek.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}

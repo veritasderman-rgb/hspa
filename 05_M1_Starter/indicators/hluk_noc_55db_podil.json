@@ -1,0 +1,46 @@
+{
+  "id": "hluk_noc_55db_podil",
+  "name": "Obyvatelé vystavení nočnímu hluku 55 dB a víc",
+  "area": "Výsledky",
+  "domain": "Zdravotní rizika",
+  "subdomain": "Rizika životního prostředí",
+  "definition": "Podíl obyvatel ČR, kteří jsou podle strategických hlukových map 2022 vystaveni ve venkovním prostředí nočnímu hluku (ukazatel Ln, 22 až 6 h) o úrovni 55 dB a více, na počtu obyvatel ČR. Zahrnuje hluk z hlavních silnic a železnic mimo aglomerace a z všech zdrojů v aglomeracích.",
+  "unit": "% obyvatel",
+  "direction": "lower_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "arcgis_rest",
+      "endpoint": "https://geoportal.mzcr.cz/server/rest/services/SHM2022/Obce_Pocty_zasazenych_osob_zarizeni/MapServer",
+      "dataset": "Strategické hlukové mapy 2022 (MZd), geoportál MZd, služba SHM2022/Obce_Pocty_zasazenych_osob_zarizeni (https://geoportal.mzcr.cz/server/rest/services/SHM2022/Obce_Pocty_zasazenych_osob_zarizeni/MapServer), ukazatel Ln (noc 22 až 6 h), pásma 55 až 59, 60 až 64, 65 až 69 a 70 a více dB.",
+      "note": "Hodnota je součet obyvatel v pásmech 55 až 59, 60 až 64, 65 až 69 a 70 a více dB (ukazatel Ln) za tři vrstvy (aglomerace, hlavní silnice, hlavní železnice) vydělený počtem obyvatel ČR v roce 2022."
+    },
+    "name": "MZd ČR, Strategické hlukové mapy 2022",
+    "url": "https://geoportal.mzcr.cz/server/rest/services/SHM2022/Obce_Pocty_zasazenych_osob_zarizeni/MapServer",
+    "year": 2022
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Mezinárodní srovnání podílu obyvatel vystavených nočnímu hluku 55 dB a více se do karty nepřebírá. Strategické hlukové mapy se připravují podle evropské směrnice, ale země mapují různý rozsah komunikací a aglomerací, takže podíly nejsou souměřitelné bez sjednocení vymezení. Doporučení Světové zdravotnické organizace k nočnímu hluku je přísnější než zvolená hranice 55 dB a patří do vysvětlení; číselná hodnota se v kartě neuvádí. Hodnota se hodnotí vůči vlastním dalším kolům map.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "every_5_years",
+  "stewards": [
+    "Ministerstvo zdravotnictví ČR (zpracování strategických hlukových map, ochrana zdraví před hlukem)",
+    "Krajské hygienické stanice (dozor nad hlukem)",
+    "Správci komunikací a provozovatelé drah (zdroje hluku a protihluková opatření)",
+    "Ministerstvo dopravy ČR a Správa železnic (investice do protihlukových opatření)"
+  ],
+  "method_notes": "Hodnota se sčítá ze tří vrstev: hlavní silnice mimo aglomerace, hlavní železnice mimo aglomerace a aglomerace (všechny zdroje hluku). Počty osob v pásmech 55 až 59, 60 až 64, 65 až 69 a 70 a více dB se sečtou po obcích a krajích. Osoba, která bydlí u silnice i železnice mimo aglomerace, se může započítat dvakrát, protože vrstvy se nespojují. Mimo hlavní komunikace a sedm aglomerací se hluk nemapuje, takže hodnota podhodnocuje skutečnou expozici. Jmenovatelem je počet obyvatel ČR v roce 2022 (ČSÚ). Hodnota za kolo 2022: 7,16 % obyvatel, tedy 770 771 osob, z toho 490 018 v aglomeracích, 242 653 u hlavních silnic mimo aglomerace a 38 100 u hlavních železnic mimo aglomerace. Pro srovnání: při prahu 50 dB (ukazatel Ln) je podíl 14,34 % obyvatel. V Praze je podíl nejvyšší, 20,41 % obyvatel. Hranice 55 dB je zvolena jako prahová pro srovnání pásem map; není to právní mez ani doporučená hodnota, limity pro noční hluk stanoví nařízení vlády a hodnotí se jinak než strategické mapy.",
+  "limitations": "Strategické hlukové mapy pokrývají jen hlavní komunikace a sedm aglomerací; hluk z ostatních silnic a ze zdrojů mimo mapované komunikace a aglomerace mapy nezachytí, takže skutečná expozice je vyšší. Součet tří vrstev může započítat osobu u silnice i železnice dvakrát. Mapy jsou výpočtový model, ne měření, a zachycují venkovní hluk na fasádě, ne hluk uvnitř bytu, který určují okna a dispozice. Hodnota je za jediný rok (2022), takže vývoj zatím nelze sledovat. Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Noční hluk z dopravy se řídí intenzitou silniční a železniční dopravy, rychlostí a skladbou vozidel (podíl nákladních vozů), stavem vozovek a kolejí a vzdáleností zástavby od komunikací. Ovlivnitelné jsou protihlukové stěny a okna, tišší povrchy vozovek, snížení rychlosti, noční omezení nákladní dopravy a územní plánování, které nepovoluje nové bydlení při hlavních komunikacích. V aglomeracích přibývá hluk ze všech zdrojů včetně tramvají a průmyslu, a proto je podíl v Praze o mnoho vyšší než v ostatních krajích. Změny dopravy, například nárůst nákladní a kamionové dopravy, se v indikátoru projeví až s dalším kolem map.",
+  "importance": "Chronická expozice nočnímu hluku narušuje spánek a podle výzkumů zvyšuje riziko kardiovaskulárních onemocnění a dalších zdravotních problémů. Je to jeden z nejrozšířenějších environmentálních zdravotních rizik a týká se statisíců obyvatel. Indikátor poprvé dává do dashboardu měřitelný ukazatel expozice hluku a ukazuje, že největší zátěž nesou aglomerace. Je to také ukazatel, ve kterém se dá změnit stav konkrétními opatřeními správců komunikací a obcí.",
+  "framework": "hspa",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}

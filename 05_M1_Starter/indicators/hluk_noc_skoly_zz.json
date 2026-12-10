@@ -1,0 +1,46 @@
+{
+  "id": "hluk_noc_skoly_zz",
+  "name": "Školská a zdravotnická zařízení v nočním hluku 55 dB a víc",
+  "area": "Výsledky",
+  "domain": "Zdravotní rizika",
+  "subdomain": "Rizika životního prostředí",
+  "definition": "Počet školských a zdravotnických zařízení, která leží podle strategických hlukových map 2022 v pásmech nočního hluku (ukazatel Ln, 22 až 6 h) 55 dB a více. Zahrnuje hluk z hlavních silnic a železnic mimo aglomerace a ze všech zdrojů v aglomeracích.",
+  "unit": "zařízení",
+  "direction": "lower_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "arcgis_rest",
+      "endpoint": "https://geoportal.mzcr.cz/server/rest/services/SHM2022/Obce_Pocty_zasazenych_osob_zarizeni/MapServer",
+      "dataset": "Strategické hlukové mapy 2022 (MZd), geoportál MZd, služba SHM2022/Obce_Pocty_zasazenych_osob_zarizeni (https://geoportal.mzcr.cz/server/rest/services/SHM2022/Obce_Pocty_zasazenych_osob_zarizeni/MapServer), ukazatel Ln (noc 22 až 6 h), pásma 55 až 59, 60 až 64, 65 až 69 a 70 a více dB.",
+      "note": "Hodnota je součet počtu školských (SZn) a zdravotnických (ZZn) zařízení v pásmech 55 až 59, 60 až 64, 65 až 69 a 70 a více dB (ukazatel Ln) za tři vrstvy (aglomerace, hlavní silnice, hlavní železnice)."
+    },
+    "name": "MZd ČR, Strategické hlukové mapy 2022",
+    "url": "https://geoportal.mzcr.cz/server/rest/services/SHM2022/Obce_Pocty_zasazenych_osob_zarizeni/MapServer",
+    "year": 2022
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Mezinárodní srovnání počtu zařízení v hluku se do karty nepřebírá: země mapují různý rozsah komunikací a různé typy zařízení a absolutní počet závisí na velikosti země i sítě zařízení. Hodnota se hodnotí vůči vlastním dalším kolům map. Číselné doporučení WHO k nočnímu hluku se v kartě neuvádí.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "every_5_years",
+  "stewards": [
+    "Ministerstvo zdravotnictví ČR (zpracování strategických hlukových map, ochrana zdraví před hlukem)",
+    "Krajské hygienické stanice (dozor nad hlukem)",
+    "Správci komunikací a provozovatelé drah (zdroje hluku a protihluková opatření)",
+    "Ministerstvo dopravy ČR a Správa železnic (investice do protihlukových opatření)"
+  ],
+  "method_notes": "Hodnota se sčítá ze tří vrstev: hlavní silnice mimo aglomerace, hlavní železnice mimo aglomerace a aglomerace (všechny zdroje hluku). Počty osob v pásmech 55 až 59, 60 až 64, 65 až 69 a 70 a více dB se sečtou po obcích a krajích. Osoba, která bydlí u silnice i železnice mimo aglomerace, se může započítat dvakrát, protože vrstvy se nespojují. Mimo hlavní komunikace a sedm aglomerací se hluk nemapuje, takže hodnota podhodnocuje skutečnou expozici. Jmenovatelem je počet obyvatel ČR v roce 2022 (ČSÚ). Hodnota za kolo 2022: 1 727 zařízení, z toho 1 616 školských a 111 zdravotnických. Nejvíc zařízení v nočním hluku 55 dB a více je v Praze (311 školských a 18 zdravotnických). Zařízení se počítá bez ohledu na jeho velikost nebo počet osob, takže hodnota není váhou počtu dětí nebo pacientů. Hranice 55 dB je zvolena pro srovnání pásem map, není to právní mez.",
+  "limitations": "Počet zařízení je absolutní číslo, nezohledňuje velikost zařízení, ani to, zda zařízení v noci slouží (škola obvykle ne, zdravotnické zařízení může), takže hodnota je spíš ukazatelem expozice území než přímým ukazatelem zdravotního rizika. Mapy zachycují jen hlavní komunikace a sedm aglomerací, takže zařízení u ostatních silnic chybí. Osoba i zařízení se mohou v součtu vrstev započítat vícekrát. Data jsou za jediné kolo, takže vývoj zatím nelze sledovat. Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Počet školských a zdravotnických zařízení v hluku je dán umístěním budov vůči hlavním komunikacím a drahám, intenzitou dopravy a opatřeními na zdrojích a v budovách. Rozhoduje územní plánování (kde jsou povoleny nové školy a nemocnice), stavební ochrana (okna, dispozice, vzdálenost od silnice) a protihluková opatření správců komunikací. Hustota zástavby a doprava v aglomeracích vysvětlují, proč je v Praze zařízení nejvíc. Roli hraje i to, jak je budova uvnitř uspořádána vůči zdroji hluku.",
+  "importance": "Školská a zdravotnická zařízení patří k místům, kde se zdržují zranitelné skupiny, tedy děti a pacienti, a hluk se tam promítá do jejich pohody, soustředění i zotavení. Indikátor ukazuje, kolik takových míst leží v hlučných pásmech, a jmenovitě je dobře sdělitelný obcím a správcům komunikací, které mohou vliv hluku zmírnit protihlukovými opatřeními a územním plánováním.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}
