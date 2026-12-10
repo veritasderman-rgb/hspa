@@ -404,3 +404,14 @@ správnou seed hodnotu (aktuální rok). Případný referenční benchmark by p
 samostatného pole (`reference_value`), ne do `value_national`. Ověřeno 2026-07-10:
 pokus přidat „strategy 5 (body-text-referencni)" do `extractNationalValue()` byl
 revertován, protože degradoval 3 správné seedy.
+
+## Deploy traps
+
+### Druhý Vercel projekt ze stejného Root Directory čte kořenový `vercel.json`
+
+`pohotovost-app` (web pohotovost.app) i `hspa` mají Root Directory `05_M1_Starter`. Vercel čte
+`vercel.json` z Root Directory, ne z výstupního adresáře, takže `dist-pohotovosti/vercel.json` se
+neuplatní a oba projekty sdílí kořenový `05_M1_Starter/vercel.json` (hlavičky, přesměrování, funkce, cron).
+Pravidla pro jeden web proto patří do kořenového souboru s podmínkou `has`/`missing` na hostitele.
+Pro pohotovost.app je generuje `npm run sync:pohotovosti-vercel` a hlídá je `tests/pohotovosti-site.test.js`.
+Viz `05_M1_Starter/PLAN-POHOTOVOSTI-DOMENA.md` § Past.
