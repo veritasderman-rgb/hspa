@@ -1,8 +1,8 @@
 // Testy přepisů Týdenního monitoringu zdravotních hrozeb MZd:
-//   ingest/fetchers/mzd_monitoring.js  (titul, témata, bbox → přepis)
+//   ingest/fetchers/mzd_monitoring.js  (titul, témata, XML z pdftohtml → přepis)
 //   scripts/build-zpravy-mzd.js         (rejstřík, stránky, odkazy na zdroj)
 //   src/ochrana-zdravi.js               (okénko „Co se děje“, sekce „Chybí“ bez kroků)
-// Bez sítě a bez pdftotext: bbox výstup je vložený jako text.
+// Bez sítě a bez poppleru: výstup pdftohtml je vložený jako text.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,9 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  parseTitul, slugCisla, parseTemata, parseBbox, toPrepis, joinLines, parseObdobi,
+  parseTitul, slugCisla, parseTemata, parseXml, toPrepis, joinLines, parseObdobi, sraz, cistyOdkaz,
 } from '../ingest/fetchers/mzd_monitoring.js';
-import { renderStranka, strucne, zkratit, citace, najdiRozbory, tydnyLabel } from '../scripts/build-zpravy-mzd.js';
+import { renderStranka, strucne, zkratit, citace, najdiRozbory, tydnyLabel, naCislo, sloupecCisel, sestavRady, zdrojeCisla } from '../scripts/build-zpravy-mzd.js';
 import { coSeDejeHtml, chybiHtml } from '../src/ochrana-zdravi.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,33 +35,58 @@ test('joinLines: dělení slov se spojí, skutečný spojovník zůstane', () =>
   assert.equal(joinLines(['v provincii Nord-', 'Kivu je nárůst']), 'v provincii Nord-Kivu je nárůst');
 });
 
-const BBOX = `<doc><page width="842" height="1191">
-<flow><block xMin="0" yMin="0" xMax="1" yMax="1">
-<line xMin="106" yMin="30" xMax="250" yMax="43.5"><word xMin="1" yMin="1" xMax="1" yMax="1">TÝDENNÍ</word><word xMin="1" yMin="1" xMax="1" yMax="1">BULLETIN</word></line>
-</block><block xMin="0" yMin="0" xMax="1" yMax="1">
-<line xMin="106" yMin="460" xMax="600" yMax="494"><word xMin="1" yMin="1" xMax="1" yMax="1">TÝDENNÍ</word><word xMin="1" yMin="1" xMax="1" yMax="1">MONITORING</word></line>
-</block><block xMin="0" yMin="0" xMax="1" yMax="1">
-<line xMin="106" yMin="690" xMax="600" yMax="702"><word xMin="1" yMin="1" xMax="1" yMax="1">9.</word><word xMin="1" yMin="1" xMax="1" yMax="1">LISTOPADU</word><word xMin="1" yMin="1" xMax="1" yMax="1">AŽ</word><word xMin="1" yMin="1" xMax="1" yMax="1">29.</word><word xMin="1" yMin="1" xMax="1" yMax="1">LISTOPADU</word><word xMin="1" yMin="1" xMax="1" yMax="1">2026</word></line>
-</block></flow></page>
-<page width="842" height="1191"><flow>
-<block xMin="0" yMin="0" xMax="1" yMax="1"><line xMin="441" yMin="503" xMax="700" yMax="515.2"><word xMin="1" yMin="1" xMax="1" yMax="1">SPALNIČKY</word><word xMin="1" yMin="1" xMax="1" yMax="1">–</word><word xMin="1" yMin="1" xMax="1" yMax="1">VÝSKYT</word><word xMin="1" yMin="1" xMax="1" yMax="1">V</word></line></block>
-<block xMin="0" yMin="0" xMax="1" yMax="1"><line xMin="117" yMin="505" xMax="260" yMax="523.3"><word xMin="1" yMin="1" xMax="1" yMax="1">Česká</word><word xMin="1" yMin="1" xMax="1" yMax="1">republika</word></line></block>
-<block xMin="0" yMin="0" xMax="1" yMax="1"><line xMin="441" yMin="516" xMax="700" yMax="528.2"><word xMin="1" yMin="1" xMax="1" yMax="1">REGIONU</word><word xMin="1" yMin="1" xMax="1" yMax="1">AMERIKY</word></line></block>
-<block xMin="0" yMin="0" xMax="1" yMax="1"><line xMin="379" yMin="530" xMax="395" yMax="542"><word xMin="1" yMin="1" xMax="1" yMax="1">03</word></line></block>
-<block xMin="0" yMin="0" xMax="1" yMax="1">
-<line xMin="441" yMin="544" xMax="800" yMax="553.8"><word xMin="1" yMin="1" xMax="1" yMax="1">Od</word><word xMin="1" yMin="1" xMax="1" yMax="1">počátku</word><word xMin="1" yMin="1" xMax="1" yMax="1">roku</word><word xMin="1" yMin="1" xMax="1" yMax="1">bylo</word><word xMin="1" yMin="1" xMax="1" yMax="1">v</word><word xMin="1" yMin="1" xMax="1" yMax="1">regionu</word><word xMin="1" yMin="1" xMax="1" yMax="1">Ameriky</word><word xMin="1" yMin="1" xMax="1" yMax="1">potvrzeno</word><word xMin="1" yMin="1" xMax="1" yMax="1">téměř</word><word xMin="1" yMin="1" xMax="1" yMax="1">59</word></line>
-<line xMin="441" yMin="558" xMax="800" yMax="567.8"><word xMin="1" yMin="1" xMax="1" yMax="1">tisíc</word><word xMin="1" yMin="1" xMax="1" yMax="1">případů</word><word xMin="1" yMin="1" xMax="1" yMax="1">spalniček</word><word xMin="1" yMin="1" xMax="1" yMax="1">a</word><word xMin="1" yMin="1" xMax="1" yMax="1">více</word><word xMin="1" yMin="1" xMax="1" yMax="1">než</word><word xMin="1" yMin="1" xMax="1" yMax="1">80</word><word xMin="1" yMin="1" xMax="1" yMax="1">úmrtí.</word></line>
-</block></flow></page></doc>`;
+// Výstup `pdftohtml -xml` ve zkratce: písma, pak kousky textu s polohou.
+const F = '<fontspec id="0" size="11" family="A,Bold" color="#000000"/><fontspec id="1" size="17" family="A" color="#000000"/><fontspec id="2" size="17" family="A,Bold" color="#000000"/><fontspec id="3" size="30" family="A,Bold" color="#000000"/>';
+const t = (top, left, w, font, txt, h = 18) => `<text top="${top}" left="${left}" width="${w}" height="${h}" font="${font}">${txt}</text>`;
+const XML = `<pdf2xml>
+<page number="1" position="absolute" top="0" left="0" height="1262" width="892">${F}
+${t(53, 106, 147, 0, '<b>TÝDENNÍ BULLETIN </b>')}
+${t(460, 106, 500, 3, '<b>TÝDENNÍ MONITORING</b>', 40)}
+${t(690, 106, 300, 0, '9. LISTOPADU AŽ 29. LISTOPADU 2026')}
+</page>
+<page number="2" position="absolute" top="0" left="0" height="1262" width="892">
+${t(100, 74, 300, 3, '<b>Ebola v KDR</b>', 40)}
+${t(180, 100, 70, 3, '<b>12 366 </b>', 40)}${t(190, 180, 150, 0, 'potvrzených případů')}
+${t(180, 420, 60, 3, '<b>6 082 </b>', 40)}${t(190, 490, 50, 0, 'úmrtí')}
+${t(260, 80, 40, 2, '<b>Země </b>')}${t(260, 300, 110, 2, '<b>Počet případů </b>')}${t(260, 460, 80, 2, '<b>Poznámka </b>')}
+${t(300, 80, 60, 2, '<b>Keňa </b>')}${t(300, 340, 12, 1, '9 ')}${t(300, 460, 380, 1, 'Lokální ohnisko navázané na importovaný')}
+${t(327, 460, 200, 1, 'případ z KDR.')}
+${t(370, 80, 70, 2, '<b>Uganda </b>')}${t(370, 335, 20, 1, '20 ')}${t(370, 460, 300, 1, 'Epidemie byla ukončena.')}
+${t(420, 74, 200, 2, '<b>Hodnocení rizika </b>')}${t(420, 276, 500, 1, 'Pro běžnou populaci zůstává riziko velmi nízké, i když')}
+${t(447, 74, 700, 1, 'se importované případy mohou objevit u zdravotníků z nejvíce zasaže-')}
+${t(474, 74, 700, 1, 'ných oblastí. Více na <a href="https://mzd.gov.cz/ebola/?utm_source=chatgpt.com">stránce ministerstva</a> a v provincii Sud-')}
+</page>
+<page number="3" position="absolute" top="0" left="0" height="1262" width="892">
+${t(110, 74, 700, 1, 'Kivu, kde přibývají nové případy.')}
+</page>
+<page number="4" position="absolute" top="0" left="0" height="1262" width="892">
+${t(53, 106, 147, 0, '<b>TÝDENNÍ BULLETIN </b>')}
+</page></pdf2xml>`;
 
-test('toPrepis: zahodí záhlaví a čísla v kolečku, spojí nadpis přes vložený blok ze sousedního sloupce', () => {
-  const prepis = toPrepis(parseBbox(BBOX));
-  assert.equal(prepis.length, 2);
-  assert.ok(!prepis[0].bloky.some(b => /BULLETIN/.test(b.x)), 'záhlaví pryč');
+test('toPrepis: záhlaví pryč, čísla s popisky, tabulka, tučný úvod jako nadpis, odkaz bez utm, odstavec přes zlom strany', () => {
+  const prepis = toPrepis(parseXml(XML));
+  assert.equal(prepis.length, 4);
+  assert.ok(!prepis.flatMap(p => p.bloky).some(b => /BULLETIN/.test(b.x ?? '')), 'záhlaví pryč');
   assert.equal(parseObdobi(prepis), '9. listopadu až 29. listopadu 2026');
   const s2 = prepis[1].bloky;
-  assert.ok(s2.some(b => b.t === 'h3' && b.x === 'SPALNIČKY – VÝSKYT V REGIONU AMERIKY'), JSON.stringify(s2));
-  assert.ok(!s2.some(b => b.x === '03'));
-  assert.ok(s2.some(b => b.t === 'p' && /téměř 59 tisíc případů spalniček/.test(b.x)));
+  assert.equal(s2[0].t, 'h2');
+  const kpi = s2.find(b => b.t === 'kpi');
+  assert.deepEqual(kpi.polozky, [{ cislo: '12 366', popis: 'potvrzených případů' }, { cislo: '6 082', popis: 'úmrtí' }]);
+  const tab = s2.find(b => b.t === 'table');
+  assert.deepEqual(tab.hlavicka, ['Země', 'Počet případů', 'Poznámka']);
+  assert.deepEqual(tab.radky, [['Keňa', '9', 'Lokální ohnisko navázané na importovaný případ z KDR.'], ['Uganda', '20', 'Epidemie byla ukončena.']]);
+  assert.ok(s2.some(b => b.t === 'h4' && b.x === 'Hodnocení rizika'), JSON.stringify(s2.map(b => [b.t, b.x])));
+  const p = s2[s2.length - 1];
+  assert.match(p.x, /^Pro běžnou populaci .* zasažených oblastí\. .* Sud-Kivu, kde přibývají nové případy\.$/);
+  assert.deepEqual(p.odkazy, [{ url: 'https://mzd.gov.cz/ebola/', text: 'stránce ministerstva' }]);
+  assert.deepEqual(prepis[2].bloky, [], 'odstavec se přestěhoval na předchozí stranu');
+});
+
+test('sraz a cistyOdkaz', () => {
+  assert.equal(sraz('H L A V N Í   T É M A'), 'HLAVNÍ TÉMA');
+  assert.equal(sraz('Běžný text a b c'), 'Běžný text a b c');
+  assert.equal(cistyOdkaz('https://a.cz/x?utm_source=chatgpt.com'), 'https://a.cz/x');
+  assert.equal(cistyOdkaz('https://a.cz/x?id=3&amp;utm_source=y'), 'https://a.cz/x?id=3');
 });
 
 const CISLO = {
@@ -71,7 +96,7 @@ const CISLO = {
   zdroj: { clanek_url: 'https://mzd.gov.cz/tydenni-monitoring-46-48/', pdf_url: 'https://mzd.gov.cz/wp-content/uploads/2026/12/Tydenni-monitoring-46-48_2026.pdf' },
   prepis: [
     { strana: 1, bloky: [{ t: 'h2', x: 'TÝDENNÍ MONITORING' }] },
-    { strana: 2, bloky: [{ t: 'p', x: 'HLAVNÍ TÉMA' }, { t: 'h3', x: 'EBOLA' }, { t: 'p', x: 'Epidemii Eboly se ani po více než šesti měsících nedaří dostat pod kontrolu. Dosud bylo potvrzeno více než 12 tisíc případů.' }] },
+    { strana: 2, bloky: [{ t: 'kicker', x: 'HLAVNÍ TÉMA' }, { t: 'h3', x: 'EBOLA' }, { t: 'p', x: 'Epidemii Eboly se ani po více než šesti měsících nedaří dostat pod kontrolu. Dosud bylo potvrzeno více než 12 tisíc případů.' }] },
     { strana: 3, bloky: [{ t: 'p', x: 'Text <s> se escapuje & tak' }] },
   ],
 };
@@ -92,6 +117,63 @@ test('stránka přepisu: odkaz na PDF a článek MZd, poděkování, citace, odk
   assert.ok(html.includes('Text &lt;s&gt; se escapuje &amp; tak'));
   assert.ok(!html.includes('TÝDENNÍ MONITORING</h2>'), 'titulní strana se nepřepisuje');
   assert.ok(html.includes('href="clanek-x.html"'));
+});
+
+test('stránka přepisu: čísla k rozpočítání, tabulka s pruhy, vývoj přes čísla, odkazy z PDF, prázdná strana, zdroje k tématu', () => {
+  const strana = (n) => ({ strana: 2, bloky: [
+    { t: 'h2', x: 'Ebola v KDR' },
+    { t: 'kpi', x: 'x', polozky: [{ cislo: String(n).replace(/\B(?=(\d{3})+$)/g, ' '), popis: 'potvrzených případů' }, { cislo: '8', popis: 'provincií' }] },
+    { t: 'table', hlavicka: ['Země', 'Počet případů', 'Poznámka'], radky: [['KDR', '12 366', 'a'], ['Keňa', '9', 'b'], ['Nigérie', '1*', 'c']] },
+    { t: 'p', x: 'Více na stránce ministerstva.', odkazy: [{ url: 'https://mzd.gov.cz/ebola/', text: 'stránce ministerstva' }, { url: 'javascript:alert(1)', text: 'Více' }] },
+  ] });
+  const cisla = [44, 45, 46].map((tyden, i) => ({ ...CISLO, slug: `s${tyden}`, tyden_od: tyden, tyden_do: tyden, prepis: [{ strana: 1, bloky: [] }, strana(10000 + i * 1000), { strana: 3, bloky: [] }] }));
+  const rady = sestavRady(cisla);
+  assert.deepEqual(rady.get('ebola|potvrzených případů').map(b => b.v), [10000, 11000, 12000]);
+  const zdroje = { temata: [{ id: 'e', nazev: 'Ebola', vzor: 'ebol', zdroje: [{ nazev: 'INSP', url: 'https://insp.cd/', kdo: 'INSP', typ: 'původní zdroj', jazyk: 'fr' }] }, { id: 'x', nazev: 'Jiné', vzor: 'lassa', zdroje: [] }] };
+  assert.deepEqual(zdrojeCisla(cisla[2], zdroje).map(x => x.id), ['e']);
+  const html = renderStranka(cisla[2], { rady, zdroje });
+  assert.ok(html.includes('data-count="12000"'));
+  assert.ok(!html.includes('data-count="8"'), 'malá čísla se nerozpočítávají');
+  assert.ok(html.includes('class="oz-zp-vyvoj"') && html.includes('10 000') && html.includes('href="zprava-mzd-s44.html"'));
+  assert.ok(!renderStranka(cisla[1], { rady, zdroje }).includes('oz-zp-vyvoj'), 'křivka až od tří čísel');
+  assert.ok(html.includes('<table class="oz-zp-table">') && html.includes('class="oz-zp-bars"'));
+  assert.ok(html.includes('<a href="https://mzd.gov.cz/ebola/" target="_blank" rel="noopener">stránce ministerstva</a>'));
+  assert.ok(!html.includes('javascript:'));
+  assert.match(html, /id="strana-3"[\s\S]*jen graf, mapa nebo tabulka jako obrázek/);
+  assert.ok(html.includes('Kde si to přečíst z první ruky') && html.includes('href="https://insp.cd/"'));
+  assert.equal(naCislo('12 366'), 12366);
+  assert.equal(naCislo('1*'), 1);
+  assert.equal(naCislo('Keňa'), null);
+  assert.equal(sloupecCisel({ hlavicka: ['a', 'b'], radky: [['x', 'y'], ['x', 'y'], ['x', 'y']] }), -1);
+});
+
+test('data/zpravy-mzd-zdroje.json: platné vzory, https odkazy, každé téma sedí aspoň na jedno číslo', () => {
+  const zdroje = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'zpravy-mzd-zdroje.json'), 'utf8'));
+  const dir = path.join(ROOT, 'data', 'zpravy-mzd');
+  const cisla = fs.readdirSync(dir).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+  const ids = new Set();
+  for (const tm of zdroje.temata) {
+    assert.ok(!ids.has(tm.id), tm.id); ids.add(tm.id);
+    assert.doesNotThrow(() => new RegExp(tm.vzor, 'i'));
+    assert.ok(tm.zdroje.length > 0, tm.id);
+    for (const z of tm.zdroje) {
+      assert.match(z.url, /^https:\/\//, z.url);
+      assert.ok(['původní zdroj', 'zpravodajství'].includes(z.typ), z.typ);
+      assert.ok(z.nazev && z.kdo && z.jazyk, z.url);
+    }
+    assert.ok(cisla.some(c => zdrojeCisla(c, { temata: [tm] }).length), `téma ${tm.id} nesedí na žádné číslo`);
+  }
+});
+
+test('přepisy v repu: žádné prostrkané štítky, tabulky mají řádky na šířku hlavičky', () => {
+  const dir = path.join(ROOT, 'data', 'zpravy-mzd');
+  for (const f of fs.readdirSync(dir)) {
+    const z = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    for (const b of z.prepis.flatMap(p => p.bloky)) {
+      if (b.t === 'table') assert.ok(b.radky.every(r => r.length === b.hlavicka.length), f);
+      else assert.ok(!/^(?:\S ){4,}/.test(b.x), `${f}: ${b.x.slice(0, 40)}`);
+    }
+  }
 });
 
 test('najdiRozbory: článek odkazující na PDF se přiřadí, nepublikovaný ne', () => {
