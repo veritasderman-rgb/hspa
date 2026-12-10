@@ -146,7 +146,7 @@ kolem 03:00 místního času, viz § 18).
 |---|---|---|
 | A Příprava | každý běh | větev, recovery, skeny |
 | B Distribuce (Buffer) | každý běh | **jen video příspěvky**; nic do repa |
-| C Discovery | každý běh | |
+| C Discovery | každý běh | nové číslo bulletinu MZd stahuje `zpravy-mzd.yml` sám; rutina k němu píše rozbor (§ 8.1a) |
 | D Legislativa + Barometr | každý běh | plan_items s prošlým termínem jen **pondělí**; indikátorová větev Barometru **2. den čtvrtletí** (den po `refresh.yml`) nebo když discovery najde novou vlnu dat |
 | E Obsah dne | každý běh | max 1 článek; **pondělí** = INDICATOR-ADD (blok F) |
 | V Videa dne | každý běh | video A = mluvený dialog (Kompík a Florence / host); video B = sólo, styl se střídá (Kompík ↔ Florence); **pondělí** navíc nejvýš 1 nový hudební podkres |
@@ -313,7 +313,7 @@ subagenti (§ 1), každý vrátí seznam nálezů `{zdroj, co, URL, datum, relev
 | 2 | NZIP — datasety | nzip.cz/data | nový/aktualizovaný indikátor, otevřená data |
 | 3 | MZ ČR — tiskové zprávy | mzcr.cz/tiskove-centrum/tiskove-zpravy | reforma, strategie, vyhláška |
 | 4 | MZ ČR — Věstník | mzcr.cz/category/uredni-deska/vestnik-mz-cr | nové věstníkové předpisy (srovnej s `data/vestniky.json`) |
-| 5 | MZ ČR — Monitoring hrozeb pro veřejné zdraví | mzd.gov.cz/category/ochrana-verejneho-zdravi/monitoring-hrozeb-pro-verejne-zdravi (RSS: `…/feed/`) | nové číslo Týdenního monitoringu zdravotních hrozeb (čtvrtek); domácí tabulka ISIN → kandidát na aktualizaci indikátorů/claims, hodnocení rizik pro ČR, změna proti minulému číslu; srovnej s ECDC CDTR a překladem SZÚ |
+| 5 | MZ ČR — Monitoring hrozeb pro veřejné zdraví | mzd.gov.cz/category/ochrana-verejneho-zdravi/monitoring-hrozeb-pro-verejne-zdravi (RSS: `…/feed/`) | nové číslo Týdenního monitoringu zdravotních hrozeb (čtvrtek). **Stahovat ho nemusíš:** workflow `zpravy-mzd.yml` ho každý pracovní den sám převede na stránku přepisu a zapíše do `data/zpravy-mzd.json` (číslo bez rozboru má `rozbory: []`) → rozbor podle § 8.1a; domácí tabulka ISIN → kandidát na aktualizaci indikátorů/claims, hodnocení rizik pro ČR, změna proti minulému číslu; srovnej s ECDC CDTR a překladem SZÚ |
 | 6 | VZP — výroční zpráva / ZPP | vzp.cz/o-nas/dokumenty | finanční data, prognóza |
 | 7 | ČSÚ — DataStat / projekce | csu.gov.cz/datastat | demografie, projekce, EHIS |
 | 8 | OECD — HAG, Country Health Profile | oecd.org/en/topics/health.html | nová vlna (HAG 11/rok, profily 10–12/rok) |
@@ -421,6 +421,9 @@ Commit: `data(legislativa): RRRR-MM-DD — {co se posunulo}` / `data(barometr): 
 ┌─ Pondělí, nebo discovery našel nový strukturovaný dataset bez pokrytí?
 │  ├─ ANO → INDICATOR-ADD (blok F; jeho článek je článek dne)
 │  └─ NE ↓
+┌─ Nejnovější číslo v `data/zpravy-mzd.json` je mladší 10 dní a má `rozbory: []`?
+│  ├─ ANO → ARTICLE-WRITE podle § 8.1a (rozbor bulletinu MZd)
+│  └─ NE ↓
 ┌─ Aktuální dění s primárně-zdrojovou doložitelností (nová norma, vlna dat s implikací,
 │  kauza s ověřitelnými fakty)?
 │  ├─ ANO → ARTICLE-WRITE
@@ -452,6 +455,44 @@ ověř, že není redundantní s publikovaným článkem (`anchor_indicators` ×
 další; `anchor_indicators` + `primary_sources` jsou startovní rámec —
 čísla stejně ověř z primárního zdroje; po dokončení `status: "done"` + `slug`. Prázdný
 backlog = signál redakci doplnit náměty (zapiš do PR).
+
+### 8.1a Rozbor Týdenního monitoringu zdravotních hrozeb MZd (bez zásahu vydavatele)
+
+Přepis bulletinu vzniká sám (`zpravy-mzd.yml`, třída A, auto-merge). Rutina k němu píše
+rozbor. Vydavatel do toho nevstupuje: PR s rozborem je třída B, merguje ho editor
+a publikuje fronta.
+
+**Spouštěč:** první položka `cisla` v `05_M1_Starter/data/zpravy-mzd.json` má `vydano`
+nejvýš 10 dní zpátky a prázdné `rozbory`. Jedno číslo = nejvýš jeden rozbor. Když PR
+workflow s přepisem ještě není v mainu (otevřený PR `chore/zpravy-mzd`), počkej na další
+běh; přepis ručně nevyráběj.
+
+**Co rozbor je:** článek rubriky ochrany veřejného zdraví o tom, co se od minulého čísla
+změnilo a co to znamená pro Česko. Ne převyprávění bulletinu (ten má vlastní stránku).
+Vyber jedno až dvě témata, kde je změna proti minulému číslu (porovnej čísla s předchozím
+`data/zpravy-mzd/<slug>.json`) nebo vazba na naše indikátory a `data/ochrana-zdravi.json`.
+
+**Zdroje a ověření (železné pravidlo platí celé):**
+1. Každé číslo z bulletinu ověř v původním zdroji, na který bulletin odkazuje (blok
+   `odkazy` u odstavce „Zdroj“ v přepisu) nebo který je v `data/zpravy-mzd-zdroje.json`:
+   WHO DON, ECDC, národní ústav dané země. Co ověřit nejde, cituj jako údaj MZd s datem.
+2. Přidej aspoň jeden zdroj ze země, kde se věc děje (úřad nebo seriózní místní médium),
+   v původním jazyce s českým popisem. U médií z nesvobodných zemí napiš, kdo je vydává.
+3. Odkaž na stránku přepisu (`zprava-mzd-<slug>.html`), na PDF a na článek MZd. **Odkaz
+   na PDF je povinný:** podle něj `scripts/build-zpravy-mzd.js` pozná, že číslo rozbor má,
+   a přestane ho nabízet.
+4. Žádná cestovní ani léčebná doporučení vlastními slovy; doporučení MZd jen jako citace
+   s odkazem. Hodnocení rizika pro ČR přebírej doslova od MZd/ECDC, nezesiluj ho.
+5. Poděkuj ministerstvu jednou větou, že bulletin vydává (stejný tón jako na stránce přepisu).
+
+**Zdroje k tématům:** objeví-li číslo téma, které v `data/zpravy-mzd-zdroje.json` chybí
+(test `tests/zpravy-mzd.test.js` hlídá jen platnost, ne úplnost), doplň ho: `vzor`, 1–4
+původní zdroje, 0–3 zpravodajství ze země. Každou adresu otevři a ověř (`npm run
+verify:zpravy-mzd-zdroje`); adresu, kterou jsi neviděl načtenou, nezapisuj. Pak `npm run
+build:zpravy-mzd` a stránky přepisů commitni spolu s článkem.
+
+**Fronta:** `topical_until` = `vydano` + 14 dní, aby rozbor předběhl evergreeny. Vyjde-li
+mezitím další číslo, rozbor staršího se už nepíše.
 
 ### 8.2 Datový rámec (před psaním, jen v pracovním souboru `reports/`)
 

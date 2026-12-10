@@ -2,16 +2,19 @@ name: Zprávy MZd — Týdenní monitoring zdravotních hrozeb
 
 # Každý týden zkontroluje kategorii „Monitoring hrozeb pro veřejné zdraví“ na
 # mzd.gov.cz (WordPress REST API), stáhne PDF nových čísel, převede je na text
-# (pdftotext z poppler-utils) a postaví stránky přepisů zprava-mzd-*.html
+# (pdftohtml z poppler-utils) a postaví stránky přepisů zprava-mzd-*.html
 # a rejstřík data/zpravy-mzd.json, ze kterého kreslí okénko „Co se děje“
-# na ochrana-zdravi.html. Když přibude nebo se změní číslo, otevře PR.
+# na ochrana-zdravi.html. Když přibude nebo se změní číslo, otevře PR. PR je
+# třída A (scripts/pr-gate.js, pravidlo zpravy-mzd): po zelených testech ho
+# zmerguje auto-merge GitHubu, vydavatel do toho nevstupuje. Rozbor k číslu
+# pak píše denní rutina (PROMPT_ROUTINE.md § 8.1a).
 #
-# Zátěž webu MZd: 1 dotaz na seznam článků, pak 2 dotazy (příloha + PDF) jen
+# Zátěž webu MZd: 1 dotaz na seznam článků denně, pak 2 dotazy (příloha + PDF) jen
 # na NOVÉ nebo upravené číslo. Bez jazykového modelu, deterministické.
 
 on:
   schedule:
-    - cron: '41 6 * * 5'    # pátek 06:41 UTC; MZd vydává obvykle ve středu až čtvrtek
+    - cron: '41 6 * * 1-5'  # pracovní dny 06:41 UTC; MZd vydává obvykle ve středu až čtvrtek, někdy se zpožděním
   workflow_dispatch:
 
 permissions:
@@ -44,7 +47,7 @@ jobs:
           git show origin/main:05_M1_Starter/data/ai-provoz.json > "$RUNNER_TEMP/ai-provoz.json"
           AI_PROVOZ_STATE="$RUNNER_TEMP/ai-provoz.json" node scripts/ai-provoz.js check
 
-      - name: Install poppler (pdftotext)
+      - name: Install poppler (pdftohtml)
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y poppler-utils
@@ -65,6 +68,10 @@ jobs:
       - name: Otevřít PR
         uses: peter-evans/create-pull-request@v7
         with:
+          # PR založený výchozím GITHUB_TOKENem nespustí další workflows (CI, brána,
+          # auto-merge třídy A); s AUTOMERGE_TOKEN ano. Bez secretu vznikne PR
+          # stejně, jen ho musí zmergovat člověk.
+          token: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
           branch: chore/zpravy-mzd
           base: main
           commit-message: 'data(zpravy-mzd): nové číslo Týdenního monitoringu zdravotních hrozeb'
@@ -77,6 +84,6 @@ jobs:
           body: |
             Rutina `zpravy-mzd.yml`: nové nebo upravené číslo bulletinu „Týdenní monitoring zdravotních hrozeb“ Ministerstva zdravotnictví, převedené z PDF na stránku přepisu s odkazem na originál.
 
-            - [ ] Otevřít novou stránku `zprava-mzd-*.html` a projet přepis proti PDF (nadpisy, pořadí sloupců, tabulky)
+            Třída A: po zelených testech se zmerguje sám. Přepis je strojový a stránka to čtenáři říká; při rozdílu platí originál v PDF, na který každá strana přepisu odkazuje.
             - [ ] Zkontrolovat okénko „Co se děje“ na `ochrana-zdravi.html` (hlavní téma, témata, odkazy)
             - [ ] Zvážit, jestli číslo stojí za článek

@@ -120,7 +120,7 @@ git push -u origin claude/<branch>
 ├── pracovni-ukoly.html         ← Dashboard úkolů z jednání orgánů MZ (hledání, termíny, časová osa)
 ├── vestniky-mz.html            ← Archiv obsahu Věstníků MZ 1998→ (fulltext, rok × kategorie, PDF odkazy)
 ├── ochrana-zdravi.html         ← Ochrana veřejného zdraví: respirační sezóna proti 25 letům (ARI/ILI), infekce z ISIN, koupací vody, hluk, riziková práce, vodovody a ČOV, matice krajů, krajské souvislosti s BH korekcí, „co stát nezveřejňuje“; src/ochrana-zdravi.js + .css, data/ochrana-zdravi.json (npm run data:ochrana-zdravi, docs/ochrana-zdravi-zdroje.md)
-├── zprava-mzd-*.html           ← Přepisy Týdenního monitoringu zdravotních hrozeb MZd (generuje scripts/build-zpravy-mzd.js z data/zpravy-mzd/*.json; fetcher ingest/fetchers/mzd_monitoring.js, workflow zpravy-mzd.yml každý pátek); okénko „Co se děje“ nahoře na ochrana-zdravi.html čte rejstřík data/zpravy-mzd.json
+├── zprava-mzd-*.html           ← Přepisy Týdenního monitoringu zdravotních hrozeb MZd (generuje scripts/build-zpravy-mzd.js z data/zpravy-mzd/*.json; fetcher ingest/fetchers/mzd_monitoring.js, workflow zpravy-mzd.yml každý pracovní den, PR třídy A se zmerguje sám; rozbor k číslu píše rutina, PROMPT_ROUTINE.md § 8.1a; odkazy na původní zdroje data/zpravy-mzd-zdroje.json); okénko „Co se děje“ nahoře na ochrana-zdravi.html čte rejstřík data/zpravy-mzd.json
 ├── indicator.html              ← Stránka jednoho indikátoru (?id=...)
 ├── 404.html
 ├── sw-pohotovosti.js           ← Service worker offline cache jen pro /pohotovost* (network-first, bílá listina cest)
@@ -272,7 +272,9 @@ npm run ai:provoz -- check              # Kill switch: exit 1 = provoz pozastave
 npm run validate:pojistovny # Dataset Srovnávače pojišťoven (součást validate:all)
 npm run validate:prilepky # Dataset pozměňovacích návrhů mimo předmět zákona (součást validate:all)
 npm run data:ochrana-zdravi # Geoportál MZd (koupací vody, ARI/ILI, hlukové mapy) + ISIN + KAPR + NRNP + ČSÚ vodovody → data/ochrana-zdravi-extrakty.json, data/ochrana-zdravi.json, regions.json, indicators.json (~30 s)
-npm run data:zpravy-mzd   # Týdenní monitoring zdravotních hrozeb MZd: WordPress REST mzd.gov.cz → PDF → pdftotext → data/zpravy-mzd/*.json + zprava-mzd-*.html + data/zpravy-mzd.json (jen stránky: npm run build:zpravy-mzd)
+npm run data:zpravy-mzd   # Týdenní monitoring zdravotních hrozeb MZd: WordPress REST mzd.gov.cz → PDF → pdftohtml -xml → data/zpravy-mzd/*.json + zprava-mzd-*.html + data/zpravy-mzd.json (jen stránky: npm run build:zpravy-mzd)
+npm run transform:zpravy-mzd # Znovu převede stažená čísla bulletinu MZd z PDF v cache (bez sítě) a přestaví stránky; po úpravě převodníku
+npm run verify:zpravy-mzd-zdroje # Ověří, že odkazy v data/zpravy-mzd-zdroje.json (původní zdroje a zpravodajství k tématům bulletinu) pořád žijí
 npm run data:prilepky    # Odchytávač: otevřená data Sněmovny → data/prilepky.json (psp.cz jde jen z GitHub Actions; denní běh = workflow prilepky.yml)
 node ingest/verify-pojistovny-prispevky.js # Znovu stáhne weby ZP a ověří, že citace u každé částky v data/pojistovny-prispevky.json na stránce pořád je (~3 min; drift = přeověřit příspěvek)
 npm run audit:pojistovny-uplnost # Má každá ze 7 ZP ve srovnávači stejná data? Tabulka dataset × pojišťovna a seznam mezer (údaj = to, co má vyplněné aspoň polovina ZP)

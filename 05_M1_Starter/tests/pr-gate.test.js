@@ -34,6 +34,11 @@ test('nová top-level stránka je C, úprava existující hub stránky je B, nov
   assert.equal(zaradSoubor(`${S}nova-sekce.html`, 'A').trida, 'C');
   assert.equal(zaradSoubor(`${S}o-projektu.html`, 'M').trida, 'B');
   assert.equal(zaradSoubor(`${S}clanek-novy-text-2026.html`, 'A').trida, 'B');
+  // Přepis bulletinu MZd staví workflow bez jazykového modelu: nová stránka i data jdou auto-merge.
+  assert.equal(zaradSoubor(`${S}zprava-mzd-monitoring-hrozeb-2026-49.html`, 'A').trida, 'A');
+  assert.equal(zaradSoubor(`${S}data/zpravy-mzd/monitoring-hrozeb-2026-49.json`, 'A').trida, 'A');
+  assert.equal(zaradSoubor(`${S}data/zpravy-mzd.json`, 'M').trida, 'A');
+  assert.equal(zaradSoubor(`${S}data/zpravy-mzd-zdroje.json`, 'M').trida, 'B', 'ruční výběr odkazů reviduje editor');
   assert.equal(zaradSoubor(`${S}indikator-neco.html`, 'A').trida, 'B');
 });
 

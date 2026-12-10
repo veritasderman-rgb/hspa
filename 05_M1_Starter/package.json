@@ -59,6 +59,8 @@
     "validate:prilepky": "node ingest/validate-prilepky.js",
     "data:zpravy-mzd": "node ingest/fetchers/mzd_monitoring.js && node scripts/build-zpravy-mzd.js",
     "build:zpravy-mzd": "node scripts/build-zpravy-mzd.js",
+    "transform:zpravy-mzd": "node ingest/fetchers/mzd_monitoring.js --z-cache && node scripts/build-zpravy-mzd.js",
+    "verify:zpravy-mzd-zdroje": "node ingest/verify-zpravy-mzd-zdroje.js",
     "data:ochrana-zdravi": "node ingest/fetchers/ochrana_zdravi.js && node ingest/build_ochrana_zdravi.js",
     "data:prilepky": "node ingest/fetchers/psp_prilepky.js",
     "validate:financing": "node ingest/validate-financing.js",

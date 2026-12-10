@@ -43,11 +43,12 @@ export const PRAVIDLA = [
   { trida: 'C', id: 'zavislosti',    test: p => /^05_M1_Starter\/package(-lock)?\.json$/.test(p) || /(^|\/)vercel\.json$/.test(p) || /(^|\/)\.env/.test(p) },
   { trida: 'C', id: 'semafor-pojistoven', test: p => p === `${S}data/pojistovny-semafor.json` }, // verdikty o jmenovaných institucích, metodika srovnávače § 6
   { trida: 'C', id: 'soukromi',      test: p => /^05_M1_Starter\/src\/(page-shared|analytics[^/]*|schema)\.js$/.test(p) },
-  { trida: 'C', id: 'nova-stranka',  status: ['A', 'R'], test: p => /^05_M1_Starter\/[^/]+\.html$/.test(p) && !/^05_M1_Starter\/(clanek|indikator)-[^/]+\.html$/.test(p) },
+  { trida: 'C', id: 'nova-stranka',  status: ['A', 'R'], test: p => /^05_M1_Starter\/[^/]+\.html$/.test(p) && !/^05_M1_Starter\/(clanek|indikator|zprava-mzd)-[^/]+\.html$/.test(p) },
   { trida: 'C', id: 'smazany-obsah', status: ['D'],      test: p => /^05_M1_Starter\/(clanek-[^/]+\.html|indicators\/[^/]+\.json)$/.test(p) },
 
   // ---- A · auto (před B, protože jde o konkrétní soubory uvnitř data/) ---------------------
   { trida: 'A', id: 'prehled-debat', status: ['M'], test: p => p === `${S}data/hlasy-debaty.json` }, // jen titulky a odkazy z RSS, validate-hlasy jiné pole odmítne
+  { trida: 'A', id: 'zpravy-mzd',    test: p => p === `${S}data/zpravy-mzd.json` || /^05_M1_Starter\/data\/zpravy-mzd\/[^/]+\.json$/.test(p) || /^05_M1_Starter\/zprava-mzd-[^/]+\.html$/.test(p) }, // strojový přepis úředního bulletinu MZd, bez vlastního textu; staví zpravy-mzd.yml
   { trida: 'A', id: 'radar',         status: ['M'], test: p => p === `${S}data/legislativa.json` },
   { trida: 'A', id: 'cerstvost',     test: p => p === `${S}data/freshness.json` || /^05_M1_Starter\/data\/snapshot-\d{4}-\d{2}-\d{2}\.json$/.test(p) },
   { trida: 'A', id: 'covery',        test: p => p.startsWith(`${S}assets/covers/`) },

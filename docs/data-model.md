@@ -2232,7 +2232,11 @@ Extrakty pro `data/indicators.json` jsou v `data/ochrana-zdravi-extrakty.json` (
 | `obdobi` | období z titulní strany PDF („9. listopadu až 29. listopadu 2026“) |
 | `vydano` | datum článku na mzd.gov.cz |
 | `temata` | seznam témat z těla článku (autoritativní, ne z PDF) |
-| `stran`, `prepis[]` | počet stran a přepis `[{ strana, bloky: [{ t: 'h2'\|'h3'\|'p', x }] }]` |
+| `stran`, `prepis[]` | počet stran a přepis `[{ strana, bloky }]`. Blok je `{ t: 'h2'\|'h3'\|'h4'\|'p'\|'kicker', x, odkazy? }` (`odkazy[]` = `{ url, text }` z odkazů v PDF, bez `utm_*`), `{ t: 'kpi', x, polozky: [{ cislo, popis }] }` (řada velkých čísel s popisky) nebo `{ t: 'table', hlavicka[], radky[][] }`. Strana bez textu (`bloky: []`) je v originálu jen obrázek. Převod: `pdftohtml -xml` (poloha, písmo, tučnost, odkazy); po úpravě převodníku `npm run transform:zpravy-mzd` znovu převede čísla z PDF v cache bez sítě |
 | `zdroj` | `clanek_url`, `pdf_url`, `wp_id`, `upraveno` (změna článku spustí nový převod), `pdf_sha256`, `stazeno` |
+
+`data/zpravy-mzd-zdroje.json` (ruční, třída B): `temata[]` s `id`, `nazev`, `vzor` (regulární výraz; téma se k číslu přiřadí, když sedí na některé téma nebo nadpis čísla) a `zdroje[]` = `{ nazev, url, kdo, typ: 'původní zdroj'|'zpravodajství', jazyk, zeme?, pozn? }`. Stránka přepisu z nich kreslí sekci „Kde si to přečíst z první ruky“. Každá adresa musí být před zápisem ověřená; `npm run verify:zpravy-mzd-zdroje` hlásí rozbité odkazy (403/406 od webů, které roboty odmítají, jen jako neověřené).
+
+Na stránce přepisu se z dat kreslí: řada čísel (`kpi`, rozpočítá se při dojetí na obrazovku), pruhy z prvního číselného sloupce tabulky a křivka „jak se údaj měnil od bulletinu k bulletinu“ (`sestavRady`: stejné první slovo nadpisu strany a stejný popisek prvního čísla aspoň ve třech číslech po sobě). Grafy ministerstva se nepřebírají.
 
 `data/zpravy-mzd.json` (rejstřík pro okénko „Co se děje“): `zdroj` (kategorie na mzd.gov.cz) a `cisla[]` od nejnovějšího, každé s `slug`, `tydny`, `obdobi`, `vydano`, `stran`, `temata`, `hlavni` (odstavec pod „Hlavní téma“ z druhé strany, zkrácený na celé věty), `prepis` (soubor stránky), `pdf_url`, `clanek_url`, `rozbory[]` (naše publikované články, které na PDF nebo článek MZd odkazují). Krátkou zprávu za ČR se automaticky nevytahuje: sloupce v PDF se prolínají.

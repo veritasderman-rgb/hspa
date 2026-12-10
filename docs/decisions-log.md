@@ -13,6 +13,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 - **Proč**: Vydavatel požádal o ověření všech tvrzení a dat na stránce.
 - **Důsledek**: U hlukových map brát kraj vždy ze sloupce `Kraj`. U ISIN od roku 2025 vždy ukazovat podíl hlášení z EWS, když je aspoň pětina; meziroční a krajská srovnání boreliózy a planých neštovic jsou jím zkreslená. Celostátní součet hluku je horní odhad (vrstvy se sčítají). Nejnižší q krajských souvislostí je po opravě 0,26.
 
+## 2026-12-10 — Přepisy bulletinu MZd: nový převod, grafy, zdroje ze zemí, provoz bez vydavatele
+
+- **PR**: `claude/zpravy-mzd-format-zdroje`, třída C (brána, workflow, prompt rutiny)
+- **Co**: Převod PDF přepsán z `pdftotext -bbox-layout` na `pdftohtml -xml`. Z polohy a písma skládá tabulky, řady čísel s popisky, tučné úvody odstavců jako mezititulky, pořadí sloupců, odstavce přes zlom strany a zachovává odkazy z PDF. Stránka přepisu kreslí pruhy z tabulek, křivku vývoje přes čísla bulletinu a rozpočítává velká čísla. Přibyl ruční výběr původních zdrojů a zpravodajství ze zemí, kde se věc děje (`data/zpravy-mzd-zdroje.json`). Brána řadí přepisy do třídy A, workflow běží každý pracovní den s `AUTOMERGE_TOKEN`, rutina píše ke každému číslu rozbor (§ 8.1a).
+- **Proč**: Vydavatel chtěl čitelnější stránku, čísla jako grafy, odkazy na původní informace a aby nová čísla i články k nim vznikaly bez něj.
+- **Důsledek**: Nová stránka `zprava-mzd-*.html` už není třída C. Je to strojový přepis úředního díla bez vlastního textu, stejná logika jako přehled debat. Rozbor rutiny zůstává třída B (editor). Grafy ministerstva nepřebíráme; kreslíme jen z čísel, která jsou v textu, a stránka to říká. Odkaz ve zdrojích bez ověření načtením se nezapisuje. Nevracet převod na `pdftotext`: neumí tučnost ani odkazy a tabulky rozsype do odstavců.
+
 ## 2026-12-10 — Přepisy Týdenního monitoringu zdravotních hrozeb MZd, okénko „Co se děje“, pryč „Další krok“
 
 - **PR**: `claude/zpravy-infekce`, třída C (nový workflow)
