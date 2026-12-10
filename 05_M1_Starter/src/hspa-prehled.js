@@ -131,7 +131,7 @@ function renderDimensions(indicators, dimensions) {
           <div class="hspa-dim-card-score">${score != null ? score : '—'}<span class="hspa-dim-card-score-unit">/100</span></div>
           <div class="hspa-dim-card-meta">${stats.total} ukazatel${stats.total === 1 ? '' : (stats.total < 5 ? 'y' : 'ů')} · ${stats.good} dobré · ${stats.bad} kritické</div>
         </div>
-        <a class="hspa-dim-card-link" href="index.html#dim=${encodeURIComponent(d.id)}">Otevřít ukazatele →</a>
+        <a class="hspa-dim-card-link" href="stav.html#dim=${encodeURIComponent(d.id)}">Otevřít ukazatele →</a>
       </article>
     `;
   }).join('');

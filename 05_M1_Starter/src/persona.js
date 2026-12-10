@@ -140,7 +140,7 @@ function renderIndicatorGrid(persona, gridInds) {
     <section class="persona-section persona-grid-section" aria-labelledby="pGridH">
       <div class="persona-section-head">
         <h2 class="persona-section-h" id="pGridH">Přehled indikátorů pro vás</h2>
-        <a class="persona-section-all" href="index.html#indicatorsSection">Všechny indikátory →</a>
+        <a class="persona-section-all" href="stav.html#indicatorsSection">Všechny indikátory →</a>
       </div>
       <p class="persona-grid-note">${gridInds.length} vybraných ukazatelů blízkých této perspektivě — hodnota, srovnání s OECD/EU a trend. Klik otevře plný detail.</p>
       <div class="card-grid">${cards}</div>

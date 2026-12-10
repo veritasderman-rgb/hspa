@@ -599,8 +599,8 @@ export function renderModuleNav(activeId, { popups = 'auto' } = {}) {
     {
       id: 'indicators',
       label: 'Indikátory',
-      href: 'index.html',
-      match: ['index.html', '/', 'diagnoza.html'],
+      href: 'stav.html',
+      match: ['stav.html', 'diagnoza.html'],
       children: [
         { id: 'hspa-prehled', label: 'HSPA přehled',   href: 'hspa-prehled.html', match: ['hspa-prehled.html'] },
         { id: 'kvalita-pece', label: 'Kvalita péče',   href: 'kvalita-pece.html', match: ['kvalita-pece.html'] },

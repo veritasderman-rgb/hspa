@@ -21,8 +21,8 @@
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
-<script src="assets/vendor/chart.umd.min.js" defer></script>
 <link rel="stylesheet" href="src/styles.min.css">
+<link rel="stylesheet" href="src/home.css">
 <link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
   <link rel="canonical" href="https://skorezdravotnictvi.cz/" data-seo-injected="1">
   <meta property="og:url" content="https://skorezdravotnictvi.cz/" data-seo-injected="1">
@@ -81,19 +81,30 @@
 
 <main id="content">
 
-  <div id="status" class="status hidden" aria-live="polite"></div>
+  <!-- ── TITULNÍ STRANA ───────────────────────────────────────────────
+    Vlevo článek dne (nejnovější vydaný text), uprostřed další texty (počet podle výšky článku dne),
+    vpravo telegraf: cizí titulky z přehledu „Zdravotnictví dnes“.
+    Plní src/home.js z data/articles.json a data/hlasy-debaty.json.
+  -->
+  <section class="hn-front" aria-labelledby="hnLeadH">
+    <article class="hn-lead" id="hnLead">
+      <div class="ed-kicker" id="hnLeadKicker">Článek dne</div>
+      <h1 class="ed-hero-headline hn-lead-h" id="hnLeadH">Zdravotnictví v datech a souvislostech</h1>
+      <p class="hn-lead-perex" id="hnLeadPerex">Každý den nový text o českém zdravotnictví, postavený na veřejných datech a primárních zdrojích.</p>
+      <p class="hn-lead-meta" id="hnLeadMeta"><a href="clanky.html">Všechny články →</a></p>
+    </article>
 
-  <section class="ed-hero brand-pattern-bg" id="edHero" aria-labelledby="edHeroHeadline">
-    <div class="ed-hero-content">
-      <div class="ed-kicker">Stav českého zdravotnictví · <span id="edHeroDate"></span></div>
-      <h1 class="ed-hero-headline" id="edHeroHeadline">Češi se dožívají vyššího věku, ale zdravějších let mají méně než průměr OECD.</h1>
-      <p class="ed-hero-hspa-line">HSPA měří, jestli zdravotnictví zlepšuje zdraví, je dostupné, kvalitní a finančně udržitelné. <a href="o-projektu.html">O projektu →</a></p>
-      <div class="ed-hero-cta-row">
-        <a class="ed-hero-cta ed-hero-cta-primary" href="#indicatorsSection">Prozkoumat dashboard ↓</a>
-        <a class="ed-hero-cta ed-hero-cta-secondary" href="clanky.html">Číst články →</a>
-      </div>
+    <div class="hn-next-col">
+      <h2 class="hn-col-h">Dál čtěte</h2>
+      <ol class="hn-next" id="hnNext"></ol>
     </div>
-    <aside class="ed-hero-viz" id="edHeroViz" aria-label="Naděje dožití v Česku — vývoj"></aside>
+
+    <aside class="hn-telegraf" aria-labelledby="hnTelH">
+      <h2 class="hn-col-h" id="hnTelH">O čem se dnes mluví</h2>
+      <ul class="hn-tel-list" id="hnTelegraf"></ul>
+      <p class="hn-tel-more">Cizí titulky nepřebíráme, jen na ně odkazujeme.
+        <a href="hlasy.html">Celý přehled Zdravotnictví dnes →</a></p>
+    </aside>
   </section>
 
   <!-- ── AKUTNÍ PÁS ───────────────────────────────────────────────────
@@ -102,7 +113,7 @@
     pohotovost pro dítě, si personu nevybírá. Proto samostatný pruh hned
     za hero, ne karta mezi analytickými nástroji.
   -->
-  <aside class="home-urgent" aria-labelledby="homeUrgentH">
+  <aside class="home-urgent hn-urgent" aria-labelledby="homeUrgentH">
     <div class="home-urgent-body">
       <p class="home-urgent-kicker">Potřebujete pomoc teď?</p>
       <h2 class="home-urgent-h" id="homeUrgentH">Najděte pohotovost, která má právě otevřeno</h2>
@@ -118,6 +129,22 @@
         nehledejte pohotovost a volejte <a href="tel:155">155</a>.</p>
     </div>
   </aside>
+
+  <!-- ── DATA ── číslo dne + sedm otázek, každá vede do okruhu datové stránky. -->
+  <section class="hn-data" aria-labelledby="hnDataH">
+    <div class="hn-data-head">
+      <div class="ed-kicker">Data</div>
+      <h2 class="ed-areas-h" id="hnDataH">Stav zdravotnictví v číslech</h2>
+      <p class="hn-data-lead">Sedm otázek, na které odpovídají ověřená data. Každá má vlastní okruh se čtyřmi čísly a srovnáním s Evropou.</p>
+    </div>
+    <div class="hn-data-grid">
+      <a class="hn-cislo" id="hnCislo" href="stav.html">
+        <span class="hn-cislo-k">Číslo dne</span>
+      </a>
+      <ol class="hn-okruhy" id="hnOkruhy"></ol>
+    </div>
+    <p class="hn-data-more"><a href="stav.html">Celá datová stránka: okruhy, dimenze, kraje, peníze a všechny indikátory →</a></p>
+  </section>
 
   <section class="home-you" id="homeYou" aria-labelledby="homeYouHead">
     <div class="ed-kicker">Prakticky</div>
@@ -140,16 +167,14 @@
       </a>
       <a class="home-you-card home-you-card-tools" href="nastroje.html">
         <span class="home-you-q">Chci si to vyzkoušet sám</span>
-        <span class="home-you-a">Osm interaktivních nástrojů a her: simulátor reforem, barometr slibů, model systému, kvíz i hra na ministra.</span>
+        <span class="home-you-a">Interaktivní nástroje a hry: simulátor reforem, barometr slibů, model systému, kvíz i hra na ministra.</span>
         <span class="home-you-cta">Všechny nástroje →</span>
       </a>
     </div>
-    <h3 class="home-you-nums-h">Čtyři čísla o českém zdravotnictví</h3>
-    <aside class="ed-hero-stats home-snapshot-stats" id="edHeroStats" aria-label="Klíčová čísla"></aside>
   </section>
 
   <section class="home-rozcestnik" aria-labelledby="rozcestnikHead">
-    <div class="ed-kicker">Kudy do dashboardu</div>
+    <div class="ed-kicker">Kudy na web</div>
     <h2 class="ed-areas-h" id="rozcestnikHead">Co vás sem přivádí?</h2>
     <p class="home-rozcestnik-lead">Vyberte, odkud se na zdravotnictví díváte — nasměrujeme vás rovnou k tomu, co dává největší smysl.</p>
     <ul class="rozcestnik-grid">
@@ -210,13 +235,11 @@
     </ul>
   </section>
 
-  <section class="home-articles home-articles-prominent" id="homeArticles" aria-labelledby="homeArticlesHead">
-    <div class="ed-kicker">Z dat vznikají články</div>
-    <h3 class="ed-areas-h" id="homeArticlesHead">Co se v dashboardu dá taky číst</h3>
-    <p class="home-articles-lead">
-      Nejnovější texty z editorial řady — výběry z dat, kontext, mezinárodní inspirace, politické a systémové souvislosti.
-      <a class="home-articles-all" href="clanky.html">Všechny články →</a>
-    </p>
+  <!-- ── DALŠÍ TEXTY ── seznam zapéká scripts/prerender-homepage.js (statické karty pro
+    vyhledávače), src/home.js ho po načtení přepíše texty, které nejsou nahoře. -->
+  <section class="hn-more" aria-labelledby="hnMoreH">
+    <div class="ed-kicker">Z redakce</div>
+    <h2 class="ed-areas-h" id="hnMoreH">Další texty</h2>
     <ol class="home-articles-grid" id="homeArticlesGrid">
       <li class="home-article-card">
         <a class="home-article-link" href="clanek-aivezdravotnictvi-portal-aktuality-2026.html">
@@ -291,234 +314,14 @@
         </a>
       </li>
     </ol>
-    <nav class="home-rubrics-row" id="homeRubricsRow" aria-label="Rubriky článků"></nav>
-  </section>
-
-
-
-  <section class="ed-dims" id="edDims" aria-labelledby="edDimsHeadline">
-    <div class="ed-kicker">Jak jsme na tom</div>
-    <h3 class="ed-dims-headline" id="edDimsHeadline">Šest dimenzí výkonu</h3>
-    <div class="ed-dims-grid" id="edDimsGrid"></div>
-    <a class="ed-dims-more" href="hspa-prehled.html">Plný přehled rámce →</a>
-  </section>
-
-  <details class="hero" id="heroDetails">
-    <summary>
-      <span class="hero-summary-text">
-        <span class="hero-summary-q">Co je HSPA</span>
-        <span class="hero-summary-hint">Klikněte pro vysvětlení rámce, autorů a zdrojů</span>
-      </span>
-      <span class="hero-summary-icon" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </span>
-    </summary>
-    <div class="hero-content">
-      <p>
-        <strong>Health System Performance Assessment</strong> (HSPA, hodnocení výkonnosti zdravotního systému) je rámec pro systematické měření, jak zdravotnictví plní své cíle — zlepšuje zdravotní stav populace, je dostupné, kvalitní, bezpečné, finančně udržitelné a spravedlivě financované. Koncept zavedli v roce 2000 <a href="https://apps.who.int/iris/handle/10665/66267" target="_blank" rel="noopener">Christopher J. L. Murray a Julio Frenk</a> ve studii pro Světovou zdravotnickou organizaci, která se stala základem WHO World Health Report 2000.
-      </p>
-      <p>
-        Národní český rámec HSPA zpracovala v letech 2021–2023 <strong>Zdravotnická divize OECD</strong> ve spolupráci s <strong>Generálním ředitelstvím Evropské komise pro podporu strukturálních reforem</strong> (DG REFORM). Z české strany ho vedlo <strong>Ministerstvo zdravotnictví ČR</strong>.
-      </p>
-      <p class="hero-sources">
-        <strong>Hlavní zdrojový dokument:</strong>
-        <a href="https://www.oecd.org/en/publications/health-system-performance-assessment-framework-for-the-czech-republic_5d59b667-en.html" target="_blank" rel="noopener">OECD (2023): Health System Performance Assessment Framework for the Czech Republic</a> · DOI <a href="https://doi.org/10.1787/5d59b667-en" target="_blank" rel="noopener">10.1787/5d59b667-en</a>
-      </p>
-    </div>
-  </details>
-
-  <section class="section" id="indicatorsSection">
-    <div class="scorecard" id="scorecard" role="region" aria-label="Souhrnný přehled signálů">
-      <div class="sc-tile sc-total"><span class="sc-num" id="scTotal">0</span><span class="sc-lbl">Celkem</span></div>
-      <div class="sc-tile sc-good"><span class="sc-num" id="scGood">0</span><span class="sc-lbl">Dobré</span></div>
-      <div class="sc-tile sc-warn"><span class="sc-num" id="scWarn">0</span><span class="sc-lbl">Ke sledování</span></div>
-      <div class="sc-tile sc-bad"><span class="sc-num" id="scBad">0</span><span class="sc-lbl">Kritické</span></div>
-      <div class="sc-tile sc-neutral"><span class="sc-num" id="scNeutral">0</span><span class="sc-lbl">Bez benchmarku</span></div>
-    </div>
-
-    <div class="home-extremes" id="homeExtremes" aria-label="Kde je Česko nejlepší a kde nejhorší">
-      <div class="home-extremes-col home-extremes-good">
-        <h3 class="home-extremes-h">Kde jsme na tom dobře</h3>
-        <ul class="home-extremes-list" id="homeExtremesGood"></ul>
-      </div>
-      <div class="home-extremes-col home-extremes-bad">
-        <h3 class="home-extremes-h">Kde zaostáváme</h3>
-        <ul class="home-extremes-list" id="homeExtremesBad"></ul>
-      </div>
-    </div>
-    <p class="home-extremes-more"><a href="hspa-prehled.html">Úplný přehled podle oblastí →</a></p>
-
-    <details class="home-allind" id="indicatorsFull">
-      <summary class="home-allind-summary">Zobrazit všechny indikátory s filtry a hledáním</summary>
-    <div class="section-title">
-      <h3 id="gridTitle">Indikátory výkonnosti zdravotního systému</h3>
-      <span class="badge" id="gridBadge">0 indikátorů</span>
-    </div>
-    <p class="grid-area-desc hidden" id="gridAreaDesc"></p>
-
-    <div class="filter-bar" id="filterPanel" role="search" aria-label="Filtrovat indikátory">
-      <div class="filter-bar-main">
-        <input type="search" id="searchBox" class="search-box" placeholder="Hledat indikátor…" aria-label="Vyhledat indikátor">
-        <select id="frameworkFilter" class="sort-select" aria-label="Filtr podle rámce">
-          <option value="all">Všechny rámce</option>
-          <option value="hspa">Striktní HSPA</option>
-          <option value="monitoring">Doplňkový monitoring</option>
-        </select>
-        <select id="dimensionFilter" class="sort-select" aria-label="Filtr podle dimenze HSPA">
-          <option value="all">Všechny dimenze</option>
-          <option value="zdravi">Zdraví</option>
-          <option value="dostupnost">Dostupnost</option>
-          <option value="kvalita">Kvalita</option>
-          <option value="bezpecnost">Bezpečnost</option>
-          <option value="efektivita">Efektivita</option>
-          <option value="spravedlnost">Spravedlnost</option>
-        </select>
-        <select id="areaFilter" class="sort-select" aria-label="Filtr podle oblasti HSPA">
-          <option value="all">Všechny oblasti</option>
-          <option value="Výsledky">Výsledky — zdraví populace</option>
-          <option value="Výstupy">Výstupy — kvalita, dostupnost, výdaje</option>
-          <option value="Procesy">Procesy — péče a prevence</option>
-          <option value="Struktury">Struktury — lidé, lůžka, tech</option>
-        </select>
-        <select id="sortSelect" class="sort-select" aria-label="Řazení">
-          <option value="default">Výchozí pořadí</option>
-          <option value="signal">Kritické první</option>
-          <option value="name">Název A–Z</option>
-          <option value="trend">Meziroční změna</option>
-        </select>
-        <label class="filter-verif-toggle" title="Skrýt předběžné a ilustrativní indikátory (zobrazit jen ověřené z live fetcheru)">
-          <input type="checkbox" id="verifiedOnlyFilter">
-          <span>Pouze ověřené</span>
-        </label>
-        <button class="btn-export" id="btnExportCsv" title="Stáhnout zobrazené indikátory jako CSV">Export CSV</button>
-      </div>
-    </div>
-
-    <div class="card-grid" id="indicatorGrid">
-      <div class="skeleton-card" aria-hidden="true"></div>
-      <div class="skeleton-card" aria-hidden="true"></div>
-      <div class="skeleton-card" aria-hidden="true"></div>
-      <div class="skeleton-card" aria-hidden="true"></div>
-      <div class="skeleton-card" aria-hidden="true"></div>
-      <div class="skeleton-card" aria-hidden="true"></div>
-    </div>
-    <div class="empty-state hidden" id="emptyState">
-      <p class="empty-state-msg">Pro tento filtr nejsou data.</p>
-      <div class="empty-state-actions">
-        <button class="empty-state-btn" id="emptyStateClear">Vymazat filtry</button>
-        <button class="empty-state-btn empty-state-btn-sec" id="emptyStateResults">Zobrazit Výsledky</button>
-      </div>
-    </div>
-    </details>
-  </section>
-
-  <section class="section regions-section" id="regionsSection">
-    <div class="section-title">
-      <h3>Regionální rozpad</h3>
-      <span class="desc" id="regionsBadge"></span>
-    </div>
-    <div class="regions-controls">
-      <label for="regionsSelect" class="regions-label">Indikátor:</label>
-      <select id="regionsSelect" class="regions-select" aria-label="Vyberte indikátor pro regionální graf"></select>
-    </div>
-    <div class="regions-wrap">
-      <div class="regions-chart-wrap"><canvas id="regionsChart" aria-label="Sloupcový graf 14 krajů ČR"></canvas></div>
-      <div class="regions-table-wrap">
-        <table class="regions-table" id="regionsTable">
-          <thead><tr><th>Kraj</th><th id="regionsTableValueHeader">Hodnota</th><th>Δ od průměru ČR</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-    <aside class="regions-teaser" aria-labelledby="regionsTeaserTitle">
-      <div class="regions-teaser-eyebrow">Krajský pohled</div>
-      <h4 class="regions-teaser-h" id="regionsTeaserTitle">Jak si stojí váš kraj?</h4>
-      <p class="regions-teaser-text">
-        Tento sloupec ukazuje 14 krajů na jednom indikátoru. Krajský pohled dovolí kompletní rozpad &mdash; všech 39 datových řezů včetně mortality, screeningových programů, čekacích dob a personální kapacity, s vyznačením krajů nad a pod průměrem ČR a s návazností na zdrojové datové sady ÚZIS, ČSÚ a OECD.
-      </p>
-      <a class="regions-teaser-cta" id="regionsTeaserCta" href="kraje.html">
-        Otevřít krajský pohled
-        <span class="regions-teaser-arrow" aria-hidden="true">&rarr;</span>
-      </a>
-    </aside>
-  </section>
-
-  <section class="section finance-section" id="financeSection" aria-labelledby="financeHeading">
-    <div class="section-title">
-      <h3 id="financeHeading">Kam jdou peníze</h3>
-      <span class="desc">Úhrady 7 zdravotních pojišťoven · 2023 · 459 mld Kč</span>
-    </div>
-    <p class="finance-lead">
-      Veřejné zdravotní pojištění je z 96&nbsp;% jediným zdrojem financování českého zdravotnictví. V roce 2023 vyplatilo všech sedm pojišťoven dohromady <strong>459 miliard korun</strong> &mdash; <strong>42&nbsp;226&nbsp;Kč ročně na pojištěnce</strong>. Pololetí 2024 už ukazuje tempo růstu <strong>+10,7&nbsp;%</strong> meziročně, výrazně nad inflací. Struktura výdajů ale zůstává v posledních letech stabilní.
-    </p>
-    <div class="finance-wrap">
-      <div class="finance-chart-wrap">
-        <canvas id="financeDonut" aria-label="Donut graf struktury úhrad zdravotních pojišťoven podle segmentů péče"></canvas>
-        <div class="finance-chart-center" aria-hidden="true">
-          <div class="finance-chart-center-value"><span class="av-counter" data-value="459" data-duration="1600">0</span></div>
-          <div class="finance-chart-center-unit">mld Kč</div>
-          <div class="finance-chart-center-year">2023</div>
-        </div>
-      </div>
-      <div class="finance-tiles">
-        <a class="finance-tile finance-tile-luzkova" href="indikator-podil_vydaje_luzkova_pece.html" aria-label="Detail: Lůžková péče 55,9 %">
-          <span class="finance-tile-fill" data-target-width="55.9"></span>
-          <span class="finance-tile-dot" aria-hidden="true"></span>
-          <span class="finance-tile-label">Lůžková péče</span>
-          <span class="finance-tile-value"><span class="av-counter" data-value="55.9" data-decimals="1" data-duration="1100">0</span>&nbsp;%</span>
-          <span class="finance-tile-abs"><span class="av-counter" data-value="256.7" data-decimals="1" data-duration="1400">0</span>&nbsp;mld&nbsp;Kč</span>
-        </a>
-        <a class="finance-tile finance-tile-ambul" href="indikator-podil_vydaje_ambulantni_pece.html" aria-label="Detail: Ambulantní péče 28,5 %">
-          <span class="finance-tile-fill" data-target-width="28.5"></span>
-          <span class="finance-tile-dot" aria-hidden="true"></span>
-          <span class="finance-tile-label">Ambulantní péče</span>
-          <span class="finance-tile-value"><span class="av-counter" data-value="28.5" data-decimals="1" data-duration="1100">0</span>&nbsp;%</span>
-          <span class="finance-tile-abs"><span class="av-counter" data-value="131" data-decimals="0" data-duration="1300">0</span>&nbsp;mld&nbsp;Kč</span>
-        </a>
-        <a class="finance-tile finance-tile-leky" href="indikator-podil_vydaje_leky.html" aria-label="Detail: Léky 9,9 %">
-          <span class="finance-tile-fill" data-target-width="9.9"></span>
-          <span class="finance-tile-dot" aria-hidden="true"></span>
-          <span class="finance-tile-label">Léky (recept)</span>
-          <span class="finance-tile-value"><span class="av-counter" data-value="9.9" data-decimals="1" data-duration="1100">0</span>&nbsp;%</span>
-          <span class="finance-tile-abs"><span class="av-counter" data-value="45.6" data-decimals="1" data-duration="1200">0</span>&nbsp;mld&nbsp;Kč</span>
-        </a>
-        <div class="finance-tile finance-tile-other" aria-label="Ostatní segmenty">
-          <span class="finance-tile-fill" data-target-width="5.7"></span>
-          <span class="finance-tile-dot" aria-hidden="true"></span>
-          <span class="finance-tile-label">Ostatní</span>
-          <span class="finance-tile-value"><span class="av-counter" data-value="5.7" data-decimals="1" data-duration="1100">0</span>&nbsp;%</span>
-          <span class="finance-tile-abs"><span class="av-counter" data-value="25.7" data-decimals="1" data-duration="1200">0</span>&nbsp;mld&nbsp;Kč</span>
-          <span class="finance-tile-sub">pomůcky, stomatologie, lázně, doprava&nbsp;+&nbsp;ZZS</span>
-        </div>
-      </div>
-    </div>
-    <aside class="finance-cta">
-      <p class="finance-cta-text">
-        Stojí za přečtení: jak je možné, že 56&nbsp;% výdajů jde do nemocnic — když OECD průměr je 30&nbsp;%? A jestli má smysl tlačit na přesun péče do ambulancí.
-      </p>
-      <a class="finance-cta-link" href="clanek-financovani-segmenty-2026.html">
-        Číst článek: Kam plyne 459 miliard
-        <span aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="finance-cta-link finance-cta-link-secondary" href="financovani.html">
-        Podrobná analýza financování
-        <span aria-hidden="true">&rarr;</span>
-      </a>
-    </aside>
+    <nav class="home-rubrics-row" id="hnRubriky" aria-label="Rubriky článků"></nav>
+    <p class="hn-data-more"><a href="clanky.html">Všechny články →</a></p>
   </section>
 
 </main>
 
 <footer class="bottom" id="siteFooter"></footer>
 
-<div class="modal-backdrop hidden" id="modalBackdrop" aria-hidden="true">
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="modalClose" aria-label="Zavřít detail">×</button>
-    <div id="modalContent"></div>
-  </div>
-</div>
-
-<script type="module" src="src/app.js"></script>
-
+<script type="module" src="src/home.js"></script>
 </body>
 </html>

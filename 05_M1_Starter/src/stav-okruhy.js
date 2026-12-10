@@ -1,4 +1,4 @@
-// Čtené okruhy datové stránky (návrh: navrh-data.html).
+// Čtené okruhy datové stránky (stav.html).
 //
 // Okruh = otázka + úvod bez čísel + čtyři indikátory (data/okruhy.json).
 // Všechna čísla, srovnání s průměrem EU/OECD i věta „kolik čísel vychází hůř“

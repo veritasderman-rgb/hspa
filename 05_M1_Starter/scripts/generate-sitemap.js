@@ -80,6 +80,7 @@ export const SITEMAP_EXCLUDED = {
 export const STATIC_PAGES = [
   { loc: '/', priority: '1.0', changefreq: 'daily' },
   { loc: '/clanky.html', priority: '0.9', changefreq: 'daily' },
+  { loc: '/stav.html', priority: '0.9', changefreq: 'weekly' },
   { loc: '/hspa-prehled.html', priority: '0.9', changefreq: 'weekly' },
   { loc: '/tematicke-linie.html', priority: '0.8', changefreq: 'weekly' },
   { loc: '/kraje.html', priority: '0.8', changefreq: 'weekly' },
