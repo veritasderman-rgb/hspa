@@ -76,7 +76,7 @@ test('okresy · hlavní sitemapa okresní stránky nevede (přesměrovány na po
 
 test('okresy · každá stará adresa má 301 na pohotovost.app', () => {
   const vercel = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'vercel.json'), 'utf8'));
-  const red = new Map((vercel.redirects ?? []).map(r => [r.source, r]));
+  const red = new Map((vercel.redirects ?? []).filter(r => !r.has).map(r => [r.source, r]));
   for (const src of ['/pohotovosti', '/pohotovosti.html']) {
     assert.equal(red.get(src)?.destination, 'https://pohotovost.app/', `${src} → pohotovost.app`);
     assert.equal(red.get(src)?.permanent, true);

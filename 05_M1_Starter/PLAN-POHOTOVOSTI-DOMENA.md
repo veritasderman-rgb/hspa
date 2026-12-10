@@ -108,6 +108,20 @@ z něj jen sestavuje. **Přebuild = každý deploy** (Vercel spouští build com
 
 Stránky jsou několik týdnů staré, SEO reset je zanedbatelný; 301 zachová, co Google stihl zaindexovat.
 
+## Past: Vercel čte vercel.json z Root Directory, ne z distu
+
+Projekt `pohotovost-app` má Root Directory `05_M1_Starter`, takže Vercel u něj čte
+**`05_M1_Starter/vercel.json`**. Vygenerovaný `dist-pohotovosti/vercel.json` se nepoužije. První nasazení
+proto dostalo hlavičky HSPA (`Permissions-Policy: geolocation=()` vypnula hledání podle polohy) a okresní
+aliasy (`/brno-mesto` → `/brno`) vracely 404. Funkce z `api/` a cron se nasadí i do `pohotovost-app`;
+bez `CRON_SECRET` v tom projektu cron vrací 401 a nic nerozesílá.
+
+Oprava (10. 12. 2026): pravidla distu jsou v kořenovém `vercel.json` s `has: [{ type: "host" }]`
+na `pohotovost.app` a náhledové domény `pohotovost-app*.vercel.app`, bezpečnostní hlavičky
+a přesměrování HSPA mají `missing` na tutéž podmínku. Po změně okresů, měst nebo hlaviček v
+`scripts/build-pohotovosti-site.js` spusť `npm run sync:pohotovosti-vercel`; shodu hlídá
+`tests/pohotovosti-site.test.js`.
+
 ## Co ještě zbývá (follow-up)
 
 - **Ořezaný CSS.** Dist zatím nese celý `styles.min.css` (~470 kB, po kompresi ~70 kB). Bezpečný ořez vyžaduje

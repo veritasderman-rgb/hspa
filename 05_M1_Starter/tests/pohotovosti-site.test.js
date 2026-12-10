@@ -236,6 +236,41 @@ test('site · sitemap, robots, manifest a vercel.json jsou konzistentní s domé
   for (const o of manifest.okresy) assert.ok(fs.existsSync(path.join(OUT, `${o.slug}.html`)) || red(`/${o.slug}`), `okres ${o.slug} má kam dojít`);
 });
 
+test('site · kořenový vercel.json nese pravidla distu pro hostitele pohotovost.app', () => {
+  // Vercel čte vercel.json z Root Directory projektu (05_M1_Starter), ne z výstupního
+  // adresáře. Vygenerovaný dist-pohotovosti/vercel.json se proto na pohotovost.app
+  // neuplatní: jeho přesměrování a hlavičky musí být v kořenovém vercel.json
+  // s podmínkou na hostitele, jinak tam platí hlavičky HSPA (geolocation=()).
+  const dist = JSON.parse(read('vercel.json'));
+  const root = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'vercel.json'), 'utf8'));
+  const hostValues = new Set([...root.redirects, ...root.headers]
+    .flatMap(r => [...(r.has ?? []), ...(r.missing ?? [])]).filter(c => c.type === 'host').map(c => c.value));
+  assert.equal(hostValues.size, 1, 'jedna sdílená podmínka na hostitele');
+  const [HOST] = hostValues;
+  const re = new RegExp(`^${HOST}$`);
+  for (const h of ['pohotovost.app', 'pohotovost-app.vercel.app', 'pohotovost-app-git-main-veritasderman-3065s-projects.vercel.app']) {
+    assert.ok(re.test(h), `podmínka musí chytit ${h}`);
+  }
+  for (const h of ['skorezdravotnictvi.cz', 'www.skorezdravotnictvi.cz', 'hspa-cesko.cz', 'hspa-seven.vercel.app', 'www.pohotovost.app.evil.cz']) {
+    assert.ok(!re.test(h), `podmínka nesmí chytit ${h}`);
+  }
+  const onHost = (r) => (r.has ?? []).some(c => c.type === 'host' && c.value === HOST);
+  const offHost = (r) => (r.missing ?? []).some(c => c.type === 'host' && c.value === HOST);
+  const strip = ({ has, missing, ...rest }) => rest;
+  assert.deepEqual(root.redirects.filter(onHost).map(strip), dist.redirects.map(strip), 'přesměrování distu');
+  assert.deepEqual(root.headers.filter(onHost).map(strip), dist.headers.map(strip), 'hlavičky distu');
+  // Bezpečnostní hlavičky a přesměrování HSPA na pohotovost.app platit nesmí.
+  for (const h of root.headers.filter(h => !onHost(h))) {
+    if (h.headers.some(x => /Content-Security-Policy|Permissions-Policy|X-Frame-Options/.test(x.key))) {
+      assert.ok(offHost(h), `${h.source}: bezpečnostní hlavičky HSPA musí mít missing host`);
+    }
+  }
+  for (const r of root.redirects.filter(r => !onHost(r))) assert.ok(offHost(r), `${r.source}: přesměrování HSPA musí mít missing host`);
+  // Na pohotovost.app vyhrává pravidlo distu: jeho přesměrování jsou v seznamu dřív.
+  const firstHspa = root.redirects.findIndex(r => !onHost(r));
+  assert.ok(root.redirects.slice(0, firstHspa).length === dist.redirects.length, 'pravidla distu stojí na začátku');
+});
+
 test('site · registrace SW ve zdrojích zná samostatný režim (scope /)', () => {
   for (const f of ['src/pohotovosti.js', 'src/pohotovost-okres.js']) {
     const src = fs.readFileSync(path.resolve(ROOT, f), 'utf8');

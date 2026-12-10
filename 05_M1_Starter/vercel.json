@@ -32,28 +32,212 @@
   "redirects": [
     {
       "source": "/pohotovosti",
-      "destination": "https://pohotovost.app/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/brno-mesto",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/brno",
+      "permanent": true
+    },
+    {
+      "source": "/pohotovost-brno-mesto",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/brno",
+      "permanent": true
+    },
+    {
+      "source": "/brno-venkov",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/brno",
+      "permanent": true
+    },
+    {
+      "source": "/pohotovost-brno-venkov",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/brno",
+      "permanent": true
+    },
+    {
+      "source": "/ostrava-mesto",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/ostrava",
+      "permanent": true
+    },
+    {
+      "source": "/pohotovost-ostrava-mesto",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/ostrava",
+      "permanent": true
+    },
+    {
+      "source": "/plzen-jih",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/plzen",
+      "permanent": true
+    },
+    {
+      "source": "/pohotovost-plzen-jih",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/plzen",
+      "permanent": true
+    },
+    {
+      "source": "/plzen-mesto",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/plzen",
+      "permanent": true
+    },
+    {
+      "source": "/pohotovost-plzen-mesto",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/plzen",
+      "permanent": true
+    },
+    {
+      "source": "/praha-vychod",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/praha",
+      "permanent": true
+    },
+    {
+      "source": "/pohotovost-praha-vychod",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/praha",
+      "permanent": true
+    },
+    {
+      "source": "/pohotovost-:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/pohotovosti",
+      "destination": "https://pohotovost.app/",
+      "permanent": true,
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ]
     },
     {
       "source": "/pohotovosti.html",
       "destination": "https://pohotovost.app/",
-      "permanent": true
+      "permanent": true,
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ]
     },
     {
       "source": "/pohotovost-:okres.html",
       "destination": "https://pohotovost.app/:okres",
-      "permanent": true
+      "permanent": true,
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ]
     },
     {
       "source": "/pohotovost-:okres",
       "destination": "https://pohotovost.app/:okres",
-      "permanent": true
+      "permanent": true,
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ]
     }
   ],
   "headers": [
     {
       "source": "/((?!embed$|embed\\.html$|pohotovosti$|pohotovosti\\.html$).*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -79,6 +263,12 @@
     },
     {
       "source": "/pohotovosti(\\.html)?",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -104,6 +294,12 @@
     },
     {
       "source": "/embed(\\.html)?",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -148,6 +344,82 @@
     },
     {
       "source": "/sw-pohotovosti.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(self), microphone=(), camera=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/data/(.*).json",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/src/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/sw-pohotovosti.js",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
+        }
+      ],
       "headers": [
         {
           "key": "Cache-Control",
