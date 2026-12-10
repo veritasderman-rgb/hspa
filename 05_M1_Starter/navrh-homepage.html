@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nová homepage · návrh · HSPA Monitor</title>
+<meta name="description" content="Návrh nové homepage HSPA Monitoru: článek dne, další texty redakce, telegraf z debat o zdravotnictví a odkaz na data.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="stylesheet" href="src/navrh.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+</head>
+<body>
+<a class="skip-link" href="#content">Přeskočit na hlavní obsah</a>
+
+<header class="topbar">
+  <div class="brand">
+    <p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Hodnocení výkonnosti zdravotního systému ČR</small>
+    </p>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <aside class="navrh-note" role="note">
+    <strong>Návrh k odsouhlasení.</strong> Nahoře je článek dne a další texty, data se stěhují
+    na vlastní stránku. <a href="navrh-data.html">Návrh datové stránky →</a> ·
+    <a href="index.html">Současná homepage →</a>
+  </aside>
+
+  <!-- ── TITULNÍ STRANA ───────────────────────────────────────────────
+    Vlevo článek dne (nejnovější vydaný text), uprostřed čtyři další,
+    vpravo telegraf: cizí titulky z přehledu „Zdravotnictví dnes“.
+    Plní src/navrh-home.js z data/articles.json a data/hlasy-debaty.json.
+  -->
+  <section class="hn-front" aria-labelledby="hnLeadH">
+    <article class="hn-lead" id="hnLead">
+      <div class="ed-kicker" id="hnLeadKicker">Článek dne</div>
+      <h1 class="ed-hero-headline hn-lead-h" id="hnLeadH">Zdravotnictví v datech a souvislostech</h1>
+      <p class="hn-lead-perex" id="hnLeadPerex">Každý den nový text o českém zdravotnictví, postavený na veřejných datech a primárních zdrojích.</p>
+      <p class="hn-lead-meta" id="hnLeadMeta"><a href="clanky.html">Všechny články →</a></p>
+    </article>
+
+    <div class="hn-next-col">
+      <h2 class="hn-col-h">Dál čtěte</h2>
+      <ol class="hn-next" id="hnNext"></ol>
+    </div>
+
+    <aside class="hn-telegraf" aria-labelledby="hnTelH">
+      <h2 class="hn-col-h" id="hnTelH">O čem se dnes mluví</h2>
+      <ul class="hn-tel-list" id="hnTelegraf"></ul>
+      <p class="hn-tel-more">Cizí titulky nepřebíráme, jen na ně odkazujeme.
+        <a href="hlasy.html">Celý přehled Zdravotnictví dnes →</a></p>
+    </aside>
+  </section>
+
+  <!-- ── AKUTNÍ PÁS ── jediný odkaz na pohotovosti; nástroj žije na vlastní doméně. -->
+  <aside class="home-urgent hn-urgent" aria-labelledby="homeUrgentH">
+    <div class="home-urgent-body">
+      <p class="home-urgent-kicker">Potřebujete pomoc teď?</p>
+      <h2 class="home-urgent-h" id="homeUrgentH">Najděte pohotovost, která má právě otevřeno</h2>
+      <p class="home-urgent-lead">Lékařská, dětská, zubní i lékárenská pohotovost v celé republice na samostatném webu pohotovost.app.</p>
+    </div>
+    <div class="home-urgent-actions">
+      <a class="home-urgent-cta" href="https://pohotovost.app/" rel="noopener">Otevřít pohotovost.app <span aria-hidden="true">→</span></a>
+      <p class="home-urgent-155">Ohrožení života: nehledejte pohotovost a volejte <a href="tel:155">155</a>.</p>
+    </div>
+  </aside>
+
+  <!-- ── DATA ── číslo dne + sedm otázek, každá vede do okruhu datové stránky. -->
+  <section class="hn-data" aria-labelledby="hnDataH">
+    <div class="hn-data-head">
+      <div class="ed-kicker">Data</div>
+      <h2 class="ed-areas-h" id="hnDataH">Stav zdravotnictví v číslech</h2>
+      <p class="hn-data-lead">Sedm otázek, na které odpovídají ověřená data. Každá má vlastní okruh se čtyřmi čísly a srovnáním s Evropou.</p>
+    </div>
+    <div class="hn-data-grid">
+      <a class="hn-cislo" id="hnCislo" href="navrh-data.html">
+        <span class="hn-cislo-k">Číslo dne</span>
+      </a>
+      <ol class="hn-okruhy" id="hnOkruhy"></ol>
+    </div>
+    <p class="hn-data-more"><a href="navrh-data.html">Celá datová stránka: okruhy, dimenze, kraje, peníze a všechny indikátory →</a></p>
+  </section>
+
+  <section class="home-you" id="homeYou" aria-labelledby="homeYouHead">
+    <div class="ed-kicker">Prakticky</div>
+    <h2 class="ed-areas-h" id="homeYouHead">Co se vás týká</h2>
+    <div class="home-you-grid">
+      <a class="home-you-card" href="kompas.html">
+        <span class="home-you-q">Na jaké prohlídky a očkování mám nárok?</span>
+        <span class="home-you-a">Zadejte věk, pohlaví a kraj. Osobní zdravotní kompas vypíše prevenci, která se vás týká právě teď.</span>
+        <span class="home-you-cta">Otevřít kompas →</span>
+      </a>
+      <a class="home-you-card" href="poplatky.html">
+        <span class="home-you-q">Kolik se platí u lékaře?</span>
+        <span class="home-you-a">Které poplatky po vás lékař chtít smí a které ne, podle stanoviska ministerstva zdravotnictví. Včetně postupu, jak se bránit.</span>
+        <span class="home-you-cta">Zkontrolovat poplatek →</span>
+      </a>
+      <a class="home-you-card" href="kraje.html">
+        <span class="home-you-q">Jak je na tom můj kraj?</span>
+        <span class="home-you-a">Lékaři, úmrtnost, screeningy a dostupnost péče po krajích na mapě a v tabulkách.</span>
+        <span class="home-you-cta">Najít svůj kraj →</span>
+      </a>
+      <a class="home-you-card home-you-card-tools" href="nastroje.html">
+        <span class="home-you-q">Chci si to vyzkoušet sám</span>
+        <span class="home-you-a">Interaktivní nástroje a hry: simulátor reforem, barometr slibů, model systému, kvíz i hra na ministra.</span>
+        <span class="home-you-cta">Všechny nástroje →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="hn-more" aria-labelledby="hnMoreH">
+    <div class="ed-kicker">Z redakce</div>
+    <h2 class="ed-areas-h" id="hnMoreH">Další texty</h2>
+    <ol class="hn-more-list" id="hnMore"></ol>
+    <nav class="home-rubrics-row" id="hnRubriky" aria-label="Rubriky článků"></nav>
+    <p class="hn-data-more"><a href="clanky.html">Všechny články →</a></p>
+  </section>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/navrh-home.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "_doc": "Čtené okruhy datové stránky (návrh: navrh-data.html, renderer src/stav-okruhy.js). Okruh = otázka + úvod BEZ čísel + ID indikátorů z data/indicators.json. Čísla, srovnání s Evropou a věta o tom, kolik ukazatelů vychází hůř, se počítají za běhu z kontraktu, takže text nezastará. Články pod okruhem se vybírají podle linked_indicators. Hlídá tests/okruhy.test.js.",
+  "okruhy": [
+    {
+      "id": "zivot",
+      "otazka": "Jak dlouho a jak zdravě žijeme?",
+      "uvod": "Délka života říká, jestli systém jako celek funguje. Roky prožité ve zdraví a úmrtí, kterým šlo předejít, říkají, jak dobře.",
+      "indicator_ids": ["nadeje_doziti_total", "nadeje_doziti_zdravi_65", "mortalita_preventabilni", "mortalita_kardiovaskularni"],
+      "dal": [{ "href": "tematicke-linie.html", "label": "Tematická linie Žít déle ve zdraví" }]
+    },
+    {
+      "id": "navyky",
+      "otazka": "Co si děláme sami?",
+      "uvod": "Velkou část nemocí nezpůsobuje zdravotnictví, ale to, jak žijeme. Alkohol, kouření, váha a pohyb rozhodují o tom, kolik práce bude mít za dvacet let.",
+      "indicator_ids": ["alkohol_spotreba", "kuractvi_denni", "obezita_prevalence", "pohybova_aktivita_dospeli"],
+      "dal": [{ "href": "prevence.html", "label": "Prevence podle oblastí" }, { "href": "kompas.html", "label": "Osobní zdravotní kompas" }]
+    },
+    {
+      "id": "vcas",
+      "otazka": "Chytíme nemoc včas?",
+      "uvod": "Screening a očkování jsou nejlevnější zdravotní péče, jakou stát nabízí. Funguje jen tehdy, když na ni lidé přijdou.",
+      "indicator_ids": ["screening_kolorektalni", "screening_mamograficky", "vakcinace_chripka_65", "vakcinace_hexa_deti"],
+      "dal": [{ "href": "prevence.html", "label": "Vakcinace a screeningy" }]
+    },
+    {
+      "id": "dostupnost",
+      "otazka": "Dostanu se k lékaři?",
+      "uvod": "Na papíře má nárok na péči každý. Tady je vidět, kolik lidí ji odkládá, jak se objednávají a kolik platí z vlastní kapsy.",
+      "indicator_ids": ["unmet_need_medical", "cekaci_doby_specialist", "objednani_k_lekari_online", "platba_z_kapsy_pct"],
+      "dal": [{ "href": "kraje.html", "label": "Dostupnost péče po krajích" }, { "href": "poplatky.html", "label": "Poplatky u lékaře" }]
+    },
+    {
+      "id": "akutni",
+      "otazka": "Když jde o život, jak to dopadne?",
+      "uvod": "Infarkt, mrtvice a rakovina jsou zkouška, ve které se ukáže kvalita nemocnic. Měří se tím, kolik pacientů přežije a jak rychle dostanou léčbu.",
+      "indicator_ids": ["mortalita_inhosp_ami", "mortalita_inhosp_cmp", "trombolyza_ischemicka_cmp", "mortalita_lecitelna"],
+      "dal": [{ "href": "kvalita-pece.html", "label": "Kvalita péče" }]
+    },
+    {
+      "id": "lide",
+      "otazka": "Kdo nás bude léčit?",
+      "uvod": "Lékařů je v Česku dost, jen stárnou a nejsou rovnoměrně rozmístění. U sester a praktiků je obrázek jiný.",
+      "indicator_ids": ["lekari_per_1000", "sestry_per_1000", "podil_lekaru_55plus", "podil_prakticti_lekari"],
+      "dal": [{ "href": "kalkulacka-pece-2035.html", "label": "Kdo se o nás postará v roce 2035?" }]
+    },
+    {
+      "id": "penize",
+      "otazka": "Kolik to stojí a kdo to platí?",
+      "uvod": "Zdravotnictví se platí hlavně z pojistného. Tady je, kolik z ekonomiky na něj jde, kolik doplácejí pacienti a kolik zbývá na prevenci.",
+      "indicator_ids": ["vydaje_zdravotnictvi_hdp", "platba_z_kapsy_pct", "vydaje_prevence_pct", "uhrada_zp_per_pojistenec"],
+      "dal": [{ "href": "financovani.html", "label": "Podrobná analýza financování" }]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+/* Styly návrhu nové homepage (.hn-*) a datové stránky s okruhy (.sd-*).
+   Samostatný soubor jen po dobu návrhu: náhled na Vercelu čte commitnutý
+   styles.min.css, který se v PR nepřegenerovává. Po schválení se pravidla
+   přesunou do styles.css a tenhle soubor zmizí. Barvy jen z tokenů (dark mode). */
+
+.navrh-note {
+  max-width: 1200px; margin: 18px auto 0; padding: 10px 16px;
+  border: 1px dashed var(--rule2); background: var(--paper2);
+  font-family: var(--sans); font-size: 14px; color: var(--ink-mut);
+}
+.navrh-note strong { color: var(--ink); }
+.navrh-note a { color: var(--ink); margin-left: 6px; white-space: nowrap; }
+
+/* ── Titulní strana ─────────────────────────────────────────────── */
+.hn-front {
+  max-width: 1200px; margin: 28px auto 0; padding: 0 20px 34px;
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  column-gap: 32px; border-bottom: 2px solid var(--ink);
+}
+.hn-lead { padding-right: 32px; border-right: 1px solid var(--rule2); }
+.hn-lead-h {
+  font-size: clamp(30px, 3.5vw, 46px); line-height: 1.08; letter-spacing: -0.015em;
+  margin: 10px 0 20px; text-wrap: balance;
+}
+.hn-lead-h a { color: inherit; text-decoration: none; }
+.hn-lead-h a:hover { color: var(--red); }
+.hn-lead-body.has-viz { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.hn-viz { padding: 14px 16px; background: var(--paper2); border-top: 3px solid var(--ink); }
+.hn-viz-h { font-family: var(--sans); font-size: 12.5px; font-weight: 600; line-height: 1.35; color: var(--ink); margin-bottom: 10px; }
+.hn-viz-rows { list-style: none; }
+.hn-viz-rows li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 6px 0; font-family: var(--sans); font-size: 12.5px; color: var(--ink-mut); }
+.hn-viz-bar { grid-column: 1 / -1; grid-row: 2; height: 8px; background: var(--rule); }
+.hn-viz-bar span { display: block; height: 100%; background: var(--ink-mut2); }
+.hn-viz-rows li.is-hl { color: var(--ink); font-weight: 600; }
+.hn-viz-rows li.is-hl .hn-viz-bar span { background: var(--red); }
+.hn-viz-v { font-variant-numeric: tabular-nums; }
+.hn-viz-n { font-size: 44px; font-weight: 700; line-height: 1; color: var(--red); }
+.hn-viz-n span { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--ink-mut); margin-left: 8px; }
+.hn-viz-big .hn-viz-l { margin-top: 8px; font-family: var(--sans); font-size: 13px; color: var(--ink-mut); }
+.hn-lead-perex { font-size: 17px; line-height: 1.55; color: var(--ink); }
+.hn-lead-meta { margin-top: 14px; font-family: var(--sans); font-size: 13px; color: var(--ink-mut); }
+.hn-lead-meta a { color: var(--red); font-weight: 600; text-decoration: none; }
+.hn-lead-meta a:hover { text-decoration: underline; }
+
+.hn-col-h {
+  font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-mut); padding-bottom: 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 4px;
+}
+.hn-next { list-style: none; counter-reset: hn; }
+.hn-next li { counter-increment: hn; border-bottom: 1px solid var(--rule); }
+.hn-next li:last-child { border-bottom: none; }
+.hn-next a {
+  display: grid; grid-template-columns: 30px 1fr; column-gap: 6px; padding: 14px 0;
+  color: inherit; text-decoration: none;
+}
+.hn-next a::before {
+  content: counter(hn); grid-row: 1 / span 3; font-style: italic; font-size: 26px;
+  line-height: 1; color: var(--ink-mut2);
+}
+.hn-next-tag { font-family: var(--sans); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mut); }
+.hn-next-t { font-size: 18px; font-weight: 600; line-height: 1.25; margin: 3px 0; }
+.hn-next a:hover .hn-next-t, .hn-more-list a:hover .hn-more-t { color: var(--red); }
+.hn-next-d { font-family: var(--sans); font-size: 12px; color: var(--ink-mut); }
+
+.hn-telegraf { padding-left: 28px; border-left: 1px solid var(--rule2); }
+.hn-tel-list { list-style: none; }
+.hn-tel-list li { padding: 11px 0; border-bottom: 1px dotted var(--rule2); }
+.hn-tel-src { display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mut); margin-bottom: 2px; }
+.hn-tel-list a { color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.35; }
+.hn-tel-list a::after { content: ' ↗'; font-family: var(--sans); font-size: 12px; color: var(--ink-mut); }
+.hn-tel-list a:hover { text-decoration: underline; }
+.hn-tel-more { margin-top: 12px; font-family: var(--sans); font-size: 12.5px; color: var(--ink-mut); line-height: 1.45; }
+.hn-tel-more a { display: block; margin-top: 4px; color: var(--red); font-weight: 600; text-decoration: none; }
+
+.hn-urgent { margin-top: 30px; }
+
+/* ── Data na homepage: číslo dne + sedm otázek ──────────────────── */
+.hn-data, .hn-more { max-width: 1200px; margin: 44px auto 0; padding: 0 20px; }
+.hn-more { margin-top: 12px; }
+.hn-data-lead, .sd-okruhy-lead { max-width: 62ch; font-size: 16px; color: var(--ink-mut); margin-top: 6px; }
+.hn-data-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px; margin-top: 22px; align-items: stretch; }
+.hn-cislo {
+  display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; text-decoration: none;
+  color: var(--ink); background: var(--paper2); border-top: 3px solid var(--ink);
+}
+.hn-cislo-k { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mut); }
+.hn-cislo-n { font-size: clamp(46px, 6vw, 72px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; margin-top: 6px; }
+.hn-cislo-good .hn-cislo-n { color: var(--good); }
+.hn-cislo-bad .hn-cislo-n { color: var(--bad); }
+.hn-cislo-u { font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-mut); margin-left: 8px; }
+.hn-cislo-name { font-size: 19px; font-weight: 600; line-height: 1.25; }
+.hn-cislo-b { font-family: var(--sans); font-size: 13px; color: var(--ink-mut); line-height: 1.45; }
+.hn-cislo-cta { margin-top: auto; padding-top: 12px; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--red); }
+.hn-cislo:hover .hn-cislo-cta { text-decoration: underline; }
+
+.hn-okruhy { list-style: none; counter-reset: ok; border-top: 1px solid var(--ink); }
+.hn-okruhy li { counter-increment: ok; border-bottom: 1px solid var(--rule); }
+.hn-okruhy a {
+  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 8px;
+  padding: 12px 4px; color: var(--ink); text-decoration: none;
+}
+.hn-okruhy a::before { content: counter(ok, decimal-leading-zero); font-family: var(--sans); font-size: 12px; color: var(--ink-mut); }
+.hn-okruh-q { font-size: 19px; font-weight: 600; line-height: 1.25; }
+.hn-okruhy a:hover .hn-okruh-q { color: var(--red); }
+.hn-okruh-s { display: inline-flex; gap: 4px; }
+.hn-okruh-s .signal-dot { margin: 0; }
+.hn-data-more { margin-top: 16px; font-family: var(--sans); font-size: 14px; }
+.hn-data-more a { color: var(--red); font-weight: 600; text-decoration: none; }
+.hn-data-more a:hover { text-decoration: underline; }
+
+/* ── Další texty ────────────────────────────────────────────────── */
+.hn-more-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 16px; border-top: 1px solid var(--ink); }
+.hn-more-list li { border-bottom: 1px solid var(--rule); }
+.hn-more-list a { display: block; padding: 16px 0; color: inherit; text-decoration: none; }
+.hn-more-t { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; margin: 4px 0 6px; }
+.hn-more-p {
+  font-size: 14.5px; line-height: 1.45; color: var(--ink-mut);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hn-more .home-rubrics-row { margin-top: 20px; }
+
+/* ── Datová stránka: okruhy ─────────────────────────────────────── */
+.sd-nums { margin-top: 8px; }
+.sd-okruhy { max-width: 1200px; margin: 40px auto 0; padding: 0 20px; }
+.sd-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+.sd-toc a {
+  font-family: var(--sans); font-size: 13.5px; color: var(--ink); text-decoration: none;
+  padding: 6px 12px; border: 1px solid var(--rule2); background: var(--paper);
+}
+.sd-toc a span { color: var(--ink-mut); margin-right: 6px; font-size: 11.5px; }
+.sd-toc a:hover { border-color: var(--ink); }
+.sd-loading { font-family: var(--sans); color: var(--ink-mut); padding: 20px 0; }
+
+.sd-okruh { margin-top: 34px; padding-top: 22px; border-top: 2px solid var(--ink); scroll-margin-top: 80px; }
+.sd-okruh-head { display: grid; grid-template-columns: 64px 1fr; gap: 6px; }
+.sd-okruh-n { font-style: italic; font-size: 40px; line-height: 1; color: var(--ink-mut2); }
+.sd-okruh-q { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.01em; }
+.sd-okruh-uvod { max-width: 66ch; margin-top: 8px; font-size: 17px; line-height: 1.5; }
+.sd-okruh-verdikt { margin-top: 8px; font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink-mut); }
+
+.sd-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 20px; border-top: 1px solid var(--rule2); border-bottom: 1px solid var(--rule2); }
+.sd-tile {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 14px; color: var(--ink);
+  text-decoration: none; border-right: 1px solid var(--rule);
+}
+.sd-tile:last-child { border-right: none; }
+.sd-tile:hover { background: var(--paper2); }
+.sd-tile-name { font-family: var(--sans); font-size: 13px; line-height: 1.35; color: var(--ink-mut); min-height: 2.7em; }
+.sd-tile-num { font-size: 34px; font-weight: 700; line-height: 1.05; letter-spacing: -0.015em; }
+.sd-tile-bad .sd-tile-num { color: var(--bad); }
+.sd-tile-good .sd-tile-num { color: var(--good); }
+.sd-tile-warn .sd-tile-num { color: var(--warn); }
+.sd-tile-unit { font-family: var(--sans); font-size: 12.5px; font-weight: 500; letter-spacing: 0; color: var(--ink-mut); margin-left: 6px; }
+.sd-tile-spark { display: block; width: 100%; height: 30px; color: var(--ink-mut2); margin: 4px 0 2px; }
+.sd-tile-meta, .sd-tile-sig { font-family: var(--sans); font-size: 12.5px; color: var(--ink-mut); }
+.sd-tile-sig { display: flex; align-items: center; gap: 6px; }
+.sd-tile-sig .signal-dot { margin: 0; }
+
+.sd-okruh-foot { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; margin-top: 16px; align-items: start; }
+.sd-okruh-read-h { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mut); margin-bottom: 6px; }
+.sd-okruh-read ul { list-style: none; }
+.sd-okruh-read li { padding: 6px 0; border-bottom: 1px dotted var(--rule2); font-size: 16px; line-height: 1.35; }
+.sd-okruh-read a { color: var(--ink); text-decoration: none; }
+.sd-okruh-read a:hover { color: var(--red); }
+.sd-okruh-dal { display: flex; flex-direction: column; gap: 8px; font-family: var(--sans); font-size: 14px; }
+.sd-okruh-dal a { color: var(--red); font-weight: 600; text-decoration: none; }
+.sd-okruh-dal a:hover { text-decoration: underline; }
+
+@media (max-width: 980px) {
+  .hn-front { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); row-gap: 28px; }
+  .hn-telegraf { grid-column: 1 / -1; padding-left: 0; border-left: none; }
+  .hn-tel-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .hn-more-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sd-tile:nth-child(2n) { border-right: none; }
+  .sd-tile:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 680px) {
+  .hn-front { grid-template-columns: 1fr; padding-bottom: 24px; }
+  .hn-lead { padding-right: 0; border-right: none; }
+  .hn-lead-body.has-viz { grid-template-columns: 1fr; }
+  .hn-tel-list, .hn-more-list, .hn-data-grid, .sd-okruh-foot { grid-template-columns: 1fr; }
+  .hn-data-grid { gap: 20px; }
+  .hn-okruh-q { font-size: 17px; }
+  .sd-okruh-head { grid-template-columns: 1fr; }
+  .sd-okruh-n { font-size: 28px; }
+}

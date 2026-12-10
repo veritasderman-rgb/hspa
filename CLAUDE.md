@@ -91,6 +91,7 @@ git push -u origin claude/<branch>
 ├── glosar.html                 ← 110 odborných pojmů (definice + odkazy)
 ├── prevence.html               ← Vakcinace + screeningy
 ├── pohotovosti.html            ← Nejbližší pohotovost (vyhledávání podle obce/polohy, otevřeno teď, dojezdová analýza, rozcestník „Kam s tím?“, poradní linky ZZS, EN/UK, offline)
+├── navrh-homepage.html, navrh-data.html ← NÁVRH nové homepage (novinky v hlavě, data jako sedm otázek) a datové stránky; noindex, mimo navigaci a sitemapu; src/navrh-home.js, src/stav-okruhy.js, src/navrh.css, data/okruhy.json; čeká na schválení vydavatele
 ├── pohotovost-*.html           ← 75 generovaných okresních stránek (scripts/build-pohotovosti-okresy.js, statický výpis + JSON-LD)
 ├── poplatky.html               ← Poplatky u lékaře: metodické stanovisko MZ z 8. 10. 2026 v plném znění (přepis 9 PDF), kontrola poplatku (data/poplatky.json + src/poplatky-engine.js), průvodce stížností s generátorem
 ├── strategie.html              ← Národní strategické dokumenty
@@ -121,7 +122,7 @@ git push -u origin claude/<branch>
 ├── indicator.html              ← Stránka jednoho indikátoru (?id=...)
 ├── 404.html
 ├── sw-pohotovosti.js           ← Service worker offline cache jen pro /pohotovost* (network-first, bílá listina cest)
-├── dist-pohotovosti/           ← (gitignored) druhý výstup repa: samostatný web pohotovostí, `npm run build:pohotovosti-site` (PLAN-POHOTOVOSTI-DOMENA.md); nasazuje druhý Vercel projekt s vlastní doménou
+├── dist-pohotovosti/           ← (gitignored) druhý výstup repa: samostatný web pohotovostí, `npm run build:pohotovosti-site` (PLAN-POHOTOVOSTI-DOMENA.md); nasazuje druhý Vercel projekt s doménou pohotovost.app; stránky podle města a typu staví scripts/pohotovosti-seo.js
 │
 ├── src/                        ← Frontend ES modules (25 souborů, ~18 000 LOC)
 │   ├── app.js                  ← Homepage (hub matrix, dimensions, podcasts, ticker)
@@ -182,7 +183,9 @@ git push -u origin claude/<branch>
 │   ├── pohotovosti.json        ← 283 pohotovostí s ordinační dobou (VZP + NRPZS + 4 kraje) + 21 denních nemocničních ambulancí (ruční ověření + týdenní drift-check citátů), online pohotovosti, poplatek, dojezdová analýza (souhrn), rozcestník, poradní linky ZZS, EN/UK
 │   ├── dojezdy.json            ← Dojezdová mapa: vzdálenost každé obce k nejbližší otevřené LPS ve 3 referenčních časech (líný load)
 │   ├── pohotovosti-okresy.json ← Manifest 75 generovaných okresních stránek pohotovost-*.html (sitemap + rozcestník)
-│   ├── pohotovosti-site.json   ← Konfigurace samostatného webu pohotovostí (doména, název, odkazy zpět na HSPA, Plausible)
+│   ├── pohotovosti-site.json   ← Konfigurace samostatného webu pohotovostí (doména pohotovost.app, název, odkazy zpět na HSPA, Plausible)
+│   ├── pohotovosti-seo.json    ← Rešerše hledaných dotazů (našeptávač, 10. 12. 2026) a seznam poptávaných měst bez pracoviště; vstup scripts/pohotovosti-seo.js
+│   ├── okruhy.json             ← Sedm okruhů datové stránky (otázka, úvod bez čísel, 4 indikátory); návrh navrh-data.html, src/stav-okruhy.js
 │   ├── pohotovosti-akutni.json ← Urgentní příjmy, akutní chirurgie a základny ZZS z NRPZS (líný load)
 │   ├── obce-gps.json           ← Gazetteer 6 256 obcí ČR pro vyhledávání podle města
 │   ├── regions.json            ← Krajská data (multi-dataset, v2 formát)
@@ -566,7 +569,7 @@ přesné číslo ve fallbacku neprojde, a zaokrouhlení nesmí utéct od skuteč
 - [`05_M1_Starter/PLAN-TRI-ZIDLE.md`](05_M1_Starter/PLAN-TRI-ZIDLE.md) — plán herní trilogie „Tři židle" (ministr → ředitel nemocnice → pacient/lékař + perspektivy na Modelu systému)
 - [`05_M1_Starter/PLAN-PREHLEDNOST-OBJEVITELNOST.md`](05_M1_Starter/PLAN-PREHLEDNOST-OBJEVITELNOST.md) — plán přehlednosti a objevitelnosti článků (212+ článků: mobilní vyhledávání, taxonomie, kolekce/série, rubriky jako landing pages, fulltext index); **vstupní bod pro práci na navigaci a vyhledávání**
 - [`05_M1_Starter/PLAN-KRAJE-GRANULARITA.md`](05_M1_Starter/PLAN-KRAJE-GRANULARITA.md) — audit okresní/obecní granularity krajského dashboardu (42 datasetů, ČSÚ open-data API, okresní drill-down); **vstupní bod pro prohlubování krajských dat**
-- [`05_M1_Starter/PLAN-POHOTOVOSTI-DOMENA.md`](05_M1_Starter/PLAN-POHOTOVOSTI-DOMENA.md) — samostatná doména pro pohotovosti jako druhý výstup repa (`npm run build:pohotovosti-site` → `dist-pohotovosti/`, odlehčený shell `src/pohotovosti-shell.js`, konfigurace `data/pohotovosti-site.json`); **čeká na kroky mimo repo: doména, druhý Vercel projekt, přepnutí 301**
+- [`05_M1_Starter/PLAN-POHOTOVOSTI-DOMENA.md`](05_M1_Starter/PLAN-POHOTOVOSTI-DOMENA.md) — samostatná doména pro pohotovosti jako druhý výstup repa (`npm run build:pohotovosti-site` → `dist-pohotovosti/`, odlehčený shell `src/pohotovosti-shell.js`, konfigurace `data/pohotovosti-site.json`); doména **pohotovost.app**, stránky podle města a typu z rešerše hledaných dotazů (`scripts/pohotovosti-seo.js`, `data/pohotovosti-seo.json`, § Klíčová slova a stavba stránek); **čeká na kroky mimo repo: druhý Vercel projekt, přesun domény, přepnutí 301**
 - [`05_M1_Starter/PLAN-SROVNAVAC-POJISTOVEN.md`](05_M1_Starter/PLAN-SROVNAVAC-POJISTOVEN.md) — Srovnávač zdravotních pojišťoven (`pojistovny.html`, od 21. 11. 2026 znovu pod heslem): diagnóza grafů, koncept „Moje pojišťovna“ (jedna validovaná paleta ZP, emphasis místo rainbow, rozklikávací vysvětlivky), primitivy `src/zp-viz.js`, dotazníky na Neonu, balíčky P0–P5 s třídou PR a agentem; navazuje na `09_Srovnavac_pojistoven_plan.md` a `docs/metodika-srovnavac-pojistoven.md`; **vstupní bod pro práci na srovnávači**
 - [`05_M1_Starter/PLAN-SROVNAVAC-ANALYTIK.md`](05_M1_Starter/PLAN-SROVNAVAC-ANALYTIK.md) — Srovnávač pojišťoven, pohled analytika: co jde postavit z veřejných dat MZ (Hodnocení systému v.z.p. 2015–2024 jako XLSX, měsíční výběr pojistného od 2019) bez součinnosti pojišťoven — podstránka Peníze (přerozdělení: kdo platí a kdo bere, hospodaření 2015–2024, náklady podle segmentů), Instituce (zákon, orgány, zaměstnanci, smluvní programy, co ZP publikují o dostupnosti), profil `pojistovna.html?zp=`, export CSV, „Porovnat s“, přepínač roku; balíčky A0–A5 s třídou PR, § 5 = co veřejně není a řeší se dotazem; stav 3. 11. 2026: A0–A5.1 implementováno, viz § 8 Stav; **vstupní bod pro analytické rozšíření srovnávače**
 - [`docs/pojistovny-indikatory.md`](docs/pojistovny-indikatory.md) — inventář indikátorů a datasetů o zdravotních pojišťovnách: které údaje ukazují, kdo je u koho pojištěn (OIS 11-47, MZ Hodnocení v.z.p., VZ, ZPP, přerozdělení), co v repu je a chybí, návrh per-ZP indikátorů; vstup pro P5.5 srovnávače

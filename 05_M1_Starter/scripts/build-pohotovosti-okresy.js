@@ -39,7 +39,7 @@ const SCHEMA_DAY = {
   mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday',
   fri: 'Friday', sat: 'Saturday', sun: 'Sunday',
 };
-const SCHEMA_TYPE = {
+export const SCHEMA_TYPE = {
   lps_dospeli: 'MedicalClinic',
   lps_deti: 'MedicalClinic',
   zubni: 'Dentist',
@@ -51,16 +51,16 @@ const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
 
-const fmtPhone = (phone) => String(phone ?? '').replace(/^\+420(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
+export const fmtPhone = (phone) => String(phone ?? '').replace(/^\+420(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
 /** „2026-09-02“ → „2. 9. 2026“ (stejný tvar jako na hlavní stránce). */
 const fmtDate = (iso) => {
   const [y, m, d] = String(iso ?? '').split('-').map(Number);
   return Number.isFinite(d) ? `${d}. ${m}. ${y}` : String(iso ?? '');
 };
 /** JSON pro <script type="application/ld+json"> — `<` nesmí ukončit skript. */
-const ldJson = (obj) => JSON.stringify(obj, null, 1).replace(/</g, '\\u003c');
+export const ldJson = (obj) => JSON.stringify(obj, null, 1).replace(/</g, '\\u003c');
 
-function hoursTableHtml(hours) {
+export function hoursTableHtml(hours) {
   if (!hours?.week) return '<p class="pokr-hours-none">Rozpis po dnech viz celostátní vyhledávání.</p>';
   const rows = DAY_LABELS.map(([key, label]) => {
     const ranges = hours.week[key] ?? [];
@@ -73,7 +73,7 @@ function hoursTableHtml(hours) {
 }
 
 /** OpeningHoursSpecification; interval přes půlnoc nese `closes` dalšího dne tak, jak ho zapsal zdroj. */
-function openingSpec(hours) {
+export function openingSpec(hours) {
   if (!hours?.week) return undefined;
   const spec = [];
   for (const [key, day] of Object.entries(SCHEMA_DAY)) {
