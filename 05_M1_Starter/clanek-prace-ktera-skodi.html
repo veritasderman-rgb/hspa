@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-10
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-10
+    creation_phase: serie-verejne-zdravi
+    form: article
+    primary_sources_count: 5
+    visual_elements_count: 4
+    notes: "Dil 6/7 serie Verejne zdravi v datech. Cisla z indikatoru (data/indicators.json): rizikova_prace_osoby 549 971 osob (2025; 2019 558 685; 2024 557 275; 2023 562 295), nemoci_z_povolani_neinfekcni 14,4 na 100 tis. (2025; 2024 10,1; rada 2015-2025 z indikatoru). Cisla z primarnich XLSX NZIP (stazeno 10. 12. 2026, prepocteno primo ze souboru, protoze data/ochrana-zdravi.json mela v dobe psani chyby): KAPR NR-32-01 list Vyvoj (faktory celkem 2019 a 2025, kategorie 4, muzi 370 391 a zeny 179 580, faktory po pohlavi) a list NACE_2025 (osoby celkem po sekcich: zpracovatelsky prumysl 299 446, zdravotni a socialni pece 53 914, tezba 16 160, tezba uhli 12 213, neuvedeno 31 495; podily odvetvi na faktorech); NRNP NR-20-01 list Prehled NzP (kapitoly I-VI v absolutnich poctech 2019-2025, V.1-V.3, II.4, II.6-II.8, II.9-II.10, III.1, NACE Q, kraje vzniku vcetne neinfekcnich = celkem minus kapitola V). Cisla z SZU zpravy Nemoci z povolani v CR v roce 2025: 3 329 pripadu, 2 646 v kapitole V (79,5 %), 683 neinfekcnich, 141 pripadu z fyzikalnich faktoru pri pracich zarazenych zamestnavatelem do kategorie 1 nebo 2, 15 pripadu ohrozeni, 647 pripadu (19,4 %) pri pracich zarazenych do 2R-4, 162 pneumokonioz uhlokopu, tab. 2.1.4 po krajich (Moravskoslezsky: II 193, III 167, V 303, celkem 671). Pravo: zakon 258/2000 Sb. par. 37 a 39 a vyhlaska 432/2003 Sb. par. 2 (zneni k 10. 12. 2026 cteno v databazi Paragrafiq). VLASTNI VYPOCTY REDAKCE (v textu oznaceny): rozdily 8 714 a 7 304 osob; podil muzu 67,3 %; podil zpracovatelskeho prumyslu 54,4 %; zmeny faktoru v %; 368 z 683 neinfekcnich v Moravskoslezskem kraji (53,9 %); 72,2 vs 17,8 na 100 tis. (zhruba ctyrnasobek). Rozdil indikatoru 14,4 (SZU) a 14,51 (NZIP) je verze dat, viz docs/ochrana-zdravi-zdroje.md."
+    limits: "SEBEOMEZENI: (1) KAPR pocita osoby v kategoriich 2R, 3, 4; soucet osob podle faktoru je vyssi nez pocet osob (vicenasobna expozice). (2) Rust faktoru Pracovni poloha nelze z dat rozlisit na realny narust vs zmenu kategorizace. (3) Data KAPR zpracovavaji KHS, UZIS neovefuje kvalitu a uplnost. (4) Nemoci z povolani jsou prirazeny kraji podle mista vykonu prace, od roku 2024 jsou jmenovatele po krajich odvozeny z VSPS. (5) Vztah expozice a nemoci je popis dvou registru, ne vypocet rizika: nemoc vznika po letech a prochazi uznavacim retezcem. (6) Krajsky rozpad KAPR neni zverejnen."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rizikové práce vykonává 549 971 lidí, nejvíc jich vystavuje hluk. Neinfekčních nemocí z povolání loni přibylo, táhnou je horníci · HSPA Monitor</title>
+<meta name="description" content="V rizikových kategoriích prací (2R, 3, 4) pracovalo v roce 2025 v průměru 549 971 lidí, o 8 714 méně než v roce 2019. Nejvíc osob vystavuje hluk, nejrychleji přibývá pracovní poloha. Neinfekčních nemocí z povolání bylo 14,4 na 100 tisíc pojištěnců místo 10,1 o rok dřív, nárůst táhnou pneumokoniózy a nemoci z vibrací, většina v Moravskoslezském kraji. Kde se registr rizik a registr nemocí shodují a kde ne.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Rizikové práce vykonává 549 971 lidí, nejvíc jich vystavuje hluk. Neinfekčních nemocí z povolání loni přibylo, táhnou je horníci">
+<meta property="og:description" content="549 971 lidí v rizikových kategoriích prací, 14,4 neinfekčních nemocí z povolání na 100 tisíc pojištěnců a rozdíl mezi tím, kdo je vystaven, a tím, kdo onemocní.">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="Veřejné zdraví">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Rizikové práce vykonává 549 971 lidí, nejvíc jich vystavuje hluk. Neinfekčních nemocí z povolání loni přibylo, táhnou je horníci",
+  "description": "V rizikových kategoriích prací (2R, 3, 4) pracovalo v roce 2025 v průměru 549 971 lidí, o 8 714 méně než v roce 2019. Nejvíc osob vystavuje hluk, nejrychleji přibývá pracovní poloha. Neinfekčních nemocí z povolání bylo 14,4 na 100 tisíc pojištěnců místo 10,1 o rok dřív, nárůst táhnou pneumokoniózy a nemoci z vibrací, většina v Moravskoslezském kraji. Kde se registr rizik a registr nemocí shodují a kde ne.",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "inLanguage": "cs",
+  "articleSection": "Veřejné zdraví",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-prace-ktera-skodi.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Veřejné zdraví</span>
+        <span class="article-tag article-tag-muted">kategorizace prací · nemoci z povolání · hluk · prach · vibrace · těžba</span>
+      </div>
+      <h1 class="article-title">Rizikové práce vykonává 549 971 lidí, nejvíc jich vystavuje hluk. Neinfekčních nemocí z povolání loni přibylo, táhnou je horníci</h1>
+      <p class="article-deck">
+        V rizikových kategoriích prací (2R, 3, 4) pracovalo v roce 2025 v průměru 549 971 lidí, o 8 714 méně než v roce 2019. Nejvíc osob vystavuje hluk, nejrychleji přibývá pracovní poloha. Neinfekčních nemocí z povolání bylo 14,4 na 100 tisíc pojištěnců místo 10,1 o rok dřív, nárůst táhnou pneumokoniózy a nemoci z vibrací, většina v Moravskoslezském kraji. Kde se registr rizik a registr nemocí shodují a kde ne.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">19. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">8 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Česko vede dva registry, které se dívají na tutéž věc z opačných konců. Registr kategorizace prací (KAPR) eviduje, kolik lidí pracuje v podmínkách, které mohou poškodit zdraví. Národní registr nemocí z povolání (NRNP) eviduje, komu se to skutečně stalo. Číslo prvního je řádově vyšší než druhého a data za rok 2025 ukazují, že se mezi nimi ztrácí i část případů.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avPrHeroH">
+        <figcaption class="av-figure-h" id="avPrHeroH">Rizikové práce a nemoci z povolání ve čtyřech číslech (rok 2025)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="549971">549 971</span>
+            <span class="av-counter-label">osob v rizikových kategoriích prací 2R, 3 a 4</span>
+            <span class="av-counter-foot">2019: 558 685 osob</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="370391">370 391</span>
+            <span class="av-counter-label">z nich muži</span>
+            <span class="av-counter-foot">žen 179 580</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter" data-value="14.4" data-decimals="1">14,4</span>
+            <span class="av-counter-label">neinfekčních nemocí z povolání na 100 tisíc pojištěnců</span>
+            <span class="av-counter-foot">2024: 10,1</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="683">683</span>
+            <span class="av-counter-label">neinfekčních nemocí z povolání</span>
+            <span class="av-counter-foot">ze 3 329 všech hlášených</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS · NZIP, Registr kategorizace prací (NR-32-01); SZÚ, Nemoci z povolání v České republice v roce 2025; indikátory <a href="indicator.html?id=rizikova_prace_osoby">Lidé v rizikové práci</a> a <a href="indicator.html?id=nemoci_z_povolani_neinfekcni">Neinfekční nemoci z povolání</a>.</p>
+      </figure>
+
+      <h3>Co znamenají kategorie a kdo o nich rozhoduje</h3>
+      <p>
+        Zákon č. 258/2000 Sb. řadí práce podle míry výskytu faktorů, které mohou ovlivnit zdraví, a podle jejich rizikovosti do čtyř kategorií (§ 37 odst. 1). Práce druhé kategorie zařazuje zaměstnavatel. O třetí a čtvrté kategorii rozhoduje orgán ochrany veřejného zdraví, tedy krajská hygienická stanice, na žádost zaměstnavatele, kterou musí podat do 30 dnů od zahájení práce (§ 37 odst. 2). Vyhláška č. 432/2003 Sb. říká, že zařazení vyjadřuje souhrnné hodnocení úrovně zátěže faktory rozhodujícími pro zdraví (§ 2 odst. 1).
+      </p>
+      <p>
+        Rizikovou prací je podle § 39 zákona práce třetí a čtvrté kategorie a práce druhé kategorie, o které tak rozhodne hygienik nebo stanoví zvláštní předpis. Druhou rizikovou kategorii (2R) tvoří práce, u nichž z měření nevyplývá prokazatelné dodržení hygienických limitů, nebo u nichž podle hodnocení zdravotních rizik nelze vyloučit nepříznivý vliv na zdraví. Registr KAPR vybírá právě tyto tři kategorie a osobu počítá jednou, i když je vystavena více faktorům.
+      </p>
+      <p>
+        Data registru zpracovávají a kontrolují hygienické stanice, ÚZIS podle poznámky k datovému souhrnu neověřuje jejich kvalitu ani úplnost. Metodická karta indikátoru proto upozorňuje, že pokles počtu osob může znamenat odstraněná rizika, ale i nižší důslednost zařazování.
+      </p>
+
+      <h3>Kdo v rizikových kategoriích pracuje</h3>
+      <p>
+        Počet osob se od roku 2019 mění málo: 558 685 tehdy, nejvíc 562 295 v roce 2023, loni 549 971. Proti roku 2024 (557 275) je to o 7 304 méně (výpočet redakce). Muži tvoří 67,3 % (výpočet redakce). Zpracovatelský průmysl zaměstnává 299 446 těchto osob, tedy 54,4 % (výpočet redakce z odvětvové tabulky KAPR), zdravotní a sociální péče 53 914. U 31 495 osob není odvětví uvedeno.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avPrFaktH">
+        <figcaption class="av-figure-h" id="avPrFaktH">Osoby vystavené jednotlivým faktorům v kategoriích 2R, 3 a 4: 2019 a 2025</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Faktor</th>
+                <th scope="col">2019</th>
+                <th scope="col">2025</th>
+                <th scope="col">Změna</th>
+                <th scope="col">Největší odvětví v roce 2025</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="av-row-highlight"><th scope="row">Hluk</th><td>313 322</td><td>279 562</td><td>−10,8 %</td><td>zpracovatelský průmysl, 68,2 %</td></tr>
+              <tr><th scope="row">Lokální svalová zátěž</th><td>85 888</td><td>96 469</td><td>+12,3 %</td><td>zpracovatelský průmysl, 66,2 %</td></tr>
+              <tr class="av-row-highlight"><th scope="row">Pracovní poloha</th><td>45 494</td><td>87 513</td><td>+92,4 %</td><td>zpracovatelský průmysl, 42,3 %; obchod, 21,4 %</td></tr>
+              <tr><th scope="row">Vibrace přenášené na ruce</th><td>67 874</td><td>67 287</td><td>−0,9 %</td><td>zpracovatelský průmysl, 43,4 %; stavebnictví, 15,6 %</td></tr>
+              <tr><th scope="row">Prach</th><td>75 792</td><td>63 489</td><td>−16,2 %</td><td>zpracovatelský průmysl, 64,4 %; těžba, 9,4 %</td></tr>
+              <tr><th scope="row">Celková fyzická zátěž</th><td>48 927</td><td>53 634</td><td>+9,6 %</td><td>zdravotní a sociální péče, 30,3 %</td></tr>
+              <tr><th scope="row">Biologické činitele</th><td>33 106</td><td>31 907</td><td>−3,6 %</td><td>zdravotní a sociální péče, 79,7 %</td></tr>
+              <tr><th scope="row">Chemické látky</th><td>29 242</td><td>27 405</td><td>−6,3 %</td><td>zpracovatelský průmysl, 61,0 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS · NZIP, Registr kategorizace prací, datový souhrn NR-32-01 (listy Vývoj a NACE_2025); změny a podíly odvětví počítala redakce. Součet osob podle faktorů je vyšší než počet osob, protože jedna osoba může být vystavena více faktorům.</p>
+      </figure>
+
+      <p>
+        Hluk zůstává největším faktorem, a to s rozdílem. Vystaveno mu je 279 562 osob, v roce 2019 jich bylo 313 322. Čtvrtá kategorie, tedy nejvyšší stupeň rizika, u hluku klesla z 2 479 osob na 1 495. U prachu je to 6 743 osob v roce 2019 a 5 055 loni, u vibrací přenášených na ruce 8 195 a 5 599. Naopak u chemických látek vzrostl počet osob ve čtvrté kategorii z 2 532 na 2 609 a u zátěže teplem z 65 na 71.
+      </p>
+      <p>
+        Nejrychleji přibývá pracovní poloha: z 45 494 osob na 87 513. Z čísel nelze poznat, zda se víc lidí opravdu pracuje v nevhodných polohách, nebo zda se je podařilo důsledněji zařadit. Obě vysvětlení jsou možná a karta indikátoru připomíná, že kategorizace závisí na zaměstnavateli i na dohledu hygieniků.
+      </p>
+      <p>
+        Ženy a muži jsou vystaveni jiným faktorům. Hluku je vystaveno 240 028 mužů a 39 534 žen. Naopak u lokální svalové zátěže je žen víc (56 283) než mužů (40 186) a u biologických činitelů jsou ženy víc než dvakrát početnější (22 492 žen, 9 415 mužů).
+      </p>
+
+      <h3>Nemoci z povolání: covid překryl statistiku a pak odezněl</h3>
+      <p>
+        Národní registr nemocí z povolání hlásil v roce 2025 celkem 3 329 případů. Z toho 2 646 připadá na kapitolu V seznamu, přenosné a parazitární nemoci, tedy 79,5 %. V roce 2019 jich bylo 193, v roce 2022 už 6 814. Registr upozorňuje, že vysoké počty po roce 2020 způsobila hlášená onemocnění covidem-19, která se dohlašují i zpětně. Ve zdravotní a sociální péči vzrostl počet nemocí z povolání ze 168 v roce 2019 na 6 753 v roce 2022 a loni jich bylo 2 495.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avPrKapH">
+        <figcaption class="av-figure-h" id="avPrKapH">Hlášené nemoci z povolání podle kapitol seznamu, absolutní počty případů</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Kapitola seznamu</th>
+                <th scope="col">2019</th>
+                <th scope="col">2020</th>
+                <th scope="col">2021</th>
+                <th scope="col">2022</th>
+                <th scope="col">2023</th>
+                <th scope="col">2024</th>
+                <th scope="col">2025</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">I. chemické látky</th><td>6</td><td>5</td><td>2</td><td>3</td><td>1</td><td>8</td><td>3</td></tr>
+              <tr><th scope="row">II. fyzikální faktory</th><td>527</td><td>480</td><td>349</td><td>374</td><td>336</td><td>318</td><td>383</td></tr>
+              <tr><th scope="row">III. dýchací ústrojí</th><td>172</td><td>125</td><td>84</td><td>124</td><td>122</td><td>94</td><td>212</td></tr>
+              <tr><th scope="row">IV. kožní</th><td>168</td><td>131</td><td>80</td><td>67</td><td>71</td><td>69</td><td>81</td></tr>
+              <tr class="av-row-highlight"><th scope="row">V. přenosné a parazitární</th><td>193</td><td>294</td><td>5 473</td><td>6 814</td><td>6 405</td><td>4 750</td><td>2 646</td></tr>
+              <tr><th scope="row">VI. ostatní faktory</th><td>1</td><td>0</td><td>3</td><td>1</td><td>2</td><td>1</td><td>4</td></tr>
+              <tr><th scope="row">Celkem</th><td>1 067</td><td>1 035</td><td>5 991</td><td>7 383</td><td>6 937</td><td>5 240</td><td>3 329</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS · NZIP, Národní registr nemocí z povolání, datový souhrn NR-20-01 (list Přehled NzP, export z 10. 1. 2026). Za roky 2021 až 2025 se podle zdroje případy covidu dohlašují i zpětně.</p>
+      </figure>
+
+      <p>
+        Bez kapitoly V zůstává 683 případů, 14,4 na 100 tisíc pojištěnců podle <a href="indicator.html?id=nemoci_z_povolani_neinfekcni">indikátoru HSPA Monitoru</a>. Hodnota vychází ze zprávy SZÚ. Datový souhrn NZIP dává 14,51, rozdíl je jen ve verzi dat. Řada nejdřív deset let klesala, loni se zvedla.
+      </p>
+
+      <figure class="av-trend" data-unit="">
+        <figcaption class="av-trend-h">Neinfekční nemoci z povolání na 100 tisíc pojištěnců, ČR</figcaption>
+        <div class="av-trend-chart"
+             data-points='[{"year":2015,"value":20.5},{"year":2016,"value":22.8},{"year":2017,"value":23.9},{"year":2018,"value":22.7},{"year":2019,"value":18.5},{"year":2020,"value":15.8},{"year":2021,"value":11},{"year":2022,"value":12.1},{"year":2023,"value":11.2},{"year":2024,"value":10.1},{"year":2025,"value":14.4}]'
+             data-min="8" data-max="26"></div>
+        <p class="av-trend-note">Zdroj: SZÚ, Nemoci z povolání v České republice v roce 2025, tab. 2.1.1 a 2.1.2; součet kapitol I až IV a VI podle indikátoru <a href="indicator.html?id=nemoci_z_povolani_neinfekcni">nemoci_z_povolani_neinfekcni</a>.</p>
+      </figure>
+
+      <p>
+        Skok z 10,1 na 14,4 táhnou dvě skupiny. Případů v kapitole III (dýchací ústrojí) bylo 212 oproti 94 o rok dřív, z toho pneumokoniózy způsobené prachem s oxidem křemičitým vzrostly z 54 na 172. SZÚ uvádí, že nejčastější byla pneumokonióza uhlokopů, 162 případů. Nemocí z vibrací bylo 151 proti 100. Pneumokoniózy podle metodické karty indikátoru odrážejí expozice z minulých desetiletí.
+      </p>
+
+      <h3>Moravskoslezský kraj a těžba</h3>
+      <p>
+        Nemoc z povolání se přiřazuje kraji podle místa výkonu práce, ne podle bydliště. Moravskoslezský kraj měl v roce 2025 neinfekčních případů 72,2 na 100 tisíc pojištěnců, další nejvyšší kraje Královéhradecký (17,8), Olomoucký (17,5) a Plzeňský (17,2). Rozdíl je zhruba čtyřnásobný (výpočet redakce). V absolutních číslech tam vzniklo 368 z 683 neinfekčních případů, tedy 53,9 % (výpočet redakce z 671 případů celkem a 303 případů kapitoly V). Podle SZÚ šlo v kraji o 193 případů z fyzikálních faktorů a 167 z dýchacího ústrojí. V odvětví těžby a úpravy černého a hnědého uhlí bylo hlášeno 180 nemocí z povolání proti 51 v roce 2024.
+      </p>
+      <p>
+        Krajské podíly je třeba číst opatrně. Od roku 2024 nejsou podle registru dostupná data o počtu pojištěných osob po krajích, takže jmenovatele se odvozují z výběrového šetření pracovních sil. Navíc počet nemocí v odvětví s klesající zaměstnaností roste v přepočtu na pojištěnce i tehdy, když se jejich absolutní počet snižuje.
+      </p>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Co data unesou a co ne</strong>
+        Registry nejsou propojené. KAPR počítá osoby podle dnešního zařazení práce, NRNP případy uznané po letech expozice. Z dvou čísel proto nelze spočítat riziko ani říct, že expozice nemoc způsobila. Souvislost mezi kraji jsme nepočítali, protože KAPR kraje nezveřejňuje. Na stránce <a href="ochrana-zdravi.html">Ochrana veřejného zdraví</a> navíc po korekci Benjamini–Hochberg neobstojí žádná krajská souvislost (q min ≈ 0,23).
+      </div>
+
+      <h3>Kde se registry shodují a kde ne</h3>
+      <p>
+        Nejlépe do sebe zapadají vibrace a prach. Vibracím přenášeným na ruce je vystaveno 67 287 osob a nemocí z vibrací bylo 151. Prachu je vystaveno 63 489 osob a pneumokonióz z oxidu křemičitého bylo 172. Nesedí hluk a svalová zátěž. Hluku je vystaveno 279 562 osob, ale vada sluchu způsobená hlukem byla hlášena v 10 případech (v roce 2019 ve 12). Nemocí ze dlouhodobého, nadměrného a jednostranného zatěžování končetin bylo 215, při 96 469 osobách v lokální svalové zátěži. Počty nemocí nelze číst jako zdraví pracujících: nemoc musí projít klinickými kritérii a hygienickým ověřením expozice.
+      </p>
+      <p>
+        Největší mezera je jinde. Podle SZÚ vzniklo 141 nemocí z fyzikálních faktorů (hluk, vibrace, přetěžování končetin) při pracích, které zaměstnavatel původně zařadil do kategorie 1 nebo 2. Hygienici ověřili, že podmínky vzniku nemoci byly splněny, a původní kategorizace tedy byla nesprávná. Podobně vzniklo 15 případů ohrožení nemocí z povolání. Takové práce mezi rizikovými v KAPR původně nebyly. Při pracích zařazených zaměstnavatelem do kategorií 2R až 4 bylo hlášeno 647 případů, 19,4 % ze všech. U většiny případů v nerizikových kategoriích šlo o přenosné nemoci, jichž bylo 1 359.
+      </p>
+
+      <h3>Krajský rozpad rizik chybí</h3>
+      <p>
+        Registr KAPR zná kraj i zaměstnavatele, ale datový souhrn NZIP uvádí jen celou republiku a odvětví. Proto nelze ověřit, zda je expozice v Moravskoslezském kraji vyšší než jinde, nebo zda se tam jen nemoci častěji uznávají. O dalších datech tohoto druhu je poslední díl série, <a href="clanek-data-ktera-stat-nezverejnuje.html">Data, která stát má, ale nezveřejňuje</a>. Seznam je i na stránce <a href="ochrana-zdravi.html">Ochrana veřejného zdraví</a>.
+      </p>
+
+      <h3>Na co se dívat dál</h3>
+      <p>
+        Výhled tu není předpověď čísel, ale seznam podmínek, které stojí za sledování.
+      </p>
+      <ul>
+        <li><strong>Doznívání těžby.</strong> V KAPR je v těžbě a dobývání 16 160 osob, z toho 12 213 v těžbě uhlí. Nemoci z prachu přicházejí po letech, takže počet případů nemusí kopírovat počet horníků. Ukáže se, zda nárůst z roku 2025 byl jednorázový, nebo zda přetrvá, až s dalším ročníkem registru.</li>
+        <li><strong>Pracovní poloha.</strong> Další ročníky ukážou, zda růst pokračuje, a zda se projeví v kapitole II nemocí z povolání.</li>
+        <li><strong>Stárnutí pracovní síly.</strong> Datový souhrn KAPR věk neuvádí, takže se vliv stárnutí z něj ověřit nedá.</li>
+        <li><strong>Teplo v práci.</strong> Zátěži teplem je vystaveno 13 273 osob proti 15 233 v roce 2019. Registr zachycuje jen práce, které se kategorizovaly, a zda se zařazení při teplejších létech změní, rozhodnou další data.</li>
+      </ul>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=rizikova_prace_osoby"><strong>Lidé v rizikové práci (kategorie 2R, 3 a 4)</strong></a> — 549 971 osob (2025, ÚZIS · NZIP)</li>
+        <li><a href="indicator.html?id=nemoci_z_povolani_neinfekcni"><strong>Neinfekční nemoci z povolání na 100 tisíc pojištěnců</strong></a> — 14,4 (2025, SZÚ)</li>
+      </ul>
+      <p>Související: <a href="clanek-nemoci-z-povolani-mizi.html">Nemoci z povolání deset let mizely ze statistik</a> · <a href="ochrana-zdravi.html">Ochrana veřejného zdraví v datech</a> · <a href="clanek-data-ktera-stat-nezverejnuje.html">Data, která stát má, ale nezveřejňuje</a></p>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroje dat</h5>
+        <ul class="article-sources-list">
+          <li><strong>ÚZIS · NZIP — Kategorizace prací, datový souhrn NR-32-01</strong> (Registr kategorizace prací, stav k 19. 2. 2026) — osoby v kategoriích 2R, 3 a 4, faktory, odvětví CZ-NACE. Staženo 10. 12. 2026. <a href="https://www.nzip.cz/data/2666-kategorizace-praci-datovy-souhrn" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+          <li><strong>ÚZIS · NZIP — Nemoci z povolání, datový souhrn NR-20-01</strong> (Národní registr nemocí z povolání, export z 10. 1. 2026) — případy po kapitolách, krajích a odvětvích. Staženo 10. 12. 2026. <a href="https://www.nzip.cz/data/2110-nemoci-povolani-datovy-souhrn" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+          <li><strong>SZÚ — Nemoci z povolání v České republice v roce 2025</strong> (zpráva z dubna 2026) — 3 329 případů, 683 neinfekčních, případy podle kategorizace práce, tab. 2.1.4 po krajích. <a href="https://szu.gov.cz/wp-content/uploads/2026/04/Hlaseni-NzP-2025_-1.pdf" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Právní rámec</h5>
+        <ul class="article-sources-list">
+          <li><strong>Zákon č. 258/2000 Sb., o ochraně veřejného zdraví</strong>, § 37 (kategorizace prací) a § 39 (rizikové práce), znění platné k 10. 12. 2026. <a href="https://www.zakonyprolidi.cz/cs/2000-258" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+          <li><strong>Vyhláška č. 432/2003 Sb.</strong>, kterou se stanoví podmínky pro zařazování prací do kategorií, § 2. <a href="https://www.zakonyprolidi.cz/cs/2003-432" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Rozdíly mezi roky, podíly, změny v procentech a podíl Moravskoslezského kraje spočítala redakce HSPA Monitoru z uvedených tabulek. Údaje o faktorech jsme přepočítali přímo ze souboru KAPR. Hodnota indikátoru neinfekčních nemocí z povolání (14,4 podle SZÚ) se od údaje NZIP (14,51) liší verzí dat. Mezinárodní srovnání článek neuvádí, protože počty uznaných nemocí z povolání nejsou mezi zeměmi srovnatelné.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>

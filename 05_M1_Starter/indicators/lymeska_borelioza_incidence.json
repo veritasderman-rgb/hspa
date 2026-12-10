@@ -1,0 +1,46 @@
+{
+  "id": "lymeska_borelioza_incidence",
+  "name": "Lymeská borelióza na 100 tisíc obyvatel",
+  "area": "Výsledky",
+  "domain": "Přenosné nemoci",
+  "subdomain": "Nákazy přenášené klíšťaty",
+  "definition": "Počet hlášených případů nákaz spirochetami (A69 dle MKN-10) na 100 000 obyvatel za kalendářní rok podle Informačního systému infekčních nemocí (ISIN). Lymeská borelióza je kódována jako A69.2; otevřená data ISIN uvádějí jen třímístný kód A69, který zahrnuje i jiné spirochetové infekce, v ČR je ale prakticky tvořen boreliózou. Nemoc přenášejí klíšťata rodu Ixodes.",
+  "unit": "na 100 000 obyvatel",
+  "direction": "lower_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "csv",
+      "endpoint": "https://datanzis.uzis.gov.cz/data/NR-27-ISIN/NR-27-01/Otevrena-data-NR-27-01-infekcni-nemoci.csv",
+      "dataset": "ÚZIS ČR, Informační systém infekčních nemocí (ISIN), otevřená data NR-27-01 „Infekční nemoci v ČR“ (licence CC BY 4.0), diagnóza A69 (Lymeská borelióza a jiné spirochetové infekce); agregované počty po měsících, krajích bydliště, třímístných diagnózách MKN-10, věku a pohlaví od roku 2018.",
+      "note": "Hodnota je počet případů diagnózy A69 v otevřených datech ISIN za kalendářní rok, přepočtený na 100 000 obyvatel. Kód A69 je třímístný, Lymeská borelióza (A69.2) se v otevřených datech nerozlišuje od jiných spirochetových infekcí."
+    },
+    "name": "ÚZIS ČR, Informační systém infekčních nemocí (ISIN), otevřená data NR-27-01",
+    "url": "https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data",
+    "year": 2025
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Srovnání s EU/EEA by šlo opřít o ECDC Surveillance Atlas, do karty se ale zatím nepřebírá: hlásicí praxe, definice případu a laboratorní diagnostika se mezi zeměmi liší a souměřitelné období se zatím neověřilo. Hodnota proto nemá mezinárodní srovnávací číslo a signál se počítá jen z vývoje vlastní řady a ze zvolených prahů. Hlásicí praxe u boreliózy se mezi zeměmi liší více než u jiných nákaz, takže srovnání by bez ověření definice případu mohlo klamat.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "ÚZIS ČR (správce otevřených dat ISIN, NR-27-01)",
+    "SZÚ (provozovatel ISIN, epidemiologická surveillance)",
+    "Krajské hygienické stanice (epidemiologické šetření a hlášení případů)",
+    "MZ ČR (odborný garant ochrany veřejného zdraví)"
+  ],
+  "method_notes": "Zdrojem jsou otevřená data ÚZIS NR-27-01 (licence CC BY 4.0): agregované počty hlášených případů po měsících, krajích bydliště, třímístných diagnózách MKN-10, věku a pohlaví od roku 2018. Roční počet se získá sečtením měsíčních počtů za všechny kraje. Jmenovatelem je střední stav obyvatel ČSÚ (z datové sady ZPR10), přepočet na 100 000 obyvatel je zaokrouhlen na jedno desetinné místo. Hodnota za rok 2025: 104,5 případu na 100 000 obyvatel (11 384 hlášených případů). Řada 2018–2025 (na 100 000 / počet případů): 2018: 44,5 / 4 724; 2019: 38,5 / 4 104; 2020: 34,7 / 3 710; 2021: 27,0 / 2 831; 2022: 32,7 / 3 522; 2023: 30,1 / 3 269; 2024: 37,0 / 4 029; 2025: 104,5 / 11 384. Skok v roce 2025 (11 384 případů proti 4 029 v roce 2024) je v datech jednoznačný, ale jeho příčina z otevřených dat zřejmá není: může jít o změnu v hlášení, v diagnostice a vykazování, nebo o skutečný nárůst. Karta to jako fakt nehodnotí a hodnotu za 2025 je třeba číst opatrně, dokud nebude příčina ověřena u správce dat.",
+  "limitations": "Kód A69 je širší než Lymeská borelióza. Hlášení boreliózy je ovlivněno diagnostickými postupy (klinický obraz, serologie), které se mění, a tím, co se do ISIN vykazuje. Skok v roce 2025 proto může být artefaktem hlášení a nemusí odpovídat skutečné změně výskytu. Ukazatel neodlišuje časná a pozdní stadia nemoci. Otevřená data začínají rokem 2018. Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Výskyt boreliózy závisí na aktivitě a rozšíření klíšťat, tedy na počasí, klimatu a stavu přírodního prostředí, a na tom, kolik lidí tráví čas v přírodě. Rozhoduje také chování lidí: kontrola těla po pobytu v přírodě a včasné vyjmutí klíštěte snižují riziko přenosu. Na rozdíl od klíšťové encefalitidy neexistuje proti boreliéze běžně dostupná vakcína, takže prevence stojí na osvětě a individuální ochraně, tedy na repelentech, vhodném oblečení a prohlídce po pobytu venku. Hlášená incidence je výrazně ovlivněna také diagnostikou a vykazováním případů, proto je u boreliózy zvlášť nutné odlišovat skutečný výskyt od změn v hlášení.",
+  "importance": "Lymeská borelióza je nejčastější nákazou přenášenou klíšťaty a patří k nemocem, jejichž výskyt reaguje na klima a životní prostředí. Dashboard sleduje klíšťovou encefalitidu, ale u boreliózy dosud neměl žádný ukazatel. Skok v roce 2025 je důvod sledovat ho pozorně a ověřit u správce dat, zda jde o změnu v hlášení, nebo o skutečné zhoršení situace. Teprve podle toho bude možné doporučit opatření.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}

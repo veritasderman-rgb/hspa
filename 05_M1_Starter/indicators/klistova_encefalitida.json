@@ -9,6 +9,13 @@
   "direction": "lower_is_better",
   "data_source": {
     "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "csv",
+      "endpoint": "https://datanzis.uzis.gov.cz/data/NR-27-ISIN/NR-27-01/Otevrena-data-NR-27-01-infekcni-nemoci.csv",
+      "dataset": "ÚZIS ČR, Informační systém infekčních nemocí (ISIN), otevřená data NR-27-01 „Infekční nemoci v ČR“ (licence CC BY 4.0), diagnóza A84 (klíšťová encefalitida); agregované počty po měsících, krajích bydliště, třímístných diagnózách MKN-10, věku a pohlaví od roku 2018. Zdroj: https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data",
+      "note": "Otevřená data ISIN mají třímístný kód A84, zatímco definice karty je A84.1 (klíšťová encefalitida). Za roky 2021 až 2024 se hodnoty z otevřených dat shodují s dosavadními čísly karty (SZÚ) na desetinu: 5,7 / 6,6 / 4,7 / 6,2 proti ISIN 5,69 / 6,60 / 4,74 / 6,27. Jmenovatelem je střední stav obyvatel ČSÚ."
+    },
+    "fallback": {
       "type": "szu_isin",
       "endpoint": "https://szu.gov.cz/wp-content/uploads/2025/05/Tabulka_nemocnost_2015-2024_CR_aktualizace_2.5.2025.pdf",
       "dataset": "Státní zdravotní ústav (SZÚ), tabulka „Výskyt vybraných hlášených infekcí v České republice – nemocnost v letech 2015–2024 na 100 000 obyvatel“ (zdroj Epidat 2015–2017, ISIN 2018–2024, podle data vykázání, aktualizace 2. 5. 2025), řádek A84.1 Klíšťová encefalitida. Doplňkově tabulka počtů onemocnění a přehledy „Nemoci přenášené klíšťaty v ČR“.",
@@ -26,10 +33,6 @@
         "Benchmark a starší body časové řady: ECDC Surveillance Atlas / Annual Epidemiological Report (potvrzené případy TESSy). ČR 2018–2022: 714 (6,7) · 771 (7,2) · 850 (7,9) · 593 (5,7) · 709 (6,7).",
         "Metodická poznámka: SZÚ hlásí všechny nahlášené případy dg. A84, ECDC pracuje s potvrzenými případy — čísla se proto mírně liší (řádově jednotky procent). Trend v seed je proto smíšený (ECDC 2020–2022 + SZÚ 2023–2024) a bude sjednocen živým ingestem z ECDC atlasu / ISIN."
       ]
-    },
-    "fallback": {
-      "type": "ecdc_atlas",
-      "url": "https://atlas.ecdc.europa.eu/public/index.aspx?Dataset=27&HealthTopic=55"
     },
     "verification": {
       "date": "2026-11-12",
@@ -58,7 +61,7 @@
     "ÚZIS ČR — Národní zdravotnický informační systém",
     "ECDC — European Surveillance System (TESSy) / Surveillance Atlas"
   ],
-  "method_notes": "V roce 2024 bylo do systému ISIN nahlášeno 680 případů klíšťové encefalitidy, tj. 6,2 na 100 000 obyvatel. Proti roku 2023 (514 případů, 4,7 na 100 000) jde o nárůst zhruba o třetinu. Roční hodnoty kolísají podle počasí a aktivity klíšťat, v řadě SZÚ za období 2015–2024 se pohybují od 3,4 (2015) do 8,0 (2020). Indikátor zatím nemá srovnávací hodnotu EU, signál je proto neutrální. Česko přitom dlouhodobě patří k zemím s nejvyšším počtem hlášených případů KE v EU/EEA. Důležité je, že jde o onemocnění s vysoce účinnou vakcínou, zatímco plně chráněna je jen menšina populace. Hodnoty pocházejí z oficiální tabulky SZÚ (aktualizace 2. 5. 2025); rok 2024 je poslední uzavřený rok.",
+  "method_notes": "V roce 2024 bylo do systému ISIN nahlášeno 680 případů klíšťové encefalitidy, tj. 6,2 na 100 000 obyvatel. Proti roku 2023 (514 případů, 4,7 na 100 000) jde o nárůst zhruba o třetinu. Roční hodnoty kolísají podle počasí a aktivity klíšťat, v řadě SZÚ za období 2015–2024 se pohybují od 3,4 (2015) do 8,0 (2020). Indikátor zatím nemá srovnávací hodnotu EU, signál je proto neutrální. Česko přitom dlouhodobě patří k zemím s nejvyšším počtem hlášených případů KE v EU/EEA. Důležité je, že jde o onemocnění s vysoce účinnou vakcínou, zatímco plně chráněna je jen menšina populace. Hodnoty pocházejí z oficiální tabulky SZÚ (aktualizace 2. 5. 2025); rok 2024 je poslední uzavřený rok. Podle otevřených dat ISIN (NR-27-01) byla incidence v roce 2025 6,5 na 100 000 obyvatel.",
   "limitations": "(1) Roční počty silně kolísají podle klimatu a aktivity klíšťat, takže meziroční změny je nutné číst v kontextu delší řady, ne jako trend. (2) Řada vychází z jednoho zdroje (SZÚ: Epidat 2015–2017, ISIN 2018–2024), přechod mezi systémy v roce 2018 však může řadu mírně ovlivnit. (3) Údaje ECDC za potvrzené případy se od hodnot SZÚ za všechny hlášené případy liší (u roku 2024 je to 622 potvrzených proti 680 hlášeným), proto se obě řady nemíchají. (4) Srovnání s EU/EEA chybí: dostupná míra ECDC je za rok 2022 a za potvrzené případy, takže s českou hodnotou za rok 2024 není souměřitelná. (5) Ukazatel měří klinicky manifestní a nahlášené případy, část infekcí probíhá bez příznaků. (6) Rok 2025 je zatím jen předběžný a do indikátoru nevstupuje.",
   "determinants": [
     "Proočkovanost proti KE — vakcína je vysoce účinná, ale plně chráněna je jen menšina Čechů (dokončené schéma tří dávek + posilovací), zatímco Rakousko dosahuje ~80 %. Nízká a nedokončovaná proočkovanost je hlavní ovlivnitelnou příčinou vysokých počtů.",

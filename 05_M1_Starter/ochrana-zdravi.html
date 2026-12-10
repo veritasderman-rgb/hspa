@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ochrana veřejného zdraví: co hlídají hygienici a co z toho stát zveřejňuje · HSPA Monitor</title>
+<meta name="description" content="Respirační sezóna, infekce, koupací vody, hluk, rizikové práce a pitná voda v jedné stránce: aktuální stav, 25 let historie, kraje, souvislosti a to, co stát sbírá, ale nezveřejňuje.">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="stylesheet" href="src/ochrana-zdravi.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+  <link rel="canonical" href="https://skorezdravotnictvi.cz/ochrana-zdravi" data-seo-injected="1">
+  <meta property="og:url" content="https://skorezdravotnictvi.cz/ochrana-zdravi" data-seo-injected="1">
+  <script type="application/ld+json" data-seo-injected="1">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://skorezdravotnictvi.cz/#organization",
+      "name": "HSPA Monitor",
+      "alternateName": "Skóre zdravotnictví",
+      "url": "https://skorezdravotnictvi.cz/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://skorezdravotnictvi.cz/assets/brand/og-default.png"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61590403735200",
+        "https://x.com/SkoreZdravko",
+        "https://www.instagram.com/skorezdravotnictvi/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://skorezdravotnictvi.cz/#website",
+      "name": "HSPA Monitor — Zdravé Česko",
+      "url": "https://skorezdravotnictvi.cz/",
+      "inLanguage": "cs-CZ",
+      "publisher": {
+        "@id": "https://skorezdravotnictvi.cz/#organization"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Ochrana veřejného zdraví</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content" class="oz-main">
+
+  <section class="ed-hero ed-hero-slim" aria-labelledby="ozHeroHeadline">
+    <div class="ed-hero-content">
+      <div class="ed-kicker">Ochrana veřejného zdraví</div>
+      <h1 class="ed-hero-headline" id="ozHeroHeadline">Co hlídají hygienici a co z toho stát zveřejňuje</h1>
+      <p class="ed-hero-lead">
+        Krajské hygienické stanice, ÚZIS a ministerstvo zdravotnictví sbírají data o tom, co ohrožuje zdraví celé populace: infekce, koupací vody, hluk, práci i pitnou vodu. Většina z toho vychází jako PDF zprávy nebo mapy, které se těžko srovnávají. Tahle stránka je skládá dohromady: aktuální stav, historie, kraje, souvislosti a poctivě přiznané limity.
+      </p>
+      <p class="oz-updated" id="ozUpdated" aria-live="polite"></p>
+      <nav class="oz-toc" aria-label="Obsah stránky">
+        <ol>
+          <li><a href="#respirace">Respirační sezóna teď</a></li>
+          <li><a href="#infekce">Infekce, které stát hlídá</a></li>
+          <li><a href="#koupaci-vody">Koupací vody</a></li>
+          <li><a href="#hluk">Hluk</a></li>
+          <li><a href="#prace">Práce, která škodí</a></li>
+          <li><a href="#voda">Voda z kohoutku a čistírny</a></li>
+          <li><a href="#kraje-vedle-sebe">Kraje vedle sebe</a></li>
+          <li><a href="#souvislosti">Souvislosti</a></li>
+          <li><a href="#chybi">Co stát nezveřejňuje</a></li>
+          <li><a href="#zdroje">Zdroje a metodika</a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <div id="ozError" role="alert"></div>
+
+  <!-- 1 · Respirace -->
+  <section class="section oz-section" id="respirace" aria-labelledby="respiraceH">
+    <div class="section-title"><h2 id="respiraceH">Respirační sezóna teď</h2></div>
+    <p class="oz-intro">Akutní respirační infekce (ARI) a chřipce podobná onemocnění (ILI) hlásí hygienická služba každý týden. Graf srovnává letošní sezónu s tím, co je pro daný týden obvyklé v dřívějších sezónách.</p>
+    <div id="ozRespirace" class="oz-body"><p class="oz-loading">Načítám data…</p></div>
+  </section>
+
+  <!-- 2 · Infekce -->
+  <section class="section oz-section" id="infekce" aria-labelledby="infekceH">
+    <div class="section-title"><h2 id="infekceH">Infekce, které stát hlídá</h2></div>
+    <p class="oz-intro">Lékaři hlásí vybrané infekční nemoci do systému ISIN, který vede ÚZIS. Každá karta ukazuje měsíční počty hlášení za celé sledované období, aktuální roční výskyt na 100 tisíc obyvatel a meziroční změnu. Kliknutím se karta rozbalí a ukáže kraje a věkové rozložení. Hlášený počet není skutečný počet nemocných: závisí na tom, kolik se testuje a jak se hlásí.</p>
+    <div id="ozInfekce" class="oz-body"><p class="oz-loading">Načítám data…</p></div>
+  </section>
+
+  <!-- 3 · Koupací vody -->
+  <section class="section oz-section" id="koupaci-vody" aria-labelledby="koupaciH">
+    <div class="section-title"><h2 id="koupaciH">Koupací vody</h2></div>
+    <p class="oz-intro">Krajské hygienické stanice sledují koupací vody během sezóny a každý rozbor hodnotí stupněm 1 až 5. Zákaz koupání (stupeň 5) se vydává, když voda ohrožuje zdraví koupajících, například při přemnožení sinic nebo fekálním znečištění. Aktuální stav každé lokality najdete na <a href="https://www.koupaci-vody.cz/" target="_blank" rel="noopener">www.koupaci-vody.cz</a>.</p>
+    <div id="ozKoupaci" class="oz-body"><p class="oz-loading">Načítám data…</p></div>
+  </section>
+
+  <!-- 4 · Hluk -->
+  <section class="section oz-section" id="hluk" aria-labelledby="hlukH">
+    <div class="section-title"><h2 id="hlukH">Hluk</h2></div>
+    <p class="oz-intro">Strategické hlukové mapy počítají, kolik lidí a kolik škol a zdravotnických zařízení leží v hluku nad hygienickými hranicemi. Mapy vznikají jednou za pět let, takže jde vždy o snímek, ne o průběžné měření.</p>
+    <div id="ozHluk" class="oz-body"><p class="oz-loading">Načítám data…</p></div>
+  </section>
+
+  <!-- 5 · Práce -->
+  <section class="section oz-section" id="prace" aria-labelledby="praceH">
+    <div class="section-title"><h2 id="praceH">Práce, která škodí</h2></div>
+    <p class="oz-intro">Registr kategorizace prací (KAPR) eviduje, kolik lidí pracuje v rizikových kategoriích a čemu jsou vystaveni. Národní registr nemocí z povolání (NRNP) eviduje, kolik lidí kvůli práci onemocnělo.</p>
+    <div id="ozPrace" class="oz-body"><p class="oz-loading">Načítám data…</p></div>
+  </section>
+
+  <!-- 6 · Voda -->
+  <section class="section oz-section" id="voda" aria-labelledby="vodaH">
+    <div class="section-title"><h2 id="vodaH">Voda z kohoutku a čistírny</h2></div>
+    <p class="oz-intro">Statistika ČSÚ říká, kolik lidí je napojeno na veřejný vodovod a na kanalizaci s čistírnou odpadních vod. Co v té vodě teče, tady vidět není. Rozbory pitné vody se sbírají, ale nezveřejňují (viz sekce o chybějících datech níže).</p>
+    <div id="ozVoda" class="oz-body"><p class="oz-loading">Načítám data…</p></div>
+  </section>
+
+  <!-- 7 · Matice -->
+  <section class="section oz-section" id="kraje-vedle-sebe" aria-labelledby="maticeH">
+    <div class="section-title"><h2 id="maticeH">Kraje vedle sebe</h2></div>
+    <p class="oz-intro">Pořadí krajů ve všech ukazatelích z této stránky, u kterých je jasné, co je lepší. První místo je vždy nejlepší hodnota: u nemocí a hluku nejnižší, u vodovodů a čistíren nejvyšší.</p>
+    <div id="ozMatice" class="oz-body"><p class="oz-loading">Načítám data…</p></div>
+  </section>
+
+  <!-- 8 · Souvislosti -->
+  <section class="section oz-section" id="souvislosti" aria-labelledby="souvislostiH">
+    <div class="section-title"><h2 id="souvislostiH">Souvislosti</h2></div>
+    <p class="oz-intro">Když máme čtrnáct krajů a desítky ukazatelů, vždycky se něco najde. Proto jsme všechny dvojice ukazatelů otestovali najednou a výsledky opravili na mnohonásobné testování.</p>
+    <div id="ozSouvislosti" class="oz-body"><p class="oz-loading">Načítám data…</p></div>
+  </section>
+
+  <!-- 9 · Chybí -->
+  <section class="section oz-section" id="chybi" aria-labelledby="chybiH">
+    <div class="section-title"><h2 id="chybiH">Co stát má, ale nezveřejňuje</h2></div>
+    <p class="oz-intro">Tohle jsou data, která se podle zákona sbírají, ale veřejnost je nedostane ve srovnatelné podobě nebo vůbec. U každé položky je uveden další krok: žádost podle zákona č. 106/1999 Sb. nebo vlastní sběr.</p>
+    <div id="ozChybi" class="oz-body"><p class="oz-loading">Načítám data…</p></div>
+  </section>
+
+  <!-- 10 · Zdroje -->
+  <section class="section oz-section" id="zdroje" aria-labelledby="zdrojeH">
+    <div class="section-title"><h2 id="zdrojeH">Zdroje a metodika</h2></div>
+    <div id="ozZdroje" class="oz-body"><p class="oz-loading">Načítám data…</p></div>
+  </section>
+
+  <!-- ── Příbuzné sekce ─────────────────────────────────────────────────── -->
+  <section class="section related-section" aria-labelledby="relatedHeading">
+    <div class="section-title"><h3 id="relatedHeading">Příbuzné sekce</h3></div>
+    <div class="related-grid">
+      <a class="related-card" href="kraje.html">
+        <div class="related-card-kicker">Mapa · žebříček krajů</div>
+        <h4 class="related-card-title">Krajský pohled</h4>
+        <p class="related-card-desc">Všechny krajské ukazatele HSPA na mapě, včetně těch z této stránky.</p>
+        <span class="related-card-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-card" href="prevence.html">
+        <div class="related-card-kicker">Vakcinace · screeningy</div>
+        <h4 class="related-card-title">Prevence</h4>
+        <p class="related-card-desc">Očkování a screeningy: co s tím může dělat každý z nás.</p>
+        <span class="related-card-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-card" href="hspa-prehled.html">
+        <div class="related-card-kicker">Indikátory v kontextu</div>
+        <h4 class="related-card-title">HSPA přehled</h4>
+        <p class="related-card-desc">Datový rámec, ze kterého stránka čerpá: všechny indikátory a jejich metodické karty.</p>
+        <span class="related-card-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="related-card" href="clanky.html">
+        <div class="related-card-kicker">Články</div>
+        <h4 class="related-card-title">Hub článků</h4>
+        <p class="related-card-desc">Long-form analýzy včetně textů o ochraně veřejného zdraví.</p>
+        <span class="related-card-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/ochrana-zdravi.js"></script>
+
+</body>
+</html>

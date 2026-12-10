@@ -1,0 +1,46 @@
+{
+  "id": "hepatitida_a_incidence",
+  "name": "Akutní hepatitida A na 100 tisíc obyvatel",
+  "area": "Výsledky",
+  "domain": "Přenosné nemoci",
+  "subdomain": "Nákazy z vody a potravin",
+  "definition": "Počet hlášených případů akutní hepatitidy A (B15 dle MKN-10) na 100 000 obyvatel za kalendářní rok podle Informačního systému infekčních nemocí (ISIN). Hepatitida A je virové onemocnění jater přenášené fekálně-orálně, tedy kontaminovanou vodou a potravinami, špinavýma rukama nebo blízkým kontaktem s nakaženým. Existuje účinná vakcína.",
+  "unit": "na 100 000 obyvatel",
+  "direction": "lower_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "csv",
+      "endpoint": "https://datanzis.uzis.gov.cz/data/NR-27-ISIN/NR-27-01/Otevrena-data-NR-27-01-infekcni-nemoci.csv",
+      "dataset": "ÚZIS ČR, Informační systém infekčních nemocí (ISIN), otevřená data NR-27-01 „Infekční nemoci v ČR“ (licence CC BY 4.0), diagnóza B15 (akutní hepatitida A); agregované počty po měsících, krajích bydliště, třímístných diagnózách MKN-10, věku a pohlaví od roku 2018.",
+      "note": "Hodnota je počet případů diagnózy B15 v otevřených datech ISIN za kalendářní rok, přepočtený na 100 000 obyvatel. ISIN otevřená data obsahují třímístný kód B15; ten odpovídá akutní hepatitidě A."
+    },
+    "name": "ÚZIS ČR, Informační systém infekčních nemocí (ISIN), otevřená data NR-27-01",
+    "url": "https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data",
+    "year": 2025
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Srovnání s EU/EEA by šlo opřít o ECDC Surveillance Atlas, do karty se ale zatím nepřebírá: hlásicí praxe, definice případu a laboratorní diagnostika se mezi zeměmi liší a souměřitelné období se zatím neověřilo. Hodnota proto nemá mezinárodní srovnávací číslo a signál se počítá jen z vývoje vlastní řady a ze zvolených prahů.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "ÚZIS ČR (správce otevřených dat ISIN, NR-27-01)",
+    "SZÚ (provozovatel ISIN, epidemiologická surveillance)",
+    "Krajské hygienické stanice (epidemiologické šetření a hlášení případů)",
+    "MZ ČR (odborný garant ochrany veřejného zdraví)"
+  ],
+  "method_notes": "Zdrojem jsou otevřená data ÚZIS NR-27-01 (licence CC BY 4.0): agregované počty hlášených případů po měsících, krajích bydliště, třímístných diagnózách MKN-10, věku a pohlaví od roku 2018. Roční počet se získá sečtením měsíčních počtů za všechny kraje. Jmenovatelem je střední stav obyvatel ČSÚ (z datové sady ZPR10), přepočet na 100 000 obyvatel je zaokrouhlen na jedno desetinné místo. Hodnota za rok 2025: 29,9 případu na 100 000 obyvatel (3 253 hlášených případů). Řada 2018–2025 (na 100 000 / počet případů): 2018: 2,0 / 211; 2019: 2,3 / 240; 2020: 1,7 / 183; 2021: 2,0 / 210; 2022: 0,6 / 69; 2023: 0,6 / 65; 2024: 5,8 / 636; 2025: 29,9 / 3 253. Nárůst z roku 2024 na 2025 je v datech zřetelný (636 → 3 253 případů). Otevřená data ISIN ale neříkají, čím je způsoben, zda ohnisky, změnou v hlášení nebo něčím jiným, a karta to proto nehodnotí.",
+  "limitations": "Indikátor měří hlášené případy, ne skutečný výskyt: část infekcí probíhá bez příznaků nebo mírně a do hlášení se nedostane, zvlášť u dětí. Roční hodnota je silně ovlivněna jednotlivými ohnisky, takže meziroční skok nemusí znamenat trvalou změnu. Řada začíná rokem 2018, starší údaje z otevřených dat ISIN nejsou. Třímístný kód B15 je v otevřených datech jediným dostupným členěním. Z dat nelze poznat místo nákazy ani cestu přenosu (voda, potraviny, kontakt, cestování). Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Výskyt hepatitidy A určují především hygiena vody a potravin, rozšíření nákazy v rizikových skupinách a proočkovanost. V zemi s kvalitní pitnou vodou a sanitací zůstává nemocnost nízká a přichází převážně v malých ohniscích, jak ukazují hodnoty kolem 0,6 případu na 100 000 obyvatel v letech 2022 a 2023. Nárůst bývá spojen s ohnisky v uzavřených nebo sociálně znevýhodněných komunitách, s nákazou potravinami od infikovaných pracovníků nebo s cestováním do zemí s vyšším výskytem. Chrání očkování, které je u některých rizikových skupin doporučené, ale většina populace proti hepatitidě A očkovaná není, takže ohnisko se může šířit déle. Významnou roli hraje také rychlost epidemiologického šetření krajskými hygienickými stanicemi, protože včasné vyhledání kontaktů a poekspoziční očkování ohnisko zastaví.",
+  "importance": "Hepatitida A je klasickým ukazatelem, jak dobře funguje ochrana veřejného zdraví v oblasti vody, potravin a hygieny. Jde o nemoc, kterou lze téměř úplně předejít očkováním a hygienickými opatřeními, a přesto se v posledních dvou letech výrazně zvýšil počet hlášených případů. V datech ISIN je za poslední dva roky skok z 636 na 3 253 případů, který si zaslouží pozornost hygienické služby i tvůrců očkovací politiky. Indikátor doplňuje dashboard o skupinu nákaz z vody a potravin, kterou dosud nepokrýval.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}

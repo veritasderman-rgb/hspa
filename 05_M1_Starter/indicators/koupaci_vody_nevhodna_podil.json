@@ -1,0 +1,45 @@
+{
+  "id": "koupaci_vody_nevhodna_podil",
+  "name": "Koupací vody: podíl hodnocení „nevhodná ke koupání“ nebo „zákaz“",
+  "area": "Výsledky",
+  "domain": "Zdravotní rizika",
+  "subdomain": "Rizika životního prostředí",
+  "definition": "Podíl hodnocení jakosti koupací vody ve výsledku 4 (nevhodná ke koupání) nebo 5 (zákaz koupání) na všech hodnoceních za koupací sezónu. Jakost hodnotí krajské hygienické stanice podle vyhlášky č. 238/2011 Sb. na sledovaných koupacích místech (koupací oblasti, koupaliště v přírodě, biotopy a betonové nádrže).",
+  "unit": "% hodnocení",
+  "direction": "lower_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "arcgis_rest",
+      "endpoint": "https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/KoupaciVody_View/MapServer",
+      "dataset": "Geoportál MZd, vrstva KoupaciVody_View (https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/KoupaciVody_View/MapServer): vrstva 0 obsahuje 311 lokalit, tabulka 1 historii hodnocení jakosti vody od roku 2004. Jakost hodnotí krajské hygienické stanice podle vyhlášky č. 238/2011 Sb.",
+      "note": "Hodnota za sezónu je (počet hodnocení s výsledkem 4 + počet hodnocení s výsledkem 5) / počet všech hodnocení s výsledkem 1 až 5 × 100. "
+    },
+    "name": "MZd ČR, Koupací vody (geoportál MZd, hodnocení krajských hygienických stanic)",
+    "url": "https://www.koupaci-vody.cz/",
+    "year": 2026
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Mezinárodně souměřitelný podíl se do karty nepřebírá. Členské státy EU sice hodnotí koupací vody podle směrnice o jakosti koupacích vod, ale kategorie a způsob sběru se od českého pětistupňového hodnocení liší, a podíl hodnocení „nevhodná“ či „zákaz“ se proto s evropskými zprávami nedá srovnat bez dalšího zpracování. Hodnota se hodnotí proti vlastní časové řadě.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "Ministerstvo zdravotnictví ČR (provozovatel veřejné aplikace Koupací vody)",
+    "Krajské hygienické stanice (odběry vzorků a hodnocení jakosti vody)",
+    "Provozovatelé koupališť a obce (opatření v lokalitě)"
+  ],
+  "method_notes": "Hodnocení má pět stupňů: 1 vhodná, 2 zhoršené smyslové vlastnosti, 3 zhoršená jakost, 4 nevhodná ke koupání, 5 zákaz koupání. Rok je rok data hodnocení, tedy koupací sezóna. Řada se počítá jen ze sezón s alespoň 200 hodnoceními, to je od roku 2006. Hodnocení bez vazby na lokalitu (zhruba 8 tisíc ze 42 tisíc v tabulce) do krajských výpočtů nevstupuje; ke krajskému srovnání se berou tři poslední sezóny dohromady, protože v jednom kraji bývá jen několik desítek lokalit. Hodnota za sezónu 2026: 6,6 % (133 z 2 009 hodnocení: 89 s výsledkem 4 a 44 s výsledkem 5). Řada 2006–2026 se pohybuje od 3,7 % (2014) do 10,8 % (2018); poslední sezóny: 2022: 6,8 %; 2023: 6,7 %; 2024: 8,8 %; 2025: 5,2 %; 2026: 6,6 %. Počet 12 lokalit se zákazem v sezóně 2026 souhlasí s tiskovou zprávou MZd „Kvalita koupacích vod v sezóně 2026: Hygienici vydali 12 zákazů koupání“ (https://mzd.gov.cz/kvalita-koupacich-vod-v-sezone-2026-hygienici-vydali-12-zakazu-koupani/), což slouží jako nezávislé ověření výpočtu.",
+  "limitations": "Podíl se počítá z hodnocení, ne z lokalit, takže lokalita s častějším vzorkováním má větší váhu. Počet a skladba sledovaných lokalit i četnost odběrů se v čase mění, proto jsou sezóny srovnatelné jen přibližně. Hodnocení výsledku 4 a 5 často souvisí s krátkodobými sinicemi a bakteriálním znečištěním, které závisejí na počasí, takže výkyvy mezi sezónami odrážejí hlavně teplotu a srážky. Do národní řady vstupují jen hodnocení s identifikátorem lokality; hodnocení bez vazby na lokalitu se nepoužívají. Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Jakost koupacích vod je dána především kvalitou vody v nádrži a jejím přítokem, tedy znečištěním z okolí (zemědělství, odpadní vody, bodové zdroje), a počasím. Teplé, slunné a srážkově proměnlivé léto podporuje přemnožení sinic a růst bakterií, takže počasí a klimatická změna jsou hlavními vnějšími faktory výkyvů. Ovlivnitelné jsou čištění odpadních vod v povodí, hospodaření v okolí nádrží, správa koupališť (provozovatelé, obce) a rychlost, s jakou hygienická stanice upozorní veřejnost a vydá zákaz. Významnou roli hraje také četnost a plánování odběrů, protože více vzorků odhalí víc problémů.",
+  "importance": "Koupací vody jsou jedním z mála míst, kde se ochrana veřejného zdraví setkává s každodenním životem většiny lidí. Hodnocení zdravotní nezávadnosti vody zveřejňuje stát v každé sezóně, ale dlouhodobý vývoj dosud nikde nebyl uveden jako řada. Indikátor ukazuje, zda se situace v čase mění, a to i v době klimatické změny, která zvyšuje riziko sinic. Pomáhá také vysvětlit, proč hygienická služba v sezóně vydává zákazy koupání.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-10
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-10
+    creation_phase: serie-verejne-zdravi
+    form: article
+    primary_sources_count: 9
+    visual_elements_count: 4
+    notes: "Dil 5/7 serie Verejne zdravi v datech. Cisla z data/ochrana-zdravi.json (stav 2026-12-10): koupaci_vody.serie 2006-2026 (21 sezon, ne 20), 2026: 2 009 hodnoceni, vysledky 1 355/314/207/89/44, podil nevhodna 6,6 %, 12 lokalit se zakazem; 2018: 27; 2019-2021: 7-10; 2022-2025: 15-21 (15, 19, 21, 17); rozsah podilu 3,7 % (2014) az 10,8 % (2018). Typy lokalit 126/68/44/73, celkem 311. Problemove lokality: Kachlicka 18, Velky rybnik 17, Orlik Podolsko 15, Skalka Podhori 15; top 20 = 17 koupacich oblasti + 3 koupaliste v prirode. Kraje 2024-2026: Vysocina 24,8 %, Praha 14,4 %, Ustecky 0,9 %, Plzensky 1,2 %, Kralovehradecky 1,3 %; lokalit v kraji 10-43. Voda 2025: vodovod 95,6 % (2024 95,1), kanalizace 90,8 %, COV 87,2 % (2024 86,6); kraje: Praha 100/100, vodovod nejnizsi Plzensky 87,5 %, Stredocesky 90,7 %, Jihocesky 90,9 %; COV nejnizsi Liberecky 73,7 %, Kralovehradecky 76,4 %, Vysocina 78,2 %, Jihocesky 79,4 %. Hluk SHM 2022: Ln 55+ 770 771 (7,16 %), z toho aglomerace 490 018, silnice 242 653, zeleznice 38 100; Ln 50+ 1 542 984 (14,34 %); Ldvn 55+ 2 442 253 (22,7 %), Praha 69,88 %; Praha Ln 55+ 20,41 % (273 193), nejvyssi z ostatnich kraju Moravskoslezsky 8,52 %, nejnizsi Karlovarsky 2,61 %; 1 616 skolskych + 111 zdravotnickych (1 727), Praha 311 + 18. Souvislosti: 187 testovanych paru, nejnizsi q 0,2337 (BH). Primarni zdroje overene 2026-12-10: TZ MZd 6. 10. 2026 (aktualizovana 9. 10.) - 12 zakazu, vsechny sinice, Vysocina 4, Karlovarsky 2, Praha 2, po jednom Jihocesky, Olomoucky, Stredocesky, Liberecky, 307 lokalit, 1 953 vzorku; prezentace MZd Strategicke hlukove mapy (5 000 km silnic nad 3 mil. vozidel, 1 400 km zeleznic nad 30 000 vlaku, 7 aglomeraci, cyklus 2007, 2012, 2017, 2022, 2027); WHO Compendium kap. 11 (Lden 53 / Lnight 45 silnice, 54 / 44 zeleznice, odkazuje na WHO 2018); WHO/Europe stranka o hluku (spanek, kardiovaskularni, metabolicke, psychofyziologicke a porodni ucinky); EUR-Lex souhrn smernice 2024/3019 (transpozice do 31. 7. 2027, pouziti od 1. 8. 2027, aglomerace nad 1 000 EO, 1 000-2 000 EO do 31. 12. 2035). VLASTNI VYPOCTY REDAKCE (v textu oznaceny): 100 - 95,6 = 4,4 %; 100 - 87,2 = 12,8 %; 90,8 - 87,2 = 3,6 p. b.; podil zdroju na 770 771 (63,6 / 31,5 / 4,9 %); Praha 273 193 z 770 771 = 35 %. Sesterska clanek: clanek-data-ktera-stat-nezverejnuje.html (dil 7) zatim neexistuje, odkaz je planovany."
+    limits: "SEBEOMEZENI, ktera nesmi zmizet pri revizi: (1) Koupaci vody v kraji = tri sezony dohromady, v kraji jen 10-43 lokalit; rozdily mezi kraji nejsou hodnoceni kvality vody. (2) Priciny zakazu 2026 (sinice, teple a suche pocasi) jsou z TZ MZd, v datech nejsou. (3) Hlukove mapy: jen hlavni komunikace, 7 aglomeraci, vypocetni model, jedno kolo; soucet vrstev muze zapocitat osobu dvakrat; prah 55 dB neni pravni limit. (4) WHO cisla (53/45, 54/44) overena v WHO Compendium (2022), ktere cituje Guidelines 2018; samotny dokument Guidelines nebyl otevren (PDF nedostupny). (5) Voda: jen dva roky otevrenych dat; indikator meri napojeni, ne kvalitu vody ani ucinnost cisteni. (6) Tvrzeni o IS PiVo (1,47 mil. hodnot, odmitnuti zadosti SZU) pochazi z data/ochrana-zdravi.json (chybi), nebylo znovu overeno u zdroje. (7) PM2.5: seed hodnota overena, srovnani s EU-27 jen z karty. (8) Krajske souvislosti: po korekci BH nic neobstoji (q min 0,2337)."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sezóna 2026: zákaz koupání na 12 místech, všude kvůli sinicím. V nočním hluku od 55 dB žije 770 771 lidí, v Praze každý pátý · HSPA Monitor</title>
+<meta name="description" content="V koupací sezóně 2026 vydali hygienici 12 zákazů koupání, všechny kvůli sinicím; v letech 2022 až 2025 byl zákaz na 15 až 21 lokalitách ročně. Na kanalizaci s čistírnou je napojeno 87,2 % obyvatel, kvalitu pitné vody po oblastech ale stát nezveřejňuje. Podle hlukových map z roku 2022 žije v nočním hluku od 55 dB 770 771 lidí, v Praze 20,4 % obyvatel. Díl 5 ze 7 série Veřejné zdraví v datech.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Sezóna 2026: zákaz koupání na 12 místech, všude kvůli sinicím. V nočním hluku od 55 dB žije 770 771 lidí, v Praze každý pátý">
+<meta property="og:description" content="12 zákazů koupání v sezóně 2026, 87,2 % obyvatel napojeno na kanalizaci s čistírnou a 770 771 lidí v nočním hluku od 55 dB. Díl 5 série Veřejné zdraví v datech.">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="Životní prostředí">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Sezóna 2026: zákaz koupání na 12 místech, všude kvůli sinicím. V nočním hluku od 55 dB žije 770 771 lidí, v Praze každý pátý",
+  "description": "V koupací sezóně 2026 vydali hygienici 12 zákazů koupání, všechny kvůli sinicím; v letech 2022 až 2025 byl zákaz na 15 až 21 lokalitách ročně. Na kanalizaci s čistírnou je napojeno 87,2 % obyvatel, kvalitu pitné vody po oblastech ale stát nezveřejňuje. Podle hlukových map z roku 2022 žije v nočním hluku od 55 dB 770 771 lidí, v Praze 20,4 % obyvatel. Díl 5 ze 7 série Veřejné zdraví v datech.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "inLanguage": "cs",
+  "articleSection": "Životní prostředí",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-voda-a-hluk.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Životní prostředí</span>
+        <span class="article-tag article-tag-muted">Série „Veřejné zdraví v datech“ · díl 5 ze 7</span>
+      </div>
+      <h1 class="article-title">Sezóna 2026: zákaz koupání na 12 místech, všude kvůli sinicím. V nočním hluku od 55 dB žije 770 771 lidí, v Praze každý pátý</h1>
+      <p class="article-deck">
+        V koupací sezóně 2026 vydali hygienici 12 zákazů koupání, všechny kvůli sinicím; v letech 2022 až 2025 byl zákaz na 15 až 21 lokalitách ročně. Na kanalizaci s čistírnou je napojeno 87,2 % obyvatel, kvalitu pitné vody po oblastech ale stát nezveřejňuje. Podle hlukových map z roku 2022 žije v nočním hluku od 55 dB 770 771 lidí, v Praze 20,4 % obyvatel. Díl 5 ze 7 série Veřejné zdraví v datech.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">18. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">8 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Pátý díl série bere tři složky prostředí, o kterých stát zveřejňuje dost dat na spočítání: koupací vody, pitnou vodu s čistírnami a noční hluk. Řady jsou různě dlouhé: 21 koupacích sezón, u vodovodů a čistíren dva roky, u hluku jediné kolo z roku 2022. Všechna data jsou i na stránce <a href="ochrana-zdravi.html">Ochrana zdraví</a>.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avVhHeroH">
+        <figcaption class="av-figure-h" id="avVhHeroH">Voda a hluk ve čtyřech číslech (koupací sezóna 2026, vodovody a kanalizace 2025, hlukové mapy 2022)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="12">12</span>
+            <span class="av-counter-label">lokalit se zákazem koupání v sezóně 2026</span>
+            <span class="av-counter-foot">podle MZd všechny kvůli sinicím</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="87.2" data-decimals="1" data-suffix=" %">87,2 %</span>
+            <span class="av-counter-label">obyvatel napojeno na kanalizaci s čistírnou</span>
+            <span class="av-counter-foot">na vodovod 95,6 %</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="770771">770 771</span>
+            <span class="av-counter-label">lidí v nočním hluku 55 dB a víc</span>
+            <span class="av-counter-foot">7,16 % obyvatel, hlukové mapy 2022</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="1727">1 727</span>
+            <span class="av-counter-label">škol a zdravotnických zařízení v nočním hluku 55 dB a víc</span>
+            <span class="av-counter-foot">1 616 školských, 111 zdravotnických</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZd (koupací vody, strategické hlukové mapy 2022), ČSÚ (vodovody a kanalizace). Podrobně v indikátorech níže.</p>
+      </figure>
+
+      <h3>Koupací vody: po rekordním roce 2018 zákazů ubylo, od roku 2022 jich je zase víc</h3>
+      <p>
+        Jakost koupacích vod hodnotí krajské hygienické stanice podle vyhlášky č. 238/2011 Sb. na pětistupňové škále od „vhodná“ (1) po „zákaz koupání“ (5). Geoportál ministerstva zdravotnictví eviduje 311 lokalit: 126 koupacích oblastí, 68 koupališť v přírodě, 44 biotopů a 73 betonových nádrží.
+      </p>
+      <p>
+        V sezóně 2026 bylo 2 009 hodnocení. Vhodných bylo 1 355, nevhodných 89 a se zákazem 44, a to na 12 lokalitách, protože tam, kde zákaz platí, se hodnotí opakovaně. Podíl hodnocení „nevhodná“ nebo „zákaz“ činil 6,6 %. Za 21 sezón od roku 2006 se pohyboval od 3,7 % (2014) do 10,8 % (2018). Jde o indikátor <a href="indicator.html?id=koupaci_vody_nevhodna_podil"><strong>podíl hodnocení „nevhodná“ nebo „zákaz“</strong></a>.
+      </p>
+      <p>
+        Počet lokalit, kde hygienici v sezóně aspoň jednou vyhlásili zákaz, ukazuje <a href="indicator.html?id=koupaci_vody_zakazy"><strong>druhý indikátor</strong></a>. V roce 2018 to bylo 27 lokalit, v letech 2019 až 2021 sedm až deset, v letech 2022 až 2025 patnáct až 21 a v roce 2026 dvanáct. Dvanáct lokalit souhlasí s tiskovou zprávou ministerstva z října 2026.
+      </p>
+
+      <figure class="av-trend" data-unit=" lokalit">
+        <figcaption class="av-trend-h">Lokality se zákazem koupání v sezóně, 2006 až 2026</figcaption>
+        <div class="av-trend-chart" data-points='[{"year":2006,"value":12},{"year":2007,"value":18},{"year":2008,"value":10},{"year":2009,"value":7},{"year":2010,"value":9},{"year":2011,"value":11},{"year":2012,"value":18},{"year":2013,"value":7},{"year":2014,"value":6},{"year":2015,"value":9},{"year":2016,"value":11},{"year":2017,"value":14},{"year":2018,"value":27},{"year":2019,"value":10},{"year":2020,"value":7},{"year":2021,"value":8},{"year":2022,"value":15},{"year":2023,"value":19},{"year":2024,"value":21},{"year":2025,"value":17},{"year":2026,"value":12}]' data-min="0" data-max="30"></div>
+        <p class="av-trend-note">Zdroj: MZd, Koupací vody (hodnocení KHS), zpracování HSPA Monitor; indikátor koupaci_vody_zakazy.</p>
+      </figure>
+
+      <p>
+        Podle tiskové zprávy způsobil všech 12 zákazů zvýšený rozvoj sinic. Ministerstvo také uvádí, že sezónu ovlivnilo dlouhodobě teplé a suché počasí. Nejvíc zákazů bylo v Kraji Vysočina (čtyři), po dvou v Karlovarském kraji a v Praze, po jednom v Jihočeském, Olomouckém, Středočeském a Libereckém kraji.
+      </p>
+      <p>
+        Sezóna 2026 byla podle ministerstva teplá a suchá a zákazů bylo méně než v kterékoli sezóně 2022 až 2025. Jednoduchý vztah „horko znamená víc zákazů“ z těchto čísel tedy nevyplývá. Je to pozorování o jednom roce. Metodická karta počítá s tím, že výkyvy závisejí hlavně na počasí, srovnání s teplotami a srážkami v datech ale nemáme. Karta také upozorňuje, že se mění počet lokalit i četnost odběrů a že víc vzorků odhalí víc problémů.
+      </p>
+      <p>
+        Některé lokality mají zákaz opakovaně. Podle historie hodnocení, kterou geoportál drží od roku 2004, vede rybník Kachlička ve Vysočině (zákaz v 18 sezónách), následuje Velký rybník v Karlovarském kraji (17) a dvojice vodní nádrž Orlík u tábořiště Podolsko v Jihočeském kraji a nádrž Skalka u ATC Podhoří v Karlovarském kraji (po 15). Mezi dvaceti lokalitami s nejvíc sezónami se zákazem je 17 koupacích oblastí a 3 koupaliště v přírodě, žádný biotop ani betonová nádrž. Je to údaj o počtu zákazů, ne hodnocení provozovatelů, a o příčině nevypovídá.
+      </p>
+      <p>
+        Po krajích se hodnocení sčítají za tři poslední sezóny (2024 až 2026), protože v kraji bývá jen 10 až 43 lokalit. Podíl „nevhodná“ nebo „zákaz“ je nejvyšší ve Vysočině (24,8 % z 452 hodnocení) a v Praze (14,4 %), nejnižší v Ústeckém (0,9 %), Plzeňském (1,2 %) a Královéhradeckém kraji (1,3 %). Z dat nepoznáme, zda rozdíl odráží kvalitu vod, skladbu lokalit, nebo četnost odběrů.
+      </p>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Co data unesou a co ne</strong>
+        Příčina zákazů v roce 2026 je z tiskové zprávy ministerstva, ne z naší řady. Podíl se počítá z hodnocení, ne z lokalit, takže častěji vzorkovaná lokalita má větší váhu. Srovnání s jinými zeměmi chybí, protože kategorie hodnocení jsou jiné než v evropských zprávách. Ministerstvo uvádí 307 sledovaných lokalit a 1 953 vzorků, v geoportálu je 311 lokalit a pro rok 2026 2 009 hodnocení. Rozdíl neumíme vysvětlit.
+      </div>
+
+      <h3>Pitná voda a čistírny: napojenost je vysoká, o kvalitě vody data mlčí</h3>
+      <p>
+        Z veřejných vodovodů bylo v roce 2025 zásobováno 95,6 % obyvatel (2024: 95,1 %), na kanalizaci bylo napojeno 90,8 % a na kanalizaci s čistírnou odpadních vod 87,2 % (2024: 86,6 %). Rozdíl zhruba 3,6 procentního bodu je podle karty indikátoru kanalizace bez čistírny (vlastní výpočet redakce z čísel ČSÚ). Jde o indikátory <a href="indicator.html?id=vodovod_podil_obyvatel"><strong>podíl obyvatel z veřejných vodovodů</strong></a> a <a href="indicator.html?id=cov_podil_obyvatel"><strong>podíl obyvatel napojených na kanalizaci s čistírnou</strong></a>. Otevřená data ČSÚ mají jen roky 2024 a 2025, tempo změny se z nich číst nedá.
+      </p>
+      <p>
+        Praha je na 100 % u vodovodu i čistíren. Nejnižší podíl vodovodu mají Plzeňský (87,5 %), Středočeský (90,7 %) a Jihočeský kraj (90,9 %). U čistíren je nejníž Liberecký kraj (73,7 %), Královéhradecký (76,4 %), Vysočina (78,2 %) a Jihočeský kraj (79,4 %).
+      </p>
+      <p>
+        Mimo vodovod je 4,4 % obyvatel a mimo kanalizaci s čistírnou 12,8 % (obojí vlastní výpočet redakce jako doplněk do 100 %). Podle metodických karet tito lidé používají studny a jiné zdroje, jejichž kvalita se běžně nekontroluje, a žumpy nebo domovní čistírny, jejichž stav se v údaji neodráží. Indikátor měří napojení, ne účinnost čištění.
+      </p>
+      <p>
+        Napojení na vodovod říká, že voda je pod dozorem, ne jaká je. Podle záznamů redakce na datové stránce Ochrana zdraví jdou do informačního systému IS PiVo ze zákona všechny rozbory pitné vody, za rok 2024 přes 1,47 milionu hodnot. Veřejně vychází jen roční souhrnná zpráva Státního zdravotního ústavu (SZÚ) v PDF a SZÚ žádost o data v roce 2025 odmítl a odkázal na ministerstvo. Kvalitu vody z vodovodů po zásobovaných oblastech tedy stát nezveřejňuje. Více v sedmém dílu série, <a href="clanek-data-ktera-stat-nezverejnuje.html">Data, která stát nezveřejňuje</a>. O pravidlech pro materiály ve styku s pitnou vodou píšeme v článku o <a href="clanek-pitna-voda-novela-tisk-274-2026.html">novele zákona</a>.
+      </p>
+
+      <h3>Noční hluk: 770 771 lidí, víc než polovina v aglomeracích</h3>
+      <p>
+        Strategické hlukové mapy z roku 2022 vypočítaly, že v nočním hluku (ukazatel Ln, 22 až 6 hodin, venku na fasádě domu) od 55 dB žije 770 771 lidí, tedy 7,16 % obyvatel. Indikátor <a href="indicator.html?id=hluk_noc_55db_podil"><strong>obyvatelé vystavení nočnímu hluku 55 dB a víc</strong></a> je zatím jednorázový, vývoj z něj vyčíst nejde. Prahová hodnota 55 dB je zvolená pro srovnání pásem map, ne právní limit ani doporučení.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avVhZdrojH">
+        <figcaption class="av-figure-h" id="avVhZdrojH">Lidé v nočním hluku 55 dB a víc podle zdroje (počet osob, hlukové mapy 2022)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="490018">
+          <li class="av-bar-row av-bar-row-highlight" data-value="490018" data-label="Aglomerace (všechny zdroje)" data-display="490 018"></li>
+          <li class="av-bar-row" data-value="242653" data-label="Hlavní silnice mimo aglomerace" data-display="242 653"></li>
+          <li class="av-bar-row" data-value="38100" data-label="Hlavní železnice mimo aglomerace" data-display="38 100"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZd, Strategické hlukové mapy 2022; součet tří vrstev je 770 771. Osoba u silnice i železnice se může započítat dvakrát.</p>
+      </figure>
+
+      <p>
+        Aglomerace tvoří podle výpočtu redakce 63,6 % z celkového počtu, hlavní silnice 31,5 % a železnice 4,9 %. V Praze žije 20,41 % obyvatel (273 193 lidí) v nočním hluku od 55 dB, což je zhruba pětina. Ve zbylých třinácti krajích se podíl pohybuje od 2,61 % (Karlovarský) do 8,52 % (Moravskoslezský). Samotná Praha tvoří asi 35 % všech lidí v tomto hluku (vlastní výpočet redakce).
+      </p>
+      <p>
+        Pro celý den, tedy ukazatel Ldvn, je v hluku od 55 dB 2 442 253 lidí, 22,7 % obyvatel. V Praze je to 69,88 %. K tomu 1 616 školských a 111 zdravotnických zařízení leží v nočním hluku od 55 dB (<a href="indicator.html?id=hluk_noc_skoly_zz"><strong>školská a zdravotnická zařízení v nočním hluku</strong></a>), v Praze 311 školských a 18 zdravotnických. Zařízení se počítá bez ohledu na velikost; škola v noci obvykle neslouží, zdravotnické zařízení může.
+      </p>
+      <p>
+        Podle Světové zdravotnické organizace (WHO) může hluk z prostředí narušovat spánek a způsobovat nepříznivé kardiovaskulární, metabolické, psychofyziologické a porodní účinky. Pokyny WHO z roku 2018 doporučují podle jejího přehledu průměrný hluk pod 53 dB Lden u silnic a 54 dB u železnic a noční hluk pod 45 dB Lnight u silnic a 44 dB u železnic. Práh 55 dB v mapách je nad těmito hodnotami. Nejnižší pásmo v našich datech, od 50 dB, zasahuje 14,34 % obyvatel (1 542 984 lidí). Podíl lidí nad doporučením WHO bude proto vyšší než 14,34 %, pokud se definice noci shodují; přesně ho z těchto dat neurčíme.
+      </p>
+      <p>
+        Mapy mají jasné hranice. Podle ministerstva pokrývají okolí hlavních silnic s víc než 3 miliony vozidel ročně (zhruba 5 000 km), železnic s víc než 30 000 vlaků ročně (zhruba 1 400 km) a sedm aglomerací: Prahu, Brno, Ostravu, Ústí nad Labem s Teplicemi, Liberec, Plzeň a Olomouc. Hluk z ostatních komunikací mapy nezachytí, skutečná expozice je proto vyšší. Jsou to výpočty, ne měření.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avVhKrajeH">
+        <figcaption class="av-figure-h" id="avVhKrajeH">Čtyři ukazatele po krajích (každý sloupec zvlášť, kraje se nesčítají)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Kraj</th>
+                <th scope="col" class="av-num">Koupací vody „nevhodná“ nebo „zákaz“, % hodnocení 2024–2026</th>
+                <th scope="col" class="av-num">Noční hluk od 55 dB, % obyvatel 2022</th>
+                <th scope="col" class="av-num">Vodovod, % obyvatel 2025</th>
+                <th scope="col" class="av-num">Kanalizace s čistírnou, % obyvatel 2025</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Praha</th><td class="av-num">14,4</td><td class="av-num av-bad">20,41</td><td class="av-num">100,0</td><td class="av-num">100,0</td></tr>
+              <tr><th scope="row">Středočeský</th><td class="av-num">2,2</td><td class="av-num">2,65</td><td class="av-num">90,7</td><td class="av-num">87,4</td></tr>
+              <tr><th scope="row">Jihočeský</th><td class="av-num">10,7</td><td class="av-num">4,03</td><td class="av-num">90,9</td><td class="av-num">79,4</td></tr>
+              <tr><th scope="row">Plzeňský</th><td class="av-num">1,2</td><td class="av-num">6,97</td><td class="av-num av-bad">87,5</td><td class="av-num">82,9</td></tr>
+              <tr><th scope="row">Karlovarský</th><td class="av-num">11,1</td><td class="av-num">2,61</td><td class="av-num">99,4</td><td class="av-num">92,8</td></tr>
+              <tr><th scope="row">Ústecký</th><td class="av-num">0,9</td><td class="av-num">5,20</td><td class="av-num">99,7</td><td class="av-num">89,3</td></tr>
+              <tr><th scope="row">Liberecký</th><td class="av-num">8,2</td><td class="av-num">5,37</td><td class="av-num">95,2</td><td class="av-num av-bad">73,7</td></tr>
+              <tr><th scope="row">Královéhradecký</th><td class="av-num">1,3</td><td class="av-num">5,34</td><td class="av-num">94,1</td><td class="av-num">76,4</td></tr>
+              <tr><th scope="row">Pardubický</th><td class="av-num">11,1</td><td class="av-num">5,53</td><td class="av-num">97,9</td><td class="av-num">81,5</td></tr>
+              <tr><th scope="row">Vysočina</th><td class="av-num av-bad">24,8</td><td class="av-num">2,69</td><td class="av-num">94,9</td><td class="av-num">78,2</td></tr>
+              <tr><th scope="row">Jihomoravský</th><td class="av-num">7,2</td><td class="av-num">7,50</td><td class="av-num">94,8</td><td class="av-num">91,4</td></tr>
+              <tr><th scope="row">Olomoucký</th><td class="av-num">9,8</td><td class="av-num">5,77</td><td class="av-num">96,2</td><td class="av-num">91,2</td></tr>
+              <tr><th scope="row">Zlínský</th><td class="av-num">6,7</td><td class="av-num">3,03</td><td class="av-num">96,3</td><td class="av-num">92,0</td></tr>
+              <tr><th scope="row">Moravskoslezský</th><td class="av-num">2,5</td><td class="av-num">8,52</td><td class="av-num">99,8</td><td class="av-num">83,5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZd (koupací vody, hlukové mapy), ČSÚ (vodovody, kanalizace); data/ochrana-zdravi.json. Červeně je v každém sloupci nejméně příznivá hodnota. Koupací vody v kraji jsou tři sezóny dohromady, v kraji jen 10 až 43 lokalit.</p>
+      </figure>
+
+      <p>
+        Praha je zároveň nejvýš v hluku a na 100 % u čistíren, Vysočina nejvýš v hodnoceních koupacích vod a mezi nižšími u čistíren. Z toho se nedá vyvozovat příčina. Krajské ukazatele jsme testovali proti sobě a po korekci Benjamini–Hochberg na 187 párů neobstojí žádná souvislost, nejnižší q je zhruba 0,23. Čtrnáct krajů stačí na popis, ne na příčiny.
+      </p>
+
+      <h3>Co dál: tři věci, které ukážou nejbližší roky</h3>
+      <p>
+        <strong>Koupací sezóny.</strong> Počet lokalit se zákazem se za 21 sezón pohyboval od šesti (2014) do 27 (2018), takže jedna sezóna řadu nerozhodne. Stojí za to sledovat tři věci zároveň: počet lokalit se zákazem, podíl hodnocení „nevhodná“ nebo „zákaz“ a to, zda se mezi nimi opakují stejné lokality. Aktuální hodnocení konkrétního místa je na <a href="https://www.koupaci-vody.cz/" target="_blank" rel="noopener">koupaci-vody.cz ↗</a>.
+      </p>
+      <p>
+        <strong>Hlukové mapy.</strong> Ministerstvo uvádí pětileté cykly mapování: 2007, 2012, 2017, 2022 a 2027. Kdy budou výsledky dalšího kola zveřejněné, prezentace neříká, proto rok publikace neuvádíme. S dalším kolem vznikne poprvé údaj o vývoji, ale jen tehdy, pokud se rozsah mapovaných komunikací nezmění. To ověříme při srovnání.
+      </p>
+      <p>
+        <strong>Čistírny a vzduch.</strong> Směrnice (EU) 2024/3019 o čištění městských odpadních vod se má podle souhrnu EUR-Lex převzít do 31. července 2027 a použije se od 1. srpna 2027. Aglomerace nad 1 000 ekvivalentních obyvatel mají mít sběr a čištění, u aglomerací od 1 000 do 2 000 do konce roku 2035. Jak Česko směrnici převezme, jsme neověřovali. Kolik z 12,8 % obyvatel bez čistírny žije v takových aglomeracích, data ČSÚ neříkají. K prostředí patří i vzduch: <a href="indicator.html?id=pm25_expozice"><strong>expozice PM2,5</strong></a> byla v roce 2023 podle EEA 10,9 µg/m³ (EU-27 10,3), viz <a href="clanek-pm25-spinavy-vzduch.html">článek o špinavém vzduchu</a>.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=koupaci_vody_nevhodna_podil"><strong>Koupací vody: podíl hodnocení „nevhodná“ nebo „zákaz“</strong></a> — 6,6 % hodnocení (2026, MZd)</li>
+        <li><a href="indicator.html?id=koupaci_vody_zakazy"><strong>Koupací vody se zákazem koupání v sezóně</strong></a> — 12 lokalit (2026, MZd)</li>
+        <li><a href="indicator.html?id=vodovod_podil_obyvatel"><strong>Obyvatelé zásobovaní pitnou vodou z veřejných vodovodů</strong></a> — 95,6 % (2025, ČSÚ)</li>
+        <li><a href="indicator.html?id=cov_podil_obyvatel"><strong>Obyvatelé napojení na kanalizaci s čistírnou odpadních vod</strong></a> — 87,2 % (2025, ČSÚ)</li>
+        <li><a href="indicator.html?id=hluk_noc_55db_podil"><strong>Obyvatelé vystavení nočnímu hluku 55 dB a víc</strong></a> — 7,16 % (2022, MZd)</li>
+        <li><a href="indicator.html?id=hluk_noc_skoly_zz"><strong>Školská a zdravotnická zařízení v nočním hluku 55 dB a víc</strong></a> — 1 727 zařízení (2022, MZd)</li>
+        <li><a href="indicator.html?id=pm25_expozice"><strong>Expozice PM2.5</strong></a> — 10,9 µg/m³ (2023, EEA)</li>
+      </ul>
+      <p>Všechna data tohoto dílu: <a href="ochrana-zdravi.html">Ochrana zdraví</a> · Související: <a href="clanek-pm25-spinavy-vzduch.html">Špinavý vzduch</a> · <a href="clanek-pitna-voda-novela-tisk-274-2026.html">Pitná voda a materiály ve styku s ní</a> · <a href="clanek-data-ktera-stat-nezverejnuje.html">Data, která stát nezveřejňuje</a></p>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroje dat</h5>
+        <ul class="article-sources-list">
+          <li><strong>Ministerstvo zdravotnictví — Koupací vody</strong> (geoportál MZd, hodnocení krajských hygienických stanic) — řada hodnocení 2006–2026, lokality, typy, kraje. <a href="https://www.koupaci-vody.cz/" target="_blank" rel="noopener">koupaci-vody.cz ↗</a></li>
+          <li><strong>Ministerstvo zdravotnictví — Kvalita koupacích vod v sezóně 2026: Hygienici vydali 12 zákazů koupání</strong> (tisková zpráva, 6. 10. 2026, aktualizováno 9. 10. 2026) — počet a příčina zákazů, rozložení po krajích, 307 lokalit, 1 953 vzorků. Staženo 10. 12. 2026. <a href="https://mzd.gov.cz/kvalita-koupacich-vod-v-sezone-2026-hygienici-vydali-12-zakazu-koupani/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>ČSÚ — Vodovody, kanalizace a vodní toky 2025</strong> (otevřená data ZPR10 a ZPR14) — podíl obyvatel z vodovodu, na kanalizaci a na kanalizaci s ČOV, 2024 a 2025. <a href="https://csu.gov.cz/produkty/vodovody-kanalizace-a-vodni-toky-2025" target="_blank" rel="noopener">csu.gov.cz ↗</a></li>
+          <li><strong>Ministerstvo zdravotnictví — Strategické hlukové mapy 2022</strong> (geoportál MZd, počty zasažených osob a zařízení po obcích) — ukazatele Ln a Ldvn. <a href="https://geoportal.mzcr.cz/server/rest/services/SHM2022/Obce_Pocty_zasazenych_osob_zarizeni/MapServer" target="_blank" rel="noopener">geoportal.mzcr.cz ↗</a></li>
+          <li><strong>Ministerstvo zdravotnictví — Strategické hlukové mapy</strong> (prezentace) — rozsah map (hlavní silnice, železnice, sedm aglomerací) a pětileté cykly 2007 až 2027. <a href="https://mzd.gov.cz/wp-content/uploads/2024/02/Strategicke-hlukove-mapy.pdf" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>EEA / ETC HE — Air quality maps of EEA member and cooperating countries for 2023</strong> (report 2025/5) — populačně vážená expozice PM2,5 v indikátoru. <a href="https://www.eionet.europa.eu/etcs/etc-he/products/etc-he-products/etc-he-reports/etc-he-report-2025-5-air-quality-maps-of-eea-member-and-cooperating-countries-for-2023-pm10-pm2-5-o3-no2-nox-and-bap-spatial-estimates-and-their-uncertainties/@@download/file/etc-he-report-2025-5-horalek.pdf" target="_blank" rel="noopener">eionet.europa.eu ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Metodika, předpisy a doporučení</h5>
+        <ul class="article-sources-list">
+          <li><strong>Vyhláška č. 238/2011 Sb.</strong>, o stanovení hygienických požadavků na koupaliště, sauny a hygienické limity písku v pískovištích venkovních hracích ploch — pětistupňové hodnocení jakosti koupacích vod. <a href="https://www.zakonyprolidi.cz/cs/2011-238" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+          <li><strong>WHO — Environmental noise guidelines for the European Region</strong> (2018). Bibliografická stránka dokumentu. <a href="https://www.who.int/publications/i/item/9789289053563" target="_blank" rel="noopener">who.int ↗</a></li>
+          <li><strong>WHO — Chapter 11. Environmental noise</strong>, Compendium of WHO and other UN guidance on health and environment (2022) — doporučené hodnoty 53 dB Lden a 45 dB Lnight pro silniční a 54 dB Lden a 44 dB Lnight pro železniční hluk, s odkazem na pokyny z roku 2018. Ověřeno 10. 12. 2026. <a href="https://cdn.who.int/media/docs/default-source/who-compendium-on-health-and-environment/who_compendium_noise_01042022.pdf" target="_blank" rel="noopener">who.int ↗</a></li>
+          <li><strong>WHO/Europe — Protecting people from harmful exposure to environmental noise</strong> — zdravotní účinky hluku (spánek, kardiovaskulární, metabolické, psychofyziologické a porodní účinky). <a href="https://www.who.int/europe/health-topics/noise/providing-environmental-noise-guidelines-for-the-european-region" target="_blank" rel="noopener">who.int ↗</a></li>
+          <li><strong>Směrnice (EU) 2024/3019</strong> o čištění městských odpadních vod — souhrn EUR-Lex (převzetí do 31. 7. 2027, použití od 1. 8. 2027, aglomerace nad 1 000 EO). <a href="https://eur-lex.europa.eu/EN/legal-content/summary/urban-wastewater-treatment-from-2027.html" target="_blank" rel="noopener">eur-lex.europa.eu ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Podíly zdrojů na počtu lidí v hluku, podíl Prahy na něm a doplňky do 100 % (4,4 % a 12,8 %) spočítala redakce HSPA Monitoru z čísel v datech. Pokyny WHO z roku 2018 jsme citovali podle přehledu WHO (Compendium 2022), samotný dokument pokynů jsme neotevřeli. Tvrzení o IS PiVo (počet hodnot, odmítnutá žádost) vychází ze záznamů redakce na datové stránce Ochrana zdraví. Koupací vody po krajích jsou tři sezóny dohromady. Indikátory koupacích vod, vodovodů, čistíren a hluku jsou označeny jako předběžné.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>

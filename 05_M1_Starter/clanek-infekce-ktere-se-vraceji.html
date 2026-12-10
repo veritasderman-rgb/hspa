@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-10
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-10
+    creation_phase: serie-verejne-zdravi
+    form: article
+    primary_sources_count: 12
+    visual_elements_count: 4
+    notes: "Dil 3/7 serie Verejne zdravi v datech. OVERENA CISLA A ZDROJ V DATECH: data/ochrana-zdravi.json, infekce.diag. A37 (ISIN, kod A37 vcetne parapertuse): trend 2018-2025 839, 1466, 743, 82, 183, 650, 37918 (348,3 na 100k), 4017 (36,88); mesic max 2024-04 = 6532; vek 2025: 5-9 let 413, 15-19 let 365, 1-4 roky 361, 0 let 110; deti do 15 let = 413+361+284+110 = 1168 (29 %); od 40 let = 1871 (47 %), vlastni vypocet; kraje 2025 max CZ071 Olomoucky 87,27, min CZ052 Kralovehradecky 18,95; mesicni pocty 2025-07 az 2025-12: 148, 133, 136, 160, 119, 124 (rozsah 119-160), rok 2019 mesicne 85 az 189. B15: 211, 240, 183, 210, 69, 65, 636, 3253 (29,87 na 100k); mesice 2025-01 123, 2025-10 599, 2025-12 375; kraje 2025 Praha 1376 (98,38), Karlovarsky 175 (59,94), Stredocesky 469 (31,92), Vysocina 30 (5,82); Praha 42 % (1376/3253, vlastni vypocet), 3253/636 = 5,1 (vlastni vypocet); vek 35-39 350, 40-44 310, 30-34 293, deti do 15 let 572 (18 %). B05: 207, 590, 4, 0, 0, 1, 35, 40 (0,37 na 100k); vek 2025 deti do 15 let 21, starsi 19; mesic 2025-06 = 14. B26: 537, 191, 93, 38, 68, 86, 659, 68. A39: 52, 51, 24, 12, 24, 17, 16, 24. Souvislosti: rho -0,79, q 0,2337, testovano 187 (data/ochrana-zdravi.json souvislosti.pary, hepatitida_a_incidence_kraje x vakcinace_mmr_deti_kraje). INDIKATORY (data/indicators.json): pertuse_incidence 343,3 (2024) a 33,9 (2025), A37.0, origin seed ale verification_status verified 2026-11-12 (SZU tabulka); hepatitida_a_incidence 29,9 (2025) live, preliminary; spalnicky 0,37 (2025) live, preliminary; vakcinace_hexa_deti 97/97/94/94/90/86 (WUENIC, verified 2026-11-02, EU 92,4 OECD 91,8); vakcinace_mmr_deti 84,6 % kohorta 2023, verified 2026-11-12, jen prvni davka do 2 let. Krajsky dataset vakcinace_mmr_deti_kraje je seed (regions.json, popis druha davka, rok 2024) a hodnoty se v textu nepouzivaji. PRIMARNI ZDROJE (stazeno 2026-12-10): SZU zprava Pertuse k 29. 9. 2024 (566 pripadu do 1 roku, 239 hospitalizovanych 43,6 %, intervaly epidemii 3 az 6 let, narust po pandemii covid-19, nejvyssi nemocnost 15-19 let); SZU VHA zprava k 16. 11. 2025 (2597 pripadu, 29 umrti, Praha 1108, rizikove chovani 574x: 239 i.v. uzivatelu drog, 301 bezdomovectvi, 34 vykon trestu; epidemie se rozsirila i mimo komunitu rizikovych osob); SZU VHA zprava data od 1. 1. do 30. 4. 2026 (1078 pripadu, 6 umrti, mirny pokles od unora, Jihomoravsky 335, Praha 264); SZU tiskova zprava 5. 5. 2025 (2024: 636 pripadu a 2 umrti, ockovani neni povinne ani hrazene, prenos pri spatnych hygienickych podminkach); SZU Spalnicky v Evrope 20. 2. 2026 (3 pripady k 2. 2. 2026, 7655 pripadu a 8 umrti v EU/EEA 2025 podle ECDC); SZU Ockovani tehotnych proti pertusi (doporuceni NIKO 12/2015, aktualizace CVS 10. 6. 2021, Tdap od 27. gest. tydne pri kazdem tehotenstvi); MZd TZ 14. 3. 2024 (deti hrazeno, dospelym pojistovny prispivaji); VZP Ockovani dospely (prispevek 500 Kc pertuse i hepatitida A od 18 let, rok 2026). Cherri et al. 2024 PMID 38423523 overeno v PubMed 2026-12-10 (systematicky prehled, HIT spalnicky 93-95 %)."
+    limits: "SEBEOMEZENI, ktera nesmi zmizet pri revizi: (1) Dva kody pertuse: ISIN A37 (otevrena data, vcetne parapertuse) a A37.0 (indikator, tabulka SZU); v textu je vzdy oznaceno, ktery se pouziva. (2) Pocty ISIN jsou hlasene pripady, ne skutecny vyskyt; rozdily mezi kraji a veky mohou odrazet intenzitu testovani. (3) SZU zpravy o hepatitide A maji jine datum uzaverky nez rocni data ISIN (16. 11. 2025 a 30. 4. 2026), cisla nelze scitat ani porovnavat primo; Jihomoravsky kraj v roce 2026 je podle SZU, ne podle kraje bydliste v ISIN. (4) Rizikove chovani ve zprave SZU jsou zaznamy, ne osoby. (5) Krajska souvislost hepatitida A x MMR neobstoji po korekci (q 0,23); spojeni se spolecnou pricinou je hypoteza. Krajske MMR hodnoty jsou seed a nejsou v textu. (6) Cyklus dávivého kašle 3 až 6 let je citace SZU; vypocet 2027 az 2030 je aritmetika, ne predpoved. (7) Uhradu ockovani tehotnych proti pertusi se nepodarilo na primarnim zdroji potvrdit; text to uvadi. Podil ockovanych tehotnych (NZIP NR-28-09) neni zpracovan. (8) Spalnicky 2025 v EU/EEA jsou sekundarne podle SZU, ktery cituje ECDC."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hepatitida A za rok pětinásobně, dávivý kašel po rekordu zpět dolů, spalničky v desítkách: tři infekce, které se vracejí každá jinak · HSPA Monitor</title>
+<meta name="description" content="Dávivý kašel měl v roce 2024 v otevřených datech ISIN 37 918 případů a o rok později 4 017. Hepatitida A vzrostla z 636 případů na 3 253, spalničky se drží v desítkách. Tři očkovatelné infekce se vracejí každá jinak: co ukazují data 2018 až 2025 po krajích a věku, jak vypadá proočkovanost a co rozhodne o dalších letech.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Hepatitida A za rok pětinásobně, dávivý kašel po rekordu zpět dolů, spalničky v desítkách: tři infekce, které se vracejí každá jinak">
+<meta property="og:description" content="Dávivý kašel měl v roce 2024 v otevřených datech ISIN 37 918 případů a o rok později 4 017. Hepatitida A vzrostla z 636 případů na 3 253, spalničky se drží v desítkách. Tři očkovatelné infekce se vracejí každá jinak: co ukazují data 2018 až 2025 po krajích a věku, jak vypadá proočkovanost a co rozhodne o dalších letech.">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:section" content="Vakcinace">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Hepatitida A za rok pětinásobně, dávivý kašel po rekordu zpět dolů, spalničky v desítkách: tři infekce, které se vracejí každá jinak",
+  "description": "Dávivý kašel měl v roce 2024 v otevřených datech ISIN 37 918 případů a o rok později 4 017. Hepatitida A vzrostla z 636 případů na 3 253, spalničky se drží v desítkách. Tři očkovatelné infekce se vracejí každá jinak: co ukazují data 2018 až 2025 po krajích a věku, jak vypadá proočkovanost a co rozhodne o dalších letech.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "inLanguage": "cs",
+  "articleSection": "Vakcinace",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-infekce-ktere-se-vraceji.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Vakcinace</span>
+        <span class="article-tag article-tag-muted">dávivý kašel · hepatitida A · spalničky · proočkovanost · ISIN</span>
+      </div>
+      <h1 class="article-title">Hepatitida A za rok pětinásobně, dávivý kašel po rekordu zpět dolů, spalničky v desítkách: tři infekce, které se vracejí každá jinak</h1>
+      <p class="article-deck">
+        Dávivý kašel měl v roce 2024 v otevřených datech ISIN 37 918 případů a o rok později 4 017. Hepatitida A vzrostla z 636 případů na 3 253, spalničky se drží v desítkách. Tři očkovatelné infekce se vracejí každá jinak: co ukazují data 2018 až 2025 po krajích a věku, jak vypadá proočkovanost a co rozhodne o dalších letech.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">16. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">8 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Tři infekce, na které existuje očkování, se v posledních dvou letech vrátily do statistik, každá jinou cestou. Dávivý kašel měl v roce 2024 v otevřených datech ISIN 37 918 případů a o rok později 4 017. Hepatitida A vzrostla z 636 případů v roce 2024 na 3 253 v roce 2025. Spalničky po čtyřech letech s nejvýš čtyřmi případy ročně hlásí desítky.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avInfHeroH">
+        <figcaption class="av-figure-h" id="avInfHeroH">Tři infekce a jedna proočkovanost ve čtyřech číslech</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="37918">37 918</span>
+            <span class="av-counter-label">hlášených případů dávivého kašle v roce 2024 (A37)</span>
+            <span class="av-counter-foot">2025: 4 017 případů</span>
+          </div>
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="3253">3 253</span>
+            <span class="av-counter-label">hlášených případů hepatitidy A v roce 2025 (B15)</span>
+            <span class="av-counter-foot">2024: 636 případů</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter" data-value="40">40</span>
+            <span class="av-counter-label">hlášených případů spalniček v roce 2025 (B05)</span>
+            <span class="av-counter-foot">2019: 590 případů</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="86" data-suffix=" %">86 %</span>
+            <span class="av-counter-label">dětí s kompletní základní hexavalentní vakcínou v roce 2024</span>
+            <span class="av-counter-foot">2020: 97 %</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS ČR, ISIN, otevřená data NR-27-01 (počty případů podle MKN-10, zpracováno v datové stránce <a href="ochrana-zdravi.html">Ochrana zdraví</a>); WHO/UNICEF WUENIC (proočkovanost).</p>
+      </figure>
+
+      <h3>Dávivý kašel: rekordní rok 2024 a návrat na úroveň roku 2019</h3>
+      <p>
+        Otevřená data ISIN začínají rokem 2018. Do roku 2023 hlásila diagnóza A37 (dávivý kašel) od 82 případů ročně (2021) do 1 466 (2019). Rok 2024 přinesl 37 918 případů, tedy 348,3 na 100 000 obyvatel, s měsíčním maximem v dubnu (6 532). V roce 2025 počet klesl na 4 017, asi desetinu předchozího roku. Epidemii 2024 jsme popsali v článku <a href="clanek-cerny-kasel-2024-epidemie.html">Černý kašel se vrátil: nejhorší epidemie od 60. let</a>.
+      </p>
+      <p>
+        Pozor na dvě čísla, která se liší. Indikátor <a href="indicator.html?id=pertuse_incidence"><strong>Incidence černého kašle</strong></a> počítá jen diagnózu A37.0 (Bordetella pertussis) z tabulky SZÚ a dává 343,3 na 100 000 v roce 2024 a 33,9 v roce 2025. Otevřená data ISIN mají jen třímístný kód A37, který zahrnuje i parapertusi, a proto dávají 348,3 a 36,9. Počty případů a řady v tomto textu jsou z ISIN (A37), incidenci z indikátoru uvádíme výslovně jako A37.0.
+      </p>
+      <p>
+        Podle věku bylo v roce 2025 nejvíc případů ve skupinách 5–9 let (413), 15–19 let (365) a 1–4 roky (361). Děti do 15 let tvořily 1 168 případů (29 %), lidé od 40 let 1 871 (47 %), kojenců bylo 110 (výpočet redakce z věkových skupin ISIN). U nejmenších je nemoc nejnebezpečnější: SZÚ k 29. 9. 2024 evidoval 566 případů u dětí do jednoho roku, z nich 239 (43,6 %) skončilo v nemocnici.
+      </p>
+      <p>
+        Mezi kraji měl v roce 2025 nejvyšší přepočet na 100 000 Olomoucký kraj (87,3), nejnižší Královéhradecký (19,0). Data nerozlišují, zda jde o jiné načasování vlny, jinou intenzitu testování, nebo obojí. SZÚ vysvětloval nárůst obdobím po pandemii covidu-19: opatření snížila výskyt respiračních infekcí a přibývalo vnímavých lidí. Druhé pololetí 2025 pak ukazuje návrat na úroveň posledního předcovidového roku: od července do prosince hlásil ISIN 119 až 160 případů měsíčně, v celém roce 2019 mezi 85 a 189 (výpočet redakce z měsíčních počtů).
+      </p>
+
+      <h3>Hepatitida A: víc než pětinásobek za rok a ohnisko v Praze</h3>
+      <p>
+        V letech 2018 až 2021 hlásil ISIN u hepatitidy A (B15) 183 až 240 případů ročně, v letech 2022 a 2023 jen 69 a 65. Rok 2024 přinesl 636 případů, rok 2025 pak 3 253. Indikátor <a href="indicator.html?id=hepatitida_a_incidence"><strong>Akutní hepatitida A</strong></a> ukazuje 29,9 na 100 000 obyvatel, tedy víc než pětinásobek předchozího roku (výpočet redakce). Měsíční počty rostly od ledna 2025 (123) do října (599), v prosinci to bylo 375.
+      </p>
+      <p>
+        Státní zdravotní ústav popisuje epidemii v rizikových skupinách, která se podle něj v Praze rozšířila i mimo ně. Ve zprávě k 16. 11. 2025 uvádí 2 597 případů a 29 úmrtí, zatímco za celý rok 2024 hlásil 636 případů a dvě úmrtí. U případů bylo 574krát zaznamenáno rizikové chování, mezi nimi 239 nitrožilních uživatelů drog, 301 osob bez domova a 34 vězňů. Jeden případ může mít víc záznamů, takže součet neodpovídá počtu nemocných.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avInfKrajeH">
+        <figcaption class="av-figure-h" id="avInfKrajeH">Akutní hepatitida A podle kraje bydliště, 2025 (případů na 100 000 obyvatel)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="100">
+          <li class="av-bar-row av-bar-row-highlight" data-value="98.4" data-label="Praha" data-display="98,4" data-note="1 376 případů"></li>
+          <li class="av-bar-row" data-value="59.9" data-label="Karlovarský" data-display="59,9" data-note="175 případů"></li>
+          <li class="av-bar-row" data-value="31.9" data-label="Středočeský" data-display="31,9" data-note="469 případů"></li>
+          <li class="av-bar-row" data-value="22.2" data-label="Moravskoslezský" data-display="22,2" data-note="261 případů"></li>
+          <li class="av-bar-row" data-value="21.3" data-label="Ústecký" data-display="21,3" data-note="172 případů"></li>
+          <li class="av-bar-row" data-value="18.2" data-label="Jihočeský" data-display="18,2" data-note="119 případů"></li>
+          <li class="av-bar-row" data-value="18.1" data-label="Jihomoravský" data-display="18,1" data-note="222 případů"></li>
+          <li class="av-bar-row" data-value="17.7" data-label="Pardubický" data-display="17,7" data-note="94 případů"></li>
+          <li class="av-bar-row" data-value="14.4" data-label="Zlínský" data-display="14,4" data-note="83 případů"></li>
+          <li class="av-bar-row" data-value="14.0" data-label="Olomoucký" data-display="14,0" data-note="88 případů"></li>
+          <li class="av-bar-row" data-value="11.8" data-label="Plzeňský" data-display="11,8" data-note="72 případů"></li>
+          <li class="av-bar-row" data-value="10.7" data-label="Liberecký" data-display="10,7" data-note="48 případů"></li>
+          <li class="av-bar-row" data-value="7.8" data-label="Královéhradecký" data-display="7,8" data-note="43 případů"></li>
+          <li class="av-bar-row" data-value="5.8" data-label="Vysočina" data-display="5,8" data-note="30 případů"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS ČR, ISIN, otevřená data NR-27-01; přepočet na obyvatele podle střední populace kraje (ČSÚ). Průměr ČR 29,9. Praha tvoří 42 % všech případů (výpočet redakce).</p>
+      </figure>
+
+      <p>
+        Praha hlásila 1 376 případů a 98,4 na 100 000, druhý nejvyšší přepočet má Karlovarský kraj (59,9; 175 případů), nejnižší Vysočina (5,8). Podle věku bylo nejvíc případů ve skupinách 35–39 let (350), 40–44 let (310) a 30–34 let (293). Děti do 15 let tvořily 572 případů, tedy 18 %. Hepatitida A se podle SZÚ šíří hlavně při špatných hygienických podmínkách. Zpráva k 16. 11. 2025 mluví o sociálně vyloučených komunitách, lidech bez domova a ubytovnách a zmiňuje špatnou hygienu a nedodržování cílených protiepidemických opatření.
+      </p>
+      <p>
+        Rok 2026 zatím ukazuje pomalé doznívání. Podle předběžných dat SZÚ bylo od 1. 1. do 30. 4. 2026 hlášeno 1 078 případů a 6 úmrtí. Od začátku února SZÚ zaznamenává mírný pokles týdenních hlášení, epidemie ale podle něj stále pokračuje v některých krajích. Nejvíc případů za první čtyři měsíce přišlo z Jihomoravského kraje (335), před Prahou (264).
+      </p>
+      <p>
+        Očkování proti hepatitidě A není v Česku povinné ani hrazené, připomněl SZÚ v květnu 2025, část pojišťoven ale přispívá. VZP uvádí pro rok 2026 příspěvek 500 Kč pro osoby od 18 let. Očkování po kontaktu s nemocným podle SZÚ hradí stát.
+      </p>
+
+      <h3>Spalničky: desítky případů a očkování pod prahem</h3>
+      <p>
+        Spalničky měly v ISIN 207 případů v roce 2018 a 590 v roce 2019. V letech 2020 až 2023 jich bylo nejvýš čtyři ročně, v roce 2024 pak 35 a v roce 2025 40, tedy 0,37 na 100 000 (<a href="indicator.html?id=spalnicky"><strong>Incidence spalniček</strong></a>). Ze čtyřiceti případů v roce 2025 bylo 21 u dětí do 15 let a 19 u starších. SZÚ k 2. únoru 2026 evidoval tři případy a situaci označil za stabilní. Spalničkám ve Spojených státech se věnuje článek <a href="clanek-spalnicky-usa-2026.html">Rekord za 35 let</a>.
+      </p>
+      <p>
+        První dávku MMR dostalo do dvou let věku 84,6 % dětí narozených v roce 2023 (<a href="indicator.html?id=vakcinace_mmr_deti"><strong>Vakcinace MMR u dětí</strong></a>, ÚZIS). Druhá dávka se podává v 5–6 letech a do indikátoru se nepočítá, proto se číslo nedá přímo porovnat s prahem kolektivní imunity. Ten se u spalniček v literatuře uvádí na 93–95 % (<a href="https://doi.org/10.1093/jtm/taae033" target="_blank" rel="noopener">Cherri et al. 2024, J Travel Med ↗</a>, systematický přehled) a SZÚ mluví o nejméně 95 % proočkovanosti.
+      </p>
+
+      <h3>Kontrola: příušnice a meningokok</h3>
+      <p>
+        Do srovnání patří dvě další diagnózy ze stejných dat.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avInfTabH">
+        <figcaption class="av-figure-h" id="avInfTabH">Hlášené případy podle diagnózy MKN-10, Česko 2018–2025 (ISIN)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Diagnóza</th>
+                <th scope="col" class="av-num">2018</th>
+                <th scope="col" class="av-num">2019</th>
+                <th scope="col" class="av-num">2020</th>
+                <th scope="col" class="av-num">2021</th>
+                <th scope="col" class="av-num">2022</th>
+                <th scope="col" class="av-num">2023</th>
+                <th scope="col" class="av-num">2024</th>
+                <th scope="col" class="av-num">2025</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">A37 Dávivý kašel</th>
+                <td class="av-num">839</td><td class="av-num">1 466</td><td class="av-num">743</td><td class="av-num">82</td><td class="av-num">183</td><td class="av-num">650</td><td class="av-num av-bad">37 918</td><td class="av-num">4 017</td>
+              </tr>
+              <tr>
+                <th scope="row">B15 Akutní hepatitida A</th>
+                <td class="av-num">211</td><td class="av-num">240</td><td class="av-num">183</td><td class="av-num">210</td><td class="av-num">69</td><td class="av-num">65</td><td class="av-num">636</td><td class="av-num av-bad">3 253</td>
+              </tr>
+              <tr>
+                <th scope="row">B05 Spalničky</th>
+                <td class="av-num">207</td><td class="av-num av-bad">590</td><td class="av-num">4</td><td class="av-num">0</td><td class="av-num">0</td><td class="av-num">1</td><td class="av-num">35</td><td class="av-num">40</td>
+              </tr>
+              <tr>
+                <th scope="row">B26 Příušnice</th>
+                <td class="av-num">537</td><td class="av-num">191</td><td class="av-num">93</td><td class="av-num">38</td><td class="av-num">68</td><td class="av-num">86</td><td class="av-num">659</td><td class="av-num">68</td>
+              </tr>
+              <tr>
+                <th scope="row">A39 Meningokokové infekce</th>
+                <td class="av-num">52</td><td class="av-num">51</td><td class="av-num">24</td><td class="av-num">12</td><td class="av-num">24</td><td class="av-num">17</td><td class="av-num">16</td><td class="av-num">24</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS ČR, ISIN, otevřená data NR-27-01, třímístné kódy MKN-10. Řádek A37 zahrnuje i parapertusi, proto se liší od indikátoru <a href="indicator.html?id=pertuse_incidence">pertuse_incidence</a> (A37.0).</p>
+      </figure>
+
+      <p>
+        Příušnice kopírují vzorec dávivého kašle: 659 případů v roce 2024 a hned 68 v roce 2025. Meningokokové infekce se nevracejí, od roku 2020 jich je 12 až 24 ročně. Návrat se tedy týká konkrétních nemocí a konkrétních let, ne všech infekcí.
+      </p>
+
+      <h3>Co data o očkování říkají a co ne</h3>
+
+      <figure class="av-trend" data-unit="%">
+        <figcaption class="av-trend-h">Proočkovanost dětí 12–23 měsíců třemi dávkami hexavalentní (DTP) vakcíny, Česko</figcaption>
+        <div class="av-trend-chart"
+             data-points='[{"year":2018,"value":97},{"year":2020,"value":97},{"year":2021,"value":94},{"year":2022,"value":94},{"year":2023,"value":90},{"year":2024,"value":86}]'
+             data-min="80" data-max="100"></div>
+        <p class="av-trend-note">Zdroj: WHO/UNICEF WUENIC (indikátor <a href="indicator.html?id=vakcinace_hexa_deti">vakcinace_hexa_deti</a>); odhad za rok 2024 je předběžný, rok 2019 ve zdroji není.</p>
+      </figure>
+
+      <p>
+        Proočkovanost dětí hexavalentní vakcínou klesla podle odhadů WHO a UNICEF z 97 % v roce 2020 na 86 % v roce 2024, průměr EU byl 92,4 % a OECD 91,8 %. Tento pokles ale epidemii 2024 sám nevysvětluje. SZÚ tehdy hlásil nejvyšší nemocnost ve věku 15–19 let, tedy u lidí, kteří do dětských ročníků s nižší proočkovaností nepatří. Nižší pokrytí je spíš rizikový faktor pro příští roky než vysvětlení roku 2024. Podrobně o poklesu je článek <a href="clanek-vakcinace-hexa-deti.html">Z premianta pod evropský průměr</a>.
+      </p>
+      <p>
+        V krajských datech vychází záporná souvislost mezi incidencí hepatitidy A a proočkovaností MMR (Spearmanovo rho −0,79 přes 14 krajů). Po korekci na mnohonásobné testování (187 párů, metoda Benjamini–Hochberg) má q hodnota asi 0,23, takže souvislost neobstojí, stejně jako žádná jiná krajská souvislost v datové stránce <a href="ochrana-zdravi.html">Ochrana zdraví</a>. Vakcína MMR před hepatitidou A nechrání, příčinná cesta tu tedy chybí. Pokud je za souvislostí něco reálného, nejspíš jde o společnou příčinu, například sociální a bytové podmínky, které ovlivňují nákazu i očkování. To je hypotéza, kterou data netestují. Krajské hodnoty MMR navíc pocházejí z orientačního datasetu, proto je neuvádíme.
+      </p>
+
+      <h3>Co rozhodne o dalších letech</h3>
+      <ul>
+        <li><strong>Cyklus dávivého kašle.</strong> SZÚ ve zprávě z 29. 9. 2024 uvádí, že epidemie dávivého kašle se vyskytují v intervalech 3 až 6 let. Od vrcholu 2024 by to znamenalo další vlnu někdy v letech 2027 až 2030, jde ale o aritmetiku z intervalu, ne o předpověď. Sledovat se dají měsíční počty v ISIN: v druhé polovině roku 2025 se držely na 119 až 160.</li>
+        <li><strong>Očkování těhotných.</strong> Doporučení existuje od roku 2015 a Česká vakcinologická společnost ho aktualizovala v červnu 2021: jedna dávka vakcíny Tdap při každém těhotenství, nejlépe od 27. gestačního týdne. Chrání kojence, než dostanou vlastní očkování. Plnou úhradu pro těhotné jsme na primárních zdrojích nepotvrdili. Ministerstvo zdravotnictví v březnu 2024 uvedlo, že u dospělých na přeočkování přispívají pojišťovny, a VZP má pro rok 2026 u černého kašle příspěvek 500 Kč, těhotné tabulka zvlášť neuvádí. Podíl očkovaných těhotných zveřejňuje ÚZIS (NR-28-09), zde ho nezpracováváme.</li>
+        <li><strong>Ročníky a spalničky.</strong> Každý ročník s první dávkou kolem 85 % přidává do populace děti bez ochrany. Počet případů zůstává nízký, dokud se do nechráněné skupiny nedostane import. Podle SZÚ, který cituje ECDC, hlásilo v roce 2025 třicet zemí EU/EEA 7 655 případů a 8 úmrtí. Sledovat je třeba hlášení v ISIN za rok 2026 proti 40 případům z roku 2025.</li>
+        <li><strong>Hepatitida A.</strong> SZÚ v dubnových datech čeká v roce 2026 postupný pokles, ale s incidencí pravděpodobně nad předchozími lety. Rozhodne, zda se podaří zastavit šíření mezi lidmi bez domova, na ubytovnách a v sociálně vyloučených komunitách.</li>
+      </ul>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=pertuse_incidence"><strong>Incidence černého kašle (pertuse)</strong></a> — 33,9 na 100 000 (2025, SZÚ, diagnóza A37.0)</li>
+        <li><a href="indicator.html?id=hepatitida_a_incidence"><strong>Akutní hepatitida A na 100 tisíc obyvatel</strong></a> — 29,9 na 100 000 (2025, ÚZIS, ISIN)</li>
+        <li><a href="indicator.html?id=spalnicky"><strong>Incidence spalniček</strong></a> — 0,37 na 100 000 (2025, ÚZIS, ISIN)</li>
+        <li><a href="indicator.html?id=vakcinace_hexa_deti"><strong>Proočkovanost dětí — hexavalentní (DTP) vakcína</strong></a> — 86 % (2024, WHO/UNICEF WUENIC)</li>
+        <li><a href="indicator.html?id=vakcinace_mmr_deti"><strong>Vakcinace MMR u dětí (do 2 let)</strong></a> — 84,6 % (ročník 2023, ÚZIS)</li>
+      </ul>
+      <p>Kraje, měsíce a věkové skupiny všech infekcí najdete na datové stránce <a href="ochrana-zdravi.html">Ochrana zdraví</a>. Související: <a href="clanek-cerny-kasel-2024-epidemie.html">Černý kašel 2024</a> · <a href="clanek-vakcinace-hexa-deti.html">Základní očkování dětí kleslo na 86 %</a> · <a href="clanek-spalnicky-usa-2026.html">Spalničky v USA 2026</a></p>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroje dat</h5>
+        <ul class="article-sources-list">
+          <li><strong>ÚZIS ČR — Infekční nemoci v ČR, otevřená data ISIN (NR-27-01)</strong> — počty hlášených případů podle třímístného kódu MKN-10, měsíců, kraje bydliště a věku od roku 2018 (licence CC BY 4.0). <a href="https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+          <li><strong>SZÚ — Výskyt vybraných hlášených infekcí v České republice, roky 2016–2025 (nemocnost)</strong> — řádek A37.0 Dávivý kašel (B. pertussis), zdroj indikátoru pertuse_incidence. <a href="https://szu.gov.cz/wp-content/uploads/2026/10/Vyskyt-vybranych-hlasenych-infekci-v-Ceske-republice-roky-2016-%E2%80%93-2025-nemocnost.pdf" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+          <li><strong>SZÚ — Surveillance dávivého kašle, zpráva k 29. 9. 2024</strong> — kojenci do 1 roku (566 případů, 239 hospitalizovaných), věk, interval epidemií 3–6 let, příčiny nárůstu. Staženo 10. 12. 2026. <a href="https://szu.gov.cz/wp-content/uploads/2024/09/PERTUSE_zprava_2024_09_29.pdf" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+          <li><strong>SZÚ — Analýza případů virové hepatitidy A (B15), data do 16. 11. 2025</strong> — 2 597 případů, 29 úmrtí, rizikové chování, kraje. Staženo 10. 12. 2026. <a href="https://szu.gov.cz/wp-content/uploads/2025/11/B15-VHA-zprava-2025_11_16.pdf" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+          <li><strong>SZÚ — Virová hepatitida A (B15), předběžná data od 1. 1. do 30. 4. 2026</strong> — 1 078 případů, 6 úmrtí, kraje, trend. Staženo 10. 12. 2026. <a href="https://szu.gov.cz/wp-content/uploads/2026/05/B15-VHA-zprava-2026_05_03_def.pdf" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+          <li><strong>SZÚ — V ČR se rychle šíří žloutenka A</strong> (tisková zpráva, 5. 5. 2025) — 636 případů a 2 úmrtí v roce 2024, očkování není povinné ani hrazené, přenos při špatných hygienických podmínkách. <a href="https://szu.gov.cz/aktuality/v-cr-se-rychle-siri-zloutenka-a-kontakt-s-infikovanym-muze-ohrozit-i-plany-deti-na-prazdniny/" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+          <li><strong>SZÚ — Spalničky v Evropě přibývají. V České republice je situace zatím pod kontrolou</strong> (20. 2. 2026) — tři případy k 2. 2. 2026, evropská čísla podle ECDC. <a href="https://szu.gov.cz/temata-zdravi-a-bezpecnosti/a-z-infekce/s/spalnicky-szu/spalnicky-ruzne/spalnicky-aktualne-20-2-2026/" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+          <li><strong>SZÚ — Očkování těhotných proti pertusi</strong> — doporučení Národní imunizační komise z roku 2015 a aktualizace České vakcinologické společnosti z 10. 6. 2021 (Tdap od 27. gestačního týdne, při každém těhotenství). <a href="https://szu.gov.cz/temata-zdravi-a-bezpecnosti/a-z-infekce/d/davivy-kasel-pertuse/doporuceni-pro-ockovani-tehotnych-zen/" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+          <li><strong>Ministerstvo zdravotnictví — Nejúčinnější prevencí proti černému kašli a záškrtu je očkování</strong> (tisková zpráva, 14. 3. 2024) — úhrada u dětí, příspěvky pojišťoven u dospělých. <a href="https://mzd.gov.cz/tiskove-centrum-mz/nejucinnejsi-prevenci-proti-cernemu-kasli-a-zaskrtu-je-ockovani-vakcin-je-dostatek-a-jsou-vhodne-i-pro-tehotne/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>VZP — Očkování, dospělý</strong> — příspěvek 500 Kč na očkování proti černému kašli a hepatitidě A, podmínky roku 2026. Staženo 10. 12. 2026. <a href="https://www.vzp.cz/pojistenci/vyhody-a-prispevky/ockovani/dospely" target="_blank" rel="noopener">vzp.cz ↗</a></li>
+          <li><strong>ÚZIS · NZIP — Proočkovanost dětí</strong> (MMR, ročník narození 2023, data k 1. 9. 2026). <a href="https://www.nzip.cz/data/ceo/analyticke-studie/ceo-vakcinace-prehled/ceo-vakcinace-prehled.pdf" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+          <li><strong>WHO/UNICEF — Estimates of National Immunization Coverage (WUENIC)</strong> — hexavalentní (DTP3) proočkovanost 2018–2024. <a href="https://immunizationdata.who.int/" target="_blank" rel="noopener">immunizationdata.who.int ↗</a></li>
+          <li><strong>ÚZIS · NZIP — Očkování žen během těhotenství</strong> (datový souhrn NR-28-09) — podíl očkovaných rodiček, text ho nezpracovává. <a href="https://www.nzip.cz/data/2292-ockovani-rodickytehotenstvi-datovy-souhrn" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Recenzovaná literatura</h5>
+        <ul class="article-sources-list">
+          <li><strong>Cherri Z, Lau K, Nellums LB et al.</strong> The immune status of migrant populations in Europe and implications for vaccine-preventable disease control: a systematic review and meta-analysis. J Travel Med. 2024;31(6). DOI 10.1093/jtm/taae033. PMID 38423523. Systematický přehled a metaanalýza; použit jen pro rozmezí prahu kolektivní imunity u spalniček (93–95 %). Ověřeno v PubMed 2026-12-10. <a href="https://pubmed.ncbi.nlm.nih.gov/38423523/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Počty v ISIN jsou hlášené případy, ne skutečný výskyt. Podíly dětí a dospělých u dávivého kašle, hepatitidy A a spalniček, podíl Prahy, násobek růstu hepatitidy A a rozsahy měsíčních počtů spočítala redakce HSPA Monitoru z dat ISIN. Zprávy SZÚ mají jiné datum uzávěrky než roční data ISIN, proto jejich čísla nesčítáme s tabulkami. Souvislost mezi incidencí hepatitidy A a proočkovaností MMR po krajích neobstojí po korekci na mnohonásobné testování (q ≈ 0,23) a nelze ji číst jako příčinu.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>

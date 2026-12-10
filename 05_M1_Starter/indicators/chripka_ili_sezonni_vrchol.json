@@ -1,0 +1,45 @@
+{
+  "id": "chripka_ili_sezonni_vrchol",
+  "name": "Vrchol nemocnosti chřipce podobnými onemocněními v sezóně",
+  "area": "Výsledky",
+  "domain": "Přenosné nemoci",
+  "subdomain": "Respirační nákazy",
+  "definition": "Nejvyšší týdenní nemocnost chřipce podobnými onemocněními (ILI, influenza-like illness) v ČR v dané sezóně na 100 000 obyvatel za týden. ILI je klinicky definovaný syndrom (náhlý začátek s horečkou a dalšími příznaky), ne laboratorně potvrzená chřipka. Sezóna začíná 36. týdnem roku.",
+  "unit": "na 100 000 obyvatel za týden",
+  "direction": "context_dependent",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "arcgis_rest",
+      "endpoint": "https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/ILI_View/MapServer",
+      "dataset": "Geoportál MZd, vrstva ILI_View (https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/ILI_View/MapServer): týdenní nemocnost chřipce podobnými onemocněními na 100 000 obyvatel po krajích a za ČR od sezóny 2001/02, pět věkových skupin.",
+      "note": "Hodnota je maximum týdenní nemocnosti ILI za celou ČR v ukončené sezóně, rok je rok začátku sezóny."
+    },
+    "name": "MZd ČR, nemocnost ARI a ILI (geoportál MZd, hlášení KHS)",
+    "url": "https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/ILI_View/MapServer",
+    "year": 2025
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Mezinárodní srovnání výše vrcholu ILI není souměřitelné: členské státy používají různé definice ILI a různé sentinelové systémy a ochota lidí vyhledat lékaře se liší. Hodnota se hodnotí proti vlastní dlouhé řadě od roku 2001. Směr je context_dependent a signál neutral.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "Ministerstvo zdravotnictví ČR (provozovatel veřejné aplikace)",
+    "Krajské hygienické stanice (hlášení nemocnosti ARI a ILI)",
+    "Státní zdravotní ústav (odborná surveillance respiračních infekcí)"
+  ],
+  "method_notes": "Zdrojem je geoportál MZd (vrstvy ARI_View a ILI_View, https://geoportal.mzcr.cz/server/rest/services/VerejneAplikace/ILI_View/MapServer): týdenní nemocnost na 100 000 obyvatel po krajích a za celou ČR od sezóny 2001/02 v pěti věkových skupinách (0 až 5, 6 až 14, 15 až 24, 25 až 59 a 60 a více let). Sezóna se počítá od 36. týdne. Hodnota indikátoru je nejvyšší týdenní nemocnost celé ČR v ukončené sezóně; rok indikátoru je rok začátku sezóny, takže 2025 znamená sezónu 2025/26. Rozpracovaná sezóna se do řady nezahrnuje. Pásmo obvyklé sezóny na stránce ochrany zdraví vynechává sezónu 2020/21, protože ji zcela změnila covidová opatření. Hodnota za sezónu 2025/26: 97 případů na 100 000 obyvatel za týden (vrchol v týdnu od 15. 12. 2025). Poslední sezóny: 2020/21: 18; 2021/22: 29; 2022/23: 231; 2023/24: 276; 2024/25: 257; 2025/26: 97. Sezóny, ve kterých má víc než pětina týdnů nulu (2001/02, 2002/03, 2003/04), výpočet vyřazuje z řady i z pásma obvyklé sezóny jako nesbírané; řada tak začíná sezónou 2004/05.",
+  "limitations": "ILI je klinický syndrom, který zahrnuje i infekce jiné než chřipku, a není laboratorně potvrzená chřipka. Vrchol neříká nic o délce sezóny a závisí na tom, kdy sezóna nastane. Sezóna 2025/26 měla vrchol už v prosinci a zbytek zimy zůstal pod ním; nízký vrchol tak může znamenat i rozprostřenou sezónu bez výrazné špičky. Sezóna 2020/21 byla změněna protiepidemickými opatřeními. Sezóny 2001/02 a 2002/03 mají ve zdroji ve všech týdnech nulu a sezóna 2003/04 v 18 týdnech; jde o období, kdy se ILI ještě nesbíralo, a výpočet je vyřazuje. Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Výše vrcholu ILI závisí na kmenech viru chřipky, které v sezóně kolují, na imunitě populace z předchozích sezón, na proočkovanosti proti chřipce, na počasí a sociálních kontaktech a na ochotě lidí s příznaky navštívit lékaře. Proto je směr context_dependent: vyšší vrchol nemusí znamenat horší práci systému a nižší vrchol nemusí být výsledkem lepší prevence. Očkování, zejména seniorů a rizikových skupin, vrchol a závažnost sezóny snižuje, ale z dat nelze oddělit jeho vliv od vlivu kmenů a imunity. Důležitá je i kapacita ambulancí a laboratoří, které případy zachytávají.",
+  "importance": "Chřipka je nemoc, proti které existuje vakcína a která každoročně zatěžuje ambulance a nemocnice, a ILI je nejdéle sledovaný ukazatel jejího šíření. Dlouhá řada od roku 2001 umožňuje poznat, zda je aktuální sezóna obvyklá, nebo mimořádná, a podle toho plánovat očkování a kapacity. Indikátor doplňuje sledování širší skupiny respiračních infekcí (ARI) o ukazatel, který míří na chřipku.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}

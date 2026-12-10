@@ -187,6 +187,17 @@ export function extractFromNzip(id) {
 }
 
 /**
+ * Ochrana veřejného zdraví (ISIN, geoportál MZd, KAPR, ČSÚ vodovody):
+ * extrakty počítá ingest/build_ochrana_zdravi.js do ochrana_zdravi.json
+ * (commitovaný malý soubor, aby čtvrtletní transform nedegradoval na seed).
+ */
+export function extractFromOchranaZdravi(id) {
+  const e = readCacheFile('ochrana_zdravi.json')?.indicators?.[id];
+  if (e?.value == null) return null;
+  return { value: e.value, year: e.year, trend: e.trend ?? [], source: e.source ?? null };
+}
+
+/**
  * Pro indikátor z Eurostatu vezme CZ sérii z eurostat_<id>.json (M4).
  */
 export function extractFromEurostat(id) {
@@ -716,6 +727,7 @@ export function extractBenchmark(id, oecdSummary, eurostatSummary, seed) {
 // ====== Sestavení indikátoru ======
 
 const SOURCE_TYPE_TO_LABEL = {
+  mzcr_ochrana_zdravi: { name: 'MZd ČR · ÚZIS · ČSÚ — ochrana veřejného zdraví', url: 'https://skorezdravotnictvi.cz/ochrana-zdravi' },
   csu_datastat: { name: 'ČSÚ · DataStat', url: 'https://csu.gov.cz/' },
   csu_sha: { name: 'ČSÚ · SHA', url: 'https://csu.gov.cz/' },
   eurostat_jsonstat: { name: 'Eurostat', url: 'https://ec.europa.eu/eurostat' },
@@ -775,6 +787,8 @@ export function buildIndicator(card, { seed, oecdSummary, eurostatSummary } = {}
     extracted = extractFromSukl(card.id);
   } else if (primaryType === 'nzip_opendata') {
     extracted = extractFromNzip(card.id);
+  } else if (primaryType === 'mzcr_ochrana_zdravi') {
+    extracted = extractFromOchranaZdravi(card.id);
   }
 
   // Fallback na OECD pokud máme jen benchmark (např. nrc_nrhosp s OECD proxy)
@@ -815,6 +829,7 @@ export function buildIndicator(card, { seed, oecdSummary, eurostatSummary } = {}
       ? 'sukl_lekarny_aggregated.json'
       : card.id === 'vypadky_leciv_aktivni' ? 'sukl_mr_aggregated.json' : null,
     nzip_opendata: `nzip_${card.id}.json`,
+    mzcr_ochrana_zdravi: 'ochrana_zdravi.json',
     uzis_nrhzs_screening: card?.data_source?.primary?.dataset
       ? `uzis_${card.data_source.primary.dataset}.json` : null,
   }[actualSourceType];

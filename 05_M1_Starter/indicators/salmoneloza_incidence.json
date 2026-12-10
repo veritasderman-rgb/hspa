@@ -1,0 +1,46 @@
+{
+  "id": "salmoneloza_incidence",
+  "name": "Salmonelóza na 100 tisíc obyvatel",
+  "area": "Výsledky",
+  "domain": "Přenosné nemoci",
+  "subdomain": "Nákazy z vody a potravin",
+  "definition": "Počet hlášených případů salmonelózy (A02 dle MKN-10, jiné salmonelové infekce) na 100 000 obyvatel za kalendářní rok podle Informačního systému infekčních nemocí (ISIN). Salmonelóza je střevní infekce, která se nejčastěji přenáší nedostatečně tepelně zpracovanými vejci, drůbežím a dalšími potravinami živočišného původu.",
+  "unit": "na 100 000 obyvatel",
+  "direction": "lower_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "csv",
+      "endpoint": "https://datanzis.uzis.gov.cz/data/NR-27-ISIN/NR-27-01/Otevrena-data-NR-27-01-infekcni-nemoci.csv",
+      "dataset": "ÚZIS ČR, Informační systém infekčních nemocí (ISIN), otevřená data NR-27-01 „Infekční nemoci v ČR“ (licence CC BY 4.0), diagnóza A02 (salmonelóza); agregované počty po měsících, krajích bydliště, třímístných diagnózách MKN-10, věku a pohlaví od roku 2018.",
+      "note": "Hodnota je počet případů diagnózy A02 v otevřených datech ISIN za kalendářní rok, přepočtený na 100 000 obyvatel."
+    },
+    "name": "ÚZIS ČR, Informační systém infekčních nemocí (ISIN), otevřená data NR-27-01",
+    "url": "https://www.nzip.cz/data/2621-infekcni-nemoci-otevrena-data",
+    "year": 2025
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Srovnání s EU/EEA by šlo opřít o ECDC Surveillance Atlas, do karty se ale zatím nepřebírá: hlásicí praxe, definice případu a laboratorní diagnostika se mezi zeměmi liší a souměřitelné období se zatím neověřilo. Hodnota proto nemá mezinárodní srovnávací číslo a signál se počítá jen z vývoje vlastní řady a ze zvolených prahů.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "ÚZIS ČR (správce otevřených dat ISIN, NR-27-01)",
+    "SZÚ (provozovatel ISIN, epidemiologická surveillance)",
+    "Krajské hygienické stanice (epidemiologické šetření a hlášení případů)",
+    "MZ ČR (odborný garant ochrany veřejného zdraví)"
+  ],
+  "method_notes": "Zdrojem jsou otevřená data ÚZIS NR-27-01 (licence CC BY 4.0): agregované počty hlášených případů po měsících, krajích bydliště, třímístných diagnózách MKN-10, věku a pohlaví od roku 2018. Roční počet se získá sečtením měsíčních počtů za všechny kraje. Jmenovatelem je střední stav obyvatel ČSÚ (z datové sady ZPR10), přepočet na 100 000 obyvatel je zaokrouhlen na jedno desetinné místo. Hodnota za rok 2025: 52,6 případu na 100 000 obyvatel (5 729 hlášených případů). Řada 2018–2025 (na 100 000 / počet případů): 2018: 106,8 / 11 346; 2019: 124,7 / 13 306; 2020: 96,9 / 10 363; 2021: 96,0 / 10 076; 2022: 71,4 / 7 680; 2023: 70,8 / 7 705; 2024: 64,5 / 7 017; 2025: 52,6 / 5 729. Řada od roku 2019 klesá.",
+  "limitations": "Hlášená incidence závisí na tom, kolik nemocných vyhledá lékaře, kolik se jich vyšetří laboratorně a kolik případů se nahlásí. Pokles proto může být způsoben i změnou chování nebo diagnostiky, ne jen skutečnou prevencí. Rok 2020 mohla ovlivnit covidová opatření a omezení stravování. Z dat nelze poznat zdroj nákazy (vejce, drůbež, jiné potraviny) ani to, zda šlo o ohnisko. Otevřená data začínají rokem 2018. Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Incidence salmonelózy se řídí bezpečností potravinového řetězce od chovu přes zpracování po kuchyň, tedy veterinární kontrolou chovů drůbeže a nosnic, hygienou při zpracování a prodeji vajec a masa a dodržováním teplot a zásad přípravy pokrmů v domácnostech, restauracích a jídelnách. Silně se projevuje sezónnost: v teplých měsících se bakterie rychleji množí, přibývá grilování, zmrzliny, domácích majonéz a salátů. Dalšími faktory jsou povinnosti provozovatelů potravinářských podniků, dozor krajských hygienických stanic a veterinární správy a také osvěta spotřebitelů. Změna chování, například méně stravování mimo domov, může incidenci krátkodobě posunout i bez změny v bezpečnosti potravin.",
+  "importance": "Salmonelóza je jedním z nejčastějších a nejlépe sledovaných onemocnění z potravin, proto dobře ukazuje účinnost dozoru nad potravinovým řetězcem a hygieny stravování. Klesající řada od roku 2019 je pozitivní, ale nízký absolutní počet by neměl zakrýt, že jde o desetitisíce nemocných v průběhu několika let a o nemoc, která může být u dětí a seniorů závažná. Indikátor pomáhá sledovat, zda se opatření v potravinovém řetězci projevují v počtu nemocných.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}

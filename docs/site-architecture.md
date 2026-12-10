@@ -13,6 +13,7 @@ zdrave-cesko.cz/
 ├── /hspa-prehled           hspa-prehled.html       (HSPA rámec přehled)
 ├── /tematicke-linie        tematicke-linie.html    (8 tematických linií)
 ├── /kraje                  kraje.html              (Krajský dashboard)
+├── /ochrana-zdravi         ochrana-zdravi.html     (Ochrana veřejného zdraví: respirační sezóna, infekce, koupací vody, hluk, práce, voda)
 ├── /dohodovaci-rizeni      dohodovaci-rizeni.html  (Datová podpora dohod. řízení — 44 sad)
 ├── /pojistenci             pojistenci.html         (OIS 11-47 — atlas, dětská stránka výše)
 ├── /prevence               prevence.html           (Vakcinace + screeningy)
@@ -99,6 +100,16 @@ zdrave-cesko.cz/
 | **Fetchuje** | `data/regions.json`, `data/indicators.json`, `data/cz-regions.geojson` |
 | **JS moduly** | `src/kraje.js` (vstup) + `src/cz-map.js` (mapa) → `page-shared` |
 | **CSS namespace** | `.kraje-*`, `.regions-*`, `.cz-map-*` |
+
+### `ochrana-zdravi.html` — Ochrana veřejného zdraví
+
+| | |
+|---|---|
+| **Účel** | Co hlídají hygienici a co z toho stát zveřejňuje: respirační sezóna (ARI/ILI), infekce podle diagnóz, koupací vody, hluk, nemoci z povolání a práce, pitná voda a čistírny, srovnání krajů, souvislosti (Spearman, permutační p, Benjamini–Hochberg q), co stát má, ale nezveřejňuje. Všechna čísla se vykreslují za běhu z JSON, statický text je bez čísel. |
+| **Cílový uživatel** | Novinář, analytik, zájemce o veřejné zdraví a hygienickou službu. |
+| **Fetchuje** | `data/ochrana-zdravi.json` (generuje `ingest/build_ochrana_zdravi.js`), `data/indicators.json` (názvy), `data/regions.json` (líně, jen bodový graf souvislostí) |
+| **JS moduly** | `src/ochrana-zdravi.js` → `page-shared`, `analytics` (čisté funkce exportované pro testy; SVG grafy kreslené ručně, šířka podle kontejneru přes ResizeObserver) |
+| **CSS namespace** | `.oz-*` (soubor `src/ochrana-zdravi.css`, vedle `styles.min.css`) |
 
 ### `dohodovaci-rizeni.html` — Datová podpora dohodovacího řízení
 

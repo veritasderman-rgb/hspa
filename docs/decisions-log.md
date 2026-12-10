@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-10 — Ochrana veřejného zdraví: data hygienické služby jako živá vrstva
+
+- **PR**: `claude/ochrana-verejneho-zdravi`, třída B
+- **Co**: Nový fetcher `ingest/fetchers/ochrana_zdravi.js` a výpočet `ingest/build_ochrana_zdravi.js` (`npm run data:ochrana-zdravi`, zapojeno i do `ingest/run.js`). Zdroje: ArcGIS REST geoportálu MZd (koupací vody s historií hodnocení od 2004, týdenní ARI/ILI po krajích od sezóny 2001/02, strategické hlukové mapy 2022), ISIN otevřená data ÚZIS, datové souhrny KAPR a NRNP z NZIP, ČSÚ ZPR10/ZPR14. 13 nových indikátorů, 11 krajských datasetů, stránka `ochrana-zdravi.html` a nový typ zdroje `mzcr_ochrana_zdravi` v transformu. `klistova_encefalitida` a `spalnicky` přešly ze seedu na ISIN.
+- **Proč**: zadání vydavatele: napojit maximum dat hygienické služby a dát je do souvislostí. SZÚ a MZd je publikují jako PDF a mapy bez stažení; geoportál MZd přitom má za mapami dotazovatelné vrstvy.
+- **Důsledek**: (1) `pertuse_incidence` **zůstává na seedu**: karta je definovaná na A37.0, otevřená data ISIN mají jen třímístné A37 (vč. parapertuse), hodnoty se liší. Nepřepínat bez úpravy definice. (2) Spalničky: dřívější hodnoty z ECDC se od ISIN liší řádově (2023: 0,9 vs. 0,01 na 100 tis.); karta nese `_review_note` pro editora. (3) Krajské korelace se publikují **jen s q-hodnotou po Benjamini–Hochberg**; bez korekce se nezveřejňují a nikdy se nepopisují jako příčina. (4) Kraje se v matici **nesčítají do složeného indexu** (různé jednotky a rizika). (5) `ingest/cache/ochrana_zdravi.json` je v repu (výjimka v `.gitignore`), surová data `ochrana_zdravi_raw.json` ne. (6) Vrstva táborů na geoportálu je mimo sezónu prázdná; sběr táborů patří do letního běhu.
+
 ## 2026-11-27 — Newsletter: pevný čas pátek 11:00 i přes MCP, kampaň se plánuje hned (rozhodnutí vydavatele)
 
 - **PR**: `claude/cool-thompson-fapvnb`

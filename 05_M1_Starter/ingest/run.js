@@ -20,6 +20,8 @@ import { fetchPuk } from './fetchers/puk.js';
 import { fetchIndiko } from './fetchers/indiko.js';
 import { fetchEcdcAtlas } from './fetchers/ecdc_atlas.js';
 import { fetchVestniky } from './fetchers/vestniky.js';
+import { fetchOchranaZdravi } from './fetchers/ochrana_zdravi.js';
+import { build as buildOchranaZdravi } from './build_ochrana_zdravi.js';
 import { transform } from './transform.js';
 import { transformClinicalQuality } from './transform_clinical_quality.js';
 import { summarize } from './verify-freshness.js';
@@ -76,6 +78,10 @@ async function run() {
     { name: 'INDIKO (cesta onko pacienta)', fn: fetchIndiko },
     { name: 'ECDC Surveillance Atlas (AMR)', fn: fetchEcdcAtlas },
     { name: 'Věstníky MZ (archiv obsahu)', fn: fetchVestniky },
+    // Ochrana veřejného zdraví: geoportál MZd (koupací vody, ARI/ILI, hluk), ISIN, KAPR, NRNP, ČSÚ vodovody.
+    // Fetch zapíše surová data, build z nich spočte extrakty (ochrana_zdravi.json), krajské datasety
+    // a data stránky ochrana-zdravi.html; transform pak čte extrakty přes extractFromOchranaZdravi.
+    { name: 'Ochrana veřejného zdraví (MZd, ÚZIS, ČSÚ)', fn: async () => { await fetchOchranaZdravi(); buildOchranaZdravi(); } },
   ];
 
   for (const step of fetchers) {

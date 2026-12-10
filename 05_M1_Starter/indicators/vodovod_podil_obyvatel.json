@@ -1,0 +1,46 @@
+{
+  "id": "vodovod_podil_obyvatel",
+  "name": "Obyvatelé zásobovaní pitnou vodou z veřejných vodovodů",
+  "area": "Struktury",
+  "domain": "Sociální determinanty zdraví",
+  "subdomain": "Pitná voda a sanitace",
+  "definition": "Podíl obyvatel ČR zásobovaných pitnou vodou z veřejných vodovodů. Je to strukturální ukazatel dostupnosti kontrolované pitné vody; nehodnotí kvalitu vody, kterou stát po oblastech nezveřejňuje.",
+  "unit": "% obyvatel",
+  "direction": "higher_is_better",
+  "data_source": {
+    "primary": {
+      "type": "mzcr_ochrana_zdravi",
+      "format": "csv",
+      "endpoint": "https://data.csu.gov.cz/opendata/sady/ZPR10/distribuce/csv",
+      "dataset": "ČSÚ, Vodovody, kanalizace a vodní toky 2025 (https://csu.gov.cz/produkty/vodovody-kanalizace-a-vodni-toky-2025), otevřená data ZPR10 (https://data.csu.gov.cz/opendata/sady/ZPR10/distribuce/csv) a ZPR14.",
+      "note": "Hodnota je podíl obyvatel zásobovaných vodou z vodovodů (%) podle statistiky ČSÚ, otevřená data ZPR10, za celou ČR."
+    },
+    "name": "ČSÚ, Vodovody, kanalizace a vodní toky (otevřená data ZPR10)",
+    "url": "https://csu.gov.cz/produkty/vodovody-kanalizace-a-vodni-toky-2025",
+    "year": 2025
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Mezinárodní srovnání podílu obyvatel napojených na veřejný vodovod se do karty nepřebírá, protože nebylo ze zdroje ověřeno souměřitelné pokrytí. Hodnota se hodnotí proti vlastní časové řadě.",
+    "value": null
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "Český statistický úřad (statistika vodovodů a kanalizací)",
+    "Ministerstvo zemědělství ČR (správa vodovodů a kanalizací)",
+    "Ministerstvo zdravotnictví ČR (ochrana zdraví, kvalita pitné vody)",
+    "Krajské hygienické stanice (dozor nad kvalitou pitné vody)"
+  ],
+  "method_notes": "Zdrojem je otevřená datová sada ČSÚ ZPR10 (podíl obyvatel zásobovaných vodou z vodovodů v %). V otevřené datové sadě jsou jen roky 2024 a 2025. Hodnota za rok 2025: 95,6 % (2024: 95,1 %). Krajské hodnoty jsou v datovém souboru stránky ochrany zdraví; například Praha má 100 %, Plzeňský kraj 87,5 % a Středočeský kraj 90,7 % (2025). Karta slouží jako strukturální zástupný ukazatel (proxy) pro dostupnost pitné vody, protože kvalitu pitné vody po oblastech (IS PiVo) stát nezveřejňuje, vychází jen souhrnná zpráva Státního zdravotního ústavu.",
+  "limitations": "Řada obsahuje jen dva roky (2024 a 2025), takže vývoj nelze hodnotit. Indikátor měří dostupnost veřejného vodovodu, ne kvalitu vody ani spolehlivost dodávek. Obyvatelé mimo veřejný vodovod používají studny a jiné zdroje, jejichž kvalita se běžně nekontroluje. Hodnota je vysoká a blízko stropu, takže citlivost na změny je malá. Mezinárodní srovnání chybí (viz benchmark_source).",
+  "determinants": "Podíl obyvatel zásobovaných z vodovodů určuje hlavně sídelní struktura (rozptýlená zástavba a malé obce se připojují hůř) a investice do rozvodné sítě, které financují obce, kraje a státní programy včetně evropských fondů. Další roli hrají vlastnictví a provozování vodovodů, ceny vodného a dostupnost studní u rodinných domů. Rozdíly mezi kraji (Praha je plně napojená, Plzeňský kraj má 87,5 %) ukazují na význam rozptýlené zástavby. Připojení na vodovod je předpokladem pravidelné kontroly kvality pitné vody a snižuje riziko nákaz z vody.",
+  "importance": "Přístup k bezpečné pitné vodě je základní determinantou zdraví. V Česku je podíl napojených vysoký, ale rozdíly mezi regiony a skupina obyvatel s vlastním zdrojem zůstávají. Protože stát kvalitu pitné vody po oblastech nezveřejňuje, slouží napojení na vodovod jako zástupný ukazatel dostupnosti kontrolované vody. Indikátor doplňuje skupinu nákaz z vody a potravin o strukturální pohled.",
+  "framework": "monitoring",
+  "dimension": "zdravi",
+  "verification_status": "preliminary"
+}
