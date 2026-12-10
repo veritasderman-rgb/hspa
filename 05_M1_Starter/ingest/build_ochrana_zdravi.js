@@ -144,7 +144,11 @@ function isinBlok(raw, pop) {
     const byKraj = isin.kraje[d] ?? {};
     const cz = {};
     for (const k of Object.keys(byKraj)) for (const [y, n] of Object.entries(byKraj[k])) cz[y] = (cz[y] ?? 0) + n;
-    const trend = years.map(y => ({ year: y, pocet: cz[y] ?? 0, na100k: r2(((cz[y] ?? 0) / pop('CZ', y)) * 1e5) }));
+    // ews = kolik z hlášení roku přišlo automatizovaným kanálem EWS (jen když zdroj sloupec má a je nenulový)
+    const trend = years.map(y => {
+      const e = isin.ews?.[d]?.[y];
+      return { year: y, pocet: cz[y] ?? 0, na100k: r2(((cz[y] ?? 0) / pop('CZ', y)) * 1e5), ...(e ? { ews: e } : {}) };
+    });
     const kraje = Object.fromEntries(KODY.map(k => {
       const n = byKraj[k]?.[lastYear] ?? 0;
       return [k, { pocet: n, na100k: r2((n / pop(k, lastYear)) * 1e5) }];
@@ -171,7 +175,8 @@ function koupaciBlok(raw) {
   for (const h of k.hodnoceni) {
     const y = Number(h.datum?.slice(0, 4));
     if (!y || !(h.vysledek >= 1 && h.vysledek <= 5)) continue;
-    const s = (sezony[y] ??= { rok: y, n: 0, vysledky: [0, 0, 0, 0, 0], zakaz: new Set(), nevhodna: new Set(), kraje: {} });
+    const s = (sezony[y] ??= { rok: y, n: 0, vysledky: [0, 0, 0, 0, 0], zakaz: new Set(), nevhodna: new Set(), lokality: new Set(), kraje: {} });
+    s.lokality.add(h.id);
     s.n++;
     s.vysledky[h.vysledek - 1]++;
     if (h.vysledek === 5) s.zakaz.add(h.id);
@@ -189,6 +194,9 @@ function koupaciBlok(raw) {
       rok: y, hodnoceni: s.n, vysledky: s.vysledky,
       podil_nevhodna: r1(((s.vysledky[3] + s.vysledky[4]) / s.n) * 100),
       lokality_zakaz: s.zakaz.size, lokality_nevhodna: s.nevhodna.size,
+      // Kolik lokalit mělo v sezóně aspoň jedno hodnocení. V datech geoportálu jich
+      // přibývá (2006: 144, 2026: 301), starší sezóny proto nejsou plně srovnatelné.
+      lokality_hodnocene: s.lokality.size,
     };
   });
   // Kraje: poslední tři sezóny dohromady (v jednom kraji bývá jen 5–40 lokalit).
@@ -500,9 +508,9 @@ export function buildMatice(datasets) {
 
 const CHYBI = [
   { co: 'Kvalita pitné vody po zásobovaných oblastech (IS PiVo)', kdo: 'MZd ČR (provozovatel), SZÚ (zpracovatel)', stav: 'Do IS PiVo jdou ze zákona všechny rozbory pitné vody (za rok 2024 přes 1,47 mil. hodnot), veřejně vychází jen roční souhrnná zpráva SZÚ v PDF. SZÚ žádost o data v roce 2025 odmítl s odkazem na práva pořizovatele databáze a odkázal na MZd.' },
-  { co: 'Výkon státního zdravotního dozoru po krajských hygienických stanicích', kdo: 'KHS → MZd (statistický výkaz H (MZ) 2-01)', stav: 'Každá KHS ročně vykazuje počty kontrol, rozhodnutí, pokut a zaměstnanců. Výkaz se sbírá, ale ve srovnatelné podobě se nezveřejňuje — každá KHS píše vlastní výroční zprávu jinak.' },
-  { co: 'Výsledky kontrol letních táborů', kdo: 'KHS (geoportál MZd, vrstva LetniTabory_View)', stav: 'Seznam táborů s výsledkem poslední kontroly je na mapě MZd jen v sezóně; mimo ni je vrstva prázdná a historie se nikde nearchivuje.' },
-  { co: 'Legionely v teplé vodě nemocnic, domovů a bazénů', kdo: 'KHS (dozor), provozovatelé (vlastní kontroly)', stav: 'Výsledky kontrol jsou jen v protokolech KHS; ISIN publikuje legionelózu sloučenou pod A48.' },
+  { co: 'Výkon státního zdravotního dozoru po krajských hygienických stanicích', kdo: 'KHS → MZd (statistický výkaz H (MZ) 2-01)', stav: 'Každá KHS ročně vykazuje počty rozhodnutí a stanovisek, vybraných výkonů státního zdravotního dozoru a zaměstnanců. Výkaz se sbírá, ale ve srovnatelné podobě po stanicích jsme ho zveřejněný nenašli; každá KHS píše vlastní výroční zprávu jinak.' },
+  { co: 'Výsledky kontrol letních táborů', kdo: 'KHS (geoportál MZd, vrstva LetniTabory_View)', stav: 'Seznam táborů s výsledkem poslední kontroly je na mapě MZd jen v sezóně; mimo ni je vrstva prázdná a starší sezóny na geoportálu nejsou.' },
+  { co: 'Legionely v teplé vodě nemocnic, domovů a bazénů', kdo: 'KHS (dozor), provozovatelé (vlastní kontroly)', stav: 'Výsledky kontrol vody jsou jen v protokolech KHS. Počty nemocných legionelózou zveřejňuje SZÚ v ročních tabulkách (A48.1), otevřená data ISIN mají jen souhrnný kód A48. Kde se legionely ve vodě našly, z žádného z těch zdrojů nezjistíte.' },
   { co: 'Kategorizace prací po krajích', kdo: 'ÚZIS (KAPR)', stav: 'Datový souhrn NZIP má jen celou ČR a odvětví; registr přitom zná kraj i zaměstnavatele.' },
 ];
 

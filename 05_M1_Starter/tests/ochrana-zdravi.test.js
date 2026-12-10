@@ -219,7 +219,7 @@ test('aggregateIsin: BOM v hlavičce, vlastní množina diagnóz, nečíselný p
 
 test('aggregateIsin: prázdný vstup → prázdné agregáty', async () => {
   const agg = await aggregateIsin(gen([]));
-  assert.deepEqual(agg, { kraje: {}, mesice: {}, vek: {}, celkem: {}, diag_nazvy: {}, rows: 0 });
+  assert.deepEqual(agg, { kraje: {}, mesice: {}, vek: {}, celkem: {}, ews: {}, diag_nazvy: {}, rows: 0 });
 });
 
 // ---------- KAPR ----------
@@ -651,4 +651,42 @@ test('mergeLastGood: blok, který se nespočítal, se převezme z předchozího 
   assert.equal(aktualizace.kapr, '2027-01-01T00:00:00Z');
   assert.equal(b.ari, null);                             // nebyl ani v předchozím snímku
   assert.equal(aktualizace.ari, undefined);
+});
+
+// ── Regrese z ověření dat 10. 12. 2026 ──────────────────────────────────
+
+test('krajKod: „Hl. město Praha“ z hlukových map', () => {
+  assert.equal(krajKod('Hl. město Praha'), 'CZ010');
+  assert.equal(krajKod('Středočeský'), 'CZ020');
+});
+
+test('hluk: středočeské obce pražské aglomerace patří do Středočeského kraje, ne do Prahy', () => {
+  const d = JSON.parse(fs.readFileSync(new URL('../data/ochrana-zdravi.json', import.meta.url), 'utf8'));
+  // Praha má v SHM 2022 jako obec 265 619 lidí v nočním hluku 55 dB a víc; dřív se k ní
+  // přičítalo i 40 okolních obcí aglomerace (sloupec Misto = „Praha“).
+  assert.equal(d.hluk.kraje.CZ010.ln55, 265619);
+  assert.ok(d.hluk.kraje.CZ020.ln55 > 45000);
+  const sum = Object.values(d.hluk.kraje).reduce((s, k) => s + k.ln55, 0);
+  assert.equal(sum, d.hluk.cz.ln55);
+});
+
+test('aggregateIsin: sloupec EWS se sčítá po diagnózách a letech', async () => {
+  const lines = (async function* gen() {
+    yield '"rok","mesic","kraj_kod","kraj_nazev","diagnoza","diagnoza_nazev","vek_kod","vek_nazev","pohlavi","EWS","pocet_pripadu"';
+    yield '2025,7,"CZ010","Praha","A69","Jiné spirochetové infekce","x","30–34 let","M",3,5';
+    yield '2025,8,"CZ020","Středočeský kraj","A69","Jiné spirochetové infekce","x","30–34 let","Z",2,2';
+    yield '2024,8,"CZ020","Středočeský kraj","A69","Jiné spirochetové infekce","x","30–34 let","Z",0,4';
+  }());
+  const agg = await aggregateIsin(lines);
+  assert.equal(agg.ews.A69['2025'], 5);
+  assert.equal(agg.ews.A69['2024'], 0);
+  assert.equal(agg.kraje.A69.CZ010['2025'], 5);
+});
+
+test('data stránky: borelióza 2025 nese počet hlášení z EWS, koupací vody počet hodnocených lokalit', () => {
+  const d = JSON.parse(fs.readFileSync(new URL('../data/ochrana-zdravi.json', import.meta.url), 'utf8'));
+  const t = d.infekce.diag.A69.trend.find(x => x.year === 2025);
+  assert.ok(t.ews > 0 && t.ews < t.pocet);
+  assert.ok(d.infekce.diag.A69.trend.filter(x => x.year < 2025).every(x => !x.ews));
+  assert.ok(d.koupaci_vody.serie.every(s => s.lokality_hodnocene >= s.lokality_zakaz));
 });

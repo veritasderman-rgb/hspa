@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-10 — Ověření dat stránky Ochrana veřejného zdraví proti zdrojům: tři opravy
+
+- **PR**: `claude/overeni-ochrana-zdravi`
+- **Co**: Všechna čísla stránky přepočítána nezávislým skriptem z čerstvě stažených zdrojů a porovnána s nezávislými údaji (roční tabulky SZÚ 2016–2025, zpráva SZÚ o pitné vodě 2024, rozhodnutí SZÚ/07723/2025, popis výkazu H (MZ) 2-01 na ČSÚ, týdenní čísla ARI z tisku). Opraveno: (1) hlukové mapy přiřazovaly 40 středočeských obcí pražské aglomerace Praze, protože se kraj bral ze sloupce `Misto` místo `Kraj` (Praha 20,41 → 19,84 %, Středočeský 2,65 → 3,18 %); (2) skok boreliózy 2025 má vysvětlení přímo v datech: sloupec `EWS` (automatizované hlášení od července 2025) tvoří 6 744 z 11 384 případů, stránka i díl 4 série to teď říkají; (3) texty: hlukové mapy v aglomeracích letiště a průmysl zahrnují, výkaz H (MZ) 2-01 neobsahuje pokuty, legionelózu (A48.1) SZÚ zveřejňuje zvlášť, počet hodnocených koupacích lokalit v datech roste (144 → 301).
+- **Proč**: Vydavatel požádal o ověření všech tvrzení a dat na stránce.
+- **Důsledek**: U hlukových map brát kraj vždy ze sloupce `Kraj`. U ISIN od roku 2025 vždy ukazovat podíl hlášení z EWS, když je aspoň pětina; meziroční a krajská srovnání boreliózy a planých neštovic jsou jím zkreslená. Celostátní součet hluku je horní odhad (vrstvy se sčítají). Nejnižší q krajských souvislostí je po opravě 0,26.
+
 ## 2026-12-10 — Přepisy Týdenního monitoringu zdravotních hrozeb MZd, okénko „Co se děje“, pryč „Další krok“
 
 - **PR**: `claude/zpravy-infekce`, třída C (nový workflow)
