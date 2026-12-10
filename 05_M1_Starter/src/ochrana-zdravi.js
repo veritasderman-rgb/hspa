@@ -316,7 +316,7 @@ export function respKrajeHtml(R, which) {
   return `<div class="oz-table-wrap"><table class="oz-table">
     <caption class="oz-sr">Kraje podle poměru aktuální nemocnosti ${RESP_LABEL[which]} k obvyklému mediánu tohoto týdne</caption>
     <thead><tr><th scope="col">Kraj</th>${showAbs ? '<th scope="col" class="num">Teď<span class="oz-th-sub">na 100 tis.</span></th><th scope="col" class="num">Obvyklý medián týdne</th>' : ''}<th scope="col" class="num">Poměr k mediánu</th></tr></thead>
-    <tbody>${body}</tbody></table></div>${showAbs ? '' : `<p class="oz-caption">U ILI ukazujeme jen poměr kraje k jeho obvyklé hodnotě v tomto týdnu. Krajská data ILI na geoportálu MZd mají jiný základ přepočtu než celostátní řada (průměr krajů vychází zhruba sedmkrát výš), takže se absolutní čísla krajů s celostátním údajem srovnávat nedají.</p>`}`;
+    <tbody>${body}</tbody></table></div>${showAbs ? '' : `<p class="oz-caption">U ILI ukazujeme jen poměr kraje k jeho obvyklé hodnotě v tomto týdnu. Krajská data ILI na geoportálu MZd mají jiný základ přepočtu než celostátní řada (průměr krajů vychází zhruba šestkrát až sedmkrát výš), takže se absolutní čísla krajů s celostátním údajem srovnávat nedají.</p>`}`;
 }
 
 /** Vrcholy sezón jako sloupce; sezóna 2020 šrafovaně, rozpracovaná sezóna čárkovaně. */
@@ -425,11 +425,20 @@ function initRespirace(d) {
 
 export const DIAG_ORDER = ['A37', 'B05', 'B15', 'A02', 'A04', 'A84', 'A69', 'A32', 'A39', 'A48', 'J10', 'B26', 'A56', 'B01'];
 
+const SZU_TABULKY = 'https://szu.gov.cz/publikace-szu/data/infekce-v-cr/';
+
 const DIAG_NOTE = {
-  A69: 'Kód A69 je třímístný: kromě lymeské boreliózy zahrnuje i jiné spirochetové infekce.',
-  A04: 'Kód A04 je třímístný: kromě kampylobakteriózy zahrnuje i jiné bakteriální střevní infekce.',
-  A48: 'Pod kódem A48 jsou sloučeny různé bakteriální nemoci včetně legionelózy.',
+  A69: 'Kód A69 je třímístný a formálně zahrnuje i jiné spirochetové infekce. Podle ročních tabulek SZÚ ho ale skoro celý tvoří lymeská borelióza (A69.2).',
+  A04: 'Kód A04 je třímístný: kromě kampylobakteriózy (A04.5) zahrnuje i jiné bakteriální střevní infekce, hlavně ty, které vyvolává Clostridioides difficile (A04.7). Rozpad po podkódech zveřejňuje SZÚ.',
+  A48: 'Pod kódem A48 jsou sloučeny různé bakteriální nemoci. Většinu tvoří legionelóza (A48.1), její samostatné počty zveřejňuje SZÚ v ročních tabulkách.',
 };
+
+/** Věta o podílu hlášení z automatizovaného kanálu EWS v posledním roce (jen když je podíl aspoň pětina). */
+export function ewsNote(diag) {
+  const t = diag?.trend?.at(-1);
+  if (!t?.ews || !t.pocet || t.ews / t.pocet < 0.2) return '';
+  return ` V roce ${t.year} přišlo ${fmt(t.ews)} z ${fmt(t.pocet)} hlášení novým automatizovaným kanálem EWS (hlásí přímo laboratoře a ordinace), který v dřívějších letech v datech není. Bez něj by jich bylo ${fmt(t.pocet - t.ews)}. Nárůst proto ukazuje hlavně změnu hlášení, ne výskytu.`;
+}
 
 export function ageSortKey(v) {
   const n = parseInt(String(v), 10);
@@ -527,7 +536,8 @@ export function infekceBody(code, diag, ctx) {
       callout += `<p class="oz-callout oz-callout-inf"><strong>Kojenci (věk 0 let):</strong> v roce ${last.year} bylo hlášeno ${fmt(inf.pocet)} případů${total ? `, tedy ${fmt((inf.pocet / total) * 100, 1)} % všech hlášených` : ''}. Právě kojenci jsou na dávivý kašel nejzranitelnější, protože ještě nejsou plně naočkovaní.</p>`;
     }
   }
-  const note = DIAG_NOTE[code] ? `<p class="oz-note oz-note-s">${esc(DIAG_NOTE[code])}${code === 'A69' && out?.year === ctx.posledniRok ? ` Skok v roce ${out.year} může být zčásti změnou hlášení, ne jen změnou výskytu.` : ''}</p>` : '';
+  const ews = ewsNote(diag);
+  const note = (DIAG_NOTE[code] || ews) ? `<p class="oz-note oz-note-s">${esc(DIAG_NOTE[code] || '')}${esc(ews)}</p>` : '';
   return `${callout}${note}
     <div class="oz-inf-cols">
       <section><h4 class="oz-h4">Roční vývoj (na 100 tis. obyvatel)</h4><div class="oz-chart" data-annual="${esc(code)}"></div></section>
@@ -565,20 +575,13 @@ function initInfekce(d) {
   }, '0000-00');
   const ctx = { roky: I.roky, lastMonth, posledniRok: I.posledni_rok, partial: lastMonth.slice(5) !== '12' };
   const codes = DIAG_ORDER.filter(c => I.diag[c]);
-  // A69: rok největšího meziročního skoku (pro poznámku pod kartami)
-  const a69 = I.diag.A69?.trend;
-  let jumpYear = null;
-  if (a69) {
-    let best = 0;
-    for (let i = 1; i < a69.length; i++) {
-      const r = a69[i - 1].na100k > 0 ? a69[i].na100k / a69[i - 1].na100k : 0;
-      if (r > best) { best = r; jumpYear = a69[i].year; }
-    }
-  }
+  // Diagnózy, u kterých aspoň pětina hlášení posledního roku přišla kanálem EWS
+  const ewsDiag = codes.filter(c => ewsNote(I.diag[c]));
   root.innerHTML = `
     <div class="oz-inf-grid">${codes.map(c => infekceCard(c, I.diag[c], ctx)).join('')}</div>
     <div class="oz-note oz-note-block">
-      <p><strong>Pozor na kódy.</strong> A69 a A04 jsou třímístné kódy mezinárodní klasifikace nemocí. A69 zahrnuje i jiné spirochetové infekce než lymeskou boreliózu a A04 i jiné bakteriální střevní infekce než kampylobakteriózu. Skok A69${jumpYear ? ` v roce ${jumpYear}` : ''} může být zčásti změnou hlášení, ne jen změnou skutečného výskytu. Kód A48 sdružuje i legionelózu.</p>
+      <p><strong>Pozor na kódy.</strong> A69 a A04 jsou třímístné kódy mezinárodní klasifikace nemocí. A04 zahrnuje i jiné bakteriální střevní infekce než kampylobakteriózu, A48 vedle legionelózy i další bakteriální nemoci. A69 je podle tabulek SZÚ skoro celý lymeská borelióza. Rozpad po podkódech najdete v <a href="${SZU_TABULKY}" target="_blank" rel="noopener">ročních tabulkách SZÚ</a>.</p>
+      ${ewsDiag.length ? `<p><strong>Pozor na skok v roce ${I.posledni_rok}.</strong> Od roku ${I.posledni_rok} do ISIN hlásí část případů automaticky laboratoře a ordinace (systém včasného varování EWS). U těchto nemocí tvoří nový kanál aspoň pětinu hlášení: ${ewsDiag.map(c => `${esc(I.diag[c].nazev)} (${fmt(I.diag[c].trend.at(-1).ews)} z ${fmt(I.diag[c].trend.at(-1).pocet)})`).join(', ')}. Meziroční srovnání je tím u nich zkreslené a srovnání krajů také, protože podíl automatických hlášení se mezi kraji liší.</p>` : ''}
       <p>Počty jsou podle kraje bydliště. ${ctx.partial ? `Poslední rok zatím není úplný (data do ${esc(lastMonth)}).` : ''} Měsíc bez záznamu v datech je v grafu nula.</p>
     </div>`;
 
@@ -681,7 +684,7 @@ function initKoupaci(d) {
         <button type="button" class="oz-seg-btn" data-mode="pct" aria-pressed="false">Podíly v %</button>
       </div>
     </div>
-    <p class="oz-lead">V sezóně ${last.rok} bylo vyhodnoceno <strong>${fmt(last.hodnoceni)}</strong> rozborů, z toho ${fmt(last.vysledky[3] + last.vysledky[4])} s výsledkem nevhodná nebo zákaz (<strong>${fmt(last.podil_nevhodna, 1)} %</strong>). Zákaz koupání platil aspoň jednou na <strong>${fmt(last.lokality_zakaz)}</strong> lokalitách z ${fmt(K.lokality_celkem)} sledovaných.</p>
+    <p class="oz-lead">V sezóně ${last.rok} bylo vyhodnoceno <strong>${fmt(last.hodnoceni)}</strong> rozborů, z toho ${fmt(last.vysledky[3] + last.vysledky[4])} s výsledkem nevhodná nebo zákaz (<strong>${fmt(last.podil_nevhodna, 1)} %</strong>). Zákaz koupání platil aspoň jednou na <strong>${fmt(last.lokality_zakaz)}</strong> lokalitách z ${fmt(last.lokality_hodnocene ?? K.lokality_celkem)}, které měly v sezóně aspoň jeden rozbor.</p>
     <div class="oz-legend" aria-label="Legenda stupňů hodnocení">
       ${KOUPACI_LABEL.map(l => `<span><i class="oz-sw oz-k oz-k${l.n}"></i>${esc(l.txt)}</span>`).join('')}
       <span><i class="oz-sw oz-sw-ban"></i>Lokality se zákazem (pravá osa)</span>
@@ -691,7 +694,7 @@ function initKoupaci(d) {
       <div><h3 class="oz-h3">Opakovaně se zákazem</h3>${koupaciProblemHtml(K)}</div>
       <div><h3 class="oz-h3">Kraje</h3>${koupaciKrajeHtml(K)}</div>
     </div>
-    <p class="oz-note">Tabulka vlevo řadí lokality podle počtu sezón, ve kterých platil zákaz aspoň jednou. Aktuální výsledky každé lokality na <a href="https://www.koupaci-vody.cz/" target="_blank" rel="noopener">www.koupaci-vody.cz</a>.</p>`;
+    <p class="oz-note">${K.serie[0].lokality_hodnocene && last.lokality_hodnocene ? `<strong>Starší sezóny nejsou plně srovnatelné.</strong> Geoportál má historii v podstatě jen pro lokality, které jsou v seznamu dnes, a jejich počet v datech roste: v sezóně ${K.serie[0].rok} má aspoň jeden rozbor ${fmt(K.serie[0].lokality_hodnocene)} lokalit, v sezóně ${last.rok} už ${fmt(last.lokality_hodnocene)}. Počet lokalit se zákazem proto srovnávejte s opatrností, podíl rozborů je spolehlivější. ` : ''}Tabulka vlevo řadí lokality podle počtu sezón, ve kterých platil zákaz aspoň jednou. Aktuální výsledky každé lokality na <a href="https://www.koupaci-vody.cz/" target="_blank" rel="noopener">www.koupaci-vody.cz</a>.</p>`;
   const st = { mode: 'abs' };
   const chart = mountChart(document.getElementById('ozKoupaciChart'), w => drawKoupaci(K, w, st.mode));
   root.querySelectorAll('.oz-seg-btn').forEach(b => b.addEventListener('click', () => {
@@ -703,7 +706,7 @@ function initKoupaci(d) {
 
 // ───────────────────────── 4 · hluk ─────────────────────────
 
-const HLUK_ZDROJ = { aglomerace: 'Aglomerace (všechny zdroje)', silnice: 'Hlavní silnice', zeleznice: 'Železnice' };
+const HLUK_ZDROJ = { aglomerace: 'Aglomerace (všechny zdroje)', silnice: 'Hlavní silnice mimo aglomerace', zeleznice: 'Hlavní železnice mimo aglomerace' };
 
 function kpi(value, label, sub = '') {
   return `<div class="oz-kpi"><div class="oz-kpi-v">${value}</div><div class="oz-kpi-l">${esc(label)}</div>${sub ? `<div class="oz-kpi-s">${sub}</div>` : ''}</div>`;
@@ -715,8 +718,8 @@ export function hlukHtml(H) {
   const kraje = KODY.map(k => ({ label: krajName(k), value: H.kraje[k]?.podil_ln55 ?? null, text: `${fmt(H.kraje[k]?.podil_ln55, 1)} %` })).sort((a, b) => (b.value ?? -1) - (a.value ?? -1));
   return `
     <div class="oz-kpis">
-      ${kpi(`${fmt(cz.podil_ln55, 1)} %`, 'obyvatel spí v hluku 55 dB a víc', `${fmt(cz.ln55)} lidí (noční ukazatel Ln, 22–6 h, ${H.kolo})`)}
-      ${kpi(`${fmt(cz.podil_ldvn55, 1)} %`, 'obyvatel žije v hluku 55 dB a víc celodenně', `${fmt(cz.ldvn55)} lidí (ukazatel Ldvn)`)}
+      ${kpi(`${fmt(cz.podil_ln55, 1)} %`, 'obyvatel spí v hluku 55 dB a víc (horní odhad)', `${fmt(cz.ln55)} lidí (noční ukazatel Ln, 22–6 h, ${H.kolo})`)}
+      ${kpi(`${fmt(cz.podil_ldvn55, 1)} %`, 'obyvatel žije v hluku 55 dB a víc celodenně (horní odhad)', `${fmt(cz.ldvn55)} lidí (ukazatel Ldvn)`)}
       ${kpi(fmt(cz.skoly), 'školských zařízení v nočním hluku 55 dB a víc', '')}
       ${kpi(fmt(cz.zz), 'zdravotnických zařízení v nočním hluku 55 dB a víc', '')}
     </div>
@@ -724,7 +727,7 @@ export function hlukHtml(H) {
       <div><h3 class="oz-h3">Kdo hluk způsobuje (lidé v nočním hluku 55 dB a víc)</h3>${barList(zdroje, { label: 'Zdroje nočního hluku' })}</div>
       <div><h3 class="oz-h3">Podíl obyvatel kraje v nočním hluku 55 dB a víc</h3>${barList(kraje, { marker: { value: cz.podil_ln55, label: `ČR: ${fmt(cz.podil_ln55, 1)} %` }, label: 'Podíl obyvatel v hluku podle krajů' })}</div>
     </div>
-    <div class="oz-note oz-note-warn"><strong>Rozsah map je omezený.</strong> Strategické hlukové mapy počítají jen hluk z hlavních silnic a železnic a v sedmi aglomeracích (Praha, Brno, Ostrava, Plzeň, Olomouc, Liberec, Ústí nad Labem). Hluk z ostatních silnic, letišť a průmyslu v číslech není, takže skutečná expozice je vyšší. Praha může vycházet „hůř“ i proto, že je jako aglomerace mapována celá, zatímco venkov jen podél velkých tahů. Podíl je počet zasažených lidí dělený počtem obyvatel kraje.</div>`;
+    <div class="oz-note oz-note-warn"><strong>Rozsah map je omezený.</strong> Strategické hlukové mapy pokrývají sedm aglomerací (Praha, Brno, Ostrava, Plzeň, Olomouc, Liberec a Ústí nad Labem s Teplicemi), kde počítají všechny zdroje včetně letišť a průmyslu, a mimo ně jen okolí hlavních silnic a hlavních železnic. Hluk z ostatních silnic a tratí v číslech není, takže na venkově je skutečná expozice vyšší. Praha vychází „hůř“ i proto, že je jako aglomerace mapována celá. <strong>Čísla jsou horní odhad:</strong> sčítáme lidi zasažené v aglomeracích, u silnic a u železnic, a kdo bydlí u silnice i u trati, je započten dvakrát. Hranice 55 dB není český hygienický limit, ale jedno z pětidecibelových pásem, ve kterých se počty zasažených vykazují podle evropské směrnice o hluku. Podíl je počet zasažených dělený počtem obyvatel kraje.</div>`;
 }
 
 // ───────────────────────── 5 · práce ─────────────────────────
@@ -839,14 +842,14 @@ function initPrace(d) {
       <div>
         <h4 class="oz-h4">Neinfekční nemoci z povolání podle kraje, ${nrnp.posledni_rok}</h4>
         ${barList(nrKraje, { marker: nrCz ? { value: nrCz.value, label: `ČR (${nrCz.year}): ${fmt(nrCz.value, 1)}` } : null, label: 'Neinfekční nemoci z povolání podle krajů' })}
-        <p class="oz-caption">Případy na 100 tis. pojištěnců. Kraj je místo vzniku nemoci, ne bydliště. ČR je celostátní hodnota; rozdíl oproti krajům může vznikat tím, jak se počítají pojištěnci.</p>
+        <p class="oz-caption">Případy na 100 tis. pojištěnců. Kraj je místo vzniku nemoci, ne bydliště. Počty pojištěnců v krajích od roku 2024 nejsou dostupné a ÚZIS je odhaduje ze zaměstnanosti podle výběrového šetření pracovních sil, krajské hodnoty jsou proto méně přesné než celostátní.</p>
       </div>
       <div>
         <h4 class="oz-h4">Vývoj podle kapitol seznamu nemocí z povolání</h4>
         <div class="oz-kap-grid">
           ${nrnp.kapitoly.map(k => `<figure class="oz-kap${k.kapitola === 'V' ? ' oz-kap-v' : ''}"><figcaption><b>${esc(k.kapitola)}</b> ${esc(KAPITOLY[k.kapitola] || '')}<span class="oz-kap-last">${fmt(k.abs.at(-1)?.value)} v ${k.abs.at(-1)?.year}</span></figcaption><div class="oz-chart" data-kap="${esc(k.kapitola)}"></div></figure>`).join('')}
         </div>
-        <p class="oz-caption">Počet hlášených případů ročně; každý graf má vlastní svislou osu. Kapitola V (přenosné a parazitární nemoci) je od roku 2021 zkreslená dohlašovanými případy covidu-19 u zdravotníků.</p>
+        <p class="oz-caption">Počet hlášených případů ročně; každý graf má vlastní svislou osu. Kapitola V (přenosné a parazitární nemoci) je od roku 2021 zkreslená případy covidu-19, které se hlásí i zpětně; naprostá většina jich připadá na zdravotní a sociální péči.</p>
       </div>
     </div>` : ''}`;
   mountChart(document.getElementById('ozOsobyChart'), w => drawOsoby(o, w));

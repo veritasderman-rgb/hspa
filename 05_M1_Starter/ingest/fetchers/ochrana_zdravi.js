@@ -95,7 +95,7 @@ export function krajKod(name) {
   if (!name) return null;
   const s = String(name).trim();
   if (/^CZ0\d\d$/.test(s)) return s;
-  const n = s.toLowerCase().replace(/\s+kraj$/, '').replace(/^kraj\s+/, '').replace(/^hl\.\s*m\.\s*|^hlavní město\s+/, '').trim();
+  const n = s.toLowerCase().replace(/\s+kraj$/, '').replace(/^kraj\s+/, '').replace(/^hl\.\s*(m\.|město)\s*|^hlavní město\s+/, '').trim();
   for (const [code, label] of Object.entries(KRAJE)) {
     if (label.toLowerCase() === n) return code;
   }
@@ -167,10 +167,12 @@ export function splitCsvLine(line) {
  *   mesice[diag]['rrrr-mm'] = počet (ČR)
  *   vek[diag][rok][vek_nazev] = počet (ČR)
  *   celkem[rok] = počet všech hlášení
+ *   ews[diag][rok] = z toho počet hlášení z automatizovaného kanálu EWS (sloupec EWS;
+ *                    podmnožina pocet_pripadu, v datech nenulová od roku 2025)
  */
 export async function aggregateIsin(lines, diagSet = new Set(Object.keys(ISIN_DIAG))) {
   let header = null;
-  const agg = { kraje: {}, mesice: {}, vek: {}, celkem: {}, diag_nazvy: {}, rows: 0 };
+  const agg = { kraje: {}, mesice: {}, vek: {}, celkem: {}, ews: {}, diag_nazvy: {}, rows: 0 };
   for await (const raw of lines) {
     const line = raw.replace(/^﻿/, '');
     if (!line.trim()) continue;
@@ -189,6 +191,7 @@ export async function aggregateIsin(lines, diagSet = new Set(Object.keys(ISIN_DI
     ((agg.kraje[d] ??= {})[kraj] ??= {})[rok] = (agg.kraje[d][kraj][rok] ?? 0) + n;
     (agg.mesice[d] ??= {})[`${rok}-${mes}`] = (agg.mesice[d][`${rok}-${mes}`] ?? 0) + n;
     ((agg.vek[d] ??= {})[rok] ??= {})[vek] = (agg.vek[d][rok][vek] ?? 0) + n;
+    if (header.EWS != null) (agg.ews[d] ??= {})[rok] = (agg.ews[d][rok] ?? 0) + (Number(cells[header.EWS]) || 0);
   }
   return agg;
 }
@@ -372,7 +375,10 @@ export async function fetchOchranaZdravi(opts = {}) {
     const out = {};
     for (const [k, p] of Object.entries(SOURCES.hluk)) {
       out[k] = (await q(p)).map(r => {
-        const kraj = krajKod(r.Misto) ?? krajKod(r.Kraj);
+        // Kraj obce je ve sloupci Kraj. Sloupec Misto je u aglomerací název aglomerace
+        // („Praha“ i pro 40 středočeských obcí kolem ní), u silnic kód kraje, u železnic
+        // číslo trati; použije se jen jako záloha.
+        const kraj = krajKod(r.Kraj) ?? krajKod(r.Misto);
         const pick = Object.fromEntries(Object.entries(r).filter(([key]) => /^(PO|SZ|ZZ|StB)[nd]_/.test(key)));
         return { obec: r.Nazev, kod: r.Kod, kraj, obyvatel_obce: r.Pocet_obyvatel_obce, ...pick };
       });
