@@ -55,7 +55,10 @@ export default async function handler(req, res) {
   }
 
   const email = String(req.body?.email ?? '').trim().toLowerCase();
-  const source = String(req.body?.source ?? 'web').slice(0, 32);
+  // Zdroj = název formuláře, případně s utm_source kampaně ('footer:facebook').
+  // Povolené jen krátké bezpečné znaky, ať do Brevo atributu nejde nic jiného.
+  const source = String(req.body?.source ?? 'web')
+    .toLowerCase().replace(/[^a-z0-9:_-]+/g, '').slice(0, 32) || 'web';
   if (!EMAIL_RE.test(email) || email.length > 254) {
     return res.status(400).json({ ok: false, message: 'Zadejte prosím platnou e-mailovou adresu.' });
   }
@@ -100,14 +103,14 @@ export default async function handler(req, res) {
 
     // 201 created / 204 updated / 200 DOI accepted → hotovo.
     if (brevoRes.ok) {
-      return res.status(200).json({ ok: true });
+      return res.status(200).json({ ok: true, doi: doiTemplateId > 0 });
     }
 
     // Duplicitní kontakt hlásíme jako úspěch — z pohledu uživatele je přihlášen.
     let detail = null;
     try { detail = await brevoRes.json(); } catch { /* prázdné tělo */ }
     if (detail?.code === 'duplicate_parameter') {
-      return res.status(200).json({ ok: true });
+      return res.status(200).json({ ok: true, doi: false });
     }
 
     console.error('brevo subscribe failed', brevoRes.status, detail?.code, detail?.message);

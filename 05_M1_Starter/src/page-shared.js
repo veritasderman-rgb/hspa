@@ -389,7 +389,7 @@ ${kafeStripHtml()}
           <a href="hspa-prehled.html">Metodické karty</a><br>
           Licence CC-BY 4.0 · Data: ÚZIS, ČSÚ, OECD, Eurostat
         </p>
-        <p class="footer-privacy">Web nepoužívá sledovací cookies. Žádné osobní údaje nejsou zpracovávány.</p>
+        <p class="footer-privacy">Web nepoužívá sledovací cookies. Osobní údaje nezpracováváme, kromě e-mailu pro newsletter (<a href="newsletter.html#osobni-udaje">podrobnosti</a>).</p>
       </div>
       <div>
         <h4 class="footer-col-h">Zpětná vazba</h4>
