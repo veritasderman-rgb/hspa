@@ -20,7 +20,7 @@
 //                           styles.min.css, page-shared.js (= src/pohotovosti-shell.js),
 //                           analytics.js (Plausible jen když je v konfiguraci doména)
 //   data/                 ← jen datasety pohotovostí (+ gazetteer obcí, dojezdy, geojson krajů)
-//   assets/               ← echarts, značka
+//   assets/               ← echarts, značka, video Sobota 23:00
 //   sw-pohotovosti.js     ← tentýž service worker s cestami samostatného webu
 //   manifest.webmanifest, robots.txt, sitemap.xml, 404.html, vercel.json
 //
@@ -44,6 +44,8 @@ export const DEFAULT_OUT = resolve(ROOT, 'dist-pohotovosti');
 export const SRC_FILES = ['pohotovosti.js', 'pohotovosti-engine.js', 'pohotovost-okres.js', 'styles.min.css', 'pohotovosti-seo.css'];
 export const DATA_FILES = ['pohotovosti.json', 'pohotovosti-akutni.json', 'pohotovosti-okresy.json', 'obce-gps.json', 'dojezdy.json', 'cz-regions.geojson'];
 export const ASSET_FILES = ['assets/vendor/echarts.min.js', 'assets/brand/favicon.svg', 'assets/brand/favicon-32.png', 'assets/brand/apple-touch-icon.png', 'assets/brand/og-default.png', 'assets/brand/compass-mark.svg',
+  // Video „Sobota, 23:00“ ze stránky pohotovosti.html (<video src/poster> se přepisují na /assets/…).
+  'assets/social/reels/pohotovosti.mp4', 'assets/social/reels/pohotovosti.jpg',
   // Písma, na která odkazuje styles.min.css (@font-face → ../assets/fonts/).
   'assets/fonts/inter-latin-wght-normal.woff2', 'assets/fonts/inter-latin-ext-wght-normal.woff2',
   'assets/fonts/source-serif-4-latin-opsz-normal.woff2', 'assets/fonts/source-serif-4-latin-ext-opsz-normal.woff2'];
@@ -82,7 +84,7 @@ export function rewriteLinks(html, cfg) {
     .replace(/href="pohotovost-([a-z0-9-]+)\.html(#[^"]*)?"/g, (_, slug, h) => `href="/${slug}${h ?? ''}"`)
     .replace(/href="index\.html"/g, `href="${hspa}/"`)
     .replace(/href="([a-z0-9-]+)\.html(\?[^"#]*)?(#[^"]*)?"/g, (_, page, q, h) => `href="${hspa}/${page}${q ?? ''}${h ?? ''}"`)
-    .replace(/(src|href)="(src|assets|data)\//g, '$1="/$2/');
+    .replace(/(src|href|poster)="(src|assets|data)\//g, '$1="/$2/');
 }
 
 /** Kompas značky z page-shared.js (renderBrandMark ho na HSPA vkládá za běhu; tady je statický). */
@@ -313,7 +315,7 @@ export function build({ out = DEFAULT_OUT, root = ROOT, quiet = false } = {}) {
   const okresy = okresManifest.okresy ?? [];
 
   rmSync(out, { recursive: true, force: true });
-  for (const d of ['src', 'data', 'assets/vendor', 'assets/brand', 'assets/fonts']) mkdirSync(join(out, d), { recursive: true });
+  for (const d of ['src', 'data', 'assets/vendor', 'assets/brand', 'assets/fonts', 'assets/social/reels']) mkdirSync(join(out, d), { recursive: true });
 
   const written = [];
   const put = (rel, content) => { writeFileSync(join(out, rel), content); written.push(rel); };
