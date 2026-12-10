@@ -1,6 +1,6 @@
 # Samostatná doména pro pohotovosti — druhý výstup repa
 
-**Stav (12. 9. 2026): build a shell hotové v repu, čeká na kroky mimo repo (doména, Vercel, Plausible).**
+**Stav (10. 12. 2026): samostatný web běží na https://pohotovost.app (Vercel projekt `pohotovost-app`, `www` → 308 na doménu bez `www`); HSPA Monitor staré adresy přesměrovává 301 (krok 4). Zbývá Plausible a přihlášení sitemapy v Search Console.**
 
 ## Rozhodnutí
 
@@ -26,8 +26,8 @@ Starší kandidát z rešerše ze 7. 9. 2026 (`kdejepohotovost.cz`) tím padá; 
 
 Doména je jediná hodnota, kterou je při změně nutné přepsat: `data/pohotovosti-site.json` → `host` + `url`.
 
-Stav k 10. 12. 2026: doména je ve Vercelu připojená k hlavnímu projektu `hspa`, takže na ní zatím běží celý
-HSPA Monitor. Samostatný web začne fungovat, až vznikne druhý projekt (kroky níže) a doména se k němu přesune.
+Stav k 10. 12. 2026: doména je odebraná z projektu `hspa` a připojená k projektu `pohotovost-app`
+(kroky 1 a 2 hotové, ověřeno: `pohotovost.app` 200, `www.pohotovost.app` 308 → `pohotovost.app`).
 
 ## Klíčová slova a stavba stránek
 

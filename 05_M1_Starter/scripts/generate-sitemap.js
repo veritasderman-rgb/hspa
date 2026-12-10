@@ -72,6 +72,9 @@ export const SITEMAP_EXCLUDED = {
   '/pojistovny-zpravy-siti.html': { typ: 'noindex', duvod: 'srovnávač pojišťoven, podstránka pod heslem' },
   // profil jedné pojišťovny (?zp=<kód>); stránka s parametrem se do sitemapy nezapisuje, sama stránka je noindex
   '/pojistovna.html': { typ: 'noindex', duvod: 'srovnávač pojišťoven, profil pojišťovny pod heslem' },
+  // Pohotovosti mají od 10. 12. 2026 vlastní web pohotovost.app (PLAN-POHOTOVOSTI-DOMENA.md).
+  // Soubor zůstává jako zdroj pro build:pohotovosti-site, adresu ale vercel.json přesměrovává 301.
+  '/pohotovosti.html': { typ: 'presmerovano', duvod: 'přesměrováno 301 na https://pohotovost.app/, vlastní sitemapa tam' },
 };
 
 // Kurátorovaný seznam statických (sekčních) stránek.
@@ -90,7 +93,6 @@ export const STATIC_PAGES = [
   { loc: '/pojistenci.html', priority: '0.7', changefreq: 'weekly' },
   { loc: '/prevence.html', priority: '0.8', changefreq: 'weekly' },
   { loc: '/vedra.html', priority: '0.7', changefreq: 'weekly' },
-  { loc: '/pohotovosti.html', priority: '0.9', changefreq: 'weekly' },
   { loc: '/poplatky.html', priority: '0.8', changefreq: 'monthly' },
   { loc: '/strategie.html', priority: '0.7', changefreq: 'weekly' },
   { loc: '/zdravi-2035.html', priority: '0.8', changefreq: 'weekly' },
@@ -159,7 +161,7 @@ function urlEntry({ loc, lastmod, changefreq, priority }) {
   ].filter(Boolean).join('\n');
 }
 
-export function buildSitemap(articles, { today = TODAY, isIndexable = () => true, indicatorPages = [], awarenessWeeks = [], ppoGroups = [], ppoOsoby = [], pohotovostOkresy = [] } = {}) {
+export function buildSitemap(articles, { today = TODAY, isIndexable = () => true, indicatorPages = [], awarenessWeeks = [], ppoGroups = [], ppoOsoby = [] } = {}) {
   // Pozn.: isIndexable() čte robots meta z HTML, proto mu předáváme `.html` loc;
   // do sitemapy ale zapisujeme kanonickou (clean) URL přes canonicalPath().
   const staticEntries = STATIC_PAGES
@@ -212,18 +214,8 @@ export function buildSitemap(articles, { today = TODAY, isIndexable = () => true
       priority: '0.3',
     }));
 
-  // Okresní stránky pohotovostí (pohotovost-<okres>.html) — generuje je
-  // scripts/build-pohotovosti-okresy.js, seznam nese manifest
-  // data/pohotovosti-okresy.json. Landing pages pro dotazy typu
-  // „pohotovost Klatovy“ — přesně ty se hledají ve chvíli potřeby.
-  const pohotovostEntries = pohotovostOkresy
-    .filter(o => o.slug)
-    .map(o => urlEntry({
-      loc: canonicalPath(`/pohotovost-${o.slug}.html`),
-      lastmod: today,
-      changefreq: 'weekly',
-      priority: '0.6',
-    }));
+  // Okresní stránky pohotovost-<okres>.html do sitemapy nepatří: od 10. 12. 2026
+  // je vercel.json přesměrovává 301 na pohotovost.app/<okres>, kde je vlastní sitemapa.
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -231,7 +223,6 @@ export function buildSitemap(articles, { today = TODAY, isIndexable = () => true
     ...staticEntries,
     ...articleEntries,
     ...indicatorEntries,
-    ...pohotovostEntries,
     ...awarenessEntries,
     ...ppoEntries,
     ...ppoOsobyEntries,
@@ -258,10 +249,7 @@ function main() {
   const ppoOsoby = existsSync(resolve(ROOT, 'data/ppo-osoby.json'))
     ? (JSON.parse(readFileSync(resolve(ROOT, 'data/ppo-osoby.json'), 'utf8')).osoby ?? [])
     : [];
-  const pohotovostOkresy = existsSync(resolve(ROOT, 'data/pohotovosti-okresy.json'))
-    ? (JSON.parse(readFileSync(resolve(ROOT, 'data/pohotovosti-okresy.json'), 'utf8')).okresy ?? [])
-    : [];
-  const xml = buildSitemap(articles, { isIndexable: isIndexablePage, indicatorPages, awarenessWeeks, ppoGroups, ppoOsoby, pohotovostOkresy });
+  const xml = buildSitemap(articles, { isIndexable: isIndexablePage, indicatorPages, awarenessWeeks, ppoGroups, ppoOsoby });
   if (stdout) {
     console.log(xml);
     return;

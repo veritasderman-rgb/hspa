@@ -70,8 +70,9 @@ test('sitemap: každá indexovatelná stránka je v STATIC_PAGES nebo ve výjimk
   // (přesně to potkalo vestniky-mz.html a jak-se-rozhoduje.html).
   const listed = new Set(STATIC_PAGES.map(p => p.loc));
   const excluded = new Set(Object.keys(SITEMAP_EXCLUDED));
-  // clanek-/indikator-/pohotovost- mají vlastní dynamické sady v buildSitemap
-  // (články, indikátorové stránky, okresní stránky pohotovostí z manifestu).
+  // clanek-/indikator- mají vlastní dynamické sady v buildSitemap (články,
+  // indikátorové stránky); okresní pohotovost-*.html přesměrovává vercel.json
+  // na pohotovost.app, takže do sitemapy nepatří vůbec.
   const stranky = fs.readdirSync(ROOT)
     .filter(f => f.endsWith('.html') && !/^(clanek|indikator|pohotovost)-/.test(f));
 
@@ -88,7 +89,7 @@ test('sitemap: každá indexovatelná stránka je v STATIC_PAGES nebo ve výjimk
   // Výjimky musí mít typ i důvod a odpovídat existujícímu souboru.
   for (const [loc, { typ, duvod } = {}] of Object.entries(SITEMAP_EXCLUDED)) {
     assert.ok(duvod && duvod.length > 5, `${loc}: výjimka bez důvodu`);
-    assert.ok(['sablona', 'noindex'].includes(typ), `${loc}: neznámý typ výjimky "${typ}"`);
+    assert.ok(['sablona', 'noindex', 'presmerovano'].includes(typ), `${loc}: neznámý typ výjimky "${typ}"`);
     assert.ok(fs.existsSync(path.join(ROOT, loc.replace(/^\//, ''))),
       `${loc}: výjimka pro neexistující soubor`);
     assert.ok(!listed.has(loc), `${loc}: nemůže být zároveň ve výjimkách i v STATIC_PAGES`);
