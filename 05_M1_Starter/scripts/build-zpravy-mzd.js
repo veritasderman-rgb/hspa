@@ -142,8 +142,21 @@ function tabulkaHtml(b) {
       </table></div>`;
 }
 
-/** Klíč řady: první slovo nadpisu strany + popisek čísla („ebola|potvrzených případů“). */
-const klicRady = (h2, popis) => `${String(h2 ?? '').toLowerCase().match(/[a-zá-ž]{4,}/)?.[0] ?? ''}|${String(popis).toLowerCase()}`;
+// Řada se smí spojit jen přes čísla o téže nemoci a témž území. První slovo nadpisu
+// nestačí („Horečka dengue“ × „Horečka chikungunya“), proto se v nadpisu hledají
+// známé kmeny; nadpis bez známé nemoci křivku nedostane.
+const NEMOCI = ['ebol', 'dengue', 'chikungun', 'západonil', 'spalničk', 'choler', 'mers', 'lassa', 'hepatitid', 'obrn', 'polio', 'malári', 'mor ', 'mpox', 'chřipk', 'černý kaš', 'pertus', 'shamond', 'marburg'];
+const UZEMI = ['evrop', 'eu/eea', 'amerik', 'usa', 'svět', 'česk', 'kongo', 'konžsk', 'kdr', 'banglad', 'nigér', 'německ', 'sýri'];
+const JEDNA_EPIDEMIE = ['ebol', 'shamond', 'marburg'];
+/** Klíč řady: nemoc + území z nadpisu strany + popisek čísla; null, když nadpis nemoc nejmenuje. */
+export function klicRady(h2, popis) {
+  const t = ` ${String(h2 ?? '').toLowerCase()} `.replace(/konžsk\S* demokratick\S* republi\S*/g, 'kdr');
+  const nemoc = NEMOCI.filter(n => t.includes(n));
+  if (nemoc.length !== 1) return null;
+  // U nemocí, které bulletin sleduje jako jednu epidemii, území v nadpisu kolísá („Ebola – epidemie v roce 2026“).
+  const uzemi = JEDNA_EPIDEMIE.includes(nemoc[0]) ? '' : UZEMI.filter(u => t.includes(u)).join('+');
+  return `${nemoc[0].trim()}|${uzemi}|${String(popis).toLowerCase()}`;
+}
 
 /** Projde všechna čísla a z opakovaných čísel s popiskem složí řady „jak se údaj měnil bulletin od bulletinu“. */
 export function sestavRady(cisla) {
@@ -156,6 +169,7 @@ export function sestavRady(cisla) {
       const v = naCislo(prvni?.cislo);
       if (!h2 || v == null) continue;
       const k = klicRady(h2, prvni.popis);
+      if (!k) continue;
       if (!rady.has(k)) rady.set(k, []);
       if (!rady.get(k).some(b => b.slug === z.slug)) rady.get(k).push({ slug: z.slug, tydny: z.tyden_od === z.tyden_do ? `${z.tyden_od}.` : `${z.tyden_od}.–${z.tyden_do}.`, v, popis: prvni.popis });
     }
@@ -201,7 +215,8 @@ function prepisHtml(z, rady) {
     const h2 = p.bloky.find(b => b.t === 'h2')?.x;
     const ctx = {
       rada: (b) => {
-        const body = rady?.get(klicRady(h2, b.polozky?.[0]?.popis ?? ''));
+        const klic = klicRady(h2, b.polozky?.[0]?.popis ?? '');
+        const body = klic ? rady?.get(klic) : null;
         const i = body?.findIndex(x => x.slug === z.slug) ?? -1;
         return body && i >= 2 ? { slug: z.slug, body: body.slice(0, i + 1) } : null;
       },

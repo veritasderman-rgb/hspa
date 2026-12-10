@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import {
   parseTitul, slugCisla, parseTemata, parseXml, toPrepis, joinLines, parseObdobi, sraz, cistyOdkaz,
 } from '../ingest/fetchers/mzd_monitoring.js';
-import { renderStranka, strucne, zkratit, citace, najdiRozbory, tydnyLabel, naCislo, sloupecCisel, sestavRady, zdrojeCisla } from '../scripts/build-zpravy-mzd.js';
+import { renderStranka, strucne, zkratit, citace, najdiRozbory, tydnyLabel, naCislo, sloupecCisel, sestavRady, zdrojeCisla, klicRady } from '../scripts/build-zpravy-mzd.js';
 import { coSeDejeHtml, chybiHtml } from '../src/ochrana-zdravi.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -128,7 +128,12 @@ test('stránka přepisu: čísla k rozpočítání, tabulka s pruhy, vývoj pře
   ] });
   const cisla = [44, 45, 46].map((tyden, i) => ({ ...CISLO, slug: `s${tyden}`, tyden_od: tyden, tyden_do: tyden, prepis: [{ strana: 1, bloky: [] }, strana(10000 + i * 1000), { strana: 3, bloky: [] }] }));
   const rady = sestavRady(cisla);
-  assert.deepEqual(rady.get('ebola|potvrzených případů').map(b => b.v), [10000, 11000, 12000]);
+  assert.deepEqual(rady.get('ebol||potvrzených případů').map(b => b.v), [10000, 11000, 12000]);
+  // Dvě nemoci se stejným prvním slovem nadpisu a stejným popiskem se nesmí slít do jedné řady.
+  assert.notEqual(klicRady('Horečka dengue v Evropě - 2026', 'autochtonních případů'), klicRady('Horečka chikungunya v Evropě', 'autochtonních případů'));
+  assert.notEqual(klicRady('Spalničky v EU/EEA', 'případů'), klicRady('Spalničky v regionu Ameriky', 'případů'));
+  assert.equal(klicRady('Ebola – epidemie v roce 2026 – Konžská demokratická republika', 'x'), klicRady('Ebola – epidemie v roce 2026', 'x'));
+  assert.equal(klicRady('Týdenní přehled výskytu infekčních onemocnění', 'případů'), null);
   const zdroje = { temata: [{ id: 'e', nazev: 'Ebola', vzor: 'ebol', zdroje: [{ nazev: 'INSP', url: 'https://insp.cd/', kdo: 'INSP', typ: 'původní zdroj', jazyk: 'fr' }] }, { id: 'x', nazev: 'Jiné', vzor: 'lassa', zdroje: [] }] };
   assert.deepEqual(zdrojeCisla(cisla[2], zdroje).map(x => x.id), ['e']);
   const html = renderStranka(cisla[2], { rady, zdroje });
