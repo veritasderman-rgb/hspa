@@ -226,16 +226,20 @@ export async function fetchMzdMonitoring({ force = false } = {}) {
     if (!cislo) { vysledek.chyby.push(`${post.id}: nečitelný titul „${titul}“`); continue; }
     const slug = slugCisla(cislo);
     const outFile = path.join(OUT_DIR, `${slug}.json`);
+    // PDF z cache se použije jen pro číslo, které ještě nemáme převedené. Když MZd
+    // článek upraví, mohlo vyměnit i PDF na stejné adrese, takže se stáhne znovu.
+    let pouzitCache = !force;
     if (!force && fs.existsSync(outFile)) {
       const stary = JSON.parse(fs.readFileSync(outFile, 'utf8'));
       if (stary.zdroj?.upraveno === post.modified) { vysledek.beze_zmeny.push(slug); continue; }
+      pouzitCache = false;
     }
     try {
       const media = await getJson(`${API}/media?parent=${post.id}&per_page=20&_fields=id,source_url,mime_type,date`);
       const pdf = media.find(m => m.mime_type === 'application/pdf');
       if (!pdf) throw new Error('článek nemá přiložené PDF');
       const pdfFile = path.join(CACHE_DIR, path.basename(new URL(pdf.source_url).pathname));
-      const buf = (!force && fs.existsSync(pdfFile)) ? fs.readFileSync(pdfFile) : await download(pdf.source_url, pdfFile);
+      const buf = (pouzitCache && fs.existsSync(pdfFile)) ? fs.readFileSync(pdfFile) : await download(pdf.source_url, pdfFile);
       const prepis = pdfNaPrepis(pdfFile);
       const zaznam = {
         slug,

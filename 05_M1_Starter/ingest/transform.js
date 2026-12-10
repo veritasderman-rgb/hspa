@@ -846,7 +846,8 @@ export function buildIndicator(card, { seed, oecdSummary, eurostatSummary } = {}
   }[actualSourceType];
   const fetchedAt = extracted
     ? (actualSourceType === 'mzcr_ochrana_zdravi'
-        ? readOzExtrakty()?.fetched_at
+        // Vlastní datum extraktu: při výpadku zdroje si indikátor nese stáří poslední dobré verze.
+        ? (readOzExtrakty()?.indicators?.[card.id]?.fetched_at ?? readOzExtrakty()?.fetched_at)
         : (cacheFileForSource && readCacheFile(cacheFileForSource)?.fetched_at)) ?? new Date().toISOString()
     : (seed?.source?.fetched_at ?? new Date().toISOString());
 
