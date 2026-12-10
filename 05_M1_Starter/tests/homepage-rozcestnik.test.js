@@ -45,6 +45,8 @@ test('všechny odkazy rozcestníku míří na existující stránky (žádné 40
   const hrefs = [...sec.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
   assert.ok(hrefs.length >= 12, `očekáváno ≥12 odkazů (4 karty × 3), nalezeno ${hrefs.length}`);
   for (const href of hrefs) {
+    // Jediná povolená výjimka: sesterský web pohotovostí (od 10. 12. 2026 na vlastní doméně).
+    if (href === 'https://pohotovost.app/') continue;
     // Jen lokální .html cíle (bez query/hash) — externí a kotvy nepatří sem.
     assert.ok(/^[a-z0-9-]+\.html$/.test(href), `nečekaný tvar odkazu v rozcestníku: ${href}`);
     assert.ok(

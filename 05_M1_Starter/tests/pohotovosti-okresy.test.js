@@ -68,10 +68,22 @@ test('okresy · data-hours na kartách je parsovatelné (živé badge z něj čt
   }
 });
 
-test('okresy · sitemap zná všechny okresní stránky', () => {
+test('okresy · hlavní sitemapa okresní stránky nevede (přesměrovány na pohotovost.app)', () => {
   const xml = fs.readFileSync(path.resolve(ROOT, 'sitemap.xml'), 'utf8');
-  for (const o of manifest.okresy) {
-    assert.ok(xml.includes(`/pohotovost-${o.slug}<`), `sitemap: chybí pohotovost-${o.slug}`);
+  assert.ok(!/\/pohotovost-[a-z-]+</.test(xml), 'sitemap: okresní stránky patří do sitemapy pohotovost.app');
+  assert.ok(!xml.includes('/pohotovosti<'), 'sitemap: /pohotovosti patří na pohotovost.app');
+});
+
+test('okresy · každá stará adresa má 301 na pohotovost.app', () => {
+  const vercel = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'vercel.json'), 'utf8'));
+  const red = new Map((vercel.redirects ?? []).map(r => [r.source, r]));
+  for (const src of ['/pohotovosti', '/pohotovosti.html']) {
+    assert.equal(red.get(src)?.destination, 'https://pohotovost.app/', `${src} → pohotovost.app`);
+    assert.equal(red.get(src)?.permanent, true);
+  }
+  for (const src of ['/pohotovost-:okres', '/pohotovost-:okres.html']) {
+    assert.equal(red.get(src)?.destination, 'https://pohotovost.app/:okres', `${src} → pohotovost.app/:okres`);
+    assert.equal(red.get(src)?.permanent, true);
   }
 });
 
