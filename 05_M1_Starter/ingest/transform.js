@@ -188,11 +188,23 @@ export function extractFromNzip(id) {
 
 /**
  * Ochrana veřejného zdraví (ISIN, geoportál MZd, KAPR, ČSÚ vodovody):
- * extrakty počítá ingest/build_ochrana_zdravi.js do ochrana_zdravi.json
- * (commitovaný malý soubor, aby čtvrtletní transform nedegradoval na seed).
+ * extrakty počítá ingest/build_ochrana_zdravi.js do data/ochrana-zdravi-extrakty.json.
+ * Soubor leží v data/, protože čtvrtletní refresh.yml commituje právě data/ —
+ * extrakt a publikované hodnoty tak zůstávají v jednom commitu (Codex review #1516).
+ * HSPA_OZ_EXTRAKTY přepíše cestu (testy).
  */
+export function ozExtraktyPath() {
+  return process.env.HSPA_OZ_EXTRAKTY ?? path.join(ROOT, 'data', 'ochrana-zdravi-extrakty.json');
+}
+
+function readOzExtrakty() {
+  const file = ozExtraktyPath();
+  if (!fs.existsSync(file)) return null;
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
+}
+
 export function extractFromOchranaZdravi(id) {
-  const e = readCacheFile('ochrana_zdravi.json')?.indicators?.[id];
+  const e = readOzExtrakty()?.indicators?.[id];
   if (e?.value == null) return null;
   return { value: e.value, year: e.year, trend: e.trend ?? [], source: e.source ?? null };
 }
@@ -829,12 +841,13 @@ export function buildIndicator(card, { seed, oecdSummary, eurostatSummary } = {}
       ? 'sukl_lekarny_aggregated.json'
       : card.id === 'vypadky_leciv_aktivni' ? 'sukl_mr_aggregated.json' : null,
     nzip_opendata: `nzip_${card.id}.json`,
-    mzcr_ochrana_zdravi: 'ochrana_zdravi.json',
     uzis_nrhzs_screening: card?.data_source?.primary?.dataset
       ? `uzis_${card.data_source.primary.dataset}.json` : null,
   }[actualSourceType];
   const fetchedAt = extracted
-    ? (cacheFileForSource && readCacheFile(cacheFileForSource)?.fetched_at) ?? new Date().toISOString()
+    ? (actualSourceType === 'mzcr_ochrana_zdravi'
+        ? readOzExtrakty()?.fetched_at
+        : (cacheFileForSource && readCacheFile(cacheFileForSource)?.fetched_at)) ?? new Date().toISOString()
     : (seed?.source?.fetched_at ?? new Date().toISOString());
 
   return {

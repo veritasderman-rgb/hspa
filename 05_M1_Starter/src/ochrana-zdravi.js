@@ -822,8 +822,9 @@ function initPrace(d) {
   const first = o[0];
   const lastO = o.at(-1);
   const ch = ((lastO.value - first.value) / first.value) * 100;
-  const nrKraje = KODY.map(k => ({ label: krajName(k), value: nrnp.kraje[k]?.neinfekcni ?? null, text: fmt(nrnp.kraje[k]?.neinfekcni, 1) })).sort((a, b) => (b.value ?? -1) - (a.value ?? -1));
-  const nrCz = nrnp.neinfekcni_cz.at(-1);
+  // NRNP může chybět (výpadek zdroje bez předchozího snímku); KAPR se vykreslí i tak.
+  const nrKraje = nrnp ? KODY.map(k => ({ label: krajName(k), value: nrnp.kraje[k]?.neinfekcni ?? null, text: fmt(nrnp.kraje[k]?.neinfekcni, 1) })).sort((a, b) => (b.value ?? -1) - (a.value ?? -1)) : [];
+  const nrCz = nrnp?.neinfekcni_cz?.at(-1);
   root.innerHTML = `
     <h3 class="oz-h3">Kolik lidí pracuje v rizikové práci</h3>
     <p class="oz-lead"><strong>${fmt(lastO.value)}</strong> lidí v roce ${lastO.year} pracovalo v kategoriích prací 2R, 3 a 4 (${kapr.muzi != null ? `${fmt(kapr.muzi)} mužů a ${fmt(kapr.zeny)} žen` : 'muži a ženy'}). Od roku ${first.year} se počet změnil o ${fmtSigned(ch, 1)} %. O zařazení do kategorií 3 a 4 rozhoduje krajská hygienická stanice a každý člověk se počítá jednou, i když je vystaven více faktorům.</p>
@@ -833,7 +834,7 @@ function initPrace(d) {
     <p class="oz-caption">Počty podle faktorů se překrývají: jeden člověk může být vystaven více faktorům, proto je nelze sčítat.</p>
     <h3 class="oz-h3">V kterých odvětvích</h3>
     ${naceHtml(kapr)}
-    <h3 class="oz-h3">Nemoci z povolání</h3>
+    ${nrnp ? `    <h3 class="oz-h3">Nemoci z povolání</h3>
     <div class="oz-grid-2">
       <div>
         <h4 class="oz-h4">Neinfekční nemoci z povolání podle kraje, ${nrnp.posledni_rok}</h4>
@@ -847,9 +848,9 @@ function initPrace(d) {
         </div>
         <p class="oz-caption">Počet hlášených případů ročně; každý graf má vlastní svislou osu. Kapitola V (přenosné a parazitární nemoci) je od roku 2021 zkreslená dohlašovanými případy covidu-19 u zdravotníků.</p>
       </div>
-    </div>`;
+    </div>` : ''}`;
   mountChart(document.getElementById('ozOsobyChart'), w => drawOsoby(o, w));
-  root.querySelectorAll('[data-kap]').forEach(el => {
+  if (nrnp) root.querySelectorAll('[data-kap]').forEach(el => {
     const kap = nrnp.kapitoly.find(k => k.kapitola === el.dataset.kap);
     if (kap?.abs?.length) mountChart(el, w => drawKapitola(kap, w, kap.kapitola === 'V'));
   });

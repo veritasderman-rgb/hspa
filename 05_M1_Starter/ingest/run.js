@@ -79,7 +79,7 @@ async function run() {
     { name: 'ECDC Surveillance Atlas (AMR)', fn: fetchEcdcAtlas },
     { name: 'Věstníky MZ (archiv obsahu)', fn: fetchVestniky },
     // Ochrana veřejného zdraví: geoportál MZd (koupací vody, ARI/ILI, hluk), ISIN, KAPR, NRNP, ČSÚ vodovody.
-    // Fetch zapíše surová data, build z nich spočte extrakty (ochrana_zdravi.json), krajské datasety
+    // Fetch zapíše surová data, build z nich spočte extrakty (data/ochrana-zdravi-extrakty.json), krajské datasety
     // a data stránky ochrana-zdravi.html; transform pak čte extrakty přes extractFromOchranaZdravi.
     { name: 'Ochrana veřejného zdraví (MZd, ÚZIS, ČSÚ)', fn: async () => { await fetchOchranaZdravi(); buildOchranaZdravi(); } },
   ];

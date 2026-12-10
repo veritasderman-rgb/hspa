@@ -1,14 +1,15 @@
 // Ochrana veřejného zdraví — výpočet indikátorů, krajských datasetů a souvislostí.
 //
 // Vstup:  ingest/cache/ochrana_zdravi_raw.json (ingest/fetchers/ochrana_zdravi.js)
-// Výstup: ingest/cache/ochrana_zdravi.json   — extrakty indikátorů pro transform.js
-//                                              (commitovaný, malý; viz .gitignore)
+// Výstup: data/ochrana-zdravi-extrakty.json  — extrakty indikátorů pro transform.js
+//                                              (v data/, aby ho commitoval i refresh.yml)
 //         data/indicators.json               — upsert živých hodnot (jen ID z INDICATORS)
 //         data/regions.json                  — upsert krajských datasetů
 //         data/ochrana-zdravi.json           — data stránky ochrana-zdravi.html
 //
-// Princip: žádná hodnota se nepřepíše prázdnou. Když chybí zdroj, indikátor
-// zůstane, jak byl (transform pak vezme seed / poslední cache).
+// Princip: žádná hodnota se nepřepíše prázdnou. Když zdroj selže, převezme se
+// jeho blok z předchozího data/ochrana-zdravi.json i s původním časem stažení
+// (pole aktualizace) a extrakty se jen doplňují, nikdy nemažou.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +21,7 @@ import { buildIndicator } from './transform.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const RAW = path.join(ROOT, 'ingest', 'cache', 'ochrana_zdravi_raw.json');
-const EXTRACT = path.join(ROOT, 'ingest', 'cache', 'ochrana_zdravi.json');
+const EXTRACT = path.join(ROOT, 'data', 'ochrana-zdravi-extrakty.json');
 const IND_FILE = path.join(ROOT, 'data', 'indicators.json');
 const REG_FILE = path.join(ROOT, 'data', 'regions.json');
 const PAGE_FILE = path.join(ROOT, 'data', 'ochrana-zdravi.json');
@@ -505,9 +506,33 @@ const CHYBI = [
   { co: 'Kategorizace prací po krajích', kdo: 'ÚZIS (KAPR)', stav: 'Datový souhrn NZIP má jen celou ČR a odvětví; registr přitom zná kraj i zaměstnavatele.', krok: 'Žádost na ÚZIS o krajský rozpad KAPR.' },
 ];
 
-export function build({ raw = JSON.parse(fs.readFileSync(RAW, 'utf8')), write = true } = {}) {
+// Blok výpočtu → cesta v data/ochrana-zdravi.json (pro převzetí při výpadku zdroje).
+const BLOK_V_PAGE = {
+  isin: ['infekce'], koupaci: ['koupaci_vody'], ari: ['respirace', 'ari'], ili: ['respirace', 'ili'],
+  hluk: ['hluk'], kapr: ['prace', 'kapr'], nrnp: ['prace', 'nrnp'], voda: ['voda'],
+};
+const getPath = (o, p) => p.reduce((x, k) => (x == null ? x : x[k]), o);
+
+/**
+ * Doplní bloky, které se v tomto běhu nespočítaly (zdroj selhal), z předchozího
+ * snímku stránky. Vrací i čas stažení každého bloku.
+ */
+export function mergeLastGood(b, prevPage, fetchedAt) {
+  const out = { ...b };
+  const aktualizace = {};
+  for (const [k, p] of Object.entries(BLOK_V_PAGE)) {
+    if (out[k] != null) { aktualizace[k] = fetchedAt; continue; }
+    const prev = getPath(prevPage, p);
+    if (prev != null) { out[k] = prev; aktualizace[k] = prevPage?.aktualizace?.[k] ?? prevPage?.generated_at ?? null; }
+  }
+  return { b: out, aktualizace };
+}
+
+const readJson = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fb; } };
+
+export function build({ raw = JSON.parse(fs.readFileSync(RAW, 'utf8')), write = true, prevPage = readJson(PAGE_FILE, null), prevExtracts = readJson(EXTRACT, null) } = {}) {
   const pop = makePop(raw.voda?.vodovody?.['Střední stav obyvatel']);
-  const b = {
+  const fresh = {
     isin: isinBlok(raw, pop),
     koupaci: koupaciBlok(raw),
     ari: respBlok(raw, 'ari'),
@@ -517,7 +542,9 @@ export function build({ raw = JSON.parse(fs.readFileSync(RAW, 'utf8')), write = 
     nrnp: nrnpBlok(raw),
     voda: vodaBlok(raw),
   };
-  const extracts = buildExtracts(b, raw.fetched_at);
+  const { b, aktualizace } = mergeLastGood(fresh, prevPage, raw.fetched_at);
+  // Extrakty: nové přepíší staré, ale indikátor, který se tentokrát nespočítal, zůstane.
+  const extracts = { ...(prevExtracts?.indicators ?? {}), ...buildExtracts(fresh, raw.fetched_at) };
   const regional = buildRegional(b);
 
   const regions = JSON.parse(fs.readFileSync(REG_FILE, 'utf8'));
@@ -526,6 +553,7 @@ export function build({ raw = JSON.parse(fs.readFileSync(RAW, 'utf8')), write = 
 
   const page = {
     generated_at: raw.fetched_at,
+    aktualizace,
     zdroje: SRC,
     chyby_zdroju: raw.errors ?? [],
     respirace: { ari: b.ari, ili: b.ili },

@@ -2218,4 +2218,4 @@ Generuje `ingest/build_ochrana_zdravi.js` z `ingest/cache/ochrana_zdravi_raw.jso
 | `souvislosti` | Spearman přes kraje, permutační p, BH q; jen páry s aspoň jedním novým ukazatelem |
 | `chybi` | data, která stát má, ale nezveřejňuje, s navrženým krokem |
 
-Extrakty pro `data/indicators.json` jsou v `ingest/cache/ochrana_zdravi.json` (`indicators[id] = {value, year, trend, source, fetched_at}`); čte je `extractFromOchranaZdravi()` v transformu pro karty s `data_source.primary.type = "mzcr_ochrana_zdravi"`.
+Extrakty pro `data/indicators.json` jsou v `data/ochrana-zdravi-extrakty.json` (v `data/`, aby je commitoval i čtvrtletní `refresh.yml`) (`indicators[id] = {value, year, trend, source, fetched_at}`); čte je `extractFromOchranaZdravi()` v transformu pro karty s `data_source.primary.type = "mzcr_ochrana_zdravi"`.

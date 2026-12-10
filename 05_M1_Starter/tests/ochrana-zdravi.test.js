@@ -556,7 +556,7 @@ test('buildSouvislosti: pár s méně než 12 společnými kraji se přeskočí'
 // transform.js — extractFromOchranaZdravi (v podprocesu s vlastní cache)
 // ============================================================
 
-test('extractFromOchranaZdravi: value/year/trend/source z ochrana_zdravi.json, null pro neznámé id', () => {
+test('extractFromOchranaZdravi: value/year/trend/source z ochrana-zdravi-extrakty.json, null pro neznámé id', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hspa-oz-extract-'));
   try {
     const fixture = {
@@ -570,7 +570,7 @@ test('extractFromOchranaZdravi: value/year/trend/source z ochrana_zdravi.json, n
         prazdna_hodnota: { value: null, year: 2024, trend: [] },
       },
     };
-    fs.writeFileSync(path.join(tmp, 'ochrana_zdravi.json'), JSON.stringify(fixture));
+    fs.writeFileSync(path.join(tmp, 'ochrana-zdravi-extrakty.json'), JSON.stringify(fixture));
 
     const script = `
       const t = await import(${JSON.stringify(pathToFileURL(path.join(ROOT, 'ingest', 'transform.js')).href)});
@@ -578,7 +578,7 @@ test('extractFromOchranaZdravi: value/year/trend/source z ochrana_zdravi.json, n
       console.log(JSON.stringify(Object.fromEntries(ids.map(id => [id, t.extractFromOchranaZdravi(id)]))));
     `;
     const stdout = execFileSync(process.execPath, ['--input-type=module', '-e', script], {
-      cwd: ROOT, env: { ...process.env, HSPA_CACHE_DIR: tmp }, encoding: 'utf8',
+      cwd: ROOT, env: { ...process.env, HSPA_CACHE_DIR: tmp, HSPA_OZ_EXTRAKTY: path.join(tmp, 'ochrana-zdravi-extrakty.json') }, encoding: 'utf8',
     });
     const out = JSON.parse(stdout.trim().split('\n').at(-1));
 
@@ -604,7 +604,7 @@ test('extractFromOchranaZdravi: chybějící soubor cache → null', () => {
       console.log(JSON.stringify(t.extractFromOchranaZdravi('cokoliv')));
     `;
     const stdout = execFileSync(process.execPath, ['--input-type=module', '-e', script], {
-      cwd: ROOT, env: { ...process.env, HSPA_CACHE_DIR: tmp }, encoding: 'utf8',
+      cwd: ROOT, env: { ...process.env, HSPA_CACHE_DIR: tmp, HSPA_OZ_EXTRAKTY: path.join(tmp, 'ochrana-zdravi-extrakty.json') }, encoding: 'utf8',
     });
     assert.equal(JSON.parse(stdout.trim().split('\n').at(-1)), null);
   } finally {
@@ -631,4 +631,24 @@ test('parseKaprVyvoj: bloky muži/ženy nepřepíší faktory z bloku celkem (re
   assert.deepEqual(out['Celkový počet osob'].celkem.map(p => p.value), [1000, 1000, 950]);
   assert.deepEqual(out['Celkový počet osob - muži'].celkem.map(p => p.value), [700, 700, 650]);
   assert.deepEqual(out['Celkový počet osob - ženy'].celkem.map(p => p.value), [300, 300, 300]);
+});
+
+test('mergeLastGood: blok, který se nespočítal, se převezme z předchozího snímku i s časem (Codex #1516)', () => {
+  const prevPage = {
+    generated_at: '2026-01-01T00:00:00Z',
+    aktualizace: { isin: '2025-12-01T00:00:00Z' },
+    infekce: { posledni_rok: 2024 },
+    prace: { kapr: { osoby: [] }, nrnp: { posledni_rok: 2024 } },
+    hluk: { kolo: 2022 },
+  };
+  const fresh = { isin: null, koupaci: { serie: [] }, ari: null, ili: null, hluk: null, kapr: { osoby: [1] }, nrnp: null, voda: null };
+  const { b, aktualizace } = B.mergeLastGood(fresh, prevPage, '2027-01-01T00:00:00Z');
+  assert.deepEqual(b.isin, { posledni_rok: 2024 });
+  assert.equal(aktualizace.isin, '2025-12-01T00:00:00Z');
+  assert.deepEqual(b.nrnp, { posledni_rok: 2024 });
+  assert.equal(aktualizace.nrnp, '2026-01-01T00:00:00Z'); // bez vlastního času → generated_at
+  assert.deepEqual(b.kapr, { osoby: [1] });              // čerstvý blok má přednost
+  assert.equal(aktualizace.kapr, '2027-01-01T00:00:00Z');
+  assert.equal(b.ari, null);                             // nebyl ani v předchozím snímku
+  assert.equal(aktualizace.ari, undefined);
 });

@@ -270,7 +270,7 @@ npm run pr:gate -- --base origin/main   # Třída PR (A/B/C) podle GOVERNANCE.md
 npm run ai:provoz -- check              # Kill switch: exit 1 = provoz pozastaveno, nic nepublikovat ani nemergovat
 npm run validate:pojistovny # Dataset Srovnávače pojišťoven (součást validate:all)
 npm run validate:prilepky # Dataset pozměňovacích návrhů mimo předmět zákona (součást validate:all)
-npm run data:ochrana-zdravi # Geoportál MZd (koupací vody, ARI/ILI, hlukové mapy) + ISIN + KAPR + NRNP + ČSÚ vodovody → ingest/cache/ochrana_zdravi.json, data/ochrana-zdravi.json, regions.json, indicators.json (~30 s)
+npm run data:ochrana-zdravi # Geoportál MZd (koupací vody, ARI/ILI, hlukové mapy) + ISIN + KAPR + NRNP + ČSÚ vodovody → data/ochrana-zdravi-extrakty.json, data/ochrana-zdravi.json, regions.json, indicators.json (~30 s)
 npm run data:prilepky    # Odchytávač: otevřená data Sněmovny → data/prilepky.json (psp.cz jde jen z GitHub Actions; denní běh = workflow prilepky.yml)
 node ingest/verify-pojistovny-prispevky.js # Znovu stáhne weby ZP a ověří, že citace u každé částky v data/pojistovny-prispevky.json na stránce pořád je (~3 min; drift = přeověřit příspěvek)
 npm run audit:pojistovny-uplnost # Má každá ze 7 ZP ve srovnávači stejná data? Tabulka dataset × pojišťovna a seznam mezer (údaj = to, co má vyplněné aspoň polovina ZP)
