@@ -271,6 +271,18 @@ test('site · kořenový vercel.json nese pravidla distu pro hostitele pohotovos
   assert.ok(root.redirects.slice(0, firstHspa).length === dist.redirects.length, 'pravidla distu stojí na začátku');
 });
 
+test('site · měření podle konfigurace: Vercel Web Analytics přes vlastní doménu', () => {
+  const js = read('src/analytics.js');
+  if (cfg.analytics?.vercel_web_analytics === true) {
+    assert.match(js, /\/_vercel\/insights\/script\.js/);
+    assert.match(js, /localhost/, 'lokálně se neměří');
+  } else {
+    assert.doesNotMatch(js, /_vercel\/insights/);
+  }
+  if (!cfg.analytics?.plausible_domain) assert.doesNotMatch(js, /plausible\.io/);
+  assert.doesNotMatch(js, /googletagmanager|gtag/, 'samostatný web nepoužívá GA4');
+});
+
 test('site · registrace SW ve zdrojích zná samostatný režim (scope /)', () => {
   for (const f of ['src/pohotovosti.js', 'src/pohotovost-okres.js']) {
     const src = fs.readFileSync(path.resolve(ROOT, f), 'utf8');

@@ -212,15 +212,23 @@ export function buildServiceWorker(cfg, okresy, dataStamp) {
 }
 
 function analyticsModule(cfg) {
+  const vercel = cfg.analytics?.vercel_web_analytics === true;
   const domain = cfg.analytics?.plausible_domain;
-  if (!domain) {
-    return `// Samostatný web pohotovostí: žádné měření (data/pohotovosti-site.json → analytics.plausible_domain je null).\nexport {};\n`;
+  if (!vercel && !domain) {
+    return `// Samostatný web pohotovostí: žádné měření (data/pohotovosti-site.json → analytics).\nexport {};\n`;
   }
-  return `// Samostatný web pohotovostí: Plausible (bezcookieové měření), doména z data/pohotovosti-site.json.
-if (typeof document !== 'undefined' && !/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) {
-  const s = document.createElement('script');
+  const lines = [];
+  // Vercel Web Analytics: skript i odesílání jdou přes vlastní doménu (/_vercel/insights),
+  // takže CSP 'self' stačí. Bez cookies, stejně jako na hlavním webu (src/analytics.js).
+  if (vercel) lines.push(`  const v = document.createElement('script');
+  v.defer = true; v.src = '/_vercel/insights/script.js';
+  document.head.appendChild(v);`);
+  if (domain) lines.push(`  const s = document.createElement('script');
   s.defer = true; s.dataset.domain = ${JSON.stringify(domain)}; s.src = 'https://plausible.io/js/script.js';
-  document.head.appendChild(s);
+  document.head.appendChild(s);`);
+  return `// Samostatný web pohotovostí: bezcookieové měření podle data/pohotovosti-site.json → analytics.
+if (typeof document !== 'undefined' && !/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) {
+${lines.join('\n')}
 }
 export {};
 `;
