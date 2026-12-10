@@ -11,7 +11,11 @@
 //
 // Co vzniká v dist-pohotovosti/:
 //   index.html            ← pohotovosti.html (jen <main> + FAQ JSON-LD) v odlehčeném shellu
-//   <okres>.html          ← pohotovost-<okres>.html (75 stránek) v témže shellu
+//   <mesto>.html          ← „Pohotovost {město}“ pro každé město s pracovištěm, okresní
+//                           města a města, která lidé hledají (scripts/pohotovosti-seo.js)
+//   zubni-pohotovost-<mesto>.html, detska-pohotovost-<mesto>.html,
+//   pohotovostni-lekarna-<mesto>.html ← typ ve městě, jen kde takové pracoviště je
+//   zubni-pohotovost.html … mesta.html, poplatek.html, nez-vyrazite.html ← rozcestníky
 //   src/                  ← pohotovosti.js, pohotovosti-engine.js, pohotovost-okres.js,
 //                           styles.min.css, page-shared.js (= src/pohotovosti-shell.js),
 //                           analytics.js (Plausible jen když je v konfiguraci doména)
@@ -21,7 +25,8 @@
 //   manifest.webmanifest, robots.txt, sitemap.xml, 404.html, vercel.json
 //
 // Konfigurace (doména, název, odkazy zpět na HSPA): data/pohotovosti-site.json.
-// Odkazy: pohotovosti.html → /, pohotovost-<okres>.html → /<okres>,
+// Odkazy: pohotovosti.html → /, pohotovost-<okres>.html → /<okres> (kde se
+// okres nejmenuje jako město, přesměruje vercel.json na město),
 // ostatní stránky HSPA Monitoru → absolutní URL na skorezdravotnictvi.cz.
 //
 // CLI: node scripts/build-pohotovosti-site.js [--out cesta]
@@ -29,12 +34,14 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildModel, vsechnyStranky, okresRedirects, uvodOdkazyHtml, TYPY } from './pohotovosti-seo.js';
+import { ldJson } from './build-pohotovosti-okresy.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(__dirname, '..');
 export const DEFAULT_OUT = resolve(ROOT, 'dist-pohotovosti');
 
-export const SRC_FILES = ['pohotovosti.js', 'pohotovosti-engine.js', 'pohotovost-okres.js', 'styles.min.css'];
+export const SRC_FILES = ['pohotovosti.js', 'pohotovosti-engine.js', 'pohotovost-okres.js', 'styles.min.css', 'pohotovosti-seo.css'];
 export const DATA_FILES = ['pohotovosti.json', 'pohotovosti-akutni.json', 'pohotovosti-okresy.json', 'obce-gps.json', 'dojezdy.json', 'cz-regions.geojson'];
 export const ASSET_FILES = ['assets/vendor/echarts.min.js', 'assets/brand/favicon.svg', 'assets/brand/favicon-32.png', 'assets/brand/apple-touch-icon.png', 'assets/brand/og-default.png', 'assets/brand/compass-mark.svg',
   // Písma, na která odkazuje styles.min.css (@font-face → ../assets/fonts/).
@@ -114,6 +121,7 @@ function shell({ cfg, title, description, canonicalPath, headExtra = '', main, m
 <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/src/styles.min.css">
+<link rel="stylesheet" href="/src/pohotovosti-seo.css">
 <script>window.POH_SITE=${JSON.stringify(siteCfg).replace(/</g, '\\u003c')};</script>
 ${headExtra}</head>
 <body class="poh-standalone">
@@ -133,6 +141,14 @@ ${headExtra}</head>
 
 ${main}
 
+<nav class="pseo-sitenav" aria-label="Pohotovost podle typu">
+  <a href="/">Nejbližší pohotovost</a>
+  ${TYPY.filter(t => t.hub).map(t => `<a href="/${t.hub}">${esc(t.nazev)}</a>`).join('\n  ')}
+  <a href="/mesta">Podle města</a>
+  <a href="/poplatek">Poplatek</a>
+  <a href="/nez-vyrazite">Co s sebou</a>
+</nav>
+
 <footer class="bottom" id="siteFooter"></footer>
 
 <script type="module" src="${moduleSrc}"></script>
@@ -141,26 +157,28 @@ ${main}
 `;
 }
 
-function buildIndex(cfg, dataStamp) {
+const OKRES_LIST_RE = /<summary id="pohOkresH">[^<]*<\/summary>\s*<ul class="poh-okres-links" id="pohOkresLinks"><\/ul>/;
+
+function buildIndex(cfg, dataStamp, model) {
   const html = readFileSync(resolve(ROOT, 'pohotovosti.html'), 'utf8');
-  const title = `Kde je nejbližší pohotovost, která má otevřeno · ${cfg.name}`;
+  // Hlavní dotaz je samotné slovo „pohotovost“; typy za ním jsou to, co lidé připisují.
+  const title = 'Pohotovost: kde má teď otevřeno – lékařská, dětská, zubní, lékárna';
   const description = metaContent(html, 'name', 'description') || cfg.description;
   const faq = between(html, /<!-- poh-faq:start/, /<!-- poh-faq:end -->/, 'FAQ JSON-LD') + '<!-- poh-faq:end -->\n';
-  const main = between(html, /<main id="content">/, /<\/main>/, '<main>') + '</main>';
+  let main = between(html, /<main id="content">/, /<\/main>/, '<main>') + '</main>';
+  // Rozcestník okresů hlavního webu plní JavaScript; tady je seznam měst
+  // a typů statický, aby ho viděl crawler, a rozbalený.
+  if (!OKRES_LIST_RE.test(main)) throw new Error('index: rozcestník okresů (pohOkresLinks) v pohotovosti.html nenalezen');
+  main = main.replace(OKRES_LIST_RE, `<summary id="pohOkresH">Pohotovost podle města a typu</summary>${uvodOdkazyHtml(model)}`)
+    .replace('<section class="poh-okres-index" aria-labelledby="pohOkresH">\n    <details>', '<section class="poh-okres-index" aria-labelledby="pohOkresH">\n    <details open>');
   const headExtra = `<script src="/assets/vendor/echarts.min.js" defer></script>\n${faq}`;
   return shell({ cfg, title, description, canonicalPath: '/', headExtra, main: rewriteLinks(main, cfg), moduleSrc: '/src/pohotovosti.js', dataStamp });
 }
 
-function buildOkres(cfg, o, dataStamp) {
-  const file = resolve(ROOT, `pohotovost-${o.slug}.html`);
-  if (!existsSync(file)) return null;
-  const html = readFileSync(file, 'utf8');
-  const titleM = /<title>([^<]*)<\/title>/.exec(html);
-  const title = (titleM ? titleM[1] : `Pohotovost ${o.okres}`).replace(/\s*·\s*HSPA Monitor$/, ` · ${cfg.name}`);
-  const description = metaContent(html, 'name', 'description');
-  const ld = between(html, /<script type="application\/ld\+json">/, /<\/script>/, 'JSON-LD') + '</script>\n';
-  const main = between(html, /<main id="content">/, /<\/main>/, '<main>') + '</main>';
-  return shell({ cfg, title, description, canonicalPath: `/${o.slug}`, headExtra: ld, main: rewriteLinks(main, cfg), moduleSrc: '/src/pohotovost-okres.js', dataStamp });
+/** Stránka z scripts/pohotovosti-seo.js zabalená do shellu. */
+function buildSeoPage(cfg, page, dataStamp) {
+  const headExtra = `<script type="application/ld+json">\n${ldJson(page.ld)}\n</script>\n`;
+  return shell({ cfg, title: page.title, description: page.description, canonicalPath: page.path, headExtra, main: rewriteLinks(page.main, cfg), moduleSrc: '/src/pohotovost-okres.js', dataStamp });
 }
 
 /** Service worker samostatného webu: tatáž logika, jiné cesty. */
@@ -208,13 +226,23 @@ export {};
 `;
 }
 
-function vercelJson(cfg) {
+function vercelJson(cfg, redirects = []) {
   const plausible = cfg.analytics?.plausible_domain ? ' https://plausible.io' : '';
   const csp = `default-src 'self'; script-src 'self' 'unsafe-inline'${plausible}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'${plausible}; frame-ancestors 'none'; base-uri 'self'`;
   return {
     $schema: 'https://openapi.vercel.sh/vercel.json',
     cleanUrls: true,
     trailingSlash: false,
+    // Adresy, pod kterými stránky žily na hlavním webu (pohotovosti,
+    // pohotovost-<okres>), a okresy, které se nejmenují jako město.
+    redirects: [
+      { source: '/pohotovosti', destination: '/', permanent: true },
+      ...redirects.flatMap(r => [
+        { source: `/${r.from}`, destination: `/${r.to}`, permanent: true },
+        { source: `/pohotovost-${r.from}`, destination: `/${r.to}`, permanent: true },
+      ]),
+      { source: '/pohotovost-:slug', destination: '/:slug', permanent: true },
+    ],
     headers: [
       { source: '/(.*)', headers: [
         { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -243,10 +271,10 @@ function manifest(cfg) {
   };
 }
 
-function sitemap(cfg, okresy, dataStamp) {
+function sitemap(cfg, pages, dataStamp) {
   const lastmod = dataStamp.slice(0, 10);
   const urls = [{ loc: `${cfg.url}/`, priority: '1.0', changefreq: 'daily' },
-    ...okresy.map(o => ({ loc: `${cfg.url}/${o.slug}`, priority: '0.8', changefreq: 'weekly' }))];
+    ...pages.map(p => ({ loc: `${cfg.url}${p.path}`, priority: p.priority ?? '0.6', changefreq: 'weekly' }))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${lastmod}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -282,13 +310,15 @@ export function build({ out = DEFAULT_OUT, root = ROOT, quiet = false } = {}) {
   const written = [];
   const put = (rel, content) => { writeFileSync(join(out, rel), content); written.push(rel); };
 
-  put('index.html', buildIndex(cfg, dataStamp));
-  let okresCount = 0, okresMissing = [];
-  for (const o of okresy) {
-    const page = buildOkres(cfg, o, dataStamp);
-    if (!page) { okresMissing.push(o.slug); continue; }
-    put(`${o.slug}.html`, page); okresCount++;
-  }
+  const readData = (f) => JSON.parse(readFileSync(resolve(root, 'data', f), 'utf8'));
+  const model = buildModel(pohData, readData('obce-gps.json'), readData('pohotovosti-seo.json'), readData('cz-regions.geojson'));
+  const pages = vsechnyStranky(model, cfg);
+  const redirects = okresRedirects(okresy, model);
+
+  put('index.html', buildIndex(cfg, dataStamp, model));
+  for (const page of pages) put(`${page.path.slice(1)}.html`, buildSeoPage(cfg, page, dataStamp));
+  // Každý okres hlavního webu musí mít kam dojít: buď stejnojmenné město, nebo přesměrování.
+  const okresMissing = okresy.map(o => o.slug).filter(sl => !model.bySlug.has(sl) && !redirects.some(r => r.from === sl));
   for (const f of SRC_FILES) { copyFileSync(resolve(root, 'src', f), join(out, 'src', f)); written.push(`src/${f}`); }
   copyFileSync(resolve(root, 'src/pohotovosti-shell.js'), join(out, 'src/page-shared.js')); written.push('src/page-shared.js');
   put('src/analytics.js', analyticsModule(cfg));
@@ -303,15 +333,16 @@ export function build({ out = DEFAULT_OUT, root = ROOT, quiet = false } = {}) {
   put('sw-pohotovosti.js', buildServiceWorker(cfg, okresy, dataStamp));
   put('manifest.webmanifest', JSON.stringify(manifest(cfg), null, 2) + '\n');
   put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${cfg.url}/sitemap.xml\n`);
-  put('sitemap.xml', sitemap(cfg, okresy, dataStamp));
+  put('sitemap.xml', sitemap(cfg, pages, dataStamp));
   put('404.html', notFound(cfg));
-  put('vercel.json', JSON.stringify(vercelJson(cfg), null, 2) + '\n');
+  put('vercel.json', JSON.stringify(vercelJson(cfg, redirects), null, 2) + '\n');
 
-  const summary = { out, host: cfg.host, files: written.length, okresy: okresCount, okresMissing, bytes: dirSize(out), dataStamp };
+  const count = (kind) => pages.filter(p => p.kind === kind).length;
+  const summary = { out, host: cfg.host, files: written.length, pages: pages.map(p => p.path), mesta: count('mesto'), typy: count('typ'), redirects, okresMissing, bytes: dirSize(out), dataStamp };
   if (!quiet) {
     console.log(`Samostatný web pohotovostí → ${out}`);
-    console.log(`  doména ${cfg.host} · ${written.length} souborů · ${okresCount} okresních stránek · ${(summary.bytes / 1024 / 1024).toFixed(1)} MB · data k ${dataStamp.slice(0, 10)}`);
-    if (okresMissing.length) console.log(`  ⚠️ chybí okresní stránky: ${okresMissing.join(', ')} (spusť npm run build:pohotovosti-okresy)`);
+    console.log(`  doména ${cfg.host} · ${written.length} souborů · ${summary.mesta} měst · ${summary.typy} stránek typu ve městě · ${(summary.bytes / 1024 / 1024).toFixed(1)} MB · data k ${dataStamp.slice(0, 10)}`);
+    if (okresMissing.length) console.log(`  ⚠️ okresy bez města i bez přesměrování: ${okresMissing.join(', ')}`);
   }
   return summary;
 }

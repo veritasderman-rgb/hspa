@@ -1,0 +1,49 @@
+/* Stránky samostatného webu pohotovostí podle města a typu (scripts/pohotovosti-seo.js).
+   Samostatný soubor, protože styles.min.css se v PR nepřegenerovává; kopíruje se jen do dist-pohotovosti/. */
+.pseo-crumbs { margin: 14px 0 0; font-family: var(--sans); font-size: 12.5px; color: var(--ink-mut); }
+.pseo-crumbs ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 0; }
+.pseo-crumbs li + li::before { content: "›"; margin: 0 8px; color: var(--ink-mut); }
+.pseo-crumbs a { color: var(--ink-mut); }
+.pseo-sec { margin: 30px 0 0; }
+.pseo-h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 22px; line-height: 1.25; font-weight: 700; color: var(--ink); }
+.pseo-p { margin: 8px 0 0; max-width: 68ch; font-family: var(--sans); font-size: 15px; line-height: 1.55; color: var(--ink); }
+.pseo-p-tight { margin-top: 0; color: var(--ink-mut); font-size: 14px; }
+.pseo-note { margin: 8px 0 0; font-family: var(--sans); font-size: 12.5px; line-height: 1.5; color: var(--ink-mut); }
+.pseo-more { margin: 10px 0 0; font-family: var(--sans); font-size: 14px; font-weight: 600; }
+.pseo-sub { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-mut); }
+.pseo-sec .pokr-list { margin-top: 12px; }
+.pseo-chips { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.pseo-chips a { display: inline-flex; align-items: baseline; gap: 8px; min-height: 40px; padding: 8px 14px; box-sizing: border-box;
+  border: 1px solid var(--rule); border-radius: 999px; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; background: var(--paper); }
+.pseo-chips a:hover, .pseo-chips a:focus-visible { border-color: var(--ink); }
+.pseo-chips a span { font-weight: 400; font-size: 12.5px; color: var(--ink-mut); }
+.pseo-near, .pseo-list { margin: 8px 0 0; padding: 0 0 0 20px; max-width: 68ch; font-family: var(--sans); font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+.pseo-near li, .pseo-list li { margin: 6px 0 0; }
+.pseo-scroll { overflow-x: auto; margin: 10px 0 0; }
+.pseo-table { border-collapse: collapse; width: 100%; min-width: 460px; font-family: var(--sans); font-size: 13.5px; }
+.pseo-table th, .pseo-table td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink); }
+.pseo-table thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-mut); font-weight: 600; }
+.pseo-table tbody th { font-weight: 600; }
+.pseo-faq { margin: 30px 0 0; max-width: 72ch; }
+.pseo-q { border-bottom: 1px solid var(--rule); padding: 10px 0; font-family: var(--sans); }
+.pseo-q summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--ink); }
+.pseo-q p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.pseo-hub { margin: 10px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px 24px; font-family: var(--sans); }
+.pseo-hub a { font-size: 15px; font-weight: 700; }
+.pseo-az { margin: 18px 0 0; font-family: var(--sans); }
+.pseo-az h3 { margin: 0; font-family: var(--serif); font-size: 18px; color: var(--ink); }
+.pseo-az ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px 24px; font-size: 14px; line-height: 1.5; }
+.pseo-steps { margin: 10px 0 0; padding: 0 0 0 22px; max-width: 68ch; font-family: var(--sans); font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.pseo-steps li { margin: 12px 0 0; }
+.pseo-steps strong { display: block; }
+.pseo-block { margin: 14px 0 0; max-width: 68ch; }
+.pseo-block h3 { margin: 0 0 4px; font-family: var(--sans); font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.pseo-sitenav { margin: 40px 0 0; padding: 16px 0; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--sans); font-size: 14px; }
+.pseo-sitenav a { color: var(--ink); font-weight: 600; padding: 6px 0; }
+.poh-okres-index .pseo-chips-nav { margin-bottom: 4px; }
+@media print { .pseo-sitenav, .pseo-chips-nav, .pseo-crumbs { display: none !important; } }
+.pseo-sitenav { padding-left: clamp(16px, 3vw, 40px); padding-right: clamp(16px, 3vw, 40px); }
+.pseo-near a[href^="tel:"] { white-space: nowrap; }
+.poh-standalone .pokr-roz { margin-top: 30px; }
+.poh-standalone .poh-method { margin-top: 36px; }
+.poh-standalone .poh-method .ed-areas-h { font-size: 22px; margin-bottom: 8px; }

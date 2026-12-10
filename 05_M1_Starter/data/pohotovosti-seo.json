@@ -1,0 +1,67 @@
+{
+  "_doc": "Podklad pro stavbu stránek samostatného webu pohotovostí (scripts/pohotovosti-seo.js). Vychází z rešerše toho, co lidé do vyhledávače opravdu píšou: 315 dotazů do veřejného našeptávače Googlu (cs, CZ) dne 10. 12. 2026, 1 887 unikátních návrhů. Našeptávač neudává objemy hledání, jen pořadí a existenci dotazu; čísla u měst jsou počty návrhů, ve kterých se město objevilo, a slouží jen k řazení. Metodika a závěry: PLAN-POHOTOVOSTI-DOMENA.md § Klíčová slova.",
+  "version": "1.0",
+  "harvested_at": "2026-12-10",
+  "source": "Google Suggest (suggestqueries.google.com, hl=cs, gl=cz), 315 dotazů, 1 887 unikátních návrhů",
+  "findings": {
+    "pattern": "[typ] + [město]. Lidé hledají podle města, ne podle okresu ani kraje.",
+    "types": [
+      { "query": "pohotovost {město}", "page": "/{mesto}" },
+      { "query": "lékařská pohotovost {město}, pohotovost pro dospělé {město}, lspp {město}", "page": "/{mesto} (oddíl pro dospělé)" },
+      { "query": "zubní pohotovost {město}, zubař pohotovost {město}", "page": "/zubni-pohotovost-{mesto}" },
+      { "query": "dětská pohotovost {město}", "page": "/detska-pohotovost-{mesto}" },
+      { "query": "pohotovostní lékárna {město}, lékárna nonstop {město}, lékárenská pohotovost", "page": "/pohotovostni-lekarna-{mesto}" }
+    ],
+    "modifiers": [
+      { "modifier": "otevírací doba", "count": 34 },
+      { "modifier": "kontakt", "count": 17 },
+      { "modifier": "dnes", "count": 17 },
+      { "modifier": "ordinační hodiny", "count": 11 },
+      { "modifier": "pro dospělé", "count": 9 },
+      { "modifier": "online", "count": 9 },
+      { "modifier": "telefon, telefonní číslo", "count": 7 },
+      { "modifier": "cena, poplatek", "count": 9 },
+      { "modifier": "víkend, tento víkend", "count": 6 },
+      { "modifier": "otevřené", "count": 6 },
+      { "modifier": "rozpis", "count": 5 },
+      { "modifier": "nejbližší", "count": 2 }
+    ],
+    "not_covered": [
+      "oční, ORL, chirurgická, ortopedická, gynekologická a kožní pohotovost: lidé je hledají, ale v datech je máme jen jako denní nemocniční ambulance u 21 nemocnic. Samostatné stránky bez dat nestavíme.",
+      "„kdy na pohotovost s horečkou / s dítětem / se zubem“: rada podle příznaků je individuální zdravotní rada, tu web nedává (GOVERNANCE.md). Odkazuje na rozcestník z oficiálních zdrojů a na linky záchranné služby.",
+      "veterinární pohotovost, pohotovost plyn, elektro, zámečník: jiný obor.",
+      "recenze nemocnic."
+    ]
+  },
+  "demand_towns": {
+    "_doc": "Města, která lidé s pohotovostí hledají, ale v datech v nich žádné pracoviště není. Dostanou stránku s nejbližšími pracovišti a vzdáleností. Okres rozlišuje obce stejného jména. Okresní města bez pracoviště se přidávají sama.",
+    "items": [
+      { "name": "Říčany", "okres": "Praha-východ", "hits": 16 },
+      { "name": "Chodov", "okres": "Sokolov", "hits": 7 },
+      { "name": "Český Brod", "okres": "Kolín", "hits": 5 },
+      { "name": "Uherský Brod", "okres": "Uherské Hradiště", "hits": 5 },
+      { "name": "Dačice", "okres": "Jindřichův Hradec", "hits": 4 },
+      { "name": "Žamberk", "okres": "Ústí nad Orlicí", "hits": 4 },
+      { "name": "Neratovice", "okres": "Mělník", "hits": 3 },
+      { "name": "Orlová", "okres": "Karviná", "hits": 3 },
+      { "name": "Řevnice", "okres": "Praha-západ", "hits": 3 },
+      { "name": "Česká Třebová", "okres": "Ústí nad Orlicí", "hits": 3 },
+      { "name": "Lanškroun", "okres": "Ústí nad Orlicí", "hits": 3 },
+      { "name": "Rožnov pod Radhoštěm", "okres": "Vsetín", "hits": 3 },
+      { "name": "Dvůr Králové nad Labem", "okres": "Trutnov", "hits": 3 },
+      { "name": "Třeboň", "okres": "Jindřichův Hradec", "hits": 3 },
+      { "name": "Duchcov", "okres": "Teplice", "hits": 2 },
+      { "name": "Jaroměř", "okres": "Náchod", "hits": 2 },
+      { "name": "Chotěboř", "okres": "Havlíčkův Brod", "hits": 2 },
+      { "name": "Frenštát pod Radhoštěm", "okres": "Nový Jičín", "hits": 2 },
+      { "name": "Humpolec", "okres": "Pelhřimov", "hits": 2 },
+      { "name": "Moravská Třebová", "okres": "Svitavy", "hits": 2 },
+      { "name": "Zábřeh", "okres": "Šumperk", "hits": 2 },
+      { "name": "Frýdlant nad Ostravicí", "okres": "Frýdek-Místek", "hits": 2 },
+      { "name": "Mikulov", "okres": "Břeclav", "hits": 2 },
+      { "name": "Hlučín", "okres": "Opava", "hits": 2 },
+      { "name": "Špindlerův Mlýn", "okres": "Trutnov", "hits": 2 },
+      { "name": "Harrachov", "okres": "Jablonec nad Nisou", "hits": 2 }
+    ]
+  }
+}

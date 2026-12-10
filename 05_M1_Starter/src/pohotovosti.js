@@ -1674,6 +1674,9 @@ function wireDojezdLazyLoad() {
 function renderOkresIndex() {
   const host = document.getElementById('pohOkresLinks');
   if (!host) return;
+  // Samostatný web má seznam měst zapečený ve statickém HTML (build), aby
+  // ho viděl crawler; okresní adresy hlavního webu by tam vedly na 404.
+  if (window.POH_SITE?.standalone === true) return;
   const okresy = [...new Set((state.data?.places ?? []).map(p => p.okres).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, 'cs'));
   host.innerHTML = okresy.map(o =>
@@ -1861,6 +1864,20 @@ async function init() {
   wireShare();
   registerOffline();
   setOrigin(null);
+  await originFromQuery();
+}
+
+/** `?q=Brno` — odkaz z městské stránky rovnou vyhledá obec (jen první shoda z gazetteeru). */
+async function originFromQuery() {
+  const q = new URLSearchParams(window.location.search).get('q');
+  if (!q || q.trim().length < 2) return;
+  try {
+    const hit = searchObce(await ensureObce(), q, 1)[0];
+    if (!hit) return;
+    const input = document.getElementById('pohQuery');
+    if (input) input.value = hit.name;
+    setOrigin({ lat: hit.lat, lon: hit.lon, label: hit.name, precise: false });
+  } catch { /* bez gazetteeru zůstane prázdné vyhledávání */ }
 }
 
 init();
