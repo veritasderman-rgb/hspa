@@ -690,3 +690,12 @@ test('data stránky: borelióza 2025 nese počet hlášení z EWS, koupací vody
   assert.ok(d.infekce.diag.A69.trend.filter(x => x.year < 2025).every(x => !x.ews));
   assert.ok(d.koupaci_vody.serie.every(s => s.lokality_hodnocene >= s.lokality_zakaz));
 });
+
+test('ewsNote: o nárůstu mluví jen tam, kde počet opravdu vzrostl', async () => {
+  const { ewsNote } = await import('../src/ochrana-zdravi.js');
+  const up = ewsNote({ trend: [{ year: 2024, pocet: 4029 }, { year: 2025, pocet: 11384, ews: 6744 }] });
+  assert.match(up, /Nárůst proti předchozímu roku/);
+  const down = ewsNote({ trend: [{ year: 2024, pocet: 38435 }, { year: 2025, pocet: 34724, ews: 8196 }] });
+  assert.ok(!/Nárůst/.test(down) && /zkreslené/.test(down));
+  assert.equal(ewsNote({ trend: [{ year: 2025, pocet: 100, ews: 5 }] }), '');
+});

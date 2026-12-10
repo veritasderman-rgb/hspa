@@ -437,7 +437,13 @@ const DIAG_NOTE = {
 export function ewsNote(diag) {
   const t = diag?.trend?.at(-1);
   if (!t?.ews || !t.pocet || t.ews / t.pocet < 0.2) return '';
-  return ` V roce ${t.year} přišlo ${fmt(t.ews)} z ${fmt(t.pocet)} hlášení novým automatizovaným kanálem EWS (hlásí přímo laboratoře a ordinace), který v dřívějších letech v datech není. Bez něj by jich bylo ${fmt(t.pocet - t.ews)}. Nárůst proto ukazuje hlavně změnu hlášení, ne výskytu.`;
+  const prev = diag.trend.at(-2);
+  // Závěr o nárůstu jen tam, kde počet opravdu vzrostl a bez EWS by nevzrostl o víc než polovinu toho.
+  const rust = prev && t.pocet > prev.pocet;
+  const zaver = rust && (t.pocet - t.ews - prev.pocet) < (t.pocet - prev.pocet) / 2
+    ? ' Nárůst proti předchozímu roku proto ukazuje hlavně změnu hlášení, ne výskytu.'
+    : ' Srovnání s předchozími roky je tím zkreslené.';
+  return ` V roce ${t.year} přišlo ${fmt(t.ews)} z ${fmt(t.pocet)} hlášení novým automatizovaným kanálem EWS (hlásí přímo laboratoře a ordinace), který v dřívějších letech v datech není. Bez něj by jich bylo ${fmt(t.pocet - t.ews)}.${zaver}`;
 }
 
 export function ageSortKey(v) {
