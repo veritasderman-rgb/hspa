@@ -162,7 +162,7 @@ function urlEntry({ loc, lastmod, changefreq, priority }) {
   ].filter(Boolean).join('\n');
 }
 
-export function buildSitemap(articles, { today = TODAY, isIndexable = () => true, indicatorPages = [], awarenessWeeks = [], ppoGroups = [], ppoOsoby = [] } = {}) {
+export function buildSitemap(articles, { today = TODAY, isIndexable = () => true, indicatorPages = [], awarenessWeeks = [], ppoGroups = [], ppoOsoby = [], zpravyMzd = [] } = {}) {
   // Pozn.: isIndexable() čte robots meta z HTML, proto mu předáváme `.html` loc;
   // do sitemapy ale zapisujeme kanonickou (clean) URL přes canonicalPath().
   const staticEntries = STATIC_PAGES
@@ -215,6 +215,12 @@ export function buildSitemap(articles, { today = TODAY, isIndexable = () => true
       priority: '0.3',
     }));
 
+  // Přepisy Týdenního monitoringu zdravotních hrozeb MZd (zprava-mzd-<slug>.html,
+  // rejstřík data/zpravy-mzd.json). Vydané číslo se nemění, proto lastmod = vydání.
+  const zpravyEntries = zpravyMzd
+    .filter(z => z.prepis)
+    .map(z => urlEntry({ loc: canonicalPath(`/${z.prepis}`), lastmod: z.vydano || today, changefreq: 'yearly', priority: '0.4' }));
+
   // Okresní stránky pohotovost-<okres>.html do sitemapy nepatří: od 10. 12. 2026
   // je vercel.json přesměrovává 301 na pohotovost.app/<okres>, kde je vlastní sitemapa.
 
@@ -227,6 +233,7 @@ export function buildSitemap(articles, { today = TODAY, isIndexable = () => true
     ...awarenessEntries,
     ...ppoEntries,
     ...ppoOsobyEntries,
+    ...zpravyEntries,
     '</urlset>',
     '',
   ].join('\n');
@@ -250,7 +257,10 @@ function main() {
   const ppoOsoby = existsSync(resolve(ROOT, 'data/ppo-osoby.json'))
     ? (JSON.parse(readFileSync(resolve(ROOT, 'data/ppo-osoby.json'), 'utf8')).osoby ?? [])
     : [];
-  const xml = buildSitemap(articles, { isIndexable: isIndexablePage, indicatorPages, awarenessWeeks, ppoGroups, ppoOsoby });
+  const zpravyMzd = existsSync(resolve(ROOT, 'data/zpravy-mzd.json'))
+    ? (JSON.parse(readFileSync(resolve(ROOT, 'data/zpravy-mzd.json'), 'utf8')).cisla ?? [])
+    : [];
+  const xml = buildSitemap(articles, { isIndexable: isIndexablePage, indicatorPages, awarenessWeeks, ppoGroups, ppoOsoby, zpravyMzd });
   if (stdout) {
     console.log(xml);
     return;

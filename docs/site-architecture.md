@@ -105,11 +105,20 @@ zdrave-cesko.cz/
 
 | | |
 |---|---|
-| **Účel** | Co hlídají hygienici a co z toho stát zveřejňuje: respirační sezóna (ARI/ILI), infekce podle diagnóz, koupací vody, hluk, nemoci z povolání a práce, pitná voda a čistírny, srovnání krajů, souvislosti (Spearman, permutační p, Benjamini–Hochberg q), co stát má, ale nezveřejňuje. Všechna čísla se vykreslují za běhu z JSON, statický text je bez čísel. |
+| **Účel** | Co hlídají hygienici a co z toho stát zveřejňuje. Nahoře okénko „Co se děje“ s posledním číslem Týdenního monitoringu zdravotních hrozeb MZd (hlavní téma, témata, odkazy na přepis, PDF a web MZd, poděkování, archiv starších čísel). Dál respirační sezóna (ARI/ILI), infekce podle diagnóz, koupací vody, hluk, nemoci z povolání a práce, pitná voda a čistírny, srovnání krajů, souvislosti (Spearman, permutační p, Benjamini–Hochberg q), co stát má, ale nezveřejňuje. Všechna čísla se vykreslují za běhu z JSON, statický text je bez čísel. |
 | **Cílový uživatel** | Novinář, analytik, zájemce o veřejné zdraví a hygienickou službu. |
-| **Fetchuje** | `data/ochrana-zdravi.json` (generuje `ingest/build_ochrana_zdravi.js`), `data/indicators.json` (názvy), `data/regions.json` (líně, jen bodový graf souvislostí) |
+| **Fetchuje** | `data/zpravy-mzd.json` (okénko „Co se děje“, generuje `scripts/build-zpravy-mzd.js`), `data/ochrana-zdravi.json` (generuje `ingest/build_ochrana_zdravi.js`), `data/indicators.json` (názvy), `data/regions.json` (líně, jen bodový graf souvislostí) |
 | **JS moduly** | `src/ochrana-zdravi.js` → `page-shared`, `analytics` (čisté funkce exportované pro testy; SVG grafy kreslené ručně, šířka podle kontejneru přes ResizeObserver) |
 | **CSS namespace** | `.oz-*` (soubor `src/ochrana-zdravi.css`, vedle `styles.min.css`) |
+
+### `zprava-mzd-<slug>.html` — přepis Týdenního monitoringu zdravotních hrozeb MZd
+
+| | |
+|---|---|
+| **Účel** | Statický přepis jednoho čísla bulletinu Operačního centra pro mimořádné události ve veřejném zdraví MZd: hlavička s obdobím a datem vydání, odkazy na originál PDF a číslo na mzd.gov.cz, poděkování MZd, citace, témata, odkazy na naše články o čísle, přepis po stranách originálu (každá strana odkazuje na `PDF#page=N`), navigace na předchozí a další číslo. |
+| **Generuje** | `scripts/build-zpravy-mzd.js` z `data/zpravy-mzd/<slug>.json` (fetcher `ingest/fetchers/mzd_monitoring.js`, workflow `zpravy-mzd.yml`, každý pátek) |
+| **JS moduly** | `src/zprava-mzd.js` → `page-shared`, `analytics` (jen navigace a patička; obsah je v HTML) |
+| **CSS namespace** | `.oz-zp-*`, `.oz-cd-*` (v `src/ochrana-zdravi.css`) |
 
 ### `dohodovaci-rizeni.html` — Datová podpora dohodovacího řízení
 

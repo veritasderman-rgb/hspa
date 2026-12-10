@@ -1086,6 +1086,52 @@ function initSouvislosti(d) {
     .catch(() => { st.err = true; renderRight(); });
 }
 
+// ───────────────────────── 0 · co se děje (Týdenní monitoring MZd) ─────────────────────────
+
+const fmtDen = (iso) => {
+  const [y, m, d] = String(iso ?? '').split('-').map(Number);
+  return Number.isFinite(d) ? `${d}. ${m}. ${y}` : '';
+};
+
+/** Okénko s posledním číslem bulletinu MZd a archivem starších čísel (data/zpravy-mzd.json). */
+export function coSeDejeHtml(idx) {
+  const cisla = idx?.cisla || [];
+  if (!cisla.length) return '<p class="oz-caption">Zatím tu není žádné číslo bulletinu.</p>';
+  const [z, ...starsi] = cisla;
+  const rozbory = (r) => (r?.length
+    ? `<p class="oz-cd-rozbor"><strong>Náš rozbor:</strong> ${r.map(a => `<a href="${esc(a.url)}">${esc(a.nazev)}</a>`).join(' · ')}</p>` : '');
+  return `
+    <article class="oz-cd-box" aria-labelledby="ozCdH">
+      <p class="oz-cd-kicker">Týdenní monitoring zdravotních hrozeb · Ministerstvo zdravotnictví</p>
+      <h3 class="oz-cd-h" id="ozCdH"><a href="${esc(z.prepis)}">${esc(z.tydny)}</a></h3>
+      <p class="oz-cd-meta">Vydáno ${esc(fmtDen(z.vydano))}${z.obdobi ? ` · období ${esc(z.obdobi)}` : ''} · ${esc(String(z.stran))} stran</p>
+      ${z.hlavni ? `<p class="oz-cd-hlavni"><span class="oz-cd-label">Hlavní téma</span> ${esc(z.hlavni)}</p>` : ''}
+      <h4 class="oz-cd-h4">Témata čísla</h4>
+      <ol class="oz-cd-temata">${z.temata.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+      <p class="oz-cd-odkazy">
+        <a class="oz-zp-btn" href="${esc(z.prepis)}">Celý přepis</a>
+        <a class="oz-zp-btn oz-zp-btn-2" href="${esc(z.pdf_url)}" target="_blank" rel="noopener">Originál PDF na mzd.gov.cz</a>
+        <a class="oz-zp-btn oz-zp-btn-2" href="${esc(z.clanek_url)}" target="_blank" rel="noopener">Číslo na webu MZd</a>
+      </p>
+      ${rozbory(z.rozbory)}
+      <p class="oz-cd-dik"><strong>Díky, ministerstvo.</strong> Bulletin každý týden připravuje Operační centrum pro mimořádné události
+        ve veřejném zdraví Ministerstva zdravotnictví. Shrnuje, co se děje s infekcemi v Česku, v Evropě a ve světě, a říká, co to znamená pro nás.
+        Text je jeho dílo. My ho jen přepisujeme z PDF, aby šel číst na mobilu, hledat a odkazovat na konkrétní stránku. Při jakémkoli rozdílu platí originál.</p>
+    </article>
+    ${starsi.length ? `<details class="oz-cd-archiv"><summary>Starší čísla (${starsi.length})</summary>
+      <ul class="oz-cd-list">${starsi.map(c => `<li>
+        <a href="${esc(c.prepis)}"><strong>${esc(c.tydny)}</strong></a>
+        <span class="oz-cd-meta"> · vydáno ${esc(fmtDen(c.vydano))}</span>
+        <span class="oz-cd-list-temata">${esc(c.temata.join(' · '))}</span>
+        <span class="oz-cd-list-odkazy"><a href="${esc(c.pdf_url)}" target="_blank" rel="noopener">PDF</a> · <a href="${esc(c.clanek_url)}" target="_blank" rel="noopener">web MZd</a>${(c.rozbory || []).map(a => ` · <a href="${esc(a.url)}">náš rozbor</a>`).join('')}</span>
+      </li>`).join('')}</ul></details>` : ''}
+    <p class="oz-caption">Další pravidelné zprávy o infekcích:
+      <a href="https://szu.gov.cz/zpravy-chripka-sars-cov-2-ari-ili/" target="_blank" rel="noopener">týdenní zprávy SZÚ o chřipce, covidu a ARI</a> ·
+      <a href="https://szu.gov.cz/publikace-szu/data/infekce-v-cr/" target="_blank" rel="noopener">měsíční tabulky Infekce v ČR (SZÚ)</a> ·
+      <a href="https://www.ecdc.europa.eu/en/publications-and-data/monitoring/weekly-threats-reports" target="_blank" rel="noopener">týdenní přehled hrozeb ECDC</a> ·
+      <a href="${esc(idx.zdroj?.url || '')}" target="_blank" rel="noopener">všechna čísla bulletinu na mzd.gov.cz</a>.</p>`;
+}
+
 // ───────────────────────── 9 · chybí ─────────────────────────
 
 export function chybiHtml(items) {
@@ -1094,7 +1140,6 @@ export function chybiHtml(items) {
     <dl class="oz-gap-dl">
       <div><dt>Kdo to má</dt><dd>${esc(c.kdo)}</dd></div>
       <div><dt>Stav</dt><dd>${esc(c.stav)}</dd></div>
-      <div class="oz-gap-next"><dt>Další krok</dt><dd>${esc(c.krok)}</dd></div>
     </dl></article>`).join('')}</div>`;
 }
 
@@ -1145,6 +1190,14 @@ async function init() {
   renderMastheadDate();
   renderFooter();
   injectScrollToTop();
+  // Okénko „Co se děje“ má vlastní data a nečeká na ochrana-zdravi.json.
+  fetch('data/zpravy-mzd.json')
+    .then(r => { if (!r.ok) throw new Error(`zpravy-mzd.json HTTP ${r.status}`); return r.json(); })
+    .then(idx => safe('ozCoSeDeje', () => { document.getElementById('ozCoSeDeje').innerHTML = coSeDejeHtml(idx); }))
+    .catch(err => {
+      const host = document.getElementById('ozCoSeDeje');
+      if (host) host.innerHTML = renderErrorState('Poslední zprávu MZd se nepodařilo načíst.', err);
+    });
   try {
     const [res, indRes] = await Promise.all([
       fetch('data/ochrana-zdravi.json').then(r => { if (!r.ok) throw new Error(`ochrana-zdravi.json HTTP ${r.status}`); return r.json(); }),

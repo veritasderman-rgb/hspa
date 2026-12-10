@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-10 — Přepisy Týdenního monitoringu zdravotních hrozeb MZd, okénko „Co se děje“, pryč „Další krok“
+
+- **PR**: `claude/zpravy-infekce`, třída C (nový workflow)
+- **Co**: Fetcher `ingest/fetchers/mzd_monitoring.js` a generátor `scripts/build-zpravy-mzd.js` převádějí bulletin MZd z PDF na statické stránky `zprava-mzd-<slug>.html` (přepis po stranách s odkazem na stránku originálu, poděkování MZd, citace). Na `ochrana-zdravi.html` přibylo nahoře okénko „Co se děje“ s posledním číslem a archivem. Workflow `zpravy-mzd.yml` každý pátek otevře PR s novým číslem. Ze sekce „Co stát má, ale nezveřejňuje“ zmizel řádek „Další krok“ (pole `krok` v `CHYBI` i v datech).
+- **Proč**: Přání vydavatele: místo veřejně slibovaných kroků (žádosti podle 106) ukázat, co stát zveřejňuje, a ocenit to. Přepis dělá z PDF text, který jde číst na mobilu, hledat a odkazovat.
+- **Důsledek**: Nevracet `krok` do sekce „Chybí“ bez souhlasu vydavatele. Přepis je strojový a vždy musí mít viditelný odkaz na originál a poděkování MZd. Krátkou zprávu „Česká republika“ z druhé strany automaticky nevytahovat (prolínání sloupců lepí text z vedlejšího sloupce). Článek `clanek-data-ktera-stat-nezverejnuje.html` (díl 7 série, draft) dál mluví o záměru podat žádosti podle 106; rozhodnutí o něm je na vydavateli.
+
 ## 2026-12-10 — Ochrana veřejného zdraví: data hygienické služby jako živá vrstva
 
 - **PR**: `claude/ochrana-verejneho-zdravi`, třída B

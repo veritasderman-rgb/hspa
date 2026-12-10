@@ -2216,6 +2216,23 @@ Generuje `ingest/build_ochrana_zdravi.js` z `ingest/cache/ochrana_zdravi_raw.jso
 | `voda` | ČSÚ: % zásobovaných z vodovodu, % napojených na kanalizaci a na ČOV |
 | `matice` | kraj × ukazatel: hodnota, pořadí, počet ukazatelů v horší třetině (bez složeného indexu) |
 | `souvislosti` | Spearman přes kraje, permutační p, BH q; jen páry s aspoň jedním novým ukazatelem |
-| `chybi` | data, která stát má, ale nezveřejňuje, s navrženým krokem |
+| `chybi` | data, která stát má, ale nezveřejňuje (`co`, `kdo`, `stav`) |
 
 Extrakty pro `data/indicators.json` jsou v `data/ochrana-zdravi-extrakty.json` (v `data/`, aby je commitoval i čtvrtletní `refresh.yml`) (`indicators[id] = {value, year, trend, source, fetched_at}`); čte je `extractFromOchranaZdravi()` v transformu pro karty s `data_source.primary.type = "mzcr_ochrana_zdravi"`.
+
+## 27. Týdenní monitoring zdravotních hrozeb MZd — `data/zpravy-mzd/*.json` + `data/zpravy-mzd.json` (generované)
+
+`ingest/fetchers/mzd_monitoring.js` čte kategorii „Monitoring hrozeb pro veřejné zdraví“ na mzd.gov.cz přes WordPress REST API (`posts?categories=863`, PDF přes `media?parent=<id>`), PDF převede `pdftotext -bbox-layout` a z výšky a polohy řádků složí nadpisy a odstavce. Číslo, které se nepodaří stáhnout, nepřepíše poslední dobrou verzi. `scripts/build-zpravy-mzd.js` z nich staví stránky `zprava-mzd-<slug>.html` a rejstřík. Spuštění: `npm run data:zpravy-mzd`, jen stránky `npm run build:zpravy-mzd`.
+
+`data/zpravy-mzd/<slug>.json` (jedno číslo, slug `monitoring-hrozeb-<rok>-<týden>[-<týden>]`):
+
+| Klíč | Obsah |
+|---|---|
+| `nazev`, `vydavatel`, `tyden_od`, `tyden_do`, `rok` | titul článku na mzd.gov.cz a čísla týdnů |
+| `obdobi` | období z titulní strany PDF („9. listopadu až 29. listopadu 2026“) |
+| `vydano` | datum článku na mzd.gov.cz |
+| `temata` | seznam témat z těla článku (autoritativní, ne z PDF) |
+| `stran`, `prepis[]` | počet stran a přepis `[{ strana, bloky: [{ t: 'h2'\|'h3'\|'p', x }] }]` |
+| `zdroj` | `clanek_url`, `pdf_url`, `wp_id`, `upraveno` (změna článku spustí nový převod), `pdf_sha256`, `stazeno` |
+
+`data/zpravy-mzd.json` (rejstřík pro okénko „Co se děje“): `zdroj` (kategorie na mzd.gov.cz) a `cisla[]` od nejnovějšího, každé s `slug`, `tydny`, `obdobi`, `vydano`, `stran`, `temata`, `hlavni` (odstavec pod „Hlavní téma“ z druhé strany, zkrácený na celé věty), `prepis` (soubor stránky), `pdf_url`, `clanek_url`, `rozbory[]` (naše publikované články, které na PDF nebo článek MZd odkazují). Krátkou zprávu za ČR se automaticky nevytahuje: sloupce v PDF se prolínají.

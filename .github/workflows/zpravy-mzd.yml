@@ -1,0 +1,82 @@
+name: Zprávy MZd — Týdenní monitoring zdravotních hrozeb
+
+# Každý týden zkontroluje kategorii „Monitoring hrozeb pro veřejné zdraví“ na
+# mzd.gov.cz (WordPress REST API), stáhne PDF nových čísel, převede je na text
+# (pdftotext z poppler-utils) a postaví stránky přepisů zprava-mzd-*.html
+# a rejstřík data/zpravy-mzd.json, ze kterého kreslí okénko „Co se děje“
+# na ochrana-zdravi.html. Když přibude nebo se změní číslo, otevře PR.
+#
+# Zátěž webu MZd: 1 dotaz na seznam článků, pak 2 dotazy (příloha + PDF) jen
+# na NOVÉ nebo upravené číslo. Bez jazykového modelu, deterministické.
+
+on:
+  schedule:
+    - cron: '41 6 * * 5'    # pátek 06:41 UTC; MZd vydává obvykle ve středu až čtvrtek
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: zpravy-mzd
+  cancel-in-progress: false
+
+jobs:
+  zpravy-mzd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 05_M1_Starter
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 05_M1_Starter/package-lock.json
+
+      - name: Kill switch AI provozu
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          git show origin/main:05_M1_Starter/data/ai-provoz.json > "$RUNNER_TEMP/ai-provoz.json"
+          AI_PROVOZ_STATE="$RUNNER_TEMP/ai-provoz.json" node scripts/ai-provoz.js check
+
+      - name: Install poppler (pdftotext)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+
+      - run: npm ci
+
+      - name: Stáhnout nová čísla a postavit přepisy
+        run: |
+          set -euo pipefail
+          node ingest/fetchers/mzd_monitoring.js
+          node scripts/build-zpravy-mzd.js
+          # sitemap.xml tu negenerujeme: denní publikační cron (publish-articles.yml)
+          # ho přestaví a nové stránky přepisů si přečte z data/zpravy-mzd.json.
+
+      - name: Testy přepisů
+        run: node --test tests/zpravy-mzd.test.js
+
+      - name: Otevřít PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/zpravy-mzd
+          base: main
+          commit-message: 'data(zpravy-mzd): nové číslo Týdenního monitoringu zdravotních hrozeb'
+          title: 'data(zpravy-mzd): nové číslo Týdenního monitoringu zdravotních hrozeb MZd'
+          add-paths: |
+            05_M1_Starter/data/zpravy-mzd.json
+            05_M1_Starter/data/zpravy-mzd/*.json
+            05_M1_Starter/zprava-mzd-*.html
+          delete-branch: true
+          body: |
+            Rutina `zpravy-mzd.yml`: nové nebo upravené číslo bulletinu „Týdenní monitoring zdravotních hrozeb“ Ministerstva zdravotnictví, převedené z PDF na stránku přepisu s odkazem na originál.
+
+            - [ ] Otevřít novou stránku `zprava-mzd-*.html` a projet přepis proti PDF (nadpisy, pořadí sloupců, tabulky)
+            - [ ] Zkontrolovat okénko „Co se děje“ na `ochrana-zdravi.html` (hlavní téma, témata, odkazy)
+            - [ ] Zvážit, jestli číslo stojí za článek

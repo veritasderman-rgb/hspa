@@ -72,9 +72,10 @@ test('sitemap: každá indexovatelná stránka je v STATIC_PAGES nebo ve výjimk
   const excluded = new Set(Object.keys(SITEMAP_EXCLUDED));
   // clanek-/indikator- mají vlastní dynamické sady v buildSitemap (články,
   // indikátorové stránky); okresní pohotovost-*.html přesměrovává vercel.json
-  // na pohotovost.app, takže do sitemapy nepatří vůbec.
+  // na pohotovost.app, takže do sitemapy nepatří vůbec; přepisy zprava-mzd-*.html
+  // mají vlastní dynamickou sadu z data/zpravy-mzd.json.
   const stranky = fs.readdirSync(ROOT)
-    .filter(f => f.endsWith('.html') && !/^(clanek|indikator|pohotovost)-/.test(f));
+    .filter(f => f.endsWith('.html') && !/^(clanek|indikator|pohotovost|zprava-mzd)-/.test(f));
 
   const chybi = [];
   for (const f of stranky) {
@@ -103,4 +104,9 @@ test('sitemap: každá indexovatelná stránka je v STATIC_PAGES nebo ve výjimk
         + '— buď vrať robots na noindex, nebo ji zapiš do STATIC_PAGES');
     }
   }
+});
+
+test('sitemap: přepisy zpráv MZd z rejstříku, lastmod = datum vydání', () => {
+  const xml = buildSitemap([], { zpravyMzd: [{ prepis: 'zprava-mzd-monitoring-hrozeb-2026-45.html', vydano: '2026-11-12' }] });
+  assert.match(xml, /zprava-mzd-monitoring-hrozeb-2026-45<\/loc>\s*<lastmod>2026-11-12<\/lastmod>/);
 });

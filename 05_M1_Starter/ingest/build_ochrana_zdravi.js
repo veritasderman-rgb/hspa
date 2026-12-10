@@ -499,11 +499,11 @@ export function buildMatice(datasets) {
 }
 
 const CHYBI = [
-  { co: 'Kvalita pitné vody po zásobovaných oblastech (IS PiVo)', kdo: 'MZd ČR (provozovatel), SZÚ (zpracovatel)', stav: 'Do IS PiVo jdou ze zákona všechny rozbory pitné vody (za rok 2024 přes 1,47 mil. hodnot), veřejně vychází jen roční souhrnná zpráva SZÚ v PDF. SZÚ žádost o data v roce 2025 odmítl s odkazem na práva pořizovatele databáze a odkázal na MZd.', krok: 'Žádost podle zák. 106/1999 Sb. na MZd o výpis z IS PiVo po zásobovaných oblastech (limitní překročení, výjimky, zákazy užívání).' },
-  { co: 'Výkon státního zdravotního dozoru po krajských hygienických stanicích', kdo: 'KHS → MZd (statistický výkaz H (MZ) 2-01)', stav: 'Každá KHS ročně vykazuje počty kontrol, rozhodnutí, pokut a zaměstnanců. Výkaz se sbírá, ale ve srovnatelné podobě se nezveřejňuje — každá KHS píše vlastní výroční zprávu jinak.', krok: 'Žádost na MZd o výkazy H (MZ) 2-01 za všechny KHS 2015–2025.' },
-  { co: 'Výsledky kontrol letních táborů', kdo: 'KHS (geoportál MZd, vrstva LetniTabory_View)', stav: 'Seznam táborů s výsledkem poslední kontroly je na mapě MZd jen v sezóně; mimo ni je vrstva prázdná a historie se nikde nearchivuje.', krok: 'Sběr se pustí v sezóně každý týden; data si archivujeme sami.' },
-  { co: 'Legionely v teplé vodě nemocnic, domovů a bazénů', kdo: 'KHS (dozor), provozovatelé (vlastní kontroly)', stav: 'Výsledky kontrol jsou jen v protokolech KHS; ISIN publikuje legionelózu sloučenou pod A48.', krok: 'Žádost o souhrn nálezů legionel z dozoru KHS podle typu zařízení.' },
-  { co: 'Kategorizace prací po krajích', kdo: 'ÚZIS (KAPR)', stav: 'Datový souhrn NZIP má jen celou ČR a odvětví; registr přitom zná kraj i zaměstnavatele.', krok: 'Žádost na ÚZIS o krajský rozpad KAPR.' },
+  { co: 'Kvalita pitné vody po zásobovaných oblastech (IS PiVo)', kdo: 'MZd ČR (provozovatel), SZÚ (zpracovatel)', stav: 'Do IS PiVo jdou ze zákona všechny rozbory pitné vody (za rok 2024 přes 1,47 mil. hodnot), veřejně vychází jen roční souhrnná zpráva SZÚ v PDF. SZÚ žádost o data v roce 2025 odmítl s odkazem na práva pořizovatele databáze a odkázal na MZd.' },
+  { co: 'Výkon státního zdravotního dozoru po krajských hygienických stanicích', kdo: 'KHS → MZd (statistický výkaz H (MZ) 2-01)', stav: 'Každá KHS ročně vykazuje počty kontrol, rozhodnutí, pokut a zaměstnanců. Výkaz se sbírá, ale ve srovnatelné podobě se nezveřejňuje — každá KHS píše vlastní výroční zprávu jinak.' },
+  { co: 'Výsledky kontrol letních táborů', kdo: 'KHS (geoportál MZd, vrstva LetniTabory_View)', stav: 'Seznam táborů s výsledkem poslední kontroly je na mapě MZd jen v sezóně; mimo ni je vrstva prázdná a historie se nikde nearchivuje.' },
+  { co: 'Legionely v teplé vodě nemocnic, domovů a bazénů', kdo: 'KHS (dozor), provozovatelé (vlastní kontroly)', stav: 'Výsledky kontrol jsou jen v protokolech KHS; ISIN publikuje legionelózu sloučenou pod A48.' },
+  { co: 'Kategorizace prací po krajích', kdo: 'ÚZIS (KAPR)', stav: 'Datový souhrn NZIP má jen celou ČR a odvětví; registr přitom zná kraj i zaměstnavatele.' },
 ];
 
 // Blok výpočtu → cesta v data/ochrana-zdravi.json (pro převzetí při výpadku zdroje).

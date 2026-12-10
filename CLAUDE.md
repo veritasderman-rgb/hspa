@@ -120,6 +120,8 @@ git push -u origin claude/<branch>
 ├── pracovni-ukoly.html         ← Dashboard úkolů z jednání orgánů MZ (hledání, termíny, časová osa)
 ├── vestniky-mz.html            ← Archiv obsahu Věstníků MZ 1998→ (fulltext, rok × kategorie, PDF odkazy)
 ├── ochrana-zdravi.html         ← Ochrana veřejného zdraví: respirační sezóna proti 25 letům (ARI/ILI), infekce z ISIN, koupací vody, hluk, riziková práce, vodovody a ČOV, matice krajů, krajské souvislosti s BH korekcí, „co stát nezveřejňuje“; src/ochrana-zdravi.js + .css, data/ochrana-zdravi.json (npm run data:ochrana-zdravi, docs/ochrana-zdravi-zdroje.md)
+npm run data:zpravy-mzd   # Týdenní monitoring zdravotních hrozeb MZd: WordPress REST mzd.gov.cz → PDF → pdftotext → data/zpravy-mzd/*.json + zprava-mzd-*.html + data/zpravy-mzd.json (jen stránky: npm run build:zpravy-mzd)
+├── zprava-mzd-*.html           ← Přepisy Týdenního monitoringu zdravotních hrozeb MZd (generuje scripts/build-zpravy-mzd.js z data/zpravy-mzd/*.json; fetcher ingest/fetchers/mzd_monitoring.js, workflow zpravy-mzd.yml každý pátek); okénko „Co se děje“ nahoře na ochrana-zdravi.html čte rejstřík data/zpravy-mzd.json
 ├── indicator.html              ← Stránka jednoho indikátoru (?id=...)
 ├── 404.html
 ├── sw-pohotovosti.js           ← Service worker offline cache jen pro /pohotovost* (network-first, bílá listina cest)
