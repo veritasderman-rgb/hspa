@@ -398,6 +398,10 @@ async function init() {
     } else {
       renderRozcestnik(host, id);
     }
+    // statické video „Sedm záložek“ patří hned pod úvod spisu
+    const video = document.getElementById('video');
+    const hero = host.querySelector('.dg-hero');
+    if (video && hero) hero.after(video);
   } catch (err) {
     host.innerHTML = renderErrorState('Diagnózu se nepodařilo načíst.', err);
     console.error(err);
