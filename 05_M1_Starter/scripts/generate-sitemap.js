@@ -113,6 +113,7 @@ export const STATIC_PAGES = [
   { loc: '/legislativa.html', priority: '0.6', changefreq: 'weekly' },
   { loc: '/barometr.html', priority: '0.7', changefreq: 'weekly' },
   { loc: '/hlasy.html', priority: '0.7', changefreq: 'daily' },
+  { loc: '/kauzy.html', priority: '0.8', changefreq: 'monthly' },
   { loc: '/hlasy-snemovna.html', priority: '0.5', changefreq: 'daily' },
   { loc: '/hlasy-tema.html', priority: '0.5', changefreq: 'daily' },
   { loc: '/hlasy-tyden.html', priority: '0.4', changefreq: 'weekly' },

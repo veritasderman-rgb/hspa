@@ -830,7 +830,7 @@ const maTag = (text, id) => tagyTextu(text, slovnik, { bez: ['rutina', 'forma'],
  * Spis tagu: co k němu máme mimo titulky. Indikátory (ručně vybrané v poli „indikatory“ slovníku,
  * jinak podle vzorů v názvu), materiály v legislativě, body pořadu Sněmovny a naše vydané články.
  */
-export function spisTagu(tag, { indikatory = [], clanky = [], legislativa = [], projevy = [], now = new Date() } = {}) {
+export function spisTagu(tag, { indikatory = [], clanky = [], legislativa = [], projevy = [], kauzy = [], now = new Date() } = {}) {
   const byId = new Map(indikatory.map(i => [i.id, i]));
   const inds = Array.isArray(tag.indikatory)
     ? tag.indikatory.map(id => byId.get(id)).filter(Boolean)
@@ -841,6 +841,9 @@ export function spisTagu(tag, { indikatory = [], clanky = [], legislativa = [], 
     body: skupinyProjevu(projevy.filter(p => tagyProjevu(p).includes(tag.id))).slice(0, SPIS_N),
     clanky: clanky.filter(a => a.slug && isArticleVisible(a, now) && maTag(a.title ?? '', tag.id))
       .sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(a.slug).localeCompare(String(b.slug))).slice(0, SPIS_N),
+    // Kauzovník: vazbu tag → kauza drží data/kauzy.json v poli hlasy_tagy (ručně, ne podle názvu).
+    kauzy: kauzy.filter(k => (k.hlasy_tagy ?? []).includes(tag.id))
+      .sort((a, b) => (b.rok_od ?? 0) - (a.rok_od ?? 0) || String(a.id).localeCompare(String(b.id))).slice(0, SPIS_N),
   };
 }
 
@@ -855,9 +858,11 @@ export function renderSpis(spis) {
       '<li><a href="' + escapeHtml(bodUrl(g.klic)) + '">' + escapeHtml(g.bod ? kratkyBod(g.bod, 110) : 'Bod pořadu se nepodařilo určit') + '</a><span class="nv-meta">' + g.schuze + '. schůze · ' + g.projevy.length + ' vystoupení členů výboru · naposledy ' + escapeHtml(fmtDate(g.posledni)) + '</span></li>').join('') + '</ul></div>' : '',
     spis.clanky.length ? '<div class="nv-spis-cast"><span class="nv-k">' + ikona('noviny') + 'Naše články</span><ul class="nv-spis-seznam">' + spis.clanky.map(a =>
       '<li><a href="' + escapeHtml(a.slug) + '" target="_blank" rel="noopener">' + escapeHtml(a.title) + '</a><span class="nv-meta">' + escapeHtml(fmtDate(a.date)) + '</span></li>').join('') + '</ul></div>' : '',
+    (spis.kauzy ?? []).length ? '<div class="nv-spis-cast"><span class="nv-k">' + ikona('vahy') + 'V kauzovníku</span><ul class="nv-spis-seznam">' + spis.kauzy.map(k =>
+      '<li><a href="kauzy.html#' + encodeURIComponent(k.id) + '" target="_blank" rel="noopener">' + escapeHtml(k.nazev) + '</a><span class="nv-meta">' + escapeHtml([k.obdobi?.od, k.obdobi?.do].filter(Boolean).join('–')) + '</span></li>').join('') + '</ul></div>' : '',
   ].filter(Boolean);
   if (!casti.length) return '';
-  return '<section class="nv-spis" aria-labelledby="nvSpisH"><h3 class="nv-mezititulek" id="nvSpisH">Spis: co k tomu máme mimo titulky</h3><div class="nv-spis-mriz">' + casti.join('') + '</div><p class="nv-meta">Vybráno strojově podle názvu, ne podle obsahu. Zařazení neznamená, že indikátor nebo článek dává někomu za pravdu.</p></section>';
+  return '<section class="nv-spis" aria-labelledby="nvSpisH"><h3 class="nv-mezititulek" id="nvSpisH">Spis: co k tomu máme mimo titulky</h3><div class="nv-spis-mriz">' + casti.join('') + '</div><p class="nv-meta">Vybráno strojově podle názvu, ne podle obsahu' + ((spis.kauzy ?? []).length ? '; kauzy z kauzovníku přiřazuje redakce' : '') + '. Zařazení neznamená, že indikátor nebo článek dává někomu za pravdu.</p></section>';
 }
 
 const MATICE_BEZ = new Set(['ruzne', 'legislativa', 'vlada-a-parlament']);
@@ -947,8 +952,8 @@ function zapojOdber(form) {
 export const feedUrl = (klic, id) => '/api/hlasy-feed?' + klic + '=' + encodeURIComponent(id);
 
 async function initTema(el) {
-  const [hlasy, pRes, tRes, deb, pro, ind, art, leg] = await Promise.all([nacti('data/hlasy.json'), nacti('data/hlasy-portrety.json'), nacti('data/hlasy-tagy.json'),
-    nacti('data/hlasy-debaty.json'), nacti('data/hlasy-projevy.json'), nacti('data/indicators.json'), nacti('data/articles.json'), nacti('data/legislativa.json')]);
+  const [hlasy, pRes, tRes, deb, pro, ind, art, leg, kz] = await Promise.all([nacti('data/hlasy.json'), nacti('data/hlasy-portrety.json'), nacti('data/hlasy-tagy.json'),
+    nacti('data/hlasy-debaty.json'), nacti('data/hlasy-projevy.json'), nacti('data/indicators.json'), nacti('data/articles.json'), nacti('data/legislativa.json'), nacti('data/kauzy.json')]);
   if (!hlasy || !tRes || !deb) { el.innerHTML = '<p class="nv-meta">Data se nepodařilo načíst.</p>'; return; }
   nastavPortrety(pRes?.portrety);
   nastavBudovy(pRes?.budovy);
@@ -1015,7 +1020,7 @@ async function initTema(el) {
     </div>
     ${spolu.length ? `<p class="nv-tema-spolu"><span class="nv-k">${tag ? 'Objevuje se spolu s' : 'O čem mluví'}</span>${renderTagy(spolu.map(r => r.id), 10)}</p>` : ''}
     ${lideTop.length ? `<p class="nv-tema-spolu"><span class="nv-k">Kdo je u toho jmenován</span><span class="nv-tagy">${lideTop.map(([id, k]) => `<a class="nv-tag" href="${escapeHtml(osobaUrl(id))}">${escapeHtml(osobyById.get(id).jmeno)} ${k}</a>`).join('')}</span></p>` : ''}
-    ${tag ? renderSpis(spisTagu(tag, { indikatory: ind?.indicators ?? [], clanky: art?.articles ?? [], legislativa: leg?.items ?? [], projevy: (pro?.projevy ?? []).filter(p => p.datum <= today), now: ctx.now })) : ''}
+    ${tag ? renderSpis(spisTagu(tag, { indikatory: ind?.indicators ?? [], clanky: art?.articles ?? [], legislativa: leg?.items ?? [], projevy: (pro?.projevy ?? []).filter(p => p.datum <= today), kauzy: kz?.kauzy ?? [], now: ctx.now })) : ''}
     <p class="nv-tema-odber"><a class="hl-tab" target="_blank" rel="noopener" href="${escapeHtml(feedUrl(tag ? 'tag' : 'osoba', tag ? tag.id : osoba.id))}">${ikona('noviny')}Odebírat přes RSS</a> <span class="nv-meta">Nové titulky a vystoupení k tomuto ${tag ? 'tagu' : 'jménu'} ve čtečce, bez e-mailu a bez registrace.</span></p>
     ${tag && tag.druh !== 'rutina' ? renderOdberForm(tag) : ''}
     ${osa.length ? renderOsa(casovaOsa(osa)) : '<p class="nv-meta">K tomuto tagu v archivu zatím nic není.</p>'}
