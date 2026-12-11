@@ -58,6 +58,17 @@ function renderList() {
   const container = document.getElementById('themeList');
   if (!container) return;
 
+  // Hlavička: počet a názvy linií se berou z dat, ne z pevného textu v HTML.
+  const n = allThemes.length;
+  const cnt = document.getElementById('themesCount');
+  if (cnt && n) {
+    cnt.textContent = String(n);
+    const unit = document.getElementById('themesCountUnit');
+    if (unit) unit.textContent = n === 1 ? 'linie' : (n >= 2 && n <= 4 ? 'linie' : 'linií');
+    const names = document.getElementById('themesNames');
+    if (names) names.textContent = allThemes.map(t => t.title).join(' · ');
+  }
+
   container.innerHTML = allThemes.map((theme, i) => {
     const indicatorCount = theme.indicator_ids.length;
     const stratCount = theme.strategy_ids.length;
