@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-11 — Kauzovník: kauzy a krize zdravotnictví od roku 1989 (nová stránka kauzy.html)
+
+- **PR**: `claude/kauzovnik`, třída C (nová stránka webu, data o osobách)
+- **Co**: Nová stránka `kauzy.html` s 109 kauzami a krizemi (zakázky a korupce, pojišťovny, covid, krize veřejného zdraví, lidská práva, léky, kyberútoky, systémové krize; 90. léta až 2026). Data `data/kauzy.json` (veřejný export rešerše, bez interních polí), čisté funkce `src/kauzy-engine.js`, stránka `src/kauzy.js` + `src/kauzy.css`, statický prerender `scripts/build-kauzy.js`. Prolinkováno z homepage (pás „Kauzovník“), navigace (Barometr → Kauzovník), `hlasy.html` (Sledované kauzy), spisu tagu na `hlasy-tema.html` (pole `hlasy_tagy`, přiřazuje redakce), `nastroje.html`, `barometr.html`, `SITE_TOOLS` a sitemapy.
+- **Proč**: Vydavatel chtěl na portálu přehled největších kauz českého zdravotnictví od roku 1989 včetně krizí, s procesním stavem a systémovou lekcí.
+- **Důsledek**: **Pravidlo jmen je tvrdé**: `jmeno_verejne` jen u stavů `pravomocně_odsouzen`, `dohoda_o_vině_schválena` a `netrestní_role` (strany sporu, firmy); hlídá `tests/kauzy.test.js`. Jména neodsouzených se do repozitáře nedávají vůbec (interní rešerše je mimo repo). Titulky zdrojů se jménem neodsouzené osoby jsou nahrazeny „Článek – médium, datum“. Kauza s jediným zdrojem do exportu nejde. Po úpravě `data/kauzy.json` vždy `node scripts/build-kauzy.js` (test hlídá zastaralý prerender). Stav řízení se mění: kauzy ve stavu vyšetřování / před soudem je potřeba průběžně přeověřovat (Motol, A Pharm, Příbram, ÚVN, Bulovka).
+
 ## 2026-12-10 — Ověření dat stránky Ochrana veřejného zdraví proti zdrojům: tři opravy
 
 - **PR**: `claude/overeni-ochrana-zdravi`

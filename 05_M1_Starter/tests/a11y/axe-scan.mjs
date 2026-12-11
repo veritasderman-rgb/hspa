@@ -35,6 +35,7 @@ const PAGES = [
   'tematicke-linie.html',
   'kraje.html',
   'ochrana-zdravi.html',
+  'kauzy.html',
   'zprava-mzd-monitoring-hrozeb-2026-46-48.html',
   'pojistenci.html',
   'prevence.html',
