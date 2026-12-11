@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-11
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-11
+    creation_phase: rutina+article-write
+    form: article
+    primary_sources_count: 12
+    visual_elements_count: 6
+    audit_k: "2026-12-11 nezavisly audit K (PROMPT_ROUTINE.md par. 14): A-F proti primarnim zdrojum (PDF bulletinu, PAHO sitrep 16 PDF + TZ 17. 11., ECDC/EFSA RA PDF, SZU tabulka, SVS, SpF, ECDC, WHO DON626, UNICEF, CDC, Expansion). Vysledek: opraveno 4 drobnosti (atribuce vyroku Fosum 22. 10. misto 'zprava CTK', zdroj SVS k trem SVU, nelogicke 'zbytek rocniku nechraneny' prepsano na 15,4 % bez 1. davky, 'SVS souhrn nezverejnila' -> 'nenasli jsme'). Neovereno: NZIP PDF proockovanosti (nedostupne, hodnoty jen z metodicke karty overene 12. 11. 2026). F ok."
+    notes: "Rozbor cisla Tydenniho monitoringu zdravotnich hrozeb MZd za 46. az 48. tyden 2026 (9.-29. 11. 2026, vydano 1. 12. 2026, PDF Tydenni-monitoring-46-48_2026.pdf, prepis zprava-mzd-monitoring-hrozeb-2026-46-48.html). PROMPT_ROUTINE.md par. 8.1a. Forma: clanek, ne esej (chybi obrat ve vyzkumu overeny v PubMed). Vybrana temata: spalnicky v Americe (zmena: ztrata statusu eliminace USA, Mexiko, Bolivie 17. 11. 2026) a virus Shamonda (nove spolecne hodnoceni ECDC/EFSA 30. 11. 2026, vazba na Cesko: SVS potvrdila 23. 10. 2026 prvni pripad u skotu na Taborsku, bulletin to neuvadi). OVERENO 11. 12. 2026: PAHO Situation Report 16 (EW1-45, k 14. 11.): 58 795 pripadu, 84 umrti, 17 zemi, 4,7nasobek 2025; GT 34 860/53, MX 14 087/23, US 5 412/6, PE 2 985/1, CA 1 128, BO 127/1; 527 novych v EW 43-44, z toho US 390; US 96 % neockovani nebo neznamy stav. PAHO tiskova zprava 17. 11. 2026: ztrata eliminace BO, MX, US po jednani RVC 10.-13. 11.; Kanada listopad 2025; kriterium 12 mesicu stejne linie; k 13. 11. 58 213 pripadu a 82 umrti, 4,5nasobek (jina uzaverka nez sitrep). CDC k 10. 12. 2026: 7 828 potvrzenych pripadu a 17 umrti v USA (rozdil proti PAHO nevysvetlen, uveden jen v poznamce). Expansion Politica 17. 11. 2026: Mexiko 20 601 pripadu 2025-2026, 14 aktivnich (12 Chiapas, 2 Quintana Roo), cil obnovit status 2028. ECDC mesicni monitoring 6. 11. 2026: EU/EHP 2 325 pripadu za 10/2025-9/2026, 30 statu. SZU tabulka leden-listopad 2026 (predbezne k 1. 12. 2026, stazeno 11. 12. 2026): B05 2017 142, 2018 182, 2019 590, 2020 4, 2021-2023 0, 2024 34, 2025 40, 2026 5. Indikator vakcinace_mmr_deti 84,6 % (rocnik 2023, aspon 1 davka do 2 let, NZIP aktualizovano 1. 9. 2026). Shamonda: ECDC/EFSA Joint animal and public health risk assessment (30. 11. 2026, PDF): dve linie SHAV-EU1 a EU2, dalsi sireni do 12 mesicu vysoce pravdepodobne s vysokou jistotou, dopad nizky pro obecnou populaci a stredni pro tezce imunosuprimovane (stredni jistota), nizky pro tehotne (nizka jistota); k 11. 11. hlaseno mj. z DE, FR, NL, BE, ES; skot ve 53 z 96 departementu Francie k 15. 10.; 80 % porodu ovci a koz leden-kveten. Sante publique France 23. 10. 2026 (fr). SVS 23. 10. 2026: Taborsko, potraceny plod, SVU Jihlava, povinne vysetrovani od 1. 10., laboratore SVU Praha, Jihlava, Olomouc; vycet zemi DE, AT, CH, FR, NL, BE, IT, LU. Echo24/CTK 23. 10. 2026: MZd povazuje riziko pro ceske obyvatele za velmi nizke (M. Fosum). Ebola ECDC k 9. 12.: 12 956 pripadu a 6 445 umrti; MERS WHO DON626 13. 11. 2026; polio Syrie UNICEF 30. 11. 2026. NEOVERENO, citovano jako udaj MZd: datum hlaseni francouzskeho pripadu WHO 20. 10. 2026 (ECDC/EFSA uvadi 22. 10.)."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spalničky se vrátily do USA, Mexika a Bolívie, virus Shamonda je na Táborsku. Co monitoring hrozeb za 46.–48. týden říká o Česku · HSPA Monitor</title>
+<meta name="description" content="Ministerstvo zdravotnictví vydalo 1. prosince souhrnné číslo Týdenního monitoringu zdravotních hrozeb za 46. až 48. týden. Region Ameriky hlásí k 14. listopadu 58 795 případů spalniček, 4,7krát víc než loni, a Spojené státy, Mexiko a Bolívie ztratily status zemí s eliminovanými spalničkami. Česko má podle SZÚ za leden až listopad 2026 pět hlášených případů proti 40 loni. ECDC a EFSA 30. listopadu poprvé společně posoudily virus Shamonda, který letos dorazil do evropských chovů a ve Francii zabil prvního známého nakaženého člověka; v Česku ho veterináři v říjnu potvrdili u skotu na Táborsku. Riziko pro běžnou populaci úřady hodnotí jako nízké, obě témata ale míří na domácí dohled.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Spalničky se vrátily do USA, Mexika a Bolívie, virus Shamonda je na Táborsku. Co monitoring hrozeb za 46.–48. týden říká o Česku">
+<meta property="og:description" content="58 795 případů spalniček v Americe a tři země bez statusu eliminace. Virus Shamonda v evropských chovech, první oběť ve Francii a první nález v Česku. Rozbor čísla monitoringu MZd za 46.–48. týden.">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:section" content="Infekční nemoci">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Spalničky se vrátily do USA, Mexika a Bolívie, virus Shamonda je na Táborsku. Co monitoring hrozeb za 46.–48. týden říká o Česku",
+  "description": "Ministerstvo zdravotnictví vydalo 1. prosince souhrnné číslo Týdenního monitoringu zdravotních hrozeb za 46. až 48. týden. Region Ameriky hlásí k 14. listopadu 58 795 případů spalniček, 4,7krát víc než loni, a Spojené státy, Mexiko a Bolívie ztratily status zemí s eliminovanými spalničkami. Česko má podle SZÚ za leden až listopad 2026 pět hlášených případů proti 40 loni. ECDC a EFSA 30. listopadu poprvé společně posoudily virus Shamonda, který letos dorazil do evropských chovů a ve Francii zabil prvního známého nakaženého člověka; v Česku ho veterináři v říjnu potvrdili u skotu na Táborsku. Riziko pro běžnou populaci úřady hodnotí jako nízké, obě témata ale míří na domácí dohled.",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "inLanguage": "cs",
+  "articleSection": "Infekční nemoci",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-monitoring-hrozeb-46-48-tyden-2026.html"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Infekční nemoci</span>
+        <span class="article-tag article-tag-muted">Monitoring hrozeb · Spalničky · Očkování · Virus Shamonda · One Health</span>
+      </div>
+      <h1 class="article-title">Spalničky se vrátily do USA, Mexika a&nbsp;Bolívie, virus Shamonda je na Táborsku. Co monitoring hrozeb za 46.–48. týden říká o&nbsp;Česku</h1>
+      <p class="article-deck">
+        Ministerstvo zdravotnictví vydalo 1. prosince souhrnné číslo Týdenního monitoringu zdravotních hrozeb za tři listopadové týdny. Region Ameriky hlásí <strong>58&nbsp;795 případů spalniček</strong>, 4,7krát víc než loni, a&nbsp;Spojené státy, Mexiko a&nbsp;Bolívie ztratily status zemí s&nbsp;eliminovanými spalničkami. Česko má podle Státního zdravotního ústavu za leden až listopad <strong>pět hlášených případů</strong>. Druhá novinka je evropská: ECDC a&nbsp;EFSA poprvé společně posoudily virus Shamonda, který letos dorazil do chovů skotu, ve Francii zabil prvního známého nakaženého člověka a&nbsp;v&nbsp;říjnu ho veterináři potvrdili i&nbsp;na Táborsku.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">12. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">9 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Číslo za 46. až 48. týden je první, které ministerstvo vydalo jako souhrn za tři týdny, tedy za období od 9. do 29. listopadu. Má pět témat: ebolu v&nbsp;Kongu, první případy MERS v&nbsp;Kataru od roku 2022, spalničky v&nbsp;Americe, virus Shamonda v&nbsp;Evropě a&nbsp;dětskou obrnu v&nbsp;Sýrii. <a href="zprava-mzd-monitoring-hrozeb-2026-46-48.html">Celý přepis bulletinu</a> máme na samostatné stránce. Tady nás zajímá, co se od minulých čísel změnilo a&nbsp;co to znamená pro Česko. Dvě témata v&nbsp;tom vyčnívají: spalničky, protože se změnil jejich status v&nbsp;celém regionu, a&nbsp;Shamonda, protože je už i&nbsp;v&nbsp;českých chovech, i&nbsp;když to bulletin neuvádí. Domácí část je i&nbsp;tentokrát jednovětá: „Ve sledovaném týdnu nebyly zaznamenány významné mimořádné události v&nbsp;oblasti veřejného zdraví.“
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avHrozby4648H">
+        <figcaption class="av-figure-h" id="avHrozby4648H">Dvě témata 46.–48. týdne v&nbsp;číslech (MZd, Týdenní monitoring zdravotních hrozeb, 9.–29. 11. 2026, vydáno 1. 12. 2026; PAHO; SZÚ; ECDC a&nbsp;EFSA)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="58795" data-decimals="0">58&nbsp;795</span>
+            <span class="av-counter-label">potvrzených případů spalniček v&nbsp;Americe do 14. 11. 2026</span>
+            <span class="av-counter-foot">84 úmrtí, 17 zemí, 4,7krát víc než loni (PAHO)</span>
+          </div>
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="3" data-decimals="0">3</span>
+            <span class="av-counter-label">země ztratily 17. 11. 2026 status eliminace spalniček</span>
+            <span class="av-counter-foot">USA, Mexiko, Bolívie; Kanada už v&nbsp;listopadu 2025</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="5" data-decimals="0">5</span>
+            <span class="av-counter-label">hlášených případů spalniček v&nbsp;Česku za leden až listopad 2026</span>
+            <span class="av-counter-foot">stejné období 2025: 40 · 2019: 590 (SZÚ, předběžně)</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter" data-value="1" data-decimals="0">1</span>
+            <span class="av-counter-label">známý případ nákazy člověka virem Shamonda</span>
+            <span class="av-counter-foot">Francie, pacient zemřel 9. 10. 2026; u&nbsp;skotu virus i&nbsp;v&nbsp;Česku</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZd, Týdenní monitoring zdravotních hrozeb, 46.–48. týden 2026; PAHO, Situation Report #16 (k&nbsp;14. 11. 2026); SZÚ, Výskyt vybraných hlášených infekcí v&nbsp;ČR, leden–listopad 2026 (předběžná data k&nbsp;1. 12. 2026); ECDC a&nbsp;EFSA, společné hodnocení rizika viru Shamonda (30. 11. 2026).</p>
+      </figure>
+
+      <h3>Spalničky: čtyři země Ameriky během roku přišly o&nbsp;eliminaci</h3>
+
+      <p>
+        Když bulletin <a href="zprava-mzd-monitoring-hrozeb-2026-43.html">ve 43. týdnu</a> psal o&nbsp;spalničkách v&nbsp;USA, šlo o&nbsp;4&nbsp;588 případů k&nbsp;22. říjnu. Nové číslo bere celý region. Podle situační zprávy Panamerické zdravotnické organizace (PAHO) bylo od ledna do 14. listopadu potvrzeno <strong>58&nbsp;795 případů a&nbsp;84 úmrtí v&nbsp;17 zemích a&nbsp;teritoriích</strong>, 4,7krát víc než za stejné období loni. Na Guatemalu, Mexiko, Spojené státy, Peru a&nbsp;Kanadu připadá 99,5&nbsp;% případů. Za 43. a&nbsp;44. týden přibylo 527 případů a&nbsp;390 z&nbsp;nich hlásily Spojené státy, kde se epidemie zatím nezpomaluje.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avSpalAmerikaH">
+        <figcaption class="av-figure-h" id="avSpalAmerikaH">Potvrzené případy spalniček v&nbsp;nejvíce zasažených zemích Ameriky, 1.–45. týden 2026 (PAHO, Situation Report #16, k&nbsp;14. 11. 2026)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="35000" data-unit="">
+          <li class="av-bar-row av-bar-row-bad" data-value="34860" data-label="Guatemala" data-note="53 úmrtí, počty klesají od vrcholu v&nbsp;dubnu"></li>
+          <li class="av-bar-row av-bar-row-bad" data-value="14087" data-label="Mexiko" data-note="23 úmrtí, ztráta eliminace"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="5412" data-label="Spojené státy" data-note="6 úmrtí, ztráta eliminace, 96&nbsp;% neočkovaní nebo s&nbsp;neznámým očkováním"></li>
+          <li class="av-bar-row" data-value="2985" data-label="Peru" data-note="1 úmrtí"></li>
+          <li class="av-bar-row av-bar-row-good" data-value="1128" data-label="Kanada" data-note="přenos z&nbsp;epidemie 2024–2026 přerušen v&nbsp;srpnu"></li>
+          <li class="av-bar-row" data-value="127" data-label="Bolívie" data-note="1 úmrtí, ztráta eliminace"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> PAHO, Situation Report #16: Measles in the Americas Region (20. 11. 2026), údaje 1.–45. epidemiologický týden; stejná čísla přebírá bulletin MZd.</p>
+      </figure>
+
+      <p>
+        Skutečnou novinkou je ale status. Regionální komise pro ověřování eliminace spalniček a&nbsp;zarděnek na zasedání 10. až 13. listopadu konstatovala, že v&nbsp;Bolívii, Mexiku a&nbsp;Spojených státech koluje stejná genetická linie viru nepřetržitě nejméně 12 měsíců. Tím je splněna definice obnoveného endemického přenosu a&nbsp;ředitel PAHO Jarbas Barbosa 17. listopadu oznámil, že všechny tři země status eliminace ztratily. Kanada o&nbsp;něj přišla už v&nbsp;listopadu 2025. „Eliminace není trofej, kterou jednou vyhrajeme a&nbsp;postavíme na poličku,“ řekl Barbosa. Spojené státy měly status od roku 2000.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avSpalTimelineH">
+        <figcaption class="av-figure-h" id="avSpalTimelineH">Ztráty statusu eliminace spalniček v&nbsp;regionu Ameriky (PAHO, tisková zpráva 17. 11. 2026; MZd, 46.–48. týden 2026)</figcaption>
+        <ol class="av-timeline">
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">říjen 2024</time>
+            <h4 class="av-timeline-title">Kanada: začíná epidemie</h4>
+            <p class="av-timeline-desc">Řetězec přenosu, který vedl ke ztrátě statusu; celkem 1&nbsp;128 případů v&nbsp;roce 2026.</p>
+            <span class="av-timeline-tag">začátek</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">listopad 2025</time>
+            <h4 class="av-timeline-title">Kanada ztrácí status eliminace</h4>
+            <p class="av-timeline-desc">První země regionu, která o&nbsp;status přišla.</p>
+            <span class="av-timeline-tag">ztráta</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">srpen 2026</time>
+            <h4 class="av-timeline-title">Kanada přerušila přenos</h4>
+            <p class="av-timeline-desc">Poslední případ spojený s&nbsp;epidemií; od té doby devět dovezených případů.</p>
+            <span class="av-timeline-tag">přerušeno</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-now">
+            <time class="av-timeline-date">17. 11. 2026</time>
+            <h4 class="av-timeline-title">USA, Mexiko a&nbsp;Bolívie ztrácejí status</h4>
+            <p class="av-timeline-desc">Stejná linie viru nepřetržitě nejméně 12 měsíců. Mexická vláda chce ukončit epidemii v&nbsp;roce 2027 a&nbsp;status získat zpět v&nbsp;roce 2028.</p>
+            <span class="av-timeline-tag">ztráta</span>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> PAHO, PAHO urges countries to step up efforts to stop measles outbreaks (17. 11. 2026); MZd, Týdenní monitoring zdravotních hrozeb, 46.–48. týden 2026; Expansión Política (Mexiko, 17. 11. 2026).</p>
+      </figure>
+
+      <p>
+        Z&nbsp;mexické strany je vidět, jak to vypadá zevnitř. Server Expansión Política 17. listopadu popsal tiskovou konferenci mexického ministerstva zdravotnictví (článek <em>Sarampión en México: el gobierno pone fecha para cerrar el brote y recuperar la certificación internacional</em>, česky „Spalničky v&nbsp;Mexiku: vláda stanovila termín, kdy epidemii uzavře a&nbsp;získá zpět mezinárodní certifikaci“). Za roky 2025 a&nbsp;2026 země eviduje 20&nbsp;601 nákaz s&nbsp;vrcholem v&nbsp;únoru 2026, kdy přibylo 1&nbsp;314 případů za týden. V&nbsp;polovině listopadu zbývalo 14 aktivních případů, dvanáct ve státě Chiapas a&nbsp;dva v&nbsp;Quintana Roo. Ani tak status nezůstal, protože se řeší nepřerušený přenos, ne aktuální počty.
+      </p>
+
+      <h3>Co to znamená pro Česko</h3>
+
+      <p>
+        Ministerstvo hodnotí riziko pro Česko takto: „Vzhledem k&nbsp;rozsáhlému výskytu spalniček v&nbsp;regionu Ameriky a&nbsp;intenzitě mezinárodního cestovního ruchu nelze vyloučit zavlečení jednotlivých případů onemocnění do České republiky. Vyšší riziko onemocnění se týká především neočkovaných osob, osob s&nbsp;neúplným očkováním a&nbsp;osob bez dostatečné imunity.“ Doporučení pro cestovatele (ověřit dvě dávky očkování, konzultovat s&nbsp;lékařem, při příznacích do 21 dnů po návratu telefonovat lékaři) jsou v&nbsp;<a href="zprava-mzd-monitoring-hrozeb-2026-46-48.html">přepisu bulletinu</a>, nebudeme je převyprávět.
+      </p>
+
+      <p>
+        Domácí čísla jsou letos klidná. Tabulka hlášených infekcí SZÚ s&nbsp;předběžnými daty k&nbsp;1. prosinci eviduje za leden až listopad 2026 <strong>pět případů spalniček</strong>, proti 40 za stejné období loni a&nbsp;34 předloni. Evropská unie a&nbsp;Evropský hospodářský prostor měly podle ECDC za dvanáct měsíců do konce září 2026 celkem 2&nbsp;325 případů. Pro představu, co znamená nákaza ve špatně chráněné populaci, stačí rok 2019: tehdy Česko hlásilo za stejných jedenáct měsíců 590 případů.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avSpalCzH">
+        <figcaption class="av-figure-h" id="avSpalCzH">Hlášené případy spalniček (B05) v&nbsp;Česku vždy za leden až listopad, 2017–2026 (SZÚ, předběžná data k&nbsp;1. 12. 2026)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Rok</th>
+                <th scope="col" class="av-num">Případy leden–listopad</th>
+                <th scope="col">Poznámka</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2017</th><td class="av-num">142</td><td></td></tr>
+              <tr><th scope="row">2018</th><td class="av-num">182</td><td></td></tr>
+              <tr><th scope="row">2019</th><td class="av-num">590</td><td>největší epidemie posledního desetiletí</td></tr>
+              <tr><th scope="row">2020</th><td class="av-num">4</td><td>pandemie covidu, omezené cestování</td></tr>
+              <tr><th scope="row">2021–2023</th><td class="av-num">0</td><td>v&nbsp;každém roce</td></tr>
+              <tr><th scope="row">2024</th><td class="av-num">34</td><td></td></tr>
+              <tr><th scope="row">2025</th><td class="av-num">40</td><td></td></tr>
+              <tr class="av-row-highlight"><th scope="row">2026</th><td class="av-num">5</td><td>předběžně, SZÚ data zpětně upravuje</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> SZÚ, Výskyt vybraných hlášených infekcí v&nbsp;České republice, leden–listopad 2026, porovnání se stejným obdobím let 2017–2025 (Epidat 2017, ISIN 2018–2026); staženo 11. 12. 2026. Celoroční řada je v&nbsp;indikátoru <a href="indicator.html?id=spalnicky">Incidence spalniček</a>.</p>
+      </figure>
+
+      <p>
+        Klidný rok ale neříká nic o&nbsp;tom, jak by dopadl import. To určuje proočkovanost. Podle přehledu Národního zdravotnického informačního portálu dostalo z&nbsp;dětí narozených v&nbsp;roce 2023 aspoň jednu dávku vakcíny proti spalničkám, zarděnkám a&nbsp;příušnicím do dvou let věku <strong>84,6&nbsp;%</strong>. U&nbsp;ročníku 2020 to bylo 81,3&nbsp;%. Zbylých 15,4&nbsp;% dětí ročníku tedy do dvou let nedostalo ani první dávku; druhá dávka se podle českého očkovacího kalendáře dává až v&nbsp;pěti až šesti letech. Americká čísla ukazují, kde se nákaza drží: 96&nbsp;% nemocných v&nbsp;USA bylo neočkovaných nebo s&nbsp;neznámým stavem očkování, v&nbsp;Guatemale nemělo doložené očkování 67,6&nbsp;% nemocných a&nbsp;nejvyšší smrtnost měly děti do jednoho roku. ECDC v&nbsp;listopadovém přehledu pro Evropu připomíná, že pozornost je nutná kvůli „nedostatečné proočkovanosti vakcínami proti spalničkám v&nbsp;několika zemích EU/EHP“.
+      </p>
+
+      <h3>Virus Shamonda: nákaza zvířat, kterou sleduje i&nbsp;hygiena</h3>
+
+      <p>
+        Shamonda se v&nbsp;bulletinu objevila už <a href="zprava-mzd-monitoring-hrozeb-2026-43.html">ve 43. týdnu</a> jako krátká zpráva o&nbsp;prvním nakaženém člověku. Nové je společné hodnocení rizika, které 30. listopadu zveřejnily Evropské středisko pro prevenci a&nbsp;kontrolu nemocí (ECDC) a&nbsp;Evropský úřad pro bezpečnost potravin (EFSA). Virus z&nbsp;rodu orthobunyavirů, příbuzný viru Schmallenberg, byl v&nbsp;Evropě poprvé zachycen v&nbsp;létě 2026. Úřady rozlišují dvě geneticky odlišné linie, SHAV-EU1 a&nbsp;SHAV-EU2, nejspíš ze dvou nezávislých zavlečení. Nejvíc postihuje skot, dále ovce a&nbsp;kozy, přenášejí ho tiplíci rodu <em>Culicoides</em>. U&nbsp;krav způsobuje krátkou horečku a&nbsp;pokles dojivosti, u&nbsp;čtyř koní vážné neurologické onemocnění. K&nbsp;11. listopadu byl hlášen mimo jiné z&nbsp;Německa, Francie, Nizozemska, Belgie a&nbsp;Španělska; ve Francii měl k&nbsp;15. říjnu potvrzená ohniska u&nbsp;skotu v&nbsp;53 z&nbsp;96 departementů.
+      </p>
+
+      <p>
+        Prvním a&nbsp;zatím jediným známým nakaženým člověkem je starší muž s&nbsp;těžce oslabenou imunitou z&nbsp;východní Francie, u&nbsp;kterého se v&nbsp;září rozvinul zánět mozku a&nbsp;který 9. října zemřel. Francouzský ústav veřejného zdraví Santé publique France 23. října napsal (<em>Virus Shamonda : un premier cas humain détecté en France, que sait-on ?</em>, česky „Virus Shamonda: první případ u&nbsp;člověka zjištěn ve Francii, co víme?“), že „aucun élément ne suggère une transmission interhumaine ni un risque sanitaire pour la population générale“, tedy že nic nenasvědčuje přenosu z&nbsp;člověka na člověka ani riziku pro běžnou populaci. Za nejpravděpodobnější cestu nákazy považuje bodnutí tiplíkem.
+      </p>
+
+      <aside class="av-aside">
+        <div class="av-counter-block av-counter-block-neutral">
+          <span class="av-counter" data-value="3" data-decimals="0">3</span>
+          <span class="av-counter-label">státní veterinární ústavy (Praha, Jihlava, Olomouc) vyšetřují od 1. 10. 2026 vzorky na virus Shamonda</span>
+          <span class="av-counter-foot">povinně u&nbsp;potracených plodů skotu, telat s&nbsp;vývojovými vadami a&nbsp;mrtvě narozených telat (SVS)</span>
+        </div>
+      </aside>
+
+      <p>
+        A&nbsp;Česko? Státní veterinární správa zavedla od 1. října povinné vyšetřování a&nbsp;<strong>23. října oznámila první potvrzený případ v&nbsp;chovu skotu na Táborsku</strong>. Virus prokázal Státní veterinární ústav Jihlava v&nbsp;potraceném plodu, dospělý skot ve stádě měl několik dní horečku a&nbsp;nižší dojivost. Nákaza není podle české ani evropské legislativy nebezpečnou nákazou, chov nemá povinná opatření a&nbsp;účinná vakcína neexistuje. Už 22. října, po zprávě o&nbsp;francouzském případu, uvedl zástupce hlavního hygienika Matyáš Fošum, že ministerstvo zdravotnictví „považuje riziko pro české obyvatele za velmi nízké“ (podle serveru Echo24). V&nbsp;listopadovém bulletinu, který kapitole o&nbsp;Shamondě věnuje dvě strany, se český nález neobjevuje.
+      </p>
+
+      <div class="av-aside-clear"></div>
+
+      <p>
+        Hodnocení ECDC a&nbsp;EFSA bulletin přebírá přesně a&nbsp;my také: dopad na veřejné zdraví je pro obecnou populaci <strong>nízký, se střední mírou jistoty</strong>, pro osoby se závažnou imunosupresí <strong>střední, se střední mírou jistoty</strong>, a&nbsp;pro těhotné ženy, plody a&nbsp;novorozence <strong>nízký, s&nbsp;nízkou mírou jistoty</strong>. Obě agentury výslovně píšou, že nízký dopad vychází z&nbsp;očekávaného malého počtu nakažených, ne z&nbsp;předpokladu mírného průběhu. Pravděpodobnost, že se virus do dvanácti měsíců rozšíří mezi zvířaty do dalších oblastí EU, hodnotí jako vysokou s&nbsp;vysokou mírou jistoty. Testy na protilátky u&nbsp;lidí zatím na trhu nejsou a&nbsp;údaje o&nbsp;tom, kolik lidí se s&nbsp;virem setkalo, neexistují.
+      </p>
+
+      <p>
+        Pro Česko z&nbsp;toho plynou dvě věci, které stojí za sledování. První je jaro: zhruba 80&nbsp;% porodů ovcí a&nbsp;koz připadá na leden až květen a&nbsp;teprve pak se ukáže, kolik nákaz z&nbsp;letošní sezóny skončilo potraty a&nbsp;vadami mláďat. Druhá je dohled u&nbsp;lidí. ECDC a&nbsp;EFSA doporučují spolupráci humánní a&nbsp;veterinární medicíny v&nbsp;přístupu One Health, bulletin ji opakuje. Z&nbsp;veřejných zdrojů ale nevíme, zda se v&nbsp;Česku nevysvětlené encefalitidy u&nbsp;lidí na Shamondu vyšetřují, ani kolik chovů veterináři od října prověřili.
+      </p>
+
+      <h3>Zbytek čísla v&nbsp;kostce</h3>
+
+      <p>
+        Ebola v&nbsp;Kongu podle konžského ústavu INSP vzrostla od <a href="zprava-mzd-monitoring-hrozeb-2026-45.html">45. týdne</a> z&nbsp;10&nbsp;990 na <strong>12&nbsp;366 potvrzených případů a&nbsp;6&nbsp;082 úmrtí</strong> k&nbsp;29. listopadu; ECDC k&nbsp;9. prosinci uvádí 12&nbsp;956 případů a&nbsp;6&nbsp;445 úmrtí. V&nbsp;Ituri případů ubývá, v&nbsp;Severním Kivu ne, mimo Kongo podle bulletinu v&nbsp;posledních týdnech nové potvrzené případy nepřibyly. Riziko zavlečení do Česka ministerstvo dál hodnotí jako velmi nízké. Katar podle WHO hlásil dva případy MERS u&nbsp;mužů pracujících s&nbsp;velbloudy, všech 99 kontaktů mělo negativní testy a&nbsp;WHO riziko hodnotí jako střední na regionální i&nbsp;globální úrovni. V&nbsp;Sýrii potvrdili tři případy obrny způsobené poliovirem odvozeným od vakcinačního kmene typu 1 u&nbsp;dětí z&nbsp;oblasti Al-Mayadin a&nbsp;30. listopadu začala kampaň pro více než 334 tisíc dětí do pěti let. K&nbsp;proočkovanosti proti obrně v&nbsp;Česku odkazujeme na <a href="clanek-monitoring-hrozeb-44-tyden-2026.html">rozbor 44. týdne</a>.
+      </p>
+
+      <aside class="article-callout article-callout-caveat" aria-label="Limity dat">
+        <p class="article-callout-h">Co z&nbsp;těch čísel neplyne</p>
+        <p>
+          Čísla o&nbsp;spalničkách v&nbsp;Americe se liší podle zdroje a&nbsp;uzávěrky: PAHO v&nbsp;tiskové zprávě uvádí k&nbsp;13. 11. 58&nbsp;213 případů a&nbsp;82 úmrtí, v&nbsp;situační zprávě k&nbsp;14. 11. 58&nbsp;795 a&nbsp;84. Americké CDC na své stránce k&nbsp;10. 12. eviduje 7&nbsp;828 potvrzených případů a&nbsp;17 úmrtí v&nbsp;USA, výrazně víc než 5&nbsp;412 v&nbsp;listopadové zprávě PAHO; rozdíl jsme neuměli vysvětlit. Česká tabulka SZÚ je předběžná a&nbsp;nerozlišuje dovezené a&nbsp;domácí nákazy. Proočkovanost 84,6&nbsp;% se týká první dávky do dvou let u&nbsp;ročníku 2023 a&nbsp;není to celková imunita populace. U&nbsp;viru Shamonda neznáme počet českých ohnisek po 23. říjnu; souhrn jsme na webu SVS k&nbsp;11. 12. 2026 nenašli.
+        </p>
+      </aside>
+
+      <h3>Co s&nbsp;tím</h3>
+
+      <p>
+        Bulletin za 46. až 48. týden je solidní přehled a&nbsp;ministerstvu patří dík, že ho vydává pravidelně a&nbsp;veřejně. Obě hlavní témata ale ukazují stejnou mezeru jako minulá čísla: ministerstvo dobře překládá dění ve světě, méně už propojuje s&nbsp;domácími daty. U&nbsp;spalniček by hodnocení rizika posílila jedna věta o&nbsp;tom, kolik případů letos hlásí SZÚ a&nbsp;jaká je proočkovanost malých dětí. Ztráta eliminace v&nbsp;zemích, kam Češi létají, je důvodem čísla sledovat průběžně: <a href="indicator.html?id=vakcinace_mmr_deti">proočkovanost</a> a&nbsp;<a href="indicator.html?id=spalnicky">incidenci spalniček</a> máme v&nbsp;indikátorech a&nbsp;další data o&nbsp;ochraně veřejného zdraví na stránce <a href="ochrana-zdravi.html">Ochrana zdraví</a>. U&nbsp;Shamondy by se do bulletinu hodila zmínka o&nbsp;tom, že virus je už v&nbsp;českých chovech, a&nbsp;krátká informace, jak hygiena a&nbsp;veterináři sdílejí nálezy. Přístup One Health, ke kterému se bulletin hlásí, začíná právě tím, že se nález na Táborsku objeví i&nbsp;ve zprávě ministerstva zdravotnictví.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v&nbsp;tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=spalnicky"><strong>Incidence spalniček</strong></a> — 0,37 na 100&nbsp;000 obyvatel (2025, 40 případů) · ÚZIS, otevřená data ISIN · řada 2018–2025; za leden až listopad 2026 hlásí SZÚ předběžně pět případů.</li>
+        <li><a href="indicator.html?id=vakcinace_mmr_deti"><strong>Vakcinace MMR u&nbsp;dětí (do 2 let)</strong></a> — 84,6&nbsp;% (ročník 2023, aspoň jedna dávka do dvou let) · ÚZIS, NZIP, aktualizováno 1. 9. 2026 · trend: ročník 2020 81,3&nbsp;%.</li>
+      </ul>
+    </aside>
+
+    <section class="article-sources" aria-labelledby="sources-h">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h" id="sources-h">Kde si data sami ověříte</h4>
+
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroj</h5>
+        <ul class="article-sources-list">
+          <li><strong>MZd, Operační centrum pro mimořádné události ve veřejném zdraví — Týdenní monitoring zdravotních hrozeb, 46.–48. týden 2026</strong> (9.–29. 11. 2026, vydáno 1. 12. 2026) — kapitoly Ebola v&nbsp;KDR, MERS v&nbsp;Kataru, Spalničky v&nbsp;regionu Ameriky, Virus Shamonda v&nbsp;Evropě, Dětská obrna v&nbsp;Sýrii; hodnocení rizika pro ČR. <a href="https://mzd.gov.cz/tydenni-monitoring-zdravotnich-hrozeb-46-48-tyden-2026/" target="_blank" rel="noopener">mzd.gov.cz ↗</a> · <a href="https://mzd.gov.cz/wp-content/uploads/2026/12/Tydenni-monitoring-46-48_2026.pdf" target="_blank" rel="noopener">PDF ↗</a> · <a href="zprava-mzd-monitoring-hrozeb-2026-46-48.html">přepis na HSPA Monitoru</a></li>
+        </ul>
+      </div>
+
+      <div class="sources-group">
+        <h5 class="sources-group-h">Spalničky</h5>
+        <ul class="article-sources-list">
+          <li><strong>PAHO — Situation Report #16: Measles in the Americas Region</strong> (20. 11. 2026) — 58&nbsp;795 případů a&nbsp;84 úmrtí k&nbsp;14. 11., počty po zemích, podíl neočkovaných. <a href="https://www.paho.org/en/documents/situation-report-16-measles-americas-region-20-november-2026" target="_blank" rel="noopener">paho.org ↗</a></li>
+          <li><strong>PAHO — PAHO urges countries to step up efforts to stop measles outbreaks and move towards elimination</strong> (17. 11. 2026) — ztráta statusu eliminace v&nbsp;Bolívii, Mexiku a&nbsp;USA, kritérium 12 měsíců. <a href="https://paho.org/en/news/17-11-2026-paho-urges-countries-step-efforts-stop-measles-outbreaks-and-move-towards" target="_blank" rel="noopener">paho.org ↗</a></li>
+          <li><strong>Expansión Política (Mexiko) — Sarampión en México: el gobierno pone fecha para cerrar el brote y recuperar la certificación internacional</strong> (17. 11. 2026, španělsky; „Spalničky v&nbsp;Mexiku: vláda stanovila termín uzavření epidemie a&nbsp;obnovení certifikace“) — 20&nbsp;601 nákaz 2025–2026, 14 aktivních případů, cíl obnovit status v&nbsp;roce 2028. <a href="https://politica.expansion.mx/mexico/2026/11/17/mexico-libre-de-sarampion-2028" target="_blank" rel="noopener">politica.expansion.mx ↗</a></li>
+          <li><strong>CDC — Measles Cases and Outbreaks</strong> — americká data, k&nbsp;10. 12. 2026 7&nbsp;828 potvrzených případů a&nbsp;17 úmrtí. <a href="https://www.cdc.gov/measles/data-research/index.html" target="_blank" rel="noopener">cdc.gov ↗</a></li>
+          <li><strong>ECDC — Measles, multi-country, monthly monitoring</strong> (aktualizace 6. 11. 2026) — 2&nbsp;325 případů v&nbsp;EU/EHP za říjen 2025 až září 2026. <a href="https://www.ecdc.europa.eu/en/public-health-events/2011-eip-00003/2026-11-06" target="_blank" rel="noopener">ecdc.europa.eu ↗</a></li>
+          <li><strong>SZÚ — Výskyt vybraných hlášených infekcí v&nbsp;České republice, leden–listopad 2026</strong> (předběžná data k&nbsp;1. 12. 2026) — B05 spalničky 2017–2026. Staženo 11. 12. 2026. <a href="https://szu.gov.cz/wp-content/uploads/2026/12/Tabulka_leden-listopad_2026.pdf" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+          <li><strong>ÚZIS, NZIP — Proočkovanost dětí, přehled</strong> (aktualizováno 1. 9. 2026) — MMR do dvou let podle ročníků narození. <a href="https://www.nzip.cz/data/ceo/analyticke-studie/ceo-vakcinace-prehled/ceo-vakcinace-prehled.pdf" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="sources-group">
+        <h5 class="sources-group-h">Virus Shamonda</h5>
+        <ul class="article-sources-list">
+          <li><strong>EFSA a&nbsp;ECDC — Joint animal and public health risk assessment of Shamonda virus in the European Union</strong> (30. 11. 2026) — linie SHAV-EU1 a&nbsp;EU2, hodnocení dopadu a&nbsp;pravděpodobnosti šíření, francouzský případ. <a href="https://www.ecdc.europa.eu/en/publications-data/joint-animal-and-public-health-risk-assessment-shamonda-virus-european-union" target="_blank" rel="noopener">ecdc.europa.eu ↗</a></li>
+          <li><strong>EFSA — Shamonda: EFSA and ECDC assess animal and public-health risks</strong> (30. 11. 2026). <a href="https://www.efsa.europa.eu/en/news/shamonda-efsa-and-ecdc-assess-animal-and-public-health-risks" target="_blank" rel="noopener">efsa.europa.eu ↗</a></li>
+          <li><strong>Santé publique France — Virus Shamonda : un premier cas humain détecté en France, que sait-on ?</strong> (23. 10. 2026, francouzsky; „Virus Shamonda: první případ u&nbsp;člověka zjištěn ve Francii, co víme?“) — okolnosti případu a&nbsp;hodnocení rizika pro populaci. <a href="https://www.santepubliquefrance.fr/les-actualites/virus-shamonda-un-premier-cas-humain-detecte-en-france-que-sait" target="_blank" rel="noopener">santepubliquefrance.fr ↗</a></li>
+          <li><strong>Státní veterinární správa — První případ nového viru Shamonda v&nbsp;ČR potvrzen v&nbsp;chovu skotu na Táborsku</strong> (23. 10. 2026) — nález v&nbsp;potraceném plodu, SVÚ Jihlava, povinné vyšetřování od 1. 10. 2026. <a href="https://svs.gov.cz/prvni-pripad-noveho-viru-shamonda-v-cr-potvrzen-v-chovu-skotu-na-taborsku/" target="_blank" rel="noopener">svs.gov.cz ↗</a></li>
+          <li><strong>Echo24 / ČTK — V&nbsp;Česku se poprvé objevil virus Shamonda. Veterináři ho potvrdili na Táborsku</strong> (23. 10. 2026) — na stránce je i&nbsp;výňatek ze zprávy Echo24 z&nbsp;22. 10. 2026 (<em>Ve Francii poprvé zjistili virus Shamonda u&nbsp;člověka. Nakažený zemřel</em>) s&nbsp;vyjádřením zástupce hlavního hygienika M. Fošuma k&nbsp;riziku pro obyvatele. <a href="https://www.echo24.cz/a/HB4k6/zpravy-domov-v-cesku-se-poprve-objevil-virus-shamonda-taborsko" target="_blank" rel="noopener">echo24.cz ↗</a></li>
+          <li><strong>Státní veterinární správa — Shamonda virus (SHAV)</strong> (informační stránka) — vyšetření na virus SHAV v&nbsp;SVÚ Praha, Jihlava a&nbsp;Olomouc od 1. 10. 2026. <a href="https://svs.gov.cz/zdravi-zvirat/shamonda-virus/" target="_blank" rel="noopener">svs.gov.cz ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="sources-group">
+        <h5 class="sources-group-h">Další témata čísla</h5>
+        <ul class="article-sources-list">
+          <li><strong>ECDC — Ebola disease: Multi-country outbreak 2026</strong> (aktualizace 10. 12. 2026) — 12&nbsp;956 případů a&nbsp;6&nbsp;445 úmrtí v&nbsp;KDR k&nbsp;9. 12. <a href="https://www.ecdc.europa.eu/en/Ebola-virus-disease-outbreak-democratic-republic-congo-and-uganda" target="_blank" rel="noopener">ecdc.europa.eu ↗</a></li>
+          <li><strong>WHO — Disease Outbreak News: Middle East respiratory syndrome (MERS) – Qatar</strong> (13. 11. 2026). <a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON626" target="_blank" rel="noopener">who.int ↗</a></li>
+          <li><strong>UNICEF Sýrie — Syria sustains urgent response to protect children from polio</strong> (30. 11. 2026). <a href="https://www.unicef.org/syria/press-releases/syria-sustains-urgent-response-protect-children-polio" target="_blank" rel="noopener">unicef.org ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="sources-group">
+        <h5 class="sources-group-h">Související čtení</h5>
+        <ul class="article-sources-list">
+          <li><a href="clanek-monitoring-hrozeb-44-tyden-2026.html">Co 44. týden monitoringu hrozeb říká o&nbsp;Česku</a> · <a href="clanek-spalnicky-usa-2026.html">Rekord za 35 let. Spalničky v&nbsp;USA překonaly loňský rok už v&nbsp;červenci</a> · <a href="clanek-monitoring-zdravotnich-hrozeb-mz.html">Stát začal týdně počítat hrozby</a> · <a href="ochrana-zdravi.html">Ochrana veřejného zdraví v&nbsp;datech</a></li>
+        </ul>
+      </div>
+
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k&nbsp;údajům:</strong> Čísla z&nbsp;bulletinu jsme ověřili v&nbsp;původních zdrojích (PAHO, ECDC, EFSA, WHO, UNICEF, SVS, Santé publique France) 11. 12. 2026. Datum, kdy Francie informovala WHO o&nbsp;případu nákazy virem Shamonda (20. 10. 2026), přebíráme z&nbsp;bulletinu MZd; hodnocení ECDC a&nbsp;EFSA uvádí hlášení z&nbsp;22. 10. 2026. Česká čísla o&nbsp;hlášených infekcích jsou předběžná.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+
+</main>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
