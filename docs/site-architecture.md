@@ -282,8 +282,8 @@ Nástroje (A4, 3. 11. 2026): přepínač roku/ukazatele/segmentu `figureSwitch` 
 Sedm stránek nad sdíleným rendererem `src/strategie-plneni.js` (bootstrap
 `src/plneni-page.js`, konfigurace data-atributy na `<body>`, CSS `.z35-*`):
 `plneni-onko-2030.html` (NOP 2030), `plneni-kv-2035.html` (KV plán 2025–2035),
-`plneni-amr.html` (AP NAP 2019–2022 — vypršel bez nástupce, což je hlavní
-zjištění stránky), `plneni-dusevni-zdravi.html` (Strategie 2013 + NAPDZ),
+`plneni-amr.html` (AP NAP 2019–2022 — vypršel 2022, nová strategie 2026–2032 schválena 19. 11. 2026, rozkládá se zatím jen
+plán 2019–2022), `plneni-dusevni-zdravi.html` (Strategie 2013 + NAPDZ),
 `plneni-zdravi-2030.html` (retrospektiva s oficiálním hodnocením ze Zprávy
 2023–2024 — bloky `hodnoceni` citují zprávu se stranou), `plneni-socialni-sluzby.html`
 (Národní strategie rozvoje sociálních služeb 2026–2030, usnesení vlády č. 1006 —

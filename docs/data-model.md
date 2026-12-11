@@ -1407,7 +1407,7 @@ součást `validate:all`); testy `tests/plneni.test.js` (+ `tests/zdravi2035.tes
 | `zdravi2035-plneni.json` | Zdraví 2035 (3 SG × 12 SC × 113 dílčích × 68 ind.) | `zdravi-2035.html` |
 | `plneni-onko-2030.json` | Národní onkologický plán 2030 (16 SC, 51 dílčích, 78+15 ind.) | `plneni-onko-2030.html` |
 | `plneni-kv-2035.json` | Národní KV plán 2025–2035 (16 SC, 101 dílčích, 126 bodů) | `plneni-kv-2035.html` |
-| `plneni-amr.json` | AP NAP 2019–2022 (6 cílů, 30 aktivit; bez nástupce) | `plneni-amr.html` |
+| `plneni-amr.json` | AP NAP 2019–2022 (6 cílů, 30 aktivit; nástupce: strategie 2026–2032 schválená 19. 11. 2026) | `plneni-amr.html` |
 | `plneni-dusevni-zdravi.json` | Strategie reformy psychiatrie 2013 + NAPDZ 2020–2030 | `plneni-dusevni-zdravi.html` |
 | `plneni-zdravi-2030.json` | Zdraví 2030 retrospektivně + oficiální Zpráva 2023–2024 | `plneni-zdravi-2030.html` |
 | `plneni-socialni-sluzby.json` | Národní strategie rozvoje sociálních služeb 2026–2030 (5 SG × 18 SC, 56 opatření, 3 ind. dokumentu) | `plneni-socialni-sluzby.html` |
