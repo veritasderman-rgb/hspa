@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-12
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-12
+    creation_phase: rutina+article-write
+    form: article
+    primary_sources_count: 8
+    visual_elements_count: 4
+    notes: "Vytvoreno z discovery 2026-12-12: TZ MZ 11. 12. 2026 Ministerstvo zmapuje fungovani site urgentnich prijmu (stazena 12. 12. 2026, text overen doslova: start 14. 12. 2026, 96 nemocnic, KZP, poverena E. Smrzova, zjistovaci nikoli sankcni charakter, uhradova vyhlaska 2028, odborna podpora SUMMK CLS JEP, reforma intenzivni pece s CSARIM; citace A. Vojtecha, E. Smrzove, M. Balady, V. Cerneho doslova). NKU kontrolni zaver k25007 (PDF stazeno 12. 12. 2026): odst. 2.8 memorandum 12/2019 a cil 24/7, odst. 2.9 19 UP I. typu + 78 UP II. typu, odst. 2.16 metodicky pokyn Vestnik 9/2020, zakon 371/2021 ucinnost 1. 1. 2022, vyhlasky od 1. 1. 2023, odst. 2.17 heliport, odst. 2.18 + pozn. 9 novela 290/2025 Sb. par. 44g a opravneni do 31. 12. 2029, odst. 4.3-4.6 sit nedobudovana, MZd nemelo data, 2023 nemocnice v siti bez funkcniho UP, Pisek/Strakonice/Rumburk bez UP dle podminek, shrnuti: dokonceni site nejdrive 2029. Par. 44g zakona 372/2011 Sb. overen v aktualnim zneni na zakonyprolidi.cz 12. 12. 2026 (odst. 1-3 doslova). Vestnik MZ 15/2026 (11. 11. 2026) Metodicky pokyn k organizaci systemu akutni intenzivni pece - z data/vestniky.json, URL vraci 200. Registr: data/pohotovosti-akutni.json (NRPZS, generovano 1. 10. 2026) - 38 mist s kategorii urgentni_prijem, z toho 12 'registr' (zmínka v rozsahu pece) a 26 'odvozeno' (obor urgentni medicina + akutni luzkova pece), spocitano redakci. KPI trend: mortalita_inhosp_ami 4,57 % 2024, mortalita_inhosp_cmp 9,9 % 2024 (live verified, UZIS NRH) - benchmark OECD vedome nepouzit (jina metodika, viz karty). NEOVERENO a vynechano: cislo vestniku v TZ neuvedeno (doplneno z rejstriku), presny seznam 96 nemocnic a duvod rozdilu 96 vs 97 (TZ ani NKU nevysvetluji), data UZIS o urgentnich prijmech 2023 (uzis.cz 12. 12. 2026 nedostupny, cisla neuvadime), terminy dokonceni auditu (TZ neuvadi). Audit K (nezavisla instance) 12. 12. 2026: 0 blokatoru, 7 oprav + 9 drobnosti zapracovano (vymezeni vs vznik site, 97 = zadatele vyzvy REACT-EU c. 98, zkracena citace Smrzove doplnena, spekulace o 96/97 odstranena, casovy ramec uhradove vyhlasky, cl. II bod 2 zak. 290/2025 - fikce opravneni, Strakonice v registru vs NKU 4.6). Ceka na schvaleni redakce."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ministerstvo jde zjistit, jak fungují urgentní příjmy. Audit 96 nemocnic začíná sedm let po vymezení sítě, o které podle NKÚ ministerstvo nemělo data · HSPA Monitor</title>
+<meta name="description" content="Ministerstvo zdravotnictví od 14. prosince 2026 spolu s Kanceláří zdravotního pojištění a pojišťovnami bude objíždět 96 nemocnic a zjišťovat, jak fungují jejich urgentní příjmy: triáž, personál, vybavení, návaznost na záchranku a další péči. Síť urgentních příjmů ministerstvo s pojišťovnami vymezilo už v prosinci 2019, Nejvyšší kontrolní úřad ale letos v květnu napsal, že ministerstvo nemělo aktuální informace o tom, které z nich fungují, a dokončení sítě čeká nejdříve v roce 2029. Výsledky auditu mají posloužit úhradové vyhlášce na rok 2028. Co audit sleduje, co o síti víme a co ne.">
+<meta name="robots" content="index, follow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Ministerstvo jde zjistit, jak fungují urgentní příjmy. Audit 96 nemocnic začíná sedm let po vymezení sítě, o které podle NKÚ ministerstvo nemělo data">
+<meta property="og:description" content="Od 14. prosince budou odborníci objíždět 96 nemocnic. Proč ministerstvo potřebuje vidět urgentní příjmy na vlastní oči a co z toho má vzejít pro úhrady v roce 2028.">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:section" content="Nemocniční péče">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Ministerstvo jde zjistit, jak fungují urgentní příjmy. Audit 96 nemocnic začíná sedm let po vymezení sítě, o které podle NKÚ ministerstvo nemělo data",
+  "description": "Ministerstvo zdravotnictví od 14. prosince 2026 spolu s Kanceláří zdravotního pojištění a pojišťovnami bude objíždět 96 nemocnic a zjišťovat, jak fungují jejich urgentní příjmy: triáž, personál, vybavení, návaznost na záchranku a další péči. Síť urgentních příjmů ministerstvo s pojišťovnami vymezilo už v prosinci 2019, Nejvyšší kontrolní úřad ale letos v květnu napsal, že ministerstvo nemělo aktuální informace o tom, které z nich fungují, a dokončení sítě čeká nejdříve v roce 2029. Výsledky auditu mají posloužit úhradové vyhlášce na rok 2028. Co audit sleduje, co o síti víme a co ne.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "inLanguage": "cs",
+  "articleSection": "Nemocniční péče",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-audit-urgentnich-prijmu-2026.html"
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+<main id="content">
+  <article class="article-page">
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Nemocniční péče</span>
+        <span class="article-tag article-tag-muted">urgentní příjmy · akutní péče · NKÚ · úhrady · zdravotnická záchranná služba</span>
+      </div>
+      <h1 class="article-title">Ministerstvo jde zjistit, jak fungují urgentní příjmy. Audit 96 nemocnic začíná sedm let po vymezení sítě, o které podle NKÚ ministerstvo nemělo data</h1>
+      <p class="article-deck">
+        Ministerstvo zdravotnictví od 14. prosince 2026 spolu s Kanceláří zdravotního pojištění a pojišťovnami bude objíždět 96 nemocnic a zjišťovat, jak fungují jejich urgentní příjmy: triáž, personál, vybavení, návaznost na záchranku a další péči. Síť urgentních příjmů ministerstvo s pojišťovnami vymezilo už v prosinci 2019, Nejvyšší kontrolní úřad ale letos v květnu napsal, že ministerstvo nemělo aktuální informace o tom, které z nich fungují, a dokončení sítě čeká nejdříve v roce 2029. Výsledky auditu mají posloužit úhradové vyhlášce na rok 2028. Co audit sleduje, co o síti víme a co ne.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">13. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">8 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p class="article-lead">
+        Urgentní příjem je místo, kam míří záchranka s infarktem, mrtvicí nebo vážným úrazem a kam přijde i člověk, kterému se náhle přitíží. Česko o síti takových pracovišť mluví od roku 2017. Teď ministerstvo posílá do nemocnic lidi s jednotným auditním listem, aby zjistili, jak ta síť doopravdy funguje. Že to zatím přesně neví, mu letos vytkl Nejvyšší kontrolní úřad.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avUpHeroH">
+        <figcaption class="av-figure-h" id="avUpHeroH">Síť urgentních příjmů ve čtyřech číslech</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="96">96</span>
+            <span class="av-counter-label">nemocnic postupně navštíví odborníci; audit vede MZ s KZP a pojišťovnami, začíná 14. 12. 2026 v Praze</span>
+            <span class="av-counter-foot">tisková zpráva MZ, 11. 12. 2026</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="97">97</span>
+            <span class="av-counter-label">urgentních příjmů v síti podle výzvy REACT-EU: 19 typu I a 78 typu II</span>
+            <span class="av-counter-foot">NKÚ, kontrolní závěr 25/07, odst. 2.9</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter">2029</span>
+            <span class="av-counter-label">nejdřívější plánované dokončení sítě urgentních příjmů</span>
+            <span class="av-counter-foot">NKÚ, kontrolní závěr 25/07, shrnutí</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter" data-value="38">38</span>
+            <span class="av-counter-label">míst s urgentním příjmem, která lze poznat z Národního registru poskytovatelů (12 z popisu péče, 26 odvozeně)</span>
+            <span class="av-counter-foot">NRPZS, staženo 1. 10. 2026, spočítala redakce</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Ministerstvo zdravotnictví, tisková zpráva z 11. 12. 2026; NKÚ, kontrolní závěr z kontrolní akce č. 25/07 (zveřejněn 25. 5. 2026); Národní registr poskytovatelů zdravotních služeb v datové sadě pohotovostí HSPA Monitoru (staženo 1. 10. 2026). Staženo 12. 12. 2026.</p>
+      </figure>
+
+      <h3>Co ministerstvo oznámilo</h3>
+      <p>
+        Podle tiskové zprávy z 11. prosince ministerstvo ve spolupráci s Kanceláří zdravotního pojištění a zdravotními pojišťovnami zahájí 14. prosince 2026 celonárodní audit urgentních příjmů. Odborníci postupně navštíví 96 nemocnic a zmapují organizaci péče, personální zajištění, vybavení i spolupráci se záchrannou službou. Audit začne v Praze a postupně se rozšíří do dalších krajů. Kdy má skončit, zpráva neuvádí.
+      </p>
+      <p>
+        Vedením auditu je pověřena Eva Smržová, poradkyně ministra pro urgentní medicínu. Nemocnice dostanou předem jednotný auditní list, aby se informace daly mezi pracovišti srovnat, a při návštěvách dostanou zdravotníci prostor popsat i problémy z každodenního provozu. Audit má podle ministerstva <em>„zjišťovací, nikoli sankční charakter“</em>. Smržová k tomu řekla: <em>„Pro správné nastavení systému potřebujeme znát nejen data z výkaznictví, ale také každodenní provozní realitu urgentních příjmů. Chceme vidět, jak funguje triáž pacientů, jak je zajištěna dostupnost personálu a potřebných vyšetření i návaznost na další péči – tím vším je ovlivněna kvalita péče o akutního pacienta a její výsledky.“</em>
+      </p>
+      <p>
+        Výsledky mají posloužit k úpravě financování urgentních příjmů, mimo jiné při přípravě úhradové vyhlášky pro rok 2028. Prezident Svazu zdravotních pojišťoven Martin Balada uvedl: <em>„Potřebujeme, aby úhrady lépe odpovídaly skutečně poskytované péči a provozním potřebám jednotlivých pracovišť.“</em> Odbornou podporu dává Společnost urgentní medicíny a medicíny katastrof ČLS JEP. Ministr Adam Vojtěch audit spojuje s reformou intenzivní péče, kterou ministerstvo připravuje s Českou společností anesteziologie, resuscitace a intenzivní medicíny.
+      </p>
+
+      <h3>Síť, která vznikla na papíře v roce 2019</h3>
+      <p>
+        Standardizovanou síť urgentních příjmů vymezilo ministerstvo spolu se zdravotními pojišťovnami v prosinci 2019 v Memorandu o spolupráci. Cílem podle kontrolního závěru NKÚ bylo <em>„systematicky zajistit péči o akutní pacienty ve všech regionech ČR a v režimu trvalé dostupnosti 24/7“</em>. Pro evropskou výzvu REACT-EU č. 98 bylo oprávněnými žadateli ze sítě 19 nemocnic s urgentním příjmem I. typu a 78 s urgentním příjmem II. typu, celkem 97. Síť se přitom měnila; NKÚ upozornil na netransparentní přeřazování nemocnic v jejím rámci. Proč audit míří do 96 nemocnic, ministerstvo nevysvětluje.
+      </p>
+      <p>
+        Podle prováděcích vyhlášek, jak je shrnuje NKÚ, má urgentní příjem typu I pokrýt území s přibližně milionem obyvatel a musí mít heliport. Zákon o zdravotních službách od letošního ledna v § 44g říká, že urgentní příjem typu I může zřídit jen nemocnice se statusem centra vysoce specializované traumatologické péče typu I, kardiovaskulární nebo cerebrovaskulární péče. Typ II může zřídit kterýkoli poskytovatel akutní lůžkové péče. Ten, kdo urgentní příjem zřídí, musí mít nepřetržitě v provozu rentgen, ultrazvuk a laboratoře klinické biochemie a hematologie.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avUpTimeH">
+        <figcaption class="av-figure-h" id="avUpTimeH">Jak se síť urgentních příjmů skládala</figcaption>
+        <ol class="av-timeline">
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">12/2019</time>
+            <h4 class="av-timeline-title">Memorandum ministerstva a pojišťoven</h4>
+            <p class="av-timeline-desc">Vymezena standardizovaná síť urgentních příjmů, cíl péče 24/7 ve všech regionech.</p>
+            <span class="av-timeline-tag">MZ · pojišťovny</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">2020</time>
+            <h4 class="av-timeline-title">Metodický pokyn k urgentním příjmům</h4>
+            <p class="av-timeline-desc">Definice, typy, struktura a vybavení; Věstník MZ č. 9/2020.</p>
+            <span class="av-timeline-tag">Věstník</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">1. 1. 2022</time>
+            <h4 class="av-timeline-title">Urgentní příjem v zákoně</h4>
+            <p class="av-timeline-desc">Zákon č. 371/2021 Sb.; podle NKÚ bylo vymezení nepřesné a působilo výkladové nejasnosti.</p>
+            <span class="av-timeline-tag">zákon</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">1. 1. 2026</time>
+            <h4 class="av-timeline-title">Nová definice a povinné oprávnění</h4>
+            <p class="av-timeline-desc">Novela č. 290/2025 Sb., § 44g zákona o zdravotních službách.</p>
+            <span class="av-timeline-tag">zákon</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">25. 5. 2026</time>
+            <h4 class="av-timeline-title">NKÚ: síť není dobudována</h4>
+            <p class="av-timeline-desc">Ministerstvo podle kontroly nemělo aktuální informace o fungování jednotlivých urgentních příjmů.</p>
+            <span class="av-timeline-tag">NKÚ</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">11. 11. 2026</time>
+            <h4 class="av-timeline-title">Pokyn k akutní intenzivní péči</h4>
+            <p class="av-timeline-desc">Metodický pokyn k organizaci systému akutní intenzivní péče, Věstník MZ č. 15/2026.</p>
+            <span class="av-timeline-tag">Věstník</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-future">
+            <time class="av-timeline-date">14. 12. 2026</time>
+            <h4 class="av-timeline-title">Začíná audit 96 nemocnic</h4>
+            <p class="av-timeline-desc">Nejdřív Praha, potom další kraje; konec není oznámen.</p>
+            <span class="av-timeline-tag">MZ · KZP</span>
+          </li>
+          <li class="av-timeline-item av-timeline-item-future">
+            <time class="av-timeline-date">31. 12. 2029</time>
+            <h4 class="av-timeline-title">Lhůta pro oprávnění</h4>
+            <p class="av-timeline-desc">Do tohoto dne musí nemocnice s urgentním příjmem požádat o oprávnění k jeho provozu.</p>
+            <span class="av-timeline-tag">zákon</span>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> NKÚ, kontrolní závěr z kontrolní akce č. 25/07, odst. 2.8, 2.9, 2.16, 2.18 a pozn. 9; zákon č. 372/2011 Sb., § 44g; Věstník MZ č. 15/2026; tisková zpráva MZ z 11. 12. 2026. Staženo 12. 12. 2026.</p>
+      </figure>
+
+      <h3>Co zjistil Nejvyšší kontrolní úřad</h3>
+      <p>
+        Kontrola NKÚ se týkala hlavně peněz z REACT-EU, které šly na přístroje pro nemocniční obory navazující na urgentní příjmy. Podrobně se jí věnuje <a href="clanek-react-eu-nku-kontrola-2026.html">náš dřívější článek</a>. Pro audit je podstatné, co úřad napsal o síti samotné. Podle kontrolního závěru zveřejněného 25. května 2026 síť urgentních příjmů v době kontroly nebyla dobudována a její dokončení je naplánováno nejdříve na rok 2029.
+      </p>
+      <p>
+        Hlavně ale úřad uvedl, že ministerstvo <em>„nemá k dispozici data o rozvoji, změnách a funkčnosti jednotlivých urgentních příjmů ani aktuální informace o stavu budované sítě urgentních příjmů a plnění podmínek pro jejich provoz“</em>. Podle NKÚ tím postupovalo v rozporu s kompetenčním zákonem. Ministerstvo samo v roce 2025 uvedlo, že síť fungovala heterogenně, a opíralo se přitom o dílčí data o výkonech za první tři čtvrtletí roku 2023. Z dat, která za rok 2023 zveřejnil Ústav zdravotnických informací a statistiky, je podle NKÚ zřejmé, že v síti byly nemocnice bez funkčního urgentního příjmu. Úřad ověřil, že tři kontrolované nemocnice – v Písku, ve Strakonicích a v Rumburku – neměly v době kontroly zřízen urgentní příjem podle stanovených podmínek.
+      </p>
+      <p>
+        Audit, který teď začíná, je tedy odpovědí na otázku, kterou ministerstvu položil kontrolní úřad: které z urgentních příjmů v síti fungují, jak a s jakým personálem. Tisková zpráva ministerstva se na kontrolu NKÚ neodvolává. Smržová v ní ale výslovně říká, že k nastavení systému nestačí jen <em>„data z výkaznictví“</em>.
+      </p>
+
+      <h3>Proč to nejde vyčíst z registru</h3>
+      <p>
+        Nabízí se otázka, proč ministerstvo nevezme seznam urgentních příjmů z Národního registru poskytovatelů zdravotních služeb. HSPA Monitor registr stahuje kvůli <a href="pohotovosti.html">vyhledávači pohotovostí</a>, a tak jsme to zkusili. V datech stažených 1. října 2026 jsme urgentní příjem výslovně v popisu rozsahu péče našli u 12 pracovišť. Dalších 26 jsme odvodili z kombinace oboru urgentní medicína a akutní lůžkové péče. Dohromady je to 38 míst, tedy méně než polovina z 97 urgentních příjmů, se kterými počítala výzva REACT-EU.
+      </p>
+      <p>
+        To neznamená, že zbytek urgentních příjmů neexistuje. Znamená to, že registr dosud nevedl údaj, podle kterého by se urgentní příjem dal spolehlivě poznat. To se má změnit: novela č. 290/2025 Sb. od ledna zavedla povinnost získat k provozu urgentního příjmu oprávnění. Nemocnice, které ho provozovaly už předtím, ale mají na žádost čas do 31. prosince 2029, a pokud řízení do té doby neskončí, považují se za oprávněné. Úplný úřední přehled urgentních příjmů podle oprávnění tak nejspíš nevznikne dřív než za tři roky.
+      </p>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Co tenhle text neříká.</strong>
+        Neuvádí, které urgentní příjmy fungují dobře nebo špatně. To má teprve ukázat audit a my k tomu data nemáme. Počet 38 míst z registru není počet urgentních příjmů v Česku, ale jen počet těch, které lze z registru poznat; jedno místo také nemusí odpovídat jedné nemocnici. Ani výslovná zmínka v registru nedokládá, že urgentní příjem splňuje podmínky: Nemocnice Strakonice ji v registru má, NKÚ přesto zjistil, že urgentní příjem podle stanovených podmínek zřízen neměla. Nepoužíváme ani mezinárodní srovnání. Urgentní příjem typu I a II je české vymezení a zahraniční kategorie se stejnou definicí jsme nenašli. Souhrnná data ÚZIS o urgentních příjmech za rok 2023, na která odkazuje NKÚ, jsme 12. 12. 2026 nemohli otevřít, a čísla z nich proto neuvádíme.
+      </div>
+
+      <h3>Co je na auditu v sázce: úhrady a výsledky péče</h3>
+      <p>
+        Druhý cíl auditu jsou peníze. Úhradová vyhláška určuje, kolik pojišťovny nemocnicím za péči platí, a ministerstvo s pojišťovnami chtějí, aby úhrada urgentních příjmů na rok 2028 vycházela z toho, jak pracoviště skutečně fungují. Vyhláška pro rok 2028 vzniká během roku 2027, kdy se nejdřív jedná v dohodovacím řízení. Kdy audit skončí a zda výsledky stihnou toto jednání, ministerstvo neuvedlo.
+      </p>
+      <p>
+        Jedním z měřítek kvality akutní péče je, kolik lidí přežije. HSPA Monitor sleduje dva takové ukazatele z Národního registru hospitalizovaných. Nemocniční úmrtnost po akutním infarktu myokardu klesla z 5,68 % v roce 2021 na 4,57 % v roce 2024, od roku 2023 se ale nemění. Nemocniční úmrtnost po ischemické cévní mozkové příhodě klesla ve stejném období z 11,98 % na 9,9 %. Obě čísla zahrnují jen pacienty, kteří zemřeli v nemocnici, a nepočítají ty, kdo zemřeli před příjezdem nebo po propuštění. Urgentní příjem je navíc jen jeden článek řetězu: záleží i na záchrance, na katetrizačním sále, na iktovém centru a na intenzivní péči. Proto je dobře, že audit vedle personálu a vybavení sleduje i spolupráci se záchrankou a návaznost na další péči. Kolik k poklesu úmrtnosti přispěly samotné urgentní příjmy, z těchto čísel nevyčteme.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avUpMortH">
+        <figcaption class="av-figure-h" id="avUpMortH">Nemocniční úmrtnost po infarktu a mrtvici, 2021–2024</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr><th scope="col">Ukazatel</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Akutní infarkt myokardu (I21–I22)</td><td>5,68 %</td><td>5,19 %</td><td>4,56 %</td><td>4,57 %</td></tr>
+              <tr><td>Ischemická cévní mozková příhoda (I63)</td><td>11,98 %</td><td>11,22 %</td><td>10,71 %</td><td>9,9 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS ČR, Národní registr hospitalizovaných, podle indikátorů HSPA Monitoru Nemocniční úmrtnost po akutním infarktu myokardu a Nemocniční úmrtnost po cévní mozkové příhodě. Podíl úmrtí během hospitalizace z hospitalizací pro danou diagnózu. Staženo 12. 12. 2026.</p>
+      </figure>
+
+      <h3>Co s tím</h3>
+      <ul>
+        <li><strong>Pro pacienta se zatím nic nemění.</strong> Audit nezavírá ani neotevírá žádné pracoviště a má podle ministerstva zjišťovací, nikoli sankční charakter. Při náhlém zhoršení zdraví platí dál volání na 155. Kam s menšími potížemi mimo ordinační hodiny, ukáže <a href="pohotovosti.html">vyhledávač pohotovostí</a>; co pro pohotovosti změnil zákon č. 290/2025 Sb., popisuje <a href="clanek-reforma-pohotovosti-290-2025.html">samostatný článek</a>.</li>
+        <li><strong>Výsledky by měly být veřejné.</strong> Tisková zpráva zatím neříká, zda ministerstvo souhrn auditu zveřejní. Pokud ano, bude to první úplný obraz sítě od jejího vymezení v roce 2019 a HSPA Monitor z něj může udělat indikátor dostupnosti akutní péče.</li>
+        <li><strong>Sledujeme dál:</strong> konec auditu a jeho výstupy, návrh úhradové vyhlášky na rok 2028 a počet udělených oprávnění k provozu urgentního příjmu do konce roku 2029.</li>
+      </ul>
+    </div>
+
+    <aside class="article-databox">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=mortalita_inhosp_ami"><strong>Nemocniční úmrtnost po akutním infarktu myokardu</strong></a> — 4,57 % (2024), 5,68 % (2021); ÚZIS, Národní registr hospitalizovaných</li>
+        <li><a href="indicator.html?id=mortalita_inhosp_cmp"><strong>Nemocniční úmrtnost po cévní mozkové příhodě</strong></a> — 9,9 % (2024), 11,98 % (2021); ÚZIS, Národní registr hospitalizovaných</li>
+      </ul>
+      <p>Indikátor dostupnosti nebo kvality urgentních příjmů HSPA Monitor zatím nemá. Veřejná data, ze kterých by šel sestavit, chybí; počet míst z registru je výpočet redakce.</p>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Ministerstvo zdravotnictví</h5>
+        <ul class="article-sources-list">
+          <li><strong>Tisková zpráva MZ — Ministerstvo zmapuje fungování sítě urgentních příjmů. Chce zlepšit péči o akutní pacienty</strong> (11. 12. 2026) — začátek 14. 12. 2026, 96 nemocnic, zaměření auditu, úhradová vyhláška 2028, citace E. Smržové a M. Balady. Čteno 12. 12. 2026. <a href="https://mzd.gov.cz/tiskove-centrum-mz/ministerstvo-zmapuje-fungovani-site-urgentnich-prijmu-chce-zlepsit-peci-o-akutni-pacienty/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>Věstník MZ č. 15/2026</strong> (11. 11. 2026) — Metodický pokyn Ministerstva zdravotnictví k organizaci systému akutní intenzivní péče v ČR. <a href="https://mzd.gov.cz/vestnik/vestnik-15-2026/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>Věstník MZ č. 9/2020</strong> — Metodický pokyn pro zřízení a vedení urgentních příjmů poskytovateli akutní lůžkové péče v ČR. <a href="https://www.mzcr.cz/vestnik/vestnik-c-9-2020/" target="_blank" rel="noopener">mzcr.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Kontrola a legislativa</h5>
+        <ul class="article-sources-list">
+          <li><strong>NKÚ — Kontrolní závěr z kontrolní akce č. 25/07</strong> „Peněžní prostředky určené na posílení odolnosti páteřní sítě poskytovatelů zdravotní péče“ (zveřejněno 25. 5. 2026) — síť 19 + 78 urgentních příjmů (odst. 2.9), memorandum 2019 (odst. 2.8), chybějící data ministerstva a nemocnice bez funkčního urgentního příjmu (odst. 4.3–4.6), dokončení sítě nejdříve 2029. Staženo 12. 12. 2026. <a href="https://www.nku.cz/assets/kon-zavery/k25007.pdf" target="_blank" rel="noopener">nku.cz (PDF) ↗</a></li>
+          <li><strong>Zákon č. 372/2011 Sb., o zdravotních službách</strong> — § 44g (urgentní příjem, typy I a II, nepřetržitý provoz diagnostiky), znění k 12. 12. 2026. <a href="https://www.zakonyprolidi.cz/cs/2011-372" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+          <li><strong>Zákon č. 290/2025 Sb.</strong>, kterým se mění zákon o zdravotních službách — čl. II bod 2: oprávnění k provozu urgentního příjmu, přechodná lhůta do 31. 12. 2029. <a href="https://www.zakonyprolidi.cz/cs/2025-290" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Data</h5>
+        <ul class="article-sources-list">
+          <li><strong>ÚZIS ČR — Národní registr poskytovatelů zdravotních služeb</strong>, zpracováno v datové sadě pohotovostí HSPA Monitoru (stav k 1. 10. 2026) — místa s urgentním příjmem v popisu rozsahu péče (12) a s oborem urgentní medicína u akutní lůžkové péče (26). <a href="pohotovosti.html">pohotovosti.html</a></li>
+          <li><strong>ÚZIS ČR — Národní registr hospitalizovaných</strong>, podle indikátorů nemocniční úmrtnosti po infarktu a cévní mozkové příhodě. <a href="https://www.uzis.cz/" target="_blank" rel="noopener">uzis.cz ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Citace z tiskové zprávy, kontrolního závěru NKÚ a zákona jsou doslovné. Počet 97 je součet 19 a 78 urgentních příjmů uvedených NKÚ. Počet 38 míst z registru spočítala redakce; registr urgentní příjem jako samostatný údaj dosud nevede, viz text.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+</main>
+<footer class="bottom" id="siteFooter"></footer>
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
