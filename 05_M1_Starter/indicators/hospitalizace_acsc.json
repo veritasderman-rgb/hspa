@@ -31,8 +31,50 @@
     "OECD HCQI"
   ],
   "method_notes": "Definice OECD HCQI vychází z AHRQ Prevention Quality Indicators. Zahrnuje 5 chronických (diabetes, CHOPN, srdeční selhání, hypertenze, astma) + 2 akutní (pneumonie, dehydratace) ACSC. ČR vyšší než OECD průměr indikuje suboptimální koordinaci primární péče. Ověřeno 2. 11. 2026 (seed-audit, dávka 3): 592 odvratitelných hospitalizací na 100 000 obyvatel proti průměru OECD 473 odpovídá OECD Health at a Glance 2025 (country note Czechia). Hodnota je součet věkově a pohlavně standardizovaných ukazatelů OECD HCQI pro astma + CHOPN, městnavé srdeční selhání a diabetes (DF_PC, věk 15+) za rok 2023, ne 2022. Řada podle téhož součtu: 2019 725, 2020 619, 2021 577, 2022 604, 2023 592; dřívější seed řada (650 / 600 / 615 / 592 pro 2019–2022) zdroji neodpovídala.",
-  "limitations": "Indikátor je proxy — nemůže izolovat efekt primární péče od dostupnosti specialistů, kvality nemocnic a pacientského chování. Hodnota i benchmark pocházejí z OECD HCQI (Health at a Glance 2025, ref. období 2021/2022), nikoli z domácí řady ÚZIS NRH — národní registrová řada a mezinárodně standardizovaný ukazatel nejsou zaměnitelné a nesmějí se citovat proti sobě.",
+  "limitations": "Indikátor je proxy — nemůže izolovat efekt primární péče od dostupnosti specialistů, kvality nemocnic a pacientského chování. Hodnota i benchmark pocházejí z OECD HCQI (Health at a Glance 2025, ref. období 2021/2022), nikoli z domácí řady ÚZIS NRH — národní registrová řada a mezinárodně standardizovaný ukazatel nejsou zaměnitelné a nesmějí se citovat proti sobě. Vyšší hodnota nemusí znamenat jen slabší primární péči: ve studii 252 korejských okresů souvisela míra ACSC hospitalizací nepřímo s hustotou praktických lékařů, ale přímo s hustotou lůžek v malých a středních nemocnicích a se sociální deprivací (Kim 2019, BMC Health Serv Res, PMID 31029134).",
   "patient_story": "Liberecká nemocnice, internistický příjem, 64letý pacient s dekompenzací srdečního selhání. Hospitalizace 8 dní, intenzivní léčba. Při lepší koordinaci ambulantní péče (správná uptitrace léčby, edukace pacienta, včasná reakce na zhoršení) by tahle hospitalizace nemusela být. To jsou ACSC — Ambulatory Care Sensitive Conditions, hospitalizace, kterým by mohla zabránit kvalitní primární péče.\n\nHospitalizace pro ACSC je v ČR 592 na 100 000 obyvatel proti průměru OECD 473 (OECD Health at a Glance 2025, referenční období 2021/2022, age-sex standardizováno na populaci OECD 15+) — Česko signál bad, zhruba o čtvrtinu nad průměrem. Trend je stabilní (2019: 650, 2022: 592). Nejčastější ACSC v Česku: CHOPN exacerbace, srdeční selhání, diabetická dekompenzace, hypertenzní krize, akutní pneumonie u CHOPN, dehydratace seniorů.\n\nStrukturálně český systém má primární péči (praktici, pediatři, gynekologové), ale jejich integrace s ambulantními specialisty, sociální péčí a edukací pacienta je slabá. Praktik nemá kapitační indikátor za kontrolu CHOPN nebo srdečního selhání, takže intenzita follow-up je nesoustavná. Domácí péče (home-based care) je velmi omezená oproti UK Community Matron modelu nebo nizozemským pečovatelům.\n\nACSC je indikátor funkčnosti primární péče — vyšší hodnoty znamenají, že systém nedokáže udržet pacienta mimo nemocnici. Politické páky: kapitační indikátor pro praktika za kontrolu chronických nemocí (UK QOF model); rozšíření home-based care (Community Matron); telemonitoring pro srdeční selhání a CHOPN (UK PROACTIVE-COPD, model); investice do pacientské edukace (CHOPN passport, heart failure self-management); integrace praktik – specialista – sestra praktika. Indikátor v HSPA dashboardu sleduje ACSC jako klíčový ukazatel kvality a koordinace primární péče.",
   "framework": "hspa",
-  "dimension": "kvalita"
+  "dimension": "kvalita",
+  "literature": [
+    {
+      "pmid": "22645236",
+      "doi": "10.1093/eurpub/cks053",
+      "title": "The relationship between avoidable hospitalization and accessibility to primary care: a systematic review",
+      "year": 2013,
+      "journal": "Eur J Public Health",
+      "study_type": "systematic review",
+      "note": "K definition a limitations (ukazatel je nepřímý). 51 prací z let 1990–2010: 72,5 % našlo významný inverzní vztah mezi dostupností primární péče a mírou ACSC hospitalizací. Autoři podporují použití ACSC jako ukazatele kvality primární péče, ale jen s vhodnými adjustačními faktory. Ukazatele počítané na individuální úrovni dávají rozpornější výsledky.",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "pmid": "25216664",
+      "doi": "10.1093/fampra/cmu053",
+      "title": "Organizational aspects of primary care related to avoidable hospitalization: a systematic review",
+      "year": 2014,
+      "journal": "Fam Pract",
+      "study_type": "systematic review",
+      "note": "K method_notes a patient_story, 4. odstavec (co vyšší hodnota znamená, politické páky). 49 studií ze zemí s vysokými příjmy: hospitalizace pro chronické ACSC snižuje dostatek praktických lékařů a dlouhodobá kontinuita vztahu lékař–pacient. U programů disease management jsou výsledky nekonzistentní a u mnoha dalších organizačních prvků primární péče chybí doklad účinku. Evidence je zahraniční.",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "pmid": "31029134",
+      "doi": "10.1186/s12913-019-4098-x",
+      "title": "Hospitalizations for ambulatory care sensitive conditions as an indicator of access to primary care and excess of bed supply",
+      "year": 2019,
+      "journal": "BMC Health Serv Res",
+      "study_type": "cross-sectional",
+      "note": "K limitations a method_notes. 252 okresů Koreje, data za rok 2015, věkově a pohlavně standardizované míry: vyšší hustota praktických lékařů souvisela s nižší mírou ACSC hospitalizací, vyšší hustota lůžek v malých a středních nemocnicích s vyšší mírou a index deprivace se s mírou silně kladně pojil. ACSC tedy kromě dostupnosti primární péče měří i vliv nabídky lůžek. Observační asociace, zahraniční systém.",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "pmid": "37216272",
+      "doi": "10.1093/eurheartj/ehad280",
+      "title": "Telemonitoring for heart failure: a meta-analysis",
+      "year": 2023,
+      "journal": "Eur Heart J",
+      "study_type": "meta-analysis",
+      "note": "K patient_story, 4. odstavec (telemonitoring u srdečního selhání). 65 studií neinvazivního a 27 studií invazivního domácího telemonitoringu, 36 549 pacientů se srdečním selháním, průměrné sledování 11,5 měsíce: první hospitalizace pro srdeční selhání OR 0,81 (95% CI 0,74–0,88), celková úmrtnost OR 0,84 (0,77–0,93). Oprava z roku 2025 (PMID 40838796) změnila souhrnný odhad celkových hospitalizací pro srdeční selhání z 0,85 (0,76–0,96) na HR 0,82 (0,72–0,92), závěry beze změny. Metody telemonitoringu jsou různorodé. Efekt platí pro pacienty se srdečním selháním, ne pro populační míru ACSC, a evidence je zahraniční.",
+      "verified_at": "2026-12-13"
+    }
+  ]
 }
