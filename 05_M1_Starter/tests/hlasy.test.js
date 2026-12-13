@@ -763,6 +763,10 @@ test('sazba: řídké období se doplní z delšího, hlavní zpráva zůstává
   assert.equal(r.hlavni.titulek, 'T1', 'hlavní zpráva je z vybraného období, i když má menší váhu');
   assert.deepEqual(r.dalsi.map(p => p.titulek), ['T3', 'T5'], 'T4 opakuje kauzu hlavní zprávy, T6 by byl třetí ze zdroje z3… a T7 nemá váhu');
   assert.equal(m.rozvrhTitulni([], tyden).hlavni.titulek, 'T3', 'prázdné období: titulní strana se celá vezme ze zálohy');
+  // plný zdroj nesmí zablokovat stejnou kauzu z jiného zdroje
+  const plny = [P(10, '2026-12-13', 3, ['ruzne'], 'A'), P(11, '2026-12-13', 2, ['vzp'], 'A')];
+  const r2 = m.rozvrhTitulni(plny, [...plny, P(12, '2026-12-10', 9, ['skolni-stravovani'], 'A'), P(13, '2026-12-10', 5, ['skolni-stravovani'], 'B')]);
+  assert.deepEqual(r2.dalsi.map(p => p.titulek), ['T11', 'T13'], 'T12 je třetí ze zdroje A, T13 ke stejné kauze ze zdroje B projde');
   assert.match(m.renderTitulni(obd, { zdrojeById: new Map(), osobyById: new Map() }, tyden), /T3[\s\S]*T5/);
 });
 

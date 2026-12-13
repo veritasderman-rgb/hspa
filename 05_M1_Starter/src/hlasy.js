@@ -198,7 +198,11 @@ export function rozvrhTitulni(obd, zaloha = []) {
     const kauzyNahore = new Set(top.flatMap(p => kauzy(p.tagy, slovnik)));
     const zeZdroje = new Map();
     top.forEach(p => zeZdroje.set(p.zdroj, (zeZdroje.get(p.zdroj) ?? 0) + 1));
-    for (const p of nejdulezitejsi(zaloha.filter(x => !jeDeska(x) && !mam.has(x.url)), TOP_N * 3)) {
+    // Kandidáty procházíme přímo (ne přes nejdulezitejsi), aby zpráva vyřazená kvůli plnému zdroji
+    // nezablokovala jinou zprávu ke stejné kauze z jiného zdroje.
+    const kandidati = zaloha.filter(x => !jeDeska(x) && !mam.has(x.url) && (x.vaha ?? 0) > 0)
+      .sort((a, b) => (b.vaha ?? 0) - (a.vaha ?? 0) || b.kdy.localeCompare(a.kdy) || a.url.localeCompare(b.url));
+    for (const p of kandidati) {
       if (top.length >= TOP_N) break;
       const k = kauzy(p.tagy, slovnik);
       if (k.some(id => kauzyNahore.has(id)) || (zeZdroje.get(p.zdroj) ?? 0) >= 2) continue;
