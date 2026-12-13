@@ -176,7 +176,8 @@ test('přepisy v repu: žádné prostrkané štítky, tabulky mají řádky na �
     const z = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     for (const b of z.prepis.flatMap(p => p.bloky)) {
       if (b.t === 'table') assert.ok(b.radky.every(r => r.length === b.hlavicka.length), f);
-      else assert.ok(!/^(?:\S ){4,}/.test(b.x), `${f}: ${b.x.slice(0, 40)}`);
+      // jen prostrkaná písmena („T Ý D E N“); řádky jako „5 · 3 · 23–40“ jsou čísla, ne štítek
+      else assert.ok(!/^(?:\p{L} ){4,}/u.test(b.x), `${f}: ${b.x.slice(0, 40)}`);
     }
   }
 });

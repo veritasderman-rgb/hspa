@@ -29,12 +29,14 @@ const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 
 // ---------------------------------------------------------------- vstupy z PDF MZ
 
-test('prerozdeleni-mz-pojistovna.json: roky 2022–2026, 7 ZP + celkem, 12 měsíců (2026 jen 10), zdroj s URL a datem ověření', () => {
+test('prerozdeleni-mz-pojistovna.json: roky 2022–2026, 7 ZP + celkem, 12 měsíců (2026 podle zveřejnění), zdroj s URL a datem ověření', () => {
   assert.ok(A.zdroj?.url && A.zdroj?.overeno && A.zdroj?.soubory?.length === 2);
   for (const rok of ['2022', '2023', '2024', '2025', '2026']) {
     const r = A.roky[rok];
     assert.ok(r, rok);
-    const n = rok === '2026' ? 10 : 12;
+    // 2026: tolik měsíců, kolik MZ zveřejnilo (rutina je přidává průběžně)
+    const n = rok === '2026' ? r['111'].length : 12;
+    if (rok === '2026') assert.ok(n >= 10 && n <= 12, `2026: ${n} měsíců`);
     for (const k of [...KODY, 'celkem']) {
       assert.equal(r[k]?.length, n, `${rok}/${k}`);
       assert.ok(r[k].every((v) => Number.isInteger(v) && v > 100000 && v < 100000000), `${rok}/${k}: hodnoty mimo rozsah (tis. Kč)`);
