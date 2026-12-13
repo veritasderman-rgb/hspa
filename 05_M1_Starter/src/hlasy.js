@@ -186,9 +186,27 @@ export function renderPolozka(p, { zdrojeById, osobyById }, velka = false, sObra
 }
 
 /** Rozvržení titulní strany: hlavní zpráva, číslované další a telegrafický sloupec. Úřední deska sem nepatří. */
-export function rozvrhTitulni(obd) {
+export function rozvrhTitulni(obd, zaloha = []) {
   const bezDesky = (obd ?? []).filter(p => !jeDeska(p));
   const top = nejdulezitejsi(bezDesky);
+  // O víkendu nebo při zpožděných datech má zvolené období jen pár zpráv s váhou a prostřední
+  // sloupec by zůstal prázdný. Doplní se nejdůležitějším z delšího období (zaloha); hlavní zpráva
+  // zůstává z období zvoleného, pokud v něm nějaká je. Pravidla jsou stejná: jedna kauza jednou,
+  // nejvýš dvě zprávy z jednoho zdroje.
+  if (top.length < TOP_N && zaloha?.length) {
+    const mam = new Set(bezDesky.map(p => p.url));
+    const kauzyNahore = new Set(top.flatMap(p => kauzy(p.tagy, slovnik)));
+    const zeZdroje = new Map();
+    top.forEach(p => zeZdroje.set(p.zdroj, (zeZdroje.get(p.zdroj) ?? 0) + 1));
+    for (const p of nejdulezitejsi(zaloha.filter(x => !jeDeska(x) && !mam.has(x.url)), TOP_N * 3)) {
+      if (top.length >= TOP_N) break;
+      const k = kauzy(p.tagy, slovnik);
+      if (k.some(id => kauzyNahore.has(id)) || (zeZdroje.get(p.zdroj) ?? 0) >= 2) continue;
+      k.forEach(id => kauzyNahore.add(id));
+      zeZdroje.set(p.zdroj, (zeZdroje.get(p.zdroj) ?? 0) + 1);
+      top.push(p);
+    }
+  }
   const vTopu = new Set(top.map(p => p.url));
   const zbytek = bezDesky.filter(p => !vTopu.has(p.url))
     .sort((a, b) => (b.vaha ?? 0) - (a.vaha ?? 0) || b.kdy.localeCompare(a.kdy) || a.url.localeCompare(b.url));
@@ -216,8 +234,8 @@ function pataZpravy(p, { zdrojeById, osobyById }) {
 }
 
 /** Titulní strana v novinové sazbě: hlavní zpráva, číslované další, telegrafický sloupec. */
-export function renderTitulni(obd, ctx) {
-  const { hlavni, dalsi, telegraf, kVeci } = rozvrhTitulni(obd);
+export function renderTitulni(obd, ctx, zaloha = []) {
+  const { hlavni, dalsi, telegraf, kVeci } = rozvrhTitulni(obd, zaloha);
   if (!hlavni) return '<p class="nv-meta">V tomto období nic výrazného.</p>';
   const t = TEMA_LABELS[hlavni.tema] ?? TEMA_LABELS.ostatni;
   const lide = (hlavni.osoby ?? []).map(id => ctx.osobyById.get(id)).filter(Boolean);
@@ -738,8 +756,10 @@ async function initNoviny(hlasy) {
 
   const draw = () => {
     const obd = vObdobi(deb.polozky, state.dny, today);
-    top.innerHTML = renderTitulni(obd, ctx);
-    const hlavni = rozvrhTitulni(obd).hlavni;
+    // Krátké období (výchozí dva dny) si pro titulní stranu půjčuje z posledního týdne, viz rozvrhTitulni.
+    const zaloha = state.dny && state.dny < 7 ? vObdobi(deb.polozky, 7, today) : [];
+    top.innerHTML = renderTitulni(obd, ctx, zaloha);
+    const hlavni = rozvrhTitulni(obd, zaloha).hlavni;
     // Jmenovaných je za den málo: sekce bere aspoň poslední měsíc, aby karty měly co ukázat.
     const kdo = vObdobi(deb.polozky, state.dny && state.dny < 30 ? 30 : state.dny, today).filter(p => p.osoby?.length && p.url !== hlavni?.url).slice(0, 9);
     el('hlKdo').classList.toggle('nv-tvare-malo', kdo.length < 5);

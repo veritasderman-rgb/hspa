@@ -752,6 +752,20 @@ test('sběrač: zpráva obecného média o raketách nebo vzpouře není zdravot
   assert.ok(out[2].tagy.includes('legislativa'));
 });
 
+test('sazba: řídké období se doplní z delšího, hlavní zpráva zůstává z období, kauza a zdroj se neopakují', async () => {
+  const m = await import('../src/hlasy.js');
+  m.nastavSlovnik(read('hlasy-tagy.json'));
+  const P = (i, kdy, vaha, tagy, zdroj = `z${i}`) => ({ kdy, titulek: `T${i}`, url: `https://a.example/${i}`, zdroj, tema: 'penize', vaha, tagy });
+  const obd = [P(1, '2026-12-13', 2, ['skolni-stravovani']), P(2, '2026-12-13', 0, ['ruzne'])];
+  const tyden = [...obd, P(3, '2026-12-11', 9, ['vzp']), P(4, '2026-12-10', 8, ['skolni-stravovani', 'szu']), P(5, '2026-12-10', 7, ['ruzne'], 'z3'), P(6, '2026-12-09', 6, ['ruzne'], 'z3'), P(7, '2026-12-09', 0, ['ruzne'])];
+  assert.deepEqual(m.rozvrhTitulni(obd).dalsi, [], 'bez zálohy zůstává prostřední sloupec prázdný');
+  const r = m.rozvrhTitulni(obd, tyden);
+  assert.equal(r.hlavni.titulek, 'T1', 'hlavní zpráva je z vybraného období, i když má menší váhu');
+  assert.deepEqual(r.dalsi.map(p => p.titulek), ['T3', 'T5'], 'T4 opakuje kauzu hlavní zprávy, T6 by byl třetí ze zdroje z3… a T7 nemá váhu');
+  assert.equal(m.rozvrhTitulni([], tyden).hlavni.titulek, 'T3', 'prázdné období: titulní strana se celá vezme ze zálohy');
+  assert.match(m.renderTitulni(obd, { zdrojeById: new Map(), osobyById: new Map() }, tyden), /T3[\s\S]*T5/);
+});
+
 test('sazba: titulní strana bez úřední desky a s jednou kauzou jen jednou, razítka, křivka a časová osa', async () => {
   const m = await import('../src/hlasy.js');
   m.nastavSlovnik(read('hlasy-tagy.json'));
