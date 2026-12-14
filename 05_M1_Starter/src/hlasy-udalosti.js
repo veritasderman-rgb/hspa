@@ -18,6 +18,12 @@ const STOP = new Set(('ktery ktera ktere kterou kteri jeho jejich jsou jsme bude
   + 'pres vice mene nejvice stale znovu opet vubec uplne velmi kazdy kazda vsichni vsech sveho svou svuj svym tisic '
   + 'milionu miliard korun procent').split(' '));
 
+// Kmeny, které jsou v titulcích o zdravotnictví všude: dvě zprávy nespojují nikdy.
+const OBECNE = new Set(['zdrav', 'nemoc', 'lekar', 'pacie', 'minis', 'pece', 'peci']);
+
+/** Souhrn dne („A | B | C“): víc nesouvisejících zpráv v jednom titulku. */
+export const jeSouhrn = p => String(p?.titulek ?? '').includes(' | ');
+
 /** Zdroje, které samy rozhodují nebo vyjednávají: jejich sdělení je primární zdroj události. */
 export const INSTITUCE = new Set(['mz', 'sukl', 'vzp', 'zpmv', 'zp-skoda', 'szp', 'kancelar-zp', 'clk', 'clnk', 'spl', 'lok-scl', 'nrr']);
 
@@ -33,7 +39,7 @@ export function kmeny(titulek) {
   for (const w of bezDiakritiky(titulek).split(/[^a-z0-9]+/)) {
     if (w.length < 4 || /^\d+$/.test(w) || STOP.has(w)) continue;
     const k = w.slice(0, 5);
-    if (!STOP.has(k)) out.add(k);
+    if (!STOP.has(k) && !OBECNE.has(k)) out.add(k);
   }
   return out;
 }
@@ -44,44 +50,55 @@ const druhTagu = (slovnik, id) => slovnik?.byId?.get(id)?.druh;
 /**
  * Spojí titulky do událostí. Dva titulky patří k sobě, když je dělí nejvýš `okno` dní a sdílejí
  * aspoň tři významová slova, nebo dvě slova a k tomu tag kauzy či instituce, nebo jmenují stejnou
- * osobu ze seznamu a mají společná aspoň dvě významová slova. Slova, která se v balíku
- * opakují příliš často (přes 3 % titulků, nejméně osmkrát), se nepočítají: „nemocnice“ dvě
- * zprávy nespojuje. Spojování je tranzitivní (A–B a B–C dají jednu událost).
+ * osobu ze seznamu a mají společná aspoň dvě významová slova. U stejné sledované kauzy stačí dvě
+ * společná slova včetně běžných. Spojování je tranzitivní
+ * (A–B a B–C dají jednu událost).
+ *
+ * Běžná slova se nepočítají. Běžné je slovo, které je v titulcích na víc než polovině dní balíku
+ * (u balíku aspoň čtyřdenního): „porodnice“ v týdnu, kdy se o nich píše denně, dvě zprávy nespojí.
+ * Počet titulků o tom nerozhoduje — kdyby rozhodoval, událost s devíti zdroji by si vlastním
+ * pokrytím smazala slova, podle kterých se pozná, a rozpadla by se.
+ *
+ * Souhrn dne („A | B | C“) se nespojuje s ničím: přes své nesouvisející části by slil cizí události.
  */
 export function seskup(polozky, slovnik, { okno = 2 } = {}) {
   const P = (polozky ?? []).map(p => ({
     p,
     k: kmeny(p.titulek),
     spec: new Set((p.tagy ?? []).filter(id => ['kauza', 'instituce'].includes(druhTagu(slovnik, id)))),
+    kauzy: new Set((p.tagy ?? []).filter(id => druhTagu(slovnik, id) === 'kauza')),
     d: den(p.kdy),
     osoby: new Set(p.osoby ?? []),
   }));
-  const df = new Map();
-  for (const x of P) for (const k of x.k) df.set(k, (df.get(k) ?? 0) + 1);
-  const caste = Math.max(8, Math.round(P.length * 0.03));
-  for (const x of P) x.k = new Set([...x.k].filter(k => df.get(k) <= caste));
+  for (const x of P) x.vse = x.k;
+  const dnu = new Set(P.map(x => x.d)).size;
+  if (dnu >= 4) {
+    const dnySlova = new Map();
+    for (const x of P) for (const k of x.k) { if (!dnySlova.has(k)) dnySlova.set(k, new Set()); dnySlova.get(k).add(x.d); }
+    for (const x of P) x.k = new Set([...x.k].filter(k => dnySlova.get(k).size * 2 <= dnu));
+  }
 
   const rodic = P.map((_, i) => i);
   const najdi = i => (rodic[i] === i ? i : (rodic[i] = najdi(rodic[i])));
   const spolecnych = (a, b) => { let n = 0; for (const k of a.k) if (b.k.has(k)) n++; return n; };
   for (let i = 0; i < P.length; i++) {
     for (let j = i + 1; j < P.length; j++) {
-      if (Math.abs(P[i].d - P[j].d) > okno) continue;
+      if (Math.abs(P[i].d - P[j].d) > okno || jeSouhrn(P[i].p) || jeSouhrn(P[j].p)) continue;
       const s = spolecnych(P[i], P[j]);
       const tag = [...P[i].spec].some(t => P[j].spec.has(t));
       const osoba = [...P[i].osoby].some(o => P[j].osoby.has(o));
-      if (s >= 3 || (s >= 2 && tag) || (s >= 2 && osoba)) rodic[najdi(i)] = najdi(j);
+      // Stejná sledovaná kauza je sama silný doklad: stačí dvě společná slova, i běžná („úhradová vyhláška“).
+      const kauza = [...P[i].kauzy].some(t => P[j].kauzy.has(t)) && [...P[i].vse].filter(k => P[j].vse.has(k)).length >= 2;
+      if (s >= 3 || (s >= 2 && tag) || (s >= 2 && osoba) || kauza) rodic[najdi(i)] = najdi(j);
     }
   }
   const skupiny = new Map();
   P.forEach((x, i) => { const r = najdi(i); if (!skupiny.has(r)) skupiny.set(r, []); skupiny.get(r).push(x); });
 
   return [...skupiny.values()].map(clenove => {
-    // Titulek události: ten, který má s ostatními nejvíc společného; souhrny dne („A | B | C“) až nakonec.
+    // Titulek události: ten, který má s ostatními nejvíc společného.
     const stred = x => clenove.reduce((n, y) => n + (y !== x && spolecnych(x, y) >= 2 ? 1 : 0), 0);
-    const serazene = [...clenove].sort((a, b) =>
-      (a.p.titulek.includes(' | ') ? 1 : 0) - (b.p.titulek.includes(' | ') ? 1 : 0)
-      || stred(b) - stred(a) || b.p.kdy.localeCompare(a.p.kdy) || a.p.url.localeCompare(b.p.url));
+    const serazene = [...clenove].sort((a, b) => stred(b) - stred(a) || b.p.kdy.localeCompare(a.p.kdy) || a.p.url.localeCompare(b.p.url));
     const cl = serazene.map(x => x.p);
     return {
       hlavni: cl[0],
@@ -100,7 +117,8 @@ export function seskup(polozky, slovnik, { okno = 2 } = {}) {
  *   návaznost    +1 patří ke sledované kauze
  *   prvotní zdroj +1 píše o tom víc zdrojů a jedním z nich je instituce, která o věci sama rozhoduje
  *   komentář     −1 když jde jen o komentáře
- * Brána: událost musí mít aspoň jeden věcný tag (jiný než záložní „různé“) a nesmí být úřední rutina.
+ * Brána: událost musí mít aspoň jeden věcný tag (jiný než záložní „různé“), nesmí být úřední rutina
+ * ani souhrn dne.
  */
 export function ohodnot(u, slovnik) {
   const texty = u.clenove.map(p => bezDiakritiky(p.titulek));
@@ -108,7 +126,7 @@ export function ohodnot(u, slovnik) {
   const ruzne = slovnik?.zalozni?.ostatni;
   const vecne = [...tagy].some(id => id !== ruzne && !['rutina', 'forma'].includes(druhTagu(slovnik, id)));
   const rutina = [...tagy].some(id => druhTagu(slovnik, id) === 'rutina');
-  if (!vecne || rutina) return { skore: 0, duvody: [] };
+  if (!vecne || rutina || u.clenove.every(jeSouhrn)) return { skore: 0, duvody: [] };
 
   const duvody = [];
   let skore = 0;

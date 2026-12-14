@@ -172,7 +172,8 @@ export function renderPolozka(p, { zdrojeById, osobyById }, velka = false, sObra
  * Jednotkou je událost (src/hlasy-udalosti.js): titulky různých zdrojů o téže věci jsou nahoře jednou
  * a o pořadí rozhoduje hlavně počet zdrojů. Napřed jdou události, které mají titulek ve zvoleném období;
  * když jich je málo (víkend, zpožděná data), doplní se nejsilnějšími z delšího období (zaloha).
- * Jedna kauza nebo nemoc je nahoře jen jednou, z jednoho zdroje nejvýš dvě zprávy.
+ * Jedna kauza nebo nemoc je nahoře jen jednou, z jednoho zdroje nejvýš dvě zprávy. Souhrn dne
+ * („A | B | C“) se k událostem nepřipojuje, takže žádnou nezastupuje ani nevrací mezi dnešní.
  * `info` nese ke každé vybrané zprávě počet zdrojů a důvody, proč je nahoře.
  */
 export function rozvrhTitulni(obd, zaloha = []) {
@@ -180,9 +181,7 @@ export function rozvrhTitulni(obd, zaloha = []) {
   const vObd = new Set(bezDesky.map(p => p.url));
   const balik = [...bezDesky, ...(zaloha ?? []).filter(p => !jeDeska(p) && !vObd.has(p.url))];
   const vse = udalosti(balik, slovnik);
-  // Souhrn dne („A | B | C“) událost neoživuje ani ji nezastupuje: zmínka v pondělním souhrnu nedělá ze sobotní zprávy dnešní.
-  const souhrn = p => p.titulek.includes(' | ');
-  const aktualni = u => u.clenove.some(p => vObd.has(p.url) && !souhrn(p)) || u.clenove.every(p => vObd.has(p.url));
+  const aktualni = u => u.clenove.some(p => vObd.has(p.url));
   const silne = vse.filter(u => u.skore >= MIN_SKORE);
   // Doplnění ze zálohy: starší událost musí být o to silnější (za každý den stáří bod dolů).
   const dnes = balik.reduce((m, p) => (p.kdy > m ? p.kdy : m), '');
@@ -201,8 +200,7 @@ export function rozvrhTitulni(obd, zaloha = []) {
     const temata = [...new Set(u.clenove.flatMap(p => p.tagy ?? []))].filter(id => ['kauza', 'nemoc'].includes(slovnik.byId.get(id)?.druh));
     if (temata.some(id => temaNahore.has(id))) continue;
     // Zástupce události: titulek ze zvoleného období, ze zdroje, který nahoře ještě nemá dvě zprávy.
-    const smi = x => (!aktualni(u) || vObd.has(x.url)) && (zeZdroje.get(x.zdroj) ?? 0) < 2;
-    const p = u.clenove.find(x => smi(x) && !souhrn(x)) ?? u.clenove.find(smi);
+    const p = u.clenove.find(x => (!aktualni(u) || vObd.has(x.url)) && (zeZdroje.get(x.zdroj) ?? 0) < 2);
     if (!p) continue;
     temata.forEach(id => temaNahore.add(id));
     zeZdroje.set(p.zdroj, (zeZdroje.get(p.zdroj) ?? 0) + 1);
@@ -214,7 +212,7 @@ export function rozvrhTitulni(obd, zaloha = []) {
   }
   // Telegraf: zbylé události období, každá jednou, nejsilnější napřed.
   const zbyle = vse.filter(u => aktualni(u) && !u.clenove.some(p => nahore.has(p.url)))
-    .map(u => u.clenove.find(p => vObd.has(p.url) && !souhrn(p)) ?? u.clenove.find(p => vObd.has(p.url)));
+    .map(u => u.clenove.find(p => vObd.has(p.url)));
   const telegraf = zbyle.slice(0, TELEGRAF_N);
   // K věci: co o hlavní zprávě píší jiné zdroje; když nikdo, další titulky se stejnou kauzou, nemocí nebo institucí.
   const jinde = top[0] ? info.get(top[0].url).jinde.slice(0, 3) : [];

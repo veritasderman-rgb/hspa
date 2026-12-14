@@ -41,15 +41,41 @@ test('seskup: dvě společná slova stačí jen s tagem kauzy či instituce nebo
   assert.equal(seskup([{ ...a, tagy: ['vzp'] }, { ...b, tagy: ['vzp'] }], slovnik).length, 1, 'tag instituce ano');
 });
 
-test('seskup: souhrn dne není titulkem události', () => {
+test('seskup: souhrn dne se nespojuje s ničím a neslévá cizí události; sám nemá skóre', () => {
   const P = [
-    T('R5M: Výbuchy v továrně | eRecept po kyberútoku opět funkční | Počasí', 'denik-n', '2026-12-13'),
-    T('eRecept je po odstávce kvůli podezření na kyberútok opět funkční', 'ct24'),
-    T('Kyberútok: eRecept je po odstávce opět funkční, hlásí ústav', 'hn'),
+    T('R5M: Ministryně Macková rezignovala | Soud potvrdil tresty pro zdravotnice po smrti muže', 'denik-n', '2026-09-01', ['mz']),
+    T('Ministryně Macková rezignovala, prezident demisi přijal', 'ct24', '2026-09-01', ['mz']),
+    T('Macková rezignovala na funkci ministryně', 'hn', '2026-09-01', ['mz']),
+    T('Soud potvrdil tresty pro zdravotnice po smrti muže na cvičení', 'irozhlas', '2026-09-01', ['soudy-a-pravo']),
+    T('Zdravotnice dostaly tresty, soud potvrdil rozsudek po smrti muže', 'novinky', '2026-09-01', ['soudy-a-pravo']),
   ];
-  const [u] = seskup(P, slovnik);
-  assert.equal(u.clenove.length, 3);
-  assert.ok(!u.hlavni.titulek.includes(' | '));
+  const U = seskup(P, slovnik);
+  assert.deepEqual(U.map(u => u.clenove.length).sort(), [1, 2, 2], 'rezignace a rozsudek jsou dvě události, souhrn stojí sám');
+  const sam = U.find(u => u.clenove.length === 1);
+  assert.ok(sam.hlavni.titulek.includes(' | '));
+  assert.equal(ohodnot(sam, slovnik).skore, 0);
+});
+
+test('seskup: velké pokrytí událost nerozbije (slova se neodfiltrují podle počtu titulků)', () => {
+  const zdroje = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'];
+  const P = zdroje.map(z => T('Výpadek eReceptu kvůli podezření na kyberútok', z));
+  for (const kolik of [8, 9, 12]) {
+    const [u, ...dalsi] = udalosti(P.slice(0, kolik), slovnik);
+    assert.equal(dalsi.length, 0, `${kolik} zdrojů = jedna událost`);
+    assert.equal(u.zdroje, kolik);
+    assert.ok(u.skore >= 10);
+  }
+});
+
+test('seskup: slovo, které je v titulcích většinu dní, zprávy nespojuje', () => {
+  // „porodnice“ a „kraj“ se píšou každý den týdne; jinak nemají titulky nic společného
+  const dny = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'];
+  const P = dny.map((d, i) => T(`Porodnice v kraji a rozpočet: ${['Zlín staví', 'Cheb zavírá', 'Opava opravuje', 'Tábor hledá', 'Jihlava slaví', 'Kolín čeká', 'Vsetín žádá'][i]}`, `z${i}`, d, ['pece-a-nemocnice']));
+  assert.equal(seskup(P, slovnik).length, 7);
+  // stejná sledovaná kauza je silnější doklad: tam dvě běžná slova stačí
+  assert.equal(seskup(P.slice(0, 3).map(p => ({ ...p, tagy: ['porodni-pece'] })).concat(P.slice(3)), slovnik).length, 5);
+  // v krátkém balíku (dva dny) tatáž tři slova stačí
+  assert.equal(seskup(P.slice(0, 2), slovnik).length, 1);
 });
 
 test('ohodnot: pokrytí rozhoduje, slova dolaďují; důvody jdou vypsat', () => {
