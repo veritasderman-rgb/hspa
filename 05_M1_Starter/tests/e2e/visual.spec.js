@@ -118,7 +118,10 @@ async function shot(page, file) {
     console.log(`::warning title=Vizuální rozdíl (neblokuje)::${popis}`);
   };
   // Chybějící vzor by Playwright zapsal a test shodil; nová stránka má projít.
-  if (!existsSync(test.info().snapshotPath(file))) { varuj('vzorový snímek zatím není'); return; }
+  // Při ruční obnově (--update-snapshots) se ale musí k porovnání dostat,
+  // jinak by nová stránka vzor nikdy nedostala.
+  const obnova = ['all', 'changed'].includes(test.info().config.updateSnapshots);
+  if (!obnova && !existsSync(test.info().snapshotPath(file))) { varuj('vzorový snímek zatím není'); return; }
   try {
     await expect(page).toHaveScreenshot(file, {
       fullPage: false,

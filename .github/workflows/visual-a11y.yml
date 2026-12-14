@@ -142,8 +142,10 @@ jobs:
         env:
           CI: 'true'
 
-      - name: Upload report on failure
-        if: failure()
+      # Nahrává se i po zeleném běhu: rozdíl ve snímku je jen upozornění
+      # a obrázky s rozdílem jsou k vidění jen v reportu.
+      - name: Upload report
+        if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.update_baseline) }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
