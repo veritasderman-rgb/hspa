@@ -7,6 +7,7 @@
 import { escapeHtml, isArticleVisible, renderModuleNav, renderMastheadDate, renderRelatedTools } from './page-shared.js';
 import { kresba, kresbaOsoby, kresbyDefs, inicialy } from './hlasy-kresby.js';
 import { sestavSlovnik, tagyTextu, jeRutina, kauzy, tagUrl, osobaUrl, pocetTagu, poTydnech } from './hlasy-tagy.js';
+import { udalosti, MIN_SKORE } from './hlasy-udalosti.js';
 
 // Stejné popisky verdiktů jako v Ověřovně (src/barometr.js). Kopie, ne import:
 // barometr.js při načtení spouští vlastní init stránky Barometr.
@@ -127,26 +128,6 @@ export function vObdobi(polozky, dny, today) {
   return (polozky ?? []).filter(p => p.kdy <= today && p.kdy >= od);
 }
 
-/** Nejdůležitější: podle váhy, pak novější; nejvýš dvě z jednoho zdroje. */
-export function nejdulezitejsi(polozky, n = TOP_N) {
-  const pocet = new Map();
-  const videne = new Set();
-  const out = [];
-  for (const p of [...polozky].sort((a, b) => (b.vaha ?? 0) - (a.vaha ?? 0) || b.kdy.localeCompare(a.kdy) || a.url.localeCompare(b.url))) {
-    if ((p.vaha ?? 0) <= 0) break;
-    const c = pocet.get(p.zdroj) ?? 0;
-    if (c >= 2) continue;
-    // Jedna kauza je nahoře jen jednou; ostatní titulky k ní jsou na stránce tagu.
-    const k = kauzy(p.tagy, slovnik);
-    if (k.some(id => videne.has(id))) continue;
-    k.forEach(id => videne.add(id));
-    pocet.set(p.zdroj, c + 1);
-    out.push(p);
-    if (out.length >= n) break;
-  }
-  return out;
-}
-
 /** Počty položek podle tématu, od nejčastějšího. */
 export function pocetTemat(polozky) {
   const m = new Map();
@@ -185,19 +166,65 @@ export function renderPolozka(p, { zdrojeById, osobyById }, velka = false, sObra
     </${tag}>`;
 }
 
-/** Rozvržení titulní strany: hlavní zpráva, číslované další a telegrafický sloupec. Úřední deska sem nepatří. */
-export function rozvrhTitulni(obd) {
+/**
+ * Rozvržení titulní strany: hlavní zpráva, číslované další a telegrafický sloupec. Úřední deska sem nepatří.
+ *
+ * Jednotkou je událost (src/hlasy-udalosti.js): titulky různých zdrojů o téže věci jsou nahoře jednou
+ * a o pořadí rozhoduje hlavně počet zdrojů. Napřed jdou události, které mají titulek ve zvoleném období;
+ * když jich je málo (víkend, zpožděná data), doplní se nejsilnějšími z delšího období (zaloha).
+ * Jedna kauza nebo nemoc je nahoře jen jednou, z jednoho zdroje nejvýš dvě zprávy. Souhrn dne
+ * („A | B | C“) se k událostem nepřipojuje, takže žádnou nezastupuje ani nevrací mezi dnešní.
+ * `info` nese ke každé vybrané zprávě počet zdrojů a důvody, proč je nahoře.
+ */
+export function rozvrhTitulni(obd, zaloha = []) {
   const bezDesky = (obd ?? []).filter(p => !jeDeska(p));
-  const top = nejdulezitejsi(bezDesky);
-  const vTopu = new Set(top.map(p => p.url));
-  const zbytek = bezDesky.filter(p => !vTopu.has(p.url))
-    .sort((a, b) => (b.vaha ?? 0) - (a.vaha ?? 0) || b.kdy.localeCompare(a.kdy) || a.url.localeCompare(b.url));
-  const telegraf = zbytek.slice(0, TELEGRAF_N);
-  // K věci: další titulky období se stejnou kauzou, nemocí nebo institucí jako hlavní zpráva.
+  const vObd = new Set(bezDesky.map(p => p.url));
+  const balik = [...bezDesky, ...(zaloha ?? []).filter(p => !jeDeska(p) && !vObd.has(p.url))];
+  const vse = udalosti(balik, slovnik);
+  const aktualni = u => u.clenove.some(p => vObd.has(p.url));
+  const silne = vse.filter(u => u.skore >= MIN_SKORE);
+  // Doplnění ze zálohy: starší událost musí být o to silnější (za každý den stáří bod dolů).
+  const dnes = balik.reduce((m, p) => (p.kdy > m ? p.kdy : m), '');
+  const stari = u => Math.round((Date.parse(dnes) - Date.parse(u.kdy)) / 864e5);
+  const zalozni = silne.filter(u => !aktualni(u))
+    .sort((a, b) => (b.skore - stari(b)) - (a.skore - stari(a)) || b.kdy.localeCompare(a.kdy) || a.hlavni.url.localeCompare(b.hlavni.url));
+  const kandidati = [...silne.filter(aktualni), ...zalozni];
+
+  const top = [];
+  const info = new Map();
+  const nahore = new Set();
+  const temaNahore = new Set();
+  const zeZdroje = new Map();
+  for (const u of kandidati) {
+    if (top.length >= TOP_N) break;
+    const temata = [...new Set(u.clenove.flatMap(p => p.tagy ?? []))].filter(id => ['kauza', 'nemoc'].includes(slovnik.byId.get(id)?.druh));
+    if (temata.some(id => temaNahore.has(id))) continue;
+    // Zástupce události: titulek ze zvoleného období, ze zdroje, který nahoře ještě nemá dvě zprávy.
+    const p = u.clenove.find(x => (!aktualni(u) || vObd.has(x.url)) && (zeZdroje.get(x.zdroj) ?? 0) < 2);
+    if (!p) continue;
+    temata.forEach(id => temaNahore.add(id));
+    zeZdroje.set(p.zdroj, (zeZdroje.get(p.zdroj) ?? 0) + 1);
+    u.clenove.forEach(x => nahore.add(x.url));
+    const jinde = [];
+    for (const x of u.clenove) if (x.zdroj !== p.zdroj && !jinde.some(y => y.zdroj === x.zdroj)) jinde.push(x);
+    info.set(p.url, { zdroje: u.zdroje, duvody: u.duvody, jinde });
+    top.push(p);
+  }
+  // Telegraf: zbylé události období, každá jednou, nejsilnější napřed.
+  const zbyle = vse.filter(u => aktualni(u) && !u.clenove.some(p => nahore.has(p.url)))
+    .map(u => u.clenove.find(p => vObd.has(p.url)));
+  const telegraf = zbyle.slice(0, TELEGRAF_N);
+  // K věci: co o hlavní zprávě píší jiné zdroje; když nikdo, další titulky se stejnou kauzou, nemocí nebo institucí.
+  const jinde = top[0] ? info.get(top[0].url).jinde.slice(0, 3) : [];
   const klic = new Set((top[0]?.tagy ?? []).filter(id => ['kauza', 'nemoc', 'instituce'].includes(slovnik.byId.get(id)?.druh)));
-  const jinde = new Set(telegraf.map(p => p.url));
-  const kVeci = zbytek.filter(p => !jinde.has(p.url) && (p.tagy ?? []).some(id => klic.has(id))).slice(0, 3);
-  return { hlavni: top[0] ?? null, dalsi: top.slice(1), telegraf, kVeci };
+  const vTelegrafu = new Set(telegraf.map(p => p.url));
+  const kVeci = jinde.length ? jinde : zbyle.filter(p => !vTelegrafu.has(p.url) && (p.tagy ?? []).some(id => klic.has(id))).slice(0, 3);
+  return { hlavni: top[0] ?? null, dalsi: top.slice(1), telegraf, kVeci, kVeciJinde: jinde.length > 0, info };
+}
+
+/** Řádek „proč je to nahoře“: počet zdrojů a signály, ze kterých se skládá skóre události. */
+function procNahore(i) {
+  return i?.duvody?.length ? `<span class="nv-proc"><span class="sr-only">Proč je zpráva nahoře: </span>${i.duvody.map(escapeHtml).join(' · ')}</span>` : '';
 }
 
 function odkazVen(p, cls) {
@@ -216,8 +243,8 @@ function pataZpravy(p, { zdrojeById, osobyById }) {
 }
 
 /** Titulní strana v novinové sazbě: hlavní zpráva, číslované další, telegrafický sloupec. */
-export function renderTitulni(obd, ctx) {
-  const { hlavni, dalsi, telegraf, kVeci } = rozvrhTitulni(obd);
+export function renderTitulni(obd, ctx, zaloha = []) {
+  const { hlavni, dalsi, telegraf, kVeci, kVeciJinde, info } = rozvrhTitulni(obd, zaloha);
   if (!hlavni) return '<p class="nv-meta">V tomto období nic výrazného.</p>';
   const t = TEMA_LABELS[hlavni.tema] ?? TEMA_LABELS.ostatni;
   const lide = (hlavni.osoby ?? []).map(id => ctx.osobyById.get(id)).filter(Boolean);
@@ -230,10 +257,11 @@ export function renderTitulni(obd, ctx) {
       ${odkazVen(hlavni, `nv-titulek${hlavni.titulek.length > 90 ? ' nv-titulek-dlouhy' : ''}`)}
       <span class="nv-obr">${lide[0] ? portret(lide[0]) : (budova(hlavni.zdroj) || kresba(hlavni.tema))}</span>
       ${pataZpravy(hlavni, ctx)}
+      ${procNahore(info.get(hlavni.url))}
       ${renderTagy(hlavni.tagy, 5)}
       ${overeni}
       ${k && kPocet > 1 ? `<a class="nv-ktematu" href="${escapeHtml(tagUrl(k))}">${escapeHtml(slovnik.byId.get(k).nazev)}: ${kPocet} ${plural(kPocet, 'titulek', 'titulky', 'titulků')} v archivu, jak šly za sebou</a>` : ''}
-      ${kVeci.length ? `<div class="nv-kveci"><h3 class="nv-k">K věci</h3><ul>${kVeci.map(p => `<li><b>${escapeHtml(ctx.zdrojeById.get(p.zdroj)?.nazev ?? p.zdroj)}</b>${odkazVen(p, 'nv-telegram')}</li>`).join('')}</ul></div>` : ''}
+      ${kVeci.length ? `<div class="nv-kveci"><h3 class="nv-k">${kVeciJinde ? 'Píší o tom také' : 'K věci'}</h3><ul>${kVeci.map(p => `<li><b>${escapeHtml(ctx.zdrojeById.get(p.zdroj)?.nazev ?? p.zdroj)}</b>${odkazVen(p, 'nv-telegram')}</li>`).join('')}</ul></div>` : ''}
     </article>
     <ol class="nv-cislovane" start="2">${dalsi.map((p, i) => {
       const tt = TEMA_LABELS[p.tema] ?? TEMA_LABELS.ostatni;
@@ -241,6 +269,7 @@ export function renderTitulni(obd, ctx) {
         <span class="nv-rubrika">${ikona(tt.ikona)}<span>${escapeHtml(tt.label)}</span></span>
         ${odkazVen(p, 'nv-titulek')}
         ${pataZpravy(p, ctx)}
+        ${procNahore(info.get(p.url))}
         ${renderTagy(p.tagy, 2)}</li>`;
     }).join('')}</ol>
     <aside class="nv-telegraf" aria-labelledby="hlTelegraf">
@@ -738,8 +767,10 @@ async function initNoviny(hlasy) {
 
   const draw = () => {
     const obd = vObdobi(deb.polozky, state.dny, today);
-    top.innerHTML = renderTitulni(obd, ctx);
-    const hlavni = rozvrhTitulni(obd).hlavni;
+    // Krátké období (výchozí dva dny) si pro titulní stranu půjčuje z posledního týdne, viz rozvrhTitulni.
+    const zaloha = state.dny && state.dny < 7 ? vObdobi(deb.polozky, 7, today) : [];
+    top.innerHTML = renderTitulni(obd, ctx, zaloha);
+    const hlavni = rozvrhTitulni(obd, zaloha).hlavni;
     // Jmenovaných je za den málo: sekce bere aspoň poslední měsíc, aby karty měly co ukázat.
     const kdo = vObdobi(deb.polozky, state.dny && state.dny < 30 ? 30 : state.dny, today).filter(p => p.osoby?.length && p.url !== hlavni?.url).slice(0, 9);
     el('hlKdo').classList.toggle('nv-tvare-malo', kdo.length < 5);

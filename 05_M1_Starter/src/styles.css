@@ -9358,9 +9358,11 @@ footer.bottom .kafe-strip {
 .pojistenci-control-group .regions-select { min-width: 0; flex: 1 1 auto; }
 
 .pojistenci-time-controls {
-  flex: 1;
-  min-width: 280px;
+  flex: 1 1 280px;
+  min-width: 0;
 }
+/* Posuvník se musí umět smrsknout, jinak tlačítko Přehrát na 768 px vyjede ze stránky. */
+.pojistenci-time-controls .pojistenci-slider { flex: 1 1 120px; min-width: 0; width: auto; }
 
 .pojistenci-label {
   font-family: var(--sans);
@@ -23568,11 +23570,13 @@ main .zps .zpv-mark, main[data-moje-zp] .zps .zpv-mark, main[data-porovnat-zp] .
 
 .home-extremes {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
   margin: 24px 0 8px;
 }
-@media (max-width: 720px) { .home-extremes { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .home-extremes { grid-template-columns: minmax(0, 1fr); } }
+/* Na tabletu se hodnota se srovnáním nevejde na jeden řádek vedle názvu. */
+@media (max-width: 900px) { .home-extremes-val { white-space: normal; } }
 .home-extremes-col {
   background: var(--paper2);
   border: 1px solid var(--rule);
@@ -23769,6 +23773,9 @@ main .zps .zpv-mark, main[data-moje-zp] .zps .zpv-mark, main[data-porovnat-zp] .
 .nv-pata > span, .nv-pata > a { display: inline-flex; align-items: baseline; gap: .35em; }
 .nv-pata .nv-ik { align-self: center; }
 .nv-pata a { position: relative; z-index: 1; color: var(--ink); }
+/* Proč je zpráva nahoře: počet zdrojů a signály skóre události (src/hlasy-udalosti.js). */
+.nv-proc { font-size: .74rem; letter-spacing: .02em; color: var(--muted); }
+.nv-proc::before { content: '↑ '; }
 .nv-osoba { color: var(--ink); font-weight: 600; }
 
 /* titulní strana: hlavní zpráva, dvě vedle, zbytek pod čarou */

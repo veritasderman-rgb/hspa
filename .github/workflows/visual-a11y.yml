@@ -1,9 +1,13 @@
 name: Visual + a11y regression
 
-# Spouští Playwright visual snapshots + axe-core a11y scan napříč 3 viewporty.
+# Spouští Playwright kontrolu rozvržení + axe-core a11y scan napříč 3 viewporty.
 # Failuje pokud:
-#  - vizuální regrese > 1 % pixelů (toHaveScreenshot maxDiffPixelRatio)
+#  - test `layout:` najde rozbité rozvržení (přetečení do šířky, chybějící <h1>,
+#    navigace nebo patička, chyba JavaScriptu, soubor 404)
 #  - nová critical/serious axe violation
+# Rozdíl proti vzorovému snímku (> 1 % pixelů) je od 14. 12. 2026 jen varování:
+# obsah stránek se mění denně a pixelové porovnání jako povinná kontrola padalo
+# skoro na každém PR (viz tests/e2e/visual.spec.js).
 #
 # AKTIVNÍ: baseline snapshots (tests/e2e/visual.spec.js-snapshots/) a devDeps
 # (@playwright/test, @axe-core/playwright, playwright) jsou commitnuté, takže

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-06T00:00:00Z",
+  "generated_at": "2026-12-13T00:00:00Z",
   "_doc": "Registr evidence-auditu (PROMPT_EVIDENCE_AUDIT.md): pro každý ověřený článek / indikátor seznam tvrzení, které studie z PubMed/Consensus je řeší, a verdikt (supported / partial / contradicted / no-evidence / not-applicable / unclear). Zapisuje jen orchestrace (Sonnet hledá, Opus rozhoduje), mění se výhradně commitem. content_hash = sha1 souboru v době kontroly; scripts/evidence-audit-queue.js podle něj pozná, že se obsah změnil (stale). Consensus i PubMed jsou nástroje, ne zdroje — do registru patří jen ověřené studie s PMID/DOI, nikdy provozní texty nástrojů.",
   "items": [
     {
@@ -26634,6 +26634,1944 @@
         }
       ],
       "notes": "Karta nemá citace literatury (0 studií ke kontrole found_via article). PubMed: 4 volání (3 vyhledávání, 1 metadata pro 5 PMID). Dotaz na eHealth benchmarking / validitu složeného skóre vrátil 0 záznamů, proto measurement = no-evidence. Consensus nepoužit (PubMed dal několik systematických přehledů k tématu). Hledání nebylo specifické pro ČR; české studie nedohledány. Vyřazeno z kandidátů (nezařazeno): 32960182 (Alturkistani 2020, jen diabetes, kontext). | Adjudikace (Opus) použila 1 volání PubMed: get_article_metadata pro 33634854, 25200561, 33840342 a 29980499. Abstrakty potvrdily výtahy z rešerše. Finální verdikty: 0 supported, 2 partial, 0 contradicted, 1 no-evidence. Bez flagu a bez issue. prose_change je prázdné. Věta v importance netvrdí zdravotní účinek, tvrdí pohodlí, a to evidence dokládá ve směru, takže rozsah tvrzení není očividně širší než evidence. Výhradu, že zdravotní přínos prokázán není, nese pole note u nových položek literature. Tapuria 2021 do literature nepřidávat: kvalitu studií nehodnotí a Cochrane 2021 i de Lusignan 2014 pokrývají totéž silněji. V registru zůstává jako evidence u tvrzení 2. Česká studie nebyla dohledána. Followup: žádný. | Zápis (Opus): do pole literature karty přidány 3 přehledy (Cochrane 2021, de Lusignan 2014, Mold 2018); karta předtím pole literature neměla, žádná studie se tedy neduplikuje. limitations ani prose beze změny."
+    },
+    {
+      "id": "clanek-karcinom-delozniho-hrdla-umrtnost-2023.html",
+      "type": "article",
+      "checked_at": "2026-12-13",
+      "run_id": "ea-2026-12-13-01",
+      "content_hash": "cae4aa4657481da95a62b62d1dc9abc9cb6c0adf",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 3,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Peto et al. (2004), Lancet, analyzovali vývoj v Anglii a Walesu a dospěli k odhadu, že národní screening spuštěný v roce 1988 odvrátil epidemii, na kterou by zemřela asi jedna z 65 Britek narozených po roce 1950; sami autoři přitom zdůrazňují velkou nejistotu odhadu.",
+          "location": "Co říká výzkum",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "15262102",
+              "doi": "10.1016/S0140-6736(04)16674-9",
+              "title": "The cervical cancer epidemic that screening has prevented in the UK.",
+              "year": 2004,
+              "journal": "Lancet",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno: abstrakt uvádí, že screening odvrátil epidemii, na kterou by zemřela asi 1 z 65 Britek narozených od roku 1950, a výslovně zmiňuje velkou nejistotu odhadu. Jde o modelovou analýzu trendů úmrtnosti, ne o RCT. Článek nejistotu sám uvádí."
+        },
+        {
+          "claim_id": "",
+          "text": "Případová studie Castañón et al. (2014), PLoS Medicine, porovnala 1 341 žen, u nichž byl karcinom zjištěn ve věku 65 až 83 let, s náhodně vybranými kontrolami. Ženy, které chodily na screening alespoň jednou za 5,5 roku mezi 50. a 64. rokem, měly ve věku 65 až 79 let o 75 % nižší riziko karcinomu.",
+          "location": "Co říká výzkum",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "24453946",
+              "doi": "10.1371/journal.pmed.1001585",
+              "title": "Cervical screening at age 50-64 years and the risk of cervical cancer at age 65 years and older: population-based case control study.",
+              "year": 2014,
+              "journal": "PLoS Medicine",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Ověřeno v abstraktu (PubMed, PMC3891624): 1 341 případů ve věku 65–83 let, 2 646 věkově párovaných kontrol náhodně vybraných z populačních registrů; screening alespoň každých 5,5 roku ve věku 50–64 let spojen se 75% nižším rizikem karcinomu ve věku 65–79 let (OR 0,25; 95% CI 0,21–0,30). Případově-kontrolní studie z Anglie a Walesu. Autoři uvádějí, že chybí data o confounderech a že závěry z cytologie nemusí platit pro HPV test."
+        },
+        {
+          "claim_id": "",
+          "text": "Jinými slovy: úmrtnost žen po šedesátce se rozhoduje o deset až patnáct let dřív, podle toho, jestli kolem padesátky chodily na prohlídky.",
+          "location": "Co říká výzkum",
+          "kind": "mechanism",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "24453946",
+              "doi": "10.1371/journal.pmed.1001585",
+              "title": "Cervical screening at age 50-64 years and the risk of cervical cancer at age 65 years and older: population-based case control study.",
+              "year": 2014,
+              "journal": "PLoS Medicine",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "15262102",
+              "doi": "10.1016/S0140-6736(04)16674-9",
+              "title": "The cervical cancer epidemic that screening has prevented in the UK.",
+              "year": 2004,
+              "journal": "Lancet",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Směr tvrzení evidence podporuje, rozsah je ale širší. Castañón 2014 měří riziko diagnózy karcinomu (incidenci) ve věku 65+, ne úmrtnost. Vazba na screening slábne s odstupem od posledního vyšetření (OR 0,11 po 2,5–7,5 letech oproti 0,27 po 12,5–17,5 letech) a u žen 80–83 let je slabší (OR 0,49 oproti 0,12 u 65–69 let). Že jde o úmrtnost a o odstup 10–15 let, je interpretace redakce. Úmrtnost jako výstup doložil jen Peto 2004, a to na úrovni populace. Jde o zahraniční data (Anglie a Wales, cytologie), přenositelnost na ČR nebyla ověřena. Za větu doplněna jedna upřesňující věta (incidence, ne úmrtí; slábnoucí účinek s odstupem), článek zůstává review-pending."
+        },
+        {
+          "claim_id": "",
+          "text": "Ngo et al. (2019), Časopis lékařů českých, vyhodnotili první čtyři roky adresného zvaní: po první pozvánce přišlo na cervikální screening 15,5 % pozvaných a účinek dalších pozvánek slábl.",
+          "location": "Co říká výzkum",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "31416323",
+              "title": "Evaluation of the personalized invitation of Czech citizens to screening programs.",
+              "year": 2019,
+              "journal": "Casopis lekaru ceskych",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno rešerší z abstraktu v PubMed: účast po první pozvánce u cervikálního screeningu 15,5 %, s opakovanými pozvánkami účinek klesá (2014–2017). Jde o deskriptivní analýzu dat pojišťoven bez kontrolní skupiny. Záznam v PubMed nemá DOI."
+        },
+        {
+          "claim_id": "",
+          "text": "Tentýž tým v práci Ngo et al. (2024), European Journal of Public Health, poslal 800 ženám ve věku 50 až 65 let, které na screeningu nebyly alespoň tři roky, domů sadu pro samoodběr vzorku na HPV. Zúčastnilo se 13,4 % z nich, proti 5,0 % u žen se standardní pozvánkou. Z vrácených testů bylo 22 % pozitivních.",
+          "location": "Co říká výzkum",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "38224266",
+              "doi": "10.1093/eurpub/ckad229",
+              "title": "Direct mailing of HPV self-sampling kits to women aged 50-65 non-participating in cervical screening in the Czech Republic.",
+              "year": 2024,
+              "journal": "European Journal of Public Health",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Ověřeno v abstraktu i v plném textu (PMC10990530): 800 žen se sadou HPVssk, 764 kontrol, účast 13,4 % proti 5,0 %, rozdíl 7,6 % (95% CI 5,0–10,2), 22 % vrácených testů (13 z 59) pozitivních. Typ studie opraven z rct na other: plný text výslovně uvádí, že studie neměla formální randomizaci (každý měsíc dostalo sadu prvních 400 žen ze seznamu pojišťovny), a srovnání je upravené binomickou regresí. Šlo o jednu menší pojišťovnu (RBP) během pandemie covid-19 v roce 2021. Článek design neoznačuje jako randomizovaný, text tedy není třeba měnit. Formulace „tentýž tým“ obstojí (společní autoři Ngo, Chloupková, Dušek, Májek)."
+        },
+        {
+          "claim_id": "",
+          "text": "Švédská kohortová studie Lei et al. (2020), New England Journal of Medicine, sledovala 1,67 milionu dívek a žen a u očkovaných před 17. rokem zjistila po plné adjustaci poměr incidence invazivního karcinomu 0,12 proti neočkovaným.",
+          "location": "Co říká výzkum",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "32997908",
+              "doi": "10.1056/NEJMoa1917338",
+              "title": "HPV Vaccination and the Risk of Invasive Cervical Cancer.",
+              "year": 2020,
+              "journal": "New England Journal of Medicine",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno rešerší z abstraktu: 1 672 983 dívek a žen, IRR 0,12 (95% CI 0,00–0,34) u očkovaných před 17. rokem po adjustaci na všechny kovariáty. Interval spolehlivosti je široký a sledování sahá do 31 let věku."
+        },
+        {
+          "claim_id": "",
+          "text": "Anglická analýza Sasieni a Falcaro (2026), Lancet, pak jako první na národních datech ukázala pokles úmrtnosti: u žen ve věku 20 až 24 let, očkovaných ve 12 až 13 letech s proočkovaností kolem 88 až 90 %, nezemřela v letech 2020–2024 na tuto nemoc žádná, ačkoli podle dřívějších měr se čekalo 23,1 úmrtí.",
+          "location": "Co říká výzkum",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "42309117",
+              "doi": "10.1016/S0140-6736(26)00918-9",
+              "title": "Cervical cancer mortality trends following HPV vaccination in England, 2001-24: an analysis of population-based mortality data.",
+              "year": 2026,
+              "journal": "Lancet",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno rešerší z abstraktu: ženy ve věku 20–24 let v letech 2020–2024, proočkovanost 88–90 %, 0 úmrtí proti 23,1 očekávaným (snížení o 100 %, 95% CI 84–100). Autoři sami píšou o prvním robustním důkazu na národní úrovni, i když jen observačním. Článek observační povahu a nízký počet úmrtí v nejmladší skupině uvádí."
+        }
+      ],
+      "summary": {
+        "supported": 6,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "none",
+          "detail": "source-added se nedělá: všech šest studií (PMID 15262102, 24453946, 31416323, 38224266, 32997908, 42309117) článek už cituje ve skupině „Recenzovaná literatura“ v article-sources.",
+          "ref": ""
+        },
+        {
+          "type": "none",
+          "detail": "claim-note se nedělá: data/claims.json pro tento článek nemá žádné záznamy a nové claims audit nezakládá.",
+          "ref": ""
+        },
+        {
+          "type": "none",
+          "detail": "Upřesňující věta (Opus, partial) vložena za větu „Jinými slovy: úmrtnost žen po šedesátce se rozhoduje o deset až patnáct let dřív…“ v sekci „Co říká výzkum“: „Studie přitom sledovala výskyt karcinomu, ne úmrtí, a ochranný účinek s rostoucím odstupem od posledního vyšetření slábl (Castañón et al. 2014).“ audit-status review-pending (articles.json a meta beze změny, audit.status v HTML hlavičce srovnán z draft na review-pending).",
+          "ref": ""
+        },
+        {
+          "type": "none",
+          "detail": "Do hlavičky audit: (HTML komentář, notes) a do data/articles.json → audit.notes připojena věta „evidence-audit 2026-12-13: 7 tvrzení, 6 supported, 1 partial (Castañón 2014 měří incidenci, ne úmrtnost; doplněna upřesňující věta); viz data/evidence-audit.json“. audit.last_reviewed beze změny.",
+          "ref": ""
+        }
+      ],
+      "followup": "Ngo 2019 (PMID 31416323) nemá v PubMed DOI. Literaturou neověřeno tvrzení, že pokles úmrtnosti v ČR nejde přičíst očkování proti HPV (argument z věku očkovaných ročníků); administrativní údaje (Eurostat, ČSÚ, MZ, cíle WHO, proočkovanost) mimo rozsah auditu.",
+      "notes": "Rešerše (Sonnet): PubMed 1 volání (get_article_metadata pro 6 PMID citovaných v článku, vše existuje, bez retrakce v metadatech); Consensus nepoužit, citované studie ověřil PubMed. Adjudikace (Opus): 2 volání PubMed, znovu metadata Castañón 2014 a Ngo 2024, u Ngo 2024 i plný text PMC10990530. Verdikty: 6 supported, 1 partial, žádné contradicted, žádný flag ani issue. Typ studie Ngo 2024 opraven na other (bez formální randomizace); článek ji jako randomizovanou neoznačuje. claim_id prázdné: data/claims.json pro článek nemá záznamy."
+    },
+    {
+      "id": "clanek-triselna-kyla-jednodenni-chirurgie-2024.html",
+      "type": "article",
+      "checked_at": "2026-12-13",
+      "run_id": "ea-2026-12-13-01",
+      "content_hash": "77febdfd54d2203b08758e060dadbc53abcfe8b4",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "write": "sonnet"
+      },
+      "calls": {
+        "pubmed": 1,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Mezinárodní doporučení pro léčbu kýl v tříslech, která v roce 2018 vydala skupina HerniaSurge a podpořily je všechny kontinentální hernilogické společnosti, uvádějí jednoznačně: jednodenní chirurgie se doporučuje pro většinu operací tříselné kýly, pokud je zajištěna následná péče.",
+          "location": "sekce „Co říká výzkum“, 1. odstavec",
+          "kind": "policy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "29330835",
+              "doi": "10.1007/s10029-017-1668-x",
+              "title": "International guidelines for groin hernia management.",
+              "year": 2018,
+              "journal": "Hernia",
+              "study_type": "guideline",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: „Day surgery is recommended for the majority of groin hernia repair provided aftercare is organized.“ Endorsement všemi pěti kontinentálními hernia společnostmi je v abstraktu také. Typ publikace v PubMed: Practice Guideline."
+        },
+        {
+          "claim_id": "",
+          "text": "Z hlediska nákladové efektivity doporučují jednodenní laparoskopickou operaci s minimem jednorázového materiálu.",
+          "location": "sekce „Co říká výzkum“, 1. odstavec",
+          "kind": "policy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "29330835",
+              "doi": "10.1007/s10029-017-1668-x",
+              "title": "International guidelines for groin hernia management.",
+              "year": 2018,
+              "journal": "Hernia",
+              "study_type": "guideline",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: „From a cost-effectiveness perspective, day-case laparoscopic IH repair with minimal use of disposables is recommended.“ Shoduje se."
+        },
+        {
+          "claim_id": "",
+          "text": "Aktualizaci doporučení z roku 2023 připravilo 30 mezinárodních expertů, mezi nimi chirurgyně z pražské Fakultní nemocnice v Motole (Stabilini et al., 2023, BJS Open).",
+          "location": "sekce „Co říká výzkum“, 1. odstavec",
+          "kind": "other",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "37862616",
+              "doi": "10.1093/bjsopen/zrad080",
+              "title": "Update of the international HerniaSurge guidelines for groin hernia management.",
+              "year": 2023,
+              "journal": "BJS Open",
+              "study_type": "guideline",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 30 mezinárodních expertů; afiliace autorky Barbora East: Fakultní nemocnice v Motole, Praha. Abstrakt aktualizace se o jednodenní chirurgii nevyjadřuje, článek ji k tomu nepoužívá. K článku existuje erratum (BJS Open 2024;8(2):zrae034, PMID 38484113); jeho obsah v metadatech není."
+        },
+        {
+          "claim_id": "",
+          "text": "Prospektivní studie sítě NIHR Global Surgery v roce 2023 sledovala 18 058 pacientů z 640 nemocnic v 83 zemích. U pacientů vhodných pro jednodenní chirurgii odešlo v zemích s vysokými příjmy domů týž den 50,0 % z nich. Komplikace byly po jednodenní operaci méně časté (upravený poměr šancí 0,39).",
+          "location": "sekce „Co říká výzkum“, 2. odstavec",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "38797188",
+              "doi": "10.1016/S2214-109X(24)00142-6",
+              "title": "Access to and quality of elective care: a prospective cohort study using hernia surgery as a tracer condition in 83 countries.",
+              "year": 2024,
+              "journal": "Lancet Glob Health",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 18 058 pacientů, 640 nemocnic, 83 zemí; u vhodných pro day-case (n=12 658) v zemích s vysokými příjmy 50,0 %; komplikace po day-case aOR 0,39 (95% CI 0,34–0,44). Výhrada článku o observačním designu je věcně správná, v abstraktu výslovně není."
+        },
+        {
+          "claim_id": "",
+          "text": "Metaanalýza devíti čínských studií s 1 176 pacienty (Zhong et al., 2023, Medicine) porovnala laparoskopickou operaci kýly v jednodenním a hospitalizačním režimu. Jednodenní režim zkrátil pobyt a snížil náklady, ve výskytu pooperačních komplikací se skupiny statisticky nelišily (poměr šancí 0,80, 95% interval spolehlivosti 0,47–1,36).",
+          "location": "sekce „Co říká výzkum“, 3. odstavec",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "36827043",
+              "doi": "10.1097/MD.0000000000032998",
+              "title": "Efficacy of laparoscopic inguinal hernia in day surgery mode and inpatient surgery mode in China: A meta-analysis.",
+              "year": 2023,
+              "journal": "Medicine (Baltimore)",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 9 studií, 1176 pacientů, pobyt i náklady nižší v day surgery, komplikace OR 0,80 (95% CI 0,47–1,36; p=0,41). Čísla se shodují. Velké velikosti efektů (SMD −7,27 pro pobyt) naznačují heterogenitu, kterou článek nezmiňuje, ale ani netvrdí."
+        },
+        {
+          "claim_id": "",
+          "text": "Německé pracoviště v Detmoldu vyhodnotilo 153 laparoskopických operací plánovaných ambulantně a 45 pacientů (29,4 %) muselo nakonec zůstat přes noc, nejčastěji kvůli podezření na krvácení. Většina z nich (82,2 %) neměla žádnou komplikaci a 77,8 % odešlo první den po operaci; invazivní zákrok potřebovali dva pacienti (Michel et al., 2026, Journal of Clinical Medicine).",
+          "location": "sekce „Co říká výzkum“, 4. odstavec",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "43030423",
+              "doi": "10.3390/jcm15218279",
+              "title": "Unplanned Inpatient Admission After Intended Outpatient Total Extraperitoneal Inguinal Hernia Repair: Precautionary Monitoring or Clinically Relevant Morbidity?",
+              "year": 2026,
+              "journal": "J Clin Med",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 153 zamýšlených ambulantních TEP, 45 (29,4 %) neplánovaně přijato, podezření na krvácení 64,4 %, 82,2 % bez komplikace, 77,8 % propuštěno 1. pooperační den, 2 pacienti s invazivním zákrokem. Retrospektivní jednocentrová deskriptivní studie, článek ji prezentuje jako zkušenost jednoho pracoviště."
+        }
+      ],
+      "summary": {
+        "supported": 6,
+        "partial": 0,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "none",
+          "detail": "Všech 5 studií už článek cituje s PMID/DOI v article-sources, žádný nový zdroj nepřidán. Do hlavičky audit: (HTML komentář, notes) a do data/articles.json → audit.notes připojena věta „evidence-audit 2026-12-13: 6 tvrzení, 6 supported; viz data/evidence-audit.json“. audit.last_reviewed ani audit-status beze změny.",
+          "ref": ""
+        }
+      ],
+      "notes": "Rešerše (Sonnet): PubMed 1 volání (get_article_metadata pro 5 PMID, všechny existují, bez retrakce); Consensus nepoužit, citované studie ověřil PubMed. Adjudikace nebyla potřeba. Mimo rozsah (administrativní statistika Eurostat, zákony, ceny, německé hybridní DRG, katarakta/apendektomie) vyřazeno. claim_id prázdné: data/claims.json pro článek nemá záznamy. Ke Stabilini 2023 existuje erratum PMID 38484113, redakce může ověřit, zda se netýká citovaných údajů."
+    },
+    {
+      "id": "clanek-prague-26-plicni-embolie-trombolyza-2026.html",
+      "type": "article",
+      "checked_at": "2026-12-13",
+      "run_id": "ea-2026-12-13-01",
+      "content_hash": "c119789607b60125eb0b08c9d57904acc3d93958",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 7,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "U těch, kterým lékaři rozpouštěli sraženinu alteplázou podanou katetrem přímo do plicnice, došlo během sedmi dnů k úmrtí, nové embolii nebo oběhovému zhroucení v 0,7 % případů, u pacientů léčených jen antikoagulací v 6,8 %. Rozdíl táhla hlavně méně oběhových zhroucení.",
+          "location": "perex a sekce Co studie porovnávala",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "42678032",
+              "doi": "10.1056/NEJMoa2608012",
+              "title": "Catheter-Directed Thrombolysis in Intermediate-High-Risk Pulmonary Embolism.",
+              "year": 2026,
+              "journal": "The New England journal of medicine",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Adjudikace znovu ověřila abstrakt v PubMed (13. 12. 2026): multicentrická otevřená RCT, 558 randomizovaných (280 vs 278), primární složený cíl do 7 dnů 2 (0,7 %) vs 19 (6,8 %), RR 0,10 (95% CI 0,02–0,44), P<0,001; rozdíl tažený hlavně nižší četností kardiorespirační dekompenzace nebo kolapsu. Tvrzení odpovídá doslova."
+        },
+        {
+          "claim_id": "",
+          "text": "Do sedmého dne mělo klinicky významné krvácení 13 pacientů ve skupině s trombolýzou (4,6 %) a 14 ve standardní skupině (5,0 %). Velké krvácení postihlo 4 pacienty (1,4 %) proti 6 (2,2 %). Krvácení do mozku ale postihlo dva pacienty po trombolýze (0,7 %) a žádného ve standardní skupině.",
+          "location": "sekce Rizika: krvácení a dvě krvácení do mozku",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "42678032",
+              "doi": "10.1056/NEJMoa2608012",
+              "title": "Catheter-Directed Thrombolysis in Intermediate-High-Risk Pulmonary Embolism.",
+              "year": 2026,
+              "journal": "The New England journal of medicine",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: BARC 13 (4,6 %) vs 14 (5,0 %), P=0,85; GUSTO 4 (1,4 %) vs 6 (2,2 %), P=0,54; intrakraniální krvácení 2 (0,7 %) vs žádné. Čísla sedí doslova; článek správně uvádí, že rozdíly v krvácení nebyly statisticky významné."
+        },
+        {
+          "claim_id": "",
+          "text": "V absolutních číslech to znamená rozdíl 6,1 procentního bodu. Převedeno na pacienty: na jednu odvrácenou příhodu by bylo potřeba léčit zhruba 16 lidí.",
+          "location": "sekce Co studie porovnávala (a poznámka k údajům)",
+          "kind": "effect",
+          "verdict": "partial",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "42678032",
+              "doi": "10.1056/NEJMoa2608012",
+              "title": "Catheter-Directed Thrombolysis in Intermediate-High-Risk Pulmonary Embolism.",
+              "year": 2026,
+              "journal": "The New England journal of medicine",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Absolutní rozdíl 6,1 p. b. ani NNT ≈ 16 v abstraktu nejsou (pravidlo: číslo mimo abstrakt = nejvýš partial). Výpočet z abstraktních podílů je aritmeticky správný (6,8 − 0,7 = 6,1 p. b.; 1/0,061 ≈ 16,4). Článek ho hned v následující větě i v poznámce k údajům výslovně označuje jako výpočet redakce platný jen pro složený cíl za první týden, takže rozsah tvrzení není širší než evidence; upřesňující věta není potřeba. Bodový odhad NNT nemá interval spolehlivosti (malý počet událostí, 21) — jen kontext pro redakci."
+        },
+        {
+          "claim_id": "",
+          "text": "V roce 2014 vyšla v témže časopise mezinárodní studie PEITHO (Guy Meyer a kolegové), v níž více než tisíc pacientů dostalo buď plnou dávku tenekteplázy do žíly, nebo placebo, vždy k heparinu. Trombolýza snížila podíl úmrtí nebo oběhového zhroucení do sedmi dnů z 5,6 na 2,6 %. Zaplatilo se za to ale krvácením: mimolebeční krvácení mělo 6,3 % pacientů proti 1,2 % a cévní mozkovou příhodu 2,4 % proti 0,2 %, u většiny šlo o krvácení.",
+          "location": "sekce Proč na tom záleží: dvanáct let starý dluh",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "24716681",
+              "doi": "10.1056/NEJMoa1302097",
+              "title": "Fibrinolysis for patients with intermediate-risk pulmonary embolism.",
+              "year": 2014,
+              "journal": "The New England journal of medicine",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Podle rešerše (abstrakt v PubMed): 1006 randomizovaných; primární cíl 2,6 % vs 5,6 %, OR 0,44, P=0,02; extrakraniální krvácení 6,3 % vs 1,2 %; mrtvice 2,4 % vs 0,2 %, z toho 10 z 12 hemoragických. Čísla i závěr sedí. Spojení „plná dávka“ abstrakt výslovně neuvádí (dávkování podle hmotnosti); není číselným tvrzením a verdikt nemění."
+        },
+        {
+          "claim_id": "",
+          "text": "V březnu 2026 vyšla, rovněž v New England Journal of Medicine, mezinárodní studie HI-PEITHO (Kenneth Rosenfield a kolegové) s 544 pacienty. Složený cíl nastal u 4,0 % pacientů po trombolýze a u 10,3 % při samotné antikoagulaci. I tam rozdíl táhla hlavně menší četnost zhroucení. Krvácení do mozku nenastalo v HI-PEITHO u nikoho. Studii financovala firma Boston Scientific.",
+          "location": "sekce Jak PRAGUE-26 zapadá mezi další studie",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "41910345",
+              "doi": "10.1056/NEJMoa2516567",
+              "title": "Ultrasound-Facilitated, Catheter-Directed Fibrinolysis for Acute Pulmonary Embolism.",
+              "year": 2026,
+              "journal": "The New England journal of medicine",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Podle rešerše (abstrakt v PubMed): 544 v ITT; primární cíl 11 (4,0 %) vs 28 (10,3 %), RR 0,39, P=0,005, tažený dekompenzací; intrakraniální krvácení žádné; financování Boston Scientific. „V březnu“ odpovídá online publikaci 28. 3. 2026 (tištěno 28. 5. 2026). Článek správně upozorňuje, že složené cíle studií nejsou totožné."
+        },
+        {
+          "claim_id": "",
+          "text": "Dánská studie STRATIFY s 210 pacienty srovnávala nízkou dávku alteplázy podanou katetrem s ultrazvukem, stejnou dávku do žíly a samotný heparin. Hlavním měřítkem bylo, kolik sraženin zůstane na CT, ne úmrtí nebo zhroucení. Katetr ale nebyl lepší než podání do žíly. Krvácení bylo po trombolýze početně častější, rozdíl nebyl statisticky významný. Autoři přesto v závěru píší, že úmrtí a krvácivé komplikace byly při trombolýze častější.",
+          "location": "sekce Jak PRAGUE-26 zapadá mezi další studie",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "41610160",
+              "doi": "10.1093/cvr/cvag038",
+              "title": "Randomized trial of low-dose, ultrasound-assisted thrombolysis or heparin for pulmonary embolism.",
+              "year": 2026,
+              "journal": "Cardiovascular research",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Podle rešerše (abstrakt v PubMed): 210 pacientů, tři ramena 1:1:1 (20 mg alteplázy USAT / i.v. / heparin), primární cíl pokles skóre trombotické nálože na CT; USAT vs i.v. bez rozdílu (P=0,88); krvácení numericky častější, nesignifikantně; závěr autorů o vyšší úmrtnosti a krvácení při nízkodávkové trombolýze. Popis v článku odpovídá včetně napětí mezi výsledky a závěrem autorů."
+        },
+        {
+          "claim_id": "",
+          "text": "Tým z Fakultní nemocnice Královské Vinohrady (první autor Josef Kroupa) to nejdřív vyzkoušel v pilotní studii s 23 pacienty (EuroIntervention, 2022). Alteplasa v ní tekla dvěma katétry, celkem 20 mg. Nikdo neměl krvácení do mozku ani život ohrožující krvácení.",
+          "location": "sekce Proč na tom záleží: dvanáct let starý dluh",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "35620984",
+              "doi": "10.4244/EIJ-D-21-01080",
+              "title": "A pilot randomised trial of catheter-directed thrombolysis or standard anticoagulation for patients with intermediate-high risk acute pulmonary embolism.",
+              "year": 2022,
+              "journal": "EuroIntervention",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Podle rešerše (abstrakt v PubMed): 23 pacientů (12 vs 11), dva katétry, 1 mg/h/katétr, celkem 20 mg; žádné krvácení BARC 5 ani 3c (3c zahrnuje intrakraniální krvácení, 5 fatální) — formulace článku z toho plyne. První autor Kroupa J, FN Královské Vinohrady."
+        },
+        {
+          "claim_id": "",
+          "text": "Poslední doporučení Evropské kardiologické společnosti pro plicní embolii, jejichž záznam jsme v PubMed ověřili, jsou z roku 2019 (PMID 31504429). Vyšla tedy před oběma novými studiemi.",
+          "location": "sekce Co výsledek znamená pro doporučené postupy",
+          "kind": "policy",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "31504429",
+              "doi": "10.1093/eurheartj/ehz405",
+              "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS).",
+              "year": 2020,
+              "journal": "European heart journal",
+              "study_type": "guideline",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "43083076",
+              "doi": "10.3390/jcdd13110569",
+              "title": "Transcatheter Directed Interventions in Pulmonary Embolism: Recent Evidence, Guidelines and Challenges.",
+              "year": 2026,
+              "journal": "Journal of cardiovascular development and disease",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "42489384",
+              "doi": "10.1016/j.jacadv.2026.102957",
+              "title": "Intervention in Acute Pulmonary Embolism: A Comparison of the 2026 AHA/ACC and 2019 ESC Guidelines.",
+              "year": 2026,
+              "journal": "JACC. Advances",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Záznam ESC 2019 existuje (Eur Heart J 2020;41(4):543–603, Practice Guideline, bez abstraktu). Adjudikace 13. 12. 2026 hledala v PubMed novější doporučení ESC pro plicní embolii typu Practice Guideline od roku 2021 — žádné nenalezeno; přehled z listopadu 2026 (PMID 43083076) uvádí, že doporučení aktualizaci teprve čekají. Confidence medium, protože jde o negativní nález v jedné databázi; formulace článku je k tomu sama omezena („jejichž záznam jsme v PubMed ověřili“). Kontext pro redakci: v roce 2026 vyšlo americké doporučení AHA/ACC (srovnání PMID 42489384); článek ho nezmiňuje, nejde o chybu."
+        }
+      ],
+      "summary": {
+        "supported": 7,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "none",
+          "detail": "Všech pět studií (PMID 42678032, 24716681, 41910345, 41610160, 35620984) i ESC 2019 (PMID 31504429) článek už cituje v article-sources s DOI a PMID; source-added není potřeba. V data/claims.json pro tento článek nejsou žádná tvrzení, claim-note odpadá. Žádné contradicted, flag ani issue; prose beze změny, audit-status beze změny (review-pending). Připojena věta evidence-audit 2026-12-13 do articles.json audit.notes a do komentáře audit: v článku.",
+          "ref": ""
+        }
+      ],
+      "notes": "Claims.json neobsahuje žádná tvrzení k tomuto článku (claim_id prázdné u všech). Vybráno 8 odborných tvrzení; administrativní údaje (Eurostat indikátory 463,75 a 107,19, financování MZ/AZV, počet center) se neověřovaly a nepočítají se mezi auditovaná. PubMed celkem 7 volání (rešerše 5: metadata PMID z článku, dvě hledání ESC guidelines, dvě dávky metadat; adjudikace 2: abstrakt PRAGUE-26 znovu doslova, hledání novějších ESC guideline pro plicní embolii od roku 2021 s nulovým výsledkem). Consensus nepoužit. Všechny citované studie existují, nejsou retrahované; 4 RCT + ESC 2019 guideline. Verdikty z abstraktů, plné texty se nečetly. Adjudikace Opus: 7 supported, 1 partial (absolutní rozdíl 6,1 p. b. a NNT ≈ 16 jsou výpočet redakce, článek je tak výslovně označuje a omezuje na složený cíl za 7 dnů; proto bez upřesňující věty a bez změny audit-statusu). Podněty pro redakci, žádný z nich není chyba: (1) „plná dávka tenekteplázy“ v PEITHO abstrakt výslovně neuvádí; (2) případná zmínka o doporučení AHA/ACC 2026 (PMID 42489384) jako kontext k větě o ESC 2019."
+    },
+    {
+      "id": "clanek-svrab-cesko-2026.html",
+      "type": "article",
+      "checked_at": "2026-12-13",
+      "run_id": "ea-2026-12-13-01",
+      "content_hash": "fa767237a1919880c05ecf4ea24f70fa65ce321e",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 5,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "V italském regionu Lazio po prvotním propadu na začátku pandemie počet hlášených případů rok od roku prudce rostl a přibývalo i ohnisek: jejich počet podle autorů vzrostl mezi lety 2020 a 2023 o 750 %, hlavně kvůli ohniskům v zařízeních dlouhodobé péče",
+          "location": "Evropa: stejný směr, různé příčiny",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "39905547",
+              "doi": "10.1186/s40249-025-01279-8",
+              "title": "Post-COVID-19 resurgence of scabies' cases in the Lazio Region, Italy: a new emerging public health threat?",
+              "year": 2025,
+              "journal": "Infectious diseases of poverty",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno. Abstrakt uvádí nárůst počtu ohnisek o 750 % mezi lety 2020 a 2023, hlavně v zařízeních dlouhodobé péče. PubMed práci řadí jako Letter, článek ji správně označuje jako krátké sdělení. Text výslovně mluví o jednom regionu, ne o celé Itálii."
+        },
+        {
+          "claim_id": "",
+          "text": "V Německu analýza dat zdravotní pojišťovny a statistického úřadu popsala růst už před pandemií: ambulantních léčených případů přibylo mezi lety 2010 a 2015 o 52,8 % na zhruba 128 000 a hospitalizací se svrabem jako hlavní diagnózou mezi lety 2010 a 2016 přibylo zhruba o 306 %",
+          "location": "Evropa: stejný směr, různé příčiny",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "34605943",
+              "doi": "10.1007/s00105-021-04895-1",
+              "title": "Epidemiology of scabies in Germany: multisource analysis of primary and secondary data",
+              "year": 2022,
+              "journal": "Der Hautarzt",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno. Čísla 52,8 % (cca 128 000 případů, 2010–2015) a cca 306 % u hospitalizací s B86 jako hlavní diagnózou (2010–2016) jsou v abstraktu doslova. Zdrojem jsou data jedné zákonné pojišťovny a Destatis."
+        },
+        {
+          "claim_id": "",
+          "text": "Systematický přehled a metaanalýza 147 studií z let 1983 až 2021 odhadla, že léčba selhává v průměru u 15,2 % pacientů; u permethrinu, nejčastějšího krému, to bylo 10,8 %, a podíl selhání u permethrinu v zahrnutých studiích rostl zhruba o 0,58 % ročně. Autoři ale zároveň upozorňují, že rezistenci roztočů žádná ze zahrnutých studií přímo netestovala",
+          "location": "Proč svrab přibývá, selhání léčby",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "37625798",
+              "doi": "10.1093/bjd/ljad308",
+              "title": "Failure of scabies treatment: a systematic review and meta-analysis",
+              "year": 2024,
+              "journal": "The British journal of dermatology",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno. Abstrakt obsahuje všechna čísla (147 studií, 15,2 %, 10,8 %, 0,58 % ročně) i větu, že rezistenci žádná studie netestovala. Vysokou heterogenitu (I2 95,3 %) text neuvádí. Protože ale článek sám formuluje opatrně a připomíná, že rezistence testována nebyla, není to důvod k zásahu."
+        },
+        {
+          "claim_id": "",
+          "text": "Německý přehled připomíná, že přímý důkaz rezistence na permethrin zatím chybí, přibývá ale dobře doložených případů špatné odpovědi na léčbu. Mezi známé příčiny selhání patří nesprávné nanesení krému, neléčení kontaktů a neúplná dekontaminace prádla",
+          "location": "Proč svrab přibývá, selhání léčby",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "34615594",
+              "doi": "10.3238/arztebl.m2021.0296",
+              "title": "Scabies: Epidemiology, Diagnosis, and Treatment",
+              "year": 2021,
+              "journal": "Deutsches Arzteblatt international",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno, abstrakt říká totéž téměř doslova. Jde o narativní přehled, ne systematický. Článek ho nazývá přehledem, takže označení sedí."
+        },
+        {
+          "claim_id": "",
+          "text": "ze 102 pacientů mělo svrab i dva až šest týdnů po léčbě 25, tedy 24,5 %. Ve skupině s neúspěšnou léčbou byli častěji pacienti s těžším průběhem, s léčbou jen permethrinem a bez zvláštních opatření s prádlem a oblečením",
+          "location": "Proč svrab přibývá, selhání léčby",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "40401877",
+              "doi": "10.5826/dpc.1502a5077",
+              "title": "Scabies Management Outcomes: Identification of Risk Factors for Treatment Success or Failure",
+              "year": 2025,
+              "journal": "Dermatology practical & conceptual",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno, čísla odpovídají abstraktu. Jde o malou prospektivní observační studii z jednoho pracoviště a popisuje souvislosti, ne příčiny. Článek ale píše jen „byli častěji“, tedy jako souvislost, takže formulace odpovídá."
+        },
+        {
+          "claim_id": "",
+          "text": "Přehled v Nature Reviews Disease Primers shrnuje, proč je léčba obtížná: dostupné léky působí krátce, nezabijí všechna vývojová stadia roztoče, a proto jsou potřeba aspoň dvě po sobě jdoucí kúry. Chybí také rychlý a levný diagnostický test",
+          "location": "Proč svrab přibývá, selhání léčby",
+          "kind": "mechanism",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "39362885",
+              "doi": "10.1038/s41572-024-00552-8",
+              "title": "Scabies",
+              "year": 2024,
+              "journal": "Nature reviews. Disease primers",
+              "study_type": "other",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno přečtením abstraktu při adjudikaci. Abstrakt doslova uvádí krátký poločas léků, to, že nezabijí všechna vývojová stadia, potřebu aspoň dvou po sobě jdoucích kúr a chybějící rychlý, levný a přesný diagnostický test."
+        },
+        {
+          "claim_id": "",
+          "text": "Rozškrábaná kůže otevírá cestu bakteriím, které mohou vyvolat sepsi a selhání orgánů. Nejvíc ohrožení jsou podle SZÚ lidé s oslabenou imunitou, s neurologickým onemocněním nebo Alzheimerovou nemocí, diabetici, pacienti na onkologické léčbě a starší lidé v ústavní péči.",
+          "location": "Domovy pro seniory, nemocnice a čtyři úmrtí",
+          "kind": "mechanism",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "39362885",
+              "doi": "10.1038/s41572-024-00552-8",
+              "title": "Scabies",
+              "year": 2024,
+              "journal": "Nature reviews. Disease primers",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt potvrzuje jádro tvrzení: sekundární bakteriální infekce jsou časté a vedou k sepsi, nekrotizující infekci měkkých tkání a poškození ledvin. Výčet rizikových skupin v abstraktu není. Článek ho ale výslovně připisuje SZÚ, takže jde o převzaté stanovisko úřadu, které literatura neověřuje. Úpravu textu nenavrhuji, protože formulace nepřekračuje to, co článek připisuje úřadu."
+        },
+        {
+          "claim_id": "",
+          "text": "Jsou to místa, kde lidé spolu žijí dlouho a blízko, kde personál pečuje o mnoho klientů a kde se nákaza snadno přenese dřív, než ji někdo pozná.",
+          "location": "Domovy pro seniory, nemocnice a čtyři úmrtí",
+          "kind": "mechanism",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "38575893",
+              "doi": "10.1186/s12879-024-09167-6",
+              "title": "Risk factors for scabies in hospital: a systematic review",
+              "year": 2024,
+              "journal": "BMC infectious diseases",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "20332371",
+              "doi": "10.1093/ageing/afq029",
+              "title": "Types of infectious outbreaks and their impact in elderly care facilities: a review of the literature",
+              "year": 2010,
+              "journal": "Age and ageing",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Systematický přehled 12 nemocničních studií (Kim 2024, registrovaný v PROSPERO, postup podle PRISMA) jmenuje jako rizikové faktory pobyt v zařízení dlouhodobé péče, častý kontakt s pacienty a chybějící ochranné pomůcky. Výslovně také uvádí, že nespecifické kožní projevy vedou k opožděné diagnóze a častému přenosu v nemocnici, což odpovídá části „přenese dřív, než ji někdo pozná“. Starší přehled (Utsumi 2010) slouží jen jako kontext. Věta je obecná a k přenositelnosti na Česko nemá výhrady. Česká čísla v odstavci (16 hromadných výskytů, 258 nemocných) jsou administrativní data SZÚ a literatura je neověřuje."
+        }
+      ],
+      "summary": {
+        "supported": 7,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "Kim 2024 (BMC Infect Dis, PMID 38575893, DOI 10.1186/s12879-024-09167-6) připojen do article-sources, existující skupina „Recenzované studie (ověřeno v PubMed 24. 11. 2026)“, k větě o přenosu svrabu v domovech pro seniory a zdravotnických zařízeních",
+          "ref": ""
+        },
+        {
+          "type": "none",
+          "detail": "Bez claim-note: data/claims.json nemá k tomuto článku žádné tvrzení. Bez flagged a bez issue: žádný verdikt není contradicted. audit-status zůstává review-pending. Do audit: komentáře a articles.json audit.notes připojena věta evidence-audit 2026-12-13: 8 tvrzení, 7 supported, 1 partial.",
+          "ref": ""
+        }
+      ],
+      "followup": "Z literatury neověřeno (nepatří do studií): klinická doporučení MZ ČR v článku (inkubační doba 2–6 týdnů, souběžná léčba domácnosti, praní na 60 °C) ověřit proti doporučeným postupům (IUSTI/ECDC), ne proti studiím.",
+      "notes": "PubMed: rešerše 3 volání (metadata 6 citovaných PMID, search k ohniskům v zařízeních dlouhodobé péče, metadata 2 kandidátů), adjudikace 1 volání (abstrakty PMID 39362885 a 38575893), zápis 1 kontrolní volání metadat Kim 2024 (ročník, číslo, strana 353). Consensus nepoužit. Všech 6 studií citovaných v článku (PMID 37625798, 39905547, 34605943, 40401877, 34615594, 39362885) existuje, žádná není stažená, DOI a roky odpovídají (Hautarzt 2022 = online 2021). claims.json tvrzení tohoto článku neobsahuje, proto claim_id prázdný. Jediný partial (sepse a rizikové skupiny) není rozpor: mechanismus sekundární bakteriální infekce literatura potvrzuje, výčet rizikových skupin je stanovisko SZÚ a článek ho tak uvádí; úprava textu se nenavrhuje. Utsumi 2010 jen kontext, do zdrojů nepřidán. Česká čísla SZÚ a ISIN (11 701 případů, meziroční růst o 42 %, 16 ohnisek, 4 úmrtí, 65 nemocí z povolání) jsou administrativní údaje a do počtu auditovaných tvrzení se nezahrnují. Na vědomí redakci bez nutnosti zásahu: metaanalýza Mbuagbaw má I2 95,3 %, studie Azzolina je malá a z jednoho pracoviště; formulace v článku jsou přiměřeně opatrné."
+    },
+    {
+      "id": "clanek-srdecni-selhani-rok-po-propusteni-2026.html",
+      "type": "article",
+      "checked_at": "2026-12-13",
+      "run_id": "ea-2026-12-13-01",
+      "content_hash": "bbdfa27a2b634d48d80811014af86b8839e1517c",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "write": "sonnet"
+      },
+      "calls": {
+        "pubmed": 7,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Síťová metaanalýza 53 randomizovaných studií s 12 356 pacienty (Van Spall et al., 2017) zjistila, že domácí návštěvy sester snížily úmrtnost z jakékoli příčiny (relativní riziko 0,78) i počet rehospitalizací (poměr 0,65).",
+          "location": "Co o návazné péči říká výzkum",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "28233442",
+              "doi": "10.1002/ejhf.765",
+              "title": "Comparative effectiveness of transitional care services in patients discharged from the hospital with heart failure: a systematic review and network meta-analysis.",
+              "year": 2017,
+              "journal": "European Journal of Heart Failure",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 53 RCT, 12 356 pacientů; domácí návštěvy sester RR 0,78 (95% CI 0,62-0,98) pro celkovou úmrtnost a IRR 0,65 (0,49-0,86) pro rehospitalizace. Bez retrakce a korekce v PubMed. 0,65 je incidence rate ratio, článek říká obecně poměr, což je v pořádku."
+        },
+        {
+          "claim_id": "",
+          "text": "Úmrtnost i rehospitalizace snížily také specializované ambulance srdečního selhání (obojí poměr 0,80), případové vedení sestrou jen rehospitalizace; telefonická podpora, telemonitoring, intervence lékárníka a edukace klinické výsledky významně nezlepšily.",
+          "location": "Co o návazné péči říká výzkum",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "28233442",
+              "doi": "10.1002/ejhf.765",
+              "title": "Comparative effectiveness of transitional care services in patients discharged from the hospital with heart failure: a systematic review and network meta-analysis.",
+              "year": 2017,
+              "journal": "European Journal of Heart Failure",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: ambulance RR 0,80 / IRR 0,80; nurse case management IRR 0,77 jen rehospitalizace; ostatní služby bez významného klinického přínosu. Pozn.: analýza neuvádí významný rozdíl v komparativní účinnosti mezi službami, označení nejúčinnější služba v infografice znamená nejvyšší P-score; redakce může zvážit doplnění."
+        },
+        {
+          "claim_id": "",
+          "text": "Přehled 47 studií pro AHRQ (Feltner et al., 2014): domácí návštěvy a multidisciplinární ambulance snížily rehospitalizace i úmrtnost, telemonitoring ani edukace ne; strukturovaná telefonická podpora snížila rehospitalizace pro srdeční selhání i úmrtnost, ne rehospitalizace z jakékoli příčiny.",
+          "location": "Co o návazné péči říká výzkum",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "24862840",
+              "doi": "10.7326/M14-0083",
+              "title": "Transitional care interventions to prevent readmissions for persons with heart failure: a systematic review and meta-analysis.",
+              "year": 2014,
+              "journal": "Annals of Internal Medicine",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 47 RCT, financováno AHRQ; vše odpovídá. Omezení: heterogenní a ne vždy popsaná běžná péče."
+        },
+        {
+          "claim_id": "",
+          "text": "Novější přehledy (Li et al. 2020 a 2021, Bamforth et al. 2021) ukazují stejný směr.",
+          "location": "Co o návazné péči říká výzkum",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "33158744",
+              "doi": "10.1016/j.jamda.2020.09.019",
+              "title": "The Effectiveness of Transitional Care Interventions on Health Care Utilization in Patients Discharged From the Hospital With Heart Failure: A Systematic Review and Meta-Analysis.",
+              "year": 2021,
+              "journal": "Journal of the American Medical Directors Association",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "33662861",
+              "doi": "10.1016/j.ijnurstu.2021.103902",
+              "title": "The effectiveness of transitional care interventions for adult people with heart failure on patient-centered health outcomes: A systematic review and meta-analysis including dose-response relationship.",
+              "year": 2021,
+              "journal": "International Journal of Nursing Studies",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "33886582",
+              "doi": "10.1371/journal.pone.0249542",
+              "title": "Strategies to prevent hospital readmission and death in patients with chronic heart failure, chronic obstructive pulmonary disease, and chronic kidney disease: A systematic review and meta-analysis.",
+              "year": 2021,
+              "journal": "PLoS ONE",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Všechny tři existují a jsou meta-analýzy RCT. Li 2020 (JAMDA): readmise RR 0,89, pro SS 0,78. Li 2021 (IJNS): mortalita RR 0,82. Bamforth 2021: úmrtnost RR 0,73, rehospitalizace pro SS RR 0,71. Směr souhlasí. Označení Li 2021 je dvojznačné (víc přehledů téhož autora z 2021), proto jsou DOI nově ve viditelných zdrojích. Text mluví jen o směru, ne o číslech."
+        },
+        {
+          "claim_id": "",
+          "text": "Výzkum ukazuje, že nejvíc fungují domácí návštěvy sester a specializované ambulance, zatímco samotný telemonitoring nebo edukační materiály výsledky v metaanalýzách nezlepšily.",
+          "location": "Co s tím (doporučení pro pojišťovny)",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "28233442",
+              "doi": "10.1002/ejhf.765",
+              "title": "Comparative effectiveness of transitional care services in patients discharged from the hospital with heart failure: a systematic review and network meta-analysis.",
+              "year": 2017,
+              "journal": "European Journal of Heart Failure",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "24862840",
+              "doi": "10.7326/M14-0083",
+              "title": "Transitional care interventions to prevent readmissions for persons with heart failure: a systematic review and meta-analysis.",
+              "year": 2014,
+              "journal": "Annals of Internal Medicine",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Obě metaanalýzy staví domácí návštěvy a multidisciplinární ambulance na první místo a telemonitoring i edukaci označují za neúčinné. Formulace nejvíc fungují je zjednodušení: Van Spall nenašel významný rozdíl mezi službami a Feltner řadí do účinných i strukturovanou telefonickou podporu. Účinek roste s intenzitou a multidisciplinaritou (Li 2020, 2021)."
+        },
+        {
+          "claim_id": "",
+          "text": "Všechny studie pocházejí ze zahraničí a obvyklá péče byla v každé zemi jiná; účinek v Česku nelze z nich spočítat.",
+          "location": "Co o návazné péči říká výzkum",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "24862840",
+              "doi": "10.7326/M14-0083",
+              "title": "Transitional care interventions to prevent readmissions for persons with heart failure: a systematic review and meta-analysis.",
+              "year": 2014,
+              "journal": "Annals of Internal Medicine",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Feltner uvádí jako omezení heterogenní a nedostatečně popsanou usual care. Absence českých studií nebyla cíleně ověřena; jde o přiznané omezení článku. Přenositelnost do ČR není doložena ani vyvrácena, což článek správně uvádí."
+        }
+      ],
+      "summary": {
+        "supported": 6,
+        "partial": 0,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "Do Recenzované literatury doplněny Li 2020 (JAMDA), Li 2021 (IJNS), Bamforth 2021 (PLoS One) s DOI a PMID; Van Spall a Feltner už byly citovány.",
+          "ref": "33158744, 33662861, 33886582"
+        },
+        {
+          "type": "card-note",
+          "detail": "Věta evidence-audit 2026-12-13 připojena do audit komentáře v hlavičce HTML; articles.json u článku audit.notes nemá.",
+          "ref": ""
+        }
+      ],
+      "followup": "Vynechána administrativní data OECD/ÚZIS, plán MZ a doporučení; redakce může upřesnit formulaci nejvíc fungují a označení Li 2021.",
+      "notes": "PubMed 7 volání (1 chybné lookup, 1 hledání ACSC bez výsledků, tvrzení vynecháno). Consensus nepoužit. Tvrzení v data/claims.json pro článek nenalezena."
+    },
+    {
+      "id": "clanek-skolni-obedy-6-nova-pravidla-2026.html",
+      "type": "article",
+      "checked_at": "2026-12-13",
+      "run_id": "ea-2026-12-13-01",
+      "content_hash": "53ed7d14911bd9aac158f554f81d7334b91ad1e0",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 7,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Standardy pro školní jídla zvýšily příjem ovoce a snížily příjem tuku, nasycených tuků a sodíku. Celkový energetický příjem se neměnil a u hmotnosti dětí studie většinou významný pokles nenašly.",
+          "location": "sekce „Co říkají data o zdraví dětí“, odstavec o meta-analýze Micha et al. 2018",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "29596440",
+              "doi": "10.1371/journal.pone.0194555",
+              "title": "Effectiveness of school food environment policies on children's dietary behaviors: A systematic review and meta-analysis.",
+              "year": 2018,
+              "journal": "PLoS One",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt ověřen v PubMed při adjudikaci. Pro standardy školních jídel uvádí vyšší příjem ovoce (0,76 porce/den, n = 2), nižší celkový tuk (−1,49 % energie), nasycený tuk (−0,93 % energie) a sodík (−170 mg/den), celkové kalorie beze změny (−38 kcal/den, nevýznamné). U 17 studií adipozity „significant decreases were generally not identified“. Článek uvádí jen směry, což abstrakt dokládá. Výhrady k síle důkazu: efekt na ovoce stojí jen na 2 odhadech a 17 studií adipozity zahrnuje všechny typy školních politik, nejen standardy jídel. Studie už je ve zdrojích článku."
+        },
+        {
+          "claim_id": "",
+          "text": "Americká analýza zákona Healthy, Hunger-Free Kids Act z roku 2010 (Kenney et al., 2020, Health Affairs, doi.org/10.1377/hlthaff.2020.00133) nenašla souvislost s obezitou u dětí celkově. U dětí v chudobě ale riziko obezity po zavedení standardů každý rok klesalo a v roce 2018 byla prevalence o 47 % nižší, než by se bez zákona čekalo.",
+          "location": "sekce „Co říkají data o zdraví dětí“, odstavec o Kenney et al. 2020",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "32634356",
+              "doi": "10.1377/hlthaff.2020.00133",
+              "title": "Impact Of The Healthy, Hunger-Free Kids Act On Obesity Trends.",
+              "year": 2020,
+              "journal": "Health Aff (Millwood)",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova uvádí, že celkově nebyla žádná významná souvislost, že u dětí v chudobě riziko obezity po zavedení zákona každý rok klesalo a že prevalence byla v roce 2018 o 47 % nižší, než by se bez zákona čekalo. Číslo 47 % je v abstraktu. Design je přerušená časová řada 2003–2018, 173 013 dětí z National Survey of Children's Health. Jde o pozorovací studii, tedy o souvislost, ne o prokázanou příčinu, a formulace článku je s tím v souladu. Zákon zpřísnil i standardy snídaní a Smart Snacks, ne jen obědů. K článku existuje erratum (PMID 32897782, Health Aff 2020;39(9):1650, doi 10.1377/hlthaff.2020.01461) bez dostupného abstraktu. Retrakce není. Abstrakt zůstává platný, redakce může zvážit zmínku o erratu u zdroje. Studie už je ve zdrojích článku."
+        },
+        {
+          "claim_id": "",
+          "text": "Dehydratované výrobky, solené kořenicí směsi, slazené nápoje, výrobky se sladidly a masné výrobky řadí k ultrazpracovaným potravinám a odkazuje na sérii prací v časopise The Lancet z listopadu 2025.",
+          "location": "sekce „Proč zůstala právě sůl a cukr“ (referát důvodové zprávy)",
+          "kind": "policy",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "41270766",
+              "doi": "10.1016/S0140-6736(25)01565-X",
+              "title": "Ultra-processed foods and human health: the main thesis and the evidence.",
+              "year": 2025,
+              "journal": "Lancet",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "41270767",
+              "doi": "10.1016/S0140-6736(25)01566-1",
+              "title": "Policies to halt and reverse the rise in ultra-processed food production, marketing, and consumption.",
+              "year": 2025,
+              "journal": "Lancet",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "41270764",
+              "doi": "10.1016/S0140-6736(25)01567-3",
+              "title": "Towards unified global action on ultra-processed foods: understanding commercial determinants, countering corporate power, and mobilising a public health response.",
+              "year": 2025,
+              "journal": "Lancet",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Věta referuje obsah důvodové zprávy a článek ji jako zprávu ministerstva přisuzuje. PubMed potvrzuje, že třídílná série The Lancet existuje: vyšla online 18. 11. 2025, tištěně Lancet 2025;406(10520), 6. 12. 2025, takže „z listopadu 2025“ sedí. Díl 1 (přehled s metaanalýzami) uvádí, že dieta založená na ultrazpracovaných potravinách zvyšuje riziko chronických nemocí, a opírá to o více než 100 prospektivních studií, metaanalýz a RCT. Abstrakty ale nevyjmenovávají, které konkrétní kategorie (dehydratované výrobky, solené kořenicí směsi, sladidla, masné výrobky) do ultrazpracovaných potravin patří. Zařazení je tvrzení důvodové zprávy, recenzovanou literaturou v abstraktu nedoložené. U masných výrobků nejsou podle klasifikace NOVA všechny ultrazpracované. Proto partial. Text článku je korektní referát, oprava není potřeba. Díl 1 série doplněn do zdrojů článku."
+        },
+        {
+          "claim_id": "",
+          "text": "Žádná z těch studií neříká, co udělá česká změna. Ukazují ale, že standardy měří hlavně složení jídla, sůl a tuk.",
+          "location": "sekce „Co říkají data o zdraví dětí“, závěr odstavce o studiích",
+          "kind": "mechanism",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "29596440",
+              "doi": "10.1371/journal.pone.0194555",
+              "title": "Effectiveness of school food environment policies on children's dietary behaviors: A systematic review and meta-analysis.",
+              "year": 2018,
+              "journal": "PLoS One",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "První věta správně omezuje přenositelnost: obě studie pocházejí ze zahraničí (meta-analýza z USA/Kanady a Evropy/NZ, Kenney z USA) a o ČR nic neříkají. Druhá věta je výklad redakce. Abstrakt Micha et al. pro standardy jídel dokládá účinek na složení stravy (ovoce, tuk, nasycený tuk, sodík), ne na kalorie ani hmotnost, a v tom výklad sedí. Cukr nebo slazené nápoje abstrakt dokládá jen u standardů pro konkurenční potraviny, ne u standardů jídel. Je to zahraniční evidence k tvrzení vztaženému na český návrh, proto partial kvůli přenositelnosti. Úprava textu není potřeba."
+        },
+        {
+          "claim_id": "",
+          "text": "Kde je jejich účinek nejvýraznější, tedy u dětí z chudších rodin, nemá česká důvodová zpráva vlastní odhad.",
+          "location": "sekce „Co říkají data o zdraví dětí“, závěr odstavce o studiích",
+          "kind": "policy",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "32634356",
+              "doi": "10.1377/hlthaff.2020.00133",
+              "title": "Impact Of The Healthy, Hunger-Free Kids Act On Obesity Trends.",
+              "year": 2020,
+              "journal": "Health Aff (Millwood)",
+              "study_type": "cohort",
+              "found_via": "article",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Rešerše tuto větu neuvedla doslovně a ohodnotila ji no-evidence. Při adjudikaci je opravena na doslovné znění a překlasifikována. Odborná část „účinek je nejvýraznější u dětí z chudších rodin“ stojí na jediné americké studii s přerušenou časovou řadou (Kenney 2020). Ta ukazuje souvislost s poklesem obezity u dětí v chudobě, ne obecně „nejvýraznější účinek“ standardů. Meta-analýza Micha et al. podle socioekonomického statusu v abstraktu nerozlišuje. Jde o zahraniční evidenci z jedné studie, takže přenositelnost na ČR není ověřená, proto partial. Část o tom, že důvodová zpráva nemá vlastní odhad, je administrativní fakt mimo dosah PubMed. Rešerše v PubMed nenašla žádnou českou recenzovanou studii o dopadu školních výživových norem (0 výsledků). Předchozí věta článku čtenáře na omezenou přenositelnost upozorňuje, proto se úprava textu nenavrhuje. K posouzení redakcí: zvážit, zda větu výslovně nevázat na americkou studii."
+        }
+      ],
+      "summary": {
+        "supported": 2,
+        "partial": 3,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "Monteiro CA et al. 2025, Lancet 406(10520):2667–2684 (díl 1 série The Lancet o ultrazpracovaných potravinách) doplněn do article-sources za Kenney 2020 (skupina sources-group-h v článku chybí, Micha a Kenney jsou v hlavním seznamu); k referátu důvodové zprávy v oddílu „Proč zůstala právě sůl a cukr“",
+          "ref": "41270766"
+        },
+        {
+          "type": "none",
+          "detail": "Hlavička audit: (notes) a articles.json audit.notes: připojena věta „evidence-audit 2026-12-13: 5 tvrzení, 2 supported, 3 partial …; viz data/evidence-audit.json“. V data/claims.json pro článek nejsou záznamy, claim-note odpadá. Bez contradicted, bez flagu a issue. audit-status, published, date, number ani audit.last_reviewed se nemění; prose beze změny.",
+          "ref": ""
+        }
+      ],
+      "notes": "Přečten článek (text, zdroje, audit komentář); v data/claims.json nejsou pro tento článek žádné záznamy, claim_id prázdné. Rešerše (Sonnet): PubMed 5 volání (2× metadata citovaných PMID 29596440 a 32634356, 1× vyhledání série The Lancet o ultrazpracovaných potravinách, 1× vyhledání české recenzované studie o školní stravě = 0 výsledků, 1× metadata tří dílů série), Consensus nepoužit (PubMed nalezl cílené studie). Adjudikace (Opus): 2 volání PubMed (metadata Micha, Kenney a erratum; metadata tří dílů série The Lancet). Finální verdikty: 2 supported (Micha 2018, Kenney 2020; obě studie už jsou ve zdrojích článku a abstrakty tvrzení doslovně dokládají), 3 partial (referát důvodové zprávy o zařazení výrobků mezi ultrazpracované potraviny: série existuje a datum sedí, výčet kategorií z abstraktů neplyne; výklad „standardy měří hlavně složení jídla, sůl a tuk“ a věta o nejvýraznějším účinku u dětí z chudších rodin: zahraniční evidence, přenositelnost na ČR, druhé stojí na jediné americké studii). Páté tvrzení rešerše zapsala parafrází jako no-evidence, adjudikace ho nahradila doslovnou větou z článku a překlasifikovala na partial. Kenney 2020 má erratum (PMID 32897782, doi 10.1377/hlthaff.2020.01461), retrakce není. Na redakci zůstává: zda u zdroje Kenney zmínit erratum a zda větu o „nejvýraznějším účinku“ výslovně vázat na americkou studii; úprava textu nenavržena, protože předchozí věta článku omezení přenositelnosti uvádí. Jako tvrzení se nezapisuje (administrativa a statistika): údaje analýzy SZÚ (42 %, 48 %, 91 %, 90 %), WHO COSI 21,0 % / 8,9 %, EHIS 7,7 % / 12,4 % / 19,8 % / 16,5 %, KPE 2,96 a obsah návrhu vyhlášky a termíny."
+    },
+    {
+      "id": "indicator:hospitalizace_acsc",
+      "type": "indicator",
+      "checked_at": "2026-12-13",
+      "run_id": "ea-2026-12-13-01",
+      "content_hash": "805548b20b00f7a27dd05fa135f3753a8f796b33",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 7,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Indikátor je proxy — nemůže izolovat efekt primární péče od dostupnosti specialistů, kvality nemocnic a pacientského chování. (definice: Nepřímý indikátor kvality primární péče.)",
+          "location": "limitations + definition",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "22645236",
+              "doi": "10.1093/eurpub/cks053",
+              "title": "The relationship between avoidable hospitalization and accessibility to primary care: a systematic review.",
+              "year": 2013,
+              "journal": "Eur J Public Health",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "31029134",
+              "doi": "10.1186/s12913-019-4098-x",
+              "title": "Hospitalizations for ambulatory care sensitive conditions as an indicator of access to primary care and excess of bed supply.",
+              "year": 2019,
+              "journal": "BMC Health Serv Res",
+              "study_type": "cross-sectional",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "23972001",
+              "doi": "10.1186/1472-6963-13-336",
+              "title": "A systematic review of evidence on the association between hospitalisation for chronic disease related ambulatory care sensitive conditions and primary health care resourcing.",
+              "year": 2013,
+              "journal": "BMC Health Serv Res",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzeno z abstraktů. Rosano 2013 (51 prací): 72,5 % našlo inverzní vztah dostupnosti primární péče a ACSC hospitalizací; autoři podporují použití ACSC jako ukazatele kvality primární péče, ale jen s vhodnou adjustací. Kim 2019 (252 okresů v Koreji): míru ACSC zvyšuje i hustota lůžek v malých a středních nemocnicích a sociální deprivace. Gibson 2013: vztah ke zdrojům primární péče neprůkazný (7 z 12 měr významných), nejednotné definice. Literatura tedy charakter proxy potvrzuje. Konkrétně jmenované zkreslující faktory (dostupnost specialistů, kvalita nemocnic) abstrakty doslova neuvádějí, uvádějí ale jiné (nabídka lůžek, deprivace), takže obecné tvrzení platí."
+        },
+        {
+          "claim_id": "",
+          "text": "ČR vyšší než OECD průměr indikuje suboptimální koordinaci primární péče. / vyšší hodnoty znamenají, že systém nedokáže udržet pacienta mimo nemocnici.",
+          "location": "method_notes + patient_story (4. odstavec)",
+          "kind": "mechanism",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "25216664",
+              "doi": "10.1093/fampra/cmu053",
+              "title": "Organizational aspects of primary care related to avoidable hospitalization: a systematic review.",
+              "year": 2014,
+              "journal": "Fam Pract",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "22645236",
+              "doi": "10.1093/eurpub/cks053",
+              "title": "The relationship between avoidable hospitalization and accessibility to primary care: a systematic review.",
+              "year": 2013,
+              "journal": "Eur J Public Health",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "31029134",
+              "doi": "10.1186/s12913-019-4098-x",
+              "title": "Hospitalizations for ambulatory care sensitive conditions as an indicator of access to primary care and excess of bed supply.",
+              "year": 2019,
+              "journal": "BMC Health Serv Res",
+              "study_type": "cross-sectional",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Vazbu na primární péči literatura podporuje, ale přes dostupnost a kontinuitu, ne přes koordinaci. van Loenen 2014 (49 studií, země s vysokými příjmy): ACSC hospitalizace snižuje dostatek praktických lékařů a dlouhodobá kontinuita vztahu lékař–pacient; u programů disease management jsou výsledky nekonzistentní a u mnoha dalších organizačních prvků chybí evidence. Kim 2019: vyšší hodnota odráží i nadbytek nemocničních lůžek a deprivaci. Rosano 2013 vyžaduje adjustaci. Číst rozdíl ČR proti průměru OECD jako doklad selhání koordinace je silnější, než evidence unese. Studie jsou zahraniční a ČR nezkoumají, takže přenositelnost je omezená. Samotné srovnání 592 proti 473 je datový údaj OECD, ne předmět literární rešerše."
+        },
+        {
+          "claim_id": "",
+          "text": "Politické páky: kapitační indikátor pro praktika za kontrolu chronických nemocí (UK QOF); rozšíření home-based care; telemonitoring pro srdeční selhání a CHOPN; pacientská edukace; integrace praktik, specialistů a sester.",
+          "location": "patient_story (4. odstavec)",
+          "kind": "efficacy",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "37216272",
+              "doi": "10.1093/eurheartj/ehad280",
+              "title": "Telemonitoring for heart failure: a meta-analysis.",
+              "year": 2023,
+              "journal": "Eur Heart J",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "38241978",
+              "doi": "10.1016/j.hrtlng.2024.01.003",
+              "title": "Telehealth care and remote monitoring strategies in heart failure patients: A systematic review and meta-analysis.",
+              "year": 2024,
+              "journal": "Heart Lung",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "25216664",
+              "doi": "10.1093/fampra/cmu053",
+              "title": "Organizational aspects of primary care related to avoidable hospitalization: a systematic review.",
+              "year": 2014,
+              "journal": "Fam Pract",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Podpořena je jen jedna páka, telemonitoring u srdečního selhání. Scholte 2023 (92 studií, 36 549 pacientů): první hospitalizace pro srdeční selhání OR 0,81 (95% CI 0,74–0,88). Opravu z roku 2025 (PMID 40838796, v PMC) jsem přečetl: změnila jen souhrnný odhad celkových hospitalizací pro srdeční selhání z 0,85 (0,76–0,96) na HR 0,82 (0,72–0,92) a závěry podle autorů platí dál. Masotta 2024 jde stejným směrem (abstrakt ověřila rešerše). Jde o pacienty se srdečním selháním, ne o populační míru ACSC, a metody telemonitoringu se liší. van Loenen 2014: programy disease management mají nekonzistentní výsledky. QOF, telemonitoring u CHOPN, home-based care, edukace a integrace týmu ověřeny nebyly (strop volání). Kandidát k QOF (PMID 25389120) byl nalezen, abstrakt ale přečten nebyl. Evidence je zahraniční a efekt na ACSC v ČR neověřen."
+        }
+      ],
+      "summary": {
+        "supported": 1,
+        "partial": 2,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "Do pole literature karty indicators/hospitalizace_acsc.json (pole dosud chybělo) vložen Rosano 2013 (PMID 22645236, DOI 10.1093/eurpub/cks053, Eur J Public Health, systematic review) k definition a limitations (ukazatel je nepřímý): 51 prací z let 1990–2010, 72,5 % našlo inverzní vztah dostupnosti primární péče a míry ACSC hospitalizací; použití jako ukazatele kvality jen s vhodnou adjustací.",
+          "ref": ""
+        },
+        {
+          "type": "source-added",
+          "detail": "Do pole literature karty vložen van Loenen 2014 (PMID 25216664, DOI 10.1093/fampra/cmu053, Fam Pract, systematic review) k method_notes a patient_story, 4. odstavec: 49 studií, ACSC hospitalizace snižuje dostatek praktických lékařů a kontinuita péče; disease management nekonzistentní.",
+          "ref": ""
+        },
+        {
+          "type": "source-added",
+          "detail": "Do pole literature karty vložen Kim 2019 (PMID 31029134, DOI 10.1186/s12913-019-4098-x, BMC Health Serv Res, cross-sectional) k limitations a method_notes: 252 korejských okresů, míra ACSC nepřímo s hustotou praktických lékařů, přímo s hustotou lůžek malých a středních nemocnic a s deprivací.",
+          "ref": ""
+        },
+        {
+          "type": "source-added",
+          "detail": "Do pole literature karty vložen Scholte 2023 (PMID 37216272, DOI 10.1093/eurheartj/ehad280, Eur Heart J, meta-analysis) k telemonitoringu u srdečního selhání v patient_story, 4. odstavec: první hospitalizace pro srdeční selhání OR 0,81 (0,74–0,88); v poznámce uvedena oprava 2025 (PMID 40838796), závěry beze změny.",
+          "ref": ""
+        },
+        {
+          "type": "card-note",
+          "detail": "Do pole limitations karty indicators/hospitalizace_acsc.json připojena jedna upřesňující věta s citací (jen Opus, k measurement tvrzení o proxy povaze ukazatele, verdikt supported): „Vyšší hodnota nemusí znamenat jen slabší primární péči: ve studii 252 korejských okresů souvisela míra ACSC hospitalizací nepřímo s hustotou praktických lékařů, ale přímo s hustotou lůžek v malých a středních nemocnicích a se sociální deprivací (Kim 2019, BMC Health Serv Res, PMID 31029134).“ Ostatní text karty beze změny; nově vložená formulace čeká na schválení redakce.",
+          "ref": ""
+        },
+        {
+          "type": "card-note",
+          "detail": "Poznámka redakci k verdiktu partial u method_notes („ČR vyšší než OECD průměr indikuje suboptimální koordinaci primární péče“) a patient_story, 4. odstavec: přehledy (van Loenen 2014, PMID 25216664; Rosano 2013, PMID 22645236) spojují nižší míru ACSC s dostatkem praktických lékařů, s dostupností a s kontinuitou péče. Koordinaci jako takovou nedokládají a u programů disease management mají nekonzistentní výsledky. Kim 2019 (PMID 31029134) ukazuje, že míru zvyšuje i nabídka nemocničních lůžek a deprivace. Navrhujeme formulaci zmírnit, např. na „může ukazovat na slabší dostupnost a kontinuitu primární péče, roli hraje i nabídka lůžek“. O textu rozhoduje redakce, audit ho neměnil.",
+          "ref": ""
+        },
+        {
+          "type": "card-note",
+          "detail": "Poznámka redakci k politickým pákám v patient_story, 4. odstavec. Ověřen je jen telemonitoring u srdečního selhání (Scholte 2023, PMID 37216272, včetně opravy PMID 40838796). Neověřeno zůstalo: QOF a ACSC (kandidát PMID 25389120 nalezen, abstrakt nepřečten), telemonitoring u CHOPN, home-based care / Community Matron a edukační intervence. U odkazu „UK PROACTIVE-COPD“ ověřit, že jde o program telemonitoringu ve Spojeném království; atribuci audit nepotvrdil a je k posouzení redakcí.",
+          "ref": ""
+        },
+        {
+          "type": "card-note",
+          "detail": "Poznámka redakci k vnitřní konzistenci karty (mimo literární rozsah auditu, audit neměnil): patient_story uvádí „Trend je stabilní (2019: 650, 2022: 592)“ a referenční období 2021/2022. method_notes (ověřeno 2. 11. 2026) přitom uvádí, že 592 je hodnota za rok 2023, že správná řada je 2019 725, 2020 619, 2021 577, 2022 604 a 2023 592 a že seed řada 650/600/615/592 zdroji neodpovídala. Stejný rozpor v referenčním období mají benchmark_source.reference_period a limitations (2021/2022). K opravě redakcí.",
+          "ref": ""
+        }
+      ],
+      "followup": "Neověřeno (strop volání): páky v patient_story, 4. odstavec — UK QOF a ACSC (kandidát PMID 25389120, abstrakt nepřečten), telemonitoring u CHOPN a atribuce „UK PROACTIVE-COPD“, home-based care / Community Matron, edukační intervence (CHOPN passport, self-management srdečního selhání), integrace praktik–specialista–sestra. Masotta 2024 (PMID 38241978) ověřila jen rešerše, adjudikace abstrakt znovu nečetla, proto není v literature. Prahy signálu (good 5 / warn 15) nejsou z literatury a karta to netvrdí.",
+      "notes": "PubMed 4 volání v rešerši (3 search, 1 metadata pro 8 PMID); Consensus nepoužit (PubMed dal 3 systematické přehledy + 2 metaanalýzy). Karta necitovala žádnou literaturu, proto found_via pubmed a pole literature bylo založeno. Adjudikace (Opus) použila 3 volání PubMed: metadata 6 PMID (Rosano 2013, van Loenen 2014, Scholte 2023, Kim 2019, Gibson 2013 a oprava 40838796), plný text opravy Scholte 2023 (PMC12517741) a jedno vyhledání kandidáta k QOF; celkem 7 volání. Verdikty: 1 supported (measurement, proxy povaha ukazatele), 2 partial (mechanismus: vazba přes dostupnost a kontinuitu, ne koordinaci, a vliv nabídky lůžek a deprivace; páky: podpořen jen telemonitoring u srdečního selhání). Oprava Scholte 2023 změnila jen souhrnný odhad celkových hospitalizací pro srdeční selhání (0,85 na 0,82), závěry zůstávají. Zápis (Opus) připojil do limitations jednu větu s citací Kim 2019 — opírá se o measurement tvrzení (supported), k němuž Kim 2019 patří mezi doklady. Bez flagu a bez issue (žádné contradicted); karta nemá audit-status. Čísla, prahy a ostatní text karty beze změny."
+    },
+    {
+      "id": "indicator:katastroficke_vydaje_zdravi",
+      "type": "indicator",
+      "checked_at": "2026-12-13",
+      "run_id": "ea-2026-12-13-01",
+      "content_hash": "f1282d2345454a2689ecb54c3cee316c572ea115",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 8,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "text": "Podíl domácností, jejichž přímé platby za zdravotní péči (out-of-pocket) překračují 40 % jejich kapacity k platbě — tj. spotřeby domácnosti po odečtení standardní částky na základní potřeby (jídlo, bydlení, energie). Metodika WHO/Europe (Barcelonská kancelář)",
+          "location": "definition",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "38362555",
+              "doi": "10.1016/j.lanepe.2023.100826",
+              "title": "Monitoring progress towards universal health coverage in Europe: a descriptive analysis of financial protection in 40 countries",
+              "year": 2024,
+              "journal": "The Lancet Regional Health – Europe",
+              "study_type": "cross-sectional",
+              "found_via": "pubmed",
+              "verified_in_pubmed": true,
+              "relation": "supports"
+            }
+          ],
+          "note": "Potvrzeno. Abstrakt (autoři z WHO Barcelona Office) definuje katastrofické výdaje jako OOP přesahující 40 % kapacity domácnosti k platbě a řadí je spolu s ochuzujícími výdaji a nenaplněnou potřebou mezi běžné míry finanční ochrany a jádro UHC. Plný text (PMC) navíc vysvětluje, že metodika klade na bohatší domácnosti vyšší efektivní práh. Česká data studie zahrnuje (2019), samotnou validitu prahu 40 % nehodnotí."
+        },
+        {
+          "text": "Hlavním tahounem v nejchudších domácnostech jsou doplatky na ambulantní léky, ve vyšších příjmových skupinách stomatologická péče následovaná léky. […] zátěž je silně regresivní.",
+          "location": "method_notes; patient_story, 3. odstavec; importance",
+          "kind": "epidemiology",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "38362555",
+              "doi": "10.1016/j.lanepe.2023.100826",
+              "title": "Monitoring progress towards universal health coverage in Europe: a descriptive analysis of financial protection in 40 countries",
+              "year": 2024,
+              "journal": "The Lancet Regional Health – Europe",
+              "study_type": "cross-sectional",
+              "found_via": "pubmed",
+              "verified_in_pubmed": true,
+              "relation": "supports"
+            }
+          ],
+          "note": "Vzorec v Evropě je doložen. Abstrakt: katastrofické výdaje jsou soustavně koncentrované v nejchudší pětině a táhnou je hlavně OOP za ambulantní léky, zdravotnické prostředky a zubní péči. Plný text (PMC10866929): v nejchudší pětině tvoří ambulantní léky 60 % OOP domácností s katastrofickými výdaji, zubní péče má větší podíl v bohatších pětinách. Česko patří mezi země, kde na nejchudší pětinu připadá přes 70 % domácností s katastrofickými výdaji (2019). Pro ČR ale studie rozpad tahounů podle pětin v textu neuvádí (je jen v grafu Fig. 3) a hodnoty 21 % (2023) a 14 % (2018) pochází ze šedé literatury WHO/Europe 2025, ne z PubMed. Proto partial: obecný vzorec ano, české číslo a české pořadí tahounů jen z reportu."
+        },
+        {
+          "text": "Roční ochranný limit doplatků na léky (§ 16b zákona o veřejném zdravotním pojištění) sice existuje a seniory chrání, ale jeho výše nestačí držet krok s polypragmazií a inflací a stomatologie pod něj vůbec nespadá. […] WHO/Europe doporučuje tři kroky: snížit nebo zacílit doplatky na léky pro nízkopříjmové (rozšířit výjimky), valorizovat a věkově odstupňovat ochranný limit a rozšířit hrazenou stomatologickou péči u dětí i dospělých.",
+          "location": "patient_story, 3. a 4. odstavec; determinants",
+          "kind": "policy",
+          "verdict": "partial",
+          "confidence": "low",
+          "evidence": [
+            {
+              "pmid": "38362555",
+              "doi": "10.1016/j.lanepe.2023.100826",
+              "title": "Monitoring progress towards universal health coverage in Europe: a descriptive analysis of financial protection in 40 countries",
+              "year": 2024,
+              "journal": "The Lancet Regional Health – Europe",
+              "study_type": "cross-sectional",
+              "found_via": "pubmed",
+              "verified_in_pubmed": true,
+              "relation": "partial"
+            },
+            {
+              "pmid": "27379926",
+              "doi": "10.1371/journal.pone.0157765",
+              "title": "Catastrophic Health Care Expenditure among Older People with Chronic Diseases in 15 European Countries",
+              "year": 2016,
+              "journal": "PLoS One",
+              "study_type": "cross-sectional",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Směr doporučení evidence podporuje: v abstraktu Thomson 2024 mají země, které víc chrání nízkopříjmové před spoluúčastí, nižší katastrofické výdaje, a autoři doporučují rozšířit hrazení ambulantních léků a zubní péče a posílit ochranu před spoluúčastí. Sami ale závěry označují za předběžné, i když věrohodné, protože vliv jednotlivých politik nejde oddělit. Arsenijevic 2016 (SHARE, 50+) je jen kontext: u starších lidí s diabetem a kardiovaskulárním onemocněním v ČR byly katastrofické výdaje pravděpodobnější než v Nizozemsku. Studie ale používá jinou definici a data z let 2010–2012. Kauzální tvrzení, že limit podle § 16b nestačí držet krok s polypragmazií a inflací, ani tři konkrétní doporučení pro ČR recenzovaná literatura v PubMed nedokládá. Opírají se o report WHO/Europe 2025 (šedá literatura). Věta „stomatologie pod něj nespadá“ je právní fakt, ten studiemi ověřit nejde. Formulace v kartě je silnější než recenzovaná evidence."
+        },
+        {
+          "text": "Evropský benchmark chybí, protože report medián zemí neuvádí. (benchmark_source.note: „dříve uváděná hodnota 6 % pro Evropu nemá doložení“)",
+          "location": "limitations; benchmark_source.note",
+          "kind": "measurement",
+          "verdict": "partial",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "38362555",
+              "doi": "10.1016/j.lanepe.2023.100826",
+              "title": "Monitoring progress towards universal health coverage in Europe: a descriptive analysis of financial protection in 40 countries",
+              "year": 2024,
+              "journal": "The Lancet Regional Health – Europe",
+              "study_type": "cross-sectional",
+              "found_via": "pubmed",
+              "verified_in_pubmed": true,
+              "relation": "partial"
+            }
+          ],
+          "note": "Tvrzení přidala adjudikace při novém čtení karty. Je pravda, že český report WHO/Europe 2025 medián zemí neuvádí. Recenzovaná studie téže kanceláře WHO ale v abstraktu doslova uvádí, že katastrofické výdaje se ve 40 evropských zemích v roce 2019 pohybovaly od méně než 1 % do 20 % domácností, s mediánem 6 %. Věta, že hodnota 6 % nemá doložení, proto neplatí. Doložení existuje, jen za rok 2019, ne 2023. Zda benchmark obnovit, rozhoduje redakce, protože jde o jiný rok a jinou vlnu šetření."
+        }
+      ],
+      "summary": {
+        "supported": 1,
+        "partial": 3,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "Thomson et al. 2024 (Lancet Reg Health Eur) do pole literature karty indicators/katastroficke_vydaje_zdravi.json",
+          "ref": "38362555"
+        },
+        {
+          "type": "source-added",
+          "detail": "Arsenijevic et al. 2016 (PLoS One) do pole literature karty jako kontext k determinantě chronicky nemocných seniorů",
+          "ref": "27379926"
+        },
+        {
+          "type": "card-note",
+          "detail": "Do limitations karty přidána jedna věta (Opus, verdikt measurement s citací): evropský medián katastrofických výdajů 6 % domácností za rok 2019 podle Thomson 2024 (PMID 38362555), srovnání jen orientační kvůli jinému roku. Navazuje na větu „Evropský benchmark chybí, protože report medián zemí neuvádí.“",
+          "ref": ""
+        },
+        {
+          "type": "card-note",
+          "detail": "K posouzení redakcí: benchmark_source.note tvrdí, že evropská hodnota 6 % nemá doložení. Thomson et al. 2024 (PMID 38362555) ji ale v abstraktu dokládá jako medián 40 evropských zemí v roce 2019. Buď opravit poznámku, nebo obnovit benchmark (eu: 6, rok 2019) s upozorněním na rozdílný rok. Číslo, benchmark ani signál audit nemění.",
+          "ref": ""
+        },
+        {
+          "type": "card-note",
+          "detail": "K posouzení redakcí: kauzální a politické věty v patient_story (limit podle § 16b nestačí držet krok s polypragmazií a inflací; tři kroky, které WHO/Europe doporučuje) recenzovaná literatura doložit nemůže, opírají se jen o report WHO/Europe 2025 (šedá literatura). Thomson 2024 dokládá jen obecný směr a sám ho označuje za předběžný. Zvážit, zda v příběhu zřetelně uvést, že jde o doporučení reportu WHO/Europe, ne o změřený účinek.",
+          "ref": ""
+        }
+      ],
+      "followup": "Neověřeno recenzovanou literaturou: české hodnoty podle pětin (21 % v roce 2023, 14 % v roce 2018) a české pořadí tahounů výdajů (jen report WHO/Europe 2025, šedá literatura, není v PubMed); tvrzení, že ochranný limit podle § 16b nestačí držet krok s polypragmazií a inflací, a tři doporučení WHO/Europe pro ČR (šedá literatura a právní předpis, rozhodnout musí redakce). Otevřená redakční otázka: oprava benchmark_source.note, případně obnovení benchmarku eu 6 % (2019).",
+      "notes": "Karta necituje žádnou studii s PMID/DOI (jen report WHO/Europe 2025, šedá literatura), found_via article se proto nepoužil. Rešerše: 6 volání PubMed (4 hledání, 1 dávka metadat, 1 hledání bez výsledku na metodickou kritiku prahu 40 %), Consensus nepoužit. Adjudikace: 2 volání PubMed (metadata obou studií, plný text Thomson 2024 PMC10866929); celkem 8 volání PubMed, 0 Consensus. Systematické přehledy nalezené v PubMed se týkají zemí s nízkým a středním příjmem a pro ČR nejsou relevantní. Adjudikace přidala tvrzení z limitations a benchmark_source; kvůli jediné studii a rozdílu let jde o partial, ne contradicted. Žádné tvrzení není contradicted, flagged ani issue nejsou potřeba. Zápis: pole literature (2 studie) a jedna věta do limitations; verification_status, verified_at, hodnoty, benchmark ani signál se nemění."
+    },
+    {
+      "id": "indicator:pm25_expozice",
+      "type": "indicator",
+      "checked_at": "2026-12-13",
+      "run_id": "ea-2026-12-13-01",
+      "content_hash": "6ad87e23d46097d58a905be8168925417301b363",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 10,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "text": "Indikátor v HSPA dashboardu sleduje PM2.5 jako klíčový environmentální determinant zdraví.",
+          "location": "patient_story (poslední věta)",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "38678185",
+              "doi": "10.1186/s12889-024-18572-0",
+              "title": "Mortality burden of cardiovascular disease attributable to ambient PM2.5 exposure in Portugal, 2011 to 2021.",
+              "year": 2024,
+              "journal": "BMC Public Health",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "26381985",
+              "doi": "10.1038/nature15371",
+              "title": "The contribution of outdoor air pollution sources to premature mortality on a global scale.",
+              "year": 2015,
+              "journal": "Nature",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Adjudikace: věta tvrdí jen to, že PM2.5 je klíčový environmentální determinant zdraví, a to abstrakty doslova nesou. Corda 2024: „Ambient exposure to PM2.5 is currently considered the leading environmental risk factor globally“ (s odkazem na kauzální stanovisko AHA ke kardiovaskulární morbiditě a mortalitě). Lelieveld 2015 (globální chemicko-transportní model): venkovní znečištění, převážně PM2.5, vede k 3,3 mil. (95% CI 1,61–4,81) předčasných úmrtí ročně. Proti rešerši povyšuji z partial na supported: věta netvrdí nic o validitě populačně vážených map ETC HE/EEA jako míry expozice, takže chybějící metodická studie k mapám ji nesnižuje. Validitu konkrétní veličiny (1km mřížka, vážení obyvateli) audit literaturou neověřil. Je to otevřený bod, ne výhrada k větě. Confidence medium: obě opory jsou modelové a zátěžové studie, ne systematický přehled."
+        },
+        {
+          "text": "Znečištění ovzduší patří mezi významné environmentální rizikové faktory předčasných úmrtí v Evropě.",
+          "location": "patient_story (poslední odstavec)",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "32590459",
+              "doi": "10.1097/CM9.0000000000000869",
+              "title": "Health effects of air pollution: a Southern European perspective.",
+              "year": 2020,
+              "journal": "Chinese Medical Journal",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "26381985",
+              "doi": "10.1038/nature15371",
+              "title": "The contribution of outdoor air pollution sources to premature mortality on a global scale.",
+              "year": 2015,
+              "journal": "Nature",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzuji verdikt rešerše. Viegi 2020 (narativní přehled) v abstraktu uvádí údaj EEA: v EU-28 v roce 2016 bylo 374 000 předčasných úmrtí připsaných PM2.5, 68 000 NO2 a 14 000 O3; znečištění označuje za vyhnutelný rizikový faktor s velkou zátěží. Věta je obecná a bez čísla, a té údaj odpovídá. Lelieveld 2015 překvalifikován na context: abstrakt k Evropě uvádí jen podíl zemědělských emisí na PM2.5, ne evropskou úmrtnost. Confidence medium, protože evropské číslo je z přehledu, který přebírá zprávu EEA, ne z primární evropské analýzy. Studie nejsou z ČR, věta se ale týká Evropy, takže otázka přenositelnosti nevzniká."
+        },
+        {
+          "text": "Pacienti s CHOPN, astmatem nebo kardiovaskulárním onemocněním hlásí zhoršení potíží (při vysokých koncentracích jemného prachu).",
+          "location": "patient_story (první odstavec)",
+          "kind": "effect",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "26111257",
+              "doi": "10.1378/chest.15-0513",
+              "title": "Short-term Exposure to Ambient Fine Particulate Matter Increases Hospitalizations and Mortality in COPD: A Systematic Review and Meta-analysis.",
+              "year": 2016,
+              "journal": "Chest",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "35616887",
+              "doi": "10.1080/15412555.2022.2070062",
+              "title": "Association of PM2.5 and PM10 with Acute Exacerbation of Chronic Obstructive Pulmonary Disease at lag0 to lag7: A Systematic Review and Meta-Analysis.",
+              "year": 2022,
+              "journal": "COPD",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "38311978",
+              "doi": "10.1111/all.16041",
+              "title": "The impact of outdoor pollution and extreme temperatures on asthma-related outcomes: A systematic review for the EAACI guidelines on environmental science for allergic diseases and asthma.",
+              "year": 2024,
+              "journal": "Allergy",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "26347419",
+              "doi": "10.1007/s11356-015-5321-x",
+              "title": "The impact of PM2.5 on asthma emergency department visits: a systematic review and meta-analysis.",
+              "year": 2016,
+              "journal": "Environmental Science and Pollution Research International",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "38678185",
+              "doi": "10.1186/s12889-024-18572-0",
+              "title": "Mortality burden of cardiovascular disease attributable to ambient PM2.5 exposure in Portugal, 2011 to 2021.",
+              "year": 2024,
+              "journal": "BMC Public Health",
+              "study_type": "other",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Adjudikace doplnila astma, které rešerše nepokryla. Agache 2024 (systematický přehled pro guideline EAACI, GRADE): krátkodobá expozice PM2.5 „probably increases“ riziko hospitalizací a návštěv urgentu pro astma (střední jistota). Fan 2016 (metaanalýza): +1,5 % návštěv urgentu pro astma na 10 µg/m3 (95% CI 1,2–1,7 %), u dětí +3,6 %. CHOPN: Li 2016 +3,1 % hospitalizací (1,6–4,6 %) a +2,5 % mortality na 10 µg/m3; Li 2022 (26 studií) významná souvislost s exacerbacemi, vysoká heterogenita; autoři kauzalitu nepovažují za plně prokázanou. Kardiovaskulární část má jen nepřímou oporu: Corda 2024 přičítá dlouhodobé expozici PM2.5 asi 22 % úmrtí na ICHS a 23 % na mrtvici v Portugalsku a odkazuje na kauzální stanovisko AHA, přehled krátkodobého zhoršení kardiovaskulárních onemocnění ale v rámci stropu dotazů ověřen nebyl. Partial proto, že směr je doložen u dvou ze tří skupin a studie měří hospitalizace, návštěvy urgentu a mortalitu, ne potíže hlášené pacienty. Věta je ilustrativní scéna v patient_story a její rozsah evidenci zjevně nepřesahuje, upřesňující věta se proto nenavrhuje. Studie nejsou z ČR. Směr účinku je přenositelný, velikost účinku ne."
+        }
+      ],
+      "summary": {
+        "supported": 2,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "Do pole literature karty indicators/pm25_expozice.json (pole dosud chybělo, založeno) vložen Li 2016 (PMID 26111257, DOI 10.1378/chest.15-0513, Chest, meta-analysis) k větě v patient_story o zhoršení potíží u CHOPN: +3,1 % (95% CI 1,6–4,6) hospitalizací a +2,5 % (1,5–3,5) úmrtí na CHOPN na 10 µg/m3 denního PM2.5.",
+          "ref": "26111257"
+        },
+        {
+          "type": "source-added",
+          "detail": "Do pole literature karty vložen Agache 2024 (PMID 38311978, DOI 10.1111/all.16041, Allergy, systematic review pro guideline EAACI) k větě v patient_story o zhoršení potíží u astmatu: krátkodobá expozice PM2.5 pravděpodobně zvyšuje riziko hospitalizací a návštěv urgentu pro astma (GRADE, střední jistota).",
+          "ref": "38311978"
+        },
+        {
+          "type": "source-added",
+          "detail": "Do pole literature karty vložen Viegi 2020 (PMID 32590459, DOI 10.1097/CM9.0000000000000869, Chinese Medical Journal, narativní přehled) k větě o znečištění ovzduší jako významném rizikovém faktoru předčasných úmrtí v Evropě (údaj EEA: 374 000 předčasných úmrtí na PM2.5 v EU-28, 2016).",
+          "ref": "32590459"
+        },
+        {
+          "type": "source-added",
+          "detail": "Do pole literature karty vložen Corda 2024 (PMID 38678185, DOI 10.1186/s12889-024-18572-0, BMC Public Health) k větě o PM2.5 jako klíčovém environmentálním determinantu zdraví (vedoucí environmentální rizikový faktor; v Portugalsku asi 22 % úmrtí na ICHS a 23 % na mrtvici připsáno PM2.5).",
+          "ref": "38678185"
+        },
+        {
+          "type": "source-added",
+          "detail": "Do pole literature karty vložen Lelieveld 2015 (PMID 26381985, DOI 10.1038/nature15371, Nature, globální modelová studie) jako kontext ke zdravotnímu významu PM2.5: 3,3 mil. (95% CI 1,61–4,81) předčasných úmrtí ročně z venkovního znečištění ovzduší.",
+          "ref": "26381985"
+        }
+      ],
+      "followup": "Neověřeno: (a) přehled krátkodobého účinku PM2.5 na kardiovaskulární hospitalizace a zhoršení kardiovaskulárních onemocnění (věta v patient_story má u této skupiny jen nepřímou oporu); (b) metodická validace populačně vážených map ETC HE/EEA (1km mřížka, vážení obyvateli) jako míry expozice; (c) hranice WHO AQG 2021 5 µg/m3 v method_notes a patient_story nebyla mezi auditovanými tvrzeními.",
+      "notes": "Consensus nepoužit (PubMed dal použitelné studie). První dotaz (systematic[sb] PM2.5 mortality) vrátil jen irrelevantní práci o příjemcích ledvinných transplantátů (PMID 40989710), vyřazena; dotaz na EEA zátěž byl příliš dlouhý a vrátil 0. Karta necituje žádnou literaturu, found_via proto pubmed. Nenalezen metodický zdroj validující populačně vážené mapy ETC HE jako míru expozice ani zdroj k hranici WHO 5 ug/m3 z roku 2021 (bez ověření v PubMed, nezařazeno mezi 3 tvrzení). Pro astma a kardiovaskulární část nebyl přehled ověřen. Pozn.: signal bad u hodnoty 10,9 vs EU 10,3 (rozdíl 5,8 %) a text 'mírně nad' jsou mimo rozsah evidence-auditu. | Adjudikace (Opus, 3 volání PubMed: metadata 5 studií z rešerše, vyhledání metaanalýz k astmatu, metadata 3 kandidátů). Výsledek: 2× supported (tvrzení 1 povýšeno z partial: věta netvrdí validitu map ETC HE, jen zdravotní význam PM2.5, a ten abstrakty Cordy 2024 a Lelievelda 2015 doslova nesou), 1× partial (CHOPN a astma doloženy metaanalýzami a přehledem EAACI 2024, kardiovaskulární akutní zhoršení jen nepřímo a měřené výstupy jsou hospitalizace, urgent a mortalita, ne hlášené potíže). Lim 2016 (PMID 27499163, děti, astma) ověřen, ale nezařazen jako nadbytečný vedle Agache 2024 a Fan 2016. Prose_change prázdný: patient_story je ilustrativní a rozsah věty evidenci zjevně nepřesahuje. Na followup: (a) přehled krátkodobého účinku PM2.5 na kardiovaskulární hospitalizace, (b) metodická validace populačně vážených map ETC HE/EEA jako míry expozice, (c) hranice WHO AQG 2021 5 µg/m3 nebyla mezi auditovanými tvrzeními. Mimo rozsah evidence-auditu, k redakci: text „mírně nad“ (10,9 proti 10,3, rozdíl 5,8 %) při signálu bad; podle prahů karty (warn 5 %) je bad matematicky správně, jde jen o formulaci."
+    },
+    {
+      "id": "indicator:pracovnici_ltc_per_100_65plus",
+      "type": "indicator",
+      "checked_at": "2026-12-13",
+      "run_id": "ea-2026-12-13-01",
+      "content_hash": "17b27440a16a47e505811f6269dca8843e23dcb3",
+      "tools": {
+        "pubmed": true,
+        "consensus": true
+      },
+      "models": {
+        "search": "sonnet",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 9,
+        "consensus": 1
+      },
+      "claims": [
+        {
+          "text": "Počet pracovníků LTC na 100 osob 65+ je přímým prediktorem kvality péče v domovech a v terénních službách. Při nízkém poměru pracovník:klient hrozí vyhoření personálu, nedostatečná individualizace péče, vyšší riziko pochybení, dekubitů, malnutrice a aspirace.",
+          "location": "importance — odstavec „Klíčová strukturální bariéra kvality péče“",
+          "kind": "measurement",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "34419730",
+              "doi": "10.1016/j.ijnurstu.2021.104036",
+              "title": "The relationship between quality and staffing in long-term care: A systematic review of the literature 2008-2020",
+              "year": 2021,
+              "journal": "Int J Nurs Stud",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "36470321",
+              "doi": "10.1016/j.jamda.2022.11.002",
+              "title": "Effects of Nurse Staffing on Resident Outcomes in Nursing Homes: A Systematic Review",
+              "year": 2023,
+              "journal": "J Am Med Dir Assoc",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzuji partial. Oba přehledy (Clemens 2021: 34 observačních studií; Jutkowitz 2023: 22 observačních studií z USA, GRADE) docházejí k tomu, že vyšší obsazení a skill mix obecně souvisí s lepšími výsledky, ale evidence je smíšená. Konzistentní vazba platí pro registrované sestry: méně dekubitů (střední jistota), hospitalizací a infekcí močových cest. U celkového počtu personálu jsou výsledky smíšené, a právě celkový počet personálu indikátor měří, spolu s pečovateli a asistenty. „Přímý prediktor“ je silnější formulace, než evidence unese: jde o asociace, ne o kauzalitu, a o personál na úrovni zařízení, ne o populační poměr k osobám 65+. Vyhoření, malnutrici, aspiraci ani individualizaci péče abstrakty nedokládají. Evidence je převážně americká, přenositelnost na ČR nejistá."
+        },
+        {
+          "text": "Nedostatek LTC kapacit způsobuje, že senioři po akutním ošetření zůstávají v lůžkové nemocnici, protože nemají kam být propuštěni. To zhoršuje dostupnost akutních lůžek pro nově nemocné, prodlužuje čekací doby na elektivní výkony a paradoxně zvyšuje náklady systému.",
+          "location": "importance — odstavec „Riziko bed blockingu pro akutní péči“ (obdobně limitations bod 5)",
+          "kind": "mechanism",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "32610822",
+              "doi": "10.34172/ijhpm.2020.94",
+              "title": "Defining Delayed Discharges of Inpatients and Their Impact in Acute Hospital Care: A Scoping Review",
+              "year": 2022,
+              "journal": "Int J Health Policy Manag",
+              "study_type": "systematic review",
+              "found_via": "consensus",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "42060304",
+              "doi": "10.1001/jamanetworkopen.2026.9930",
+              "title": "Skilled Nursing Facility Network Capacity and Hospital Length of Stay",
+              "year": 2026,
+              "journal": "JAMA Netw Open",
+              "study_type": "cross-sectional",
+              "found_via": "consensus",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "33638632",
+              "doi": "10.1093/ageing/afab035",
+              "title": "Delayed transfers of care for older people: a wider perspective",
+              "year": 2021,
+              "journal": "Age Ageing",
+              "study_type": "other",
+              "found_via": "consensus",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Potvrzuji partial. Micallef 2022 (scoping review, 64 studií) uvádí jako hlavní příčiny zpožděného propuštění chyby v řízení organizace, nedostatečné plánování propuštění, problémy s předáním péče a věk; hlavní důsledky jsou blokace lůžek, přeplnění urgentních příjmů a finanční dopady. Nedostatek kapacit následné péče je tedy jedna z příčin, ne příčina jediná. Prusynski 2026 (USA, Medicare, 3,34 mil. hospitalizací) mechanismus podporuje a míří přímo na personál: každá další hodina péče sester na pacienta a den v regionálních zařízeních následné péče souvisela s o 3,5 % kratší hospitalizací (95% CI −5,5 až −1,4 %), kdežto obsazenost lůžek po adjustaci nikoli. Prodloužení čekání na elektivní výkony žádný z abstraktů nedokládá. Hinde 2021 je komentář, slouží jen jako kontext. Evidence je jen zahraniční (USA, UK, Malta), k ČR proto partial s výhradou přenositelnosti."
+        },
+        {
+          "text": "akutní lůžko je 2–3× dražší než lůžko následné péče",
+          "location": "importance — odstavec „Riziko bed blockingu pro akutní péči“",
+          "kind": "epidemiology",
+          "verdict": "unclear",
+          "confidence": "low",
+          "evidence": [],
+          "note": "Při adjudikaci jsem cíleně hledal v PubMed (delayed discharge, náklady, akutní ošetřovací den, starší pacienti). Žádný ze tří nalezených záznamů neuvádí poměr nákladů mezi akutním lůžkem a lůžkem následné péče: jde o sborník abstrakt z intenzivní péče, britskou studii kvality u zlomenin krčku a americkou studii nákladů přeplnění urgentu. Číslo „2–3×“ je tvrzení o českých nákladech a úhradách, pro které recenzovaná literatura v PubMed není vhodný zdroj. K posouzení redakcí: doložit domácím zdrojem (sazby za ošetřovací den v úhradové vyhlášce, nákladová data ÚZIS/VZP pro akutní lůžka oproti LDN a ošetřovatelským lůžkům), jinak číslo zmírnit."
+        }
+      ],
+      "summary": {
+        "supported": 0,
+        "partial": 2,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 1
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "V kartě indicators/pracovnici_ltc_per_100_65plus.json založeno pole \"literature\" (dosud chybělo; vloženo za patient_story před framework) a vložen Clemens et al. 2021 (PMID 34419730, DOI 10.1016/j.ijnurstu.2021.104036, Int J Nurs Stud, systematic review) k tvrzení v importance o vazbě počtu pracovníků na kvalitu péče: 34 observačních studií, vyšší obsazení a skill mix obecně souvisí s lepšími výsledky, evidence smíšená; konzistentně jen u registrovaných sester.",
+          "ref": "34419730"
+        },
+        {
+          "type": "source-added",
+          "detail": "Do téhož pole \"literature\" vložen Jutkowitz et al. 2023 (PMID 36470321, DOI 10.1016/j.jamda.2022.11.002, J Am Med Dir Assoc, systematic review) k tvrzení v importance o dekubitech: 22 observačních studií z USA (GRADE), vyšší obsazení registrovanými sestrami pravděpodobně souvisí s méně dekubity (střední jistota); u celkového počtu personálu výsledky smíšené.",
+          "ref": "36470321"
+        },
+        {
+          "type": "source-added",
+          "detail": "Do téhož pole \"literature\" vložen Micallef et al. 2022 (PMID 32610822, DOI 10.34172/ijhpm.2020.94, Int J Health Policy Manag, scoping review) k tvrzení o bed blockingu v importance a v limitations (bod 5): 64 studií, příčiny zpožděného propuštění jsou vícečetné (řízení organizace, plánování propuštění, předávání péče, věk); prodloužení čekání na elektivní výkony abstrakt neuvádí.",
+          "ref": "32610822"
+        },
+        {
+          "type": "source-added",
+          "detail": "Do téhož pole \"literature\" vložen Prusynski et al. 2026 (PMID 42060304, DOI 10.1001/jamanetworkopen.2026.9930, JAMA Netw Open, cross-sectional) k mechanismu bed blockingu v importance: 3,34 mil. hospitalizací Medicare, každá další hodina péče sester na pacienta a den v regionální síti zařízení následné péče souvisela s o 3,5 % kratší hospitalizací (95% CI −5,5 až −1,4 %).",
+          "ref": "42060304"
+        },
+        {
+          "type": "card-note",
+          "detail": "Do pole limitations karty indicators/pracovnici_ltc_per_100_65plus.json připojena za výčet bodů (1)–(5) jedna upřesňující věta s citací (měřicí tvrzení 1, verdikt partial, zápis Opus): „Přehledy observačních studií z domovů pro seniory, převážně z USA, však nacházejí konzistentní vazbu na méně dekubitů, hospitalizací a infekcí hlavně u počtu registrovaných sester a skill mixu, kdežto u celkového počtu personálu jsou výsledky smíšené (Clemens et al. 2021, PMID 34419730; Jutkowitz et al. 2023, PMID 36470321).“ Jiná prose karty se nemění; verification_status karty beze změny.",
+          "ref": ""
+        },
+        {
+          "type": "card-note",
+          "detail": "Poznámka redakci k importance, bez zásahu do prose; jediná upřesňující věta jde do limitations, viz prose_change. (1) Formulace „přímý prediktor kvality péče“ je silnější, než evidence unese: přehledy (PMID 34419730, 36470321) dokládají asociace na úrovni zařízení, konzistentně jen u registrovaných sester a skill mixu, u celkového počtu personálu jsou výsledky smíšené. Vyhoření personálu, malnutrici, aspiraci ani individualizaci péče abstrakty nedokládají. (2) „Prodlužuje čekací doby na elektivní výkony“ není v nalezené evidenci doloženo (Micallef 2022 uvádí blokaci lůžek, přeplnění urgentů a finanční dopady). (3) Bed blocking má podle scoping review více příčin (řízení organizace, plánování propuštění, předávání péče), nedostatek kapacit následné péče je jedna z nich.",
+          "ref": ""
+        },
+        {
+          "type": "card-note",
+          "detail": "K posouzení redakcí: číslo „akutní lůžko je 2–3× dražší než lůžko následné péče“ (importance) se v recenzované literatuře v PubMed dohledat nepodařilo a jde o tvrzení o českých nákladech a úhradách. Navrhuji doložit domácím zdrojem (sazby za ošetřovací den v úhradové vyhlášce, nákladová data ÚZIS/VZP pro akutní lůžka oproti LDN a ošetřovatelským lůžkům), nebo číslo zmírnit. Verdikt unclear, položka do followup.",
+          "ref": ""
+        }
+      ],
+      "followup": "Neověřeno: (a) importance: „akutní lůžko je 2–3× dražší než lůžko následné péče“ (verdikt unclear) — v PubMed poměr nedohledán, potřeba domácí zdroj (úhradová vyhláška, nákladová data ÚZIS/VZP pro akutní lůžka oproti LDN a ošetřovatelským lůžkům), jinak zmírnit; (b) mimo rozsah rešerše zůstalo neauditováno tvrzení „OECD identifikuje tento ukazatel jako klíčový pro rámec Safe long-term care“ (zpráva OECD, ne PubMed) a v determinants „Německo a Rakousko platí 2,5–4× více“ (mzdová statistika, ne PubMed); (c) dílčí části tvrzení 1 a 2 bez nalezené evidence: vyhoření personálu, malnutrice, aspirace, individualizace péče a prodloužení čekání na elektivní výkony. Čísla OECD v patient_story jsou datová a evidence-audit je neověřuje.",
+      "notes": "PubMed: 6 volání (3 search, 1 DOI-search, 2 metadata). Consensus: 1 dotaz (medical_mode, bez preprintů), bez 429; kandidáti ověřeni v PubMed přes DOI. Karta necituje žádnou studii, takže found_via article se nepoužilo (zmínka o studii v kartě byla jen odkaz na OECD data/legislativu). Směr a prahy signálu (direction, good 5 / warn 15) karta z literatury neodvozuje, proto netvrzeno. Nenalezen PubMed zdroj pro 'vyhoření personálu', malnutrici, aspiraci a 2–3× náklady. Důkazy jsou převážně americké observační studie. | Adjudikace Opus, 2026-12-13. PubMed 3 volání (strop vyčerpán): 1× metadata 34419730, 36470321, 32610822 a 42060304 (abstrakty se shodují s rešerší, PMID a DOI ověřeny), 1× cílené hledání poměru nákladů akutního lůžka a lůžka následné péče a 1× metadata tří nalezených záznamů (27885969, 42416946, 15671965), z nichž žádný poměr 2–3× neuvádí. Nic se nevyvrací (žádné contradicted), takže se nemění audit-status, verification_status karty se nemění a issue se nezakládá.\n\nUmístění prose_change: jedna věta s citací na konec pole limitations (měřicí verdikt u tvrzení 1, povoleno jen Opus). Vhodně ji připojit k bodu (3) o kvalitě péče, případně jako samostatnou větu za výčet.\n\nDo followup: (a) tvrzení o 2–3× vyšších nákladech akutního lůžka (unclear, je potřeba domácí zdroj); (b) tvrzení mimo rozsah rešerše, která zůstala neauditována: „OECD identifikuje tento ukazatel jako klíčový pro rámec Safe long-term care“ (zpráva OECD, ne PubMed) a v determinants „Německo a Rakousko platí 2,5–4× více“ (mzdová statistika, ne PubMed). Čísla OECD v patient_story (2,1 / 5,7 / Norsko 12,8 atd.) jsou datová, ne literární, a evidence-audit je neověřuje.\n\nHinde 2021 (PMID 33638632, komentář) zůstává jen jako kontext v registru a do literature se nevkládá. Pole literature v kartě zatím chybí, zápis ho musí založit (precedens: alkohol_spotreba, kuractvi_denni). | Zápis Opus, 2026-12-13: pole literature založeno (4 studie), upřesňující věta připojena jako samostatná věta za výčet bodů (1)–(5) v limitations."
     }
   ]
 }

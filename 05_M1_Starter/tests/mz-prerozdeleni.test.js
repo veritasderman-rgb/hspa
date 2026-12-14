@@ -118,10 +118,15 @@ test('sestavVyberJson: koncové null se ořežou (stejný tvar jako prerozdeleni
 
 // ------------------------------------------------------------------ data z PDF MZ
 
-test('prerozdeleni-mz-vyber.json: 2019–2026, 7 ZP + celkem + zaměstnanecké, 12 měsíců (2026 jen 10), součty sedí', () => {
+// Počet zveřejněných měsíců roku 2026 se čte z dat: rutina pojistovny-mz.yml přidává každý měsíc
+// další a test s natvrdo zapsanou desítkou ji shodil dřív, než stihla otevřít PR.
+const N26 = VYBER.roky['2026']['111'].length;
+
+test('prerozdeleni-mz-vyber.json: 2019–2026, 7 ZP + celkem + zaměstnanecké, 12 měsíců (2026 podle zveřejnění), součty sedí', () => {
+  assert.ok(N26 >= 10 && N26 <= 12, `2026: ${N26} měsíců`);
   assert.deepEqual(Object.keys(VYBER.roky), ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026']);
   for (const [rok, r] of Object.entries(VYBER.roky)) {
-    const n = rok === '2026' ? 10 : 12;
+    const n = rok === '2026' ? N26 : 12;
     for (const k of [...KODY, 'celkem', 'zamestnanecke']) assert.equal(r[k]?.length, n, `${rok}/${k}`);
     assert.ok(r['111'].every((v) => Number.isInteger(v) && v > 100000 && v < 100000000));
   }
@@ -238,8 +243,8 @@ test('transform: chybějící měsíc ve výsledku po přerozdělení → null v
 
 test('data/pojistovny-prerozdeleni.json: 2019-01 až poslední zveřejněný měsíc, 7 ZP, validátor bez chyb', () => {
   assert.equal(PD.mesice[0], '2019-01');
-  assert.equal(PD.mesice.length, 94);
-  assert.equal(PD.posledni_mesic, '2026-10');
+  assert.equal(PD.mesice.length, 84 + N26);
+  assert.equal(PD.posledni_mesic, `2026-${String(N26).padStart(2, '0')}`);
   assert.equal(PD.posledni_rok_rocni, 2025);
   assert.equal(PD.pojistovny.length, 7);
   const v = validatePrerozdeleni(PD, { rady: RADY });
@@ -259,13 +264,13 @@ test('data: VZP 2024 – výběr, po přerozdělení a rozdíl; Σ rozdílů 202
   assert.equal(vzp.okno_vyberu, '12/2023–11/2024');
 });
 
-test('data: roční součty = součet měsíců, neúplný rok 2026 má roční null a mesicu 10, celkem = řádek MZ', () => {
+test('data: roční součty = součet měsíců, neúplný rok 2026 má roční null a mesicu podle dat, celkem = řádek MZ', () => {
   for (const z of [...PD.pojistovny, PD.celkem]) {
     const idx = PD.mesice.map((m, i) => (m.startsWith('2022') ? i : -1)).filter((i) => i >= 0);
     const s = idx.reduce((a, i) => a + z.vybrano[i], 0) / 1e6;
     assert.ok(Math.abs(z.rocne['2022'].vybrano_mld - s) < 0.0006);
-    assert.equal(z.rocne['2026'].mesicu, 10);
-    assert.equal(z.rocne['2026'].vybrano_mld, null);
+    assert.equal(z.rocne['2026'].mesicu, N26);
+    if (N26 < 12) assert.equal(z.rocne['2026'].vybrano_mld, null);
     assert.equal(z.rocne['2019'].mesicu, 12);
   }
   assert.equal(PD.celkem.vybrano[0], VYBER.roky['2019'].celkem[0]);
