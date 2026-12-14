@@ -1,0 +1,108 @@
+{
+  "id": "mortalita_cmp_standardizovana",
+  "name": "Úmrtnost na cévní onemocnění mozku (standardizovaná)",
+  "area": "Výsledky",
+  "domain": "Mortalita",
+  "subdomain": "KVN",
+  "definition": "Počet zemřelých na cévní onemocnění mozku (MKN-10: I60–I69, tj. mozkové krvácení, mozkový infarkt, cévní mozková příhoda neurčená a následky cévních onemocnění mozku) na 100 000 obyvatel, přímo věkově standardizováno na evropskou standardní populaci ESP 2013. Obě pohlaví, všechny věkové skupiny; doplňkově se sleduje rozpad na osoby do 65 let a 65 a více let, podle pohlaví a podle regionů soudržnosti NUTS 2.",
+  "unit": "na 100 000 ob.",
+  "direction": "lower_is_better",
+  "data_source": {
+    "primary": {
+      "type": "eurostat_jsonstat",
+      "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_asdr2?format=JSON&lang=en&icd10=I60-I69&sex=T&age=TOTAL&unit=RT&geo=CZ&geo=EU27_2020",
+      "dataset": "Eurostat hlth_cd_asdr2 — Causes of death, standardised death rate by NUTS 2 region of residence (ESP 2013). Filtr icd10=I60-I69, sex=T, age=TOTAL (rozpad Y_LT65 a Y_GE65, sex M/F), unit=RT. Primární data ČSÚ z Listu o prohlídce zemřelého, kódovaná podle MKN-10 a předávaná Eurostatu. Staženo přes API 14. 12. 2026 (dataset aktualizován 8. 6. 2026, poslední rok 2023).",
+      "dimensions": {
+        "country": "CZ (srovnání EU27_2020, DE, AT, PL, SK, HU)",
+        "sex": "T; M; F",
+        "age": "TOTAL; Y_LT65; Y_GE65",
+        "unit": "standardizovaná míra na 100 000 obyvatel (ESP 2013)",
+        "region": "NUTS 2 (8 regionů soudržnosti ČR) ve stejném datasetu",
+        "year": "annual 2011–2023"
+      },
+      "note": "Absolutní počty zemřelých dává sousední dataset hlth_cd_aro (icd10=I60-I69, sex=T, resid=TOT_IN, aktualizován 12. 11. 2026): ČR 10 837 (2011), 7 466 (2019), 6 539 (2023), 5 956 (2024). Rok 2024 je v absolutních počtech k dispozici dřív než standardizovaná míra."
+    },
+    "fallback": {
+      "type": "csu_zemreli",
+      "url": "https://csu.gov.cz/zemreli-podle-pricin-smrti",
+      "note": "ČSÚ — Zemřelí podle příčin smrti (národní zdroj prvotních dat, publikuje dříve než Eurostat, ale bez standardizace na ESP 2013). Nemocniční úmrtnost po ischemické CMP sleduje samostatný indikátor mortalita_inhosp_cmp (ÚZIS NRH)."
+    }
+  },
+  "benchmark_source": {
+    "type": "eurostat",
+    "code": "EU27_2020",
+    "dataset": "hlth_cd_asdr2 (icd10=I60-I69, sex=T, age=TOTAL, unit=RT) — EU27 ze stejného datasetu a stejné standardizace",
+    "value": 63.93,
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table",
+    "note": "EU27 2023: 63,93. Sousedé 2023: Rakousko 45,98, Německo 52,90, Slovensko 79,97, Polsko 89,87, Maďarsko 112,21. Agregát EU27 má mezi roky 2012 a 2013 zlom (54,37 → 91,97), srovnání s EU proto začíná rokem 2013. OECD publikuje úmrtnost podle příčin ve vlastní standardizaci, ne na ESP 2013, proto se benchmark OECD neuvádí."
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 15
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "ČSÚ",
+    "ÚZIS",
+    "MZ ČR"
+  ],
+  "method_notes": "Standardizovaná míra úmrtnosti na ESP 2013 (Eurostat hlth_cd_asdr2), obě pohlaví, všechny věky, MKN-10 I60–I69. Prahy signálu převzaty z nadřazeného indikátoru mortalita_kardiovaskularni (good 5 %, warn 15 %). Indikátor měří populační výsledek: zahrnuje lidi, kteří zemřeli bez hospitalizace, i úmrtí na následky dřívější příhody, a odráží tedy výskyt cévních mozkových příhod (prevence, kontrola krevního tlaku) i jejich smrtnost (akutní péče, rehabilitace). Doplňuje procesní a nemocniční indikátory trombolyza_ischemicka_cmp a mortalita_inhosp_cmp. Srovnání s EU27 začíná rokem 2013 kvůli zlomu v agregátu EU.",
+  "limitations": "Latence přibližně tři roky (standardizovaná míra za 2023 vyšla v červnu 2026). Úmrtnost nerozliší, zda klesá výskyt příhod, nebo jejich smrtnost; data ČR to bez propojení registru hospitalizací a listu o prohlídce zemřelého nedovolují. Kvalita kódování příčiny smrti: v ČR vzrostla standardizovaná míra úmrtí s neurčenou příčinou (R96–R99) z 9,73 (2019) na 21,10 (2023), takže část poklesu specifických příčin může být přesunem do neurčených kódů; velikost tohoto vlivu data neurčují. Kategorie I60–I69 zahrnuje i následky starších příhod (I69), které se u starých lidí kódují nejednotně mezi zeměmi. Jednoleté skoky u sousedů (Slovensko 2022 → 2023: 113,18 → 79,97) je nutné číst opatrně.",
+  "determinants": "**Krevní tlak a rizikové faktory.** Vysoký systolický tlak je podle studie GBD 2019 největším rizikovým faktorem cévní mozkové příhody (55,5 % ztracených let zdraví); v ČR má pod kontrolou tlak jen část léčených hypertoniků (indikátor kontrola_hypertenze). **Organizace akutní péče.** Ministerstvo zdravotnictví ustanovilo síť komplexních cerebrovaskulárních a iktových center v roce 2010 (Věstník MZ č. 2/2010 a 8/2010) a ve Věstníku MZ č. 13/2025 vypsalo reakreditaci na období 2026–2031 s cílem léčit alespoň 90 % pacientů s CMP v centrech a snížit 30denní úmrtnost u mozkového infarktu na 10 %; za optimální považuje 15 KCC a 40 IC. **Přednemocniční fáze.** Rozpoznání příznaků a směrování záchrannou službou přímo do centra. **Rehabilitace a sekundární prevence** po propuštění.",
+  "importance": "Cévní mozková příhoda je jednou z hlavních příčin úmrtí a invalidity. Indikátor ukazuje, co se stalo s populačním výsledkem v zemi, která svou akutní iktovou péči reorganizovala do center: standardizovaná úmrtnost v ČR klesla mezi roky 2011 a 2023 o 54,4 % (148,25 → 67,57), od roku 2013 o 49,8 % proti 30,5 % v EU27. Odstup od průměru EU se zmenšil ze 46,3 % (2013) na 5,7 % (2023) a Česko předstihlo Polsko i Slovensko; Rakousko a Německo jsou ale stále níž a úmrtnost v regionu Severozápad je téměř dvojnásobná proti Praze (92,27 proti 48,23). Indikátor tak propojuje procesní ukazatele dashboardu (trombolýza, nemocniční úmrtnost, dojezd ZZS, kontrola hypertenze) s výsledkem, k němuž mají vést.",
+  "patient_story": "Modelová situace: sedmdesátiletému muži z malého města na severu Čech ráno při snídani poklesne koutek a nemůže najít slova. Manželka zavolá 155, posádka záchranné služby ho neveze do nejbližší nemocnice, ale rovnou do iktového centra, kde už na něj čeká tým s připraveným CT. Před dvaceti lety by stejný příběh častěji skončil úmrtím nebo trvalou invaliditou; dnes má velkou šanci vrátit se domů. Jestli se tak stane, závisí na minutách, ale také na tom, jak dlouho předtím žil s neléčeným vysokým tlakem.\n\nStandardizovaná úmrtnost na cévní onemocnění mozku byla v Česku v roce 2023 podle Eurostatu 67,57 na 100 000 obyvatel (ESP 2013). Průměr EU27 je 63,93, Česko je tedy o 5,7 % výš. Trend je ale jeden z nejrychlejších v Evropě: 2011: 148,25 → 2019: 82,46 → 2022: 73,68 → 2023: 67,57. V absolutních číslech zemřelo na cévní onemocnění mozku 10 837 lidí v roce 2011 a 5 956 v roce 2024. U lidí do 65 let je Česko pod průměrem EU (6,47 proti 7,12), u lidí nad 65 let zůstává výš (319,83 proti 298,45).\n\nStrukturálně stojí za poklesem dvě věci, které data od sebe neoddělí. Ministerstvo zdravotnictví v roce 2010 soustředilo akutní péči do sítě komplexních cerebrovaskulárních a iktových center a záchranná služba směruje pacienty přímo do nich; Česko patří k zemím s nejvyšším podílem trombolýzy. Současně se mění rizikové faktory, hlavně léčba krevního tlaku. Velké rozdíly zůstávají mezi regiony: v regionu Severozápad je úmrtnost 92,27, v Praze 48,23.\n\nPolitická páka je v rukou ministerstva, pojišťoven a krajů: reakreditace center na období 2026–2031 si klade cíl léčit alespoň 90 % pacientů s CMP v centrech a snížit 30denní úmrtnost u mozkového infarktu na 10 %. Druhá polovina úlohy leží mimo nemocnice, v kontrole hypertenze u praktických lékařů a v rehabilitaci po propuštění. Indikátor ukazuje, zda se oba směry promítají do populačního výsledku; doplňují ho indikátory trombolyza_ischemicka_cmp, mortalita_inhosp_cmp a kontrola_hypertenze.",
+  "literature": [
+    {
+      "pmid": "31122927",
+      "doi": "10.1136/bmj.l1778",
+      "title": "Determinants of the decline in mortality from acute stroke in England: linked national database study of 795 869 adults.",
+      "year": 2019,
+      "journal": "BMJ",
+      "study_type": "cohort",
+      "note": "Seminog OO, Scarborough P, Wright FL, Rayner M, Goldacre MJ. BMJ 2019;365:l1778. Anglie 2001–2010, propojená data hospitalizací a úmrtí: úmrtnost na CMP klesla o 55 %, výskyt příhod o 20 %, 30denní smrtnost o 40 %; 71 % poklesu úmrtnosti připsáno poklesu smrtnosti. Výskyt u lidí 35–54 let rostl o 2 % ročně. K článku publikována oprava (BMJ 2019;366:l4934, PMID 31362931). Ověřeno v PubMed 2026-12-14.",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "pmid": "42758057",
+      "doi": "10.1093/ije/dyag157",
+      "title": "The impact of temporal trends in stroke event rates and 30-day case fatality on trends in stroke mortality: an international comparative study.",
+      "year": 2026,
+      "journal": "Int J Epidemiol",
+      "study_type": "comparative",
+      "note": "Nedkoff L, Wright FL et al. Int J Epidemiol 2026;55(5). Západní Austrálie, Anglie, Nový Zéland, Britská Kolumbie, Ontario 2002–2018, 2 248 242 příhod: pokles 30denní smrtnosti vysvětluje 55–81 % poklesu úmrtnosti; u lidí pod 65 let výskyt příhod ve věku 35–64 let rostl nebo stagnoval. Ověřeno v PubMed 2026-12-14.",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "pmid": "34487721",
+      "doi": "10.1016/S1474-4422(21)00252-0",
+      "title": "Global, regional, and national burden of stroke and its risk factors, 1990-2019: a systematic analysis for the Global Burden of Disease Study 2019.",
+      "year": 2021,
+      "journal": "Lancet Neurol",
+      "study_type": "systematic review",
+      "note": "GBD 2019 Stroke Collaborators. Lancet Neurol 2021;20(10):795–820. Vysoký systolický tlak odpovídal v roce 2019 za 55,5 % DALY způsobených CMP; u lidí pod 70 let incidence v letech 1990–2019 vzrostla o 15 %. Ověřeno v PubMed 2026-12-14.",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "pmid": "32324916",
+      "doi": "10.1002/14651858.CD000197.pub4",
+      "title": "Organised inpatient (stroke unit) care for stroke: network meta-analysis.",
+      "year": 2020,
+      "journal": "Cochrane Database Syst Rev",
+      "study_type": "meta-analysis",
+      "note": "Langhorne P, Ramachandra S; Stroke Unit Trialists' Collaboration. Cochrane Database Syst Rev 2020;4(4):CD000197. 29 randomizovaných studií, 5 902 pacientů: organizovaná péče na iktové jednotce proti alternativní péči — úmrtí OR 0,76 (95% CI 0,66–0,88), smrt nebo závislost OR 0,75 (0,66–0,85) při mediánu sledování jeden rok; na 100 léčených dva přeživší navíc. Ověřeno v PubMed 2026-12-14.",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "pmid": "32897606",
+      "doi": "10.1111/ene.14517",
+      "title": "Trends in mortality from stroke in the European Union, 1996-2015.",
+      "year": 2021,
+      "journal": "Eur J Neurol",
+      "study_type": "other",
+      "note": "Soto Á, Guillén-Grima F et al. Eur J Neurol 2021;28(1):182–191. Data WHO 1996–2015: úmrtnost na CMP v EU klesala v průměru o 4,2 % ročně, ve všech zemích, nejrychleji v Estonsku, Portugalsku a Rakousku. Ověřeno v PubMed 2026-12-14.",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "framework": "hspa",
+  "dimension": "zdravi"
+}
