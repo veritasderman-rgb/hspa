@@ -14,7 +14,7 @@ import {
 } from '../ingest/fetchers/hlasy.js';
 import {
   sortZaznamy, visibleArticles, computeHlasyStats, renderZaznam, KATEGORIE_LABELS,
-  TEMA_LABELS, vObdobi, nejdulezitejsi, pocetTemat, renderPolozka, denPred,
+  TEMA_LABELS, vObdobi, pocetTemat, renderPolozka, denPred,
 } from '../src/hlasy.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -365,8 +365,6 @@ test('stránka: období, nejdůležitější a počty témat', () => {
   assert.deepEqual(vObdobi(P, 2, '2026-12-03').map(p => p.url), ['u1', 'u2', 'u3', 'u5']);
   assert.equal(vObdobi(P, 30, '2026-12-03').length, 5);
   assert.equal(vObdobi(P, 0, '2026-12-03').length, 5);
-  // nejvýš dvě z jednoho zdroje, nulová váha se mezi nejdůležitější nedostane
-  assert.deepEqual(nejdulezitejsi(vObdobi(P, 30, '2026-12-03')).map(p => p.url), ['u4', 'u2', 'u3']);
   assert.deepEqual(pocetTemat(vObdobi(P, 2, '2026-12-03')), [['penize', 2], ['leky', 1], ['ostatni', 1]]);
 });
 
@@ -752,34 +750,47 @@ test('sběrač: zpráva obecného média o raketách nebo vzpouře není zdravot
   assert.ok(out[2].tagy.includes('legislativa'));
 });
 
+// Titulní strana stojí na událostech (src/hlasy-udalosti.js): titulek musí mít aspoň dva signály
+// (tady „ministerstvo“ + „zákon“ = skóre 4), jinak nahoru nesmí.
+const TITULKY = {
+  1: 'Ministerstvo navrhlo zákon o školních obědech',
+  2: 'Sněmovna schválila novelu o jídelnách',
+  3: 'Vláda schválila rozpočet pojišťovny',
+  4: 'Ministerstvo zrušilo vyhlášku o lázních',
+  5: 'Ministr navrhl zákaz kratomu',
+  6: 'Senát schválil zákon o lécích',
+};
+const Z = (i, kdy, tagy, zdroj = `z${i}`) => ({ kdy, titulek: TITULKY[i] ?? `Drobnost číslo ${i}`, url: `https://a.example/${i}`, zdroj, tema: 'penize', vaha: 0, tagy });
+
 test('sazba: řídké období se doplní z delšího, hlavní zpráva zůstává z období, kauza a zdroj se neopakují', async () => {
   const m = await import('../src/hlasy.js');
   m.nastavSlovnik(read('hlasy-tagy.json'));
-  const P = (i, kdy, vaha, tagy, zdroj = `z${i}`) => ({ kdy, titulek: `T${i}`, url: `https://a.example/${i}`, zdroj, tema: 'penize', vaha, tagy });
-  const obd = [P(1, '2026-12-13', 2, ['skolni-stravovani']), P(2, '2026-12-13', 0, ['ruzne'])];
-  const tyden = [...obd, P(3, '2026-12-11', 9, ['vzp']), P(4, '2026-12-10', 8, ['skolni-stravovani', 'szu']), P(5, '2026-12-10', 7, ['ruzne'], 'z3'), P(6, '2026-12-09', 6, ['ruzne'], 'z3'), P(7, '2026-12-09', 0, ['ruzne'])];
+  const obd = [Z(1, '2026-12-13', ['skolni-stravovani']), Z(7, '2026-12-13', ['ruzne'])];
+  const tyden = [...obd, Z(3, '2026-12-08', ['vzp']), Z(2, '2026-12-08', ['skolni-stravovani', 'szu']), Z(4, '2026-12-08', ['legislativa'], 'z3'), Z(5, '2026-12-08', ['zavislosti'], 'z3'), Z(8, '2026-12-09', ['ruzne'])];
   assert.deepEqual(m.rozvrhTitulni(obd).dalsi, [], 'bez zálohy zůstává prostřední sloupec prázdný');
   const r = m.rozvrhTitulni(obd, tyden);
-  assert.equal(r.hlavni.titulek, 'T1', 'hlavní zpráva je z vybraného období, i když má menší váhu');
-  assert.deepEqual(r.dalsi.map(p => p.titulek), ['T3', 'T5'], 'T4 opakuje kauzu hlavní zprávy, T6 by byl třetí ze zdroje z3… a T7 nemá váhu');
-  assert.equal(m.rozvrhTitulni([], tyden).hlavni.titulek, 'T3', 'prázdné období: titulní strana se celá vezme ze zálohy');
+  assert.equal(r.hlavni.url, 'https://a.example/1', 'hlavní zpráva je z vybraného období');
+  assert.deepEqual(r.dalsi.map(p => p.url.slice(-1)).sort(), ['3', '4'], 'zpráva 2 opakuje kauzu hlavní zprávy, zpráva 5 by byla třetí ze zdroje z3, drobnosti nemají skóre');
+  assert.equal(m.rozvrhTitulni([], tyden).hlavni.url, 'https://a.example/1', 'prázdné období: titulní strana se celá vezme ze zálohy, nejnovější napřed');
   // plný zdroj nesmí zablokovat stejnou kauzu z jiného zdroje
-  const plny = [P(10, '2026-12-13', 3, ['ruzne'], 'A'), P(11, '2026-12-13', 2, ['vzp'], 'A')];
-  const r2 = m.rozvrhTitulni(plny, [...plny, P(12, '2026-12-10', 9, ['skolni-stravovani'], 'A'), P(13, '2026-12-10', 5, ['skolni-stravovani'], 'B')]);
-  assert.deepEqual(r2.dalsi.map(p => p.titulek), ['T11', 'T13'], 'T12 je třetí ze zdroje A, T13 ke stejné kauze ze zdroje B projde');
-  assert.match(m.renderTitulni(obd, { zdrojeById: new Map(), osobyById: new Map() }, tyden), /T3[\s\S]*T5/);
+  const plny = [Z(3, '2026-12-13', ['vzp'], 'A'), Z(5, '2026-12-13', ['legislativa'], 'A')];
+  const r2 = m.rozvrhTitulni(plny, [...plny, Z(1, '2026-12-10', ['skolni-stravovani'], 'A'), Z(2, '2026-12-10', ['skolni-stravovani'], 'B')]);
+  assert.deepEqual(r2.dalsi.map(p => p.url.slice(-1)), ['5', '2'], 'zpráva 1 je třetí ze zdroje A, zpráva 2 ke stejné kauze ze zdroje B projde');
+  const html = m.renderTitulni(obd, { zdrojeById: new Map(), osobyById: new Map() }, tyden);
+  assert.match(html, /nv-proc/);
+  assert.match(html, /rozhodnutí nebo zákon/);
 });
 
 test('sazba: titulní strana bez úřední desky a s jednou kauzou jen jednou, razítka, křivka a časová osa', async () => {
   const m = await import('../src/hlasy.js');
   m.nastavSlovnik(read('hlasy-tagy.json'));
-  const P = (i, vaha, tagy, zdroj = `z${i}`) => ({ kdy: '2026-12-03', titulek: `T${i}`, url: `https://a.example/${i}`, zdroj, tema: 'penize', vaha, tagy });
-  const obd = [P(1, 9, ['skolni-stravovani']), P(2, 8, ['skolni-stravovani', 'szu']), P(3, 7, ['vzp']), P(4, 6, ['vyberova-rizeni']), P(5, 0, ['szu']), P(6, 0, ['ruzne'])];
+  const d = '2026-12-03';
+  const obd = [Z(1, d, ['skolni-stravovani']), Z(2, d, ['skolni-stravovani', 'szu']), Z(3, d, ['vzp']), { ...Z(4, d, ['vyberova-rizeni']) }, Z(7, d, ['szu']), Z(8, d, ['ruzne'])];
   const r = m.rozvrhTitulni(obd);
   assert.equal(r.hlavni.url, 'https://a.example/1');
-  assert.deepEqual(r.dalsi.map(p => p.titulek), ['T3']);
-  assert.ok(!r.telegraf.some(p => p.titulek === 'T4'), 'výběrové řízení na titulní stranu nepatří');
-  assert.ok(r.telegraf.some(p => p.titulek === 'T2'));
+  assert.deepEqual(r.dalsi.map(p => p.url), ['https://a.example/3']);
+  assert.ok(!r.telegraf.some(p => p.url === 'https://a.example/4'), 'výběrové řízení na titulní stranu nepatří');
+  assert.ok(r.telegraf.some(p => p.url === 'https://a.example/2'));
   const ctx = { zdrojeById: new Map(), osobyById: new Map(), zaznamByUrl: new Map([['https://a.example/1', { stav: 'overeno', verdikt: 'sedi_s_daty', tvrzeni: 'Tvrzení <x>' }]]), pocetKauz: new Map([['skolni-stravovani', 2]]) };
   const html = m.renderTitulni(obd, ctx);
   assert.match(html, /hlavní zpráva/);
