@@ -92,6 +92,9 @@ Plný popis viz [`05_M1_Starter/CLAUDE.md`](CLAUDE.md) (pro AI agenty i lidi).
 
 ## Licence a kontakt
 
+- **Kód** je pod licencí MIT, viz [`LICENSE`](LICENSE).
+- **Obsah a data** sestavená redakcí (články, texty, metodiky, grafika, datové sady) jsou pod CC BY 4.0, viz [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md). Zdrojová data třetích stran se řídí podmínkami svých poskytovatelů.
+
 Data jsou agregovaná, veřejně dostupná (žádné PII).
 Více v [`o-projektu.html`](05_M1_Starter/o-projektu.html) a [`redakce.html`](05_M1_Starter/redakce.html).
 
