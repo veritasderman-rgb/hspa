@@ -1,13 +1,32 @@
-// Visual regression smoke test — každá hlavní stránka × 3 viewporty.
-// Snapshot baseline se commitne (gitignored: tests/e2e/__screenshots__).
-// Selhání = vizuální regrese mimo toleranci (maxDiffPixelRatio 0.01 = 1 %).
-//
-// Update baseline po vědomé změně: npm run test:e2e -- --update-snapshots
+// Vizuální kontrola — každá hlavní stránka × 3 viewporty, dvě vrstvy:
+//   layout: <stránka>  BLOKUJE. Rozvržení rozbité bez ohledu na obsah: stránka
+//                      přetéká do šířky, chybí <h1>,
+//                      navigace nebo patička, chyba JavaScriptu, soubor 404.
+//   visual: <stránka>  NEBLOKUJE. Porovnání se vzorovým snímkem; rozdíl nad
+//                      1 % pixelů je varování v běhu Actions.
+// Vzorové snímky obnoví Actions → „Visual + a11y regression“ → Run workflow
+// → update_baseline (jen když chcete, aby varování zase něco říkala).
 
 import { test, expect } from '@playwright/test';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const fixture = (f) => readFileSync(fileURLToPath(new URL(`./fixtures/${f}`, import.meta.url)), 'utf8');
+
+// Homepage ukazuje článek dne, další texty a cizí titulky — obsah, který se
+// mění každý den. Snímek proto běží nad zmrazeným výřezem dat a se zastaveným
+// datem; hlídá rozvržení titulní strany, ne dnešní obsah. Bez toho by spadl
+// s každým nově vydaným článkem (13. 12. 2026, PR #1547).
+const HOME_DEN = '2026-12-10T12:00:00';
+async function zmrazHomepage(page) {
+  await page.clock.setFixedTime(new Date(HOME_DEN));
+  await page.route('**/data/articles.json', r => r.fulfill({ contentType: 'application/json', body: fixture('home-articles.json') }));
+  await page.route('**/data/hlasy-debaty.json', r => r.fulfill({ contentType: 'application/json', body: fixture('home-debaty.json') }));
+}
 
 const PAGES = [
   { path: '/',                            name: 'home' },
+  { path: '/stav.html',                   name: 'stav' },
   { path: '/clanky.html',                 name: 'articles-hub' },
   { path: '/hspa-prehled.html',           name: 'hspa-overview' },
   { path: '/tematicke-linie.html',        name: 'themes' },
@@ -83,19 +102,60 @@ async function settle(page) {
   await page.waitForTimeout(600);
 }
 
-// Viewport-only snapshot (ne fullPage): výška snímku je dána viewportem,
-// takže přidání/odebrání obsahu na stránce (nový článek v hubu, delší
-// homepage, data refresh) už NEzpůsobí size-mismatch fail. Zachytává
-// regrese layoutu/CSS „nad ohybem"; přístupnost celé stránky pokrývá
-// a11y.spec.js. Robustní vůči obsahovému driftu — viz docs/traps.md.
-// <canvas> grafy (Chart.js sparklines, donuty) renderují nedeterministicky;
-// .masthead-date se mění každý den — obojí maskujeme, aby diff nehlásil
-// falešné regrese.
-function shot(page, file) {
-  return expect(page).toHaveScreenshot(file, {
-    fullPage: false,
-    mask: [page.locator('canvas'), page.locator('.masthead-date')],
+// Snímek výřezu (ne fullPage) je jen UPOZORNĚNÍ, test kvůli němu nespadne.
+// Dřív byl rozdíl nad 1 % pixelů chyba: stačil nový článek na titulní straně,
+// nová strategie nebo čerstvá krajská data a `e2e` zčervenalo na každém PR,
+// dokud někdo ručně neobnovil vzorové snímky (10.–14. 12. 2026 padalo 50 běhů
+// z 55, vždy jen kvůli obsahu). Rozbité rozvržení teď chytá test `layout:`
+// níž, který na obsahu nezávisí. Rozdíl ve snímku se vypíše jako varování
+// v běhu Actions a snímky jsou v artefaktu playwright-report.
+// <canvas> grafy renderují nedeterministicky a .masthead-date se mění každý
+// den — obojí maskujeme.
+async function shot(page, file) {
+  const varuj = (co) => {
+    const popis = `${test.info().project.name} · ${file}: ${co}`;
+    test.info().annotations.push({ type: 'vizuální rozdíl', description: popis });
+    console.log(`::warning title=Vizuální rozdíl (neblokuje)::${popis}`);
+  };
+  // Chybějící vzor by Playwright zapsal a test shodil; nová stránka má projít.
+  if (!existsSync(test.info().snapshotPath(file))) { varuj('vzorový snímek zatím není'); return; }
+  try {
+    await expect(page).toHaveScreenshot(file, {
+      fullPage: false,
+      mask: [page.locator('canvas'), page.locator('.masthead-date')],
+    });
+  } catch (e) {
+    const prvni = String(e?.message ?? e).split('\n').map(r => r.trim()).filter(Boolean)
+      .find(r => /pixels|doesn't exist|different/.test(r)) ?? 'snímek se liší od vzoru';
+    varuj(prvni);
+  }
+}
+
+// Co blokuje: rozvržení, které je rozbité bez ohledu na to, jaký obsah na
+// stránce zrovna je.
+async function overRozvrzeni(page, name) {
+  const stav = await page.evaluate(() => {
+    const vw = document.documentElement.clientWidth;
+    const main = document.querySelector('main');
+    const h1 = document.querySelector('h1');
+    const r = (el) => el?.getBoundingClientRect();
+    return {
+      presah: document.documentElement.scrollWidth - vw,
+      mainVyska: Math.round(r(main)?.height ?? 0),
+      h1: h1 ? { text: h1.textContent.trim().length, sirka: Math.round(r(h1).width), vyska: Math.round(r(h1).height) } : null,
+      nav: !!document.querySelector('#moduleNav')?.children.length,
+      paticka: Math.round(r(document.querySelector('footer'))?.height ?? 0),
+      rozbiteObrazky: Array.from(document.images).filter(i => i.complete && i.naturalWidth === 0 && i.getAttribute('src')).map(i => i.getAttribute('src')).slice(0, 3),
+    };
   });
+  expect(stav.presah, `${name}: stránka přetéká do šířky o ${stav.presah} px`).toBeLessThanOrEqual(1);
+  expect(stav.mainVyska, `${name}: <main> je prázdný`).toBeGreaterThan(200);
+  expect(stav.h1, `${name}: chybí <h1>`).not.toBeNull();
+  expect(stav.h1.text, `${name}: <h1> je bez textu`).toBeGreaterThan(0);
+  expect(stav.h1.sirka * stav.h1.vyska, `${name}: <h1> není vidět`).toBeGreaterThan(0);
+  expect(stav.nav, `${name}: navigace se nevykreslila`).toBe(true);
+  expect(stav.paticka, `${name}: patička se nevykreslila`).toBeGreaterThan(0);
+  expect(stav.rozbiteObrazky, `${name}: obrázky, které se nenačetly`).toEqual([]);
 }
 
 // Navigace se na desktopu musí vejít na jeden řádek. Když se nevejde (nová
@@ -126,7 +186,24 @@ test('desktopová navigace je na jednom řádku', async ({ page }) => {
 });
 
 for (const { path, name } of PAGES) {
+  test(`layout: ${name}`, async ({ page }) => {
+    const chyby = [];
+    const nenacteno = [];
+    page.on('pageerror', e => chyby.push(e.message));
+    page.on('response', r => {
+      const u = new URL(r.url());
+      if (r.status() >= 400 && u.origin === new URL(page.url() || 'http://localhost').origin) nenacteno.push(`${r.status()} ${u.pathname}`);
+    });
+    if (path === '/') await zmrazHomepage(page);
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await settle(page);
+    await overRozvrzeni(page, name);
+    expect(chyby, `${name}: chyby JavaScriptu`).toEqual([]);
+    expect(nenacteno, `${name}: soubory, které se nenačetly`).toEqual([]);
+  });
+
   test(`visual: ${name}`, async ({ page }) => {
+    if (path === '/') await zmrazHomepage(page);
     await page.goto(path, { waitUntil: 'networkidle' });
     await settle(page);
     await shot(page, `${name}.png`);
