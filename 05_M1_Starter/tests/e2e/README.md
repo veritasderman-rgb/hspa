@@ -29,10 +29,18 @@ git add tests/e2e/*-snapshots
 `.github/workflows/visual-a11y.yml` se spouští na každý PR proti `main`,
 který se dotýká `05_M1_Starter/**`. Failuje pokud:
 
-- vizuální regrese > 1 % pixelů (`maxDiffPixelRatio: 0.01`)
+- test `layout:` najde rozbité rozvržení: stránka přetéká do šířky,
+  chybí `<h1>`, navigace nebo patička, chyba JavaScriptu, soubor 404
 - nová critical/serious axe violation (wcag2aa + wcag21aa tagy)
 
-Při failure se uploaduje `playwright-report/` jako artifact (retention 14 dní).
+Rozdíl proti vzorovému snímku (`visual:`, nad 1 % pixelů) **neblokuje**: vypíše
+se jako varování v běhu a snímky jsou v artefaktu `playwright-report/`
+(retention 14 dní). Obsah stránek se mění denně, takže pixelové porovnání jako
+povinná kontrola padalo skoro na každém PR. Vzorové snímky obnoví ruční běh
+workflow s `update_baseline: true`.
+
+Homepage se snímá nad zmrazenými daty (`fixtures/home-*.json`) a se zastaveným
+datem, aby se neměnila s článkem dne.
 
 ## Struktura
 
