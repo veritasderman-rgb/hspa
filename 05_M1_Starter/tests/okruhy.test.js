@@ -107,7 +107,9 @@ test('homepage a datová stránka: správné moduly, indexovatelné, bez zbytků
   for (const [f, html] of [['index.html', home], ['stav.html', stav]]) {
     assert.match(html, /<meta name="robots" content="index, follow">/, `${f} má být indexovatelná`);
     assert.match(html, /href="src\/home\.css"/, `${f} načítá home.css`);
-    assert.ok(!/navrh/.test(html), `${f} nesmí odkazovat na návrh`);
+    // Hlídá odkazy na soubory návrhu (styly, skripty, stránky), ne text: článek dne „protinávrh“ a sloveso
+    // „navrhujeme“ v perexu test 14. 12. 2026 shodily na každém PR.
+    assert.ok(!/(?:src|href)="(?!clanek-)[^"]*navrh/.test(html), `${f} nesmí odkazovat na návrh`);
   }
   for (const id of ['indicatorsSection', 'okruhy', 'edHeroStats']) {
     assert.ok(stav.includes(`id="${id}"`), `stav.html má #${id}`);

@@ -461,3 +461,22 @@ po 4 týdnech s ≤ 1 incidentem S2 a jen změnou ústavy + brány. Neznámá ce
 **Mimo repo (vydavatel):** workflows `pr-gate.yml` a `ai-provoz.yml` + kill-switch krok
 v šesti cronech (sandbox session je odmítl zapsat), branch protection, Routines editor /
 porada / ombudsman — checklist v `docs/ai-first-rollout.md`.
+
+## 2026-12-14 — Zdravotnictví dnes: titulní stranu řadí události, ne váha titulku
+
+**Co:** hlavní zprávu a číslované zprávy na `hlasy.html` vybírá `rozvrhTitulni` z událostí
+(`src/hlasy-udalosti.js`): titulky různých zdrojů o téže věci jsou nahoře jednou a o pořadí
+rozhoduje hlavně počet zdrojů. U každé zprávy je vidět, proč je nahoře. Funkce `nejdulezitejsi`
+(výběr podle váhy) zanikla. Pole `vaha` v datech zůstává a řadí řeku titulků; homepage
+(`src/home.js`) podle něj zatím vybírá telegraf.
+
+**Proč:** 13. 12. 2026 byla hlavní zprávou výstava v Chebu a výpadek eReceptu s pěti zdroji
+ležel v telegrafu. Váha počítala slova v jednom titulku; víc redakcí o téže věci neviděla.
+Rozhodnutí vydavatele z 14. 12. 2026. Metodika: `docs/metodika-barometr.md` § 8.16.
+
+**Nevracet:** výběr hlavní zprávy podle váhy jednoho titulku; shodu kmene „vlád“ bez omezení
+na tvary slova vláda; počítání sdělení instituce jako důležitého, dokud o něm nepíše nikdo další.
+
+**Otevřené:** zahraniční zprávy pravidla neodliší; premiér není v seznamu osob; případný výběr
+hlavní zprávy editorem (jazykový model) je samostatné rozhodnutí vydavatele.
+
