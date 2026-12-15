@@ -1,15 +1,15 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-14T19:28:20.572Z",
+  "generated_at": "2026-12-15T07:07:14.783Z",
   "_doc": "Souvislosti — build-time znalostní graf indikátorů. Generuje scripts/build-souvislosti.js z indicators + system-model + legislativa + articles + claims + barometr. NEEDITOVAT ručně (přepíše refresh pipeline). Mapa indicator_id → { model, legislativa[], articles[], claims[], barometr }.",
   "counts": {
     "indicators_total": 270,
-    "indicators_with_links": 255,
+    "indicators_with_links": 257,
     "sources": {
       "system_model_nodes": 24,
       "legislativa_items": 21,
       "legislativa_plan_items": 10,
-      "articles_visible": 421,
+      "articles_visible": 423,
       "claims": 2107,
       "barometr": true
     }
@@ -27702,6 +27702,13 @@
           "title": "O úmrtí v Irkutsku se WHO dozvěděla z médií. Kolik je u nákazy „včas“ a kde se informace může zadrhnout v Česku",
           "date": "2026-11-18",
           "rubric": "prevence"
+        },
+        {
+          "id": "respiracni-sezony-25-let",
+          "slug": "clanek-respiracni-sezony-25-let.html",
+          "title": "Chřipce podobných onemocnění je v 49. týdnu nad obvyklým pásmem, ale z 25 let sledování nevyčteme výšku letošního vrcholu",
+          "date": "2026-12-15",
+          "rubric": "populace"
         }
       ],
       "claims": [
@@ -27846,6 +27853,17 @@
           "value": 24.6,
           "unit": "%",
           "as_of": 2025,
+          "relation": "exact"
+        },
+        {
+          "id": "respiracni-sezony-25-let--03",
+          "article": "clanek-respiracni-sezony-25-let.html",
+          "article_slug": "clanek-respiracni-sezony-25-let.html",
+          "quote": "Proočkovanost lidí od 65 let proti chřipce byla v sezóně 2025/26 podle ÚZIS 24,6 %",
+          "metric": "proočkovanost proti chřipce 65+, sezóna 2025/26",
+          "value": 24.6,
+          "unit": "%",
+          "as_of": 2026,
           "relation": "exact"
         }
       ],
@@ -30968,6 +30986,13 @@
       "legislativa": [],
       "articles": [
         {
+          "id": "roboticka-chirurgie-strategie-2026",
+          "slug": "clanek-roboticka-chirurgie-strategie-2026.html",
+          "title": "Robotických operací přibylo za rok o 29 %. Ministerstvo chce strategií určit, kde má robot přednost před laparoskopií",
+          "date": "2026-12-15",
+          "rubric": "klinika"
+        },
+        {
           "id": "triselna-kyla-jednodenni-chirurgie-2024",
           "slug": "clanek-triselna-kyla-jednodenni-chirurgie-2024.html",
           "title": "Po operaci tříselné kýly jde v Česku domů týž den 1,4 % pacientů, v EU 46 %",
@@ -30994,6 +31019,13 @@
       "model": null,
       "legislativa": [],
       "articles": [
+        {
+          "id": "roboticka-chirurgie-strategie-2026",
+          "slug": "clanek-roboticka-chirurgie-strategie-2026.html",
+          "title": "Robotických operací přibylo za rok o 29 %. Ministerstvo chce strategií určit, kde má robot přednost před laparoskopií",
+          "date": "2026-12-15",
+          "rubric": "klinika"
+        },
         {
           "id": "centralizace-cvsp-data-2025",
           "slug": "clanek-centralizace-cvsp-data-2025.html",
@@ -31159,6 +31191,103 @@
         }
       ],
       "claims": [],
+      "barometr": {
+        "commitments": [],
+        "statements": []
+      }
+    },
+    "ari_sezonni_vrchol": {
+      "id": "ari_sezonni_vrchol",
+      "name": "Vrchol nemocnosti akutními respiračními infekcemi v sezóně",
+      "model": null,
+      "legislativa": [],
+      "articles": [
+        {
+          "id": "respiracni-sezony-25-let",
+          "slug": "clanek-respiracni-sezony-25-let.html",
+          "title": "Chřipce podobných onemocnění je v 49. týdnu nad obvyklým pásmem, ale z 25 let sledování nevyčteme výšku letošního vrcholu",
+          "date": "2026-12-15",
+          "rubric": "populace"
+        }
+      ],
+      "claims": [
+        {
+          "id": "respiracni-sezony-25-let--01",
+          "article": "clanek-respiracni-sezony-25-let.html",
+          "article_slug": "clanek-respiracni-sezony-25-let.html",
+          "quote": "Poslední dokončená sezóna, 2025/26, vrcholila na 1 583 v týdnu od 5. ledna 2026",
+          "metric": "vrchol týdenní nemocnosti ARI v sezóně 2025/26",
+          "value": 1583,
+          "unit": "na 100 000 obyvatel za týden",
+          "as_of": 2025,
+          "relation": "exact"
+        },
+        {
+          "id": "respiracni-sezony-25-let--05",
+          "article": "clanek-respiracni-sezony-25-let.html",
+          "article_slug": "clanek-respiracni-sezony-25-let.html",
+          "quote": "Vrchol ARI se pohybuje od 1 150 případů na 100 000 za týden v sezóně 2013/14 do 3 039 v sezóně 2004/05",
+          "metric": "maximum řady vrcholů ARI (2004/05)",
+          "value": 3039,
+          "unit": "na 100 000 obyvatel za týden",
+          "as_of": 2004,
+          "relation": "related"
+        }
+      ],
+      "barometr": {
+        "commitments": [],
+        "statements": []
+      }
+    },
+    "chripka_ili_sezonni_vrchol": {
+      "id": "chripka_ili_sezonni_vrchol",
+      "name": "Vrchol nemocnosti chřipce podobnými onemocněními v sezóně",
+      "model": null,
+      "legislativa": [],
+      "articles": [
+        {
+          "id": "respiracni-sezony-25-let",
+          "slug": "clanek-respiracni-sezony-25-let.html",
+          "title": "Chřipce podobných onemocnění je v 49. týdnu nad obvyklým pásmem, ale z 25 let sledování nevyčteme výšku letošního vrcholu",
+          "date": "2026-12-15",
+          "rubric": "populace"
+        }
+      ],
+      "claims": [
+        {
+          "id": "respiracni-sezony-25-let--02",
+          "article": "clanek-respiracni-sezony-25-let.html",
+          "article_slug": "clanek-respiracni-sezony-25-let.html",
+          "quote": "v sezóně 2025/26 už v týdnu od 15. prosince 2025, ale jen na 97",
+          "metric": "vrchol týdenní nemocnosti ILI v sezóně 2025/26",
+          "value": 97,
+          "unit": "na 100 000 obyvatel za týden",
+          "as_of": 2025,
+          "relation": "exact"
+        },
+        {
+          "id": "respiracni-sezony-25-let--04",
+          "article": "clanek-respiracni-sezony-25-let.html",
+          "article_slug": "clanek-respiracni-sezony-25-let.html",
+          "quote": "ILI je 55 proti mediánu 33, tedy 1,67násobek, a o jediný případ přesahuje 90. percentil",
+          "metric": "nemocnost ILI v 49. týdnu 2026 (30. 11.–6. 12.)",
+          "value": 55,
+          "unit": "na 100 000 obyvatel za týden",
+          "as_of": 2026,
+          "relation": "related"
+        },
+        {
+          "id": "respiracni-sezony-25-let--06",
+          "article": "clanek-respiracni-sezony-25-let.html",
+          "article_slug": "clanek-respiracni-sezony-25-let.html",
+          "quote": "Jejich vrcholy byly 834, 123, 109 a 231, tedy od 109 do 834",
+          "metric": "vrcholy ILI v sezónách s 51+ případy v 49. týdnu (2004/05, 2005/06, 2011/12, 2022/23)",
+          "value": 834,
+          "unit": "na 100 000 obyvatel za týden",
+          "as_of": 2022,
+          "relation": "related"
+        }
+      ],
       "barometr": {
         "commitments": [],
         "statements": []
