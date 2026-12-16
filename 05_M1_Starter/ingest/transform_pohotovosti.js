@@ -235,7 +235,7 @@ export function buildAmbulancePlaces(ambulance, nrpzsRows, drift = null) {
       quote: a.quote ?? null,
       source_name: a.source?.name ?? null,
       verified_at: a.verified_at ?? null,
-      // Výsledek týdenního drift-checku citátu (verify-ambulance-drift.js):
+      // Výsledek kvartálního drift-checku citátu (verify-ambulance-drift.js):
       // ok = citát na zdrojové stránce pořád je; drift = stránka se změnila
       // a hodiny musí znovu ověřit člověk; nedostupne = web nešel stáhnout,
       // o driftu nevíme nic. Bez záznamu v cache pole chybí (dev prostředí).

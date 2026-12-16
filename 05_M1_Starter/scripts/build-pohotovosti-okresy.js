@@ -9,8 +9,8 @@
 // rovnou do výsledku. Živý stav „teď otevřeno“ dokresluje progresivně
 // src/pohotovost-okres.js; bez JS stránka funguje dál.
 //
-// KDY SE REGENERUJE: v tomhle repu při změně dat ručně/PR a týdně v cron
-// kroku pohotovostí (refresh.yml) hned po transformu — stránky se přepíšou
+// KDY SE REGENERUJE: v tomhle repu při změně dat ručně/PR a kvartálně v cron
+// kroku pohotovostí (refresh.yml, 1. den čtvrtletí) hned po transformu — stránky se přepíšou
 // jen když se jejich obsah opravdu změnil, aby commit nebobtnal o 75
 // nezměněných souborů. Není součástí build:generated (merge-driver
 // mašinerie čtyř artefaktů se na ně nevztahuje — jsou to obsahové stránky
@@ -125,7 +125,7 @@ export function placeHtml(p, ctx = {}) {
   if (p.geo_source === 'obec') flags.push('poloha jen orientačně (střed obce)');
   // Drift-check: hlavní vyhledávání u změněného zdroje varuje — a člověk,
   // který přišel z Googlu rovnou sem, si stejné varování zaslouží tím spíš.
-  // Stránky se regenerují týdně po drift-checku, takže stav sem doteče.
+  // Stránky se regenerují v kvartálním refresh.yml hned po drift-checku, takže stav sem doteče.
   const drift = p.hours_check?.status === 'drift'
     ? `<p class="pokr-drift"><strong>⚠ Stránka nemocnice se od našeho ověření změnila${
         p.hours_check.checked_at ? ` (zjištěno ${esc(p.hours_check.checked_at)})` : ''} —
@@ -308,7 +308,8 @@ ${sorted.map(p => placeHtml(p, { generatedAt, feedback: practical?.feedback })).
     <p class="poh-context-p">
       Rozpisy hodin pocházejí z celostátního přehledu VZP a otevřených dat krajů, adresy a polohy
       z registru poskytovatelů ÚZIS; denní nemocniční ambulance jsou ručně ověřené proti webu nemocnice
-      a týdně automaticky kontrolované. Stav k ${esc(generatedAt.slice(0, 10))}. Podrobná metodika,
+      a při každé obnově automaticky kontrolované. Seznam obnovujeme jednou za čtvrtletí, mezi obnovami
+      se hodiny mohou změnit: před cestou zavolejte. Stav k ${esc(generatedAt.slice(0, 10))}. Podrobná metodika,
       mapa i vyhledávání podle polohy: <a href="pohotovosti.html">Nejbližší pohotovost</a>.
       Tato stránka není oficiálním zdrojem Ministerstva zdravotnictví ani pojišťoven.
     </p>
