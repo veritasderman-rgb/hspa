@@ -9,7 +9,7 @@ import { buildQuestions, evaluateAnswer, scoreVerdict } from './kviz-engine.js';
 
 const POCET_OTAZEK = 10;
 
-renderModuleNav('home');
+renderModuleNav('explainers');
 renderMastheadDate();
 renderRelatedTools('kviz');
 
