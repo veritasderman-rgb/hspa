@@ -172,7 +172,10 @@ async function init() {
   renderMastheadDate();
 
   if (typeof echarts === 'undefined') {
-    console.error('echarts CDN nedostupné');
+    // echarts se načítá lokálně (assets/vendor), ne z CDN
+    console.error('echarts není načtený (assets/vendor)');
+    const host = document.querySelector('main') ?? document.body;
+    host.insertAdjacentHTML('afterbegin', '<p role="alert" style="margin:1rem auto;max-width:60rem;padding:.6rem .9rem;border:1px solid currentColor">Grafy se nepodařilo načíst. Zkuste stránku obnovit; pokud potíže přetrvají, dejte nám vědět.</p>');
     return;
   }
 

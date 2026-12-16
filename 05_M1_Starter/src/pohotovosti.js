@@ -30,7 +30,8 @@ import {
   searchObce,
   rankPlaces,
   rotationDuty,
-  nextRotationDate,
+  rotationScheduleStatus,
+  dataAge,
   dayKeyFor,
   regionCodeAt,
   haversineKm,
@@ -1055,16 +1056,30 @@ function renderRotationSection() {
   }
 
   body.innerHTML = relevant.map(rot => {
-    const duty = rotationDuty(rot, new Date());
-    const next = nextRotationDate(rot, new Date());
+    const now = new Date();
+    const duty = rotationDuty(rot, now);
+    const sched = rotationScheduleStatus(rot, now);
     const items = (duty.length ? duty.map(d => d.practice) : rot.practices.slice(0, 6));
+    const vzpLink = `<a href="${escapeHtml(rot.index_url)}" target="_blank" rel="noopener">aktuální rozpis u VZP</a>`;
+    let when;
+    if (duty.length) {
+      when = 'Dnes slouží:';
+    } else if (sched.state === 'upcoming') {
+      when = `Dnes se neslouží. Nejbližší termín: <strong>${escapeHtml(formatCzDate(sched.next))}</strong>. Ve službě bývají:`;
+    } else if (sched.state === 'expired') {
+      // Termíny máme, jen už všechny proběhly: rozpis, který jsme stáhli,
+      // skončil. Neříkat „zdroj neuvádí“ — zdroj je uvádí, my je nemáme.
+      when = `Rozpis, který máme, skončil <strong>${escapeHtml(formatCzDate(sched.lastDate))}</strong>. `
+        + `Další termíny ověřte v aktuálním rozpisu u VZP (${vzpLink}) nebo telefonicky. `
+        + 'V posledním rozpisu byly ve službě:';
+    } else {
+      when = 'Rozpis termínů zdroj neuvádí.';
+    }
 
     return `
       <article class="poh-rot">
         <h3 class="poh-rot-title">${escapeHtml(rot.category_label)} · ${escapeHtml(rot.kraj)}</h3>
-        <p class="poh-rot-when">${duty.length
-          ? 'Dnes slouží:'
-          : next ? `Dnes se neslouží. Nejbližší termín: <strong>${escapeHtml(formatCzDate(next))}</strong>. Ve službě bývají:` : 'Rozpis termínů zdroj neuvádí.'}</p>
+        <p class="poh-rot-when">${when}</p>
         <ul class="poh-rot-list">
           ${items.map(p => `
             <li>
@@ -1768,8 +1783,33 @@ function renderContext() {
 
   const updated = document.getElementById('pohUpdated');
   if (updated && state.data.generated_at) {
-    updated.textContent = `Data aktualizována ${formatCzDate(state.data.generated_at.slice(0, 10))}. Přehled se obnovuje týdně.`;
+    updated.textContent = `Data aktualizována ${formatCzDate(state.data.generated_at.slice(0, 10))}. `
+      + 'Seznam pracovišť a ordinačních hodin obnovujeme jednou za čtvrtletí; mezi obnovami se hodiny mohou změnit.';
   }
+}
+
+/** Adresa celostátního seznamu pohotovostí VZP (pro ověření hodin u zdroje). */
+function vzpListUrl() {
+  const src = (state.data?.sources ?? []).find(s => /pohotovosti\.vzp\.cz/.test(s.url ?? ''));
+  return src?.url ?? 'https://pohotovosti.vzp.cz/';
+}
+
+/**
+ * Klidné upozornění, když data zestárla (víc než STALE_DATA_DAYS dní).
+ * Obnova je čtvrtletní a smí selhat, aniž by se to jinde projevilo —
+ * čtenář proto musí vědět, jak stará čísla vidí, a kde si je ověřit.
+ */
+function renderStaleNotice() {
+  const box = document.getElementById('pohStale');
+  if (!box) return;
+  const age = dataAge(state.data?.generated_at, new Date());
+  box.hidden = !age.stale;
+  if (!age.stale) return;
+  box.innerHTML = `<strong>Údaje o ordinačních hodinách jsou k ${escapeHtml(formatCzDate(age.day))}, tedy ${age.ageDays} dní staré.</strong> `
+    + 'Od té doby se mohly změnit, hlavně o svátcích a u střídavých služeb. '
+    + 'Před cestou zavolejte na pracoviště, nebo si hodiny ověřte v '
+    + `<a href="${escapeHtml(vzpListUrl())}" target="_blank" rel="noopener">seznamu pohotovostí VZP</a>. `
+    + 'Při ohrožení života volejte <a href="tel:155">155</a>.';
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -1848,6 +1888,7 @@ async function init() {
   }
 
   renderTypeChips();
+  renderStaleNotice();
   renderContext();
   renderTriage();
   renderApps();

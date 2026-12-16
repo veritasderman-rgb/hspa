@@ -13,7 +13,7 @@
 // 1× za návštěvu nezávisle na generické. 30denní stopka po zavření a
 // „subscribed = nikdy" jsou společné pro obě varianty.
 
-import { submitNewsletterSignup } from './newsletter-signup.js';
+import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newsletter-signup.js';
 
 const STORAGE_KEY = 'zdrave-cesko/nl-popup';
 const SESSION_KEY = 'zdrave-cesko/nl-popup-session';
@@ -164,6 +164,7 @@ function showPopup(copy, variant, source) {
         <label for="nlPopupEmail" class="sr-only">E-mail</label>
         <input type="email" id="nlPopupEmail" name="email" placeholder="vase@email.cz" autocomplete="email" required>
         <button type="submit" class="nl-popup-submit">${esc(copy.cta)}</button>
+        ${HONEYPOT_HTML}
       </form>
       <label class="nl-popup-consent">
         <input type="checkbox" id="nlPopupConsent" required>
@@ -228,7 +229,7 @@ function showPopup(copy, variant, source) {
     status.textContent = 'Přihlašujeme…';
     status.dataset.tone = 'info';
     submitBtn.disabled = true;
-    const result = await submitNewsletterSignup(email, source);
+    const result = await submitNewsletterSignup(email, source, { consent: consent.checked, web: readHoneypot(form) });
     status.textContent = result.message;
     status.dataset.tone = result.ok ? 'info' : 'error';
     if (result.ok) {

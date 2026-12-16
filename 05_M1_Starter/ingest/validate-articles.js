@@ -302,6 +302,13 @@ function validate() {
       errors.push(`${a.id} (${a.slug}): publikovaný článek má robots="${robots}" — musí být "index, follow" (noindex ho vyřadí ze sitemapy i z vyhledávačů)`);
     }
 
+    // Nepublikovaný draft je dosažitelný přes URL, takže musí nést
+    // `noindex, nofollow` — jinak se do vyhledávačů dostane dřív než článek.
+    // Při publikaci ho applyPublishToHtml přepne na `index, follow`.
+    if (a.published === false && !(robots && /noindex/i.test(robots) && /nofollow/i.test(robots))) {
+      errors.push(`${a.id} (${a.slug}): nepublikovaný draft má robots="${robots ?? 'chybí'}" — musí být "noindex, nofollow"`);
+    }
+
     // Detekce redakčních bannerů v publikovaných článcích
     const banners = findRedactionBanners(html);
     if (banners.length && a.published !== false) {

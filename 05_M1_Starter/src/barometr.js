@@ -7,6 +7,7 @@
 
 import './analytics.js';
 import { renderModuleNav, renderMastheadDate, escapeHtml, renderErrorState, renderRelatedTools } from './page-shared.js';
+import { VERDIKT_TEXTY } from './verdikt-labels.js';
 
 // ── Enumy → UI (docs/metodika-barometr.md §3.1, §4.2) ──────────────────────
 // Barevná sémantika badge = signální paleta good/warn/bad/neutral.
@@ -21,10 +22,10 @@ export const STAV_LABELS = {
 };
 
 export const VERDIKT_LABELS = {
-  sedi_s_daty:        { label: 'Sedí s daty',        cls: 'bar-badge-good',    signal: 'good' },
-  nesedi:             { label: 'Nesedí s daty',      cls: 'bar-badge-bad',     signal: 'bad' },
-  zavadejici_kontext: { label: 'Zavádějící kontext', cls: 'bar-badge-warn',    signal: 'warn' },
-  neoveritelne:       { label: 'Neověřitelné',       cls: 'bar-badge-neutral', signal: 'neutral' },
+  sedi_s_daty:        { label: VERDIKT_TEXTY.sedi_s_daty,        cls: 'bar-badge-good',    signal: 'good' },
+  nesedi:             { label: VERDIKT_TEXTY.nesedi,             cls: 'bar-badge-bad',     signal: 'bad' },
+  zavadejici_kontext: { label: VERDIKT_TEXTY.zavadejici_kontext, cls: 'bar-badge-warn',    signal: 'warn' },
+  neoveritelne:       { label: VERDIKT_TEXTY.neoveritelne,       cls: 'bar-badge-neutral', signal: 'neutral' },
 };
 
 export const DIRECTION_WANTED_LABELS = {

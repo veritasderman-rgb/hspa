@@ -3,7 +3,7 @@
 // Žádné inline data — jediný zdroj pravdy je JSON file.
 
 import './analytics.js';
-import { renderFooter, renderModuleNav, isArticleVisible, resolveVerificationStatus, verifBadgeHtml, formatNumberCz } from './page-shared.js';
+import { renderFooter, renderModuleNav, isArticleVisible, resolveVerificationStatus, verifBadgeHtml, formatNumberCz, escapeHtml } from './page-shared.js';
 import { enhanceArticleVisuals } from './article-visuals.js';
 import { getSiteStats, applyDataStats } from './site-stats.js';
 import { buildHeroViz } from './hero-viz.js';
@@ -349,16 +349,6 @@ function gapText(value, oecd, direction) {
   return `${pct >= 10 ? Math.round(pct) : pct.toFixed(1)} % ${sign} než OECD`;
 }
 
-function escapeHtmlInner(s) {
-  if (s == null) return '';
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
 function renderEditorialHero() {
   try {
     if (!Array.isArray(allIndicators) || allIndicators.length === 0) {
@@ -406,7 +396,7 @@ function renderEditorialHero() {
         const benchLabel = bench.oecd != null ? 'OECD' : (bench.eu != null ? 'EU' : '');
         const benchText = benchVal != null ? benchLabel + ' ' + fmt(benchVal) : '';
         const gap = gapText(p.ind.value, benchVal, p.ind.direction);
-        const unit = escapeHtmlInner(p.ind.unit || '');
+        const unit = escapeHtml(p.ind.unit || '');
         const url = 'indikator-' + encodeURIComponent(p.ind.id) + '.html';
         // Detekce desetinného počtu pro animaci (např. 7,7 → decimals=1; 79 → 0)
         const num = Number(p.ind.value);
@@ -416,9 +406,9 @@ function renderEditorialHero() {
           ? 'class="av-counter" data-value="' + num + '" data-decimals="' + decimals + '" data-duration="' + duration + '"'
           : '';
         return '<a class="ed-stat" href="' + url + '">'
-          + '<div class="ed-stat-num"><span class="signal-dot ' + escapeHtmlInner(p.ind.signal || '') + '" aria-hidden="true"></span><span ' + counterAttrs + '>' + escapeHtmlInner(fmt(p.ind.value)) + '</span><span class="ed-stat-unit">' + unit + '</span></div>'
-          + '<div class="ed-stat-lbl">' + escapeHtmlInner(p.label) + '</div>'
-          + '<div class="ed-stat-meta">' + escapeHtmlInner(benchText) + (gap ? ' · ' + escapeHtmlInner(gap) : '') + '</div>'
+          + '<div class="ed-stat-num"><span class="signal-dot ' + escapeHtml(p.ind.signal || '') + '" aria-hidden="true"></span><span ' + counterAttrs + '>' + escapeHtml(fmt(p.ind.value)) + '</span><span class="ed-stat-unit">' + unit + '</span></div>'
+          + '<div class="ed-stat-lbl">' + escapeHtml(p.label) + '</div>'
+          + '<div class="ed-stat-meta">' + escapeHtml(benchText) + (gap ? ' · ' + escapeHtml(gap) : '') + '</div>'
           + '</a>';
       }).join('');
       // Trigger animace pro nově vložené .av-counter
@@ -434,9 +424,9 @@ function renderEditorialHero() {
       const benchLabel = bench.oecd != null ? 'OECD' : 'EU';
       const url = 'indikator-' + encodeURIComponent(ind.id) + '.html';
       return '<li><a class="home-extremes-item" href="' + url + '">'
-        + '<span class="home-extremes-name">' + escapeHtmlInner(ind.name) + '</span>'
-        + '<span class="home-extremes-val"><strong>' + escapeHtmlInner(fmt(ind.value)) + '</strong> ' + escapeHtmlInner(ind.unit || '')
-        + (benchVal != null ? ' <span class="home-extremes-bench">· ' + benchLabel + ' ' + escapeHtmlInner(fmt(benchVal)) + '</span>' : '')
+        + '<span class="home-extremes-name">' + escapeHtml(ind.name) + '</span>'
+        + '<span class="home-extremes-val"><strong>' + escapeHtml(fmt(ind.value)) + '</strong> ' + escapeHtml(ind.unit || '')
+        + (benchVal != null ? ' <span class="home-extremes-bench">· ' + benchLabel + ' ' + escapeHtml(fmt(benchVal)) + '</span>' : '')
         + '</span></a></li>';
     };
     const fillExtremes = function (elId, ids, signal) {
@@ -459,11 +449,6 @@ function renderEditorialHero() {
     // necháme stránku fungovat dál (renderGrid + scorecard) a zalogujeme.
     console.error('[hero] renderEditorialHero failed:', err);
   }
-}
-
-function escapeHtml(s) {
-  if (s == null) return '';
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 // ====== 6 HSPA DIMENSIONS — INDEX (homepage) ======
@@ -493,12 +478,12 @@ function renderDimensionsIndex() {
     const scoreHtml = score != null
       ? `<span class="av-counter" data-value="${score}" data-duration="${duration}">0</span><span class="ed-dim-score-unit">/100</span>`
       : '—';
-    const palette = `--dim-color: ${d.color}`;
+    const palette = `--dim-color: ${escapeHtml(d.color)}`;
     // Bar fill: render width:0, JS později nastaví target width při intersection
     return `
-      <a class="ed-dim" style="${palette}" href="#indicatorsSection" data-dim="${escapeHtmlInner(d.id)}" title="${escapeHtmlInner(d.description)}">
+      <a class="ed-dim" style="${palette}" href="#indicatorsSection" data-dim="${escapeHtml(d.id)}" title="${escapeHtml(d.description)}">
         <div class="ed-dim-num">${num}</div>
-        <div class="ed-dim-name">${escapeHtmlInner(d.label)}</div>
+        <div class="ed-dim-name">${escapeHtml(d.label)}</div>
         <div class="ed-dim-score">${scoreHtml}</div>
         <div class="ed-dim-meta">z 100 · ${stats.total} ukazatel${stats.total === 1 ? '' : (stats.total < 5 ? 'y' : 'ů')}</div>
         <div class="ed-dim-bar"><span class="ed-dim-bar-fill ed-dim-bar-anim" style="width: 0%" data-target-width="${score || 0}"></span></div>
@@ -651,21 +636,24 @@ function renderGrid() {
       ? `<span class="fw-badge fw-monitoring" title="Doplňkový monitoring nad rámec českého rámce HSPA">Monitoring</span>`
       : `<span class="fw-badge fw-hspa" title="Indikátor z HSPA Framework for the Czech Republic (OECD/MZ ČR 2023)">HSPA</span>`;
 
+    // Všechna datová pole jdou přes escapeHtml (i v atributech); fwBadge,
+    // verifBadge, arrowHTML a compareHTML jsou hotové HTML fragmenty, které
+    // si escapují samy.
     card.innerHTML = `
-      <div class="area-tag">${ind.area} · ${ind.domain}${fwBadge}${verifBadge}</div>
+      <div class="area-tag">${escapeHtml(ind.area)} · ${escapeHtml(ind.domain)}${fwBadge}${verifBadge}</div>
       <div class="top">
-        <h4>${ind.name}</h4>
-        <div class="signal ${ind.signal}" title="Hodnocení: ${ind.signal}"></div>
+        <h4>${escapeHtml(ind.name)}</h4>
+        <div class="signal ${escapeHtml(ind.signal)}" title="Hodnocení: ${escapeHtml(ind.signal)}"></div>
       </div>
       <div class="value-row">
-        <span class="big-value av-counter" data-value="${Number(ind.value)}" data-decimals="${countDecimals(ind.value)}" data-duration="900">${formatNumberCz(ind.value)}</span>
-        <span class="unit">${ind.unit}</span>
+        <span class="big-value av-counter" data-value="${Number(ind.value)}" data-decimals="${countDecimals(ind.value)}" data-duration="900">${escapeHtml(formatNumberCz(ind.value))}</span>
+        <span class="unit">${escapeHtml(ind.unit)}</span>
         ${arrowHTML}
-        ${ind.year ? `<span class="year-badge">${ind.year}</span>` : ''}
+        ${ind.year ? `<span class="year-badge">${escapeHtml(ind.year)}</span>` : ''}
       </div>
       ${compareHTML}
-      <div class="chart-wrap"><canvas id="${chartId}"></canvas></div>
-      <div class="source">Zdroj: ${ind.source.name}<a class="card-detail-link" href="indikator-${encodeURIComponent(ind.id)}.html" data-detail-link aria-label="Otevřít plný detail indikátoru: ${ind.name}">Detail →</a></div>
+      <div class="chart-wrap"><canvas id="${escapeHtml(chartId)}"></canvas></div>
+      <div class="source">Zdroj: ${escapeHtml(ind.source?.name)}<a class="card-detail-link" href="indikator-${encodeURIComponent(ind.id)}.html" data-detail-link aria-label="Otevřít plný detail indikátoru: ${escapeHtml(ind.name)}">Detail →</a></div>
     `;
     card.addEventListener('click', (e) => {
       // Klik na „Detail →" odkaz následuje vlastní href; jiný klik (myší) otevře
@@ -811,7 +799,7 @@ function renderSvgSparklineFallback(ind, canvas, color) {
   svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', `Vývoj ${first.year}–${last.year}: ${formatNumberCz(first.value)} → ${formatNumberCz(last.value)}`);
   svg.innerHTML = `
-    <title>Vývoj ${first.year}–${last.year}: ${formatNumberCz(first.value)} → ${formatNumberCz(last.value)}</title>
+    <title>Vývoj ${escapeHtml(first.year)}–${escapeHtml(last.year)}: ${escapeHtml(formatNumberCz(first.value))} → ${escapeHtml(formatNumberCz(last.value))}</title>
     <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   `;
   canvas.replaceWith(svg);
@@ -910,8 +898,8 @@ function renderRegionDataset(ds) {
     const diffCls = (betterHigher ? diff > 0 : diff < 0) ? 'pos' : Math.abs(diff) < 0.05 ? '' : 'neg';
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${r.name}</td>
-      <td>${formatNumberCz(r.value, { maxDecimals: r.value < 100 ? 1 : 0 })}</td>
+      <td>${escapeHtml(r.name)}</td>
+      <td>${escapeHtml(formatNumberCz(r.value, { maxDecimals: r.value < 100 ? 1 : 0 }))}</td>
       <td class="diff ${diffCls}">${diff > 0 ? '+' : diff < 0 ? '−' : ''}${formatNumberCz(Math.abs(diff), { minDecimals: 1, maxDecimals: 1 })}</td>
     `;
     tbody.appendChild(tr);
@@ -964,7 +952,7 @@ function renderRegionsLegacy(data) {
     const diff = r.value - data.country_avg;
     const diffCls = diff > 0 ? 'pos' : diff < 0 ? 'neg' : '';
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${r.name}</td><td>${formatNumberCz(r.value, { minDecimals: 1, maxDecimals: 1 })}</td>
+    tr.innerHTML = `<td>${escapeHtml(r.name)}</td><td>${escapeHtml(formatNumberCz(r.value, { minDecimals: 1, maxDecimals: 1 }))}</td>
       <td class="diff ${diffCls}">${diff > 0 ? '+' : diff < 0 ? '−' : ''}${formatNumberCz(Math.abs(diff), { minDecimals: 1, maxDecimals: 1 })}</td>`;
     tbody.appendChild(tr);
   }
@@ -1049,10 +1037,10 @@ function renderDataSource(ds) {
 
 function renderSourceObj(o) {
   const pairs = Object.entries(o).filter(([k]) => k !== 'note');
-  const noteHTML = o.note ? `<p class="ds-note">${o.note}</p>` : '';
+  const noteHTML = o.note ? `<p class="ds-note">${escapeHtml(o.note)}</p>` : '';
   const tableHTML = pairs.length
     ? `<table class="ds-table">${pairs.map(([k, v]) =>
-        `<tr><th>${k}</th><td>${typeof v === 'object' ? JSON.stringify(v) : String(v)}</td></tr>`
+        `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(typeof v === 'object' ? JSON.stringify(v) : String(v))}</td></tr>`
       ).join('')}</table>`
     : '';
   return tableHTML + noteHTML;
@@ -1060,31 +1048,32 @@ function renderSourceObj(o) {
 
 function renderModalContent(card, indicator) {
   const hasChart = Array.isArray(indicator.trend) && indicator.trend.length >= 2;
+  const e = escapeHtml;
   return `
-    <h2 id="modalTitle">${card.name}</h2>
-    <div class="sub">${card.area} · ${card.domain}${card.subdomain ? ' · ' + card.subdomain : ''}</div>
+    <h2 id="modalTitle">${e(card.name)}</h2>
+    <div class="sub">${e(card.area)} · ${e(card.domain)}${card.subdomain ? ' · ' + e(card.subdomain) : ''}</div>
     <div class="modal-summary">
-      <span class="signal-pill ${indicator.signal}">${indicator.signal}</span>
-      <span><strong>${indicator.value}</strong> ${indicator.unit} (${indicator.year ?? '?'})</span>
-      ${indicator.benchmark?.oecd != null ? `<span>OECD: <strong>${indicator.benchmark.oecd}</strong></span>` : ''}
-      ${indicator.benchmark?.eu != null ? `<span>EU: <strong>${indicator.benchmark.eu}</strong></span>` : ''}
+      <span class="signal-pill ${e(indicator.signal)}">${e(indicator.signal)}</span>
+      <span><strong>${e(indicator.value)}</strong> ${e(indicator.unit)} (${e(indicator.year ?? '?')})</span>
+      ${indicator.benchmark?.oecd != null ? `<span>OECD: <strong>${e(indicator.benchmark.oecd)}</strong></span>` : ''}
+      ${indicator.benchmark?.eu != null ? `<span>EU: <strong>${e(indicator.benchmark.eu)}</strong></span>` : ''}
     </div>
     ${hasChart ? '<div class="modal-chart-wrap"><canvas id="modalTrendCanvas"></canvas></div>' : ''}
     <dl>
-      <dt>Definice</dt><dd>${card.definition ?? '—'}</dd>
-      <dt>Jednotka</dt><dd>${card.unit ?? indicator.unit}</dd>
-      <dt>Směr</dt><dd>${DIRECTION_LABEL[card.direction] ?? card.direction ?? '—'}</dd>
-      <dt>Frekvence</dt><dd>${card.frequency ?? '—'}</dd>
-      <dt>Garanti</dt><dd>${(card.stewards || []).join(', ') || '—'}</dd>
-      ${card.signal_thresholds ? `<dt>Prahy signálu</dt><dd>good ≥ ${card.signal_thresholds.good} %, warn nad −${card.signal_thresholds.warn} %</dd>` : ''}
-      ${card.method_notes ? `<dt>Metodika</dt><dd>${card.method_notes}</dd>` : ''}
-      ${card.limitations ? `<dt>Omezení</dt><dd>${card.limitations}</dd>` : ''}
+      <dt>Definice</dt><dd>${e(card.definition ?? '—')}</dd>
+      <dt>Jednotka</dt><dd>${e(card.unit ?? indicator.unit)}</dd>
+      <dt>Směr</dt><dd>${e(DIRECTION_LABEL[card.direction] ?? card.direction ?? '—')}</dd>
+      <dt>Frekvence</dt><dd>${e(card.frequency ?? '—')}</dd>
+      <dt>Garanti</dt><dd>${e((card.stewards || []).join(', ') || '—')}</dd>
+      ${card.signal_thresholds ? `<dt>Prahy signálu</dt><dd>good ≥ ${e(card.signal_thresholds.good)} %, warn nad −${e(card.signal_thresholds.warn)} %</dd>` : ''}
+      ${card.method_notes ? `<dt>Metodika</dt><dd>${e(card.method_notes)}</dd>` : ''}
+      ${card.limitations ? `<dt>Omezení</dt><dd>${e(card.limitations)}</dd>` : ''}
     </dl>
-    ${card.patient_story ? `<div class="patient-story"><div class="patient-story-label">Příběh za číslem</div><p>${escapeHtmlInner(card.patient_story).replace(/\n\n/g, '</p><p>').replace(/\n/g, ' ')}</p></div>` : ''}
+    ${card.patient_story ? `<div class="patient-story"><div class="patient-story-label">Příběh za číslem</div><p>${e(card.patient_story).replace(/\n\n/g, '</p><p>').replace(/\n/g, ' ')}</p></div>` : ''}
     ${card.data_source ? `<h3 class="ds-heading">Zdroje dat</h3>${renderDataSource(card.data_source)}` : ''}
     <div class="modal-cross-links" id="modalCrossLinks"></div>
     <div class="modal-actions">
-      <button class="btn-csv" id="btnCsvExport" data-id="${indicator.id}">Stáhnout CSV (trend)</button>
+      <button class="btn-csv" id="btnCsvExport" data-id="${e(indicator.id)}">Stáhnout CSV (trend)</button>
     </div>
   `;
 }
@@ -1135,31 +1124,25 @@ async function renderModalCrossLinks(indicatorId) {
   if (linkedArticles.length) {
     html += `<h3 class="ds-heading">Související články</h3><div class="chip-row">`;
     html += linkedArticles.slice(0, 6).map(ar =>
-      `<a class="chip chip-article" href="${escapeText(ar.slug)}">${escapeText(ar.title)}</a>`
+      `<a class="chip chip-article" href="${escapeHtml(ar.slug)}">${escapeHtml(ar.title)}</a>`
     ).join('');
     html += `</div>`;
   }
   if (linkedStrategies.length) {
     html += `<h3 class="ds-heading"${linkedArticles.length ? ' style="margin-top:14px"' : ''}>Souvisí se strategiemi</h3><div class="chip-row">`;
     html += linkedStrategies.slice(0, 6).map(s =>
-      `<a class="chip chip-strategy" href="strategie.html?id=${encodeURIComponent(s.id)}">${escapeText(s.title)}</a>`
+      `<a class="chip chip-strategy" href="strategie.html?id=${encodeURIComponent(s.id)}">${escapeHtml(s.title)}</a>`
     ).join('');
     html += `</div>`;
   }
   if (linkedExplainers.length) {
     html += `<h3 class="ds-heading" style="margin-top:14px">Vysvětlení</h3><div class="chip-row">`;
     html += linkedExplainers.map(e =>
-      `<a class="chip chip-explainer" href="jak-funguje.html?id=${encodeURIComponent(e.id)}">${escapeText(e.title)}</a>`
+      `<a class="chip chip-explainer" href="jak-funguje.html?id=${encodeURIComponent(e.id)}">${escapeHtml(e.title)}</a>`
     ).join('');
     html += `</div>`;
   }
   target.innerHTML = html;
-}
-
-function escapeText(s) {
-  if (s == null) return '';
-  return String(s).replace(/[&<>"']/g, c =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
 function renderFallbackCard(indicator) {
@@ -1249,7 +1232,7 @@ function benchmarkBarHTML(ind) {
     <div class="bm-row">
       <span class="bm-key">ČR</span>
       <div class="bm-track"><div class="bm-fill" style="width:${czPct}%;background:${signalColor}"></div></div>
-      <span class="bm-val">${formatNumberCz(czVal)}</span>
+      <span class="bm-val">${escapeHtml(formatNumberCz(czVal))}</span>
     </div>`;
 
   if (oecdVal != null) {
@@ -1258,7 +1241,7 @@ function benchmarkBarHTML(ind) {
     <div class="bm-row">
       <span class="bm-key" title="Průměr OECD">OECD</span>
       <div class="bm-track"><div class="bm-fill" style="width:${p}%;background:#4A90D9"></div></div>
-      <span class="bm-val">${formatNumberCz(oecdVal)}</span>
+      <span class="bm-val">${escapeHtml(formatNumberCz(oecdVal))}</span>
     </div>`;
   }
 
@@ -1268,7 +1251,7 @@ function benchmarkBarHTML(ind) {
     <div class="bm-row">
       <span class="bm-key" title="Průměr EU">EU</span>
       <div class="bm-track"><div class="bm-fill" style="width:${p}%;background:#E69138"></div></div>
-      <span class="bm-val">${formatNumberCz(euVal)}</span>
+      <span class="bm-val">${escapeHtml(formatNumberCz(euVal))}</span>
     </div>`;
   }
 
@@ -1279,10 +1262,10 @@ function benchmarkBarHTML(ind) {
       ? `Nejlepší výkon v OECD: ${bestCountry} (${formatNumberCz(bestVal)}${ind.unit ? ' ' + ind.unit : ''})`
       : 'Nejlepší výkon v OECD';
     rows += `
-    <div class="bm-row bm-best" title="${escapeText(tooltip)}">
+    <div class="bm-row bm-best" title="${escapeHtml(tooltip)}">
       <span class="bm-key">Top</span>
       <div class="bm-track"><div class="bm-fill" style="width:${p}%;background:#16A34A"></div></div>
-      <span class="bm-val">${formatNumberCz(bestVal)}${bestCountry ? `<small class="bm-country"> · ${escapeText(bestCountry)}</small>` : ''}</span>
+      <span class="bm-val">${escapeHtml(formatNumberCz(bestVal))}${bestCountry ? `<small class="bm-country"> · ${escapeHtml(bestCountry)}</small>` : ''}</span>
     </div>`;
   }
 
@@ -1352,13 +1335,13 @@ function renderTopCritical() {
   const items = top.map(({ ind, gap, bench, benchLabel }) => {
     const gapStr = bench != null ? `${gap.toFixed(0)} % od ${benchLabel}` : '';
     return `
-      <div class="top-critical-item" role="button" tabindex="0" data-id="${ind.id}"
-           aria-label="${escapeText(ind.name)}: ${ind.value} ${ind.unit}">
+      <div class="top-critical-item" role="button" tabindex="0" data-id="${escapeHtml(ind.id)}"
+           aria-label="${escapeHtml(ind.name)}: ${escapeHtml(ind.value)} ${escapeHtml(ind.unit)}">
         <span class="signal bad" title="Kritický"></span>
-        <span class="top-critical-name">${escapeText(ind.name)}</span>
-        <span class="top-critical-value">${ind.value} ${ind.unit}</span>
-        ${bench != null ? `<span class="top-critical-oecd">${benchLabel}: ${bench}</span>` : ''}
-        ${gapStr ? `<span class="top-critical-gap">${gapStr}</span>` : ''}
+        <span class="top-critical-name">${escapeHtml(ind.name)}</span>
+        <span class="top-critical-value">${escapeHtml(ind.value)} ${escapeHtml(ind.unit)}</span>
+        ${bench != null ? `<span class="top-critical-oecd">${escapeHtml(benchLabel)}: ${escapeHtml(bench)}</span>` : ''}
+        ${gapStr ? `<span class="top-critical-gap">${escapeHtml(gapStr)}</span>` : ''}
       </div>`;
   }).join('');
 
@@ -1783,14 +1766,14 @@ async function loadAndRenderHomeArticles() {
 
     grid.innerHTML = articles.map(a => `
       <li class="home-article-card">
-        <a class="home-article-link" href="${a.slug}">
+        <a class="home-article-link" href="${escapeHtml(a.slug)}">
           <div class="home-article-meta">
-            <span class="home-article-num">${a.number}</span>
-            <span class="home-article-tag">${a.tag}</span>
-            <span class="home-article-date">${formatArticleDate(a.date)}</span>
+            <span class="home-article-num">${escapeHtml(a.number)}</span>
+            <span class="home-article-tag">${escapeHtml(a.tag)}</span>
+            <span class="home-article-date">${escapeHtml(formatArticleDate(a.date))}</span>
           </div>
-          <h4 class="home-article-title">${a.title}</h4>
-          <p class="home-article-perex">${a.perex}</p>
+          <h4 class="home-article-title">${escapeHtml(a.title)}</h4>
+          <p class="home-article-perex">${escapeHtml(a.perex)}</p>
           <span class="home-article-cta">Číst článek →</span>
         </a>
       </li>
@@ -1826,7 +1809,7 @@ async function renderHomeRubricsRow(allArticles) {
       .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
     wrap.innerHTML = rubrics.map(r => `
       <a class="home-rubric-chip" href="rubrika.html?id=${encodeURIComponent(r.id)}">
-        ${r.label}<span class="home-rubric-count">${counts[r.id] ?? 0}</span>
+        ${escapeHtml(r.label)}<span class="home-rubric-count">${escapeHtml(counts[r.id] ?? 0)}</span>
       </a>`).join('');
   } catch { /* mapa rubrik je progressive enhancement — bez ní se nic neděje */ }
 }

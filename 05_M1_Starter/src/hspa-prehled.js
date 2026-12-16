@@ -3,6 +3,7 @@
 // s dílčími skóre, popisem a počtem indikátorů.
 
 import './analytics.js';
+import { OECD_DOMAIN_TARGETS, computeGapCoverage } from './hspa-coverage.js';
 import { renderModuleNav, renderMastheadDate, escapeHtml, renderErrorState } from './page-shared.js';
 
 async function init() {
@@ -26,83 +27,45 @@ async function init() {
   }
 }
 
-/**
- * Cíl českého rámce HSPA (OECD/MZ ČR 2023) — 12 domén × počet indikátorů
- * Zdroj: Příloha D PDF (OECD 2023). Celkem 122 (některé domény mají sub-rozpad
- * — zde používáme top-level domain counts; součet ~118, zaokrouhleno na 122
- * dle deklarovaného totalu rámce).
- */
-const OECD_DOMAIN_TARGETS = [
-  { name: 'Zdravotní stav', target: 19, ourDomains: ['Zdravotní stav', 'Mortalita', 'Délka a kvalita života', 'Zátěž nemocí'] },
-  { name: 'Zdravotní rizika', target: 12, ourDomains: ['Zdravotní rizika'] },
-  { name: 'Dostupnost péče', target: 10, ourDomains: ['Dostupnost', 'Dostupnost péče', 'Dostupnost akutní péče'] },
-  { name: 'Kvalita', target: 19, ourDomains: ['Kvalita péče', 'Bezpečnost péče', 'Nemocniční péče', 'Porodní péče', 'Antimikrobiální rezistence', 'Zkušenost pacienta', 'Vysoce specializovaná péče', 'Péče o chronicky nemocné'] },
-  { name: 'Integrované poskytování péče', target: 18, ourDomains: ['Koordinace péče', 'Preventivní péče', 'Ambulantní péče'] },
-  { name: 'Nákladově efektivní poskytování péče', target: 6, ourDomains: [] },
-  { name: 'Spravedlivé poskytování péče', target: 2, ourDomains: [] },
-  { name: 'Finanční stabilita', target: 5, ourDomains: ['Finanční stabilita'] },
-  { name: 'Financování', target: 8, ourDomains: ['Financování', 'Financování zdravotnictví'] },
-  { name: 'Pracovní síla', target: 11, ourDomains: ['Pracovní síla'] },
-  { name: 'eHealth a technologie', target: 6, ourDomains: ['Digitalizace zdravotnictví', 'Zdravotnická technika', 'Nemocniční infrastruktura', 'Materiální zdroje'] },
-  { name: 'Odolnost', target: 6, ourDomains: ['Duševní zdraví'] },
-];
-const OECD_FRAMEWORK_TOTAL = 122;
-
 function renderGapSection(indicators) {
   const haveEl = document.getElementById('hspaGapHaveCount');
   const missingEl = document.getElementById('hspaGapMissingCount');
   const tbody = document.getElementById('hspaGapTableBody');
   if (!haveEl || !tbody) return;
 
-  // Pokrytí rámce počítáme JEN z indikátorů zařazených do HSPA rámce
-  // (framework === 'hspa'); doplňkové monitoring indikátory (hustota lékáren,
-  // výpadky léčiv, finance ZP…) stojí mimo formální rámec a do coverage se
-  // nepočítají — jinak by „máme" přerostlo cíl 122.
-  const frameworkInds = indicators.filter(i => i.framework === 'hspa');
-  const covered = frameworkInds.length;
-  const monitoringCount = indicators.length - covered;
-  const missing = Math.max(0, OECD_FRAMEWORK_TOTAL - covered);
-  const surplus = Math.max(0, covered - OECD_FRAMEWORK_TOTAL);
+  // Pokrytí počítá čistá funkce computeGapCoverage (src/hspa-coverage.js):
+  // jen indikátory rámce (framework === 'hspa'), každá doména nejvýš do výše
+  // svého cíle; přebytek se ukazuje zvlášť jako „nad rámec“.
+  const cov = computeGapCoverage(indicators);
 
-  haveEl.textContent = String(covered);
-  if (missingEl) missingEl.textContent = String(missing);
+  haveEl.textContent = String(cov.covered);
+  if (missingEl) missingEl.textContent = String(cov.missing);
 
-  // Doplňkový počet + přebytek/mezera — drží větu smysluplnou i když covered ≠ 122
   const monitoringEl = document.getElementById('hspaGapMonitoringCount');
-  if (monitoringEl) monitoringEl.textContent = String(monitoringCount);
+  if (monitoringEl) monitoringEl.textContent = String(cov.monitoringCount);
   const surplusEl = document.getElementById('hspaGapSurplus');
   if (surplusEl) {
-    surplusEl.textContent = surplus > 0
-      ? ` — o ${surplus} víc, než rámec formálně obsahuje; přebytek revidujeme a přesouváme mezi doplňkové indikátory`
+    surplusEl.textContent = cov.surplus > 0
+      ? ` (a dalších ${cov.surplus} indikátorů rámce nad rámec cílových počtů domén)`
       : '';
   }
   const missingClause = document.getElementById('hspaGapMissingClause');
-  if (missingClause) missingClause.style.display = missing > 0 ? '' : 'none';
+  if (missingClause) missingClause.style.display = cov.missing > 0 ? '' : 'none';
 
-  // Coverage podle domén počítáme rovněž jen z rámcových indikátorů
-  const ourByDomain = {};
-  for (const ind of frameworkInds) {
-    const d = ind.domain || 'other';
-    ourByDomain[d] = (ourByDomain[d] || 0) + 1;
-  }
-
-  const rows = OECD_DOMAIN_TARGETS.map(d => {
-    const have = d.ourDomains.reduce((sum, od) => sum + (ourByDomain[od] || 0), 0);
-    const pct = d.target > 0 ? Math.round((have / d.target) * 100) : 0;
-    const barWidth = Math.min(100, pct);
-    const barClass = pct >= 80 ? 'good' : pct >= 40 ? 'warn' : 'bad';
+  tbody.innerHTML = cov.rows.map(r => {
+    const barClass = r.pct >= 80 ? 'good' : r.pct >= 40 ? 'warn' : 'bad';
+    const extra = r.surplus > 0 ? ` <span class="hspa-gap-extra">+${r.surplus} nad rámec</span>` : '';
     return `
       <tr>
-        <td>${escapeHtml(d.name)}</td>
-        <td class="num">${d.target}</td>
-        <td class="num">${have}</td>
+        <td>${escapeHtml(r.name)}</td>
+        <td class="num">${r.target}</td>
+        <td class="num">${r.covered}${extra}</td>
         <td class="num">
-          <span class="hspa-gap-bar hspa-gap-bar-${barClass}" style="width:${barWidth}%"></span>
-          <span class="hspa-gap-pct">${pct} %</span>
+          <span class="hspa-gap-bar hspa-gap-bar-${barClass}" style="width:${r.pct}%"></span>
+          <span class="hspa-gap-pct">${r.pct} %</span>
         </td>
       </tr>`;
   }).join('');
-  tbody.innerHTML = rows;
 }
 
 function renderDimensions(indicators, dimensions) {

@@ -43,6 +43,9 @@ const ENTITIES = {
  * @returns {string} text bez markupu, sbalený whitespace
  */
 export function extractArticleText(html) {
+  // HTML komentáře (audit bloky) pryč dřív, než regex hledá <article>/<main>:
+  // literál „<article>“ v komentáři by jinak chytil i hlavičku stránky.
+  html = html.replace(/<!--[\s\S]*?-->/g, '');
   // Obsah <article> (long-form tělo); fallback <main>; jinak celé HTML
   const articleMatch = /<article[^>]*>([\s\S]*?)<\/article>/i.exec(html);
   const mainMatch = /<main[^>]*>([\s\S]*?)<\/main>/i.exec(html);

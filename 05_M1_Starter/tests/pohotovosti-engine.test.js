@@ -24,6 +24,9 @@ import {
   rankPlaces,
   rotationDuty,
   nextRotationDate,
+  rotationScheduleStatus,
+  dataAge,
+  STALE_DATA_DAYS,
   pointInRing,
   pointInGeometry,
   regionCodeAt,
@@ -128,6 +131,42 @@ test('evaluateStatus · rotační služba platí jen ve svůj termín', () => {
   const before = evaluateStatus(hours, new Date(2026, 8, 1, 9, 0));
   assert.equal(before.state, 'closed');
   assert.equal(before.nextDate, '2026-09-05');
+});
+
+test('evaluateStatus · vícedenní rotace vrací nejbližší budoucí den služby, ne začátek směny', () => {
+  const hours = {
+    kind: 'rotation',
+    shifts: [{ from: '2026-12-20', to: '2026-12-27', ranges: [['08:00', '12:00']] }],
+  };
+  // Uprostřed směny, už po dnešní službě → zítra, ne 20. 12.
+  const after = evaluateStatus(hours, new Date(2026, 11, 23, 14, 0));
+  assert.equal(after.state, 'closed');
+  assert.equal(after.nextDate, '2026-12-24');
+  assert.equal(after.next, '8:00');
+  // Uprostřed směny, ráno před otevřením → dnes.
+  const before = evaluateStatus(hours, new Date(2026, 11, 23, 6, 0));
+  assert.equal(before.nextDate, '2026-12-23');
+  // Před směnou → její první den.
+  assert.equal(evaluateStatus(hours, new Date(2026, 11, 18, 9, 0)).nextDate, '2026-12-20');
+  // Poslední den po službě → žádný další termín, ale pořád „zavřeno“, ne neznámo.
+  const last = evaluateStatus(hours, new Date(2026, 11, 27, 13, 0));
+  assert.equal(last.state, 'closed');
+  assert.equal(last.nextDate, null);
+  // Po konci směny → rozpis nic neříká.
+  assert.equal(evaluateStatus(hours, new Date(2026, 11, 28, 9, 0)).state, 'unknown');
+});
+
+test('evaluateStatus · rotace s několika směnami vybere tu nejbližší', () => {
+  const hours = {
+    kind: 'rotation',
+    shifts: [
+      { from: '2026-12-01', to: '2026-12-31', ranges: [['18:00', '22:00']] },
+      { from: '2026-12-17', to: '2026-12-17', ranges: [['08:00', '12:00']] },
+    ],
+  };
+  const st = evaluateStatus(hours, new Date(2026, 11, 16, 23, 0));
+  assert.equal(st.nextDate, '2026-12-17');
+  assert.equal(st.next, '8:00');
 });
 
 test('haversineKm a formátování vzdálenosti', () => {
@@ -478,4 +517,39 @@ test('careAdvice · mimo ordinační dobu má přednost otevřená pohotovost', 
   const kinds = advice.steps.map(s => s.kind);
   assert.equal(kinds[0], 'lps_otevrena');
   assert.ok(!kinds.includes('ambulance_denni'));
+});
+
+test('rotationScheduleStatus rozliší prošlý rozpis od chybějícího', () => {
+  const practice = (from) => ({ name: 'A', hours: { kind: 'rotation', shifts: [{ from, to: from, ranges: [['08:00', '12:00']] }] } });
+  const rot = { dates: ['2026-10-17', '2026-10-24'], practices: [practice('2026-10-17'), practice('2026-10-24')] };
+
+  // Všechny termíny za námi → prošlý rozpis s datem posledního termínu.
+  assert.deepEqual(rotationScheduleStatus(rot, new Date(2026, 11, 16, 9, 0)),
+    { state: 'expired', next: null, lastDate: '2026-10-24' });
+  // Budoucí termín → nejbližší z nich.
+  assert.deepEqual(rotationScheduleStatus(rot, new Date(2026, 9, 20, 9, 0)),
+    { state: 'upcoming', next: '2026-10-24', lastDate: '2026-10-24' });
+  // Dnes se slouží.
+  assert.equal(rotationScheduleStatus(rot, new Date(2026, 9, 24, 9, 0)).state, 'duty');
+  // Žádné termíny → zdroj rozpis neuvádí.
+  assert.deepEqual(rotationScheduleStatus({ dates: [], practices: [{ name: 'B', hours: null }] }, new Date(2026, 11, 16)),
+    { state: 'no_dates', next: null, lastDate: null });
+  assert.equal(rotationScheduleStatus(null).state, 'no_dates');
+});
+
+test('dataAge počítá stáří dat v kalendářních dnech a hlásí zastaralost', () => {
+  const now = new Date(2026, 11, 16, 10, 0);
+  const old = dataAge('2026-10-01T12:15:57.264Z', now);
+  assert.equal(old.day, '2026-10-01');
+  assert.equal(old.ageDays, 76);
+  assert.equal(old.stale, true);
+  const fresh = dataAge('2026-12-01T06:00:00Z', now);
+  assert.equal(fresh.ageDays, 15);
+  assert.equal(fresh.stale, false);
+  // Hranice: přesně práh ještě není zastaralé, den navíc už ano.
+  assert.equal(dataAge('2026-11-01', now, 45).stale, false);
+  assert.equal(dataAge('2026-10-31', now, 45).stale, true);
+  assert.equal(STALE_DATA_DAYS, 45);
+  assert.deepEqual(dataAge(null, now), { day: null, ageDays: null, stale: false });
+  assert.deepEqual(dataAge('nesmysl', now), { day: null, ageDays: null, stale: false });
 });

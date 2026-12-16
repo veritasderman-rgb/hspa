@@ -25,7 +25,7 @@ function readProfile() {
   const sex = sexEl && sexEl.value !== 'all' ? sexEl.value : undefined;
   const smoking = !!document.getElementById('kompasSmoking')?.checked;
   const kraj = document.getElementById('kompasKraj')?.value || '';
-  return { age: Number.isFinite(age) ? age : undefined, sex, smoking, kraj };
+  return { age: Number.isFinite(age) ? Math.min(120, Math.max(0, age)) : undefined, sex, smoking, kraj };
 }
 
 function profileTouched(p) {

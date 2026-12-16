@@ -111,6 +111,7 @@ export function renderStranka(tydny) {
 <meta property="og:url" content="https://skorezdravotnictvi.cz/hlasy-tyden">
 </head>
 <body>
+<a class="skip-link" href="#main">Přeskočit na hlavní obsah</a>
 
 <header class="topbar">
   <div class="brand">

@@ -1600,7 +1600,7 @@ dávku (default 12 článků + 8 indikátorů), `--hash <soubor>` spočítá has
 
 ## 25. Srovnávač pojišťoven — `data/pojistovny*.json` + `data/zadosti-106.json` (kurátorované)
 
-Stránka `pojistovny.html` (veřejná od 16. 11. 2026) čte jen tyto soubory; každý je
+Stránka `pojistovny.html` (od 21. 11. 2026 pod heslem, viz `middleware.js`) čte jen tyto soubory; každý je
 nepovinný (chybí-li, modul vypíše „data zatím nejsou k dispozici“). Plán a balíčky:
 `05_M1_Starter/PLAN-SROVNAVAC-POJISTOVEN.md`, metodika `docs/metodika-srovnavac-pojistoven.md`,
 validátor `ingest/validate-pojistovny.js`. Číselné položky mají obálku
@@ -2157,13 +2157,13 @@ Zprávy o síti smluvních poskytovatelů, které pojišťovny zveřejňují pod
   nahoru, hrubší se dolů nerozpadá. ZP MV ČR: celý report (všechny záložky, pohled Regiony, tabulky dorolované do konce; `T_*.okna.json`, parser `dsrOkna`).
 - **Validace**: `ingest/lib/validate-zpravy-siti.js` (součást `validate:pojistovny`), testy `tests/pojistovny-zpravy-siti.test.js`.
 
-### `data/pojistovny-zpravy-siti-registr.json`, `data/pojistovny-zpravy-siti-mista/`, `data/obce-uzemi.json` (sekce „Moje území“)
+### `data/pojistovny-zpravy-siti-registr.json`, `data/pojistovny-zpravy-siti-mista-<okres>.json`, `data/obce-uzemi.json` (sekce „Moje území“)
 - **Generuje**: `npm run data:pojistovny-zpravy-siti-registr` (`ingest/transform_pojistovny_zpravy_siti_registr.js`) z NRPZS (ÚZIS NR-01-06),
   číselníku IČZ (ÚZIS NR-04-64, stav k 31. 12. 2024) a vazby ČSÚ ORP–obec. Vstupy jdou do `ingest/cache/`, do repa jen výstupy.
 - **Registr**: `obory[id] = { cr, uzemi: { název území: počet míst } }` na úrovni, na které se obor sleduje; `bez_protejsku` (obory, které
   registr samostatně nevede: 128, 810); `okresy[okres] = { soubor, mist }`. Jednotka = místo poskytování s oprávněním v oboru a ambulantní
   formou péče (925: forma „domácí péče“). Převod názvů oborů: `ingest/mapping/pojistovny_zpravy_siti_registr.json`, jen jednoznačné shody.
-- **Místa** (`pojistovny-zpravy-siti-mista/<okres>.json`, líný load): `mista[] = [název, obec, adresa, ORP, [obory], [ZP se smlouvou zařízení 2024]]`.
+- **Místa** (`pojistovny-zpravy-siti-mista-<okres>.json`, líný load): `mista[] = [název, obec, adresa, ORP, [obory], [ZP se smlouvou zařízení 2024]]`.
 - **Obce**: `obce[] = [název, index okresu, index ORP]` nad poli `okres[]` a `orp[]` (názvy shodné se zprávami).
 - **Hranice**: registr eviduje oprávnění, ne smlouvu ani úvazek; smlouva je na IČO zařízení, ne na odbornost, a končí rokem 2024.
 - **Testy**: `tests/zpravy-siti-registr.test.js`. Stránka: `src/zpravy-siti-uzemi.js`.

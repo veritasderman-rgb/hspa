@@ -195,17 +195,44 @@ function evaluateRotation(hours, now) {
     }
   }
 
-  const future = (hours.shifts ?? [])
-    .filter(s => s.to >= today && s.ranges.length)
-    .sort((a, b) => a.from.localeCompare(b.from))[0];
-  if (!future) return { state: 'unknown', until: null, nonstop: false, next: null, nextDate: null };
+  // Nejbližší budoucí začátek služby. U vícedenní směny to není její první
+  // den (ten už může být za námi), ale dnešek, je-li dnes ještě co otevřít,
+  // jinak zítřek, pokud do něj směna sahá.
+  let best = null;
+  let servesToday = false;
+  for (const shift of hours.shifts ?? []) {
+    if (!shift.ranges?.length || shift.to < today) continue;
+    const starts = shift.ranges.map(r => toMinutes(r[0])).filter(m => m != null).sort((x, y) => x - y);
+    if (!starts.length) continue;
+    let cand = null;
+    if (shift.from > today) {
+      cand = { date: shift.from, min: starts[0] };
+    } else {
+      servesToday = true;
+      const later = starts.find(m => m > minutes);
+      if (later != null) {
+        cand = { date: today, min: later };
+      } else if (shift.to > today) {
+        const tomorrow = new Date(now);
+        tomorrow.setDate(now.getDate() + 1);
+        cand = { date: isoDate(tomorrow), min: starts[0] };
+      }
+    }
+    if (cand && (!best || cand.date < best.date || (cand.date === best.date && cand.min < best.min))) best = cand;
+  }
+
+  if (!best) {
+    // Dnes se sloužilo, ale už je po službě a další termín v rozpisu není.
+    if (servesToday) return { state: 'closed', until: null, nonstop: false, next: null, nextDate: null };
+    return { state: 'unknown', until: null, nonstop: false, next: null, nextDate: null };
+  }
 
   return {
     state: 'closed',
     until: null,
     nonstop: false,
-    next: formatMinutes(toMinutes(future.ranges[0][0]) ?? 0),
-    nextDate: future.from,
+    next: formatMinutes(best.min),
+    nextDate: best.date,
   };
 }
 
@@ -343,6 +370,67 @@ export function rotationDuty(rotation, now = new Date()) {
 export function nextRotationDate(rotation, now = new Date()) {
   const today = isoDate(now);
   return (rotation?.dates ?? []).find(d => d >= today) ?? null;
+}
+
+/**
+ * V jakém stavu je zveřejněný rozpis střídavé služby.
+ *
+ * Rozlišuje dvě různé věci, které stránka dřív slévala do jedné věty
+ * „Rozpis termínů zdroj neuvádí“:
+ *   • 'expired'  — termíny máme, ale všechny už jsou za námi (rozpis, který
+ *                  jsme stáhli, skončil; aktuální je u zdroje),
+ *   • 'no_dates' — zdroj žádné termíny neuvedl.
+ * Dál 'duty' (dnes se slouží) a 'upcoming' (nejbližší termín je `next`).
+ *
+ * @param {object} rotation — položka z `rotations`
+ * @param {Date} [now]
+ * @returns {{ state: 'duty'|'upcoming'|'expired'|'no_dates', next: string|null, lastDate: string|null }}
+ */
+export function rotationScheduleStatus(rotation, now = new Date()) {
+  const all = new Set(rotation?.dates ?? []);
+  for (const p of rotation?.practices ?? []) {
+    for (const s of p.hours?.shifts ?? []) {
+      if (s.from) all.add(s.from);
+      if (s.to) all.add(s.to);
+    }
+  }
+  const dates = [...all].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d))).sort();
+  const lastDate = dates.length ? dates[dates.length - 1] : null;
+  if (!dates.length) return { state: 'no_dates', next: null, lastDate: null };
+  if (rotationDuty(rotation, now).length) return { state: 'duty', next: isoDate(now), lastDate };
+  const today = isoDate(now);
+  const next = dates.find(d => d >= today) ?? null;
+  if (next) return { state: 'upcoming', next, lastDate };
+  return { state: 'expired', next: null, lastDate };
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Stáří dat
+//
+// Seznam pohotovostí se obnovuje jednou za čtvrtletí (refresh.yml) a krok
+// pohotovostí smí selhat, aniž by zastavil ostatní data. Stránka proto musí
+// sama poznat, že data zestárla, a říct to čtenáři.
+// ─────────────────────────────────────────────────────────────────────────
+
+/** Od kolika dní stáří dat stránka upozorní, že hodiny se mohly změnit. */
+export const STALE_DATA_DAYS = 45;
+
+/**
+ * Kolik celých dní uplynulo od vygenerování dat a jestli jsou zastaralá.
+ * Počítá v kalendářních dnech místního času (přechod na letní čas nevadí).
+ *
+ * @param {string} generatedAt — ISO datum nebo čas (`generated_at`)
+ * @param {Date} [now]
+ * @param {number} [thresholdDays]
+ * @returns {{ day: string|null, ageDays: number|null, stale: boolean }}
+ */
+export function dataAge(generatedAt, now = new Date(), thresholdDays = STALE_DATA_DAYS) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(generatedAt ?? ''));
+  if (!m) return { day: null, ageDays: null, stale: false };
+  const gen = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const ageDays = Math.round((today - gen) / 86400000);
+  return { day: m[0], ageDays, stale: ageDays > thresholdDays };
 }
 
 // ─────────────────────────────────────────────────────────────────────────

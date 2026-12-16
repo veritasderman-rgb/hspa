@@ -141,9 +141,9 @@ zdrave-cesko.cz/
 | **JS moduly** | `src/pojistenci.js` → `page-shared` |
 | **CSS namespace** | `.pojistenci-*` (atlas, controls, story, tile) |
 
-### `pojistovny.html` + `pojistovny-*.html` — Srovnávač zdravotních pojišťoven (veřejný od 16. 11. 2026, sekce Pojišťovny v navigaci, v sitemapě)
+### `pojistovny.html` + `pojistovny-*.html` — Srovnávač zdravotních pojišťoven (od 21. 11. 2026 znovu pod heslem, mimo navigaci a sitemapu, noindex)
 
-Od balíčku P1.6 (`PLAN-SROVNAVAC-POJISTOVEN.md` § 2.8) a analytického rozšíření (`PLAN-SROVNAVAC-ANALYTIK.md` § 2, stav v § 8) má srovnávač **přehled, osm podstránek a profil jedné pojišťovny** (`pojistovna.html?zp=<kód>`, bez parametru rozcestník). Od 16. 11. 2026 jsou všechny stránky veřejné (`robots: index, follow`), ochrana heslem (`middleware.js`) je odstraněna, stránky jsou v `STATIC_PAGES` (`scripts/generate-sitemap.js`) a v hlavní navigaci tvoří sekci Pojišťovny (`renderModuleNav` v `src/page-shared.js`).
+Od balíčku P1.6 (`PLAN-SROVNAVAC-POJISTOVEN.md` § 2.8) a analytického rozšíření (`PLAN-SROVNAVAC-ANALYTIK.md` § 2, stav v § 8) má srovnávač **přehled, osm podstránek a profil jedné pojišťovny** (`pojistovna.html?zp=<kód>`, bez parametru rozcestník). Od 16. 11. 2026 byly stránky krátce veřejné; **od 21. 11. 2026 jsou znovu pod heslem** (`middleware.js`, proměnná `POJISTOVNY_HESLO` ve Vercelu; rozhodnutí vydavatele), mají `robots: noindex`, nejsou v `STATIC_PAGES` (`scripts/generate-sitemap.js`) ani v hlavní navigaci. Matcher middlewaru `/data/pojistovny-:path*` kryje jen ploché soubory: datové soubory srovnávače proto **nesmí ležet v podsložkách** (Vercel vrací 502 ROUTER_CANNOT_MATCH), hlídá `tests/data-flat-pojistovny.test.js`.
 
 | Stránka | Obsah | Kontejnery | Script tagy |
 |---|---|---|---|

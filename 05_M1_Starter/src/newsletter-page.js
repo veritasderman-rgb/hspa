@@ -10,7 +10,7 @@
 
 import './analytics.js';
 import { renderModuleNav, renderMastheadDate, escapeHtml, isArticleVisible } from './page-shared.js';
-import { submitNewsletterSignup } from './newsletter-signup.js';
+import { submitNewsletterSignup, readHoneypot } from './newsletter-signup.js';
 
 /** Kolik nejnovějších čísel je vidět hned; zbytek za tlačítkem. */
 export const INITIAL_VISIBLE = 6;
@@ -178,7 +178,7 @@ function wireSignupForm() {
       status.dataset.tone = 'info';
     }
     if (submitBtn) submitBtn.disabled = true;
-    const result = await submitNewsletterSignup(email, 'newsletter-page');
+    const result = await submitNewsletterSignup(email, 'newsletter-page', { consent: consent ? consent.checked : false, web: readHoneypot(form) });
     if (status) {
       status.textContent = result.message;
       status.dataset.tone = result.ok ? 'info' : 'error';

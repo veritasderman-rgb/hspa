@@ -20,7 +20,7 @@
 // telefonicky“), validátor jako warning. Nic se nemaže automaticky: strojově
 // poznáme jen, ŽE se stránka změnila, ne JAK — nové hodiny musí přečíst člověk.
 //
-// Spouštění: `npm run verify:ambulance-drift` — týdně v refresh.yml (krok
+// Spouštění: `npm run verify:ambulance-drift` — kvartálně v refresh.yml (krok
 // pohotovostí, před transformem, aby se výsledek dostal do commitnutých dat).
 // Exit 1 při driftu, 0 jinak (nedostupný web není drift).
 

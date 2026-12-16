@@ -14,6 +14,8 @@
 // Žádné externí dependencies — substring matching s lehkým scoringem
 // (token boundary + prefix match → vyšší skóre).
 
+import { normText, normWithMap } from './text-utils.js';
+
 const LS_RECENT = 'zdrave-cesko/search-recent';
 const MAX_RECENT = 8;
 const MAX_RESULTS_PER_SECTION = 6;
@@ -23,7 +25,7 @@ let _overlay = null;
 let _lastFocus = null;
 let _activeIdx = 0;
 let _currentResults = [];
-let _fulltext = null;         // Map<slug, lowercase text> — až po doběhnutí fetche
+let _fulltext = null;         // Map<slug, text bez diakritiky, lowercase> — až po doběhnutí fetche
 let _fulltextStarted = false;
 
 /**
@@ -83,7 +85,8 @@ export function buildIndex({ articles = [], indicators = [], glossary = [] } = {
       label,
       sub,
       url: a.slug,
-      haystack: `${label} ${sub} ${a.tag ?? ''} ${(a.topics ?? []).join(' ')}`.toLowerCase(),
+      haystack: normText(`${label} ${sub} ${a.tag ?? ''} ${(a.topics ?? []).join(' ')}`),
+      labelNorm: normText(label),
     });
   }
 
@@ -96,7 +99,8 @@ export function buildIndex({ articles = [], indicators = [], glossary = [] } = {
       label,
       sub,
       url: `indikator-${encodeURIComponent(i.id)}.html`,
-      haystack: `${label} ${sub} ${i.area ?? ''} ${i.dimension ?? ''}`.toLowerCase(),
+      haystack: normText(`${label} ${sub} ${i.area ?? ''} ${i.dimension ?? ''}`),
+      labelNorm: normText(label),
     });
   }
 
@@ -109,7 +113,8 @@ export function buildIndex({ articles = [], indicators = [], glossary = [] } = {
       label,
       sub,
       url: `glosar.html${g.anchor ? '#' + g.anchor : ''}`,
-      haystack: `${label} ${sub}`.toLowerCase(),
+      haystack: normText(`${label} ${sub}`),
+      labelNorm: normText(label),
     });
   }
 
@@ -129,25 +134,33 @@ export function buildIndex({ articles = [], indicators = [], glossary = [] } = {
  *
  * @param {string} query
  * @param {Array} index
- * @param {Map<string,string>|null} [fulltext] — slug → lowercase text
+ * @param {Map<string,string>|null} [fulltext] — slug → text normalizovaný přes normText
  * @returns {Array} seřazené sestupně podle skóre
  */
 export function searchIndex(query, index, fulltext = null) {
   if (!query || !query.trim() || !Array.isArray(index)) return [];
-  const q = query.toLowerCase().trim();
+  const q = normText(query).trim();
+  const qRaw = query.toLowerCase().trim();
+  const tokensRaw = qRaw.split(/\s+/).filter(Boolean);
   const tokens = q.split(/\s+/).filter(Boolean);
   if (tokens.length === 0) return [];
 
   const scored = [];
   for (const item of index) {
     let score = 0;
-    const labelLower = item.label.toLowerCase();
+    const labelLower = item.labelNorm ?? normText(item.label);
+    const hay = item.labelNorm !== undefined ? item.haystack : normText(item.haystack);
+    const labelRaw = item.label.toLowerCase();
     const ft = (fulltext && item.type === 'article') ? fulltext.get(item.id) : null;
     if (labelLower === q) score += 100;
     else if (labelLower.startsWith(q)) score += 50;
-    for (const tok of tokens) {
-      if (labelLower.includes(tok)) score += 20;
-      else if (item.haystack.includes(tok)) score += 5;
+    if (labelRaw === qRaw) score += 1;   // přesná shoda s diakritikou — jemná preference
+    for (let ti = 0; ti < tokens.length; ti++) {
+      const tok = tokens[ti];
+      if (labelLower.includes(tok)) {
+        score += 20;
+        if (labelRaw.includes(tokensRaw[ti])) score += 1;
+      } else if (hay.includes(tok)) score += 5;
       else if (ft && ft.includes(tok)) score += 3;
     }
     if (score > 0) scored.push({ ...item, _score: score });
@@ -168,7 +181,7 @@ function ensureFulltext(onReady) {
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       if (!Array.isArray(d?.entries)) return;
-      _fulltext = new Map(d.entries.map(e => [e.slug, String(e.text ?? '').toLowerCase()]));
+      _fulltext = new Map(d.entries.map(e => [e.slug, normText(e.text)]));
       onReady?.();
     })
     .catch(() => { /* fulltext je progressive enhancement */ });
@@ -441,12 +454,42 @@ function typeSectionLabel(t) {
 }
 
 export function highlight(text, query) {
-  const escapedText = escapeHtml(text);
-  if (!query) return escapedText;
-  const tokens = query.toLowerCase().trim().split(/\s+/).filter(t => t.length >= 2);
-  if (tokens.length === 0) return escapedText;
-  const re = new RegExp('(' + tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
-  return escapedText.replace(re, '<mark>$1</mark>');
+  const raw = String(text ?? '');
+  if (!query) return escapeHtml(raw);
+  const tokens = normText(query).trim().split(/\s+/).filter(t => t.length >= 2);
+  if (tokens.length === 0) return escapeHtml(raw);
+  const { norm, map } = normWithMap(raw);
+  // Rozsahy shod v normalizovaném textu → sloučené rozsahy v původním.
+  const ranges = [];
+  for (const tok of tokens) {
+    let from = 0;
+    for (;;) {
+      const at = norm.indexOf(tok, from);
+      if (at < 0) break;
+      ranges.push([at, at + tok.length]);
+      from = at + tok.length;
+    }
+  }
+  if (!ranges.length) return escapeHtml(raw);
+  ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const merged = [];
+  for (const r of ranges) {
+    const last = merged[merged.length - 1];
+    if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+    else merged.push([r[0], r[1]]);
+  }
+  let out = '';
+  let pos = 0;
+  for (const [a, b] of merged) {
+    const start = map[a];
+    // konec = začátek původního znaku za posledním pokrytým normalizovaným znakem
+    let end = b < map.length ? map[b] : raw.length;
+    if (end <= start) continue;
+    if (start < pos) continue;
+    out += escapeHtml(raw.slice(pos, start)) + '<mark>' + escapeHtml(raw.slice(start, end)) + '</mark>';
+    pos = end;
+  }
+  return out + escapeHtml(raw.slice(pos));
 }
 
 function escapeHtml(s) {
