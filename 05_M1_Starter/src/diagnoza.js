@@ -342,7 +342,7 @@ function renderRozcestnik(host, unknownId) {
     .sort((a, b) => (b.count - a.count) || a.name.localeCompare(b.name, 'cs'));
 
   const unknownNote = unknownId
-    ? `<p class="dg-unknown" role="note">Indikátor <code>${escapeHtml(unknownId)}</code> nemá založený spis — vyberte si z rozcestníku níže.</p>`
+    ? `<p class="dg-unknown" role="note">Diagnóza <code>${escapeHtml(unknownId)}</code> nenalezena — vyberte si z rozcestníku níže.</p>`
     : '';
 
   const rows = entries.map(e => `
