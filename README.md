@@ -19,7 +19,7 @@ v jednom místě.
 | 🧭 **8 tematických linií** | Mentální zdraví, prevence, senioři, equity, dlouhodobá péče, finance, eHealth, kvalita. |
 | 🎯 **6 dimenzí kvality** | Přístupnost, efektivita, kvalita, equity, udržitelnost, bezpečnost. |
 | 🧪 **~260 testů** | Frontend smoke testy, ingest fetchery, transform logika, signal výpočty. |
-| 🤖 **Automatický ingest** | GitHub Actions cron 06:00 UTC → fetch ÚZIS/ČSÚ/OECD/Eurostat/SÚKL → transform → commit → Vercel rebuild. |
+| 🤖 **Automatický ingest** | GitHub Actions cron kvartálně (1. den čtvrtletí, 06:00 UTC) → fetch ÚZIS/ČSÚ/OECD/Eurostat/SÚKL → transform → commit → Vercel rebuild. |
 
 ### Stránky webu
 
@@ -52,7 +52,7 @@ npm run serve     # http://localhost:8080
 ## Architektura ve zkratce
 
 ```
-GitHub Actions cron (06:00 UTC)
+GitHub Actions cron (kvartálně: 1. ledna/dubna/července/října, 06:00 UTC)
   ↓ npm run ingest
 ingest/fetchers/* (ÚZIS, ČSÚ, OECD, Eurostat, SÚKL)
   ↓ npm run transform

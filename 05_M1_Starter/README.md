@@ -1,7 +1,7 @@
 # Zdravé Česko · Dashboard
 
 Produkční portál pro HSPA hodnocení českého zdravotnictví. Statický web bez build kroku —
-ES Modules + vanilla DOM + automatický denní ingest.
+ES Modules + vanilla DOM + automatický kvartální ingest.
 
 🌐 **Live:** [zdrave-cesko.cz](https://zdrave-cesko.cz)
 
@@ -16,7 +16,7 @@ ES Modules + vanilla DOM + automatický denní ingest.
 | **Metodické karty** (`indicators/*.json`) | 80 souborů, 1 = 1 indikátor |
 | **Ingest pipeline** (`ingest/`) | Fetchery ÚZIS, ČSÚ, OECD, Eurostat, SÚKL + transform |
 | **Testy** (`tests/`, ~260) | Frontend smoke, fetchery, transform, validace |
-| **GitHub Actions** (`.github/workflows/refresh.yml`) | Denní cron 06:00 UTC |
+| **GitHub Actions** (`.github/workflows/refresh.yml`) | Kvartální cron (1. den čtvrtletí, 06:00 UTC) |
 
 ## Rychlý start
 
@@ -110,7 +110,7 @@ npm run transform:pojistenci  # OIS 11-47 transformace
 ├── scripts/                ← Pomocné skripty (thumbnails ap.)
 ├── tests/                  ← ~260 testů (node:test)
 └── .github/workflows/
-    └── refresh.yml         ← cron 06:00 UTC + pre-deploy gate
+    └── refresh.yml         ← kvartální cron 06:00 UTC + pre-deploy gate
 ```
 
 ## Datový kontrakt (`data/indicators.json`)
@@ -146,7 +146,7 @@ Schémata všech datasetů viz [`../docs/data-model.md`](../docs/data-model.md).
 ## Datový tok
 
 ```
-GitHub Actions cron 06:00 UTC
+GitHub Actions cron (kvartálně, 1. den čtvrtletí 06:00 UTC)
    ↓ npm run ingest
 ingest/fetchers/* → ingest/cache/*
    ↓ npm run transform
@@ -197,8 +197,8 @@ Od M11 dále probíhají kontinuální vlny:
 3. **Environment Variables**: žádné nejsou potřeba.
 4. **Deploy** — Vercel automaticky publikuje statický web.
 
-Po pushi do `main` Vercel automaticky rebuildne. GitHub Actions cron (`refresh.yml`)
-v 06:00 UTC commitne aktualizovaná data → Vercel rebuild → uživatel vidí čerstvá čísla.
+Po pushi do `main` Vercel automaticky rebuildne. GitHub Actions cron (`refresh.yml`, kvartálně)
+v 06:00 UTC prvního dne čtvrtletí commitne aktualizovaná data → Vercel rebuild → uživatel vidí čerstvá čísla.
 
 ## Další dokumentace
 
