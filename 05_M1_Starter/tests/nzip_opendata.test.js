@@ -71,3 +71,68 @@ test('aggregateCsvStream: microdata_ratio respektuje min_age filtr', async () =>
   }, { fetchImpl: fake(csv) });
   assert.equal(r.cz.value, 50); // 1 z 2 dospělých
 });
+
+test('splitCsvLine: uvozovky s čárkou uvnitř pole a BOM', async () => {
+  const { splitCsvLine } = await import('../ingest/fetchers/nzip_opendata.js');
+  assert.deepEqual(splitCsvLine('﻿"rok","kraj"', ','), ['rok', 'kraj']);
+  assert.deepEqual(
+    splitCsvLine('17,Re-hosp,3.a. X,"Počet pacientů, kteří do 30 dní",2021,797,', ','),
+    ['17', 'Re-hosp', '3.a. X', 'Počet pacientů, kteří do 30 dní', '2021', '797', ''],
+  );
+  assert.deepEqual(splitCsvLine('"a ""b""",c', ','), ['a "b"', 'c']);
+});
+
+test('aggregateCsvStream: filters (prefix + values) nad kvotovaným CSV s BOM', async () => {
+  const csv = [
+    '﻿diagnoza,ukazatel,rok,podil',
+    '3.a. Schizofrenie (F20),"Procentuální podíl rehospitalizací do 30 dní od ukončení, z celkových",2021,15.60297572',
+    '3.a. Schizofrenie (F20),"Procentuální podíl rehospitalizací do 7 dní od ukončení, z celkových",2021,5.1',
+    '3.b. Jiné,"Procentuální podíl rehospitalizací do 30 dní od ukončení, z celkových",2021,9.9',
+  ].join('\n');
+  const r = await aggregateCsvStream('x', {
+    mode: 'aggregate_sum', year_col: 'rok', value_col: 'podil', decimals: 1,
+    filters: [
+      { col: 'diagnoza', prefix: '3.a.' },
+      { col: 'ukazatel', prefix: 'Procentuální podíl rehospitalizací do 30 dní' },
+    ],
+  }, { fetchImpl: fakeFetchCsv(csv) });
+  assert.deepEqual(r.cz, { value: 15.6, year: 2021 });
+
+  const r2 = await aggregateCsvStream('x', {
+    mode: 'aggregate_sum', year_col: 'rok', value_col: 'n', decimals: 0,
+    filters: [{ col: 'typ', values: ['A', 'C'] }],
+  }, { fetchImpl: fakeFetchCsv(['rok,typ,n', '2023,A,5', '2023,B,7', '2023,C,3'].join('\n')) });
+  assert.equal(r2.cz.value, 8);
+});
+
+test('aggregateCsvStream: filtr na neexistující sloupec selže nahlas', async () => {
+  await assert.rejects(aggregateCsvStream('x', {
+    mode: 'aggregate_sum', year_col: 'rok', value_col: 'n', filter_col: 'neni', filter_value: '1',
+  }, { fetchImpl: fakeFetchCsv('rok,n\n2023,1') }), /neni/);
+});
+
+test('resolveCsvUrl: csv_url > dist_id+file > discovery', async () => {
+  const { resolveCsvUrl } = await import('../ingest/fetchers/nzip_opendata.js');
+  assert.equal(await resolveCsvUrl({ csv_url: 'https://x/a.csv', dist_id: 1, file: 'b.csv' }), 'https://x/a.csv');
+  assert.equal(await resolveCsvUrl({ dist_id: 65, file: 'f.csv' }), 'https://data.mzcr.cz/data/distribuce/65/f.csv');
+  await assert.rejects(resolveCsvUrl({}), /csv_url/);
+  const html = '<a href="https://data.mzcr.cz/data/distribuce/64/x.csv">CSV</a>';
+  const fetchImpl = async () => ({ ok: true, status: 200, text: async () => html, headers: new Map() });
+  assert.equal(await resolveCsvUrl({ nzip_id: 2057 }, { fetchImpl }), 'https://data.mzcr.cz/data/distribuce/64/x.csv');
+});
+
+test('applyPopulationDenominator: přepočet na 1000 obyvatel s year_offset', async () => {
+  const { applyPopulationDenominator } = await import('../ingest/fetchers/nzip_opendata.js');
+  const js = {
+    version: '2.0', class: 'dataset', id: ['age', 'time'], size: [2, 2],
+    dimension: { age: { category: { index: { Y65: 0, Y_OPEN: 1 } } }, time: { category: { index: { 2024: 0, 2025: 1 } } } },
+    value: [100, 150, 900, 850], // 2024: 1000, 2025: 1000
+  };
+  const fetchImpl = async () => ({ ok: true, status: 200, json: async () => js, text: async () => JSON.stringify(js), headers: new Map() });
+  const r = await applyPopulationDenominator(
+    [{ year: 2023, value: 50 }, { year: 2024, value: 60 }],
+    { eurostat_url: 'https://x', year_offset: 1, scale: 1000 }, { fetchImpl });
+  // 2023 → jmenovatel 2024 (1000) → 50; 2024 → jmenovatel 2025 (1000) → 60
+  assert.deepEqual(r.trend, [{ year: 2023, value: 50 }, { year: 2024, value: 60 }]);
+  assert.deepEqual(r.cz, { value: 60, year: 2024 });
+});

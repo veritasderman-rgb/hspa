@@ -9,7 +9,7 @@
   "direction": "context_dependent",
   "data_source": {
     "primary": {
-      "type": "uzis_opendata",
+      "type": "nzip_opendata",
       "format": "csv",
       "endpoint": "https://data.mzcr.cz/data/distribuce/435/Otevrena-data-NR-04-22-pacienti-zdravotnicka-zachranna-sluzba.csv.gz",
       "dataset": "ÚZIS ČR — otevřená data NR-04-22: Pacienti ošetření zdravotnickou záchrannou službou (zdroj NRHZS), měsíční řádková data 2010–2024, katalogová stránka https://www.nzip.cz/data/2320-pacienti-zdravotnicka-zachranna-sluzba-otevrena-data",
@@ -22,7 +22,9 @@
         "skupina_diagnoz": "skupiny diagnóz MKN-10",
         "metrika": "pocet_pacientodnu (max. 1 výjezd na pacienta a den)"
       },
-      "note": "Hodnoty indikátoru jsou roční součty pole pocet_pacientodnu, spočtené z CSV distribuce 2026-08-21 (2 260 253 řádků). Kompletní řada: 2010: 689 142; 2011: 715 847; 2012: 758 548; 2013: 799 915; 2014: 835 876; 2015: 874 891; 2016: 893 735; 2017: 906 999; 2018: 948 560; 2019: 954 658; 2020: 931 278; 2021: 998 347; 2022: 1 047 380; 2023: 1 007 775; 2024: 1 050 015. Sesterská datová sada „Počty výjezdů ZZS“ (metodický popis NR-04-22, verze 2024-1.1) nese počty výjezdů podle podkapitol MKN-10. Distribuce se aktualizuje ročně po uzavření roku v NRHZS."
+      "note": "Hodnoty indikátoru jsou roční součty pole pocet_pacientodnu, spočtené z CSV distribuce 2026-08-21 (2 260 253 řádků). Kompletní řada: 2010: 689 142; 2011: 715 847; 2012: 758 548; 2013: 799 915; 2014: 835 876; 2015: 874 891; 2016: 893 735; 2017: 906 999; 2018: 948 560; 2019: 954 658; 2020: 931 278; 2021: 998 347; 2022: 1 047 380; 2023: 1 007 775; 2024: 1 050 015. Sesterská datová sada „Počty výjezdů ZZS“ (metodický popis NR-04-22, verze 2024-1.1) nese počty výjezdů podle podkapitol MKN-10. Distribuce se aktualizuje ročně po uzavření roku v NRHZS.",
+      "mapping": "ingest/mapping/nzip_opendata_codes.json → pacienti_osetreni_zzs (aggregate_sum pocet_pacientodnu po roku, scale 1/1000, dist_id 435)",
+      "live_note": "Od 2026-12-16 živě přes ingest/fetchers/nzip_opendata.js z distribuce data.mzcr.cz 435 (gzip). Ověřeno 2026-12-16: součty 2010–2024 se shodují s řadou v kartě do posledního pacientodne (2024 = 1 050 015, Last-Modified distribuce 5. 11. 2025)."
     },
     "fallback": {
       "type": "azzs_report",
@@ -64,5 +66,5 @@
   "framework": "monitoring",
   "dimension": "dostupnost",
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }
