@@ -38,6 +38,16 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Diagnostika spojení
+        continue-on-error: true
+        run: |
+          for u in https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv-metadata.json https://www.nzip.cz/ https://www.uzis.cz/ https://data.mzcr.cz/; do
+            echo "== $u"; curl -sS -o /dev/null -m 40 -w "http=%{http_code} ip=%{remote_ip} tls=%{ssl_verify_result} t=%{time_total}\n" -A 'ZdraveCesko-HSPA/1.0' "$u" || true
+          done
+          getent ahosts datanzis.uzis.gov.cz || true
+          getent ahosts www.nzip.cz || true
+          curl -v -m 40 -o /dev/null -A 'ZdraveCesko-HSPA/1.0' https://www.nzip.cz/ 2>&1 | grep -E "Trying|Connected|SSL|TLS|HTTP/|error|reset|timed" | head -20 || true
+
       - name: Stažení
         run: node ingest/probe/uzis-probe.js --out "${RUNNER_TEMP}/uzis-probe"
 

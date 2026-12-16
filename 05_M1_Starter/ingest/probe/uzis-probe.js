@@ -68,8 +68,9 @@ async function save(url, dir, report) {
     console.log(`  ok   ${buf.length.toString().padStart(10)}  ${url}`);
     return buf;
   } catch (e) {
-    report.push({ url, ok: false, error: String(e.message ?? e) });
-    console.log(`  FAIL ${String(e.message ?? e).padEnd(10)}  ${url}`);
+    const c = e.cause ? ` (${e.cause.code ?? ''} ${e.cause.message ?? e.cause})` : '';
+    report.push({ url, ok: false, error: String(e.message ?? e) + c });
+    console.log(`  FAIL ${String(e.message ?? e)}${c}  ${url}`);
     return null;
   }
 }
