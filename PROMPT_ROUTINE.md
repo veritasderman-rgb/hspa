@@ -43,6 +43,8 @@ za pár dní vyprázdnila. Přeskočený blok se zapíše do těla PR.
   snippetech relativní k tomuto adresáři. Z kořene repa je to `05_M1_Starter/data/…`.
 - **Před prvním krokem přečti** `CLAUDE.md`, `docs/quickref.md`, `docs/decisions-log.md`,
   `docs/traps.md`. Platí vše z nich (generované artefakty, JSON escaping, publikační hygiena).
+- **Před psaním jakéhokoli textu pro čtenáře přečti** `docs/styl-psani.md` (jak psát, aby
+  text nezněl jako stroj) a před glosou `docs/persona-ignac.md`. Oba soubory jsou závazné.
 - **MCP konektory rutiny** (nastavuje vlastník v Routines; rutina nepoužívá API klíče):
   GitHub (PR, issue), `PubMed`, `Consensus`, `hlidac_statu`, `Buffer`, `Brevo`, `ElevenLabs`
   (hlasy, hudba a efekty videí; bez něj blok V vyrobí němé video).
@@ -57,6 +59,7 @@ za pár dní vyprázdnila. Přeskočený blok se zapíše do těla PR.
 | C Discovery | **tři paralelní subagenti Sonnet**: (1) powerlist 1–14, (2) Hlídač státu, (3) PubMed + Consensus; každý vrátí strukturovaný seznam nálezů s URL a datem |
 | D Legislativa, Barometr | Sonnet (datové změny), Opus (verdikt Ověřovny) |
 | E Článek | **Opus** píše, Sonnet dělá AV obohacení a kontrolu odkazů |
+| E Glosa (§ 8.8) | **Opus**, jiná instance než autor článku dne; bez AV obohacení |
 | V Video | **Opus** píše scénáře (fakta + dramaturgie + `spoken`), orchestrátor generuje hlasy v ElevenLabs, renderuje a prohlíží kontaktní archy |
 | F Indikátor | průzkum zdrojů Sonnet, karta + příběh Opus |
 | G Údržba korpusu | auto-fix Sonnet, obsahové revize Opus |
@@ -149,6 +152,7 @@ kolem 03:00 místního času, viz § 18).
 | C Discovery | každý běh | nové číslo bulletinu MZd stahuje `zpravy-mzd.yml` sám; rutina k němu píše rozbor (§ 8.1a) |
 | D Legislativa + Barometr | každý běh | plan_items s prošlým termínem jen **pondělí**; indikátorová větev Barometru **2. den čtvrtletí** (den po `refresh.yml`) nebo když discovery najde novou vlnu dat |
 | E Obsah dne | každý běh | max 1 článek; **pondělí** = INDICATOR-ADD (blok F) |
+| E Glosa | **úterý a pátek** | nejvýš 1 glosa Ignáce k už vydanému článku Florence (§ 8.8); když není do čeho kousnout, nevyjde |
 | V Videa dne | každý běh | video A = mluvený dialog (Kompík a Florence / host); video B = sólo, styl se střídá (Kompík ↔ Florence); **pondělí** navíc nejvýš 1 nový hudební podkres |
 | F Indikátor | **pondělí** + reaktivně | reaktivně = discovery našel nový strukturovaný dataset |
 | G Údržba korpusu | auto-fix každý běh; **review jen 2.–8. den ledna, dubna, července, října** | kvartální okno navazuje na `refresh.yml` (1. den čtvrtletí) |
@@ -575,6 +579,11 @@ Použij existující články jako vzor (`article-page` layout, `docs/workflows.
   se **necommituje** (regeneruje bot po merge, blok L ho resetuje).
 - Rozsah: 1 200–2 000 slov; u INDICATOR-ADD min. 1 500 slov s mezinárodním srovnáním
   (CZ vs DE/AT/PL/SK + OECD/EU).
+- **Jazyk**: podle `docs/styl-psani.md`. Začni konkrétně (scéna, číslo, místo), střídej
+  délku vět, piš slovesy a činným rodem, závěr přináší důsledek místo shrnutí. Než text
+  pustíš dál, projdi tabulku zakázaných vzorců z toho souboru a každý nález přepiš.
+  Mezititulky sekcí h3 formuluj jako fakt („Polovina okresů nemá gynekologa do 30 minut“),
+  ne jako šablonu („Datový kontext“); pořadí sekcí i závěrečná sekce „Co s tím“ zůstávají.
 - **Žádné redakční bannery** (`article-review-banner`, inline „Status:") — hlídá
   `validate:articles`. Proces patří do `audit:` komentáře.
 
@@ -644,6 +653,63 @@ faktická tvrzení ano; jasně odděluj „toto je názor autora" od „toto je 
 
 Commit: `content(clanky): nový článek {slug}` / `content(clanky): revize {slug} — {co}`
 / `chore(audit): {slug} — verified | fixed | flagged`.
+
+### 8.8 Glosa (Ignác) — úterý a pátek
+
+Rozhodnutí vydavatele 16. 12. 2026. Glosa je krátký ostrý názorový text druhé persony
+portálu, glosátora Ignáce. **Doplňuje** redakční článek Florence, nenahrazuje ho a do
+stropu „≤ 1 nový článek“ se nepočítá. Kdo Ignác je, jak píše a co nesmí, je
+v `docs/persona-ignac.md`; ten soubor přečti celý před každou glosou.
+
+1. **Výběr zdrojového článku.** Kandidáti = články Florence s `published: true` a `date`
+   v posledních 10 dnech, ke kterým ještě žádná glosa není (žádný záznam s `glosa_k` =
+   jejich `id`). Vyřaď manifest, komentáře vydavatele (`creation_phase:
+   komentar-vydavatele`), rozbory bulletinu MZd a články bez ověřených čísel (`seed`,
+   „Ilustrativní“). Ze zbytku vezmi ten, kde data ukazují nejzřetelnější rozpor: ČR proti
+   benchmarku, slib proti výsledku, norma proti praxi. A kde je z článku jasné, která
+   instituce to má v kompetenci.
+2. **Test jedné věty.** Napiš tezi glosy jednou větou. Nejde-li to, nebo je odpovědná
+   instituce jen domněnka, **glosa dnes nevyjde**. Zapiš to jednou větou do těla PR
+   a pokračuj dalším blokem. Bezzubá glosa je horší než žádná.
+3. **Psaní.** 250–450 slov, první osoba, podle `docs/persona-ignac.md` a
+   `docs/styl-psani.md`. Jedno až tři čísla, každé doslova ze zdrojového článku, jeho
+   `article-databox` nebo `data/claims.json`. **Žádné nové fakty, žádný nový zdroj,
+   žádné hledání na webu.** Píše jiná instance než ta, která psala článek dne.
+4. **Soubor** `clanek-glosa-{slug}.html` podle § 8.3 s těmito rozdíly:
+   - v `<head>` navíc `<meta name="hspa-author" content="ignac">`; `<title>` začíná
+     „Glosa: “;
+   - `article-header`: první tag „Glosa“, `article-meta` datum · minuty · „Ignác, glosátor ·
+     názor“; `p.article-deck` = perex (začíná „Glosa Ignáce.“);
+   - hned za `article-lead` jeden `aside.article-callout` s `ed-kicker` „K čemu glosa je“
+     a větou s odkazem na zdrojový článek („Glosa k článku Florence: {titulek} →“);
+   - tělo bez povinných sekcí h3 a bez AV prvků (nejvýš jeden `.av-counter` s číslem ze
+     zdrojového článku); `article-databox` a `article-sources` převezmi ze zdrojového
+     článku jen v rozsahu čísel, která glosa použila;
+   - audit komentář: `creation_phase: rutina+glosa`, do `notes` id zdrojového článku
+     a tezi jednou větou.
+5. **Zpětný odkaz.** Do zdrojového článku Florence vlož před `aside.article-databox` jeden
+   `aside.article-callout` s `ed-kicker` „Glosa“ a odkazem „Ignác k tomu: {titulek glosy} →“.
+   Jinou změnu ve zdrojovém článku nedělej; `audit-status` článku se tím nemění.
+6. **`data/articles.json`.** Záznam jako v § 8.5 s `id: "glosa-{slug}"`, `kind: "article"`,
+   `creation_phase: "glosa"`, `glosa_k: "{id zdrojového článku}"`, `tag`, `rubric`,
+   `topics` a `linked_indicators` převzaté ze zdrojového článku (jen indikátory, jejichž
+   čísla glosa použila; aspoň jeden). **Slot**: glosa frontu článků neposouvá,
+   `scheduled_for` = zítřek (nikdy dnešek), i když na ten den vychází článek.
+7. **Karanténa.** Přidej do záznamu `"_review_note": "glosa — čeká na schválení vydavatele:
+   {důvod}"` (cron ji pak sám nevydá, § redakce), když platí cokoli z toho:
+   - v `data/articles.json` jsou méně než 3 vydané glosy (ladění tónu);
+   - glosa se týká VZP, jiné zdravotní pojišťovny nebo orgánu, kde vydavatel zasedá
+     (střet zájmů, `docs/persona-ignac.md` bod 8);
+   - glosa jmenuje konkrétní osobu.
+   Každou glosu v karanténě uveď v těle PR v sekci „K rozhodnutí redakce“.
+8. **Kontrola mantinelů před commitem** (bod po bodu podle `docs/persona-ignac.md`
+   § Mantinely): žádný nový fakt · soud psaný za sebe · žádné jméno mimo veřejného
+   funkcionáře s dokladem · žádná urážka · žádný přisouzený úmysl · stejný metr.
+   Jediné „ne“ → přepiš; nejde-li to bez ztráty teze, glosu zahoď. Pak blok K jako
+   u článku; auditor dostane i `docs/persona-ignac.md`.
+
+Commit: `content(glosa): {slug} — k {id zdrojového článku}`. Glosa se do videí (blok V)
+a do Bufferu sama nezařazuje.
 
 ---
 
@@ -1028,6 +1094,7 @@ git status --short                          # žádné generované artefakty, ž
 
 ### Souhrn
 - Obsah dne: {ARTICLE-WRITE | EVERGREEN-WRITE | INDICATOR-ADD | ARTICLE-REVISE | FALLBACK-AUDIT | žádný} — {slug} (KPI: …) · dní od posledního nového článku: N · týdenní kvóta X/3
+- Glosa (út, pá): {slug} k {id článku} · {fronta | karanténa: důvod} / — {proč nevyšla}
 - Indikátor: {id / —} · Legislativa: N posunů · Barometr: N změn stavů, N verdiktů
 - Údržba: N auto-fix, N revizí (kvartální okno: ano/ne) · Týdny zdraví: {id / —} · Evidence-audit: {run_id / —}
 - Videa: A {dialog | —} · {slug} · {s} · {MB} · B {Kompík | Florence} · {slug} · {s} · {MB} · ElevenLabs {kreditů} / — · Buffer (videa): FB a→b, IG a→b, X a→b · LinkedIn Idea: {slug / — } · Newsletter: {ověřeno / fallback / —}
@@ -1065,7 +1132,7 @@ Závěrečná zpráva session = odkaz na PR (nebo „bez změn v repu") + tři �
 ## 16. Pojistky (hard limits, shrnutí)
 
 - 1 větev, ≤ 1 PR, ≤ 1 issue, 0 souborů-reportů v repu, 0 komentářů na GitHubu.
-- ≤ 1 nový článek; ≤ 1 nový indikátor; ≤ 5 obsahových revizí (jen kvartální okno);
+- ≤ 1 nový článek; ≤ 1 glosa (jen úterý a pátek, navíc k článku; § 8.8); ≤ 1 nový indikátor; ≤ 5 obsahových revizí (jen kvartální okno);
   ≤ 1 verdikt Ověřovny; evidence-audit ≤ 10 položek; ≤ 2 nová videa; ElevenLabs ≤ 4 000
   kreditů za běh a ≤ 1 nový podkres týdně, hlasy jen z `social/reels/voices.json`; Buffer jen
   video příspěvky, ≤ 10/kanál (nikdy obrázkové karty);

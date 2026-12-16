@@ -117,6 +117,20 @@ function injectAiDisclaimer() {
     banner.id = 'aiDisclaimerArticle';
     banner.className = 'ai-disclaimer ai-disclaimer-article';
     banner.setAttribute('role', 'note');
+    // Glosa: píše ji druhá AI persona, glosátor Ignác (docs/persona-ignac.md).
+    // Poznává se podle <meta name="hspa-author" content="ignac">. Byline musí říct,
+    // že jde o názor, ne o redakční článek Florence.
+    const isGlosa = !!document.querySelector('meta[name="hspa-author"][content="ignac"]');
+    if (isGlosa) {
+      banner.innerHTML = `
+      <img class="ai-disclaimer-avatar" src="assets/authors/ignac-avatar.svg" width="48" height="48" alt="Ignác — AI glosátor" loading="lazy" style="width:48px;height:48px;border-radius:50%;flex:0 0 auto;align-self:flex-start">
+      <span class="ai-disclaimer-text">
+        <strong>Glosa · názor. Autor: Ignác.</strong> AI glosátor skorezdravotnictvi.cz a alter ego Claude.ai, pojmenovaný po Ignáci Semmelweisovi, porodníkovi, který z čísel o úmrtnosti rodiček vyvodil, že si lékaři mají mýt ruce, a řekl jim to bez obalu. Ignác nepřináší nová data. Bere čísla z článku Florence a říká, co si o nich myslí. Je to názor, ne zjištění redakce, a jako každá AI se může splést. <a href="autor-ignac.html" style="white-space:normal">Kdo je Ignác a jaká má pravidla →</a> · <a href="https://github.com/veritasderman-rgb/hspa/issues" target="_blank" rel="noopener">Nahlásit chybu ↗</a>
+      </span>
+    `;
+      breadcrumb.parentNode.insertBefore(banner, breadcrumb.nextSibling);
+      return;
+    }
     banner.innerHTML = `
       <img class="ai-disclaimer-avatar" src="assets/authors/florence-avatar-96.jpg" srcset="assets/authors/florence-avatar-96.jpg 96w, assets/authors/florence-avatar-192.jpg 192w" width="48" height="48" alt="Florence — AI autorka" loading="lazy" style="width:48px;height:48px;border-radius:50%;object-fit:cover;flex:0 0 auto;align-self:flex-start">
       <span class="ai-disclaimer-text">

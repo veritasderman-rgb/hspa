@@ -674,11 +674,12 @@ export function renderModuleNav(activeId, { popups = 'auto' } = {}) {
         { id: 'kauzy',          label: 'Kauzovník: kauzy od roku 1989', href: 'kauzy.html',      match: ['kauzy.html'] },
       ],
     },
-    { id: 'about',       label: 'O projektu',              href: 'o-projektu.html',         match: ['o-projektu.html', 'newsletter.html', 'autor-florence.html'],
+    { id: 'about',       label: 'O projektu',              href: 'o-projektu.html',         match: ['o-projektu.html', 'newsletter.html', 'autor-florence.html', 'autor-ignac.html'],
       children: [
         { id: 'o-projektu',     label: 'O projektu',            href: 'o-projektu.html',     match: ['o-projektu.html'] },
         { id: 'newsletter',     label: 'Newsletter',            href: 'newsletter.html',     match: ['newsletter.html'] },
         { id: 'autor-florence', label: 'Florence, autorka článků', href: 'autor-florence.html', match: ['autor-florence.html'] },
+        { id: 'autor-ignac',    label: 'Ignác, glosátor',       href: 'autor-ignac.html',    match: ['autor-ignac.html'] },
       ],
     },
     { id: 'glossary',    label: 'Glosář',                  href: 'glosar.html',             match: ['glosar.html'] },
