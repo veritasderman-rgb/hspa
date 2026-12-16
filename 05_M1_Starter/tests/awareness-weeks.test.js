@@ -67,8 +67,11 @@ test('helper: resolveWeek — ?id override, jinak aktivní, jinak nejbližší p
   const weeks = reg.weeks;
   assert.equal(resolveWeek(weeks, '2026-06-01', 'svetovy-antibioticky-tyden-2026').id, 'svetovy-antibioticky-tyden-2026', 'override');
   // mimo aktivní → nejbližší příští (nejdřívější start po dni)
-  const r = resolveWeek(weeks, '2026-06-01');
+  // Na fixture: po rotaci 2026-12-14 jsou všechny týdny živého registru archived
+  // a „nejbližší příští" v něm neexistuje.
+  const r = resolveWeek(fixture, '2026-06-01');
   assert.ok(r && parseDay(r.start) > parseDay('2026-06-01'));
+  assert.equal(r.id, 'akt');
 });
 
 test('helper: formatRange čte česky', () => {
