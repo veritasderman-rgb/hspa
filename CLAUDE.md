@@ -183,7 +183,7 @@ git push -u origin claude/<branch>
 │   ├── vybor-zaznamy.json + vybor-prepisy/ ← Záznamy Výboru pro zdravotnictví z videoarchivu Sněmovny (jen metadata a odkaz, zdroj VIDEO: KPS; ingest/fetchers/vybor-zaznamy.js) a strojové přepisy jednání (ingest/vybor-prepis.js, ElevenLabs Scribe, jména doplňuje člověk; workflow vybor-zaznamy.yml)
 │   ├── explainers.json         ← Kontextové texty (politika, reformy, koncepty)
 │   ├── prevention.json         ← Vakcinace + screeningy
-│   ├── pohotovosti.json        ← 283 pohotovostí s ordinační dobou (VZP + NRPZS + 4 kraje) + 21 denních nemocničních ambulancí (ruční ověření + týdenní drift-check citátů), online pohotovosti, poplatek, dojezdová analýza (souhrn), rozcestník, poradní linky ZZS, EN/UK
+│   ├── pohotovosti.json        ← 283 pohotovostí s ordinační dobou (VZP + NRPZS + 4 kraje) + 21 denních nemocničních ambulancí (ruční ověření + drift-check citátů při čtvrtletní obnově), online pohotovosti, poplatek, dojezdová analýza (souhrn), rozcestník, poradní linky ZZS, EN/UK
 │   ├── dojezdy.json            ← Dojezdová mapa: vzdálenost každé obce k nejbližší otevřené LPS ve 3 referenčních časech (líný load)
 │   ├── pohotovosti-okresy.json ← Manifest 75 generovaných okresních stránek pohotovost-*.html (sitemap + rozcestník)
 │   ├── pohotovosti-site.json   ← Konfigurace samostatného webu pohotovostí (doména pohotovost.app, název, odkazy zpět na HSPA, Plausible)
