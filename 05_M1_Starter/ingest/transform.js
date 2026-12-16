@@ -97,7 +97,10 @@ export function extractFromCsu(id) {
     && (o.region == null || ['CZ', 'CZ0', 'CZE'].includes(o.region))
   );
   if (!candidates.length) return null;
-  return buildValueTrend(candidates);
+  // DataStat sady (csu.js, položky se `sada`) nesou délku trendu a per-indikátor zdroj.
+  const out = buildValueTrend(candidates, cache.trend_years ?? 5);
+  if (cache.source_label?.name) out.source = { name: cache.source_label.name, url: cache.source_label.url ?? cache.url ?? '' };
+  return out;
 }
 
 /**

@@ -10,7 +10,10 @@ import {
   normalizeCsv,
   fetchDataset,
   fetchCsu,
+  selectSeries,
+  buildSadaObservations,
 } from '../ingest/fetchers/csu.js';
+import { CSU_DATASETS } from '../ingest/fetchers/csu_datasets.js';
 import { cachePath, ensureCacheDir } from '../ingest/lib/cache.js';
 
 function cleanCsuCache() {
@@ -195,4 +198,74 @@ test('fetchCsu: uloží souhrn s počty, latest a poznamená failures', async ()
   const onDisk = JSON.parse(fs.readFileSync(cachePath('csu_demografie.json'), 'utf8'));
   assert.ok(onDisk.generated_at);
   assert.ok(onDisk.datasets['good_ds']);
+});
+
+// ---------- DataStat sady (GET /api/dotaz/v1/data/sady/{kod}) ----------
+
+// Zmenšená sada ve tvaru, jaký vrací DataStat (JSON-stat 2.0, čas CasR).
+const SADA_ZDR = {
+  version: '2.0', class: 'dataset',
+  id: ['HF', 'Uz0', 'CasR'], size: [2, 1, 2],
+  role: { time: ['CasR'], geo: ['Uz0'] },
+  dimension: {
+    HF: { category: { index: { '0': 0, HF3: 1 } } },
+    Uz0: { category: { index: { CZ: 0 } } },
+    CasR: { category: { index: { '2023': 0, '2024': 1 } } },
+  },
+  value: [641996.1148, 696817.5476, 93711, 94503],
+};
+const SADA_HDP = {
+  version: '2.0', class: 'dataset',
+  id: ['IndicatorType', 'Uz0', 'CasR'], size: [1, 1, 2],
+  role: { time: ['CasR'] },
+  dimension: {
+    IndicatorType: { category: { index: { '9988R': 0 } } },
+    Uz0: { category: { index: { CZ: 0 } } },
+    CasR: { category: { index: { '2023': 0, '2024': 1 } } },
+  },
+  value: [7659655, 8069326],
+};
+
+test('selectSeries: vybere řadu podle select a časové dimenze CasR', () => {
+  assert.deepEqual(selectSeries(SADA_ZDR, { HF: 'HF3', Uz0: 'CZ' }), { 2023: 93711, 2024: 94503 });
+});
+
+test('selectSeries: nejednoznačný výběr (chybí vícepoložková dimenze) je chyba', () => {
+  assert.throws(() => selectSeries(SADA_ZDR, { Uz0: 'CZ' }), /HF/);
+});
+
+test('buildSadaObservations: podíl dvou řad × scale, zaokrouhlený', () => {
+  const ds = { id: 'x', select: { HF: 'HF3' }, denominator: { sada: 'ZDR01', select: { HF: '0' } }, scale: 100, decimals: 1 };
+  const obs = buildSadaObservations(ds, SADA_ZDR, SADA_ZDR);
+  assert.deepEqual(obs.map(o => [o.year, o.value, o.region]), [[2023, 14.6, 'CZ'], [2024, 13.6, 'CZ']]);
+});
+
+test('fetchDataset (sada): jmenovatel z jiné sady, cache nese zdroj a délku trendu', async () => {
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    return jsonResponse(url.endsWith('/WNUC03A') ? SADA_HDP : SADA_ZDR);
+  };
+  const ds = {
+    id: 'test_sada', sada: 'ZDR01', select: { HF: '0', Uz0: 'CZ' },
+    denominator: { sada: 'WNUC03A', select: { IndicatorType: '9988R', Uz0: 'CZ' } },
+    scale: 100, decimals: 1, trend_years: 6, source: { name: 'ČSÚ test', url: 'https://example.test' },
+  };
+  const result = await fetchDataset(ds, { fetchImpl, sleepImpl: async () => {} });
+  assert.equal(result.source, 'datastat');
+  assert.deepEqual(result.observations.map(o => o.value), [8.4, 8.6]);
+  assert.ok(calls[0].endsWith('/api/dotaz/v1/data/sady/ZDR01'));
+  const cached = JSON.parse(fs.readFileSync(cachePath('csu_test_sada.json'), 'utf8'));
+  assert.equal(cached.trend_years, 6);
+  assert.equal(cached.source_label.name, 'ČSÚ test');
+});
+
+test('registr CSU_DATASETS: každá položka má sadu a výběr, id jsou unikátní', () => {
+  const ids = new Set();
+  for (const ds of CSU_DATASETS) {
+    assert.ok(ds.sada && ds.select, ds.id);
+    assert.ok(!ids.has(ds.id), `duplicitní ${ds.id}`);
+    ids.add(ds.id);
+    assert.ok(fs.existsSync(new URL(`../indicators/${ds.id}.json`, import.meta.url)), `chybí karta ${ds.id}`);
+  }
 });
