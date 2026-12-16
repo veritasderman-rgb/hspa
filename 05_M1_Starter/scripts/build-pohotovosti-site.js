@@ -262,7 +262,7 @@ function vercelJson(cfg, redirects = []) {
         { key: 'Content-Security-Policy', value: csp },
       ] },
       { source: '/data/(.*).json', headers: [{ key: 'Cache-Control', value: 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' }] },
-      { source: '/src/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }] },
+      { source: '/src/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
       { source: '/sw-pohotovosti.js', headers: [{ key: 'Cache-Control', value: 'no-cache, max-age=0, must-revalidate' }] },
     ],
   };
