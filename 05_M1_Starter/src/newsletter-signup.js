@@ -14,6 +14,21 @@
 
 export const NEWSLETTER_ENDPOINT = '/api/subscribe';
 
+/**
+ * Past na roboty: skryté pole `web`, které člověk nevidí ani do něj netabuje.
+ * Vkládá se do všech přihlašovacích formulářů (patička, popup, newsletter.html);
+ * server s vyplněným polem vrátí úspěch, ale do Breva nic nepošle.
+ * Stejné jméno pole a stejný princip má odběr tagu v src/hlasy.js.
+ */
+export const HONEYPOT_NAME = 'web';
+export const HONEYPOT_HTML =
+  '<div class="sr-only" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" value=""></label></div>';
+
+/** Hodnota pasti z formuláře (prázdný řetězec, když pole chybí). */
+export function readHoneypot(form) {
+  try { return String(form?.querySelector?.(`[name="${HONEYPOT_NAME}"]`)?.value ?? ''); } catch { return ''; }
+}
+
 const UTM_STORAGE_KEY = 'hspa-nl-utm';
 const SOURCE_MAX = 32;
 
@@ -67,16 +82,20 @@ currentUtm();
  * Nikdy nevyhazuje — chybové stavy překládá na srozumitelnou českou hlášku,
  * aby ji formuláře mohly rovnou zobrazit ve status řádku.
  *
+ * Server souhlas kontroluje sám (bez `consent: true` vrátí 400), formulář
+ * proto posílá skutečný stav checkboxu, ne natvrdo true.
+ *
  * @param {string} email
  * @param {string} source - odkud přihlášení přišlo ('footer' | 'popup' | 'newsletter-page')
+ * @param {{consent?: boolean, web?: string}} [extra] - stav checkboxu souhlasu a hodnota pasti na roboty
  */
-export async function submitNewsletterSignup(email, source = 'web') {
+export async function submitNewsletterSignup(email, source = 'web', { consent = false, web = '' } = {}) {
   const fullSource = buildSource(source, currentUtm());
   try {
     const res = await fetch(NEWSLETTER_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, source: fullSource }),
+      body: JSON.stringify({ email, source: fullSource, consent: consent === true, web: String(web || '') }),
     });
     if (res.ok) {
       let detail = null;
@@ -99,6 +118,12 @@ export async function submitNewsletterSignup(email, source = 'web') {
       return {
         ok: false,
         message: detail?.message || 'E-mail se nepodařilo přihlásit — zkontrolujte prosím adresu.',
+      };
+    }
+    if (res.status === 429) {
+      return {
+        ok: false,
+        message: 'Příliš mnoho pokusů o přihlášení. Zkuste to prosím za pár minut.',
       };
     }
     return {

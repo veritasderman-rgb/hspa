@@ -106,6 +106,6 @@ test('newsletter.html: formulář má jiná ID než patička, jeden h1, modul na
 
 test('newsletter-page.js: source přihlášení je newsletter-page, popup je vypnutý', () => {
   const js = read('src/newsletter-page.js');
-  assert.match(js, /submitNewsletterSignup\(email, 'newsletter-page'\)/);
+  assert.match(js, /submitNewsletterSignup\(email, 'newsletter-page', \{ consent:/);
   assert.match(js, /popups: 'manual'/);
 });

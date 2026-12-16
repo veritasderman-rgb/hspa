@@ -1,8 +1,21 @@
 // Vercel serverless function — přihlášení k newsletteru přes Brevo.
 //
 // Proč existuje: web je statický a Brevo API klíč nesmí být v klientském
-// kódu. Formuláře (footer + popup, viz src/newsletter-signup.js) POSTují
-// { email, source } sem a tahle funkce kontakt založí/aktualizuje v Brevu.
+// kódu. Formuláře (patička, popup, newsletter.html; sdílená logika
+// src/newsletter-signup.js) POSTují { email, source, consent, web } sem
+// a tahle funkce kontakt založí/aktualizuje v Brevu.
+//
+// Ochrana před roboty a zneužitím (pořadí kontrol v handleru):
+//   1. rate limit: nejvýš RATE_MAX požadavků z jedné IP za RATE_WINDOW_MS.
+//      Stejný mechanismus jako api/dotaznik.js a api/hlasy-odber.js
+//      (api/_rate-limit.js): v paměti instance, jen solený otisk IP,
+//      DATABÁZI NEPOTŘEBUJE. Newsletter tak funguje i bez DATABASE_URL /
+//      Neonu, stejně jako dnes; žádná migrace ani nová env proměnná.
+//   2. past na roboty: skryté pole `web`, které člověk nevidí a nevyplní.
+//      Když přijde vyplněné, vrátíme stejnou odpověď jako při úspěchu,
+//      ale do Breva nic nejde (robot nepozná, že neprošel).
+//   3. souhlas: `consent: true` musí přijít i na server; checkbox v prohlížeči
+//      jde obejít přímým POSTem. Bez souhlasu 400 { error: 'chybi-souhlas' }.
 //
 // Konfigurace (Vercel → Settings → Environment Variables):
 //   BREVO_API_KEY          povinné — API klíč z Brevo (Settings → SMTP & API → API Keys)
@@ -15,7 +28,27 @@
 // Bez BREVO_API_KEY vrací 503, aby formulář ukázal srozumitelnou chybu
 // místo tichého zahození adresy.
 
+import { createRateLimiter } from './_rate-limit.js';
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export const RATE_MAX = 5;
+export const RATE_WINDOW_MS = 10 * 60 * 1000;
+const limiter = createRateLimiter({ max: RATE_MAX, windowMs: RATE_WINDOW_MS });
+
+export function __resetForTests() { limiter.reset(); }
+
+/** Souhlas z formuláře: checkbox posílá klient jako true (bereme i 'true'/'on'/'1'). */
+export function maSouhlas(v) {
+  return v === true || v === 1 || ['true', 'on', '1'].includes(String(v ?? '').trim().toLowerCase());
+}
+
+function parseBody(req) {
+  let b = req.body;
+  if (Buffer.isBuffer(b)) b = b.toString('utf8');
+  if (typeof b === 'string') { try { b = JSON.parse(b); } catch { return {}; } }
+  return b && typeof b === 'object' && !Array.isArray(b) ? b : {};
+}
 
 /**
  * Vytáhne surový Brevo klíč (xkeysib-…) z hodnoty env proměnné.
@@ -41,6 +74,7 @@ function normalizeApiKey(raw) {
 }
 
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, message: 'Method Not Allowed' });
@@ -54,17 +88,41 @@ export default async function handler(req, res) {
     });
   }
 
-  const email = String(req.body?.email ?? '').trim().toLowerCase();
+  const rate = limiter.check(req);
+  if (!rate.ok) {
+    res.setHeader('Retry-After', String(rate.retryAfterSec));
+    return res.status(429).json({
+      ok: false,
+      error: 'prilis-mnoho-pozadavku',
+      message: 'Příliš mnoho pokusů o přihlášení. Zkuste to prosím za pár minut.',
+    });
+  }
+
+  const body = parseBody(req);
+  const doiTemplateId = Number(process.env.BREVO_DOI_TEMPLATE_ID || 0);
+
+  // Past na roboty: odpověď je k nerozeznání od úspěchu, Brevo se nevolá.
+  if (String(body.web ?? '').trim()) {
+    return res.status(200).json({ ok: true, doi: doiTemplateId > 0 });
+  }
+
+  const email = String(body.email ?? '').trim().toLowerCase();
   // Zdroj = název formuláře, případně s utm_source kampaně ('footer:facebook').
   // Povolené jen krátké bezpečné znaky, ať do Brevo atributu nejde nic jiného.
-  const source = String(req.body?.source ?? 'web')
+  const source = String(body.source ?? 'web')
     .toLowerCase().replace(/[^a-z0-9:_-]+/g, '').slice(0, 32) || 'web';
   if (!EMAIL_RE.test(email) || email.length > 254) {
-    return res.status(400).json({ ok: false, message: 'Zadejte prosím platnou e-mailovou adresu.' });
+    return res.status(400).json({ ok: false, error: 'neplatny-email', message: 'Zadejte prosím platnou e-mailovou adresu.' });
+  }
+  if (!maSouhlas(body.consent)) {
+    return res.status(400).json({
+      ok: false,
+      error: 'chybi-souhlas',
+      message: 'Pro přihlášení potřebujeme váš souhlas se zasíláním novinek a se zpracováním e-mailu.',
+    });
   }
 
   const listId = Number(process.env.BREVO_LIST_ID || 2);
-  const doiTemplateId = Number(process.env.BREVO_DOI_TEMPLATE_ID || 0);
   const headers = {
     'accept': 'application/json',
     'content-type': 'application/json',

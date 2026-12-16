@@ -5,7 +5,7 @@ import { initSiteSearch } from './search.js';
 import { initNewsletterPopup } from './newsletter-popup.js';
 import { initAwarenessPopup } from './awareness-popup.js';
 import { initVedraPopup } from './vedra-popup.js';
-import { submitNewsletterSignup } from './newsletter-signup.js';
+import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newsletter-signup.js';
 
 /* ── Dark mode: brzká inicializace tématu ───────────────────────────────
    Nastaví data-theme z uložené volby co nejdřív (při načtení modulu), aby
@@ -374,6 +374,7 @@ export function renderFooter(el = document.getElementById('siteFooter')) {
               autocomplete="email"
               required>
             <button type="submit" class="newsletter-submit">Přihlásit se</button>
+            ${HONEYPOT_HTML}
           </form>
           <label class="newsletter-consent">
             <input type="checkbox" id="nlConsent" required>
@@ -457,7 +458,7 @@ function wireNewsletterForm() {
       status.dataset.tone = 'info';
     }
     if (submitBtn) submitBtn.disabled = true;
-    const result = await submitNewsletterSignup(email, 'footer');
+    const result = await submitNewsletterSignup(email, 'footer', { consent: consent ? consent.checked : false, web: readHoneypot(form) });
     if (status) {
       status.textContent = result.message;
       status.dataset.tone = result.ok ? 'info' : 'error';
