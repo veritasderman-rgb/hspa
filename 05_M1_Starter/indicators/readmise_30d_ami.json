@@ -9,14 +9,9 @@
   "direction": "lower_is_better",
   "data_source": {
     "primary": {
-      "type": "oecd",
-      "endpoint": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HCQO@DF_IC,/all?startPeriod=2015&format=csvfilewithlabels",
-      "dataset": "OECD Health Care Quality and Outcomes (HCQO), dataflow DSD_HCQO@DF_IC „Integrated care“, měřítko ICCHFMACR „Congestive heart failure - All-cause mortality or all-cause readmission within 365 days after discharge“, ČR, věk 45+, obě pohlaví, věkově a pohlavně standardizováno, jednotka na 100 pacientů. Řada 2015–2022.",
-      "dimensions": [
-        "year",
-        "sex"
-      ],
-      "note": "Údaje za ČR dodává do OECD ÚZIS z Národního registru hrazených zdravotních služeb; karta je přebírá z publikace OECD, přímý výpočet z registru ověřen není. Poslední zveřejněný rok za ČR je 2022. OECD vede i užší variantu ICCHFMDSR (úmrtí nebo rehospitalizace pro totéž onemocnění), která do indikátoru nevstupuje."
+      "type": "oecd_sdmx2",
+      "dataflow": "OECD.ELS.HD,DSD_HCQO@DF_IC",
+      "note": "OECD HCQO DF_IC, ICCHFMACR (městnavé srdeční selhání: úmrtí nebo rehospitalizace do 365 dnů), věk 45+, obě pohlaví, na 100 pacientů, OBS. Čte se živě ze SDMX. Pozn.: id ukazatele zůstává historické („ami“), měří se srdeční selhání."
     },
     "verification": {
       "date": "2026-11-12",
@@ -54,5 +49,5 @@
   "framework": "hspa",
   "dimension": "kvalita",
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }

@@ -14,6 +14,7 @@ import { fetchUzisNzis } from './fetchers/uzis_nzis.js';
 import { fetchCsu } from './fetchers/csu.js';
 import { fetchOecdSdmx2 } from './fetchers/oecd_sdmx2.js';
 import { fetchEurostat } from './fetchers/eurostat.js';
+import { fetchNzipOpendata } from './fetchers/nzip_opendata.js';
 import { fetchSukl } from './fetchers/sukl.js';
 import { fetchSuklMr } from './fetchers/sukl_mr.js';
 import { fetchPuk } from './fetchers/puk.js';
@@ -72,6 +73,8 @@ async function run() {
     { name: 'ČSÚ DataStat', fn: fetchCsu },
     { name: 'OECD Health (SDMX 2.0 Data Explorer)', fn: fetchOecdSdmx2 },
     { name: 'Eurostat', fn: fetchEurostat },
+    // NZIP / data.mzcr.cz: jen agregované CSV; mikrodatová sada 1781 (185 MB) se v kvartálním běhu přeskakuje.
+    { name: 'NZIP otevřená data (data.mzcr.cz)', fn: (o) => fetchNzipOpendata({ ...o, skipMicrodata: true }) },
     { name: 'SÚKL OpenData', fn: fetchSukl },
     { name: 'SÚKL OpenData (MR výpadky léčiv)', fn: fetchSuklMr },
     { name: 'PUK (klinická kvalita)', fn: fetchPuk },

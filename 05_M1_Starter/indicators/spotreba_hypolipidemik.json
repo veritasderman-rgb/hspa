@@ -9,6 +9,11 @@
   "direction": "context_dependent",
   "data_source": {
     "primary": {
+      "type": "oecd_sdmx2",
+      "dataflow": "OECD.ELS.HD,HEALTH_PHMC@DF_PHMC_CONSUM",
+      "note": "OECD HEALTH_PHMC DF_PHMC_CONSUM, ATC C10, DDD na 1 000 obyvatel a den. Čte se živě ze SDMX; shoduje se s přepočtem z SÚKL DIS-13 (fallback)."
+    },
+    "fallback": {
       "type": "sukl_distribuce",
       "url": "https://opendata.sukl.cz/?q=katalog/dis-13",
       "dataset": "SÚKL — DIS-13, hlášení distributorů o dodávkách léčivých přípravků (§ 77 odst. 1 písm. f) zákona č. 378/2007 Sb.). Měsíční otevřená data ve formátu CSV (kódování win-1250), řada od května 2020, aktualizace měsíčně.",
@@ -19,12 +24,6 @@
         "metrika": "Počet balení/M × Počet definovaných denních dávek/balení → DDD; přepočet na 1 000 obyvatel a den přes střední stav populace ČSÚ a počet dní roku"
       },
       "note": "DIS-13 je český primární zdroj podkladových dat, ale pokrývá až od května 2020 a neobsahuje mezinárodní srovnání. Zobrazovaná hodnota, celá řada 2013–2024 i benchmarky proto pocházejí z kanonické databáze OECD (viz fallback), do níž český údaj hlásí SÚKL; DIS-13 slouží ke křížovému ověření roku 2024 a k rozkladu skupiny na účinné látky."
-    },
-    "fallback": {
-      "type": "oecd_sdmx2",
-      "dataflow": "OECD.ELS.HD,HEALTH_PHMC@DF_PHMC_CONSUM,1.1",
-      "code": "PH_CON",
-      "note": "OECD Health Statistics — Pharmaceutical consumption, MEASURE=PH_CON, PHARMACEUTICAL=C10 (Lipid modifying agents), UNIT_MEASURE=DDD_10P3HB. Český údaj do OECD hlásí SÚKL. Zdroj kanonické časové řady 2013–2024 a všech mezinárodních srovnání."
     },
     "verification": {
       "date": "2026-11-12",
@@ -60,5 +59,5 @@
   "framework": "hspa",
   "dimension": "kvalita",
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }

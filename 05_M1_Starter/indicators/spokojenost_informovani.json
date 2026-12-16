@@ -9,20 +9,9 @@
   "direction": "higher_is_better",
   "data_source": {
     "primary": {
-      "type": "oecd",
-      "endpoint": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_PARIS@DF_PARIS,1.0/CZE+OECD+EU..........?format=csvfilewithlabels",
-      "dataset": "OECD.ELS.HD:DSD_PARIS@DF_PARIS(1.0) — Patient-Reported Indicator Surveys (PaRIS)",
-      "dimensions": {
-        "REF_AREA": "CZE",
-        "MEASURE": "PCCPOSOUT",
-        "PATIENT_STATUS": "CHRONIC",
-        "SEX": "_T",
-        "AGE": "_T",
-        "ATTAINMENT_LEV": "_T",
-        "UNIT_MEASURE": "PT_PAT",
-        "TIME_PERIOD": "2023-01-01/P2Y"
-      },
-      "note": "Řada „Person centred care - patients reporting positive experiences“, pacienti s chronickým onemocněním, celkem. Období sběru 2023–24, v kontraktu vedeno jako rok 2024. Stejnou hodnotu uvádí Národní zpráva o projektu PaRIS (MZ ČR, 2025), tabulka klíčových ukazatelů: Czechia 17,1 bodu (90 %)."
+      "type": "oecd_sdmx2",
+      "dataflow": "OECD.ELS.HD,DSD_PARIS@DF_PARIS",
+      "note": "OECD PaRIS, DF_PARIS, MEASURE=PCCPOSOUT (péče zaměřená na člověka, pozitivní zkušenost), pacienti s chronickým onemocněním, celkem, % pacientů. Období sběru 2023–24 (TIME_PERIOD 2023-01-01/P2Y), v řadě vedeno rokem konce intervalu 2024 (mapping.year_from=interval_end)."
     },
     "verification": {
       "date": "2026-11-12",
@@ -89,5 +78,5 @@
     "Srozumitelné informace a podpora pro zvládání vlastní nemoci",
     "Zdravotní gramotnost pacientů"
   ],
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }

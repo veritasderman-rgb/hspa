@@ -32,7 +32,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
-import { Readable } from 'node:stream';
+import { Readable, pipeline } from 'node:stream';
+import { createGunzip } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { fetchWithRetry } from '../lib/http.js';
 import { writeCache } from '../lib/cache.js';
@@ -94,7 +95,13 @@ export async function aggregateCsvStream(csvUrl, mapping, opts = {}) {
 
   // res.body je WHATWG ReadableStream (undici fetch) → převedeme na Node Readable.
   // V testech přichází rovnou Node Readable (má .on) → použijeme přímo.
-  const nodeStream = typeof res.body?.on === 'function' ? res.body : Readable.fromWeb(res.body);
+  const rawStream = typeof res.body?.on === 'function' ? res.body : Readable.fromWeb(res.body);
+  // Distribuce .csv.gz (např. NR-04-22, NR-10-13) se rozbalují za běhu;
+  // `gzip: true|false` v mappingu přebije odhad podle přípony.
+  const gz = mapping.gzip ?? /\.gz($|\?)/i.test(csvUrl);
+  // pipeline() (ne .pipe()): výpadek stahování uprostřed souboru se propíše do
+  // rozbalovaného proudu a skončí v catch volajícího místo neodchycené chyby.
+  const nodeStream = gz ? pipeline(rawStream, createGunzip(), () => {}) : rawStream;
   const rl = readline.createInterface({ input: nodeStream, crlfDelay: Infinity });
   const delim = mapping.delimiter ?? ',';
   let header = null;
@@ -181,7 +188,8 @@ export async function aggregateCsvStream(csvUrl, mapping, opts = {}) {
   if (!years.length) throw new Error('NZIP agregace: žádná data');
   const scale = mapping.scale ?? (mode === 'aggregate_sum' ? 1 : 100);
   const compute = (b) => {
-    if (mode === 'aggregate_sum') return round(b.num, mapping.decimals ?? 0);
+    // scale u aggregate_sum = násobek součtu (např. 0.001 → tisíce); default 1.
+    if (mode === 'aggregate_sum') return round(b.num * scale, mapping.decimals ?? 0);
     return b.denom > 0 ? round((b.num / b.denom) * scale, mapping.decimals ?? 1) : null;
   };
   const trendYears = mapping.trend_years ?? 6;

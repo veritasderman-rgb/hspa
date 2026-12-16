@@ -9,19 +9,9 @@
   "direction": "lower_is_better",
   "data_source": {
     "primary": {
-      "type": "oecd_sdmx",
-      "endpoint": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HCQO@DF_PIPC,/CZE.A.PRBZOZDD.......?startPeriod=2015",
-      "dataset": "OECD Data Explorer – Healthcare Quality and Outcomes, Prescribing in primary care (dataflow OECD.ELS.HD:DSD_HCQO@DF_PIPC), ukazatel PRBZOZDD",
-      "dimensions": {
-        "REF_AREA": "CZE",
-        "FREQ": "A",
-        "MEASURE": "PRBZOZDD",
-        "UNIT_MEASURE": "10P3PAT_Y_GE65 (na 1 000 pacientů ve věku 65+)",
-        "AGE": "Y_GE65",
-        "SEX": "_T (celkem); F, M pro členění podle pohlaví",
-        "METHODOLOGY": "CRUDE (hrubá míra)"
-      },
-      "note": "Otevřené rozhraní OECD (SDMX REST, bez klíče). Za Českou republiku je v datech jediný rok, 2023: 2,3 na 1 000 osob 65+ (ženy 2,9, muži 1,4). Údaje za ČR dodává OECD ÚZIS. Doplňkový ukazatel v témže datasetu je PRBZLAOP (senioři s předpisem dlouhodobě působících benzodiazepinů nebo příbuzných léků): ČR 2023 = 11,5 na 1 000 (ženy 13,7, muži 8,2). Ověřeno stažením celého datasetu 13. 11. 2026."
+      "type": "oecd_sdmx2",
+      "dataflow": "OECD.ELS.HD,DSD_HCQO@DF_PIPC",
+      "note": "OECD HCQO DF_PIPC, PRBZOZDD, na 1 000 pacientů 65+, obě pohlaví, OBS. Řada se čte živě ze SDMX (sdmx.oecd.org); data za ČR dodává ÚZIS."
     },
     "fallback": {
       "type": "national_survey_context",
@@ -66,5 +56,5 @@
   "framework": "monitoring",
   "dimension": "bezpecnost",
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }

@@ -136,3 +136,41 @@ test('applyPopulationDenominator: přepočet na 1000 obyvatel s year_offset', as
   assert.deepEqual(r.trend, [{ year: 2023, value: 50 }, { year: 2024, value: 60 }]);
   assert.deepEqual(r.cz, { value: 60, year: 2024 });
 });
+
+test('aggregateCsvStream: .csv.gz se rozbalí a aggregate_sum škáluje (scale 0.001 → tisíce)', async () => {
+  const { gzipSync } = await import('node:zlib');
+  const csv = ['"rok","mesic","pocet_pacientodnu"', '2024,1,600000', '2024,2,450015', '2023,1,1007775'].join('\n');
+  const fetchImpl = async () => ({ ok: true, status: 200, body: Readable.from([gzipSync(csv)]) });
+  const r = await aggregateCsvStream('https://data.mzcr.cz/data/distribuce/435/x.csv.gz', {
+    mode: 'aggregate_sum', year_col: 'rok', value_col: 'pocet_pacientodnu', scale: 0.001, decimals: 1,
+  }, { fetchImpl });
+  assert.deepEqual(r.trend, [{ year: 2023, value: 1007.8 }, { year: 2024, value: 1050 }]);
+  assert.deepEqual(r.cz, { value: 1050, year: 2024 });
+});
+
+test('mapping: pacienti_osetreni_zzs a kojeni_pri_propusteni míří na distribuce data.mzcr.cz', async () => {
+  const { loadNzipMapping, resolveCsvUrl } = await import('../ingest/fetchers/nzip_opendata.js');
+  const m = loadNzipMapping();
+  assert.equal(await resolveCsvUrl(m.pacienti_osetreni_zzs),
+    'https://data.mzcr.cz/data/distribuce/435/Otevrena-data-NR-04-22-pacienti-zdravotnicka-zachranna-sluzba.csv.gz');
+  assert.equal(m.pacienti_osetreni_zzs.scale, 0.001);
+  assert.equal(await resolveCsvUrl(m.kojeni_pri_propusteni),
+    'https://data.mzcr.cz/data/distribuce/466/Otevrena-data-NR-10-13-novorozenci-cesko.csv.gz');
+  assert.equal(m.kojeni_pri_propusteni.mode, 'microdata_ratio');
+  assert.equal(m.kojeni_pri_propusteni.flag_col, 'propusteni_vyziva');
+});
+
+test('aggregateCsvStream: výpadek stahování .csv.gz uprostřed souboru skončí odchytitelnou chybou', async () => {
+  const { gzipSync } = await import('node:zlib');
+  const { Readable: R } = await import('node:stream');
+  const buf = gzipSync('rok,pocet\n2020,1\n2021,2\n'.repeat(2000));
+  const body = new R({ read() {} });
+  body.push(buf.subarray(0, 50));
+  setTimeout(() => body.destroy(new Error('ECONNRESET')), 10);
+  await assert.rejects(
+    aggregateCsvStream('https://example.test/x.csv.gz',
+      { mode: 'aggregate_sum', year_col: 'rok', value_col: 'pocet' },
+      { fetchImpl: async () => ({ ok: true, body }) }),
+    /ECONNRESET/,
+  );
+});

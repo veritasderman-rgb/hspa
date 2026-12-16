@@ -9,14 +9,9 @@
   "direction": "context_dependent",
   "data_source": {
     "primary": {
-      "type": "national_health_accounts",
-      "endpoint": "https://csu.gov.cz/produkty/vysledky-zdravotnickych-uctu-cr-7luhzp32ax",
-      "dataset": "ČSÚ — Výsledky zdravotnických účtů ČR (System of Health Accounts), kapitola 3.2 „Výdaje na dlouhodobou péči“",
-      "dimensions": {
-        "country": "CZ",
-        "function": "HC.3 (dlouhodobá zdravotní péče) + dlouhodobá sociální péče",
-        "period": "roční"
-      }
+      "type": "oecd_sdmx2",
+      "dataflow": "OECD.ELS.HD,DSD_SHA@DF_SHA",
+      "note": "OECD SHA DF_SHA 1.1, FUNCTION=LTC_TOT (celkové výdaje na dlouhodobou péči = HC.3 zdravotní + HC.R.1 sociální), % HDP, všechna schémata financování. Čte se živě ze SDMX."
     },
     "fallback": {
       "type": "oecd_publication",
@@ -52,5 +47,7 @@
   "importance": "Dlouhodobá péče je nejrychleji rostoucí výdajová položka stárnoucích systémů. ČR vydává na LTC zhruba průměrný podíl HDP, ale prostředky tečou dominantně do lůžkových institucí a systém je personálně poddimenzovaný — formální mezeru zaplňuje neformální rodinná péče. Bez reformy (zákon o dlouhodobé péči, posílení domácí a komunitní péče, koordinace zdravotně-sociálního pomezí) poroste tlak na rozpočty i rodiny rychleji, než stát stíhá reagovat.",
   "patient_story": "Paní Věra (54) z Havlíčkova Brodu chodí každý druhý den po práci k matce — devětaosmdesátileté, po dvou pádech, s počínající demencí. Pere, vaří, podává léky, hlídá, aby maminka nezapomněla na sporáku hrnec. Místo v pobytovém zařízení s ošetřovatelskou péčí jí v kraji nabídli s čekací dobou přes rok; domácí ošetřovatelská služba přijíždí dvakrát týdně na čtyřicet minut. Zbytek dělá Věra — zadarmo, po nocích, na úkor vlastního zdraví. V žádné statistice její práce není.\n\nČesko vydává na dlouhodobou péči zhruba 1,9 % HDP — těsně nad průměrem OECD (1,8 %). Na první pohled tedy nejde o podfinancovaný segment: v absolutních číslech to byly v roce 2023 podle zdravotnických účtů ČSÚ bezmála 144 miliardy korun a výdaje za poslední dekádu zhruba zdvojnásobily. Signál je proto neutrální — peníze v systému zhruba jsou. Problém je v tom, kam tečou a kdo péči odvádí.\n\nVíce než čtyři pětiny výdajů na dlouhodobou zdravotní péči spolykají lůžková zařízení — léčebny dlouhodobě nemocných, domovy se zvláštním režimem, ošetřovatelská lůžka. Domácí a komunitní péče, kterou senioři chtějí a která bývá levnější, dostává jen zlomek. A hlavně: zatímco výdaj na úrovni HDP je průměrný, počet profesionálních pracovníků dlouhodobé péče je hluboko podprůměrný — 2,1 na 100 seniorů proti 5,7 v průměru OECD. Tu mezeru drží statisíce neviditelných pečujících jako Věra. Gesce je navíc rozdělená mezi ministerstvo zdravotnictví a ministerstvo práce, takže zdravotní a sociální stránka téže péče spadá pod dva různé rozpočty i dvoje pravidla.\n\nPolitická páka je jasně pojmenovaná a leží převážně na straně státu. Léta diskutovaný zákon o dlouhodobé péči by sjednotil zdravotně-sociální pomezí; valorizace a lepší cílení příspěvku na péči by uvolnily ruce rodinám; přesun těžiště od institucí k domácí a komunitní péči (po vzoru Nizozemska, které vydává 4,4 % HDP, ale s úplně jinou strukturou) by zvýšil hodnotu za peníze. Pro Věru a její matku by to znamenalo dostupné místo, předvídatelnou domácí službu a uznání, že péče o blízkého není soukromá záležitost jedné dcery, ale věc, na kterou má systém být připravený — protože seniorů 80+ bude každý rok přibývat.",
   "framework": "hspa",
-  "dimension": "efektivita"
+  "dimension": "efektivita",
+  "verification_status": "verified",
+  "verified_at": "2026-12-16"
 }

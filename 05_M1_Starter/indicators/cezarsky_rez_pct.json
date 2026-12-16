@@ -10,14 +10,8 @@
   "data_source": {
     "primary": {
       "type": "oecd_sdmx2",
-      "agency": "OECD.ELS.HD",
-      "dataflow": "DSD_HEALTH_PROC@DF_SURG_PROC",
-      "dims": {
-        "MEDICAL_PROCEDURE": "CM74_CAE",
-        "UNIT_MEASURE": "PRC_10P3BR_L",
-        "MODE_PROVISION": "_T"
-      },
-      "note": "Ověřeno 2. 11. 2026 (seed-audit, dávka 2, docs/seed-audit.md). OECD Health Statistics: ČR 262,5 císařského řezu na 1 000 živě narozených (2024) = 26,3 na 100. Hodnota je zatím zapsána ručně (fetcher OECD neumí přepočet měřítka); OECD přebírá české údaje z NZIS."
+      "dataflow": "OECD.ELS.HD,DSD_HEALTH_PROC@DF_SURG_PROC",
+      "note": "OECD DF_SURG_PROC, císařský řez (CM74_CAE), celkem, na 1 000 živě narozených × 0,1 = % (fetcher: mapping.scale 0,1)."
     },
     "fallback": {
       "type": "uzis_nzis",
@@ -84,5 +78,7 @@
       "note": "Doklad k patient_story (peri- a postoperační rizika). Průzkum WHO v 373 zařízeních ve 24 zemích Afriky, Asie a Latinské Ameriky (286 565 porodů): ve srovnání se spontánním vaginálním porodem je SC bez lékařské indikace spojen s vyšším rizikem úmrtí, přijetí na JIP, transfuze a hysterektomie (antepartální adj. OR 5,93; intrapartální adj. OR 14,29). Na evropské porodnictví se dá přenést jen omezeně.",
       "verified_at": "2026-10-04"
     }
-  ]
+  ],
+  "verification_status": "verified",
+  "verified_at": "2026-12-16"
 }

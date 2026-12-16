@@ -86,7 +86,7 @@ export function parsePeriodYear(t, yearFrom) {
   return Number(t);
 }
 
-export function parseOecdSdmx2(json, { dims = {}, refArea = 'CZE', trendYears = 6, scale = 1, requireAll = false, yearFrom } = {}) {
+export function parseOecdSdmx2(json, { dims = {}, refArea = 'CZE', trendYears = 6, scale = 1, requireAll = false, yearFrom, round } = {}) {
   const data = json?.data;
   const struct = data?.structures?.[0] ?? data?.structure;
   const obsDims = struct?.dimensions?.observation;
@@ -171,6 +171,13 @@ export function parseOecdSdmx2(json, { dims = {}, refArea = 'CZE', trendYears = 
     }
   }
 
+  if (Number.isInteger(round)) {
+    // Volitelné zaokrouhlení české řady na `round` desetinných míst — drží přesnost,
+    // ve které ukazatel publikujeme (např. 26,3 %, ne 26,25 %).
+    const f = 10 ** round;
+    for (const y of Object.keys(czSeries)) czSeries[y] = Math.round(czSeries[y] * f) / f;
+  }
+
   const czYears = Object.keys(czSeries).map(Number).sort((a, b) => a - b);
   if (!czYears.length) return null;
   const latestYear = czYears[czYears.length - 1];
@@ -221,6 +228,7 @@ export async function fetchOecdSdmx2Indicator(indicatorId, mapping, opts = {}) {
     refArea: mapping.ref_area ?? 'CZE',
     trendYears: mapping.trend_years ?? 6,
     scale: mapping.scale ?? 1,
+    round: mapping.round,
     requireAll: mapping.require_all === true,
     yearFrom: mapping.year_from,
   });
@@ -229,7 +237,8 @@ export async function fetchOecdSdmx2Indicator(indicatorId, mapping, opts = {}) {
   const out = {
     cz: parsed.cz,
     trend: parsed.trend,
-    benchmark: parsed.benchmark,
+    // mapping.benchmark === false: benchmark se z OECD nepřebírá (ručně doložený průměr v seedu zůstane).
+    benchmark: mapping.benchmark === false ? {} : parsed.benchmark,
     source: {
       name: mapping.source_name ?? 'OECD Health Statistics',
       url: mapping.source_url ?? 'https://data-explorer.oecd.org/',
