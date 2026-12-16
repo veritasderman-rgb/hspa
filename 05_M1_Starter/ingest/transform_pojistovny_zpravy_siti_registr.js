@@ -19,7 +19,7 @@
 //    (ingest/mapping/pojistovny_zpravy_siti_registr.json). Obor bez protějšku zůstane prázdný.
 //
 // Vstupy se stahují do ingest/cache/ (gitignored): NRPZS 28 MB, číselník IČZ 68 MB, vazba ČSÚ 0,5 MB.
-// Výstupy: data/pojistovny-zpravy-siti-registr.json, data/pojistovny-zpravy-siti-mista/<okres>.json,
+// Výstupy: data/pojistovny-zpravy-siti-registr.json, data/pojistovny-zpravy-siti-mista-<okres>.json,
 //          data/obce-uzemi.json
 //
 // Spuštění: node ingest/transform_pojistovny_zpravy_siti_registr.js [--force]
@@ -37,7 +37,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CACHE = path.join(__dirname, 'cache');
 const OUT = path.join(ROOT, 'data', 'pojistovny-zpravy-siti-registr.json');
-const OUT_MISTA = path.join(ROOT, 'data', 'pojistovny-zpravy-siti-mista');
+const OUT_DATA = path.join(ROOT, 'data');
+const MISTA_PREFIX = 'pojistovny-zpravy-siti-mista-'; // plochý název: matcher middleware.js '/data/pojistovny-:path*' nepokryje podsložky
 const OUT_OBCE = path.join(ROOT, 'data', 'obce-uzemi.json');
 
 export const ICZ_CSV_URL = 'https://data.mzcr.cz/data/distribuce/456/Otevrena-data-NR-04-64-ciselnik-icz-pojistovny-historicke.csv';
@@ -240,10 +241,9 @@ export async function main(argv = process.argv.slice(2)) {
     okresy: Object.fromEntries([...reg.mista].sort((a, b) => a[0].localeCompare(b[0], 'cs')).map(([o, p]) => [o, { soubor: `${slugOkresu(o)}.json`, mist: p.length }])),
   };
   fs.writeFileSync(OUT, `${JSON.stringify(doc)}\n`);
-  fs.rmSync(OUT_MISTA, { recursive: true, force: true });
-  fs.mkdirSync(OUT_MISTA, { recursive: true });
+  for (const f of fs.readdirSync(OUT_DATA)) if (f.startsWith(MISTA_PREFIX) && f.endsWith('.json')) fs.rmSync(path.join(OUT_DATA, f));
   for (const [okres, pole] of reg.mista) {
-    fs.writeFileSync(path.join(OUT_MISTA, `${slugOkresu(okres)}.json`), `${JSON.stringify({ okres, stav_k: stavK, pole: ['nazev', 'obec', 'adresa', 'orp', 'obory', 'smlouva_zp_2024'], mista: pole })}\n`);
+    fs.writeFileSync(path.join(OUT_DATA, `${MISTA_PREFIX}${slugOkresu(okres)}.json`), `${JSON.stringify({ okres, stav_k: stavK, pole: ['nazev', 'obec', 'adresa', 'orp', 'obory', 'smlouva_zp_2024'], mista: pole })}\n`);
   }
   fs.writeFileSync(OUT_OBCE, `${JSON.stringify({ version: '1.0', zdroj: 'ČSÚ (vazba ORP–obec, stav k 1. 1. 2026) a data/obce-gps.json', pole: ['nazev', 'okres (index)', 'orp (index)'], orp: obce.orp, okres: obce.okres, obce: obce.obce })}\n`);
   console.log(`pojistovny-zpravy-siti-registr.json: ${doc.mist_celkem} míst, ${Object.keys(doc.obory).length} oborů, bez protějšku ${bezProtejsku.join(', ') || '—'}, bez území ${reg.bezUzemi}`);

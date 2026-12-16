@@ -69,7 +69,7 @@ test('dataset registru: sedí na obory a území zpráv', () => {
   assert.equal(Object.keys(registr.okresy).length, 77);
   let mist = 0;
   for (const [okres, x] of Object.entries(registr.okresy)) {
-    const f = cti(`data/pojistovny-zpravy-siti-mista/${x.soubor}`);
+    const f = cti(`data/pojistovny-zpravy-siti-mista-${x.soubor}`);
     assert.equal(f.okres, okres);
     assert.equal(f.mista.length, x.mist);
     mist += f.mista.length;
@@ -140,7 +140,7 @@ test('Moje území: seznam míst u ORP přes hranici okresů sedí na počet v r
     const uz = { orp, okres: okresy[0], kraj: null };
     const nacist = okresyProMista(d, registr, 'orp', uz);
     assert.deepEqual([...nacist].sort(), [...okresy].sort(), orp);
-    const mista = nacist.flatMap((ok) => cti(`data/pojistovny-zpravy-siti-mista/${registr.okresy[ok].soubor}`).mista);
+    const mista = nacist.flatMap((ok) => cti(`data/pojistovny-zpravy-siti-mista-${registr.okresy[ok].soubor}`).mista);
     for (const id of ['001', '014']) assert.equal(mista.filter((m) => m[4].includes(id) && m[3] === orp).length, registr.obory[id].uzemi[orp] || 0, `${orp} ${id}`);
   }
   assert.ok(registr.orp_okresy.Turnov.length >= 2);

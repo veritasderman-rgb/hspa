@@ -182,4 +182,4 @@ npm run data:pojistovny-zpravy-siti-registr    # registr ÚZIS, číselník IČZ
 ```
 
 Registr se stahuje do `ingest/cache/` a do repa jdou jen výstupy:
-`data/pojistovny-zpravy-siti-registr.json`, `data/pojistovny-zpravy-siti-mista/*.json`, `data/obce-uzemi.json`.
+`data/pojistovny-zpravy-siti-registr.json`, `data/pojistovny-zpravy-siti-mista-*.json`, `data/obce-uzemi.json`.

@@ -560,7 +560,7 @@ test('validate-pojistovny: otázky — oba tvary sad, duplicitní id, neznámý 
 
 test('data/pojistovny*.json: poznámky bez jmen osob (jen funkce); jména z revize UI jsou pryč', () => {
   const jmena = /Kabátek|Kabátk|Duškov|Matta|Mattu|Šmehlík|Vojtěch|Diessl|Kostka|Kostk|Felix|Klimša|Janalík|Zdeněk Kab|Ivan Duš/;
-  for (const f of fs.readdirSync(path.join(ROOT, 'data')).filter((x) => /^pojistovny.*\.json$/.test(x))) {
+  for (const f of fs.readdirSync(path.join(ROOT, 'data')).filter((x) => /^pojistovny.*\.json$/.test(x) && !x.startsWith('pojistovny-zpravy-siti-mista-'))) { // seznamy míst = názvy zařízení z registru ÚZIS, ne poznámky
     const txt = fs.readFileSync(path.join(ROOT, 'data', f), 'utf8');
     assert.doesNotMatch(txt, jmena, f);
   }

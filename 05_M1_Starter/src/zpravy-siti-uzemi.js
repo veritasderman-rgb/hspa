@@ -3,7 +3,7 @@
 // Čtenář zadá obec. Stránka najde její ORP, okres a kraj a pro každý ze 48 oborů ukáže území,
 // na kterém se obor podle nařízení vlády sleduje: kolik pojišťoven tam hlásí zájem o novou smlouvu,
 // jakou síť vykazují a kolik míst poskytování v oboru vede registr ÚZIS (NRPZS). Na vyžádání
-// dotáhne seznam těch míst z data/pojistovny-zpravy-siti-mista/<okres>.json.
+// dotáhne seznam těch míst z data/pojistovny-zpravy-siti-mista-<okres>.json (plochý název, viz tests/data-flat-pojistovny.test.js).
 //
 // Čisté funkce (testované): hledejObce, uzemiObce, radkyUzemi, mojeUzemiHtml, anatomieHtml, mistaHtml.
 // Stránka je jen složí; bez registru (soubor chybí) se část o registru vynechá.
@@ -13,7 +13,7 @@ import { ZP, ZP_BY_KOD } from './zp-palette.js';
 
 export const REGISTR_URL = 'data/pojistovny-zpravy-siti-registr.json';
 export const OBCE_URL = 'data/obce-uzemi.json';
-export const MISTA_DIR = 'data/pojistovny-zpravy-siti-mista/';
+export const MISTA_PREFIX = 'data/pojistovny-zpravy-siti-mista-';
 
 const esc = escapeHtml;
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -258,7 +258,7 @@ export function bootMojeUzemi(doc, d, nacti) {
     Promise.all(okresy.map((ok) => {
       const soubor = registr.okresy?.[ok]?.soubor;
       if (!soubor) return Promise.resolve([]);
-      if (!cacheMist.has(soubor)) cacheMist.set(soubor, nacti(MISTA_DIR + soubor).then((x) => x?.mista || []));
+      if (!cacheMist.has(soubor)) cacheMist.set(soubor, nacti(MISTA_PREFIX + soubor).then((x) => x?.mista || []));
       return cacheMist.get(soubor);
     })).then((casti) => { radek.firstElementChild.innerHTML = mistaHtml(casti.flat(), obor.id, obor.uroven, uz[obor.uroven]); });
   });
