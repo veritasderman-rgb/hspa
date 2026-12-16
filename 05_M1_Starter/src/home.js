@@ -195,6 +195,11 @@ async function init() {
     json('data/articles.json'), json('data/hlasy-debaty.json'), json('data/hlasy.json'),
     json('data/indicators.json'), json('data/okruhy.json'),
   ]);
+  if (!art && !debaty && !ind) {
+    // Nic se nenačetlo: stránka zůstává se statickým obsahem, řekneme to čtenáři.
+    const host = document.querySelector('main') ?? document.body;
+    host.insertAdjacentHTML('afterbegin', '<p class="home-stale-note" role="status" style="margin:.5rem auto;max-width:60rem;padding:.4rem .8rem;font-size:.85rem;opacity:.75">Aktuální data se nepodařilo načíst, obsah níže nemusí být nejnovější.</p>');
+  }
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
