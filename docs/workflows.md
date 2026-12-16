@@ -75,6 +75,7 @@ Vytvoř `05_M1_Starter/clanek-{slug}.html` podle vzoru existujícího článku (
 - HTML komentář `<!-- audit: ... -->` v headu pro audit metadata (NE viditelné v textu!)
 - Žádné `<aside class="article-review-banner">` v publikovaných článcích (validátor zablokuje)
 - Article body uvnitř `<article class="article-page">`
+- Skip-link jako první potomek `<body>`: `<a class="skip-link" href="#content">Přeskočit na hlavní obsah</a>`; cíl = id elementu `<main>` (u článků `<main id="content">`). Test `tests/skip-link.test.js` hlídá, že každá stránka s `<main>` má skip-link a její cíl existuje
 
 Standardní layout sekcí:
 1. `<header class="article-header">` — tagy, title, deck, meta
