@@ -32,7 +32,7 @@ Tento plán doplňuje [`AUDIT_FUNKCNI_2026-05.md`](./AUDIT_FUNKCNI_2026-05.md), 
 ### 1.1 Nový skript `ingest/verify-freshness.js`
 
 Spustí se v `refresh.yml` jako poslední krok před commitem. Vrátí non-zero, pokud:
-- `live_ratio < MIN_LIVE_RATIO` (default 0.3, tj. méně než 30 % indikátorů je `origin: live`)
+- `live_ratio < MIN_LIVE_RATIO` (hodnota v `refresh.yml` je 0.4, tj. méně než 40 % indikátorů je `origin: live`)
 - nebo se za 7 dní nepodařilo nikdy získat `live` pro konkrétní indikátor (warning, ne fatal)
 
 **Výstup:** `data/freshness.json` — append-only log historie + summary aktuálního stavu. Tento soubor jde do gitu, takže máme audit trail.
