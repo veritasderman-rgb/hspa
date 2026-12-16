@@ -159,3 +159,18 @@ test('mapping: pacienti_osetreni_zzs a kojeni_pri_propusteni míří na distribu
   assert.equal(m.kojeni_pri_propusteni.mode, 'microdata_ratio');
   assert.equal(m.kojeni_pri_propusteni.flag_col, 'propusteni_vyziva');
 });
+
+test('aggregateCsvStream: výpadek stahování .csv.gz uprostřed souboru skončí odchytitelnou chybou', async () => {
+  const { gzipSync } = await import('node:zlib');
+  const { Readable: R } = await import('node:stream');
+  const buf = gzipSync('rok,pocet\n2020,1\n2021,2\n'.repeat(2000));
+  const body = new R({ read() {} });
+  body.push(buf.subarray(0, 50));
+  setTimeout(() => body.destroy(new Error('ECONNRESET')), 10);
+  await assert.rejects(
+    aggregateCsvStream('https://example.test/x.csv.gz',
+      { mode: 'aggregate_sum', year_col: 'rok', value_col: 'pocet' },
+      { fetchImpl: async () => ({ ok: true, body }) }),
+    /ECONNRESET/,
+  );
+});

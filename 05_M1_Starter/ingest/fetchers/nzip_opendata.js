@@ -32,7 +32,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
-import { Readable } from 'node:stream';
+import { Readable, pipeline } from 'node:stream';
 import { createGunzip } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { fetchWithRetry } from '../lib/http.js';
@@ -99,7 +99,9 @@ export async function aggregateCsvStream(csvUrl, mapping, opts = {}) {
   // Distribuce .csv.gz (např. NR-04-22, NR-10-13) se rozbalují za běhu;
   // `gzip: true|false` v mappingu přebije odhad podle přípony.
   const gz = mapping.gzip ?? /\.gz($|\?)/i.test(csvUrl);
-  const nodeStream = gz ? rawStream.pipe(createGunzip()) : rawStream;
+  // pipeline() (ne .pipe()): výpadek stahování uprostřed souboru se propíše do
+  // rozbalovaného proudu a skončí v catch volajícího místo neodchycené chyby.
+  const nodeStream = gz ? pipeline(rawStream, createGunzip(), () => {}) : rawStream;
   const rl = readline.createInterface({ input: nodeStream, crlfDelay: Infinity });
   const delim = mapping.delimiter ?? ',';
   let header = null;
