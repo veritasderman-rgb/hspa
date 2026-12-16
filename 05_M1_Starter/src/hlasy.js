@@ -8,15 +8,15 @@ import { escapeHtml, isArticleVisible, renderModuleNav, renderMastheadDate, rend
 import { kresba, kresbaOsoby, kresbyDefs, inicialy } from './hlasy-kresby.js';
 import { sestavSlovnik, tagyTextu, jeRutina, kauzy, tagUrl, osobaUrl, pocetTagu, poTydnech } from './hlasy-tagy.js';
 import { udalosti, MIN_SKORE } from './hlasy-udalosti.js';
+import { VERDIKT_TEXTY } from './verdikt-labels.js';
 
-// Stejné popisky verdiktů jako v Ověřovně (src/barometr.js). Kopie, ne import:
-// barometr.js při načtení spouští vlastní init stránky Barometr.
+// Texty verdiktů sdílí s Ověřovnou (src/verdikt-labels.js); třídy razítka jsou tady.
 // Razítko nese verdikt tvarem, ne barvou: plné = nesedí, šrafované = zavádějící, čárkované = neověřitelné.
 const VERDIKT_LABELS = {
-  sedi_s_daty:        { label: 'Sedí s daty',        cls: 'nv-razitko-sedi' },
-  nesedi:             { label: 'Nesedí s daty',      cls: 'nv-razitko-nesedi' },
-  zavadejici_kontext: { label: 'Zavádějící kontext', cls: 'nv-razitko-kontext' },
-  neoveritelne:       { label: 'Neověřitelné',       cls: 'nv-razitko-nelze' },
+  sedi_s_daty:        { label: VERDIKT_TEXTY.sedi_s_daty,        cls: 'nv-razitko-sedi' },
+  nesedi:             { label: VERDIKT_TEXTY.nesedi,             cls: 'nv-razitko-nesedi' },
+  zavadejici_kontext: { label: VERDIKT_TEXTY.zavadejici_kontext, cls: 'nv-razitko-kontext' },
+  neoveritelne:       { label: VERDIKT_TEXTY.neoveritelne,       cls: 'nv-razitko-nelze' },
 };
 
 /** Razítko verdiktu; záznam bez ověřeného tvrzení dostane tiché „Téma a data“. */
