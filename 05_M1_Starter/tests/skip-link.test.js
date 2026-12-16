@@ -13,10 +13,7 @@ const bezKomentaru = (h) => h.replace(/<!--[\s\S]*?-->/g, '');
 
 // Stránky bez <body> (neúplný HTML dokument) — skip-link nemá kam vložit.
 // Známé dluhy; test hlídá, že výjimka platí jen dokud je stránka opravdu bez <body>.
-const BEZ_BODY = new Set([
-  'clanek-plicni-screening-ucast.html',
-  'clanek-preziti-karcinom-plic.html',
-]);
+const BEZ_BODY = new Set([]);
 
 const htmlSoubory = readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
 
