@@ -6,6 +6,10 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-16 — Skripty v /src se revalidují při každém načtení (incident: web bez dat)
+
+Po nasazení PR #1576 zůstala na iPadu homepage bez navigace, článků i čísel. Moduly v `/src` měly `Cache-Control: public, max-age=3600` a v názvu nemají otisk obsahu. Prohlížeč tak smíchal nové moduly se starými z cache: nový `page-shared.js` importoval `HONEYPOT_HTML` z `newsletter-signup.js`, stará kopie z cache ho neměla, celý graf importů spadl a nenaběhl žádný skript. **Oprava:** `/src/*` má `public, max-age=0, must-revalidate` (ve `vercel.json` i v `scripts/build-pohotovosti-site.js`); prohlížeč se ptá přes ETag a dostane levné 304. Hlídá `tests/src-cache-revalidate.test.js`. **Nevracet** delší cache u `/src`, dokud moduly nemají otisk v názvu.
+
 ## 2026-12-16 — 41 ověřených seed indikátorů napojeno na živé zdroje
 
 - **PR**: `claude/loving-shannon-7tk6mr`, třída B
