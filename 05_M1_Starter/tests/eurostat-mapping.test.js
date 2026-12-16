@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { aggregateAnnualMean } from '../ingest/fetchers/eurostat.js';
+import { aggregateAnnualMean, applyDerive, deriveCategories, fetchEurostatIndicator } from '../ingest/fetchers/eurostat.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MAPPING = JSON.parse(
@@ -33,12 +33,13 @@ test('hlth_hlye: no separate age dimension (age is encoded in indic_he)', () => 
     'hlth_hlye does not have an "age" dimension; setting it causes HTTP 400');
 });
 
-test('hlth_silc_08: quantile dimension (not quant_inc)', () => {
+test('hlth_silc_08: income dimension is quant_inc (not quantile)', () => {
   const m = MAPPING.indicators.unmet_need_medical;
   assert.equal(m.dataset, 'hlth_silc_08');
-  assert.equal(m.filter_extra.quant_inc, undefined,
-    'Eurostat hlth_silc_08 dimension is named "quantile", not "quant_inc"');
-  assert.equal(m.filter_extra.quantile, 'TOTAL');
+  // Ověřeno živě 2026-12-16: dimenze je quant_inc, quantile=TOTAL vrací HTTP 400.
+  assert.equal(m.filter_extra.quantile, undefined,
+    'Eurostat hlth_silc_08 dimension is named "quant_inc"; "quantile" returns HTTP 400');
+  assert.equal(m.filter_extra.quant_inc, 'TOTAL');
 });
 
 test('hlth_silc_08: reason uses valid code (TXP_TFAR_WLIST)', () => {
@@ -130,4 +131,89 @@ test('aggregateAnnualMean: průměruje měsíce, vynechá neúplné roky', () =>
   assert.equal(out.length, 1, 'jen kompletní rok 2024');
   assert.equal(out[0].time, '2024');
   assert.equal(out[0].value, 3); // průměr (2×6 + 4×6)/12 = 3
+});
+
+// --- Dávka seed → live (2026-12-16): odvozené ukazatele a strop roku ---
+
+test('applyDerive diff: rozdíl QU1 − QU5 po (země, rok), neúplné páry zahodí', () => {
+  const obs = [
+    { geo: 'CZ', time: '2025', quant_inc: 'QU1', value: 26.6 },
+    { geo: 'CZ', time: '2025', quant_inc: 'QU5', value: 11.2 },
+    { geo: 'CZ', time: '2024', quant_inc: 'QU1', value: 23.7 }, // chybí QU5 → pryč
+    { geo: 'EU27_2020', time: '2025', quant_inc: 'QU1', value: 24.6 },
+    { geo: 'EU27_2020', time: '2025', quant_inc: 'QU5', value: 11.1 },
+  ];
+  const out = applyDerive(obs, 'geo', { type: 'diff', dim: 'quant_inc', minuend: ['QU1'], subtrahend: ['QU5'], round: 1 });
+  assert.equal(out.length, 2);
+  assert.deepEqual(out.find(o => o.geo === 'CZ'), { geo: 'CZ', time: '2025', value: 15.4 });
+  assert.equal(out.find(o => o.geo === 'EU27_2020').value, 13.5);
+});
+
+test('applyDerive ratio: podíl součtu věkových skupin na celku (×100)', () => {
+  const mk = (age, value) => ({ geo: 'CZ', time: '2024', age, value });
+  const obs = [mk('TOTAL', 87159), mk('Y55-64', 18300), mk('Y65-74', 5254), mk('Y_GE75', 718), mk('Y25-34', 9522)];
+  const out = applyDerive(obs, 'geo', {
+    type: 'ratio', dim: 'age', numerator: ['Y55-64', 'Y65-74', 'Y_GE75'], denominator: ['TOTAL'], scale: 100, round: 1,
+  });
+  assert.deepEqual(out, [{ geo: 'CZ', time: '2024', value: 27.8 }]);
+});
+
+test('applyDerive: neznámý typ vyhodí chybu, chybějící kategorie pár zahodí', () => {
+  const obs = [{ geo: 'CZ', time: '2024', age: 'TOTAL', value: 1 }];
+  assert.deepEqual(applyDerive(obs, 'geo', { type: 'ratio', dim: 'age', numerator: ['X'], denominator: ['TOTAL'] }), []);
+  assert.throws(() => applyDerive([{ geo: 'CZ', time: '2024', age: 'TOTAL', value: 1 }], 'geo',
+    { type: 'nic', dim: 'age', minuend: ['TOTAL'], subtrahend: [] }), /Neznámý typ derive/);
+});
+
+test('deriveCategories: sjednocení kategorií bez duplicit', () => {
+  assert.deepEqual(deriveCategories({ type: 'diff', dim: 'q', minuend: ['QU1'], subtrahend: ['QU5'] }), ['QU1', 'QU5']);
+  assert.deepEqual(deriveCategories({ type: 'ratio', dim: 'a', numerator: ['A', 'B'], denominator: ['A'] }), ['A', 'B']);
+});
+
+test('derive mappingy: dimenze odvození není zároveň pevný filtr', () => {
+  for (const [id, m] of Object.entries(MAPPING.indicators)) {
+    if (!m.derive) continue;
+    assert.ok(['diff', 'ratio'].includes(m.derive.type), `${id}: derive.type`);
+    assert.equal(m.filter_extra?.[m.derive.dim], undefined, `${id}: ${m.derive.dim} se nesmí zadávat ve filter_extra`);
+  }
+});
+
+test('fetchEurostatIndicator: derive diff + URL nese obě kategorie, max_year ořízne novější rok', async () => {
+  const fixture = {
+    id: ['quant_inc', 'geo', 'time'],
+    size: [2, 1, 2],
+    dimension: {
+      quant_inc: { category: { index: { QU1: 0, QU5: 1 } } },
+      geo: { category: { index: { CZ: 0 } } },
+      time: { category: { index: { '2024': 0, '2025': 1 } } },
+    },
+    value: [23.7, 26.6, 12.4, 11.2],
+  };
+  const mapping = {
+    dataset: 'hlth_silc_12', country_dim: 'geo', cz_code: 'CZ',
+    filter_extra: { sex: 'T' },
+    derive: { type: 'diff', dim: 'quant_inc', minuend: ['QU1'], subtrahend: ['QU5'], round: 1 },
+  };
+  let seenUrl = '';
+  const fetchImpl = async (url) => { seenUrl = url; return { ok: true, status: 200, async json() { return fixture; }, async text() { return JSON.stringify(fixture); } }; };
+  const r = await fetchEurostatIndicator('derive_test', mapping, { fetchImpl, sleepImpl: async () => {}, force: true });
+  assert.ok(seenUrl.includes('quant_inc=QU1') && seenUrl.includes('quant_inc=QU5'));
+  assert.deepEqual(r.cz, { year: 2025, value: 15.4 });
+  const r2 = await fetchEurostatIndicator('derive_test2', { ...mapping, max_year: 2024 }, { fetchImpl, sleepImpl: async () => {}, force: true });
+  assert.deepEqual(r2.cz, { year: 2024, value: 11.3 });
+});
+
+test('nově napojené Eurostat ukazatele mají očekávané datasety a filtry', () => {
+  const I = MAPPING.indicators;
+  assert.equal(I.mamografy_per_100k.filter_extra.facility, 'MAMMO');
+  assert.equal(I.mri_vysetreni_per_1000.scale, 0.01);
+  assert.equal(I.fyzioterapeuti_per_100k.filter_extra.med_spec, 'PHYSIO');
+  assert.equal(I.porodni_asistentky_per_100k.filter_extra.med_spec, 'MWS');
+  assert.equal(I.porodni_asistentky_per_100k.eu_code, undefined, 'Eurostat nepublikuje EU27 pro MWS');
+  assert.equal(I.predcasna_umrti_pm25.filter_extra.airpol, 'PM2_5');
+  assert.equal(I.zdravotni_info_online.max_year, 2024, 'CZ 2025 má příznak zlomu řady');
+  assert.equal(I.mortalita_karcinom_delozniho_hrdla.filter_extra.icd10, 'C53');
+  assert.equal(I.mortalita_karcinom_delozniho_hrdla.filter_extra.sex, 'F');
+  assert.equal(I.pci_koronarni_intervence_100k.dataset, 'hlth_co_proc3');
+  assert.equal(I.jednodenni_chirurgie_triselna_kyla.derive.numerator[0], 'DAY');
 });

@@ -65,12 +65,14 @@
     "vydaje_prevence_pct": {
       "agency": "OECD.ELS.HD",
       "dataflow": "DSD_SHA@DF_SHA",
-      "version": "1.0",
+      "version": "1.1",
       "key": ".A.....HC6.....",
       "dims": {
+        "MEASURE": "EXP_HEALTH",
         "UNIT_MEASURE": "PT_EXP_HLTH",
         "FINANCING_SCHEME": "_T",
         "FUNCTION": "HC6",
+        "MODE_PROVISION": "_T",
         "PROVIDER": "_T",
         "PRICE_BASE": "_Z"
       },
@@ -380,6 +382,236 @@
       },
       "source_name": "OECD Health Statistics — Physicians by categories: general practitioners (% of physicians)",
       "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_EMP_REAC%40DF_PHYS_CAT"
+    },
+    "benzodiazepiny_seniori_65plus": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_HCQO@DF_PIPC",
+      "version": "2.1",
+      "dims": {
+        "MEASURE": "PRBZOZDD",
+        "UNIT_MEASURE": "10P3PAT_Y_GE65",
+        "AGE": "Y_GE65",
+        "SEX": "_T",
+        "STATISTICAL_OPERATION": "OBS"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "source_name": "OECD Data Explorer — Healthcare Quality and Outcomes, Prescribing in primary care (PRBZOZDD)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HCQO%40DF_PIPC"
+    },
+    "readmise_30d_ami": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_HCQO@DF_IC",
+      "version": "2.1",
+      "dims": {
+        "MEASURE": "ICCHFMACR",
+        "UNIT_MEASURE": "10P2PAT",
+        "AGE": "Y_GE45",
+        "SEX": "_T",
+        "STATISTICAL_OPERATION": "OBS"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "source_name": "OECD Health Care Quality and Outcomes — Integrated care (ICCHFMACR)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HCQO%40DF_IC"
+    },
+    "hospitalizace_acsc": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_HCQO@DF_PC",
+      "version": "2.1",
+      "dims": {
+        "MEASURE": [
+          "ASCOCOMP",
+          "ADMRCHFL",
+          "ADMRDBUC"
+        ],
+        "UNIT_MEASURE": "10P5HB",
+        "AGE": "Y_GE15",
+        "SEX": "_T",
+        "STATISTICAL_OPERATION": "OBS"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "require_all": true,
+      "source_name": "OECD Health Care Quality and Outcomes — Primary care: odvratitelné hospitalizace (astma + CHOPN, srdeční selhání, diabetes)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HCQO%40DF_PC"
+    },
+    "prezit_karcinom_plic_5let": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_HCQO@DF_CC",
+      "version": "2.1",
+      "dims": {
+        "MEASURE": "CCLUNTSR",
+        "SEX": "_T",
+        "AGE": "Y_GE15",
+        "STATISTICAL_OPERATION": "OBS"
+      },
+      "start_period": 2010,
+      "trend_years": 6,
+      "source_name": "OECD Health Care Quality — Cancer care (CONCORD-3, karcinom plic)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HCQO%40DF_CC"
+    },
+    "cezarsky_rez_pct": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_HEALTH_PROC@DF_SURG_PROC",
+      "version": "1.2",
+      "dims": {
+        "MEASURE": "PRC",
+        "UNIT_MEASURE": "PRC_10P3BR_L",
+        "MEDICAL_PROCEDURE": "CM74_CAE",
+        "MODE_PROVISION": "_T"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "scale": 0.1,
+      "source_name": "OECD Health Statistics — Surgical procedures (císařský řez, přepočteno z 1 000 živě narozených na %)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_PROC%40DF_SURG_PROC"
+    },
+    "lekari_vzdelani_v_zahranici": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_HEALTH_WFMI@DF_HEALTH_WFMI",
+      "version": "1.0",
+      "dims": {
+        "MEASURE": "HW",
+        "UNIT_MEASURE": "PT_WR_PRF_HLTH",
+        "ORIGIN": "_Z",
+        "TRAINING_PLACE": "FOREIGN",
+        "HEALTH_PROF": "PHYS"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "source_name": "OECD Health Statistics — Health workforce migration (lékaři vzdělaní v zahraničí, % všech lékařů)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_WFMI%40DF_HEALTH_WFMI"
+    },
+    "luzka_dlouhodobe_pece_65plus": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_HEALTH_LTCR@DF_HEALTH_LTCR_BED",
+      "version": "1.0",
+      "dims": {
+        "MEASURE": "LTCB",
+        "UNIT_MEASURE": "10P3HB_Y_GE65",
+        "MODE_PROVISION": "INST"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "source_name": "OECD Health Statistics — Long-term care beds in facilities (na 1 000 obyvatel 65+)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_LTCR%40DF_HEALTH_LTCR_BED"
+    },
+    "luzka_psychiatricka_per_1000": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_HEALTH_REAC_HOSP@DF_BEDS_FUNC",
+      "version": "1.1",
+      "dims": {
+        "MEASURE": "HB",
+        "UNIT_MEASURE": "10P3HB",
+        "HEALTH_FUNCTION": "_T",
+        "CARE_TYPE": "PSY"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "source_name": "OECD Health Statistics — Hospital beds by function of health care (psychiatrická péče, všechny funkce)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_REAC_HOSP%40DF_BEDS_FUNC"
+    },
+    "podil_generik_objem": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "HEALTH_PHMC@DF_GEN_MRKT",
+      "version": "1.1",
+      "dims": {
+        "MEASURE": "PH_MARKET",
+        "UNIT_MEASURE": "PT_SL_VOL_M",
+        "MARKET_TYPE": "_T"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "source_name": "OECD Health Statistics — Pharmaceutical market: podíl generik (objem)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=HEALTH_PHMC%40DF_GEN_MRKT"
+    },
+    "podil_lekaru_55plus": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_HEALTH_EMP_REAC@DF_PHYS_AGE_SEX",
+      "version": "1.1",
+      "dims": {
+        "MEASURE": "HSE",
+        "UNIT_MEASURE": "PT_WR_PRF_HLTH",
+        "SEX": "_T",
+        "HEALTH_PROF": "PHYS",
+        "AGE": [
+          "Y55T64",
+          "Y65T74",
+          "Y_GE75"
+        ]
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "require_all": true,
+      "source_name": "OECD Health Statistics — Physicians by age and sex (součet věkových skupin 55–64, 65–74 a 75+, % lékařů)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_EMP_REAC%40DF_PHYS_AGE_SEX"
+    },
+    "spotreba_hypolipidemik": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "HEALTH_PHMC@DF_PHMC_CONSUM",
+      "version": "1.1",
+      "dims": {
+        "MEASURE": "PH_CON",
+        "UNIT_MEASURE": "DDD_10P3HB",
+        "PHARMACEUTICAL": "C10"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "source_name": "OECD Health Statistics — Pharmaceutical consumption (ATC C10, DDD/1000/den)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=HEALTH_PHMC%40DF_PHMC_CONSUM"
+    },
+    "farmaceuti_per_100k": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_HEALTH_REAC_EMP@DF_PHST",
+      "version": "1.1",
+      "dims": {
+        "MEASURE": "HSE",
+        "UNIT_MEASURE": "10P3HB",
+        "HEALTH_PROF": "PHST",
+        "HEALTH_PROF_ACTIVITY_STATUS": "P"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "scale": 100,
+      "source_name": "OECD Health Statistics — Pharmacists (practising), přepočteno z 1 000 na 100 000 obyvatel",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_REAC_EMP%40DF_PHST"
+    },
+    "vydaje_dlouhodoba_pece_hdp": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_SHA@DF_SHA",
+      "version": "1.1",
+      "key": ".A.EXP_HEALTH.PT_B1GQ._T._Z.LTC_TOT._T._T._Z._Z._Z",
+      "dims": {
+        "MEASURE": "EXP_HEALTH",
+        "UNIT_MEASURE": "PT_B1GQ",
+        "FINANCING_SCHEME": "_T",
+        "FUNCTION": "LTC_TOT",
+        "MODE_PROVISION": "_T",
+        "PROVIDER": "_T"
+      },
+      "start_period": 2015,
+      "trend_years": 6,
+      "source_name": "OECD Health Statistics — Health expenditure (SHA), celkové výdaje na dlouhodobou péči (zdravotní + sociální), % HDP",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_SHA%40DF_SHA"
+    },
+    "spokojenost_informovani": {
+      "agency": "OECD.ELS.HD",
+      "dataflow": "DSD_PARIS@DF_PARIS",
+      "version": "1.0",
+      "dims": {
+        "MEASURE": "PCCPOSOUT",
+        "PATIENT_STATUS": "CHRONIC",
+        "SEX": "_T",
+        "AGE": "_T",
+        "ATTAINMENT_LEV": "_T",
+        "UNIT_MEASURE": "PT_PAT"
+      },
+      "start_period": 2023,
+      "trend_years": 3,
+      "year_from": "interval_end",
+      "source_name": "OECD PaRIS 2023–24 — Person-centred care (pacienti s chronickým onemocněním, pozitivní zkušenost)",
+      "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_PARIS%40DF_PARIS"
     }
   }
 }

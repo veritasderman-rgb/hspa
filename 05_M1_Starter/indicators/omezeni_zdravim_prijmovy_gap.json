@@ -9,7 +9,7 @@
   "direction": "lower_is_better",
   "data_source": {
     "primary": {
-      "type": "eurostat",
+      "type": "eurostat_jsonstat",
       "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_12?format=JSON&lang=EN&geo=CZ&geo=EU27_2020&unit=PC&sex=T&lev_limit=SM_SEV&age=Y16-64&quant_inc=QU1&quant_inc=QU5&quant_inc=TOTAL&sinceTimePeriod=2015",
       "dataset": "Eurostat hlth_silc_12 — Self-perceived long-standing limitations in usual activities due to health problem by sex, age and income quintile (EU-SILC). Rozdíl = QU1 − QU5 v procentních bodech, spočítala redakce; dataset aktualizován 20. 10. 2026, stažen přes API 2. 11. 2026.",
       "dimensions": {
@@ -24,7 +24,7 @@
         ],
         "time": "rok"
       },
-      "note": "Ověřeno přes API 2026-11-02. ČR 16–64 let QU1 / QU5 / celkem (%): 2015 26,8 / 9,4 / 16,3 · 2016 27,5 / 11,1 / 16,9 · 2017 33,7 / 11,7 / 19,4 · 2018 30,7 / 11,7 / 18,7 · 2019 32,6 / 11,8 / 19,0 · 2020 34,5 / 12,5 / 19,1 · 2021 24,0 / 11,9 / 15,7 · 2022 28,3 / 11,2 / 16,7 · 2023 26,7 / 12,1 / 17,0 · 2024 23,7 / 12,4 / 16,9 · 2025 26,6 / 11,2 / 17,4. Eurostat fetcher (ingest/fetchers/eurostat.js) zatím neumí rozdíl dvou řad, proto bez mappingu; hodnota je seed počítaný redakcí."
+      "note": "Ověřeno přes API 2026-11-02. ČR 16–64 let QU1 / QU5 / celkem (%): 2015 26,8 / 9,4 / 16,3 · 2016 27,5 / 11,1 / 16,9 · 2017 33,7 / 11,7 / 19,4 · 2018 30,7 / 11,7 / 18,7 · 2019 32,6 / 11,8 / 19,0 · 2020 34,5 / 12,5 / 19,1 · 2021 24,0 / 11,9 / 15,7 · 2022 28,3 / 11,2 / 16,7 · 2023 26,7 / 12,1 / 17,0 · 2024 23,7 / 12,4 / 16,9 · 2025 26,6 / 11,2 / 17,4. Od 2026-12-16 počítá rozdíl QU1 − QU5 sám fetcher (mapping eurostat_codes.json, derive.type=diff): CZ 26,6 − 11,2 = 15,4 p. b. (2025), EU27 24,6 − 11,1 = 13,5 p. b."
     },
     "fallback": {
       "type": "eurostat",
@@ -37,7 +37,7 @@
       "quote": "hlth_silc_12, geo=CZ, unit=PC, sex=T, age=Y16-64, lev_limit=SM_SEV, 2025: QU1 = 26.6, QU5 = 11.2 -> rozdíl 15,4 p. b.; EU27_2020 2025: QU1 = 24.6, QU5 = 11.1 -> 13,5 p. b. (aktualizace 2026-10-20)",
       "note": "Definice sedí: GALI (SM_SEV = značně + do určité míry), věk 16-64, národní příjmové kvintily, PC = % osob. Rozdíl je redakční výpočet, Eurostat ho nepublikuje. Všech 11 let 2015-2025 přepočteno a sedí s trendem karty (17,4; 16,4; 22,0; 19,0; 20,8; 22,0; 12,1; 17,1; 14,6; 11,3; 15,4). Řada je velmi nestabilní (propad 2021 z 22,0 na 12,1 a 2024 na 11,3 jde zčásti na vrub malého výběru v kvintilech a metodických změn SILC, ne reálné změně), meziroční skoky nelze číst jako trend. Rok 2025 je poslední dostupný. Benchmark EU 13,5 p. b. sedí (QU1 24,6 - QU5 11,1), EU hodnoty 2015-2016 jsou označeny jako odhad [e]. Stejná veličina a definice jako ČR, takže souměřitelné. Plauzibilita: 15,4 je v pásmu historie ČR (11,3-22,0) a EU (11,3-13,5).",
       "live_feasible": "eurostat",
-      "mapping_spec": "Dataset hlth_silc_12, geo=CZ a EU27_2020, unit=PC, sex=T, age=Y16-64, lev_limit=SM_SEV, quant_inc=QU1 a QU5, freq=A. Hodnota = QU1 - QU5 (p. b.). Vyžaduje fetcher s rozdílem dvou řad (diff)."
+      "mapping_spec": "Dataset hlth_silc_12, geo=CZ a EU27_2020, unit=PC, sex=T, age=Y16-64, lev_limit=SM_SEV, quant_inc=QU1 a QU5, freq=A. Hodnota = QU1 - QU5 (p. b.). Implementováno ve fetcheru jako derive.type=diff (2026-12-16)."
     }
   },
   "benchmark_source": {
@@ -143,5 +143,5 @@
   "framework": "hspa",
   "dimension": "spravedlnost",
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }

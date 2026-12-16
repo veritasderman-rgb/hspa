@@ -65,13 +65,28 @@ export function buildOecdSdmx2Url(mapping, { startPeriod = 2015 } = {}) {
 /**
  * Naparsuje SDMX-JSON 2.0 a vytáhne řadu pro jednu zemi + OECD průměr.
  * @param {object} json    SDMX-JSON 2.0 data-message
- * @param {object} opts    { dims, refArea='CZE', trendYears=6 }
+ * @param {object} opts    { dims, refArea='CZE', trendYears=6, scale, requireAll, yearFrom }
  *   dims = { DIM_ID: 'CODE' | ['CODE1','CODE2'], ... } pevné členy ostatních
  *   dimenzí (kromě REF_AREA, TIME_PERIOD). Pole = SOUČET přes uvedené členy
  *   (např. MODE_PROVISION: ['DAY','HBOUT'] → ambulantní podíl = day + outpatient).
+ *   scale      = násobitel hodnot (např. 0,1: „na 1 000 živě narozených“ → % porodů;
+ *                100: „na 1 000 obyvatel“ → „na 100 000“). Platí pro ČR, trend i průměr OECD.
+ *   requireAll = u součtu přes pole členů vezme jen země a roky, kde jsou VŠECHNY členy
+ *                (jinak by nekompletní země podhodnotila součet i průměr OECD).
+ *   yearFrom   = 'interval_end': TIME_PERIOD ve tvaru „2023-01-01/P2Y“ (PaRIS) → rok konce
+ *                intervalu (2024), ne začátku.
  * @returns {{ cz:{value,year}, trend:[{year,value}], benchmark:{oecd:number|undefined} }|null}
  */
-export function parseOecdSdmx2(json, { dims = {}, refArea = 'CZE', trendYears = 6 } = {}) {
+/** TIME_PERIOD → rok. „2023“ → 2023; s yearFrom='interval_end' „2023-01-01/P2Y“ → 2024. */
+export function parsePeriodYear(t, yearFrom) {
+  if (yearFrom === 'interval_end') {
+    const m = /^(\d{4})(?:-\d{2}-\d{2})?\/P(\d+)Y$/.exec(String(t));
+    if (m) return Number(m[1]) + Number(m[2]) - 1;
+  }
+  return Number(t);
+}
+
+export function parseOecdSdmx2(json, { dims = {}, refArea = 'CZE', trendYears = 6, scale = 1, requireAll = false, yearFrom } = {}) {
   const data = json?.data;
   const struct = data?.structures?.[0] ?? data?.structure;
   const obsDims = struct?.dimensions?.observation;
@@ -90,6 +105,10 @@ export function parseOecdSdmx2(json, { dims = {}, refArea = 'CZE', trendYears = 
   // Když některá dimenze vyjmenovává více členů (pole), hodnoty přes ně SČÍTÁME
   // (jeden ukazatel rozpadlý do více módů — např. day + outpatient).
   const sumMode = Object.values(dims).some(v => Array.isArray(v));
+  // Kolik pozorování (kombinací členů) tvoří jeden úplný součet.
+  const expected = Object.values(dims).reduce((n, v) => n * (Array.isArray(v) ? v.length : 1), 1);
+  const counts = {};   // `${ra}|${year}` → počet nasčítaných pozorování
+  const seenKeys = {}; // `${ra}|${year}` → počet pozorování bez součtu (detekce nejednoznačných filtrů)
 
   const czSeries = {};
   // mean za rok: rok → { refArea → value } (jen jednotlivé země)
@@ -101,12 +120,37 @@ export function parseOecdSdmx2(json, { dims = {}, refArea = 'CZE', trendYears = 
     if (!matchesDims(cur)) continue;
     const value = Array.isArray(arr) ? arr[0] : arr;
     if (value == null || !Number.isFinite(Number(value))) continue;
-    const year = Number(cur.TIME_PERIOD);
+    const year = parsePeriodYear(cur.TIME_PERIOD, yearFrom);
+    if (!Number.isFinite(year)) continue;
     const ra = cur.REF_AREA;
+    const ck = `${ra}|${year}`;
+    counts[ck] = (counts[ck] ?? 0) + 1;
     if (ra === refArea) czSeries[year] = sumMode ? (czSeries[year] ?? 0) + Number(value) : Number(value);
     if (!AGGREGATE_REF_AREAS.has(ra) && OECD_MEMBERS.has(ra)) {
       const byCountry = (byYearCountry[year] ??= {});
       byCountry[ra] = sumMode ? (byCountry[ra] ?? 0) + Number(value) : Number(value);
+    }
+  }
+
+  // Nejednoznačný filtr: bez součtu smí na (země, rok) padnout jen jedno pozorování. Když ne,
+  // dims nepinují všechny dimenze a „poslední přepsané“ číslo by bylo náhodné.
+  if (!sumMode) {
+    for (const [ck, n] of Object.entries(counts)) {
+      if (n <= 1) continue;
+      const [ra, y] = ck.split('|');
+      if (ra === refArea) {
+        throw new Error(`OECD SDMX2: filtr dims je nejednoznačný — ${n} pozorování pro ${ra} ${y}; zpřesni dims`);
+      }
+      delete byYearCountry[y]?.[ra];
+    }
+  }
+  // Úplnost součtu: země/rok s neúplnou sadou členů vyřadit (ČR i průměr OECD).
+  if (sumMode && requireAll) {
+    for (const [ck, n] of Object.entries(counts)) {
+      if (n === expected) continue;
+      const [ra, y] = ck.split('|');
+      if (ra === refArea) delete czSeries[y];
+      delete byYearCountry[y]?.[ra];
     }
   }
 
@@ -115,6 +159,15 @@ export function parseOecdSdmx2(json, { dims = {}, refArea = 'CZE', trendYears = 
     for (const y of Object.keys(czSeries)) czSeries[y] = Math.round(czSeries[y] * 100) / 100;
     for (const m of Object.values(byYearCountry)) {
       for (const ra of Object.keys(m)) m[ra] = Math.round(m[ra] * 100) / 100;
+    }
+  }
+
+  if (scale !== 1) {
+    // Měřítko (násobitel) — zaokrouhlit, aby 0,76 × 100 nedalo 76.00000000000001.
+    const sc = v => Math.round(v * scale * 1e6) / 1e6;
+    for (const y of Object.keys(czSeries)) czSeries[y] = sc(czSeries[y]);
+    for (const m of Object.values(byYearCountry)) {
+      for (const ra of Object.keys(m)) m[ra] = sc(m[ra]);
     }
   }
 
@@ -167,6 +220,9 @@ export async function fetchOecdSdmx2Indicator(indicatorId, mapping, opts = {}) {
     dims: mapping.dims ?? {},
     refArea: mapping.ref_area ?? 'CZE',
     trendYears: mapping.trend_years ?? 6,
+    scale: mapping.scale ?? 1,
+    requireAll: mapping.require_all === true,
+    yearFrom: mapping.year_from,
   });
   if (!parsed) throw new Error(`OECD SDMX2: žádná data pro ${indicatorId} (${mapping.dataflow})`);
 

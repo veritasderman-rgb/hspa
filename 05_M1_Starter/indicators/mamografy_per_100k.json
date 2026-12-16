@@ -9,7 +9,7 @@
   "direction": "context_dependent",
   "data_source": {
     "primary": {
-      "type": "eurostat",
+      "type": "eurostat_jsonstat",
       "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_medim?format=JSON&lang=en&facility=MAMMO&icha_hp=HP1_3&unit=P_HTHAB&sinceTimePeriod=2014",
       "dataset": "hlth_rs_medim",
       "dimensions": {
@@ -19,7 +19,7 @@
         "geo": "CZ"
       },
       "databrowser_url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_medim/default/table",
-      "note": "Ověřeno 4. 10. 2026 (dataset aktualizován Eurostatem 13. 7. 2026). Absolutní počty: stejný dataset s unit=NR (ČR 2024: HP1_3 114, HP1 59, HP3 55). Transform zatím nemá extraktor pro typ eurostat — hodnota se drží jako seed v data/indicators.json."
+      "note": "Ověřeno 4. 10. 2026 (dataset aktualizován Eurostatem 13. 7. 2026). Absolutní počty: stejný dataset s unit=NR (ČR 2024: HP1_3 114, HP1 59, HP3 55). Napojeno na živý fetch (mapping eurostat_codes.json, typ eurostat_jsonstat) 2026-12-16: CZ 1,05 (2024). Agregát EU27 Eurostat nepublikuje, benchmark 1,84 je proto vlastní medián vykazujících států a drží se z karty."
     },
     "fallback": {
       "type": "none",
@@ -77,5 +77,7 @@
       "note": "60 studií z evropských regionů (žádná z východní Evropy): pokles mortality na karcinom prsu 4–31 % u zvaných vs. nezvaných, 12–58 % u účastnic vs. neúčastnic v kvalitních studiích.",
       "verified_at": "2026-10-04"
     }
-  ]
+  ],
+  "verification_status": "verified",
+  "verified_at": "2026-12-16"
 }

@@ -18,9 +18,9 @@
         "age": "Y_GE16",
         "reason": "TXP_TFAR_WLIST",
         "unit": "PC",
-        "quantile": "TOTAL"
+        "quant_inc": "TOTAL"
       },
-      "note": "EU-SILC modul „self-reported unmet need for medical examination\". Souhrnný kód reason=TXP_TFAR_WLIST (cena/vzdálenost/čekací lhůta); dimenze kvantilu je „quantile\". Ověřeno živě 2026-06-01: CZ 0,3 % (2025), EU27 2,4 %."
+      "note": "EU-SILC modul „self-reported unmet need for medical examination\". Souhrnný kód reason=TXP_TFAR_WLIST (cena/vzdálenost/čekací lhůta); dimenze kvantilu je „quant_inc\". Ověřeno živě 2026-06-01: CZ 0,3 % (2025), EU27 2,4 %. Opraveno 2026-12-16: původní parametr quantile=TOTAL vracel HTTP 400 (Eurostat dimenzi přejmenoval), fetcher proto hodnotu netahal; po opravě na quant_inc=TOTAL běží živě: CZ 0,3 % (2025), EU27 2,4 %, řada 2021–2025 = 0,3 / 0,2 / 0,4 / 0,5 / 0,3."
     },
     "fallback": {
       "type": "csv",
@@ -75,7 +75,7 @@
   "framework": "hspa",
   "dimension": "spravedlnost",
   "verification_status": "verified",
-  "verified_at": "2026-06-01",
+  "verified_at": "2026-12-16",
   "literature": [
     {
       "pmid": "38362555",

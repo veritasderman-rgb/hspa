@@ -7,8 +7,16 @@
 //   https://data.mzcr.cz/data/distribuce/{distId}/{soubor}.csv
 //   + schéma:  https://data.mzcr.cz/data/schemata/{distId}/{soubor}.csv-metadata.json
 //
-// Distribuční ID nelze odvodit → discoverCsvUrl() ho dohledá scrapingem
-// detailní stránky NZIP (analogicky discoverLekarnyUrl v sukl.js).
+// Distribuční ID nelze odvodit z kódu sady. Přednostně proto mapping nese pevnou
+// URL (`csv_url`, nebo `dist_id` + `file` na data.mzcr.cz — adresář
+// https://data.mzcr.cz/data/distribuce/ je veřejně listovatelný); teprve když
+// chybí, discoverCsvUrl() ho dohledá scrapingem detailní stránky NZIP
+// (analogicky discoverLekarnyUrl v sukl.js). www.nzip.cz bývá z některých
+// prostředí nedosažitelný, pevná URL proto funguje lokálně i v CI.
+//
+// Filtry řádků: `filter_col`/`filter_value` nebo `filters: [{col, value|values|prefix}]`.
+// Přepočet na obyvatele: `population: { eurostat_url, year_offset, scale }`
+// (jmenovatel z Eurostat JSON-stat, např. demo_pjan; viz applyPopulationDenominator).
 //
 // Agregační režimy (mapping ingest/mapping/nzip_opendata_codes.json):
 //   - "microdata_ratio": mikrodata 1 řádek = 1 osoba/případ; podíl řádků,
@@ -28,6 +36,7 @@ import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { fetchWithRetry } from '../lib/http.js';
 import { writeCache } from '../lib/cache.js';
+import { parseJsonStat, extractYear } from '../lib/jsonstat.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -90,6 +99,7 @@ export async function aggregateCsvStream(csvUrl, mapping, opts = {}) {
   const delim = mapping.delimiter ?? ',';
   let header = null;
   let idx = {};
+  let rowFilters = [];
   // rok -> { num, denom }
   const byYear = {};
   // coverage režim (2letý interval per osoba): rok -> Set(id osob s prohlídkou),
@@ -112,17 +122,15 @@ export async function aggregateCsvStream(csvUrl, mapping, opts = {}) {
         num: mapping.num_col ? colIndex(header, mapping.num_col) : -1,
         denom: mapping.denom_col ? colIndex(header, mapping.denom_col) : -1,
         value: mapping.value_col ? colIndex(header, mapping.value_col) : -1,
-        filter: mapping.filter_col ? colIndex(header, mapping.filter_col) : -1,
         id: mapping.id_col ? colIndex(header, mapping.id_col) : -1,
         age: mapping.age_col ? colIndex(header, mapping.age_col) : -1,
       };
+      rowFilters = buildRowFilters(header, mapping);
       continue;
     }
     const y = parseInt(parts[idx.year], 10);
     if (!Number.isFinite(y) || y < 1990 || y > 2100) continue;
-    if (mapping.filter_col && idx.filter >= 0) {
-      if (String(parts[idx.filter]).trim() !== String(mapping.filter_value).trim()) continue;
-    }
+    if (rowFilters.length && !rowFilters.every(f => f(parts))) continue;
     if (minAge != null && idx.age >= 0) {
       const age = parseInt(parts[idx.age], 10);
       if (!Number.isFinite(age) || age < minAge) continue;
@@ -192,26 +200,117 @@ function round(n, d) {
   const f = 10 ** d;
   return Math.round(n * f) / f;
 }
-// CSV splitter pro data.mzcr.cz: prosté dělení podle oddělovače + ořez
-// obalujících uvozovek (některé sady kvotují hlavičku i textová pole, např.
-// "rok","CZ010"). Číselné agregáty bez uvozovek projdou beze změny.
-function splitCsvLine(line, delim) {
-  return line.split(delim).map(s => {
-    const t = s.trim();
-    return t.length >= 2 && t[0] === '"' && t[t.length - 1] === '"' ? t.slice(1, -1) : t;
+// CSV splitter pro data.mzcr.cz: respektuje uvozovky (některé sady kvotují
+// hlavičku i textová pole, např. "rok","CZ010", a textová pole obsahují
+// oddělovač — psychiatrické indikátory MERRPS mají v `ukazatel` čárku:
+// "Počet pacientů, kteří do 30 dní…"). "" uvnitř pole = escapovaná uvozovka.
+// Hodnoty se ořezávají; BOM na začátku souboru se odstraní.
+export function splitCsvLine(line, delim) {
+  if (line.charCodeAt(0) === 0xFEFF) line = line.slice(1);
+  const out = [];
+  let cur = '';
+  let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (line[i + 1] === '"') { cur += '"'; i++; } else inQ = false;
+      } else cur += ch;
+    } else if (ch === '"') {
+      inQ = true;
+    } else if (ch === delim) {
+      out.push(cur.trim()); cur = '';
+    } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+/**
+ * Řádkové filtry mappingu. Kromě historického `filter_col`/`filter_value`
+ * podporuje pole `filters: [{ col, value | values | prefix }]` (AND napříč
+ * položkami). Porovnává se po trim(); `prefix` = hodnota začíná řetězcem.
+ */
+function buildRowFilters(header, mapping) {
+  const specs = [];
+  if (mapping.filter_col) specs.push({ col: mapping.filter_col, value: mapping.filter_value });
+  for (const f of mapping.filters ?? []) specs.push(f);
+  return specs.map(f => {
+    const i = colIndex(header, f.col);
+    if (i < 0) throw new Error(`NZIP filtr: sloupec ${f.col} v CSV není`);
+    const values = f.values ? f.values.map(v => String(v).trim()) : null;
+    return (parts) => {
+      const v = String(parts[i] ?? '').trim();
+      if (values) return values.includes(v);
+      if (f.prefix != null) return v.startsWith(String(f.prefix));
+      return v === String(f.value).trim();
+    };
   });
 }
 
+/**
+ * Přepočet součtu na obyvatele: čitatel = trend (aggregate_sum), jmenovatel
+ * = populace z Eurostat JSON-stat (např. demo_pjan, součet přes vybrané věky).
+ * `population`: { eurostat_url, year_offset = 0, scale = 1000, decimals = 1 }.
+ * year_offset 1 = stav k 1. 1. následujícího roku (≈ konec sledovaného roku).
+ * Roky bez jmenovatele se vypustí.
+ */
+export async function applyPopulationDenominator(trend, population, opts = {}) {
+  const { fetchImpl } = opts;
+  const json = await fetchWithRetry(population.eurostat_url, { fetchImpl, parse: 'json' });
+  const obs = parseJsonStat(json);
+  const popByYear = {};
+  for (const o of obs) {
+    const y = extractYear(o);
+    if (Number.isFinite(y)) popByYear[y] = (popByYear[y] ?? 0) + o.value;
+  }
+  const off = population.year_offset ?? 0;
+  const scale = population.scale ?? 1000;
+  const out = trend
+    .map(p => {
+      const pop = popByYear[p.year + off];
+      return pop > 0 ? { year: p.year, value: round((p.value / pop) * scale, population.decimals ?? 1) } : null;
+    })
+    .filter(Boolean);
+  if (!out.length) throw new Error('NZIP population: žádný rok s jmenovatelem');
+  const last = out[out.length - 1];
+  return { trend: out, cz: { value: last.value, year: last.year } };
+}
+
+const MZCR_DIST = 'https://data.mzcr.cz/data/distribuce';
+
+/**
+ * URL CSV distribuce pro záznam mappingu. Pořadí:
+ *   1. `csv_url` — pevná URL (přednostní cesta; funguje i tam, kde katalog
+ *      www.nzip.cz není dosažitelný, a nezávisí na scrapingu SPA katalogu),
+ *   2. `dist_id` + `file` — distribuce na data.mzcr.cz
+ *      (https://data.mzcr.cz/data/distribuce/{dist_id}/{file}; adresář je
+ *      veřejně listovatelný, ID se tak dá dohledat bez katalogu),
+ *   3. fallback: discoverCsvUrl() ze stránky NZIP podle `nzip_id`.
+ */
+export async function resolveCsvUrl(mapping, opts = {}) {
+  if (mapping.csv_url) return mapping.csv_url;
+  if (mapping.dist_id != null && mapping.file) {
+    return `${MZCR_DIST}/${mapping.dist_id}/${mapping.file}`;
+  }
+  if (mapping.nzip_id == null) {
+    throw new Error('NZIP mapping: chybí csv_url, dist_id+file i nzip_id');
+  }
+  const { csvUrl } = await discoverCsvUrl(mapping.nzip_id, mapping.slug ?? '', opts);
+  return csvUrl;
+}
+
 export async function fetchNzipIndicator(indicatorId, mapping, opts = {}) {
-  const { csvUrl } = mapping.csv_url
-    ? { csvUrl: mapping.csv_url }
-    : await discoverCsvUrl(mapping.nzip_id, mapping.slug ?? '', opts);
-  const { trend, cz } = await aggregateCsvStream(csvUrl, mapping, opts);
+  const csvUrl = await resolveCsvUrl(mapping, opts);
+  let { trend, cz } = await aggregateCsvStream(csvUrl, mapping, opts);
+  if (mapping.population) {
+    ({ trend, cz } = await applyPopulationDenominator(trend, mapping.population, opts));
+  }
   const out = {
     cz, trend,
     source: {
       name: mapping.source_name ?? 'ÚZIS · NZIS (otevřená data NZIP)',
-      url: mapping.source_url ?? `https://www.nzip.cz/data/${mapping.nzip_id}`,
+      url: mapping.source_url ?? (mapping.nzip_id != null ? `https://www.nzip.cz/data/${mapping.nzip_id}` : csvUrl),
       csv_url: csvUrl,
     },
     fetched_at: new Date().toISOString(),
@@ -222,8 +321,15 @@ export async function fetchNzipIndicator(indicatorId, mapping, opts = {}) {
 
 export async function fetchNzipOpendata(opts = {}) {
   const mapping = loadNzipMapping();
-  const summary = { ok: [], failed: [] };
+  const summary = { ok: [], failed: [], skipped: [] };
+  // opts.only: pole id (cílený běh); opts.skipMicrodata: vynechá mikrodatové
+  // režimy (stovky MB) — pro kvartální ingest, kde stačí malé agregáty.
   for (const [id, m] of Object.entries(mapping)) {
+    if (opts.only?.length && !opts.only.includes(id)) continue;
+    if (opts.skipMicrodata && String(m.mode).startsWith('microdata_')) {
+      summary.skipped.push(id);
+      continue;
+    }
     try {
       const r = await fetchNzipIndicator(id, m, opts);
       summary.ok.push({ id, value: r.cz.value, year: r.cz.year });
@@ -237,7 +343,13 @@ export async function fetchNzipOpendata(opts = {}) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  fetchNzipOpendata({}).then(s => {
+  // node ingest/fetchers/nzip_opendata.js [--only id1,id2] [--skip-microdata]
+  const argv = process.argv.slice(2);
+  const onlyArg = argv.find(a => a.startsWith('--only'));
+  const only = onlyArg
+    ? (onlyArg.includes('=') ? onlyArg.split('=')[1] : argv[argv.indexOf(onlyArg) + 1] ?? '').split(',').filter(Boolean)
+    : null;
+  fetchNzipOpendata({ only, skipMicrodata: argv.includes('--skip-microdata') }).then(s => {
     console.log(`NZIP open data: ${s.ok.length} ok, ${s.failed.length} failed`);
     if (s.failed.length) process.exitCode = 1;
   });
