@@ -71,6 +71,7 @@ Vytvoř `05_M1_Starter/clanek-{slug}.html` podle vzoru existujícího článku (
 - `<link rel="stylesheet" href="src/styles.css">` (NE `../src/...`)
 - `<script type="module" src="src/clanky.js"></script>` (auto-bootstrap AV designsystem)
 - `<meta name="article:audit-status" content="draft|review-pending|partial|verified|flagged">`
+- Draft (`published: false`) má `<meta name="robots" content="noindex, nofollow">`; publikace (`scripts/publish-scheduled.js`) ho přepne na `index, follow`, validátor hlídá obojí
 - HTML komentář `<!-- audit: ... -->` v headu pro audit metadata (NE viditelné v textu!)
 - Žádné `<aside class="article-review-banner">` v publikovaných článcích (validátor zablokuje)
 - Article body uvnitř `<article class="article-page">`

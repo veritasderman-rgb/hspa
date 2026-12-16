@@ -55,3 +55,31 @@ test('žádný publikovaný článek nemá robots noindex', () => {
     `publikované články s noindex (vypadnou ze sitemapy i z vyhledávačů):\n  ${offenders.join('\n  ')}`,
   );
 });
+
+test('nepublikované drafty mají robots "noindex, nofollow"', () => {
+  const articles = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/articles.json'), 'utf8'));
+  const list = Array.isArray(articles) ? articles : articles.articles;
+  const offenders = [];
+  for (const a of list) {
+    if (a.published !== false) continue;
+    const file = path.join(ROOT, a.slug);
+    if (!fs.existsSync(file)) continue;
+    const robots = extractRobots(fs.readFileSync(file, 'utf8'));
+    if (!(robots && /noindex/i.test(robots) && /nofollow/i.test(robots))) offenders.push(`${a.slug} → "${robots}"`);
+  }
+  assert.deepEqual(offenders, [], `drafty bez noindex, nofollow:\n  ${offenders.join('\n  ')}`);
+});
+
+test('applyPublishToHtml při publikaci přepne draft noindex, nofollow na index, follow', async () => {
+  const { applyPublishToHtml } = await import('../scripts/publish-scheduled.js');
+  const os = await import('node:os');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pub-'));
+  const f = path.join(dir, 'clanek-x.html');
+  fs.writeFileSync(f, '<head><meta name="robots" content="noindex, nofollow"><meta name="article:audit-status" content="draft"></head>');
+  const changes = applyPublishToHtml(f);
+  const html = fs.readFileSync(f, 'utf8');
+  assert.equal(extractRobots(html), 'index, follow');
+  assert.ok(changes.some(c => c.includes('robots')));
+  assert.deepEqual(applyPublishToHtml(f), [], 'idempotentní');
+  fs.rmSync(dir, { recursive: true });
+});

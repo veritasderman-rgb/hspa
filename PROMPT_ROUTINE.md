@@ -544,7 +544,7 @@ Použij existující články jako vzor (`article-page` layout, `docs/workflows.
 článek", `docs/visual-components.md`). Povinné prvky:
 
 - `<head>`: `<title>{Headline s KPI} · HSPA Monitor</title>`, `description`, `robots
-  index, follow`, OG (`article`, `cs_CZ`), `article:published_time`, `article:section`,
+  noindex, nofollow` (draft je dosažitelný přes URL; publikace `scripts/publish-scheduled.js` ho přepne na `index, follow`, validátor hlídá), OG (`article`, `cs_CZ`), `article:published_time`, `article:section`,
   `<meta name="article:audit-status" content="draft">` (u nového článku; publikace ho
   povýší na `review-pending` spolu se záznamem v `articles.json`), `src/styles.css`.
 - Audit komentář hned za `<meta charset>`:
