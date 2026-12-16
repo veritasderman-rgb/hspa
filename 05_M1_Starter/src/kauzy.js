@@ -4,6 +4,7 @@
 
 import './analytics.js';
 import { renderModuleNav, renderMastheadDate, renderFooter, renderRelatedTools, escapeHtml, renderErrorState } from './page-shared.js';
+import { safeHashId } from './text-utils.js';
 import { KATEGORIE, filtrujKauzy, histogram, souhrn, renderKarta } from './kauzy-engine.js';
 
 const $ = id => document.getElementById(id);
@@ -88,7 +89,7 @@ function renderSeznam() {
     el.innerHTML = '<p class="kz-nic">Filtru neodpovídá žádná kauza. Zkuste ubrat podmínky.</p>';
     return;
   }
-  const otevrena = decodeURIComponent(location.hash.slice(1));
+  const otevrena = safeHashId(location.hash);
   let posledniDek = null;
   const casti = [];
   const chrono = stav.razeni !== 'zavaznost';
@@ -160,7 +161,7 @@ function zapojOvladace() {
     const d = e.target;
     if (d.matches?.('details.kz-karta') && d.open) history.replaceState(null, '', `${location.pathname}${location.search}#${d.id}`);
   }, true);
-  window.addEventListener('hashchange', () => { const id = decodeURIComponent(location.hash.slice(1)); if (id) otevri(id); });
+  window.addEventListener('hashchange', () => { const id = safeHashId(location.hash); if (id) otevri(id); });
 }
 
 async function init() {
@@ -187,7 +188,7 @@ async function init() {
   syncOvladace();
   zapojOvladace();
   renderSeznam();
-  const id = decodeURIComponent(location.hash.slice(1));
+  const id = safeHashId(location.hash);
   if (id) otevri(id);
 }
 

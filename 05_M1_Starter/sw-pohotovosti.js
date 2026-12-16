@@ -45,6 +45,7 @@ const PRECACHE = [
   '/src/page-shared.js',
   '/src/site-stats.js',
   '/src/search.js',
+  '/src/text-utils.js',
   '/src/newsletter-popup.js',
   '/src/newsletter-signup.js',
   '/src/awareness-popup.js',

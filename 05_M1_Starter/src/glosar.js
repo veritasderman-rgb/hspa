@@ -2,19 +2,20 @@
 // Načítá data/glossary.json a renderuje prohledávatelný seznam pojmů.
 
 import './analytics.js';
+import { normText, safeHashId } from './text-utils.js';
 import { renderModuleNav, renderMastheadDate, escapeHtml } from './page-shared.js';
 
 let allTerms = [];
 let activeFilter = '';
 
 function sortedTerms(terms, search) {
-  const q = search.trim().toLowerCase();
+  const q = normText(search.trim());
   if (!q) return [...terms].sort((a, b) => a.key.localeCompare(b.key, 'cs'));
   return terms
     .filter(t =>
-      t.key.toLowerCase().includes(q) ||
-      t.full.toLowerCase().includes(q) ||
-      t.short_def.toLowerCase().includes(q)
+      normText(t.key).includes(q) ||
+      normText(t.full).includes(q) ||
+      normText(t.short_def).includes(q)
     )
     .sort((a, b) => a.key.localeCompare(b.key, 'cs'));
 }
@@ -102,7 +103,7 @@ async function init() {
 
   // Skroll na anchor z URL
   if (location.hash) {
-    const el = document.querySelector(location.hash);
+    const el = document.getElementById(safeHashId(location.hash));
     if (el) setTimeout(() => el.scrollIntoView({ block: 'center' }), 100);
   }
 }
