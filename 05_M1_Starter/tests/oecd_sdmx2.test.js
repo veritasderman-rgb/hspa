@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseOecdSdmx2, buildOecdSdmx2Url } from '../ingest/fetchers/oecd_sdmx2.js';
+import { parseOecdSdmx2, buildOecdSdmx2Url, parsePeriodYear } from '../ingest/fetchers/oecd_sdmx2.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -271,4 +271,83 @@ test('parseOecdSdmx2: průměr pod 10 drží dvě desetinná místa', () => {
   const r = parseOecdSdmx2(json, {});
   assert.equal(r.cz.value, 0.76);
   assert.equal(r.benchmark.oecd, 0.76);
+});
+
+// --- scale / requireAll / yearFrom / nejednoznačný filtr -------------------------------------
+
+function mkFixture(dimsDef, rows) {
+  // dimsDef: [{id, values:[...]}], rows: [{idx:[...], v}]
+  const obs = {};
+  for (const r of rows) obs[r.idx.join(':')] = [r.v];
+  return { data: { structures: [{ dimensions: { observation: dimsDef.map(d => ({ id: d.id, values: d.values.map(id => ({ id })) })) } }], dataSets: [{ observations: obs }] } };
+}
+
+test('parseOecdSdmx2: scale násobí ČR, trend i průměr OECD bez float šumu (0,76 × 100 = 76)', () => {
+  const countries = ['CZE', 'AUT', 'DEU', 'FRA', 'ESP', 'ITA'];
+  const vals = [0.76, 0.5, 0.6, 0.7, 0.8, 0.9];
+  const fx = mkFixture(
+    [{ id: 'REF_AREA', values: countries }, { id: 'TIME_PERIOD', values: ['2024'] }],
+    countries.map((c, i) => ({ idx: [i, 0], v: vals[i] })));
+  const r = parseOecdSdmx2(fx, { dims: {}, scale: 100 });
+  assert.equal(r.cz.value, 76);
+  assert.deepEqual(r.trend, [{ year: 2024, value: 76 }]);
+  assert.equal(r.benchmark.oecd, 71); // (76+50+60+70+80+90)/6 = 71
+});
+
+test('parseOecdSdmx2: scale 0,1 (na 1 000 živě narozených → %)', () => {
+  const countries = ['CZE', 'AUT', 'DEU', 'FRA', 'ESP', 'ITA'];
+  const fx = mkFixture(
+    [{ id: 'REF_AREA', values: countries }, { id: 'TIME_PERIOD', values: ['2024'] }],
+    countries.map((c, i) => ({ idx: [i, 0], v: c === 'CZE' ? 262.5 : 300 })));
+  const r = parseOecdSdmx2(fx, { dims: {}, scale: 0.1 });
+  assert.equal(r.cz.value, 26.25);
+});
+
+test('parseOecdSdmx2: requireAll vyřadí rok/zemi s neúplnou sadou členů součtu', () => {
+  const countries = ['CZE', 'AUT'];
+  const fx = mkFixture(
+    [{ id: 'REF_AREA', values: countries }, { id: 'AGE', values: ['A', 'B', 'C'] }, { id: 'TIME_PERIOD', values: ['2023', '2024'] }],
+    [
+      // CZE 2023: A+B+C = 60; CZE 2024: jen A+B (chybí C)
+      { idx: [0, 0, 0], v: 10 }, { idx: [0, 1, 0], v: 20 }, { idx: [0, 2, 0], v: 30 },
+      { idx: [0, 0, 1], v: 10 }, { idx: [0, 1, 1], v: 20 },
+    ]);
+  const loose = parseOecdSdmx2(fx, { dims: { AGE: ['A', 'B', 'C'] } });
+  assert.equal(loose.cz.year, 2024);
+  assert.equal(loose.cz.value, 30);
+  const strict = parseOecdSdmx2(fx, { dims: { AGE: ['A', 'B', 'C'] }, requireAll: true });
+  assert.equal(strict.cz.year, 2023);
+  assert.equal(strict.cz.value, 60);
+});
+
+test('parseOecdSdmx2: yearFrom interval_end čte „2023-01-01/P2Y“ jako rok 2024', () => {
+  const fx = mkFixture(
+    [{ id: 'REF_AREA', values: ['CZE'] }, { id: 'TIME_PERIOD', values: ['2023-01-01/P2Y'] }],
+    [{ idx: [0, 0], v: 90 }]);
+  assert.equal(parsePeriodYear('2023-01-01/P2Y', 'interval_end'), 2024);
+  assert.equal(parsePeriodYear('2023', 'interval_end'), 2023);
+  assert.equal(parsePeriodYear('2023', undefined), 2023);
+  const r = parseOecdSdmx2(fx, { dims: {}, yearFrom: 'interval_end' });
+  assert.equal(r.cz.year, 2024);
+  assert.equal(r.cz.value, 90);
+});
+
+test('parseOecdSdmx2: nejednoznačný filtr (dvě pozorování pro ČR a rok) vyhodí chybu', () => {
+  const fx = mkFixture(
+    [{ id: 'REF_AREA', values: ['CZE'] }, { id: 'SEX', values: ['F', 'M'] }, { id: 'TIME_PERIOD', values: ['2024'] }],
+    [{ idx: [0, 0, 0], v: 1 }, { idx: [0, 1, 0], v: 2 }]);
+  assert.throws(() => parseOecdSdmx2(fx, { dims: {} }), /nejednozna/);
+  assert.equal(parseOecdSdmx2(fx, { dims: { SEX: 'F' } }).cz.value, 1);
+});
+
+test('mapping oecd_sdmx2: každý záznam má agency, dataflow, version a dims; benchmark:false jen boolean', () => {
+  const m = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ingest', 'mapping', 'oecd_sdmx2_codes.json'), 'utf8')).indicators;
+  for (const [id, e] of Object.entries(m)) {
+    assert.ok(e.dataflow && e.version && e.dims, `${id}: chybí dataflow/version/dims`);
+    if ('benchmark' in e) assert.equal(typeof e.benchmark, 'boolean', id);
+    if ('scale' in e) assert.ok(e.scale > 0, id);
+  }
+  assert.equal(m.cezarsky_rez_pct.scale, 0.1);
+  assert.equal(m.farmaceuti_per_100k.scale, 100);
+  assert.equal(m.vydaje_prevence_pct.version, '1.1');
 });

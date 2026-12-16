@@ -9,17 +9,9 @@
   "direction": "context_dependent",
   "data_source": {
     "primary": {
-      "type": "sdmx",
-      "endpoint": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_WFMI@DF_HEALTH_WFMI,/CZE.......?startPeriod=2015&dimensionAtObservation=AllDimensions&format=jsondata",
-      "dataset": "OECD Health Statistics — Health workforce migration (DSD_HEALTH_WFMI@DF_HEALTH_WFMI). Za Česko do sady vykazují Ministerstvo zdravotnictví a ÚZIS z Národního registru zdravotnických pracovníků (NRZP).",
-      "dimensions": {
-        "MEASURE": "HW (stav) / HW_AI (roční příliv)",
-        "UNIT_MEASURE": "PT_WR_PRF_HLTH (% pracovníků v téže profesi) / PS (osoby)",
-        "TRAINING_PLACE": "FOREIGN",
-        "HEALTH_PROF": "PHYS (lékaři)",
-        "ORIGIN": "W (svět celkem) + jednotlivé země vzdělání",
-        "TIME_PERIOD": "2015–2024"
-      }
+      "type": "oecd_sdmx2",
+      "dataflow": "OECD.ELS.HD,DSD_HEALTH_WFMI@DF_HEALTH_WFMI",
+      "note": "OECD DF_HEALTH_WFMI, MEASURE=HW, lékaři (PHYS) vzdělaní v zahraničí (TRAINING_PLACE=FOREIGN, ORIGIN=W), % všech lékařů. Čte se živě ze SDMX."
     },
     "fallback": {
       "type": "publication",
@@ -66,5 +58,5 @@
   "framework": "monitoring",
   "dimension": "dostupnost",
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }

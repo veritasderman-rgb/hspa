@@ -72,6 +72,32 @@
       "decimals": 1,
       "source_name": "MZ ČR / ÚZIS — otevřená data Psychiatrická péče: Re-hospitalizace lidí s duševním onemocněním (NRHZS)",
       "source_url": "https://data.mzcr.cz/data/distribuce/269/dusevni-onemocneni-rehospitalizace.csv"
+    },
+    "pacienti_osetreni_zzs": {
+      "_note": "NR-04-22 Pacienti ošetření ZZS (NRHZS). Hodnota = součet pocet_pacientodnu za rok / 1000 (tis. pacientodnů). Gzip ~6 MB, ~2,26 mil. řádků. Ověřeno živě 2026-12-16: 2024 = 1 050 015 → 1050,0; celá řada 2010–2024 sedí s kartou.",
+      "dist_id": 435,
+      "file": "Otevrena-data-NR-04-22-pacienti-zdravotnicka-zachranna-sluzba.csv.gz",
+      "mode": "aggregate_sum",
+      "year_col": "rok",
+      "value_col": "pocet_pacientodnu",
+      "scale": 0.001,
+      "trend_years": 15,
+      "decimals": 1,
+      "source_name": "ÚZIS ČR — otevřená data NRHZS (NR-04-22)",
+      "source_url": "https://www.nzip.cz/data/2320-pacienti-zdravotnicka-zachranna-sluzba-otevrena-data"
+    },
+    "kojeni_pri_propusteni": {
+      "_note": "NR-10-13 Novorozenci v Česku (NRRZ), 1 řádek = 1 novorozenec. Hodnota = podíl záznamů s propusteni_vyziva == 1 (výlučné kojení) ze všech záznamů roku narození. Gzip ~16 MB. Ověřeno živě 2026-12-16: 2024 = 62 550 / 83 272 = 75,1 %; body 2003, 2010, 2015, 2019–2024 sedí s kartou.",
+      "dist_id": 466,
+      "file": "Otevrena-data-NR-10-13-novorozenci-cesko.csv.gz",
+      "mode": "microdata_ratio",
+      "year_col": "rok_narozeni",
+      "flag_col": "propusteni_vyziva",
+      "flag_value": "1",
+      "trend_years": 25,
+      "decimals": 1,
+      "source_name": "ÚZIS ČR · NRRZ — otevřená data Novorozenci v Česku (NR-10-13)",
+      "source_url": "https://www.nzip.cz/data/2515-novorozenci-cesko-otevrena-data"
     }
   }
 }

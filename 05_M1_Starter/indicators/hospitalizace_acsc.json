@@ -9,6 +9,11 @@
   "direction": "lower_is_better",
   "data_source": {
     "primary": {
+      "type": "oecd_sdmx2",
+      "dataflow": "OECD.ELS.HD,DSD_HCQO@DF_PC",
+      "note": "Odvratitelné hospitalizace = součet tří řad OECD HCQO DF_PC (věk 15+, obě pohlaví, standardizováno): astma + CHOPN (ASCOCOMP), srdeční selhání (ADMRCHFL), diabetes (ADMRDBUC), na 100 000 obyvatel; součet se počítá fetcherem (require_all). Definice odpovídá OECD Health at a Glance 2025, ne původnímu seznamu MKN-10 z NRH."
+    },
+    "fallback": {
       "type": "uzis_nrh",
       "note": "NRH dlouhodobá řada — filtr MKN-10 J18, J44, J45, I50, E10, E11, K25, K26, I20, L03 (AHRQ ACSC seznam)."
     }
@@ -76,5 +81,7 @@
       "note": "K patient_story, 4. odstavec (telemonitoring u srdečního selhání). 65 studií neinvazivního a 27 studií invazivního domácího telemonitoringu, 36 549 pacientů se srdečním selháním, průměrné sledování 11,5 měsíce: první hospitalizace pro srdeční selhání OR 0,81 (95% CI 0,74–0,88), celková úmrtnost OR 0,84 (0,77–0,93). Oprava z roku 2025 (PMID 40838796) změnila souhrnný odhad celkových hospitalizací pro srdeční selhání z 0,85 (0,76–0,96) na HR 0,82 (0,72–0,92), závěry beze změny. Metody telemonitoringu jsou různorodé. Efekt platí pro pacienty se srdečním selháním, ne pro populační míru ACSC, a evidence je zahraniční.",
       "verified_at": "2026-12-13"
     }
-  ]
+  ],
+  "verification_status": "verified",
+  "verified_at": "2026-12-16"
 }

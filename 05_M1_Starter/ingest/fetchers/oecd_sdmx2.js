@@ -229,7 +229,8 @@ export async function fetchOecdSdmx2Indicator(indicatorId, mapping, opts = {}) {
   const out = {
     cz: parsed.cz,
     trend: parsed.trend,
-    benchmark: parsed.benchmark,
+    // mapping.benchmark === false: benchmark se z OECD nepřebírá (ručně doložený průměr v seedu zůstane).
+    benchmark: mapping.benchmark === false ? {} : parsed.benchmark,
     source: {
       name: mapping.source_name ?? 'OECD Health Statistics',
       url: mapping.source_url ?? 'https://data-explorer.oecd.org/',

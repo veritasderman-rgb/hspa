@@ -9,15 +9,9 @@
   "direction": "higher_is_better",
   "data_source": {
     "primary": {
-      "type": "oecd",
-      "endpoint": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_REAC_EMP@DF_PHST,/.HSE.10P3HB......?startPeriod=2014&format=csvfilewithlabels",
-      "dataset": "OECD Health Statistics — Pharmacists (DF_PHST), práce ve zdravotnictví a sociální péči, Practicing, počet na 1 000 obyvatel (v indikátoru přepočteno na 100 000)",
-      "dimensions": {
-        "country": "CZE",
-        "measure": "practising_pharmacists",
-        "unit": "per_100000_population"
-      },
-      "note": "ČR 2024: 0,76 na 1 000 obyvatel, tedy 76 na 100 000 (stejná hodnota jako 2023; 2022 = 77). V řadě OECD je zlom v roce 2022 (příznak B)."
+      "type": "oecd_sdmx2",
+      "dataflow": "OECD.ELS.HD,DSD_HEALTH_REAC_EMP@DF_PHST",
+      "note": "OECD DF_PHST, praktikující farmaceuti na 1 000 obyvatel × 100 = na 100 000 (fetcher: mapping.scale 100). Čte se živě ze SDMX."
     },
     "fallback": {
       "type": "eurostat",
@@ -57,5 +51,5 @@
   "framework": "hspa",
   "dimension": "dostupnost",
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }
