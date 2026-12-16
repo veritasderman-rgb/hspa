@@ -142,6 +142,7 @@ export const STATIC_PAGES = [
   { loc: '/simulator.html', priority: '0.6', changefreq: 'monthly' },
   { loc: '/kviz.html', priority: '0.5', changefreq: 'monthly' },
   { loc: '/autor-florence.html', priority: '0.4', changefreq: 'monthly' },
+  { loc: '/autor-ignac.html', priority: '0.4', changefreq: 'monthly' },
 ];
 
 const TODAY = new Date().toISOString().slice(0, 10);

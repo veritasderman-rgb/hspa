@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-16 — Styl psaní bez AI vzorců a druhá persona: glosátor Ignác
+
+- **PR**: `claude/styl-psani-glosator-ignac`, třída C (prompty rutiny a editora)
+- **Co**: Nový `docs/styl-psani.md` (jak psát, aby text nezněl jako stroj; tabulka zakázaných vzorců), závazný pro všechny texty rutiny. Nová persona **Ignác**, AI glosátor pojmenovaný po Ignáci Semmelweisovi: karta `docs/persona-ignac.md`, stránka `autor-ignac.html`, byline v `src/clanky.js` podle `<meta name="hspa-author" content="ignac">`, blok rutiny § 8.8 (úterý a pátek, nejvýš 1 glosa k už vydanému článku Florence), kontrola editora B2.
+- **Proč**: Vydavatel chtěl, aby texty nezněly jako AI, a aby redakční články Florence doplňoval glosátor, který píše výrazně drsněji.
+- **Důsledek**: Florence zůstává věcná; ostrý tón patří jen glosám. **Glosa nepřináší nová fakta** (čísla jen ze zdrojového článku a registru tvrzení), kritizuje rozhodnutí a instituce, ne lidi, a nepřisuzuje úmysl. Glosy o VZP a zdravotních pojišťovnách (střet zájmů vydavatele), glosy jmenující osobu a první tři glosy vůbec jdou do karantény `_review_note` a vydává je až vydavatel. Glosa se nepočítá do stropu 1 článku za běh a neposouvá frontu.
+
 ## 2026-12-11 — Kauzovník: kauzy a krize zdravotnictví od roku 1989 (nová stránka kauzy.html)
 
 - **PR**: `claude/kauzovnik`, třída C (nová stránka webu, data o osobách)

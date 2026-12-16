@@ -80,14 +80,26 @@ Checkout větve lokálně (`git fetch origin <branch> && git checkout <branch>`)
 - Byline AI a odkaz na zdroje na místě (test `inject-article-seo` / struktura článku).
 
 **D · Rozsah a bezpečnost**
-- ⛔ Diff odpovídá názvu PR a stropům rutiny (≤ 1 nový článek, ≤ 1 indikátor, ≤ 5 revizí).
+- ⛔ Diff odpovídá názvu PR a stropům rutiny (≤ 1 nový článek, ≤ 1 glosa v úterý a pátek, ≤ 1 indikátor, ≤ 5 revizí).
   Něco navíc = nález, i když je to „užitečné".
 - ⛔ Žádné změny tříd C propašované pod labelem B (přepočítej branou lokálně).
 - Žádné nové externí skripty, trackery, iframe bez facade; žádné klíče ani e-maily v diffu.
 
+**B2 · Glosa** (jen PR s `clanek-glosa-*.html`; mantinely v `docs/persona-ignac.md`)
+- ⛔ Každé číslo a věcné tvrzení glosy je ve zdrojovém článku (`glosa_k`), jeho databoxu
+  nebo v `data/claims.json`. Nový fakt nebo nový zdroj = nález.
+- ⛔ Žádné jméno mimo veřejného funkcionáře ve funkci s doloženým výrokem či rozhodnutím;
+  žádná urážka, vulgarismus ani přisouzený úmysl („lže“, „kryje“, „korupce“).
+- ⛔ Glosa o VZP, jiné zdravotní pojišťovně nebo orgánu, kde vydavatel zasedá, glosa
+  jmenující osobu a první tři glosy vůbec mají v `articles.json` `_review_note`.
+- ⛔ `<meta name="hspa-author" content="ignac">` na místě, odkaz na zdrojový článek
+  v glose i zpětný odkaz v článku; ve zdrojovém článku žádná jiná změna.
+- Stejný metr: stejně ostrá by glosa byla, kdyby šlo o jinou vládu, stranu nebo kraj.
+
 **E · Kvalita textu** (jen poznámky, neblokuje)
 - Titulek říká hlavní věc, perex nese číslo, závěr neslibuje a nepredikuje.
-- Jazyk podle `docs/conventions.md`; glosářové termíny existují.
+- Jazyk podle `docs/conventions.md` a `docs/styl-psani.md` (zakázané vzorce z tabulky
+  v textu nejsou); glosářové termíny existují.
 
 **Rozhodnutí**
 - 0 nálezů ⛔ → `merge_pull_request` (merge commit). Poznámky E dej do review jen
