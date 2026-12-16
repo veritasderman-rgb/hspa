@@ -687,14 +687,19 @@ v `docs/persona-ignac.md`; ten soubor přečti celý před každou glosou.
      článku jen v rozsahu čísel, která glosa použila;
    - audit komentář: `creation_phase: rutina+glosa`, do `notes` id zdrojového článku
      a tezi jednou větou.
-5. **Zpětný odkaz.** Do zdrojového článku Florence vlož před `aside.article-databox` jeden
-   `aside.article-callout` s `ed-kicker` „Glosa“ a odkazem „Ignác k tomu: {titulek glosy} →“.
-   Jinou změnu ve zdrojovém článku nedělej; `audit-status` článku se tím nemění.
+5. **Zpětný odkaz nevkládej ručně.** Do zdrojového článku Florence nezasahuj vůbec.
+   Odkaz „Ignác k tomu: {titulek glosy} →“ do něj za běhu vloží `src/clanky.js`
+   (`findPublishedGlosa`) podle pole `glosa_k`, a to až ve chvíli, kdy je glosa
+   vydaná. Statický odkaz by zveřejnil glosu, která ještě čeká ve frontě nebo
+   v karanténě.
 6. **`data/articles.json`.** Záznam jako v § 8.5 s `id: "glosa-{slug}"`, `kind: "article"`,
    `creation_phase: "glosa"`, `glosa_k: "{id zdrojového článku}"`, `tag`, `rubric`,
    `topics` a `linked_indicators` převzaté ze zdrojového článku (jen indikátory, jejichž
    čísla glosa použila; aspoň jeden). **Slot**: glosa frontu článků neposouvá,
    `scheduled_for` = zítřek (nikdy dnešek), i když na ten den vychází článek.
+   `scripts/publish-scheduled.js` vede glosy vlastní kolejí (`isGlosa`,
+   `pickGlosyToPublish`): do denní kvóty článků se nepočítají, vyjde nejvýš jedna
+   denně a jen když je její zdrojový článek už vydaný.
 7. **Karanténa.** Přidej do záznamu `"_review_note": "glosa — čeká na schválení vydavatele:
    {důvod}"` (cron ji pak sám nevydá, § redakce), když platí cokoli z toho:
    - v `data/articles.json` jsou méně než 3 vydané glosy (ladění tónu);
