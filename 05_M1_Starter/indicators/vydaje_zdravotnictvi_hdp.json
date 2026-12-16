@@ -9,11 +9,15 @@
   "direction": "context_dependent",
   "data_source": {
     "primary": {
-      "type": "csu_sha",
-      "note": "ČSÚ publikuje SHA report ročně.",
-      "_dev_notes": [
-        "Endpoint v DataStat dohledat v https://vdb.czso.cz/vdbvo2/faces/cs/index.jsf"
-      ]
+      "type": "csu_datastat",
+      "endpoint": "https://data.csu.gov.cz/api/dotaz/v1/data/sady/ZDR01",
+      "dataset": "ČSÚ DataStat: čitatel sada ZDR01 (výdaje za zdravotní péči celkem podle SHA 2011, ukazatel 7562, HF=0, HC=0, mil. Kč), jmenovatel sada WNUC03A (hrubý domácí produkt, běžné ceny, ukazatel 9988R, mil. Kč)",
+      "dimensions": {
+        "uzemi": "CZ",
+        "metrika": "ZDR01 celkem / WNUC03A HDP × 100",
+        "obdobi": "ročně od 2010"
+      },
+      "note": "Čte fetcher ingest/fetchers/csu.js (registr csu_datasets.js) přímým GET na obě sady (JSON-stat 2.0, stabilní kódy). 2024: 696 817,5 / 8 069 326 mil. Kč = 8,64 %. HDP se při revizích národních účtů zpětně mění, proto se může posunout i podíl za starší roky. Dřívější XLSX fetcher ingest/fetchers/csu_sha.js zapisuje do ingest/cache/csu_sha/ a transform ho nečte; URL příloh se navíc mění s každou edicí."
     },
     "fallback": {
       "type": "oecd",
@@ -34,9 +38,9 @@
     "ČSÚ",
     "OECD"
   ],
-  "method_notes": "Pro signal: pod OECD průměrem o > 5 % = warn (možná podfinancování), o > 10 % = bad. Nad průměrem nemusí být lepší. Ověřeno 30. 10. 2026 proti OECD SHA (DF_SHA, % HDP): ČR 8,65 % (2024), shoda s ČSÚ. Průměr OECD 9,29 (38 zemí, 2024) odpovídá benchmarku 9,3. Benchmark EU 10,4 je vážený agregát EU27 (prostý průměr zemí EU v datech OECD by byl 8,85). Řada 2019–2024 převzata z OECD SHA (dřívější seed řada 9,2 / 8,9 / 8,7 / 8,4 pro 2020–2023 zdroji neodpovídala).",
+  "method_notes": "Pro signal: pod OECD průměrem o > 5 % = warn (možná podfinancování), o > 10 % = bad. Nad průměrem nemusí být lepší. Živě z ČSÚ DataStat (ZDR01 / WNUC03A) od 16. 12. 2026: ČR 8,64 % (2024); OECD SHA (DF_SHA, % HDP) ověřené 30. 10. 2026 uvádí 8,65 %. Průměr OECD 9,29 (38 zemí, 2024) odpovídá benchmarku 9,3. Benchmark EU 10,4 je vážený agregát EU27 (prostý průměr zemí EU v datech OECD by byl 8,85). Řada 2019–2024 se shoduje s ČSÚ DataStat i s OECD SHA (dřívější seed řada 9,2 / 8,9 / 8,7 / 8,4 pro 2020–2023 zdroji neodpovídala).",
   "limitations": "Vyšší výdaje neznamenají automaticky lepší výsledky. Direction kontextově závislý.",
-  "patient_story": "Ministerstvo financí, příprava státního rozpočtu, jednání o úhradové vyhlášce. „Pojišťovny chtějí navýšení o 28 mld., my máme možný strop 18.\" V této matematice se rozhoduje, kolik Češi v dalším roce na zdravotnictví vyhradí — a indikátor „výdaje na zdravotnictví jako % HDP\" je výsledný součet, který tuto debatu reflektuje.\n\nVýdaje na zdravotnictví v ČR jsou 8,6 % HDP (2024, ČSÚ Zdravotnické účty, předběžné údaje publ. 11. 6. 2026). OECD průměr je 9,3 %, EU 10,4 % — Česko je signal neutral, mírně pod průměrem. V absolutní hodnotě 696,7 mld. Kč ročně, necelých 64 tis. Kč na obyvatele. Trend rostoucí (2000: 6,2 %, 2010: 7,2 %, 2023: 8,4 %, 2024: 8,6 %). Vysoký podíl tvoří veřejné zdravotní pojištění (514,2 mld. Kč, 73,8 %), zbytek ostatní veřejné zdroje (81,9 mld. Kč, 11,8 %) a přímé platby domácností (94,5 mld. Kč, 13,6 % — viz indikátor platba_z_kapsy_pct).\n\nStrukturálně český systém je financován primárně z příjmů ze zdravotního pojištění (13,5 % vyměřovacího základu zaměstnance + zaměstnavatele). Stát platí za státní pojištěnce (děti, důchodci, OSVČ minimální, ženy na MD/RD) paušál — ten je dlouhodobě nedostatečný a tvoří chronický rozpočtový tlak. Index 8,6 % HDP odráží kombinaci konzervativní fiskální politiky a nižší zdravotní inflace než v sousedních zemích.\n\nVýdaje na zdravotnictví jsou debatní agenda — víc neznamená automaticky lépe (US 17 % HDP, ale horší výsledky než EU). Politicky relevantní jsou: efektivita využití (DRG systém, hodnotová úhrada), distribuce mezi segmenty (lůžková 56 %, ambulantní 28 %, léky 10 %), a alokace (regiony, specializace). Česko by mělo směřovat k cca 9,5 % HDP do 2030 (CEFRES/MZ ČR analýza 2024), pokud chce dohnat západoevropský standard kvality. Indikátor v HSPA dashboardu sleduje výdaje jako klíčový kontextový parametr funkčnosti systému.",
+  "patient_story": "Ministerstvo financí, příprava státního rozpočtu, jednání o úhradové vyhlášce. „Pojišťovny chtějí navýšení o 28 mld., my máme možný strop 18.\" V této matematice se rozhoduje, kolik Češi v dalším roce na zdravotnictví vyhradí — a indikátor „výdaje na zdravotnictví jako % HDP\" je výsledný součet, který tuto debatu reflektuje.\n\nVýdaje na zdravotnictví v ČR jsou 8,6 % HDP (2024, ČSÚ Zdravotnické účty, DataStat sady ZDR01 a WNUC03A). OECD průměr je 9,3 %, EU 10,4 % — Česko je signal neutral, mírně pod průměrem. V absolutní hodnotě 696,8 mld. Kč ročně, necelých 64 tis. Kč na obyvatele. Trend rostoucí (2010: 7,5 %, 2019: 7,5 %, 2021: 9,2 % v covidovém roce, 2023: 8,4 %, 2024: 8,6 %). Vysoký podíl tvoří veřejné zdravotní pojištění (514,2 mld. Kč, 73,8 %), zbytek ostatní veřejné zdroje (81,9 mld. Kč, 11,8 %) a přímé platby domácností (94,5 mld. Kč, 13,6 % — viz indikátor platba_z_kapsy_pct).\n\nStrukturálně český systém je financován primárně z příjmů ze zdravotního pojištění (13,5 % vyměřovacího základu zaměstnance + zaměstnavatele). Stát platí za státní pojištěnce (děti, důchodci, OSVČ minimální, ženy na MD/RD) paušál — ten je dlouhodobě nedostatečný a tvoří chronický rozpočtový tlak. Index 8,6 % HDP odráží kombinaci konzervativní fiskální politiky a nižší zdravotní inflace než v sousedních zemích.\n\nVýdaje na zdravotnictví jsou debatní agenda — víc neznamená automaticky lépe (US 17 % HDP, ale horší výsledky než EU). Politicky relevantní jsou: efektivita využití (DRG systém, hodnotová úhrada), distribuce mezi segmenty (lůžková 56 %, ambulantní 28 %, léky 10 %), a alokace (regiony, specializace). Česko by mělo směřovat k cca 9,5 % HDP do 2030 (CEFRES/MZ ČR analýza 2024), pokud chce dohnat západoevropský standard kvality. Indikátor v HSPA dashboardu sleduje výdaje jako klíčový kontextový parametr funkčnosti systému.",
   "framework": "hspa",
   "dimension": "efektivita",
   "literature": [
@@ -80,5 +84,7 @@
       "note": "27 zemí OECD, 1991–2007, modely s fixními efekty zemí: 1% roční nárůst výdajů na zdravotnictví spojen se změnou naděje dožití od 0,020 % v USA po 0,121 % v Německu — efektivita výdajů se mezi zeměmi výrazně liší. Kvalitativní podklad pro větu patient_story, že víc neznamená automaticky lépe (USA); číslo 17 % HDP NENÍ z této studie.",
       "verified_at": "2026-11-01"
     }
-  ]
+  ],
+  "verification_status": "verified",
+  "verified_at": "2026-12-16"
 }

@@ -9,7 +9,7 @@
   "direction": "lower_is_better",
   "data_source": {
     "primary": {
-      "type": "eurostat",
+      "type": "eurostat_jsonstat",
       "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_nurse?format=JSON&lang=EN&geo=CZ&sex=T&unit=NR",
       "dataset": "Eurostat hlth_rs_nurse — Nurses by age and sex (počet osob, praktikující sestry s kvalifikací uznávanou v EU). Aktualizace datasetu 13. 7. 2026. Národním zdrojem je ÚZIS ČR (Národní registr zdravotnických pracovníků), data se sbírají společným dotazníkem Eurostat/OECD/WHO podle nařízení Komise (EU) 2022/2294.",
       "dimensions": {
@@ -18,14 +18,14 @@
         "age": "TOTAL, Y_LT25, Y25-34, Y35-44, Y45-54, Y55-64, Y65-74, Y_GE75; podíl 55+ = (Y55-64 + Y65-74 + Y_GE75) / TOTAL",
         "geo": "CZ (srovnání DE, AT, SK + průměr 14 zemí EU s úplným věkovým rozpadem)"
       },
-      "note": "Česko věkový rozpad sester do Eurostatu vykazuje od roku 2022. Počty CZ (TOTAL / 55–64 / 65–74 / 75+): 2022 86 235 / 16 997 / 4 347 / 499 → 21 843 = 25,3 %; 2023 86 086 / 17 492 / 4 869 / 606 → 22 967 = 26,7 %; 2024 87 159 / 18 300 / 5 254 / 718 → 24 272 = 27,8 % (přesně 27,85). Součet věkových skupin se ve všech třech letech rovná celku. Celek 87 159 (2024) je shodný s hlth_rs_prs2 (med_spec Nurses EU recognised qualification, wstatus PRACT). Hodnota je zapsaná ručně, stávající eurostat fetcher podíl z věkových skupin nepočítá.",
+      "note": "Česko věkový rozpad sester do Eurostatu vykazuje od roku 2022. Počty CZ (TOTAL / 55–64 / 65–74 / 75+): 2022 86 235 / 16 997 / 4 347 / 499 → 21 843 = 25,3 %; 2023 86 086 / 17 492 / 4 869 / 606 → 22 967 = 26,7 %; 2024 87 159 / 18 300 / 5 254 / 718 → 24 272 = 27,8 % (přesně 27,85). Součet věkových skupin se ve všech třech letech rovná celku. Celek 87 159 (2024) je shodný s hlth_rs_prs2 (med_spec Nurses EU recognised qualification, wstatus PRACT). Od 2026-12-16 podíl počítá fetcher (mapping eurostat_codes.json, derive.type=ratio): 24 272 / 87 159 = 27,8 % (2024). Benchmark 25,4 zůstává z karty (EU27 agregát se nepublikuje).",
       "verification": {
         "date": "2026-11-16",
         "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_nurse?format=JSON&lang=EN&geo=CZ&sex=T&unit=NR",
         "quote": "hlth_rs_nurse, geo=CZ, sex=T, unit=NR, 2024: TOTAL 87159, Y_LT25 2197, Y25-34 9522, Y35-44 20341, Y45-54 30827, Y55-64 18300, Y65-74 5254, Y_GE75 718; dataset updated 2026-07-13T11:00:00+0200",
         "note": "Staženo přímo z API Eurostatu 16. 11. 2026 a přepočteno; české hodnoty nemají příznak (žádné e/b/d). Německo, Rakousko a Litva mají u všech věkových skupin příznak e (odhad), Slovensko d (odlišná definice) a nevykazuje skupinu 75+.",
         "live_feasible": "eurostat",
-        "mapping_spec": "Dataset hlth_rs_nurse, geo=CZ, sex=T, unit=NR, freq=A; hodnota = (Y55-64 + Y65-74 + Y_GE75) / TOTAL × 100. Vyžaduje rozšíření eurostat fetcheru o výpočet podílu z více řad; benchmark = prostý průměr podílů zemí EU s úplným věkovým rozpadem (agregát EU27 se nepublikuje)."
+        "mapping_spec": "Dataset hlth_rs_nurse, geo=CZ, sex=T, unit=NR, freq=A; hodnota = (Y55-64 + Y65-74 + Y_GE75) / TOTAL × 100. Výpočet podílu z více řad je ve fetcheru (derive.type=ratio) od 2026-12-16; benchmark = prostý průměr podílů zemí EU s úplným věkovým rozpadem (agregát EU27 se nepublikuje)."
       }
     },
     "fallback": {
@@ -60,5 +60,7 @@
   "importance": "Sestry tvoří největší profesní skupinu zdravotnictví a bez nich nefungují lůžka, jednotky intenzivní péče, domácí péče ani dlouhodobá péče. Podíl sester ve věku 55 a více let je předstihový ukazatel: ukazuje riziko dřív, než se projeví zavřeným oddělením nebo odmítnutým pacientem. Když podíl roste a příliv mladších sester stagnuje, systém v horizontu deseti let přijde o velkou část zkušené pracovní síly právě v době, kdy kvůli stárnutí populace poptávka po ošetřovatelské péči poroste.\n\nZ pohledu HSPA jde o strukturální ukazatel pracovní síly, který se přímo dotýká dostupnosti (bude mít kdo pečovat?) a nepřímo kvality a bezpečnosti péče. Mezinárodní srovnatelnost metodiky Eurostatu umožňuje odlišit český vývoj od sdíleného evropského trendu.\n\nIndikátor se čte společně s hustotou sester (sestry_per_1000), počtem absolventů ošetřovatelství (absolventi_osetrovatelstvi_per_100k), platem sester (plat_sestry_platova_sfera) a podílem lékařů 55+ (podil_lekaru_55plus).",
   "patient_story": "Představte si modelovou situaci, ne skutečný případ: interní oddělení okresní nemocnice, noční směna. Službu mají tři sestry. Staniční je 61 let, druhé sestře 57 a třetí, nejmladší, 29. Staniční za rok může do důchodu a vedení zatím neví, kdo ji nahradí, protože na inzerát na místo všeobecné sestry se od jara přihlásila jediná uchazečka. Pro pacienty na oddělení se nic nemění, dokud obě starší sestry chodí do práce. Celý provoz ale stojí na lidech, kteří budou během několika let odcházet.\n\nČesko mělo v roce 2024 podle Eurostatu 27,8 % praktikujících sester ve věku 55 a více let. Průměr 14 členských států EU s úplnými daty je 25,4 %, Česko je pátá nejvyšší hodnota z nich. Ještě v roce 2022 přitom bylo starších sester 25,3 % a v roce 2023 26,7 %. Za dva roky tedy podíl stoupl o 2,5 procentního bodu, zatímco celkový počet sester zůstal kolem 86 až 87 tisíc. Sester ve věku 65 a více let přibylo ze 4 846 na 5 972.\n\nZa nárůstem stojí věková struktura. Nejpočetnější skupinou jsou sestry ve věku 45 až 54 let, v roce 2024 jich bylo 30 827, a ty se do deseti let samy přesunou do skupiny 55+. Mladších ročníků naopak ubývá: sester ve věku 25 až 34 let bylo v roce 2022 celkem 10 398, v roce 2024 už 9 522. Česká demografická studie z roku 2026 navíc upozorňuje, že sestry po dosažení důchodového věku pracují méně často než lékaři, takže jejich odchod přichází rychleji.\n\nPáky jsou dvě a obě jsou v rukou státu, krajů a zaměstnavatelů. První je příliv: kapacity bakalářského a vyššího odborného studia, podpora studujících a hlavně udržení absolventů v profesi v prvních letech praxe. Druhá je udržení zkušených sester: zkrácené úvazky, méně nočních směn a práce, která starší sestru fyzicky nevyčerpá. Kompetenci má ministerstvo zdravotnictví a ministerstvo školství, kraje jako zřizovatelé nemocnic a škol a zdravotní pojišťovny přes úhrady ošetřovatelské péče. Pro oddělení z modelové situace je otázka jednoduchá: kdo bude sloužit noční směnu za pět let.",
   "framework": "hspa",
-  "dimension": "dostupnost"
+  "dimension": "dostupnost",
+  "verification_status": "verified",
+  "verified_at": "2026-12-16"
 }

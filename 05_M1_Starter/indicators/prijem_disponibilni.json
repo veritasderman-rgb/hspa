@@ -18,7 +18,7 @@
         "uzemi": "CZ (ČR celkem; kraje jako NUTS 3 CZ010 až CZ080)",
         "ukazatel": "cisty_disponibilni_duchod_na_obyvatele"
       },
-      "note": "Sada se čte přímým GET požadavkem na uvedenou adresu (JSON-stat 2.0). Původně uváděný POST dotaz na dataset REG-DISP-DUCHOD je zastaralý. Hodnota pro ČR za rok 2024 je 399 747 Kč na obyvatele, řada 2015–2024 je v běžných cenách."
+      "note": "Sada se čte přímým GET požadavkem na uvedenou adresu (JSON-stat 2.0). Původně uváděný POST dotaz na dataset REG-DISP-DUCHOD je zastaralý. Hodnota pro ČR za rok 2024 je 399 747 Kč na obyvatele, řada 2015–2024 je v běžných cenách. Od 16. 12. 2026 sadu čte fetcher ingest/fetchers/csu.js (registr csu_datasets.js), hodnota je v kontraktu origin live."
     },
     "fallback": {
       "type": "csv",
@@ -52,6 +52,6 @@
   "method_notes": "Zdroj: ČSÚ, regionální účty (sada WNUC04), čistý disponibilní důchod domácností (sektor S.14) přepočtený na obyvatele. Hodnota pro ČR za rok 2024 je 399 747 Kč na obyvatele, o 4,4 % více než v roce 2023 (382 816 Kč). Údaj na úrovni NUTS 3 (kraje) vychází z regionálních účtů, nikoli z výběrového šetření EU-SILC. Hodnoty jsou v běžných cenách, takže růst zahrnuje i inflaci; pro mezikrajové srovnání životní úrovně je vhodné zohlednit regionální cenovou hladinu (Praha je nadhodnocená vyššími náklady na bydlení). Signál je nastaven jako neutral, protože indikátor je kontextový determinant, nikoli cíl kvality systému, a benchmark pro něj neexistuje.",
   "determinants": "Mezikrajové rozdíly v disponibilním důchodu odrážejí strukturu zaměstnanosti (podíl průmyslu vs. služeb a veřejného sektoru), míru nezaměstnanosti, vzdělanostní strukturu a věkové složení populace. Strukturálně postižené regiony (Ústecký, Karlovarský, Moravskoslezský) dlouhodobě vykazují nižší příjmy spojené s útlumem těžby a těžkého průmyslu; tyto kraje současně vykazují nejvyšší preventabilní úmrtnost a nejnižší naději dožití — ilustrace sociálního gradientu zdraví podle Dahlgrenova–Whiteheadova modelu.",
   "verification_status": "verified",
-  "verified_at": "2026-11-12",
+  "verified_at": "2026-12-16",
   "limitations": "Poslední rok 2024 je předběžný a může se při další revizi regionálních účtů změnit. Hodnoty jsou v běžných cenách, proto z nich nelze přímo číst růst reálné kupní síly. Údaj neříká nic o rozdělení příjmů uvnitř území, jde o průměr na obyvatele."
 }

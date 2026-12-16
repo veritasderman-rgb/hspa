@@ -28,6 +28,50 @@
       "decimals": 1,
       "source_name": "ÚZIS · NZIS — preventivní prohlídky (otevřená data NZIP)",
       "source_url": "https://www.nzip.cz/data/1781-preventivni-prohlidky-prakticti-lekari-stomatologove-otevrena-data"
+    },
+    "deti_ambulantni_psychiatrie": {
+      "_note": "OIS-04-03 Ambulantní péče v psychiatrii. SUM(pocet_pacientu) WHERE vek_kod=66000019 (0–19 let) za rok; součet přes kraje poskytovatele, pohlaví a skupiny diagnóz (pacient může být započten víckrát). Ověřeno živě 2026-12-16: 2024 = 66 954.",
+      "dist_id": 65,
+      "file": "Otevrena-data-OIS-04-03-ambulantni-pece-psychiatrie.csv",
+      "mode": "aggregate_sum",
+      "year_col": "rok",
+      "value_col": "pocet_pacientu",
+      "filter_col": "vek_kod",
+      "filter_value": "66000019",
+      "trend_years": 10,
+      "decimals": 0,
+      "source_name": "ÚZIS ČR · Psychiatrická péče (NZIS) — otevřená data OIS-04-03",
+      "source_url": "https://data.mzcr.cz/data/distribuce/65/Otevrena-data-OIS-04-03-ambulantni-pece-psychiatrie.csv"
+    },
+    "hospitalizace_deti_psychiatrie_akutni": {
+      "_note": "OIS-04-01 Akutní péče — psychiatrie. SUM(pocet_hospitalizaci) WHERE vek_kod=66000019 (do 20 let), všechny obory a způsoby ukončení. Ověřeno živě 2026-12-16: 2024 = 5 058.",
+      "dist_id": 264,
+      "file": "Otevrena-data-OIS-04-01-akutni-pece-psychiatrie.csv",
+      "mode": "aggregate_sum",
+      "year_col": "rok",
+      "value_col": "pocet_hospitalizaci",
+      "filter_col": "vek_kod",
+      "filter_value": "66000019",
+      "trend_years": 10,
+      "decimals": 0,
+      "source_name": "ÚZIS ČR · Psychiatrická péče (NZIS) — otevřená data OIS-04-01",
+      "source_url": "https://data.mzcr.cz/data/distribuce/264/Otevrena-data-OIS-04-01-akutni-pece-psychiatrie.csv"
+    },
+    "rehospitalizace_schizofrenie_30d": {
+      "_note": "Indikátor MERRPS č. 17 Re-hospitalizace lidí s duševním onemocněním. Hodnota = sloupec podil u řádku diagnoza '3.a. Schizofrenie (F20)' a ukazatel 'Procentuální podíl rehospitalizací do 30 dní…'. Řada před 2013 má zlom (20,2 → 13,8), trend proto od 2013. Soubor končí rokem 2021. Ověřeno živě 2026-12-16: 2021 = 15,6.",
+      "dist_id": 269,
+      "file": "dusevni-onemocneni-rehospitalizace.csv",
+      "mode": "aggregate_sum",
+      "year_col": "rok",
+      "value_col": "podil",
+      "filters": [
+        { "col": "diagnoza", "prefix": "3.a." },
+        { "col": "ukazatel", "prefix": "Procentuální podíl rehospitalizací do 30 dní" }
+      ],
+      "trend_years": 9,
+      "decimals": 1,
+      "source_name": "MZ ČR / ÚZIS — otevřená data Psychiatrická péče: Re-hospitalizace lidí s duševním onemocněním (NRHZS)",
+      "source_url": "https://data.mzcr.cz/data/distribuce/269/dusevni-onemocneni-rehospitalizace.csv"
     }
   }
 }

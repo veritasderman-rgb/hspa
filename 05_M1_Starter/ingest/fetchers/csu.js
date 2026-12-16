@@ -1,10 +1,13 @@
 // ČSÚ · DataStat fetcher (M3).
 //
 // Pro každý dataset z csu_datasets.js:
-//   1. zkusí primary (DataStat JSON API)
-//   2. při selhání zkusí fallback (CSV z KROK databáze)
-//   3. normalizuje na ploché observace { year, region, sex, age, value }
-//   4. uloží surovinu do ingest/cache/csu_<id>.json
+//   a) položka se `sada` (hlavní cesta): stáhne sadu DataStatu
+//      GET https://data.csu.gov.cz/api/dotaz/v1/data/sady/{sada} (JSON-stat 2.0),
+//      vybere řadu podle `select`, případně ji vydělí jmenovatelem z jiné sady
+//      a uloží roční observace { year, region:'CZ', value } do ingest/cache/csu_<id>.json
+//      (+ per-indikátor `source_label` a `trend_years` pro transform);
+//   b) starší tvar s `primary`/`fallback` (URL + CSV) zůstává podporován:
+//      zkusí primary, při selhání fallback, normalizuje na ploché observace.
 //
 // Souhrn všech datasetů: ingest/cache/csu_demografie.json
 //
@@ -15,7 +18,7 @@ import { fetchWithRetry } from '../lib/http.js';
 import { readCacheIfFresh, writeCache } from '../lib/cache.js';
 import { parseCsv } from '../lib/csv.js';
 import { isJsonStat, parseJsonStat } from '../lib/jsonstat.js';
-import { CSU_DATASETS } from './csu_datasets.js';
+import { CSU_DATASETS, DATASTAT_SADY_URL } from './csu_datasets.js';
 
 const SUMMARY_CACHE = 'csu_demografie.json';
 
@@ -83,10 +86,106 @@ export function normalizeCsv(text, { mapping, filter } = {}) {
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 /**
+ * Z JSON-stat sady DataStatu vybere jednu roční řadu.
+ * Všechny dimenze kromě času musí být v `select` určené jedním kódem;
+ * nevyjmenovaná dimenze s více položkami je chyba (řada by nebyla jednoznačná).
+ * @param {any} raw  JSON-stat 2.0 dataset
+ * @param {Record<string,string>} select
+ * @param {string} [timeDim]  časová dimenze (default z role.time, jinak 'CasR')
+ * @returns {Record<number, number>} rok → hodnota
+ */
+export function selectSeries(raw, select = {}, timeDim) {
+  if (!isJsonStat(raw)) throw new Error('odpověď není JSON-stat');
+  const tdim = timeDim ?? raw.role?.time?.[0] ?? 'CasR';
+  raw.id.forEach((dim, k) => {
+    if (dim === tdim) return;
+    if (select[dim] == null && raw.size[k] > 1) {
+      throw new Error(`dimenze ${dim} má ${raw.size[k]} položek, chybí v select`);
+    }
+  });
+  const out = {};
+  for (const o of parseJsonStat(raw)) {
+    if (!Object.entries(select).every(([d, v]) => String(o[d]) === String(v))) continue;
+    const year = Number(o[tdim]);
+    if (!Number.isFinite(year) || !Number.isFinite(o.value)) continue;
+    out[year] = o.value;
+  }
+  return out;
+}
+
+function roundTo(n, decimals) {
+  if (decimals == null) return n;
+  const f = 10 ** decimals;
+  return Math.round(n * f) / f;
+}
+
+/**
+ * Z čitatele (a volitelně jmenovatele) sestaví roční observace.
+ * Jmenovatel se páruje podle roku; roky bez obou hodnot vypadnou.
+ */
+export function buildSadaObservations(ds, numRaw, denRaw = null) {
+  const num = selectSeries(numRaw, ds.select);
+  const den = ds.denominator ? selectSeries(denRaw, ds.denominator.select) : null;
+  const scale = ds.scale ?? 1;
+  const obs = [];
+  for (const [y, v] of Object.entries(num)) {
+    let value = v;
+    if (den) {
+      const d = den[y];
+      if (d == null || d === 0) continue;
+      value = (v / d) * scale;
+    } else {
+      value = v * scale;
+    }
+    obs.push({ year: Number(y), region: 'CZ', sex: null, age: null, value: roundTo(value, ds.decimals) });
+  }
+  return obs.sort((a, b) => a.year - b.year);
+}
+
+/**
+ * Stáhne položku registru se `sada`. Sady se v rámci jednoho běhu stahují
+ * jen jednou (`sadaMemo`), protože jedna sada slouží více indikátorům.
+ */
+async function fetchSadaDataset(ds, { fetchImpl, sleepImpl, sadaMemo = new Map() } = {}) {
+  const get = async (sada) => {
+    if (!sadaMemo.has(sada)) {
+      const url = `${DATASTAT_SADY_URL}/${encodeURIComponent(sada)}`;
+      console.log(`  [csu] ${ds.id}: GET ${url}`);
+      sadaMemo.set(sada, fetchWithRetry(url, {
+        fetchImpl, sleepImpl, timeoutMs: 120_000,
+        headers: { 'User-Agent': CONFIG.csu.user_agent },
+      }));
+    }
+    return sadaMemo.get(sada);
+  };
+  const numRaw = await get(ds.sada);
+  const denRaw = ds.denominator ? await get(ds.denominator.sada) : null;
+  const observations = buildSadaObservations(ds, numRaw, denRaw);
+  if (observations.length === 0) throw new Error('sada nevrátila žádnou hodnotu pro select');
+  const url = `${DATASTAT_SADY_URL}/${ds.sada}`;
+  writeCache(`csu_${ds.id}.json`, {
+    id: ds.id,
+    source: 'datastat',
+    url,
+    sada: ds.sada,
+    select: ds.select,
+    denominator: ds.denominator ?? null,
+    denominator_url: ds.denominator ? `${DATASTAT_SADY_URL}/${ds.denominator.sada}` : null,
+    scale: ds.scale ?? 1,
+    trend_years: ds.trend_years ?? null,
+    source_label: ds.source ?? null,
+    updated: { [ds.sada]: numRaw?.updated ?? null, ...(ds.denominator ? { [ds.denominator.sada]: denRaw?.updated ?? null } : {}) },
+    fetched_at: new Date().toISOString(),
+    observations,
+  });
+  return { source: 'datastat', observations };
+}
+
+/**
  * Stáhne jeden dataset: zkusí primary, pak fallback.
  * @returns {Promise<{ source:'datastat'|'csv'|'cache', observations: any[] }>}
  */
-export async function fetchDataset(ds, { force = false, fetchImpl, sleepImpl } = {}) {
+export async function fetchDataset(ds, { force = false, fetchImpl, sleepImpl, sadaMemo } = {}) {
   const cacheName = `csu_${ds.id}.json`;
 
   if (!force) {
@@ -96,6 +195,8 @@ export async function fetchDataset(ds, { force = false, fetchImpl, sleepImpl } =
       return { source: 'cache', observations: cached.observations ?? [] };
     }
   }
+
+  if (ds.sada) return fetchSadaDataset(ds, { fetchImpl, sleepImpl, sadaMemo });
 
   // Primary: DataStat JSON
   try {
@@ -140,9 +241,10 @@ export async function fetchCsu(opts = {}) {
     failures: [],
   };
 
+  const sadaMemo = new Map();
   for (const [i, ds] of datasets.entries()) {
     try {
-      const result = await fetchDataset(ds, { force, fetchImpl, sleepImpl });
+      const result = await fetchDataset(ds, { force, fetchImpl, sleepImpl, sadaMemo });
       summary.datasets[ds.id] = {
         name: ds.name,
         source: result.source,

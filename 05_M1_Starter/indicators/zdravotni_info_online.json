@@ -9,7 +9,7 @@
   "direction": "higher_is_better",
   "data_source": {
     "primary": {
-      "type": "eurostat_sdmx",
+      "type": "eurostat_jsonstat",
       "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i",
       "dataset": "isoc_ci_ac_i — Internet use: seeking health information (indic_is=I_IHIF, unit=PC_IND, ind_type=IND_TOTAL)",
       "dimensions": {
@@ -18,7 +18,8 @@
         "ind_type": "IND_TOTAL",
         "age_range": "16-74",
         "geo": "CZ"
-      }
+      },
+      "note": "Fetcher drží max_year=2024 (CZ 2025 = 57,2 % má příznak zlomu řady b); po přeověření metodiky 2025 strop zrušit."
     },
     "fallback": {
       "type": "eurostat_databrowser",
@@ -63,5 +64,5 @@
   "framework": "monitoring",
   "dimension": "dostupnost",
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }

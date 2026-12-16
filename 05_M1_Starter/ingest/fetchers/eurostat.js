@@ -32,11 +32,68 @@ function buildUrl(mapping) {
   // ČR a EU agregát stáhneme jedním requestem (vícenásobné geo parametry)
   params.append(mapping.country_dim ?? 'geo', mapping.cz_code ?? 'CZ');
   if (mapping.eu_code) params.append(mapping.country_dim ?? 'geo', mapping.eu_code);
+  const derive = mapping.derive;
   for (const [k, v] of Object.entries(mapping.filter_extra ?? {})) {
+    // Dimenze odvozeného ukazatele (diff/ratio) se stahuje po více kategoriích níže.
+    if (derive && k === derive.dim) continue;
     params.append(k, v);
+  }
+  if (derive) {
+    for (const code of deriveCategories(derive)) params.append(derive.dim, code);
   }
   params.append('format', 'JSON');
   return `${CONFIG.eurostat.base}/${mapping.dataset}?${params.toString()}`;
+}
+
+function toList(v) {
+  if (v == null) return [];
+  return Array.isArray(v) ? v : [v];
+}
+
+/** Všechny kategorie dimenze, které odvozený ukazatel potřebuje stáhnout. */
+export function deriveCategories(derive) {
+  const first = derive.type === 'ratio' ? derive.numerator : derive.minuend;
+  const second = derive.type === 'ratio' ? derive.denominator : derive.subtrahend;
+  return [...new Set([...toList(first), ...toList(second)])];
+}
+
+/**
+ * Odvozený ukazatel z více kategorií jedné dimenze (např. rozdíl příjmových
+ * kvintilů QU1 − QU5, nebo podíl věkových skupin 55+ na celku). Mapping:
+ *   derive: { type: 'diff',  dim, minuend: [..], subtrahend: [..], round }
+ *   derive: { type: 'ratio', dim, numerator: [..], denominator: [..], scale: 100, round }
+ * Hodnota = součet kategorií (minuend − subtrahend, resp. čitatel / jmenovatel × scale)
+ * pro každý pár (země, rok). Pár, kterému chybí kterákoli z kategorií, se zahodí —
+ * částečný součet by dával nesmysl.
+ */
+export function applyDerive(observations, countryDim, derive) {
+  const first = toList(derive.type === 'ratio' ? derive.numerator : derive.minuend);
+  const second = toList(derive.type === 'ratio' ? derive.denominator : derive.subtrahend);
+  const groups = new Map(); // `${country}|${time}` -> { country, time, byCode: Map }
+  for (const o of observations) {
+    const key = `${o[countryDim]}|${o.time}`;
+    if (!groups.has(key)) groups.set(key, { country: o[countryDim], time: o.time, byCode: new Map() });
+    groups.get(key).byCode.set(o[derive.dim], o.value);
+  }
+  const f = 10 ** (derive.round ?? 2);
+  const out = [];
+  for (const g of groups.values()) {
+    const all = [...first, ...second];
+    if (!all.every(c => g.byCode.has(c) && g.byCode.get(c) != null)) continue;
+    const sum = (codes) => codes.reduce((a, c) => a + g.byCode.get(c), 0);
+    let value;
+    if (derive.type === 'ratio') {
+      const den = sum(second);
+      if (!den) continue;
+      value = (sum(first) / den) * (derive.scale ?? 100);
+    } else if (derive.type === 'diff') {
+      value = sum(first) - sum(second);
+    } else {
+      throw new Error(`Neznámý typ derive: ${derive.type}`);
+    }
+    out.push({ [countryDim]: g.country, time: g.time, value: Math.round(value * f) / f });
+  }
+  return out;
 }
 
 function pickLatestForCountry(observations, countryDim, code) {
@@ -98,13 +155,23 @@ export async function fetchEurostatIndicator(indicatorId, mapping, opts = {}) {
   const raw = await fetchWithRetry(url, { fetchImpl, sleepImpl });
   const countryDim = mapping.country_dim ?? 'geo';
   let observations = parseJsonStat(raw);
+  if (mapping.derive) {
+    observations = applyDerive(observations, countryDim, mapping.derive);
+  }
   if (mapping.aggregate === 'annual_mean') {
     observations = aggregateAnnualMean(observations, countryDim, { minPeriods: mapping.min_periods ?? 12 });
   }
 
+  // Volitelný strop roku: drží poslední srovnatelný rok, když novější má zlom řady
+  // (příznak b) nebo jinou metodiku. Je to vědomé zmrazení — v _doc mappingu uveď důvod.
+  if (mapping.max_year != null) {
+    observations = observations.filter(o => Number(o.time ?? o.TIME_PERIOD ?? o.year) <= mapping.max_year);
+  }
+
   const cz = pickLatestForCountry(observations, countryDim, mapping.cz_code);
   const eu = mapping.eu_code ? pickLatestForCountry(observations, countryDim, mapping.eu_code) : null;
-  const trend = buildTrend(observations, countryDim, mapping.cz_code);
+  // Délka trendu: default 5 let; `trend_years` v mappingu ji prodlouží u ukazatelů s delší řadou.
+  const trend = buildTrend(observations, countryDim, mapping.cz_code, mapping.trend_years ?? 5);
 
   // Volitelný přepočet jednotky. Např. demo_frate vrací plodnost jako „počet
   // na ženu" (0,00563) — scale:1000 dá „na 1000 žen" (5,63). Když `scale`

@@ -9,16 +9,16 @@
   "direction": "higher_is_better",
   "data_source": {
     "primary": {
-      "type": "uzis_nrrz",
-      "endpoint": "https://datanzis.uzis.gov.cz/data/NR-10-NRRZ-NAR/NR-10-06/novorozenci-propusteni.csv.gz",
-      "dataset": "Novorozenci a informace o propuštění — otevřená data Národního registru reprodukčního zdraví (NRRZ, modul novorozenců), pole propusteni_vyziva",
-      "note": "ÚZIS ČR zveřejňuje na Národním portálu otevřených dat (data.mzcr.cz, resp. NZIP.cz) záznamovou datovou sadu o propuštěných novorozencích za období 1. 1. 2000 – 31. 12. 2022 (aktualizace ročně). Pole propusteni_vyziva kóduje způsob výživy při propuštění: 1 = plně kojeno, 2 = kojeno a dokrmováno, 3 = umělá výživa. Hodnota indikátoru = počet záznamů s kódem 1 dělený počtem všech záznamů se známým způsobem výživy v daném roce narození × 100. Za rok 2022 vychází 73,4 %. Pro roky 2023–2025 hodnoty přebíráme z novějšího datového souhrnu NZIP „Novorozenci podle výživy při propuštění a poskytovatele zdravotních služeb“ (NR-10-12, verze 2026-01, období 2016–2025), který tutéž registrovou řadu agreguje po jednotlivých porodnicích a krajích, se stratifikací podle způsobu porodu a porodní hmotnosti; podíl výlučného kojení za rok 2022 v něm vychází shodně 73,4 %, což potvrzuje návaznost obou zdrojů.",
+      "type": "nzip_opendata",
+      "format": "csv.gz",
+      "endpoint": "https://data.mzcr.cz/data/distribuce/466/Otevrena-data-NR-10-13-novorozenci-cesko.csv.gz",
+      "dataset": "ÚZIS ČR — otevřená data NR-10-13 „Novorozenci v Česku“ (NRRZ, modul novorozenců), individuální záznamy 1 řádek = 1 novorozenec, rok narození 2000–2024; katalogová stránka https://www.nzip.cz/data/2515-novorozenci-cesko-otevrena-data, schéma https://data.mzcr.cz/data/schemata/466/Otevrena-data-NR-10-13-novorozenci-cesko.csv-metadata.json",
       "dimensions": {
-        "vyziva": "1 = plně kojeno / 2 = kojeno a dokrmováno / 3 = umělá výživa",
-        "rok": "rok narození (2000–2022)",
-        "rozpad": "dostupný podle gestačního stáří, porodní hmotnosti a způsobu porodu (císařský řez vs. vaginální)",
-        "uzemi": "ČR celkem (registr je celostátní, územní rozpad na úrovni porodnic/krajů je v NRRZ, nikoli v otevřené sadě)"
-      }
+        "rok_narozeni": "2000 – poslední uzavřený rok (aktuálně 2024)",
+        "propusteni_vyziva": "číselník NRRZ (data.mzcr.cz distribuce 388, reprodukcni-zdravi-ciselnik.csv): 1 = výlučné kojení, 2 = dokrm formulí, 3 = formule, 4 = parenterální, 5 = ne – úmrtí po porodu; prázdné = nevyplněno"
+      },
+      "mapping": "ingest/mapping/nzip_opendata_codes.json → kojeni_pri_propusteni (microdata_ratio, flag propusteni_vyziva == 1, jmenovatel = všechny záznamy roku)",
+      "note": "Živě od 2026-12-16 přes ingest/fetchers/nzip_opendata.js. Ověřeno 2026-12-16 přepočtem celé distribuce (Last-Modified 24. 10. 2025): 2024 62 550 / 83 272 = 75,12 %; 2023 67 467 / 90 361 = 74,66 %; 2022 73,40 %; 2021 72,42 %; 2020 73,52 %; 2019 79,08 %; 2015 81,70 %; 2010 85,73 %; 2003 90,92 % — všechny body řady v kartě sedí na desetinu. Jmenovatelem jsou všechny záznamy roku; nevyplněná výživa se vyskytuje jen do roku 2016 (nejvýš 0,26 % záznamů, 2000), od 2017 je jmenovatel totožný s „novorozenci se známou výživou“. Sada NR-10-13 nahrazuje zastaralou NR-10-06; rok 2025 v ní zatím není."
     },
     "fallback": {
       "type": "narrative_only",
@@ -38,6 +38,18 @@
       "note": "Definice: kategorie „Výlučné kojení“ (NZIP souhrn) = kód 1 „plně kojeno“ (CSV); název karty „Plné kojení“ je tedy v souladu s obsahem, karta to výslovně rozlišuje od „jakéhokoli kojení“. Jmenovatel: všechny živě narozené s vykázanou výživou při propuštění (kategorie výlučné kojení, dokrm formulí, formule, parenterální, bez výživy), ČR celkem včetně samostatných porodních asistentek. Reprodukce: součet řádků ČR celkem v xlsx dává 2023 74,66 %, 2024 75,11 %, 2025 77,50 %; kontrolní součet přes jednotlivé PZS dává 75,10 %. Řada 2016–2022 z xlsx se shoduje se starším CSV 2000–2022 (2022: 73,40 vs 73,44 %), CSV je označeno „[Zastaralé]“ a nahrazeno souhrnem NR-10-12 a sadou „Novorozenci v Česku“. Homogenita: skok 79,08 % (2019) na 73,52 % (2020) je přímo ve zdroji (dokrm 17 943 -> 24 043), řada přes zlom se nemá prezentovat jako trend. Poslední uzavřený rok: 2025 (77,5 %) je neuzavřený (export 9. 7. 2026), proto 2024 jako headline je správně. Benchmark 72,4 % je z průřezového šetření 17 zemí (matky samy uváděly, 2020–2022), ne ze stejného registru, a z primárního zdroje není, proto null. Plauzibilita v pořádku.",
       "live_feasible": "uzis_csv",
       "mapping_spec": "Pro 2016–2025: stáhnout https://www.nzip.cz/data/nrrz/datove-souhrny/Datovy-souhrn-NR-10-12-novorozenci-vyziva-pzs-2026-02.xlsx (název obsahuje měsíc vydání, stránka https://www.nzip.cz/data/1934-novorozenci-vyziva-pzs-datovy-souhrn odkaz aktualizuje), list Vyziva1, řádky kde sloupec A = „ČR celkem“, podle Rok narození (sloupec E): čitatel = sloupec F (výlučné kojení, vaginální) + sloupec L (výlučné kojení, císařský řez); jmenovatel = sloupec K (celkem vaginální) + sloupec Q (celkem císařský řez); hodnota = čitatel/jmenovatel*100. Pro 2000–2022 CSV (gzip) https://datanzis.uzis.gov.cz/data/NR-10-NRRZ-NAR/NR-10-06/novorozenci-propusteni.csv.gz: sloupec propusteni_vyziva==1 / všechny řádky pro rok_narozeni (nezastaralý nástupce: https://www.nzip.cz/data/2515-novorozenci-cesko-otevrena-data). Poslední rok souhrnu vždy vynechat jako neuzavřený."
+    },
+    "previous_primary": {
+      "type": "uzis_nrrz",
+      "endpoint": "https://datanzis.uzis.gov.cz/data/NR-10-NRRZ-NAR/NR-10-06/novorozenci-propusteni.csv.gz",
+      "dataset": "Novorozenci a informace o propuštění — otevřená data Národního registru reprodukčního zdraví (NRRZ, modul novorozenců), pole propusteni_vyziva",
+      "note": "ÚZIS ČR zveřejňuje na Národním portálu otevřených dat (data.mzcr.cz, resp. NZIP.cz) záznamovou datovou sadu o propuštěných novorozencích za období 1. 1. 2000 – 31. 12. 2022 (aktualizace ročně). Pole propusteni_vyziva kóduje způsob výživy při propuštění: 1 = plně kojeno, 2 = kojeno a dokrmováno, 3 = umělá výživa. Hodnota indikátoru = počet záznamů s kódem 1 dělený počtem všech záznamů se známým způsobem výživy v daném roce narození × 100. Za rok 2022 vychází 73,4 %. Pro roky 2023–2025 hodnoty přebíráme z novějšího datového souhrnu NZIP „Novorozenci podle výživy při propuštění a poskytovatele zdravotních služeb“ (NR-10-12, verze 2026-01, období 2016–2025), který tutéž registrovou řadu agreguje po jednotlivých porodnicích a krajích, se stratifikací podle způsobu porodu a porodní hmotnosti; podíl výlučného kojení za rok 2022 v něm vychází shodně 73,4 %, což potvrzuje návaznost obou zdrojů.",
+      "dimensions": {
+        "vyziva": "1 = plně kojeno / 2 = kojeno a dokrmováno / 3 = umělá výživa",
+        "rok": "rok narození (2000–2022)",
+        "rozpad": "dostupný podle gestačního stáří, porodní hmotnosti a způsobu porodu (císařský řez vs. vaginální)",
+        "uzemi": "ČR celkem (registr je celostátní, územní rozpad na úrovni porodnic/krajů je v NRRZ, nikoli v otevřené sadě)"
+      }
     }
   },
   "benchmark_source": {
@@ -119,5 +131,5 @@
     }
   ],
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }

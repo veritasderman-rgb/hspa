@@ -9,8 +9,15 @@
   "direction": "lower_is_better",
   "data_source": {
     "primary": {
-      "type": "mzcr_sha",
-      "note": "Národní zdravotní účty (SHA) — MZ ČR."
+      "type": "csu_datastat",
+      "endpoint": "https://data.csu.gov.cz/api/dotaz/v1/data/sady/ZDR01",
+      "dataset": "ČSÚ DataStat, sada ZDR01 „Výdaje za zdravotní péči podle zdroje financování a druhu zdravotní péče (mil. Kč)“ (SHA 2011), ukazatel 7562",
+      "dimensions": {
+        "citatel": "HF=HF3 (Domácnosti), HC=0 (celkem), Uz0=CZ",
+        "jmenovatel": "HF=0 (celkem), HC=0 (celkem), Uz0=CZ",
+        "metrika": "HF3 / celkem × 100"
+      },
+      "note": "Čte fetcher ingest/fetchers/csu.js (registr csu_datasets.js) přímým GET na sadu (JSON-stat 2.0). Sada má stabilní kód, nový rok přibude bez změny adresy. 2024: 94 503 / 696 817,5 mil. Kč = 13,56 %."
     },
     "fallback": {
       "type": "oecd",
@@ -31,9 +38,11 @@
     "MZ ČR",
     "MF ČR"
   ],
-  "method_notes": "Nižší OOP než OECD průměr = dobrá finanční ochrana. Trend klesá díky úhradovým mechanismům ZP. Ověřeno 30. 10. 2026 proti OECD SHA (HF.3): ČR 13,56 % (2024), shoda s ČSÚ. Prostý průměr OECD za rok 2024 je 19,3 (35 zemí), benchmark 18 odpovídá dřívější vlně; benchmark EU 15 je vážený agregát EU27. Řada 2019–2024 převzata z OECD SHA (dřívější seed řada 15,2 / 14,8 / 14,5 pro 2020–2022 zdroji neodpovídala; skutečný propad v roce 2020 na 11,1 % souvisí s covidovými výdaji státu).",
+  "method_notes": "Nižší OOP než OECD průměr = dobrá finanční ochrana. Trend klesá díky úhradovým mechanismům ZP. Živě z ČSÚ DataStat (sada ZDR01, HF.3 / celkem) od 16. 12. 2026: ČR 13,56 % (2024); shoduje se s OECD SHA (HF.3) ověřeným 30. 10. 2026. Prostý průměr OECD za rok 2024 je 19,3 (35 zemí), benchmark 18 odpovídá dřívější vlně; benchmark EU 15 je vážený agregát EU27. Řada 2019–2024 se shoduje s ČSÚ DataStat ZDR01 i s OECD SHA (dřívější seed řada 15,2 / 14,8 / 14,5 pro 2020–2022 zdroji neodpovídala; skutečný propad v roce 2020 na 11,1 % souvisí s covidovými výdaji státu).",
   "limitations": "Neformální platby a zdravotní suplementy nejsou zahrnuty — skutečná zátěž je vyšší.",
-  "patient_story": "Stomatologická ambulance, plzeňské sídliště. „Korunka — 8 500 Kč, pojišťovna nehradí.\" 65letá důchodkyně počítá: má důchod 18 000 Kč, jak na to dosáhne. Stomatologie, brýle, sluchadla, samoléčba, nadstandardní zákroky — sektory, kde pacient platí z kapsy. Out-of-pocket payment je v Česku 13,6 % všech zdravotních výdajů — pod průměrem OECD, ale s tlakem na růst.\n\nPlatba z kapsy (out-of-pocket, OOP) jako % celkových zdravotních výdajů v ČR je 13,6 % (2024, ČSÚ Zdravotnické účty, předběžné údaje publ. 11. 6. 2026 — 94,5 mld. Kč). OECD průměr 18 %, EU 15 %. Česko je signal good — relativně nízké. Trend stabilní: 2010 — 15 %, 2023 — 14,6 %, 2024 — 13,6 %. Struktura OOP: stomatologie cca 40 %, doplatky za léky 25 %, samoléčba 15 %, nadstandardní zákroky a kosmetika 10 %, zdravotnické potřeby (sluchadla, brýle nad rámec) 10 %.\n\nStrukturálně český systém má rozsáhlý standard hrazené péče — zákon 48/1997 Sb. definuje, co pojišťovna hradí. OOP vstupuje hlavně v segmentech, kde standard je technicky překonaný (stomatologie — pojišťovna hradí amalgam, kov, pro estetické řešení doplatí pacient) nebo kde existují nadstandardní varianty (porod, oční operace). Ochranný limit pro doplatky léků (5 000 Kč ročně, u dětí a důchodců 1 000) odlehčuje rodinám s vysokou polypragmazií.\n\nOOP je indikátor finanční dostupnosti péče — vysoké hodnoty znamenají, že systém přenáší zátěž na rodinu, nízké hodnoty znamenají dobré pokrytí. Česko je v evropském benchmarku dobré. Politicky aktuální jsou: reforma standardu stomatologické péče (rozšíření hrazených materiálů); valorizace ochranného limitu pro chroniky; expanze úhrady sluchadel a brýlí pro nízkopříjmové. Pacientská zátěž je distribuovaná nerovnoměrně — nízkopříjmoví senioři s polypragmazií spotřebovávají disproporčně velkou část OOP. Indikátor v HSPA dashboardu sleduje OOP jako klíčový ukazatel finanční dostupnosti péče.",
+  "patient_story": "Stomatologická ambulance, plzeňské sídliště. „Korunka — 8 500 Kč, pojišťovna nehradí.\" 65letá důchodkyně počítá: má důchod 18 000 Kč, jak na to dosáhne. Stomatologie, brýle, sluchadla, samoléčba, nadstandardní zákroky — sektory, kde pacient platí z kapsy. Out-of-pocket payment je v Česku 13,6 % všech zdravotních výdajů — pod průměrem OECD, ale s tlakem na růst.\n\nPlatba z kapsy (out-of-pocket, OOP) jako % celkových zdravotních výdajů v ČR je 13,6 % (2024, ČSÚ Zdravotnické účty, DataStat sada ZDR01 — 94,5 mld. Kč z 696,8 mld. Kč). OECD průměr 18 %, EU 15 %. Česko je signal good — relativně nízké. Trend stabilní: 2010 — 13,9 %, 2019 — 14,3 %, 2020 — 11,1 % (covidové výdaje státu), 2023 — 14,6 %, 2024 — 13,6 %. Struktura OOP: stomatologie cca 40 %, doplatky za léky 25 %, samoléčba 15 %, nadstandardní zákroky a kosmetika 10 %, zdravotnické potřeby (sluchadla, brýle nad rámec) 10 %.\n\nStrukturálně český systém má rozsáhlý standard hrazené péče — zákon 48/1997 Sb. definuje, co pojišťovna hradí. OOP vstupuje hlavně v segmentech, kde standard je technicky překonaný (stomatologie — pojišťovna hradí amalgam, kov, pro estetické řešení doplatí pacient) nebo kde existují nadstandardní varianty (porod, oční operace). Ochranný limit pro doplatky léků (5 000 Kč ročně, u dětí a důchodců 1 000) odlehčuje rodinám s vysokou polypragmazií.\n\nOOP je indikátor finanční dostupnosti péče — vysoké hodnoty znamenají, že systém přenáší zátěž na rodinu, nízké hodnoty znamenají dobré pokrytí. Česko je v evropském benchmarku dobré. Politicky aktuální jsou: reforma standardu stomatologické péče (rozšíření hrazených materiálů); valorizace ochranného limitu pro chroniky; expanze úhrady sluchadel a brýlí pro nízkopříjmové. Pacientská zátěž je distribuovaná nerovnoměrně — nízkopříjmoví senioři s polypragmazií spotřebovávají disproporčně velkou část OOP. Indikátor v HSPA dashboardu sleduje OOP jako klíčový ukazatel finanční dostupnosti péče.",
   "framework": "hspa",
-  "dimension": "spravedlnost"
+  "dimension": "spravedlnost",
+  "verification_status": "verified",
+  "verified_at": "2026-12-16"
 }

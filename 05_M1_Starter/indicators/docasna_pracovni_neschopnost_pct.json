@@ -9,15 +9,16 @@
   "direction": "context_dependent",
   "data_source": {
     "primary": {
-      "type": "csu_statistics",
-      "endpoint": "https://csu.gov.cz/pracovni-neschopnost",
-      "dataset": "Pracovní neschopnost pro nemoc a úraz v České republice (roční, čtvrtletní a měsíční výstupy ČSÚ z dat ČSSZ / eNeschopenka)",
+      "type": "csu_datastat",
+      "endpoint": "https://data.csu.gov.cz/api/dotaz/v1/data/sady/ZDR11",
+      "dataset": "ČSÚ DataStat, sada ZDR11 „Pracovní neschopnost podle institucionálního sektoru – roční ukazatele“, ukazatel 6049 Průměrné procento pracovní neschopnosti (data ČSSZ / eNeschopenka)",
       "dimensions": {
-        "geo": "CZ + kraje + okresy",
-        "sex": "muži / ženy / celkem",
-        "reason": "nemoc / pracovní úraz / ostatní úraz",
-        "detail": "průměrné procento DPN, průměrný denní stav práce neschopných, průměrná doba trvání případu, počet nově hlášených případů"
-      }
+        "uzemi": "Uz0=CZ",
+        "sektor": "ISEKTORPN=0 (celkem)",
+        "pricina": "PRICPRNES=0 (nemoc + pracovní úraz + ostatní úrazy)",
+        "pohlavi": "POHLK=0 (celkem)"
+      },
+      "note": "Čte fetcher ingest/fetchers/csu.js (registr csu_datasets.js) přímým GET na sadu se stabilním kódem (JSON-stat 2.0) místo uživatelského výběru, jehož GUID může zaniknout. Hodnoty jsou totožné s výběrem ZDR02T01 v poli verification (2025: 4,5430)."
     },
     "fallback": {
       "type": "vdb_table",
@@ -58,5 +59,5 @@
   "framework": "monitoring",
   "dimension": "zdravi",
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-12-16"
 }

@@ -24,7 +24,7 @@
       }
     },
     "unmet_need_medical": {
-      "_doc": "Unmet need for medical care (hlth_silc_08). Souhrnný kód důvodu je TXP_TFAR_WLIST (Too expensive or too far to travel or waiting list) — kódy TOOEXP_FAR_WAIT i TOOEFW vrací 400/prázdno (neexistují v číselníku 'reason'). Dimenze kvantilu se jmenuje 'quantile' (quant_inc je chybné). Ověřeno živě 2026-06-01: CZ 0,3 % (2025), EU27 2,4 %.",
+      "_doc": "Unmet need for medical care (hlth_silc_08). Souhrnný kód důvodu je TXP_TFAR_WLIST (Too expensive or too far to travel or waiting list) — kódy TOOEXP_FAR_WAIT i TOOEFW vrací 400/prázdno (neexistují v číselníku 'reason'). Dimenze příjmového kvantilu se jmenuje 'quant_inc' ('quantile' vrací HTTP 400; opraveno 2026-12-16). Ověřeno živě 2026-06-01: CZ 0,3 % (2025), EU27 2,4 %.",
       "dataset": "hlth_silc_08",
       "country_dim": "geo",
       "cz_code": "CZ",
@@ -33,7 +33,7 @@
         "sex": "T",
         "age": "Y_GE16",
         "reason": "TXP_TFAR_WLIST",
-        "quantile": "TOTAL",
+        "quant_inc": "TOTAL",
         "unit": "PC"
       }
     },
@@ -70,6 +70,7 @@
       "country_dim": "geo",
       "cz_code": "CZ",
       "eu_code": "EU27_2020",
+      "trend_years": 13,
       "filter_extra": {
         "sex": "T",
         "age": "TOTAL",
@@ -359,6 +360,7 @@
       "country_dim": "geo",
       "cz_code": "CZ",
       "eu_code": "EU27_2020",
+      "trend_years": 13,
       "filter_extra": {
         "sex": "T",
         "age": "TOTAL",
@@ -385,11 +387,240 @@
       "country_dim": "geo",
       "cz_code": "CZ",
       "eu_code": "EU27_2020",
+      "trend_years": 6,
       "filter_extra": {
         "sex": "T",
         "age": "TOTAL",
         "icd10": "J12-J18",
         "unit": "RT"
+      }
+    },
+    "cekaci_doby_specialist": {
+      "_doc": "Odklad péče kvůli čekací listině (EHIS, hlth_ehis_un1e): % osob 15+ s potřebou péče, které ji v posledních 12 měsících získaly se zpožděním kvůli čekací listině (reason=WLIST, jmenovatel = lidé s potřebou péče, isced11=TOTAL). EHIS je pětiletá (2014, 2019; vlna 2025 zatím není v API). Ověřeno živě 2026-12-16: CZ 14,2 % (2019), EU27 19,4 %.",
+      "dataset": "hlth_ehis_un1e",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "eu_code": "EU27_2020",
+      "filter_extra": {
+        "sex": "T",
+        "age": "TOTAL",
+        "isced11": "TOTAL",
+        "reason": "WLIST",
+        "unit": "PC"
+      }
+    },
+    "fyzioterapeuti_per_100k": {
+      "_doc": "Praktikující fyzioterapeuti na 100 000 obyvatel (hlth_rs_prs2, med_spec=PHYSIO, wstatus=PRACT, unit=P_HTHAB). Zlom řady CZ 2021→2022 (příznak b). EU27 agregát existuje jen do 2023 (odhad e), CZ je o rok napřed. Ověřeno živě 2026-12-16: CZ 86,01 (2024), EU27 147,48 (2023).",
+      "dataset": "hlth_rs_prs2",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "eu_code": "EU27_2020",
+      "trend_years": 11,
+      "filter_extra": {
+        "wstatus": "PRACT",
+        "med_spec": "PHYSIO",
+        "unit": "P_HTHAB"
+      }
+    },
+    "porodni_asistentky_per_100k": {
+      "_doc": "Praktikující porodní asistentky na 100 000 obyvatel (hlth_rs_prs2, med_spec=MWS, wstatus=PRACT, unit=P_HTHAB). Eurostat NEPUBLIKUJE agregát EU27 pro MWS → eu_code vynechán, benchmark 41,1 (nevážený průměr 33 evropských zemí, vlastní výpočet) zůstává z karty/seedu. Zlomy řady 2016 a 2022 (příznak b). Ověřeno živě 2026-12-16: CZ 42,84 (2024).",
+      "dataset": "hlth_rs_prs2",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "trend_years": 11,
+      "filter_extra": {
+        "wstatus": "PRACT",
+        "med_spec": "MWS",
+        "unit": "P_HTHAB"
+      }
+    },
+    "mamografy_per_100k": {
+      "_doc": "Mamografické přístroje v nemocnicích a ambulancích na 100 000 obyvatel (hlth_rs_medim, facility=MAMMO, icha_hp=HP1_3, unit=P_HTHAB). Agregát EU27 se nepublikuje → eu_code vynechán, benchmark 1,84 (medián 20 vykazujících států, vlastní výpočet) zůstává z karty. Ověřeno živě 2026-12-16: CZ 1,05 (2024).",
+      "dataset": "hlth_rs_medim",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "trend_years": 11,
+      "filter_extra": {
+        "facility": "MAMMO",
+        "icha_hp": "HP1_3",
+        "unit": "P_HTHAB"
+      }
+    },
+    "mortalita_karcinom_delozniho_hrdla": {
+      "_doc": "Standardizovaná úmrtnost na zhoubný novotvar děložního hrdla, ženy (hlth_cd_asdr2, icd10=C53, sex=F, age=TOTAL, ESP 2013, unit=RT, na 100 000 žen). Ověřeno živě 2026-12-16: CZ 3,68 (2023), EU27 3,40.",
+      "dataset": "hlth_cd_asdr2",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "eu_code": "EU27_2020",
+      "trend_years": 13,
+      "filter_extra": {
+        "sex": "F",
+        "age": "TOTAL",
+        "icd10": "C53",
+        "unit": "RT"
+      }
+    },
+    "mri_vysetreni_per_1000": {
+      "_doc": "Vyšetření MR na 1 000 obyvatel (hlth_co_exam, facility=MRI, icha_hp=HP1_3, unit=P_HTHAB = na 100 000 → scale 0.01 na 1 000). Agregát EU27 neexistuje → eu_code vynechán; benchmark 95,4 (nevážený průměr 24 zemí EU 2023) a OECD 83 zůstávají z karty. Ověřeno živě 2026-12-16: CZ 7972,05/100 000 = 79,7 (2024).",
+      "dataset": "hlth_co_exam",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "scale": 0.01,
+      "round": 1,
+      "trend_years": 6,
+      "filter_extra": {
+        "facility": "MRI",
+        "icha_hp": "HP1_3",
+        "unit": "P_HTHAB"
+      }
+    },
+    "omezeni_zdravim_prijmovy_gap": {
+      "_doc": "Odvozený ukazatel: rozdíl QU1 − QU5 (p. b.) v podílu osob 16–64 let s omezením činností kvůli zdraví (hlth_silc_12, lev_limit=SM_SEV = značně + do určité míry, sex=T, age=Y16-64, unit=PC). derive.type=diff stáhne obě kvintily jedním dotazem a odečte je. Ověřeno živě 2026-12-16: CZ 26,6 − 11,2 = 15,4 p. b. (2025), EU27 24,6 − 11,1 = 13,5.",
+      "dataset": "hlth_silc_12",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "eu_code": "EU27_2020",
+      "derive": {
+        "type": "diff",
+        "dim": "quant_inc",
+        "minuend": [
+          "QU1"
+        ],
+        "subtrahend": [
+          "QU5"
+        ],
+        "round": 1
+      },
+      "trend_years": 11,
+      "filter_extra": {
+        "sex": "T",
+        "age": "Y16-64",
+        "lev_limit": "SM_SEV",
+        "unit": "PC"
+      }
+    },
+    "podil_sester_55plus": {
+      "_doc": "Odvozený ukazatel: podíl praktikujících sester 55+ = (Y55-64 + Y65-74 + Y_GE75) / TOTAL × 100 (hlth_rs_nurse, sex=T, unit=NR, osoby). Agregát EU27 se nepublikuje → eu_code vynechán, benchmark 25,4 (prostý průměr 14 zemí s úplným věkovým rozpadem, vlastní výpočet) zůstává z karty. Ověřeno živě 2026-12-16: CZ 24 272 / 87 159 = 27,8 % (2024).",
+      "dataset": "hlth_rs_nurse",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "derive": {
+        "type": "ratio",
+        "dim": "age",
+        "numerator": [
+          "Y55-64",
+          "Y65-74",
+          "Y_GE75"
+        ],
+        "denominator": [
+          "TOTAL"
+        ],
+        "scale": 100,
+        "round": 1
+      },
+      "filter_extra": {
+        "sex": "T",
+        "unit": "NR"
+      }
+    },
+    "predcasna_umrti_pm25": {
+      "_doc": "Předčasná úmrtí z expozice PM2.5 na 100 000 obyvatel (sdg_11_52, airpol=PM2_5, effect=PMD, unit=RT; modelový odhad EEA, celá čísla). Ověřeno živě 2026-12-16: CZ 43 (2023), EU27 41.",
+      "dataset": "sdg_11_52",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "eu_code": "EU27_2020",
+      "filter_extra": {
+        "airpol": "PM2_5",
+        "effect": "PMD",
+        "unit": "RT"
+      }
+    },
+    "zdravotni_info_online": {
+      "_doc": "Vyhledávání zdravotních informací na internetu (isoc_ci_ac_i, indic_is=I_IHIF, unit=PC_IND, ind_type=IND_TOTAL; % všech osob 16–74, poslední 3 měsíce). CZ 2025 má příznak zlomu řady (b: 57,2 %) → max_year=2024 drží poslední srovnatelný rok; po přeověření metodiky 2025 max_year zrušit. Ověřeno živě 2026-12-16: CZ 68,43 (2024), EU27 58,15.",
+      "dataset": "isoc_ci_ac_i",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "eu_code": "EU27_2020",
+      "max_year": 2024,
+      "trend_years": 6,
+      "filter_extra": {
+        "indic_is": "I_IHIF",
+        "unit": "PC_IND",
+        "ind_type": "IND_TOTAL"
+      }
+    },
+    "laparoskopicka_apendektomie_podil": {
+      "_doc": "Odvozený ukazatel: podíl laparoskopických apendektomií = CM4701_4711 / CM470_471 × 100 (hlth_co_proc3, unit=NR, icha_hc=TOT_PAT). EU27 agregát existuje jen pro jmenovatele → eu_code vynechán; benchmark 80,9 (součet 26 států EU 2023, vlastní výpočet) zůstává z karty. Ověřeno živě 2026-12-16: CZ 9 986 / 14 699 = 67,9 % (2024).",
+      "dataset": "hlth_co_proc3",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "derive": {
+        "type": "ratio",
+        "dim": "icd9cm",
+        "numerator": [
+          "CM4701_4711"
+        ],
+        "denominator": [
+          "CM470_471"
+        ],
+        "scale": 100,
+        "round": 1
+      },
+      "trend_years": 10,
+      "filter_extra": {
+        "unit": "NR",
+        "icha_hc": "TOT_PAT"
+      }
+    },
+    "jednodenni_chirurgie_triselna_kyla": {
+      "_doc": "Odvozený ukazatel: podíl jednodenních operací tříselné kýly = DAY / TOT_PAT × 100 (hlth_co_proc3, icd9cm=CM530_531, unit=NR; ČR i EU27 kategorii OUT nevykazují). Ověřeno živě 2026-12-16: CZ 263 / 18 741 = 1,4 % (2024), EU27 388 474 / 845 117 = 46,0 %.",
+      "dataset": "hlth_co_proc3",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "eu_code": "EU27_2020",
+      "derive": {
+        "type": "ratio",
+        "dim": "icha_hc",
+        "numerator": [
+          "DAY"
+        ],
+        "denominator": [
+          "TOT_PAT"
+        ],
+        "scale": 100,
+        "round": 1
+      },
+      "trend_years": 8,
+      "filter_extra": {
+        "unit": "NR",
+        "icd9cm": "CM530_531"
+      }
+    },
+    "pci_koronarni_intervence_100k": {
+      "_doc": "Koronární intervence (PCI) na 100 000 obyvatel (hlth_co_proc3, icd9cm=CM36_TRS, icha_hc=TOT_PAT, unit=P_HTHAB; starší hlth_co_proc2 je historický). Ověřeno živě 2026-12-16: CZ 196,6 (2024), EU27 250,96 (2024, příznak e = odhad).",
+      "dataset": "hlth_co_proc3",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "eu_code": "EU27_2020",
+      "trend_years": 11,
+      "filter_extra": {
+        "icd9cm": "CM36_TRS",
+        "icha_hc": "TOT_PAT",
+        "unit": "P_HTHAB"
+      }
+    },
+    "prevalence_diabetu": {
+      "_doc": "Prevalence diabetu 15+ z EHIS (hlth_ehis_cd1e, hlth_pb=DIAB, sex=T, age=TOTAL = 15+, isced11=TOTAL, unit=PC; self-report). Vlny 2014 a 2019, vlna 2025 zatím není v API. Ověřeno živě 2026-12-16: CZ 8,8 % (2019), EU27 7,4 %.",
+      "dataset": "hlth_ehis_cd1e",
+      "country_dim": "geo",
+      "cz_code": "CZ",
+      "eu_code": "EU27_2020",
+      "filter_extra": {
+        "hlth_pb": "DIAB",
+        "sex": "T",
+        "age": "TOTAL",
+        "isced11": "TOTAL",
+        "unit": "PC"
       }
     }
   }
