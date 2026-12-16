@@ -9,7 +9,8 @@ import './analytics.js';
 import { trackEvent } from './analytics.js';
 import { renderModuleNav, renderMastheadDate, escapeHtml, renderErrorState, renderRelatedTools } from './page-shared.js';
 import { journeyOutcome, bestCaseOutcome, waitingFromCampaign } from './pribeh-engine.js';
-import { segmentWaitSignals, vyhlaskaParams } from './vyhlaska-engine.js';
+import { segmentWaitSignals, vyhlaskaParams, verdict as vyhlaskaVerdict } from './vyhlaska-engine.js';
+import { verdict as reditelVerdict } from './reditel-engine.js';
 import { loadState, saveAct } from './hra-stav.js';
 import { renderCampaignStepper } from './hra-stepper.js';
 import { armGameNewsletter } from './hra-newsletter.js';
@@ -308,6 +309,33 @@ function refresh() {
 // Bootstrap
 // ---------------------------------------------------------------------------
 
+/**
+ * Čekací modifikátor z aktu II přepočtený z uložených VSTUPŮ enginem (jako
+ * hra.js), ne z uloženého verdiktu, který mohl zastarat. Bez dat aktu II nebo
+ * bez rozhodnutí spadne na uložený verdikt / výchozí „stejne“.
+ */
+function waitingRecomputed(campaign, vyh, reditelDoc) {
+  const decisions = campaign.reditel?.decisions;
+  if (!reditelDoc || !decisions || !Object.keys(decisions).length) return waitingFromCampaign(campaign.reditel);
+  try {
+    let ministr = null;
+    if (campaign.ministr?.alloc) {
+      const p = vyhlaskaParams(vyh);
+      const m = vyhlaskaVerdict(vyh.segments, campaign.ministr.alloc, p.envelopeMld, p.scale, p.reserveMld);
+      ministr = {
+        ...campaign.ministr,
+        deficit_mld: m ? Math.max(0, Math.round((m.cost - m.envelope) * 10) / 10) : 0,
+        coverage_ratio: m ? m.coverage : 1,
+      };
+    }
+    const r = reditelVerdict(reditelDoc, decisions, ministr);
+    return r?.waiting ? waitingFromCampaign({ verdict: { waiting: r.waiting } }) : waitingFromCampaign(campaign.reditel);
+  } catch (err) {
+    console.error('přepočet čekání z aktu II selhal, beru uložený verdikt:', err);
+    return waitingFromCampaign(campaign.reditel);
+  }
+}
+
 async function init() {
   renderModuleNav('explainers', { popups: 'manual' });
   renderMastheadDate();
@@ -316,11 +344,13 @@ async function init() {
   const host = document.getElementById('ppPicker');
   if (!host) return;
   try {
-    const [doc, cesta, inds, vyh] = await Promise.all([
+    const [doc, cesta, inds, vyh, reditelDoc] = await Promise.all([
       fetch('data/pribeh-pacienta.json').then(r => r.json()),
       fetch('data/cesta-pacienta.json').then(r => r.json()),
       fetch('data/indicators.json').then(r => r.json()),
       fetch('data/vyhlaska-hra.json').then(r => r.json()),
+      // Data aktu II jsou jen pro přepočet čekání; když chybí, vezmeme uložený verdikt.
+      fetch('data/reditel-hra.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     DOC = doc;
     PHASES = new Map((cesta.phases ?? []).map(p => [p.id, p]));
@@ -328,7 +358,7 @@ async function init() {
     SEGMENT_LABELS = new Map((vyh.segments ?? []).map(s => [s.id, s.label]));
 
     const campaign = loadState();
-    WAITING = waitingFromCampaign(campaign.reditel);
+    WAITING = waitingRecomputed(campaign, vyh, reditelDoc);
     // v3: čekárny ambulancí z aktu I — jen když ministr vyhlášku podepsal
     SEGMENT_WAITS = campaign.ministr?.alloc ? segmentWaitSignals(vyh.segments ?? [], campaign.ministr.alloc, vyhlaskaParams(vyh)) : {};
     NL = armGameNewsletter({ hook: vyh.newsletter_hook ?? null, activityEl: document.getElementById('ppJourney') });
