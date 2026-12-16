@@ -88,4 +88,8 @@ Drsný neznamená sprostý ani nepoctivý. Tohle platí bez výjimky a editor to
   (podle něj `src/clanky.js` vloží Ignácovu byline místo Florenciny).
 - V `data/articles.json` `kind: "article"`, `creation_phase: "glosa"`,
   `glosa_k: "{id zdrojového článku}"`.
+- Zpětný odkaz ze zdrojového článku vkládá `src/clanky.js` sám a až po vydání glosy.
+  Do článku Florence se kvůli glose nesahá.
+- Vydávání: `scripts/publish-scheduled.js` vede glosy mimo denní kvótu článků, nejvýš
+  jednu denně a jen k už vydanému článku.
 - Stránka autora: `autor-ignac.html`.

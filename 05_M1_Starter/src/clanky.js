@@ -1,6 +1,6 @@
 // Bootstrap stránek sekce Články: úvodní listing i jednotlivé články.
 import './analytics.js';
-import { renderModuleNav, renderMastheadDate, loadGlossaryTerms, isArticleVisible } from './page-shared.js';
+import { renderModuleNav, renderMastheadDate, loadGlossaryTerms, isArticleVisible, findPublishedGlosa } from './page-shared.js';
 import { enhanceArticleVisuals } from './article-visuals.js';
 import { enhanceArticleToc } from './article-toc.js';
 import { enhanceInlineGlossary } from './glossary-inline.js';
@@ -20,12 +20,44 @@ loadAndRenderArticles();
 enhanceSeriesNav();  // číslovaná navigace série na dílech (idempotent, jinak no-op)
 enhanceArticleRelated(); // generuje "Příbuzné sekce" na clanek-*.html (idempotent)
 enhanceArticleShare();   // sdílecí pásek pod článkem (idempotent, na hubu no-op)
+injectGlosaBacklink();   // odkaz z článku na jeho glosu, jen když už glosa vyšla
 // Doložka: klikatelné doložky tvrzení (registr claims.json × datový kontrakt);
 // na hubu no-op (chybí .article-page), selhání fetch → tiše bez doložek.
 Promise.all([
   fetch('data/claims.json').then(r => r.json()),
   fetch('data/indicators.json').then(r => r.json()),
 ]).then(([claims, indicators]) => enhanceDolozka({ claims, indicators })).catch(() => {});
+
+/**
+ * Zpětný odkaz „Ignác k tomu“ ve zdrojovém článku. Vkládá se až za běhu,
+ * ne do HTML článku: statický odkaz by zveřejnil glosu dřív, než ji vydá
+ * cron nebo schválí vydavatel. Idempotentní; na hubu a na glose no-op.
+ */
+function injectGlosaBacklink() {
+  if (typeof document === 'undefined') return;
+  if (!document.querySelector('article.article-page')) return;
+  if (document.getElementById('glosaBacklink')) return;
+  fetch('data/articles.json').then(r => r.json()).then(data => {
+    const glosa = findPublishedGlosa(data.articles, location.pathname);
+    if (!glosa) return;
+    const anchor = document.querySelector('aside.article-databox')
+      || document.querySelector('section.article-sources');
+    if (!anchor) return;
+    const box = document.createElement('aside');
+    box.id = 'glosaBacklink';
+    box.className = 'article-callout';
+    const kicker = document.createElement('div');
+    kicker.className = 'ed-kicker';
+    kicker.textContent = 'Glosa';
+    const p = document.createElement('p');
+    const a = document.createElement('a');
+    a.href = glosa.slug;
+    a.textContent = `Ignác k tomu: ${glosa.title} →`;
+    p.appendChild(a);
+    box.append(kicker, p);
+    anchor.parentNode.insertBefore(box, anchor);
+  }).catch(() => {});
+}
 
 /**
  * Vloží AI disclaimer banner do stránek sekce Články.
