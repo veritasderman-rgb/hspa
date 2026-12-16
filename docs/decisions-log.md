@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-16 — 41 ověřených seed indikátorů napojeno na živé zdroje
+
+- **PR**: `claude/loving-shannon-7tk6mr`, třída B
+- **Co**: Hodnoty ručně ověřené podzimním auditem (`docs/seed-audit.md`) dostaly fetcher, aby je obnovoval kvartální ingest: ČSÚ DataStat 4, Eurostat 19, OECD SDMX 13, ÚZIS přes `data.mzcr.cz` 5. `origin: live` má nově 148 z 270 indikátorů (dřív 107). `csu.js` čte sady DataStatu se stabilním kódem (dřív volal neexistující endpointy), `eurostat.js` umí odvozené ukazatele (`derive`), `max_year`, `trend_years` a `round`, `oecd_sdmx2.js` má `scale`, `round`, `require_all`, `year_from` a `benchmark: false`, `nzip_opendata.js` bere pevnou distribuci (`dist_id` + `file`), `.csv.gz` a je zapojený do `ingest/run.js` (bez mikrodat). U `unmet_need_medical` Eurostat přejmenoval dimenzi `quantile` → `quant_inc`.
+- **Proč**: Hodnoty byly správně, ale ručně zapsané; při dalším vydání dat by zastaraly bez povšimnutí.
+- **Důsledek**: Nebyl to nový audit. Živá hodnota i řada sedí s kontraktem; novější rok 2024 přibyl jen u `pci_koronarni_intervence_100k`, `laparoskopicka_apendektomie_podil`, `podil_generik_objem`, `luzka_psychiatricka_per_1000` a `vydaje_dlouhodoba_pece_hdp`. Ruční benchmarky (prosté průměry) zůstaly — proto `benchmark: false` v mappingu, **neodstraňovat**. `zdravotni_info_online` drží `max_year: 2024`, rok 2025 má v Eurostatu zlom řady (57,2 %); strop zrušit až po rozhodnutí redakce. **`vydaje_prevence_pct` zůstává záměrně neaktivované** (`_blocked` v mappingu: aktivace mění tezi pěti článků). **Nenapojeno pro rozpor s auditem**: `demence_prevalence_lecena` (bod 2020: 52,1 vs. živě 51,7, nejasný jmenovatel), `centralizace_velmi_predcasnych_porodu` (2023: 88,4 vs. 89,0, sada přiřazuje typ porodnice zpětně), `nadmerna_umrtnost_schizofrenie` (3,0 z MZ vs. OECD 3,4). Sady na `datanzis.uzis.gov.cz` a souhrny na `www.nzip.cz` nejsou z prostředí agenta dosažitelné (screeningy PPS, SHNU, místo úmrtí, NR-29-01, rodičky) — napojit je jde jen z prostředí, které na ně dosáhne. Ukazatele dohodovacího řízení (OIS-11-xx) nemají v transformu extraktor. DataStat nemá sady pro `vydaje_dusevni_zdravi_pct`, pečovatelskou službu ani neuspokojené žádosti; `prispevek_na_peci_prijemci` by šel ze SZB09, ale ta měří stav v prosinci, ne roční průměr.
+
 ## 2026-12-16 — Styl psaní bez AI vzorců a druhá persona: glosátor Ignác
 
 - **PR**: `claude/styl-psani-glosator-ignac`, třída C (prompty rutiny a editora)

@@ -179,7 +179,7 @@ export async function fetchEurostatIndicator(indicatorId, mapping, opts = {}) {
   // indikátory). Zaokrouhlení na `round` desetinných míst (default 2).
   const scale = mapping.scale ?? 1;
   const applyScale = (v) => {
-    if (scale === 1 || v == null) return v;
+    if (v == null || (scale === 1 && mapping.round == null)) return v;
     const f = 10 ** (mapping.round ?? 2);
     return Math.round(v * scale * f) / f;
   };
