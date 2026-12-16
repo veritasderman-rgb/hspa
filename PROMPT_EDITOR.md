@@ -93,7 +93,8 @@ Checkout větve lokálně (`git fetch origin <branch> && git checkout <branch>`)
 - ⛔ Glosa o VZP, jiné zdravotní pojišťovně nebo orgánu, kde vydavatel zasedá, glosa
   jmenující osobu a první tři glosy vůbec mají v `articles.json` `_review_note`.
 - ⛔ `<meta name="hspa-author" content="ignac">` na místě, odkaz na zdrojový článek
-  v glose i zpětný odkaz v článku; ve zdrojovém článku žádná jiná změna.
+  v glose, `glosa_k` v `articles.json`; **zdrojový článek beze změny** (zpětný odkaz
+  vkládá `src/clanky.js` až po vydání glosy, ruční odkaz by ji prozradil předem).
 - Stejný metr: stejně ostrá by glosa byla, kdyby šlo o jinou vládu, stranu nebo kraj.
 
 **E · Kvalita textu** (jen poznámky, neblokuje)

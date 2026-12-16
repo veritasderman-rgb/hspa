@@ -304,7 +304,37 @@ export function publishedToday(articles, today) {
  * spouští dvakrát denně a druhý běh jen doplní dnešní kvótu, nepřidá další.
  */
 export function publishedTodayCount(articles, today) {
-  return (articles ?? []).filter(a => a.published !== false && a.date === today).length;
+  return (articles ?? []).filter(a => a.published !== false && a.date === today && !isGlosa(a)).length;
+}
+
+/**
+ * Glosa (persona Ignác, docs/persona-ignac.md): krátký názorový text k už
+ * vydanému článku. Má vlastní kolej — nepočítá se do denní kvóty článků
+ * a frontu článků neposouvá.
+ */
+export function isGlosa(article) {
+  return !!article && (article.creation_phase === 'glosa' || !!article.glosa_k);
+}
+
+export const MAX_GLOSY_PER_DAY = 1;
+
+/**
+ * Vybere glosy k vydání: připravené (prošly holdem, scheduled_for nastalo),
+ * jejichž zdrojový článek (glosa_k) už je publikovaný. Nejvýš MAX_GLOSY_PER_DAY
+ * za den včetně těch, které dnes už vyšly. Pořadí: nejdéle připravená první.
+ * Čistá funkce.
+ */
+export function pickGlosyToPublish(glosaCandidates, articles, today, { max = MAX_GLOSY_PER_DAY } = {}) {
+  const all = articles ?? [];
+  const outToday = all.filter(a => isGlosa(a) && a.published !== false && a.date === today).length;
+  const room = Math.max(0, max - outToday);
+  if (!room) return [];
+  const publishedIds = new Set(all.filter(a => a.published !== false && !isGlosa(a)).map(a => a.id));
+  return (glosaCandidates ?? [])
+    .filter(g => g.glosa_k && publishedIds.has(g.glosa_k))
+    .sort((a, b) => String(a.ready_since ?? '').localeCompare(String(b.ready_since ?? ''))
+      || String(a.slug ?? '').localeCompare(String(b.slug ?? '')))
+    .slice(0, room);
 }
 
 /**
@@ -328,6 +358,7 @@ async function main() {
   let changed = false;
 
   const candidates = [];   // připravené + scheduled_for už nastalo
+  const glosaCandidates = []; // připravené glosy — vlastní kolej mimo kvótu článků
   const waiting = [];      // připravené, ale scheduled_for v budoucnu
   const held = [];         // zadržené review holdem
 
@@ -359,6 +390,10 @@ async function main() {
       waiting.push(a);
       continue;
     }
+    if (isGlosa(a)) {
+      glosaCandidates.push(a);
+      continue;
+    }
     candidates.push(a);
   }
 
@@ -377,6 +412,10 @@ async function main() {
     quotaText = `kvóta dne ${quota} (fronta ${candidates.length + alreadyToday}, nad ${QUEUE_BUFFER} se vydává víc, nejvýš ${MAX_PER_DAY}), dnes už vyšlo ${alreadyToday}`;
   }
   const picks = pickArticlesToPublish(candidates, toPublish);
+  // Glosy navíc k článkům: nejvýš MAX_GLOSY_PER_DAY, jen k už vydanému článku.
+  for (const g of pickGlosyToPublish(glosaCandidates, data.articles, today)) {
+    picks.push({ article: g, basis: 'glosa' });
+  }
 
   if (held.length > 0) {
     console.log(`[${today}] ${held.length} článek/ů zadrženo v review hold:`);
@@ -421,7 +460,9 @@ async function main() {
 
   console.log(`[${today}] Publikováno ${published.length} článek/ů (${candidates.length} kandidát/ů ve frontě; ${quotaText}):`);
   for (const { winner, basis, promoted, assignedNumber, htmlChanges } of published) {
-    const reasonText = basis === 'topical'
+    const reasonText = basis === 'glosa'
+      ? `glosa k ${winner.glosa_k} (mimo kvótu článků)`
+      : basis === 'topical'
       ? `nejaktuálnější (topical_until ${winner.topical_until})`
       : `nejdéle připraven (ready_since ${winner.ready_since})`;
     console.log(`  - ${winner.slug} :: ${winner.title} — ${reasonText}`);

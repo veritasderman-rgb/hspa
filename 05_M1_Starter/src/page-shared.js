@@ -147,6 +147,20 @@ export function isArticleVisible(article, now = new Date()) {
   return now.getTime() >= release.getTime();
 }
 
+/**
+ * Vybere glosu, na kterou smí článek odkázat: glosa_k míří na jeho id a glosa
+ * už je veřejná (isArticleVisible). Glosa ve frontě nebo v karanténě
+ * (_review_note, published: false) se nevrátí, takže ji článek neprozradí.
+ * Čistá funkce kvůli testům.
+ */
+export function findPublishedGlosa(articles, pageSlug, now = new Date()) {
+  const norm = s => String(s ?? '').replace(/^.*\//, '').replace(/\.html$/, '');
+  const slug = norm(pageSlug);
+  const self = (articles ?? []).find(a => norm(a.slug) === slug);
+  if (!self || self.glosa_k) return null;
+  return (articles ?? []).find(a => a.glosa_k === self.id && isArticleVisible(a, now)) ?? null;
+}
+
 /** Pomocný filter pro pole článků. */
 export function filterVisibleArticles(articles, now = new Date()) {
   return (articles ?? []).filter(a => isArticleVisible(a, now));
