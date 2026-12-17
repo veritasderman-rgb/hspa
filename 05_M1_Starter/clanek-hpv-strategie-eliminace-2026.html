@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-17
+    audit_k: "2026-12-17 nezávislý audit (blok K): ověřeno proti TZ MZ 15. 12. 2026 + karusel 3/4, vládě 14. 12. (bod 11, čj. 925/26), TZ MZ 7. 5. 2026, Eurostat API (asdr2, aro), OECD SDMX DF_SCREEN, WHO, EBCP PDF, PubMed 32997908 a 42309117. Opraveny 3 drobnosti: 68,3 vs. 70 % už netvrdí, že jde o tutéž hodnotu; průměr 2019–2023 přiřazen jen k úmrtím (obrázek neuvádí 750 diagnóz); vypuštěna nedoložená rada „nejlépe při prohlídce v 11 letech“."
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-17
+    creation_phase: rutina+article-write
+    form: article
+    primary_sources_count: 7
+    visual_elements_count: 5
+    notes: "Vytvořeno z discovery 2026-12-17: TZ MZ Česko má novou strategii boje proti nádorům způsobeným HPV (vytvořeno 15. 12. 2026, aktualizováno 16. 12. 2026, staženo 17. 12. 2026, čísla převzata doslova) + karusel MZ k TZ (obrázky HPV-karusel-3 a -4, stažené 17. 12. 2026: proočkovanost ve 13 letech 2024 dívky 70 %, chlapci 50 %; přes 2 800 nových případů ročně, 42 % u mužů, u mužů přes 80 % nádory hlavy a krku, asi 300 úmrtí na rakovinu děložního hrdla ročně; roční průměry 2019–2023, ÚZIS/NOR/ČSÚ). Usnesení: Výsledky jednání vlády 14. 12. 2026, bod 11, čj. 925/26, schváleno (vlada.gov.cz, staženo 17. 12. 2026). Text strategie MZ ani vláda ke dni 17. 12. 2026 nezveřejnily (hledáno v mzd.gov.cz wp-json, VeKLEP přes Hlídač státu: bez nálezu). Forma: článek, ne esej (chybí doložená scéna na úvod; obrat ve výzkumu není). KPI: cíle 85 % dívek / 75 % chlapců ve 13 letech do 2029; ≥ 70 % žen HPV testem v doporučených intervalech do 2030; výchozí stav 2024 přibližně 70 % / 50 %. VLASTNÍ VÝPOČTY (v textu označeny): +15 a +25 procentních bodů, tj. 3 a 5 bodů ročně 2024→2029; průměr úmrtí Eurostat 2019–2023 = 276,4. Eurostat hlth_cd_asdr2 (C53, F, TOTAL, RT, API 17. 12. 2026, dataset aktualizován 8. 6. 2026): CZ 2019 4,86 / 2020 5,01 / 2021 5,17 / 2022 4,63 / 2023 3,68; EU27 2023 3,40. Eurostat hlth_cd_aro (C53, F, TOT_IN, API 17. 12. 2026): 280/296/304/277/225/227 (2019–2024). OECD DF_SCREEN (API 17. 12. 2026): CZE cervix 20–69 programová data 2022 74,2 / 2023 74,7 / 2024 75,3. TZ MZ 7. 5. 2026 Přesnější screening: HPV test 1× za 5 let 25–65 s vloženou cytologií, bez data účinnosti. WHO initiative page (17. 12. 2026): 90–70–90 do 2030, práh < 4/100 000, WHA srpen 2020. EBCP PDF (health.ec.europa.eu, 17. 12. 2026): Flagship 90 % dívek a významně zvýšit chlapce do 2030; 90 % cílové populace nabídnut screening do 2025. Studie ověřeny v PubMed 2026-12-17: Lei 2020 NEJM (PMID 32997908), Sasieni & Falcaro 2026 Lancet (PMID 42309117). Indikátor vakcinace_hpv 68,3 % (2024) je origin seed z PDF NZIP (seed-audit 2. 11. 2026); přeověření 17. 12. 2026 selhalo (nzip.cz a uzis.cz nedostupné, connection reset) — v textu proto jako hlavní číslo jen údaj MZ (přibližně 70 %), 68,3 % jen v databoxu s uvedením zdroje. Čeká na schválení redakce."
+    limits: "SEBEOMEZENÍ, která nesmí zmizet při revizi: (1) Text strategie není zveřejněný; článek popisuje jen to, co uvádí TZ a karusel MZ, a nepíše o opatřeních, rozpočtu ani indikátorech, které TZ nezmiňuje. (2) Indikátor screening_cervix (cytologie za 3 roky, ženy 20–69) není stejná veličina jako cíl strategie (HPV test v doporučených intervalech); text je nesrovnává jako splněné/nesplněné. (3) Cíl 85 % ve 13 letech (alespoň zahájené očkování) není stejná veličina jako cíl WHO 90 % plně očkovaných do 15 let. (4) Asi 300 úmrtí podle MZ je průměr 2019–2023 (ÚZIS/NOR/ČSÚ); Eurostat dává průměr 276 a za 2023–2024 225 a 227; rozdíl je v textu uveden jako informace, ne jako chyba MZ. (5) Studie Lei 2020 a Sasieni 2026 jsou observační; text to uvádí."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vláda chce do roku 2029 očkovat proti HPV 85 % dívek a 75 % chlapců · HSPA Monitor</title>
+<meta name="description" content="Vláda 14. prosince schválila Národní strategii zrychlení eliminace nádorů způsobených HPV na roky 2026–2030. Do roku 2029 chce zvýšit proočkovanost třináctiletých na 85 % u dívek a 75 % u chlapců; v roce 2024 začalo očkování přibližně 70 % dívek a 50 % chlapců. Do roku 2030 má HPV test v doporučených intervalech podstupovat nejméně 70 % žen, pro které je screening určen. Text strategie ministerstvo zatím nezveřejnilo. Odkud Česko startuje, jak daleko jsou cíle a co z oznámení nevyčteme.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Vláda chce do roku 2029 očkovat proti HPV 85 % dívek a 75 % chlapců">
+<meta property="og:description" content="Nová národní strategie proti nádorům způsobeným HPV: o 15 bodů víc očkovaných dívek, o 25 bodů víc chlapců a screening HPV testem pro 70 % žen. Odkud startujeme a co zatím nevíme.">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="Onkologie">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Vláda chce do roku 2029 očkovat proti HPV 85 % dívek a 75 % chlapců",
+  "description": "Vláda 14. prosince schválila Národní strategii zrychlení eliminace nádorů způsobených HPV na roky 2026–2030. Do roku 2029 chce zvýšit proočkovanost třináctiletých na 85 % u dívek a 75 % u chlapců; v roce 2024 začalo očkování přibližně 70 % dívek a 50 % chlapců. Do roku 2030 má HPV test v doporučených intervalech podstupovat nejméně 70 % žen, pro které je screening určen. Text strategie ministerstvo zatím nezveřejnilo. Odkud Česko startuje, jak daleko jsou cíle a co z oznámení nevyčteme.",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": "cs",
+  "articleSection": "Onkologie",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-hpv-strategie-eliminace-2026.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Přeskočit na hlavní obsah</a>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Onkologie</span>
+        <span class="article-tag article-tag-muted">HPV · očkování · screening děložního hrdla · národní strategie · WHO 90–70–90</span>
+      </div>
+      <h1 class="article-title">Vláda chce do roku 2029 očkovat proti HPV 85 % dívek a 75 % chlapců</h1>
+      <p class="article-deck">
+        Vláda 14. prosince schválila Národní strategii zrychlení eliminace nádorů způsobených HPV na roky 2026–2030. Do roku 2029 chce zvýšit proočkovanost třináctiletých na <strong>85&nbsp;%</strong> u&nbsp;dívek a&nbsp;<strong>75&nbsp;%</strong> u&nbsp;chlapců. V&nbsp;roce 2024 podle ministerstva začalo očkování přibližně 70&nbsp;% dívek a&nbsp;50&nbsp;% chlapců. Do roku 2030 má HPV test v&nbsp;doporučených intervalech podstupovat nejméně 70&nbsp;% žen, pro které je screening určen. Samotný text strategie zatím zveřejněný není.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">24. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">8 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        V&nbsp;pondělí 14. prosince vláda jako bod 11 svého jednání schválila materiál s&nbsp;číslem jednacím 925/26. Česko tím má samostatnou strategii proti nádorům, které způsobuje lidský papilomavirus. Ministerstvo zdravotnictví ji druhý den představilo tiskovou zprávou a&nbsp;sedmi obrázky pro sociální sítě. Z&nbsp;nich se dá vyčíst, co si stát předsevzal. Kolik to bude stát, kdo za splnění odpovídá a&nbsp;jak se bude měřit, se z&nbsp;nich nedozvíme. Dokument sám na webu ministerstva ani vlády ke 17. prosinci nebyl.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avHpvStratHeroH">
+        <figcaption class="av-figure-h" id="avHpvStratHeroH">Cíle Národní strategie zrychlení eliminace nádorů způsobených HPV 2026–2030 (MZ ČR, tisková zpráva 15. 12. 2026)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter" data-value="85" data-decimals="0" data-suffix=" %">85 %</span>
+            <span class="av-counter-label">dívek očkovaných ve 13 letech, cíl do roku 2029</span>
+            <span class="av-counter-foot">2024: přibližně 70 %</span>
+          </div>
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="75" data-decimals="0" data-suffix=" %">75 %</span>
+            <span class="av-counter-label">chlapců očkovaných ve 13 letech, cíl do roku 2029</span>
+            <span class="av-counter-foot">2024: přibližně 50 %</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="70" data-decimals="0" data-prefix="≥ " data-suffix=" %">≥ 70 %</span>
+            <span class="av-counter-label">žen na screeningu HPV testem v&nbsp;doporučených intervalech, cíl do roku 2030</span>
+            <span class="av-counter-foot">výchozí hodnota v&nbsp;tiskové zprávě chybí</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter" data-value="3.68" data-decimals="2">3,68</span>
+            <span class="av-counter-label">úmrtí na rakovinu děložního hrdla na 100&nbsp;000 žen (2023, standardizováno)</span>
+            <span class="av-counter-foot">EU-27: 3,40 (Eurostat)</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZ ČR, tisková zpráva z&nbsp;15. 12. 2026 (aktualizace 16. 12.) a&nbsp;doprovodný obrázek „Proočkovanost ve 13 letech“; Eurostat hlth_cd_asdr2, MKN-10 C53, ženy, evropský standard 2013 (staženo 17. 12. 2026).</p>
+      </figure>
+
+      <h3>Z&nbsp;oznámení známe dva cíle a&nbsp;seznam nástrojů</h3>
+      <p>
+        Tisková zpráva jmenuje dva měřitelné cíle. Proočkovanost třináctiletých má do roku 2029 stoupnout na 85&nbsp;% u&nbsp;dívek a&nbsp;75&nbsp;% u&nbsp;chlapců. Do roku 2030 má nejméně 70&nbsp;% žen, pro které je screening určen, chodit na vyšetření HPV testem v&nbsp;doporučených intervalech.
+      </p>
+      <p>
+        Nástroje jsou popsané obecně. Ministerstvo chce s&nbsp;lékaři a&nbsp;pojišťovnami lépe informovat rodiče před preventivními prohlídkami, posílat adresné pozvánky a&nbsp;digitální připomínky a&nbsp;soustředit se na regiony s&nbsp;nižší proočkovaností nebo účastí ve screeningu. U&nbsp;žen slibuje lepší zvaní těch, které na screening dlouhodobě nechodí, a&nbsp;rychlejší cestu od abnormálního nálezu k&nbsp;dalšímu vyšetření, léčbě a&nbsp;kontrolám.
+      </p>
+      <p>
+        Chybí částka, harmonogram a&nbsp;jméno instituce, která bude plnění vykazovat. Chybí i&nbsp;krajská čísla, přestože strategie na kraje míří. Tohle všechno může být v&nbsp;dokumentu, který vláda schválila. Dokud ho ministerstvo nezveřejní, nedá se to ověřit.
+      </p>
+
+      <h3>U&nbsp;dívek chybí patnáct bodů, u&nbsp;chlapců dvacet pět</h3>
+      <p>
+        V&nbsp;roce 2024 podle ministerstva zahájilo očkování proti HPV přibližně <strong>70&nbsp;%</strong> třináctiletých dívek a&nbsp;<strong>50&nbsp;%</strong> stejně starých chlapců. Údaje uvedl Karel Hejduk, vedoucí Národního screeningového centra. K&nbsp;cíli tedy u&nbsp;dívek zbývá 15 procentních bodů a&nbsp;u&nbsp;chlapců 25. Na pět let mezi roky 2024 a&nbsp;2029 to podle našeho přepočtu dělá 3 body ročně u&nbsp;dívek a&nbsp;5 bodů u&nbsp;chlapců.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avHpvStratBarH">
+        <figcaption class="av-figure-h" id="avHpvStratBarH">Proočkovanost proti HPV ve 13 letech: stav 2024, cíl strategie 2029 a&nbsp;cíl WHO, v&nbsp;% (MZ ČR 15. 12. 2026; WHO)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="100">
+          <li class="av-bar-row av-bar-row-warn" data-value="70" data-label="Dívky · 2024 (přibližně)" data-display="70 %"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="85" data-label="Dívky · cíl strategie 2029" data-display="85 %"></li>
+          <li class="av-bar-row av-bar-row-bad" data-value="50" data-label="Chlapci · 2024 (přibližně)" data-display="50 %"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="75" data-label="Chlapci · cíl strategie 2029" data-display="75 %"></li>
+          <li class="av-bar-row av-bar-row-neutral" data-value="90" data-label="WHO · dívky plně očkované do 15 let, 2030" data-display="90 %"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZ ČR, tisková zpráva a&nbsp;obrázek „Proočkovanost ve 13 letech“ (15. 12. 2026), hodnoty zaokrouhlené ministerstvem; WHO Cervical Cancer Elimination Initiative (staženo 17. 12. 2026). Cíl WHO měří plné očkování do 15 let, český cíl zahájené očkování ve 13 letech; čísla nejsou přímo srovnatelná.</p>
+      </figure>
+
+      <p>
+        Peníze dnes překážkou nejsou. Očkování je pro dívky i&nbsp;chlapce plně hrazené z&nbsp;veřejného zdravotního pojištění, pokud začne od 11. narozenin do dovršení 15 let, a&nbsp;dává ho praktický lékař pro děti a&nbsp;dorost. Strategie proto sází na informace a&nbsp;připomínky, ne na úhradu. Že informace něco zmůže, naznačuje experiment ekonomů z&nbsp;Masarykovy univerzity, o&nbsp;kterém jsme psali v&nbsp;článku <a href="clanek-hpv-rodice-cena-vakciny-studie-2026.html">Rodiče myslí, že vakcína proti HPV stojí 1&nbsp;880 korun</a>. Rodiče v&nbsp;průměru odhadovali, že je očkování vyjde na 1&nbsp;880 korun, a&nbsp;zpráva o&nbsp;úhradě zvýšila jejich ochotu očkovat. Studie ovšem měřila úmysly, ne skutečná očkování.
+      </p>
+      <p>
+        Indikátor <a href="indicator.html?id=vakcinace_hpv">proočkovanosti HPV u&nbsp;dívek</a> v&nbsp;HSPA Monitoru přebírá přehled ÚZIS, který za rok 2024 uvádí 68,3&nbsp;% (alespoň jedna dávka, kohorta 13 let). Ministerstvo uvádí přibližně 70&nbsp;%; zda jde o&nbsp;tentýž údaj zaokrouhlený, tisková zpráva neříká. Pro sledování strategie bude rozhodující, které z&nbsp;čísel bude oficiální výchozí hodnotou, protože rozdíl 1,7 bodu je zhruba polovina toho, co má podle cíle přibýt za jeden rok.
+      </p>
+      <aside class="av-aside">
+        <div class="av-counter-block av-counter-block-neutral">
+          <span class="av-counter" data-value="42" data-decimals="0" data-suffix=" %">42 %</span>
+          <span class="av-counter-label">z&nbsp;více než 2&nbsp;800 nádorů ročně v&nbsp;lokalizacích, kde může hrát roli HPV, připadá na muže</span>
+          <span class="av-counter-foot">roční průměr 2019–2023; u&nbsp;mužů přes 80&nbsp;% nádory hlavy a&nbsp;krku (MZ ČR, ÚZIS, NOR, ČSÚ)</span>
+        </div>
+      </aside>
+      <p>
+        Chlapci mají v&nbsp;cíli strategie vlastní číslo. Podle ministerstva se v&nbsp;letech 2019–2023 v&nbsp;Česku ročně diagnostikovalo v&nbsp;průměru přes 2&nbsp;800 zhoubných nádorů v&nbsp;lokalizacích, kde může HPV hrát roli, a&nbsp;42&nbsp;% z&nbsp;nich měli muži. U&nbsp;mužů jde z&nbsp;více než 80&nbsp;% o&nbsp;nádory hlavy a&nbsp;krku. Co tyto nemoci stojí, rozebíral článek <a href="clanek-hpv-zatez-miliarda.html">112 tisíc případů a&nbsp;miliarda korun za tři roky</a>.
+      </p>
+      <div class="av-aside-clear"></div>
+
+      <h3>Screeningový cíl počítá s&nbsp;programem, který ještě nezačal</h3>
+      <p>
+        Druhý cíl se snadno přečte jako splněný. Indikátor <a href="indicator.html?id=screening_cervix">screeningu karcinomu děložního hrdla</a> ukazuje za rok 2024 <strong>75,3&nbsp;%</strong> žen ve věku 20–69 let, a&nbsp;to je víc než 70. Ta čísla ale měří jinou věc. Indikátor počítá ženy, které měly za poslední tři roky cytologické vyšetření; tak to vykazuje i&nbsp;OECD, podle jejíchž dat je Česko na 74,2&nbsp;% v&nbsp;roce 2022, 74,7&nbsp;% v&nbsp;roce 2023 a&nbsp;75,3&nbsp;% v&nbsp;roce 2024. Strategie chce ženy vyšetřené HPV testem.
+      </p>
+      <p>
+        HPV test je dnes součástí screeningu jen ve 35, 45 a&nbsp;55 letech. Ministerstvo v&nbsp;květnu 2026 ohlásilo, že ho chce dělat jednou za pět let u&nbsp;žen od 25 do 65 let, s&nbsp;jednou cytologií mezi dvěma testy; u&nbsp;mladších žen má zůstat cytologie. Datum účinnosti tehdy neuvedlo a&nbsp;tisková zpráva k&nbsp;nové strategii ho neuvádí také. Dokud se program nezmění, nemá „70&nbsp;% žen v&nbsp;doporučených intervalech“ s&nbsp;čím se srovnat. Výchozí hodnotu cíle ministerstvo neuvedlo a&nbsp;ÚZIS ji v&nbsp;otevřených datech zatím nevykazuje.
+      </p>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Dvě různá čísla o&nbsp;screeningu.</strong>
+        75,3&nbsp;% (OECD, ÚZIS) = ženy 20–69 let s&nbsp;cytologií za poslední tři roky. Cíl strategie 70&nbsp;% = ženy vyšetřené HPV testem v&nbsp;doporučeném intervalu, který po plánované změně programu bude pět let. Jak přesně ministerstvo cílovou skupinu a&nbsp;interval definuje, z&nbsp;tiskové zprávy nevyplývá.
+      </div>
+
+      <h3>Úmrtí ubylo rychleji, než ukazuje průměr ministerstva</h3>
+      <p>
+        Ministerstvo píše, že rakovinu děložního hrdla lékaři v&nbsp;Česku každý rok diagnostikují přibližně u&nbsp;750 žen a&nbsp;kolem 300 jich na ni ročně umírá. U&nbsp;úmrtí jde podle doprovodného obrázku o&nbsp;průměr let 2019–2023. Eurostat, který přebírá data o&nbsp;příčinách smrti od ČSÚ, uvádí za těch pět let v&nbsp;průměru 276 zemřelých žen (náš výpočet). Hlavně ale ukazuje, že po roce 2021 počet úmrtí klesl. V&nbsp;letech 2023 a&nbsp;2024 to bylo 225 a&nbsp;227 žen. Ministerstvo samo v&nbsp;květnové tiskové zprávě psalo o&nbsp;více než 200 ženách ročně.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avHpvStratTabH">
+        <figcaption class="av-figure-h" id="avHpvStratTabH">Úmrtí na rakovinu děložního hrdla v&nbsp;Česku, 2019–2024 (Eurostat hlth_cd_aro a&nbsp;hlth_cd_asdr2, MKN-10 C53, staženo 17. 12. 2026)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Rok</th>
+                <th scope="col">Zemřelé ženy</th>
+                <th scope="col">Na 100&nbsp;000 žen, ČR</th>
+                <th scope="col">Na 100&nbsp;000 žen, EU-27</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2019</th><td>280</td><td>4,86</td><td>3,82</td></tr>
+              <tr><th scope="row">2020</th><td>296</td><td>5,01</td><td>3,67</td></tr>
+              <tr><th scope="row">2021</th><td>304</td><td>5,17</td><td>3,60</td></tr>
+              <tr><th scope="row">2022</th><td>277</td><td>4,63</td><td>3,52</td></tr>
+              <tr><th scope="row">2023</th><td>225</td><td><strong>3,68</strong></td><td>3,40</td></tr>
+              <tr><th scope="row">2024</th><td>227</td><td>zatím nezveřejněno</td><td>zatím nezveřejněno</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Eurostat, Causes of death (hlth_cd_aro: počty, rezidenti; hlth_cd_asdr2: standardizovaná míra, evropský standard 2013). Standardizovaná míra za rok 2024 v&nbsp;datasetu ke dni stažení není.</p>
+      </figure>
+
+      <p>
+        Rozdíl mezi „kolem 300“ a&nbsp;225 nemění smysl strategie. Mění ale startovní čáru, od které se bude za pět let měřit úspěch. Standardizovaná úmrtnost klesla mezi lety 2019 a&nbsp;2023 z&nbsp;4,86 na 3,68 na 100&nbsp;000 žen a&nbsp;přiblížila se evropskému průměru 3,40. Jeden rok může být výkyv; při zhruba 230 až 300 úmrtích ročně se míra snadno pohne o&nbsp;desetinu. Podrobně o&nbsp;tom, kterých žen se úmrtí týkají, píše článek <a href="clanek-karcinom-delozniho-hrdla-umrtnost-2023.html">Na rakovinu děložního hrdla umírá 3,68 ženy ze 100&nbsp;000</a>.
+      </p>
+
+      <h3>Česká čísla jsou nižší než cíle WHO i&nbsp;Evropské unie</h3>
+      <p>
+        Slovo „eliminace“ v&nbsp;názvu strategie odkazuje na globální strategii Světové zdravotnické organizace, kterou Světové zdravotnické shromáždění přijalo v&nbsp;srpnu 2020. Podle ní má každá země do roku 2030 splnit tři cíle 90–70–90: 90&nbsp;% dívek plně očkovaných proti HPV do 15 let, 70&nbsp;% žen vyšetřených vysoce citlivým testem do 35 let a&nbsp;znovu do 45 let a&nbsp;90&nbsp;% žen s&nbsp;nálezem léčených. Rakovina děložního hrdla přestane být podle WHO veřejnozdravotním problémem, když její výskyt klesne pod 4 případy na 100&nbsp;000 žen.
+      </p>
+      <p>
+        Evropský plán boje proti rakovině si dal za cíl očkovat do roku 2030 nejméně 90&nbsp;% dívek z&nbsp;cílové populace a&nbsp;výrazně zvýšit proočkovanost chlapců. Česká strategie chce 85&nbsp;% dívek a&nbsp;o&nbsp;rok dřív. Obě čísla se navíc počítají jinak. Česko měří zahájené očkování ve 13 letech, WHO dokončené očkování do 15 let. Třetí cíl WHO, léčbu žen s&nbsp;nálezem, tisková zpráva vyjádřila jen slovy o&nbsp;rychlejší návaznosti, bez čísla.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avHpvStratTlH">
+        <figcaption class="av-figure-h" id="avHpvStratTlH">Od globální strategie k&nbsp;české (WHO, Evropská komise, MZ ČR, vláda ČR)</figcaption>
+        <ol class="av-timeline">
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">srpen 2020</time>
+            <h4 class="av-timeline-title">WHO přijímá globální strategii eliminace</h4>
+            <p class="av-timeline-desc">Cíle 90–70–90 do roku 2030, práh eliminace pod 4 případy na 100&nbsp;000 žen.</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">2021</time>
+            <h4 class="av-timeline-title">Evropský plán boje proti rakovině</h4>
+            <p class="av-timeline-desc">Nejméně 90&nbsp;% dívek očkovaných do roku 2030, výrazně víc chlapců.</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">7. 5. 2026</time>
+            <h4 class="av-timeline-title">MZ ohlašuje HPV test jako základ screeningu</h4>
+            <p class="av-timeline-desc">Ženy 25–65 let jednou za pět let; bez data účinnosti.</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">14. 12. 2026</time>
+            <h4 class="av-timeline-title">Vláda schvaluje národní strategii</h4>
+            <p class="av-timeline-desc">Bod 11 jednání vlády, čj. 925/26.</p>
+          </li>
+          <li class="av-timeline-item">
+            <time class="av-timeline-date">2029</time>
+            <h4 class="av-timeline-title">Cíl očkování</h4>
+            <p class="av-timeline-desc">85&nbsp;% dívek a&nbsp;75&nbsp;% chlapců ve 13 letech.</p>
+          </li>
+          <li class="av-timeline-item">
+            <time class="av-timeline-date">2030</time>
+            <h4 class="av-timeline-title">Cíl screeningu a&nbsp;termín WHO i&nbsp;EU</h4>
+            <p class="av-timeline-desc">Nejméně 70&nbsp;% žen na screeningu HPV testem v&nbsp;doporučených intervalech.</p>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> WHO Cervical Cancer Elimination Initiative; Evropská komise, Europe’s Beating Cancer Plan; MZ ČR, tiskové zprávy ze 7. 5. 2026 a&nbsp;15. 12. 2026; Výsledky jednání vlády 14. 12. 2026 (vše staženo 17. 12. 2026).</p>
+      </figure>
+
+      <h3>Proč strategie míří na třináctileté</h3>
+      <p>
+        Věk očkování rozhoduje o&nbsp;tom, kolik nádorů se podaří předejít. Švédská registrová studie sledovala 1,67 milionu dívek a&nbsp;žen ve věku 10–30 let v&nbsp;letech 2006–2017. Ženy, které dostaly vakcínu před 17. rokem, měly po zohlednění dalších faktorů o&nbsp;88&nbsp;% nižší výskyt invazivní rakoviny děložního hrdla než neočkované (poměr 0,12; 95% interval spolehlivosti 0,00–0,34). U&nbsp;očkovaných v&nbsp;17 až 30 letech byl výskyt nižší o&nbsp;53&nbsp;% (poměr 0,47) (<em>Lei et al.</em>, 2020, <em>New England Journal of Medicine</em>, <a href="https://doi.org/10.1056/NEJMoa1917338" target="_blank" rel="noopener">doi.org/10.1056/NEJMoa1917338</a>).
+      </p>
+      <p>
+        Letos k&nbsp;tomu přibyla data o&nbsp;úmrtích. V&nbsp;Anglii, kde ročníky očkované ve 12–13 letech dosáhly proočkovanosti kolem 88–90&nbsp;%, nezemřela v&nbsp;letech 2020–2024 na rakovinu děložního hrdla žádná žena ve věku 20–24 let. Podle dřívějších měr by jich zemřelo 23. Autoři s&nbsp;očkováním spojují do konce roku 2024 přibližně 200 odvrácených úmrtí (<em>Sasieni a&nbsp;Falcaro</em>, 2026, <em>The Lancet</em>, <a href="https://doi.org/10.1016/S0140-6736(26)00918-9" target="_blank" rel="noopener">doi.org/10.1016/S0140-6736(26)00918-9</a>). Obě práce jsou observační a&nbsp;sledují mladé ženy. O&nbsp;nádorech hlavy a&nbsp;krku u&nbsp;mužů neříkají nic.
+      </p>
+
+      <h3>Co s&nbsp;tím</h3>
+      <p>
+        <strong>Zveřejnit strategii a&nbsp;výchozí hodnoty.</strong> Ministerstvo by mělo dát na web schválený text a&nbsp;k&nbsp;oběma cílům výchozí hodnotu, zdroj a&nbsp;rok. U&nbsp;očkování jde o&nbsp;to, zda platí 68,3&nbsp;% z&nbsp;ÚZIS, nebo zaokrouhlených 70&nbsp;%. U&nbsp;screeningu výchozí hodnota zatím chybí úplně.
+      </p>
+      <p>
+        <strong>Měřit tak, aby šlo srovnávat.</strong> Vedle zahájeného očkování ve 13 letech by ÚZIS měl každý rok zveřejňovat i&nbsp;dokončené očkování do 15 let, tedy veličinu, kterou měří WHO. Bez ní nepůjde říct, jak daleko je Česko od cíle 90&nbsp;%.
+      </p>
+      <p>
+        <strong>Stanovit datum nového screeningu.</strong> Cíl 70&nbsp;% žen na HPV testu stojí na změně programu, kterou ministerstvo ohlásilo v&nbsp;květnu bez data. Bez věstníku nebo vyhlášky s&nbsp;termínem účinnosti zbývá na splnění cíle stále méně času.
+      </p>
+      <p>
+        <strong>Ukázat kraje.</strong> Strategie chce cílit na regiony s&nbsp;nižší proočkovaností a&nbsp;účastí. Krajská čísla proočkovanosti chlapců i&nbsp;dívek a&nbsp;účasti na screeningu by měla být veřejná každý rok, aby bylo vidět, jestli se rozdíly zmenšují.
+      </p>
+      <p>
+        <strong>Pro rodiče a&nbsp;ženy platí už dnes.</strong> Očkování proti HPV je pro dívky i&nbsp;chlapce zdarma, když začne mezi 11. narozeninami a&nbsp;dovršením 15 let; probrat se dá s&nbsp;praktickým lékařem pro děti a&nbsp;dorost. Ženy mají nárok na preventivní gynekologickou prohlídku jednou ročně a&nbsp;ve 35, 45 a&nbsp;55 letech je její součástí hrazený HPV test. Širší souvislosti eliminace rakoviny děložního hrdla shrnuje článek <a href="clanek-cervix-hpv.html">Karcinom, který umíme eliminovat</a>.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=vakcinace_hpv"><strong>Proočkovanost HPV (dívky, kohorta 13 let)</strong></a> — 68,3 % (2024), ÚZIS NZIS, přehled proočkovanosti české populace (aktualizace k 1. 9. 2026); ministerstvo uvádí přibližně 70 %. Údaj o chlapcích indikátor nevede.</li>
+        <li><a href="indicator.html?id=screening_cervix"><strong>Screening cervikálního karcinomu (ženy 20–69)</strong></a> — 75,3 % (2024), ÚZIS NRHZS a OECD; cytologie za poslední tři roky, není to veličina z cíle strategie.</li>
+        <li><a href="indicator.html?id=mortalita_karcinom_delozniho_hrdla"><strong>Úmrtnost na karcinom děložního hrdla (standardizovaná)</strong></a> — 3,68 na 100 000 žen (2023), Eurostat; EU-27 3,40.</li>
+      </ul>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Strategie a vláda (staženo 17. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>MZ ČR, tisková zpráva Česko má novou strategii boje proti nádorům způsobeným HPV (15. 12. 2026, aktualizace 16. 12. 2026)</strong> — cíle 85 % dívek a 75 % chlapců do 2029, 70 % žen na HPV testu do 2030, výchozí stav 2024, 2 800 nádorů, 750 diagnóz a kolem 300 úmrtí ročně, plánovaná opatření; doprovodné obrázky s průměry 2019–2023. <a href="https://mzd.gov.cz/tiskove-centrum-mz/cesko-ma-novou-strategii-boje-proti-nadorum-zpusobenym-hpv-cilem-je-vyssi-proockovanost-divek-i-chlapcu-a-vcasny-zachyt/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>Vláda ČR, Výsledky jednání vlády 14. prosince 2026</strong> — bod 11 Národní strategie zrychlení eliminace nádorů způsobených HPV (2026–2030), čj. 925/26, předkládá ministr zdravotnictví, schváleno. <a href="https://vlada.gov.cz/cz/media-centrum/aktualne/vysledky-jednani-vlady-14--prosince-2026-230613/" target="_blank" rel="noopener">vlada.gov.cz ↗</a></li>
+          <li><strong>MZ ČR, tisková zpráva Přesnější screening, lepší výsledky (7. 5. 2026)</strong> — plánovaný HPV test jednou za pět let u žen 25–65 let, bez data účinnosti. <a href="https://mzd.gov.cz/tiskove-centrum-mz/presnejsi-screening-lepsi-vysledky-ministerstvo-chysta-cilenejsi-pristup-k-prevenci/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Data (staženo 17. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>Eurostat — Causes of death, standardised death rate (hlth_cd_asdr2)</strong> — MKN-10 C53, ženy, Česko a EU-27, 2019–2023. <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table" target="_blank" rel="noopener">ec.europa.eu ↗</a></li>
+          <li><strong>Eurostat — Causes of death, residents (hlth_cd_aro)</strong> — počty zemřelých žen na C53 v Česku, 2019–2024. <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_aro/default/table" target="_blank" rel="noopener">ec.europa.eu ↗</a></li>
+          <li><strong>OECD Health Statistics — Screening (DF_SCREEN)</strong> — karcinom děložního hrdla, ženy 20–69, programová data, Česko 2022–2024. <a href="https://data-explorer.oecd.org/" target="_blank" rel="noopener">oecd.org ↗</a></li>
+          <li><strong>ÚZIS, NZIS — Aktuální data o proočkovanosti české populace</strong> — HPV, dívky, kohorta 13 let (zdroj indikátoru; 17. 12. 2026 server nedostupný). <a href="https://www.nzip.cz/data/ceo/analyticke-studie/ceo-vakcinace-prehled/ceo-vakcinace-prehled.pdf" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Mezinárodní rámec (staženo 17. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>WHO — Cervical Cancer Elimination Initiative</strong> — cíle 90–70–90 do roku 2030, práh pod 4 případy na 100 000 žen, přijetí globální strategie v srpnu 2020. <a href="https://www.who.int/initiatives/cervical-cancer-elimination-initiative" target="_blank" rel="noopener">who.int ↗</a></li>
+          <li><strong>Evropská komise — Europe’s Beating Cancer Plan, COM(2021) 44</strong> — vlajková iniciativa: nejméně 90 % dívek očkovaných proti HPV a výrazně víc chlapců do roku 2030. <a href="https://health.ec.europa.eu/system/files/2022-02/eu_cancer-plan_en_0.pdf" target="_blank" rel="noopener">health.ec.europa.eu ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Recenzovaná literatura (ověřeno v PubMed 17. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>Lei J, Ploner A, Elfström KM et al.</strong> HPV Vaccination and the Risk of Invasive Cervical Cancer. N Engl J Med. 2020;383(14):1340–1348. DOI 10.1056/NEJMoa1917338. PMID 32997908. <a href="https://pubmed.ncbi.nlm.nih.gov/32997908/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+          <li><strong>Sasieni P, Falcaro M.</strong> Cervical cancer mortality trends following HPV vaccination in England, 2001–24: an analysis of population-based mortality data. Lancet. 2026;408(10550):162–168. DOI 10.1016/S0140-6736(26)00918-9. PMID 42309117. <a href="https://pubmed.ncbi.nlm.nih.gov/42309117/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Rozdíly 15 a 25 procentních bodů, roční tempo 3 a 5 bodů a průměr 276 úmrtí v letech 2019–2023 jsou výpočty redakce z uvedených zdrojů. Hodnoty proočkovanosti 70 % a 50 % jsou zaokrouhlené ministerstvem.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
