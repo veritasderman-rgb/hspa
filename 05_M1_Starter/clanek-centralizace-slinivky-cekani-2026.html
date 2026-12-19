@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-19
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-19
+    creation_phase: rutina+article-write
+    form: article
+    primary_sources_count: 7
+    visual_elements_count: 5
+    notes: "Vytvořeno z discovery 2026-12-19: TZ MZ Po centralizaci čeká na operaci rakoviny slinivky déle než tři týdny 12 % pacientů. Dříve to bylo přibližně 35 % (vytvořeno 18. 12. 2026, staženo a přečteno celé 19. 12. 2026). Z TZ doslova: 15 center, 1. 9. 2026, cíl 21 dní od rozhodnutí MDT, přibližně 35 % před (data FBMI ČVUT), 12 % po (první výsledky), přibližně 23 p. b. a přibližně dvě třetiny relativně, hlášení 1× týdně, dříve data pojišťoven s více než ročním zpožděním, koordinátoři, převoz hrazený z v.z.p., spádová centra, další vlna 1. 1. 2027 (konečník, děloha, vaječníky), 2027 onkourologie vč. močového měchýře, KOC alespoň jeden plný úvazek koordinátora; citace A. Vojtěcha, M. Rybáře, J. Moláčka, M. Lovečka, T. Hauera. Věstník MZd č. 10/2026 (20. 8. 2026), PDF staženo a přečteno 19. 12. 2026, s. 200-206: účinnost 1. 9. 2026, odsmluvnění k 31. 8. 2026 s výjimkou akutních stavů se zpětným schválením revizním lékařem, čekací doba od definitivního stanovení diagnózy max. 3 týdny a pravidelný audit, interoperabilita a hrazený transport, týdenní reporting s výhradou MZd aktivovat/deaktivovat, indikátory kvality podle § 112 zák. 372/2011 Sb., možnost odebrat status, volba poskytovatele zachována, second opinion, příloha č. 1 spádovost. Věstník 6/2026 (28. 5. 2026) z data/vestniky.json. KPI: 12 % vs. přibližně 35 % (MZ, předběžné). Bench: mezinárodní srovnatelná metrika čekání neexistuje; evidence objem-výsledek Hata 2016 (PMID 26636243) a čekání-přežití Frountzas 2022 (PMID 36252410), obojí ověřeno v PubMed 19. 12. 2026, čísla doslova z abstraktů. Interní: 9,8 % relativní pětileté přežití (NOR, kohorta 2015-2019) převzato z clanek-slinivka-casny-zachyt-pilot-2027; 79,9 % v centrech, 387 výkonů a +0,5 výkonu na centrum a týden z clanek-centralizace-onkochirurgie-2030 (TZ MZ 25. 8. 2026); 78,8 -> 77,6 % HPB v centrech 2024/2025 z clanek-centralizace-cvsp-data-2025 (ÚZIS OIS-11-51). NEOVĚŘENO a v textu přiznáno: počet pacientů, sledované období před i po, zdroj dat pro 12 %, metodika FBMI ČVUT, data po centrech (TZ neuvádí, nikde nezveřejněno). Esej ne: chybí doložená scéna a obrat ve výzkumu. Čeká na schválení redakce."
+    limits: "SEBEOMEZENÍ: (1) 12 % a 35 % jsou čísla ministerstva bez zveřejněných podkladů; text je nepřebírá jako ověřená. (2) Kratší čekání není důkaz lepších výsledků léčby; text to nesmí spojit. (3) Že 35 % pochází z dat pojišťoven a 12 % z hlášení center, TZ výslovně netvrdí; text to uvádí jako možnost vyplývající z TZ, ne jako fakt. (4) Hata 2016 měří nemocniční úmrtnost po pankreatoduodenektomii, ne přežití po rakovině."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Na operaci slinivky čeká přes tři týdny 12 % pacientů, hlásí ministerstvo · HSPA Monitor</title>
+<meta name="description" content="Ministerstvo zdravotnictví 18. prosince oznámilo, že od soustředění operací nádorů slinivky do 15 center čeká na operaci déle než 21 dní od rozhodnutí multidisciplinárního týmu 12 % pacientů. Před centralizací to podle dat Fakulty biomedicínského inženýrství ČVUT bylo přibližně 35 %. Jde o první výsledky: ministerstvo nezveřejnilo počet pacientů, sledované období ani metodiku výpočtu. Zda pacienti po operaci v centrech žijí déle, zatím nikdo nezměřil.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Na operaci slinivky čeká přes tři týdny 12 % pacientů, hlásí ministerstvo">
+<meta property="og:description" content="Před centralizací to bylo podle ministerstva přibližně 35 %. Co číslo říká, co neříká a proč kratší čekání ještě neznamená delší život.">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:section" content="Onkologie">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Na operaci slinivky čeká přes tři týdny 12 % pacientů, hlásí ministerstvo",
+  "description": "Ministerstvo zdravotnictví 18. prosince oznámilo, že od soustředění operací nádorů slinivky do 15 center čeká na operaci déle než 21 dní od rozhodnutí multidisciplinárního týmu 12 % pacientů. Před centralizací to podle dat Fakulty biomedicínského inženýrství ČVUT bylo přibližně 35 %. Jde o první výsledky: ministerstvo nezveřejnilo počet pacientů, sledované období ani metodiku výpočtu. Zda pacienti po operaci v centrech žijí déle, zatím nikdo nezměřil.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "cs",
+  "articleSection": "Onkologie",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-centralizace-slinivky-cekani-2026.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Přeskočit na hlavní obsah</a>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Onkologie</span>
+        <span class="article-tag article-tag-muted">karcinom pankreatu · centra vysoce specializované péče · čekací doby · Věstník MZd 10/2026</span>
+      </div>
+      <h1 class="article-title">Na operaci slinivky čeká přes tři týdny 12 % pacientů, hlásí ministerstvo</h1>
+      <p class="article-deck">
+        Ministerstvo zdravotnictví 18. prosince oznámilo, že od soustředění operací nádorů slinivky do 15 center čeká na operaci déle než 21 dní od rozhodnutí multidisciplinárního týmu <strong>12&nbsp;%</strong> pacientů. Před centralizací to podle dat Fakulty biomedicínského inženýrství ČVUT bylo přibližně <strong>35&nbsp;%</strong>. Jde o&nbsp;první výsledky: ministerstvo nezveřejnilo počet pacientů, sledované období ani metodiku výpočtu. Zda pacienti po operaci v&nbsp;centrech žijí déle, zatím nikdo nezměřil.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">20. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">8 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Když ministerstvo letos v&nbsp;létě oznámilo, že operace nádorů slinivky a&nbsp;jater půjdou od 1. září jen do 15 center, nejčastější námitka zněla, že se na ně bude čekat déle. O&nbsp;tři a&nbsp;půl měsíce později ministerstvo tvrdí opak. Podíl pacientů, kteří od rozhodnutí lékařského týmu čekají na operaci déle než tři týdny, podle něj klesl z&nbsp;přibližně 35&nbsp;% na 12&nbsp;%. Číslo pochází z&nbsp;tiskové zprávy úřadu, který reformu sám zavedl, a&nbsp;podklady k&nbsp;němu nejsou veřejné. Proto stojí za to přečíst ho pozorně.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avSlinivkaHeroH">
+        <figcaption class="av-figure-h" id="avSlinivkaHeroH">Centralizace operací slinivky v&nbsp;číslech ministerstva (MZ ČR, tisková zpráva 18. 12. 2026)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-good">
+            <span class="av-counter" data-value="12" data-decimals="0" data-suffix=" %">12 %</span>
+            <span class="av-counter-label">pacientů čeká na operaci déle než 21 dní od rozhodnutí multidisciplinárního týmu</span>
+            <span class="av-counter-foot">první výsledky po 1. 9. 2026, bez uvedeného počtu pacientů</span>
+          </div>
+          <div class="av-counter-block av-counter-block-bad">
+            <span class="av-counter" data-value="35" data-decimals="0" data-prefix="≈ " data-suffix=" %">≈ 35 %</span>
+            <span class="av-counter-label">pacientů čekalo déle než 21 dní před centralizací</span>
+            <span class="av-counter-foot">data FBMI ČVUT, období neuvedeno</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="15" data-decimals="0">15</span>
+            <span class="av-counter-label">center vysoce specializované péče pro chirurgii jater a&nbsp;slinivky</span>
+            <span class="av-counter-foot">od 1. 9. 2026</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="21" data-decimals="0" data-suffix=" dní">21 dní</span>
+            <span class="av-counter-label">cílová doba od rozhodnutí týmu do operace</span>
+            <span class="av-counter-foot">centra hlásí čekání ministerstvu jednou týdně</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZ ČR, tisková zpráva „Po centralizaci čeká na operaci rakoviny slinivky déle než tři týdny 12&nbsp;% pacientů. Dříve to bylo přibližně 35&nbsp;%“ (18. 12. 2026, staženo 19. 12. 2026). Hodnoty jsou předběžné a&nbsp;neověřené nezávislým zdrojem.</p>
+      </figure>
+
+      <h3>Ministerstvo hlásí pokles o&nbsp;23 procentních bodů hned v&nbsp;prvních výsledcích</h3>
+      <p>
+        Tisková zpráva uvádí dvě hodnoty a&nbsp;dva výpočty z&nbsp;nich. Před centralizací čekalo déle než 21 dní přibližně 35&nbsp;% pacientů, po ní 12&nbsp;%. Ministerstvo to popisuje jako pokles přibližně o&nbsp;23 procentních bodů a&nbsp;relativně přibližně o&nbsp;dvě třetiny. Jinak řečeno: dřív přes tři týdny čekal zhruba každý třetí pacient, teď zhruba každý osmý.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avSlinivkaBarH">
+        <figcaption class="av-figure-h" id="avSlinivkaBarH">Podíl pacientů čekajících na operaci slinivky déle než 21 dní od rozhodnutí multidisciplinárního týmu, v&nbsp;% (MZ ČR, tisková zpráva 18. 12. 2026)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="40">
+          <li class="av-bar-row av-bar-row-bad" data-value="35" data-label="Před centralizací (data FBMI ČVUT)" data-display="přibližně 35 %"></li>
+          <li class="av-bar-row av-bar-row-good" data-value="12" data-label="Po 1. 9. 2026 (první výsledky)" data-display="12 %"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZ ČR, tisková zpráva z&nbsp;18. 12. 2026. Počet pacientů, sledovaná období a&nbsp;zdroj dat pro hodnotu po centralizaci ministerstvo neuvedlo.</p>
+      </figure>
+
+      <p>
+        Opatrnost přiznává i&nbsp;ministerstvo. „Jde o&nbsp;první výsledky a&nbsp;pracujeme s&nbsp;nimi velmi opatrně,“ řekl datový analytik a&nbsp;poradce ministra Marian Rybář. Dodal, že delší interval je u&nbsp;některých pacientů odůvodněný jejich zdravotním stavem nebo nutnou přípravou na výkon. Ministr Adam Vojtěch byl méně zdrženlivý a&nbsp;o&nbsp;varováních, že pacienti budou na operace čekat déle, řekl: „Výsledky ukazují pravý opak.“
+      </p>
+      <p>
+        Chirurgové, kterých se ministerstvo zeptalo, změnu potvrzují ze své praxe. Jiří Moláček, přednosta chirurgické kliniky FN Plzeň a&nbsp;předseda České chirurgické společnosti, popisuje, že pacienti přicházejí s&nbsp;kompletnější diagnostikou a&nbsp;termín operace se stanoví brzy po rozhodnutí týmu. Martin Loveček z&nbsp;FN Olomouc říká, že obava z&nbsp;náporu pacientů se v&nbsp;jeho praxi nepotvrzuje. Obě centra jsou ale součástí reformy, kterou hodnotí.
+      </p>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Co z&nbsp;tiskové zprávy nevyčteme.</strong>
+        Ministerstvo neuvedlo, kolika pacientů se 12&nbsp;% a&nbsp;35&nbsp;% týkají, za jaká období se počítaly, jak Fakulta biomedicínského inženýrství ČVUT výchozí hodnotu spočítala ani jak se liší jednotlivá centra. Podklady nejsou zveřejněné, takže výsledek nelze nezávisle ověřit. Tisková zpráva zároveň píše, že dřív šlo čekání vyhodnotit jen zpětně z&nbsp;dat zdravotních pojišťoven s&nbsp;více než ročním zpožděním, kdežto teď centra hlásí čekání každý týden. Pokud hodnota „před“ pochází z&nbsp;vykázané péče a&nbsp;hodnota „po“ z&nbsp;hlášení center, srovnávají se dva různé zdroje dat. Ministerstvo to výslovně nepotvrdilo ani nevyvrátilo.
+      </div>
+
+      <p>
+        Záleží i&nbsp;na tom, odkdy se tři týdny počítají. Tisková zpráva měří od rozhodnutí multidisciplinárního týmu. Metodický pokyn ve Věstníku ministerstva č.&nbsp;10/2026 ukládá centrům, aby čekání „od definitivního stanovení diagnózy (CT, histologické vyšetření, event. MDT dle povahy daného případu)“ nepřekročilo tři týdny. Podle povahy případu to tedy může být stejný okamžik, nebo dřívější. Krátké období měření má ještě jeden háček. Pokud se do výpočtu dostali jen pacienti, kteří už operaci mají za sebou, mohou v&nbsp;něm chybět ti s&nbsp;nejdelším čekáním.
+      </p>
+
+      <h3>Pravidla stojí v&nbsp;metodickém pokynu a&nbsp;ve smlouvách pojišťoven</h3>
+      <p>
+        Centralizace se obešla bez zákona. Ministerstvo v&nbsp;květnu ve Věstníku č.&nbsp;6/2026 stanovilo podmínky, za nichž se operace v&nbsp;oblasti jater, slinivky a&nbsp;žlučových cest smějí provádět. Srpnový Věstník č.&nbsp;10/2026 pak popsal, jak bude péče fungovat. Pojišťovny výkony nemocnicím bez statutu centra k&nbsp;31. srpnu odsmlouvaly. Výjimkou jsou akutní stavy, kdy by převoz pacienta byl příliš riskantní; taková operace se může zaplatit po zpětném schválení revizním lékařem.
+      </p>
+      <p>
+        Pokyn přiřazuje každé nemocnici bez statutu konkrétní centrum, na které se má obracet. Necentrové nemocnice z&nbsp;Plzeňského a&nbsp;Karlovarského kraje tak posílají pacienty do FN Plzeň, jihočeské do Nemocnice České Budějovice, Liberec do VFN v&nbsp;Praze. Volba pacienta se tím neomezuje, pokyn výslovně říká, že zůstává „zachována bez limitací“. Když se čekání u&nbsp;rychle postupujících nádorů, jako je karcinom slinivky, blíží třem týdnům, musí centrum už při plánování termínu zajistit operaci v&nbsp;jiném centru. Převoz pacienta zařídí odesílající centrum a&nbsp;platí ho veřejné zdravotní pojištění.
+      </p>
+      <p>
+        Týdenní hlášení, ze kterého jsou nová čísla, má jednu výhradu. Podle pokynu si ministerstvo „vyhrazuje právo na aktivaci a&nbsp;deaktivaci systému reportingu dle stavu sítě a&nbsp;čekacích dob“. Sledování tedy nemusí běžet trvale. Zároveň se ministerstvo odvolává na § 112 zákona č.&nbsp;372/2011 Sb. o&nbsp;zdravotních službách: může vyhodnocovat indikátory kvality, provádět audity center a&nbsp;při opakovaných nedostatcích centru status odebrat. Výsledky takových auditů zatím zveřejněné nejsou.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avSlinivkaTlH">
+        <figcaption class="av-figure-h" id="avSlinivkaTlH">Centralizace onkochirurgie od věstníku k&nbsp;dalším vlnám (Věstník MZd 6/2026 a&nbsp;10/2026; MZ ČR, tisková zpráva 18. 12. 2026)</figcaption>
+        <ol class="av-timeline">
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">28. 5. 2026</time>
+            <h4 class="av-timeline-title">Věstník MZd 6/2026</h4>
+            <p class="av-timeline-desc">Podmínky pro chirurgické výkony v&nbsp;oblasti jater, slinivky a&nbsp;žlučových cest.</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">20. 8. 2026</time>
+            <h4 class="av-timeline-title">Věstník MZd 10/2026</h4>
+            <p class="av-timeline-desc">Spádová centra, cíl tří týdnů, převoz do jiného centra, týdenní hlášení.</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">1. 9. 2026</time>
+            <h4 class="av-timeline-title">Operace jen v&nbsp;15 centrech</h4>
+            <p class="av-timeline-desc">Nemocnicím bez statutu pojišťovny výkony odsmlouvaly k&nbsp;31. 8.</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">18. 12. 2026</time>
+            <h4 class="av-timeline-title">První výsledky čekání</h4>
+            <p class="av-timeline-desc">Přes 21 dní čeká 12&nbsp;% pacientů, dříve přibližně 35&nbsp;%.</p>
+          </li>
+          <li class="av-timeline-item">
+            <time class="av-timeline-date">1. 1. 2027</time>
+            <h4 class="av-timeline-title">Konečník, děloha, vaječníky</h4>
+            <p class="av-timeline-desc">Vybrané operace nádorů jdou do center.</p>
+          </li>
+          <li class="av-timeline-item">
+            <time class="av-timeline-date">2027</time>
+            <h4 class="av-timeline-title">Onkourologie</h4>
+            <p class="av-timeline-desc">Vybrané výkony, mimo jiné operace nádorů močového měchýře.</p>
+          </li>
+        </ol>
+      </figure>
+
+      <h3>Objem operací souvisí s&nbsp;úmrtností, čekání s&nbsp;přežitím méně jasně</h3>
+      <p>
+        Centralizace nevznikla kvůli čekacím dobám. Ministerstvo v&nbsp;tiskové zprávě píše, že nejlepších výsledků dosahují pracoviště, která operace slinivky dělají pravidelně a&nbsp;ve větším počtu. Pro to existuje silná opora. Metaanalýza japonských autorů (<em>Hata et al.</em>, 2016, <em>Annals of Surgery</em>, <a href="https://doi.org/10.1097/SLA.0000000000001437" target="_blank" rel="noopener">doi.org/10.1097/SLA.0000000000001437</a>) spojila 13 studií z&nbsp;celostátních databází 11 zemí s&nbsp;58&nbsp;023 pacienty po pankreatoduodenektomii, nejčastější operaci nádoru hlavy slinivky. Souhrnný poměr šancí pro úmrtí vyšel 2,37 v&nbsp;neprospěch nemocnic s&nbsp;menším objemem. Rozdíl rostl s&nbsp;tím, kde studie hranici velkého pracoviště stanovily: 1,94 při hranici 1 až 19 operací ročně, 2,34 při 20 až 29 a&nbsp;4,05 při 30 a&nbsp;více.
+      </p>
+      <p>
+        U&nbsp;čekání je obraz méně čitelný. Systematický přehled řeckých chirurgů (<em>Frountzas et al.</em>, 2022, <em>Surgical Oncology</em>, <a href="https://doi.org/10.1016/j.suronc.2022.101855" target="_blank" rel="noopener">doi.org/10.1016/j.suronc.2022.101855</a>) prošel 10 studií se 181&nbsp;344 pacienty, kteří podstoupili operaci rakoviny slinivky s&nbsp;cílem ji vyléčit. Nejčastěji používanou hranicí byly čtyři týdny od diagnózy. Delší čekání souviselo s&nbsp;horším přežitím ve 3 studiích, s&nbsp;lepším ve 2 a&nbsp;v&nbsp;5 studiích přežití neovlivnilo. Autoři z&nbsp;toho vyvozují, že o&nbsp;biologii nádoru víme málo, ne že na čekání nezáleží.
+      </p>
+      <p>
+        Martin Loveček v&nbsp;tiskové zprávě říká, že u&nbsp;karcinomu slinivky je „každý ušetřený týden šancí, že nádor zůstane operabilní“. Klinická logika je srozumitelná a&nbsp;ministerstvo na ní staví třítýdenní cíl. Observační studie ale zatím neukazují, o&nbsp;kolik týden navíc zhoršuje přežití. Pokles z&nbsp;35&nbsp;% na 12&nbsp;% proto popisuje lepší organizaci péče. Jestli se promítne do delšího života pacientů, ukážou až data o&nbsp;úmrtnosti po operaci a&nbsp;o&nbsp;přežití, a&nbsp;ta za podzim 2026 nikdo nemá.
+      </p>
+      <p>
+        Výchozí bod je přitom tvrdý. Relativní pětileté přežití po diagnóze rakoviny slinivky je v&nbsp;Česku podle Národního onkologického registru 9,8&nbsp;% (kohorta 2015–2019), jak jsme rozebrali v&nbsp;článku o&nbsp;<a href="clanek-slinivka-casny-zachyt-pilot-2027.html">pilotu časného záchytu</a>. Operovat se dá jen část nádorů. Kolik operací ročně se centralizace týká, popsal článek <a href="clanek-centralizace-onkochirurgie-2030.html">Čtyři tisíce operací se stěhují do center</a>: podle srpnových podkladů ministerstva se v&nbsp;centrech už dělalo 79,9&nbsp;% chirurgie jater a&nbsp;slinivky a&nbsp;přesunout zbývalo 387 výkonů ročně, tedy asi půl výkonu na centrum a&nbsp;týden. Malý přírůstek na jedno centrum vysvětluje, proč centra nápor zvládla. Zároveň znamená, že se celostátní čísla o&nbsp;čekání počítají z&nbsp;nevelkého počtu pacientů a&nbsp;mohou kolísat.
+      </p>
+      <aside class="av-aside">
+        <div class="av-counter-block av-counter-block-warn">
+          <span class="av-counter" data-value="77.6" data-decimals="1" data-suffix=" %">77,6 %</span>
+          <span class="av-counter-label">hospitalizací v&nbsp;chirurgii jater, slinivky a&nbsp;žlučových cest proběhlo v&nbsp;roce 2025 v&nbsp;centru</span>
+          <span class="av-counter-foot">2024: 78,8 % (ÚZIS, OIS-11-51)</span>
+        </div>
+      </aside>
+      <p>
+        Data ÚZIS přitom ukazovala, že před dokončením reformy se podíl center v&nbsp;této chirurgii nezvyšoval. V&nbsp;roce 2024 proběhlo v&nbsp;centru 78,8&nbsp;% hospitalizací určených k&nbsp;centralizaci, v&nbsp;roce 2025 77,6&nbsp;%. U&nbsp;konečníku, jícnu i&nbsp;plic přitom podíl center ve stejném období rostl. Podrobnosti jsou v&nbsp;článku <a href="clanek-centralizace-cvsp-data-2025.html">Infarkt jede do centra, nádor často ne</a>. Rok 2025 je tak výchozí čára, proti které bude jednou potřeba ukázat i&nbsp;výsledky léčby.
+      </p>
+      <div class="av-aside-clear"></div>
+
+      <h3>Od ledna přijdou na řadu konečník, děloha a&nbsp;vaječníky</h3>
+      <p>
+        Slinivka je zkouška pro další obory. Od 1. ledna 2027 se do center přesunou vybrané operace nádorů konečníku, dělohy a&nbsp;vaječníků, v&nbsp;průběhu roku 2027 vybrané onkourologické výkony včetně operací nádorů močového měchýře. Komplexní onkologická centra mají podle tiskové zprávy mít alespoň jeden plný úvazek koordinátora péče. Diagnostika, kontroly a&nbsp;navazující péče mají zůstat v&nbsp;regionech.
+      </p>
+      <p>
+        Zda bude pro nové obory platit stejný třítýdenní cíl, týdenní hlášení a&nbsp;povinný převoz do jiného centra, tisková zpráva neříká. U&nbsp;slinivky stojí tato pravidla v&nbsp;samostatném pokynu. Pro konečník, gynekologické a&nbsp;urologické nádory srovnatelný pokyn s&nbsp;cílovou dobou čekání podle rejstříku věstníků, který HSPA Monitor vede, do čísla 15/2026 z&nbsp;11. listopadu nevyšel. Tomáš Hauer, předseda pracovní skupiny pro centra vysoce specializované péče, v&nbsp;tiskové zprávě vzkazuje praktickým lékařům a&nbsp;spádovým nemocnicím, aby při podezření na nádor slinivky kontaktovali centrum hned a&nbsp;nečekali na kompletní vyšetření. „Úspěch centralizace stojí na spolupráci celého systému, ne jen center,“ řekl.
+      </p>
+
+      <h3>Co s&nbsp;tím</h3>
+      <p>
+        <strong>Zveřejnit podklady k&nbsp;číslu.</strong> Ministerstvo by mělo k&nbsp;12&nbsp;% a&nbsp;35&nbsp;% doplnit počet pacientů, obě sledovaná období, zdroj dat a&nbsp;to, jak FBMI ČVUT výchozí hodnotu spočítala. Bez toho zůstává pokles o&nbsp;dvě třetiny tvrzením, které si nikdo mimo úřad nemůže přepočítat.
+      </p>
+      <p>
+        <strong>Ukazovat čekání po centrech, pravidelně.</strong> Centra hlásí čekací doby každý týden. Čtvrtletní souhrn po jednotlivých centrech, s&nbsp;mediánem čekání a&nbsp;počtem pacientů převezených do jiného centra, by z&nbsp;tiskové zprávy udělal ověřitelný údaj. Pokyn ministerstvu dovoluje hlášení vypnout; když ho vypne, mělo by to oznámit.
+      </p>
+      <p>
+        <strong>Měřit výsledky, ne jen čekání.</strong> Kvůli výsledkům se centralizace dělá. Úmrtnost do 90 dní po operaci a&nbsp;přežití pacientů operovaných po 1. září by měly vyjít z&nbsp;dat ÚZIS a&nbsp;Národního onkologického registru stejně jako výchozí hodnoty za roky před reformou. Teprve pak půjde říct, jestli centralizace splnila účel.
+      </p>
+      <p>
+        <strong>Pro pacienty platí už dnes.</strong> Každé centrum má koordinátora s&nbsp;e-mailem a&nbsp;telefonem, které ministerstvo zveřejnilo pod tiskovou zprávou a&nbsp;ve Věstníku č.&nbsp;10/2026. Pacient si centrum může vybrat sám, spádovost platí pro spolupráci nemocnic. Hrozí-li čekání delší než tři týdny, má centrum povinnost zajistit operaci jinde a&nbsp;převoz hradí pojišťovna. U&nbsp;nádoru, který lékaři označí za neoperovatelný kvůli prorůstání do cév, pokyn výslovně počítá s&nbsp;druhým názorem. Případ má posoudit pracoviště, které operace slinivky s&nbsp;cévní rekonstrukcí dělá rutinně.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=centralizace_cvsp_podil"><strong>Péče určená k centralizaci provedená v centrech vysoce specializované péče</strong></a> — 92,3 % (2025), ÚZIS, OIS-11-51; v chirurgii jater, slinivky a žlučových cest 77,6 % (2024: 78,8 %).</li>
+        <li><a href="indicator.html?id=mortalita_onkologicka"><strong>Mortalita na zhoubné novotvary (standardizovaná)</strong></a> — 250,43 na 100 000 obyvatel (2023), Eurostat; EU 233,13. Úmrtnost po operacích slinivky zvlášť indikátor nevede.</li>
+      </ul>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Ministerstvo zdravotnictví (staženo 19. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>MZ ČR, tisková zpráva Po centralizaci čeká na operaci rakoviny slinivky déle než tři týdny 12&nbsp;% pacientů. Dříve to bylo přibližně 35&nbsp;% (18. 12. 2026)</strong> — 15 center, 1. 9. 2026, cíl 21 dní, přibližně 35&nbsp;% a&nbsp;12&nbsp;%, týdenní hlášení, koordinátoři, převoz, další vlny 2027, kontakty na koordinátory center. <a href="https://mzd.gov.cz/tiskove-centrum-mz/po-centralizaci-ceka-na-operaci-rakoviny-slinivky-dele-nez-tri-tydny-12-pacientu-drive-to-bylo-priblizne-35/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>Věstník MZd č.&nbsp;10/2026 (20. 8. 2026), s.&nbsp;200–206</strong> — Metodický pokyn k&nbsp;organizaci péče o&nbsp;pacienty podstupující hepatopankreatikobiliární onkochirurgický výkon a&nbsp;k&nbsp;nastavení spádové zodpovědnosti center: odsmlouvání k&nbsp;31. 8. 2026, tři týdny, interoperabilita, reporting, § 112, příloha č.&nbsp;1 se spádovostí. <a href="https://mzd.gov.cz/wp-content/uploads/2026/08/Vestnik-MZD_10-2026.pdf" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>Věstník MZd č.&nbsp;6/2026 (28. 5. 2026)</strong> — Metodický pokyn stanovující podmínky, za nichž se provádějí chirurgické výkony v&nbsp;hepatopankreatikobiliární oblasti. <a href="https://mzd.gov.cz/vestnik/vestnik-6-2026/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Data</h5>
+        <ul class="article-sources-list">
+          <li><strong>ÚZIS, OIS-11-51 Hospitalizační případy dle CZ-DRG a&nbsp;provedení v&nbsp;CVSP, edice 2026-02</strong> — podíl center v&nbsp;chirurgii jater, slinivky a&nbsp;žlučových cest 2024 a&nbsp;2025 (zpracováno v&nbsp;článku o&nbsp;datech CVSP). <a href="https://www.nzip.cz/data/2762-hospitalizacni-pripady-alp-cz-drg-cvsp-datovy-souhrn" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+          <li><strong>ÚZIS, Národní onkologický registr, NR-07-11</strong> — relativní pětileté přežití C25, kohorta 2015–2019 (zpracováno v&nbsp;článku o&nbsp;pilotu časného záchytu). <a href="https://www.nzip.cz/" target="_blank" rel="noopener">nzip.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Recenzovaná literatura (ověřeno v PubMed 19. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>Hata T, Motoi F, Ishida M et al.</strong> Effect of Hospital Volume on Surgical Outcomes After Pancreaticoduodenectomy: A Systematic Review and Meta-analysis. Ann Surg. 2016;263(4):664–672. DOI 10.1097/SLA.0000000000001437. PMID 26636243. <a href="https://pubmed.ncbi.nlm.nih.gov/26636243/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+          <li><strong>Frountzas M, Liatsou E, Schizas D et al.</strong> The impact of surgery delay on survival of resectable pancreatic cancer: A systematic review of observational studies. Surg Oncol. 2022;45:101855. DOI 10.1016/j.suronc.2022.101855. PMID 36252410. <a href="https://pubmed.ncbi.nlm.nih.gov/36252410/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Hodnoty 12&nbsp;%, přibližně 35&nbsp;%, pokles o&nbsp;přibližně 23 procentních bodů a&nbsp;o&nbsp;přibližně dvě třetiny jsou údaje ministerstva; podkladová data nejsou zveřejněná. Přepočty „každý třetí“ a&nbsp;„každý osmý“ jsou zaokrouhlení redakce. Hodnoty 79,9&nbsp;%, 387 výkonů a&nbsp;půl výkonu na centrum a&nbsp;týden pocházejí z&nbsp;tiskové zprávy a&nbsp;prezentace MZ z&nbsp;25. 8. 2026, jak je uvádí článek o&nbsp;harmonogramu centralizace.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
