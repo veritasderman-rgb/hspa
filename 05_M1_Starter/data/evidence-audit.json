@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-13T00:00:00Z",
+  "generated_at": "2026-12-20T00:00:00Z",
   "_doc": "Registr evidence-auditu (PROMPT_EVIDENCE_AUDIT.md): pro každý ověřený článek / indikátor seznam tvrzení, které studie z PubMed/Consensus je řeší, a verdikt (supported / partial / contradicted / no-evidence / not-applicable / unclear). Zapisuje jen orchestrace (Sonnet hledá, Opus rozhoduje), mění se výhradně commitem. content_hash = sha1 souboru v době kontroly; scripts/evidence-audit-queue.js podle něj pozná, že se obsah změnil (stale). Consensus i PubMed jsou nástroje, ne zdroje — do registru patří jen ověřené studie s PMID/DOI, nikdy provozní texty nástrojů.",
   "items": [
     {
@@ -28572,6 +28572,1103 @@
       ],
       "followup": "Neověřeno: (a) importance: „akutní lůžko je 2–3× dražší než lůžko následné péče“ (verdikt unclear) — v PubMed poměr nedohledán, potřeba domácí zdroj (úhradová vyhláška, nákladová data ÚZIS/VZP pro akutní lůžka oproti LDN a ošetřovatelským lůžkům), jinak zmírnit; (b) mimo rozsah rešerše zůstalo neauditováno tvrzení „OECD identifikuje tento ukazatel jako klíčový pro rámec Safe long-term care“ (zpráva OECD, ne PubMed) a v determinants „Německo a Rakousko platí 2,5–4× více“ (mzdová statistika, ne PubMed); (c) dílčí části tvrzení 1 a 2 bez nalezené evidence: vyhoření personálu, malnutrice, aspirace, individualizace péče a prodloužení čekání na elektivní výkony. Čísla OECD v patient_story jsou datová a evidence-audit je neověřuje.",
       "notes": "PubMed: 6 volání (3 search, 1 DOI-search, 2 metadata). Consensus: 1 dotaz (medical_mode, bez preprintů), bez 429; kandidáti ověřeni v PubMed přes DOI. Karta necituje žádnou studii, takže found_via article se nepoužilo (zmínka o studii v kartě byla jen odkaz na OECD data/legislativu). Směr a prahy signálu (direction, good 5 / warn 15) karta z literatury neodvozuje, proto netvrzeno. Nenalezen PubMed zdroj pro 'vyhoření personálu', malnutrici, aspiraci a 2–3× náklady. Důkazy jsou převážně americké observační studie. | Adjudikace Opus, 2026-12-13. PubMed 3 volání (strop vyčerpán): 1× metadata 34419730, 36470321, 32610822 a 42060304 (abstrakty se shodují s rešerší, PMID a DOI ověřeny), 1× cílené hledání poměru nákladů akutního lůžka a lůžka následné péče a 1× metadata tří nalezených záznamů (27885969, 42416946, 15671965), z nichž žádný poměr 2–3× neuvádí. Nic se nevyvrací (žádné contradicted), takže se nemění audit-status, verification_status karty se nemění a issue se nezakládá.\n\nUmístění prose_change: jedna věta s citací na konec pole limitations (měřicí verdikt u tvrzení 1, povoleno jen Opus). Vhodně ji připojit k bodu (3) o kvalitě péče, případně jako samostatnou větu za výčet.\n\nDo followup: (a) tvrzení o 2–3× vyšších nákladech akutního lůžka (unclear, je potřeba domácí zdroj); (b) tvrzení mimo rozsah rešerše, která zůstala neauditována: „OECD identifikuje tento ukazatel jako klíčový pro rámec Safe long-term care“ (zpráva OECD, ne PubMed) a v determinants „Německo a Rakousko platí 2,5–4× více“ (mzdová statistika, ne PubMed). Čísla OECD v patient_story (2,1 / 5,7 / Norsko 12,8 atd.) jsou datová, ne literární, a evidence-audit je neověřuje.\n\nHinde 2021 (PMID 33638632, komentář) zůstává jen jako kontext v registru a do literature se nevkládá. Pole literature v kartě zatím chybí, zápis ho musí založit (precedens: alkohol_spotreba, kuractvi_denni). | Zápis Opus, 2026-12-13: pole literature založeno (4 studie), upřesňující věta připojena jako samostatná věta za výčet bodů (1)–(5) v limitations."
+    },
+    {
+      "id": "clanek-roboticka-chirurgie-strategie-2026.html",
+      "type": "article",
+      "checked_at": "2026-12-20",
+      "run_id": "ea-2026-12-20-01",
+      "content_hash": "4acf3c3cf0140504c461a93017096f9aa36cba48",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "opus",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 1,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Mezinárodní studie ROLARR porovnala u 471 pacientů s nádorem konečníku na 29 pracovištích v deseti zemích robotickou a klasickou laparoskopickou operaci. Převedení na otevřenou operaci bylo potřeba u 8,1 % pacientů operovaných robotem a u 12,2 % operovaných laparoskopicky, rozdíl ale nebyl statisticky významný.",
+          "location": "sekce „Co říká evidence: robot je hlavně jiný způsob, jak dělat laparoskopii“, odstavec o ROLARR",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "29067426",
+              "doi": "10.1001/jama.2017.7219",
+              "title": "Effect of Robotic-Assisted vs Conventional Laparoscopic Surgery on Risk of Conversion to Open Laparotomy Among Patients Undergoing Resection for Rectal Cancer: The ROLARR Randomized Clinical Trial",
+              "year": 2017,
+              "journal": "JAMA",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 471 pacientů, 29 pracovišť, 10 zemí; konverze 8,1 % (robot) vs 12,2 % (laparoskopie), P = 0,16; žádný z 8 sekundárních cílů včetně komplikací, 30denní úmrtnosti a poruch močení a sexuálních funkcí se významně nelišil; závěr „does not confer an advantage“ v rukou chirurgů s různou zkušeností."
+        },
+        {
+          "claim_id": "",
+          "text": "U radikální prostatektomie randomizovaná studie z australského Brisbane srovnala robota s otevřenou operací, ne s laparoskopií. Studie zařadila 326 mužů a po 6 ani 12 týdnech mezi skupinami nenašla významný rozdíl v močových ani sexuálních funkcích. Pooperační komplikace mělo 9 % pacientů po otevřené operaci a 4 % po robotické, rozdíl byl na hranici statistické významnosti.",
+          "location": "sekce „Co říká evidence…“, odstavec o prostatektomii",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "27474375",
+              "doi": "10.1016/S0140-6736(16)30592-X",
+              "title": "Robot-assisted laparoscopic prostatectomy versus open radical retropubic prostatectomy: early outcomes from a randomised controlled phase 3 study",
+              "year": 2016,
+              "journal": "Lancet",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 326 mužů, robot vs otevřená operace; močové i sexuální funkce bez významného rozdílu v 6 i 12 týdnech; komplikace 14 (9 %) vs 6 (4 %), p = 0,052; autoři doporučují volit zkušeného chirurga spíš než přístup. K článku je v PubMed evidována oprava (Lancet 2017;389:e5), retrakce ne."
+        },
+        {
+          "claim_id": "",
+          "text": "Cochranův systematický přehled 12 randomizovaných studií s 1 016 ženami nenašel u hysterektomie mezi robotickou a laparoskopickou operací rozdíl v komplikacích (relativní riziko 0,92), s nízkou jistotou důkazů. Operace robotem trvala v průměru o 41 minut déle, důkazy jsou ale velmi nejisté.",
+          "location": "sekce „Co říká evidence…“, odstavec o gynekologii",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "30985921",
+              "doi": "10.1002/14651858.CD011422.pub2",
+              "title": "Robot-assisted surgery in gynaecology",
+              "year": 2019,
+              "journal": "Cochrane Database Syst Rev",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 12 RCT, 1 016 žen; hysterektomie RAS vs CLS komplikace RR 0,92 (95% CI 0,54–1,59), nízká jistota; operační čas +41,18 min, velmi nízká jistota; závěr „operator-dependent expensive technology“."
+        }
+      ],
+      "summary": {
+        "supported": 3,
+        "partial": 0,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "none",
+          "detail": "Všechny tři studie článek už cituje s PMID; zdroje beze změny."
+        }
+      ],
+      "notes": "Consensus v tomto běhu nepoužit (PubMed stačil); blok I rutiny, dávka 6 + 4."
+    },
+    {
+      "id": "clanek-screening-sluchu-novorozenci-2025.html",
+      "type": "article",
+      "checked_at": "2026-12-20",
+      "run_id": "ea-2026-12-20-01",
+      "content_hash": "09aa166925165f530af9b311f8a2246cb5aeb1c3",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "opus",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 1,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Souhrnná meta-analýza 35 studií odhaduje výskyt trvalé jednostranné nebo oboustranné vady sluchu horší než 40 dB na 2,21 na 1 000 novorozenců (Bussé et al., Int J Audiol 2020).",
+          "location": "sekce „Pozitivní neznamená nemocné“",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "32011197",
+              "doi": "10.1080/14992027.2020.1716087",
+              "title": "Prevalence of permanent neonatal hearing impairment: systematic review and Bayesian meta-analysis",
+              "year": 2020,
+              "journal": "Int J Audiol",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 35 článků v meta-analýze, prevalence permanentní uni- i bilaterální vady > 40 dB 2,21 na 1 000 [1,71; 2,8]."
+        },
+        {
+          "claim_id": "",
+          "text": "Pokrytí prvním krokem screeningu dokázalo uvést jen 26 ze 47 zemí a regionů a jejich medián byl 96 % (Mackey et al., Int J Audiol 2021). EUSCREEN uvádí průměrně 0,8 až 2,1 % odeslání k diagnostice podle počtu kroků a metody.",
+          "location": "sekce „Mezinárodní srovnání“",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "33686919",
+              "doi": "10.1080/14992027.2021.1886351",
+              "title": "Assessment of hearing screening programmes across 47 countries or regions II: coverage, referral, follow-up and detection rates from newborn hearing screening",
+              "year": 2021,
+              "journal": "Int J Audiol",
+              "study_type": "cross-sectional survey",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: pokrytí uvedlo 26 ze 47, medián 96 %; míra odeslání k diagnostice 2,1 % (OAE, 1–2 kroky), 1,7 % a 0,8 % (3–4 kroky s aABR)."
+        },
+        {
+          "claim_id": "",
+          "text": "Ve většině zemí se děti poprvé vyšetřují na porodnici; celostátní zavedení novorozeneckého screeningu trvalo v průměru šest let a data potřebná k hodnocení programů se v mnoha zemích vůbec nesbírají (Bussé et al., Int J Audiol 2021).",
+          "location": "sekce „Mezinárodní srovnání“",
+          "kind": "other",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "33688794",
+              "doi": "10.1080/14992027.2021.1886350",
+              "title": "Assessment of hearing screening programmes across 47 countries or regions I: provision of newborn hearing screening",
+              "year": 2021,
+              "journal": "Int J Audiol",
+              "study_type": "cross-sectional survey",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: „Infants are first screened in maternity wards in most countries“, „Nationwide implementation of NHS took 6 years, on average“, „Data essential for evaluation are often not collected“."
+        },
+        {
+          "claim_id": "",
+          "text": "Klasická americká studie srovnala 72 dětí, jejichž vada sluchu byla zjištěna do šesti měsíců věku, se 78 dětmi zjištěnými později. Děti zachycené dřív měly výrazně lepší výsledky v porozumění i vyjadřování (Yoshinaga-Itano et al., Pediatrics 1998).",
+          "location": "sekce „Proč záleží na čase“",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "9794949",
+              "doi": "10.1542/peds.102.5.1161",
+              "title": "Language of early- and later-identified children with hearing loss",
+              "year": 1998,
+              "journal": "Pediatrics",
+              "study_type": "cohort study",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 72 vs 78 dětí, receptivní i expresivní jazyk významně lepší při identifikaci do 6 měsíců. Observační srovnání, ne RCT; článek to netvrdí kauzálněji, než abstrakt."
+        },
+        {
+          "claim_id": "",
+          "text": "Systematický přehled a meta-analýza autorů spolupracujících se Světovou zdravotnickou organizací potvrdily, že plošný screening vede k dřívější identifikaci oboustranné trvalé vady sluchu. Jistota důkazů je ale nízká a o přínosu pro vývoj řeči svědčí jen málo studií (Edmond et al., J Glob Health 2022).",
+          "location": "sekce „Proč záleží na čase“",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "36259421",
+              "doi": "10.7189/jogh.12.12006",
+              "title": "Effectiveness of universal newborn hearing screening: A systematic review and meta-analysis",
+              "year": 2022,
+              "journal": "J Glob Health",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt: 5 studií, identifikace do 9 měsíců RR 3,28 (nízká jistota), věk identifikace o 13,2 měsíce dřív (velmi nízká jistota); jazykové výsledky z 1–3 studií (87–334 dětí). Hlavní autoři afilováni u WHO."
+        },
+        {
+          "claim_id": "",
+          "text": "Australská prospektivní studie 350 dětí: pětileté děti, které dostaly sluchadlo ve třech měsících, měly lepší řeč než ty, které ho dostaly ve dvou letech. Přínos rostl se závažností vady a u kochleárních implantátů byl rozdíl ještě větší. Samotný screening ale ve studii neměl na výsledky statisticky významný vliv (Ching et al., Pediatrics 2017).",
+          "location": "sekce „Proč záleží na čase“",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "28864712",
+              "doi": "10.1542/peds.2016-4274",
+              "title": "Age at Intervention for Permanent Hearing Loss and 5-Year Language Outcomes",
+              "year": 2017,
+              "journal": "Pediatrics",
+              "study_type": "cohort study",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 350 dětí; amplifikace ve 24 vs 3 měsících horší jazyk (−11,8 bodu při 70 dB, −6,8 při 50 dB); CI ve 24 vs 6 měsících −21,4; „There was no significant effect of screening on outcomes.“"
+        },
+        {
+          "claim_id": "",
+          "text": "Systematický přehled o vrozené infekci cytomegalovirem uvádí, že 9 až 68 % vad sluchu způsobených touto infekcí se objeví až později a u 7 až 71 % případů se vada postupně zhoršuje (Fletcher et al., Otol Neurotol 2018).",
+          "location": "sekce „Proč záleží na čase“",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "29912824",
+              "doi": "10.1097/MAO.0000000000001861",
+              "title": "The Natural History and Rehabilitative Outcomes of Hearing Loss in Congenital Cytomegalovirus: A Systematic Review",
+              "year": 2018,
+              "journal": "Otol Neurotol",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: „Nine to 68% of hearing loss occurs in a late or delayed fashion. In 7 to 71% of cases hearing loss is progressive.“"
+        }
+      ],
+      "summary": {
+        "supported": 7,
+        "partial": 0,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "none",
+          "detail": "Všech sedm studií článek už cituje s PMID a DOI; zdroje beze změny."
+        }
+      ],
+      "notes": "Consensus v tomto běhu nepoužit (PubMed stačil); blok I rutiny, dávka 6 + 4."
+    },
+    {
+      "id": "clanek-listerioza-cesko-2018-2024.html",
+      "type": "article",
+      "checked_at": "2026-12-20",
+      "run_id": "ea-2026-12-20-01",
+      "content_hash": "ae7cbbd5566648a834f8c497388ee6c5c516c2b8",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "opus",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 2,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Odborníci SZÚ zpracovali všechny případy listeriózy hlášené v Česku v letech 2018–2024. Bylo jich 272, nejvíc v roce 2024 (67) a nejméně v roce 2020 (16). V nemocnici skončilo 93 % nemocných a 60 z nich zemřelo. Nejvyšší míra je u kojenců (1,7 na 100 000) a u lidí od 65 let (1,1 na 100 000).",
+          "location": "perex a sekce „Co ukazují data“, „Koho listerióza ohrožuje“",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "43116005",
+              "doi": "10.2478/sjph-2026-0027",
+              "title": "The Increase in Human Listeriosis in the Czech Republic: An Analysis of Notification Data From 2018 to 2024",
+              "year": 2026,
+              "journal": "Zdr Varst",
+              "study_type": "surveillance analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt i plný text (PMC13819585) doslova: 272 případů, 67 (0,6/100 000) v 2024, 16 v 2020, 93 % hospitalizováno, 60 úmrtí (CFR 22 %), kojenci 1,7 a 65+ 1,1 na 100 000, sepse 55,9 %, meningitida 25,4 %, zdroj neznámý u 211, sýry 28."
+        },
+        {
+          "claim_id": "",
+          "text": "S věkem podle autorů výrazně roste riziko hospitalizace a komplikací. U úmrtí ukazuje stejným směrem, v tabulce studie ale rozdíl mezi věkovými skupinami nedosáhl statistické významnosti. Pohlaví na tom nic nemění.",
+          "location": "sekce „Koho listerióza ohrožuje“",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "43116005",
+              "doi": "10.2478/sjph-2026-0027",
+              "title": "The Increase in Human Listeriosis in the Czech Republic: An Analysis of Notification Data From 2018 to 2024",
+              "year": 2026,
+              "journal": "Zdr Varst",
+              "study_type": "surveillance analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Ověřeno v plném textu (PMC), tabulka 3: úmrtí 45–64 let OR 6,1 (0,8–49,5; p = 0,091), 65+ OR 6,6 (0,9–51,2; p = 0,070) — nevýznamné; hospitalizace a komplikace významné. Abstrakt i text studie přitom píší, že i riziko úmrtí „increased significantly with age“, což vlastní tabulka nepodporuje. Článek se drží tabulky, formulace je přesnější než abstrakt."
+        },
+        {
+          "claim_id": "",
+          "text": "Analýza 1 959 případů z let 2001–2008 (Goulet et al., Clinical Infectious Diseases, 2012) spočítala, že lidé s chronickou lymfocytární leukémií mají proti lidem do 65 let bez přidružených nemocí víc než tisícinásobné riziko listeriózy. U těhotenství, cirhózy jater, transplantace orgánů, dialýzy a řady nádorových onemocnění to bylo sto- až tisícinásobné riziko.",
+          "location": "sekce „Koho listerióza ohrožuje“",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "22157172",
+              "doi": "10.1093/cid/cir902",
+              "title": "Incidence of listeriosis and related mortality among groups at risk of acquiring listeriosis",
+              "year": 2012,
+              "journal": "Clin Infect Dis",
+              "study_type": "surveillance analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 1 959 případů ve Francii 2001–2008; CLL > 1000×, těhotenství, cirhóza, transplantace, dialýza a řada nádorů 100–1000× proti osobám < 65 let bez přidružených nemocí."
+        },
+        {
+          "claim_id": "",
+          "text": "Prospektivní kohorta MONALISA s 818 pacienty (Charlier et al., The Lancet Infectious Diseases, 2017) zjistila, že ze 107 těhotných s listeriózou proběhla nemoc bez komplikací jen u pěti a u 26 došlo ke ztrátě plodu. Mezi nejsilnější předpovědi úmrtí patřily probíhající nádorové onemocnění a selhání více orgánů.",
+          "location": "sekce „Koho listerióza ohrožuje“",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "28139432",
+              "doi": "10.1016/S1473-3099(16)30521-7",
+              "title": "Clinical features and prognostic factors of listeriosis: the MONALISA national prospective cohort study",
+              "year": 2017,
+              "journal": "Lancet Infect Dis",
+              "study_type": "cohort study",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 818 případů, 107 mateřsko-novorozeneckých, 5 (5 %) bez komplikací, 26 (24 %) ztráta plodu; nejsilnější prediktory úmrtí probíhající nádor (OR 5,19) a multiorgánové selhání (OR 7,98). K článku je evidována oprava (2017), retrakce ne."
+        },
+        {
+          "claim_id": "",
+          "text": "Podle souhrnné zprávy EFSA a ECDC hlásilo 26 států EU v roce 2024 celkem 3 041 potvrzených případů invazivní listeriózy, 0,69 na 100 000 obyvatel, nejvíc od roku 2007. Za roky 2020–2024 zpráva popisuje statisticky významný růst v celé EU i v deseti jednotlivých zemích, mezi nimi v Česku.",
+          "location": "sekce „Evropa: nejvíc od roku 2007“",
+          "kind": "epidemiology",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "41377167",
+              "doi": "10.2903/j.efsa.2025.9759",
+              "title": "The European Union One Health 2024 Zoonoses Report",
+              "year": 2025,
+              "journal": "EFSA J",
+              "study_type": "surveillance report",
+              "found_via": "article",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt zprávy potvrzuje jen směr: listerióza je nejzávažnější zoonóza s nejvyšší hospitalizací a smrtností a za posledních 5 let má významně rostoucí trend. Konkrétní čísla (3 041, 0,69/100 000, „nejvíc od 2007“, Česko mezi 10 zeměmi s růstem) článek bere z tabulek plného textu (PMC12686834), které jsme v tomto běhu neověřovali. Nejde o rozpor, jen o úroveň ověření."
+        }
+      ],
+      "summary": {
+        "supported": 4,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "none",
+          "detail": "Všechny studie článek už cituje s PMID; zdroje beze změny."
+        }
+      ],
+      "followup": "claim 5 (EFSA 2024: 3 041 případů, 0,69/100 000, Česko mezi 10 zeměmi s významným růstem) ověřit v tabulkách plného textu PMC12686834.",
+      "notes": "Consensus v tomto běhu nepoužit (PubMed stačil); blok I rutiny, dávka 6 + 4."
+    },
+    {
+      "id": "clanek-nelekari-kompetence-novely-2026.html",
+      "type": "article",
+      "checked_at": "2026-12-20",
+      "run_id": "ea-2026-12-20-01",
+      "content_hash": "72d09b1cf2e45bf913e2374936fb2b41f5a7134b",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "opus",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 1,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Laurant et al. (2018) shrnul 18 randomizovaných studií, ve kterých sestry v primární péči nahrazovaly lékaře. Péče vedená sestrou podle něj pravděpodobně vede k podobným nebo lepším zdravotním výsledkům, ovšem s nízkou až střední jistotou důkazů. Konzultace byly pravděpodobně delší a kontrolních návštěv mírně víc. Dopad na náklady autoři označili za nejistý. Nedokázali také určit, jaká úroveň vzdělání sester vede k nejlepším výsledkům.",
+          "location": "sekce „Co o přesunu činností říkají studie“",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "30011347",
+              "doi": "10.1002/14651858.CD001271.pub3",
+              "title": "Nurses as substitutes for doctors in primary care",
+              "year": 2018,
+              "journal": "Cochrane Database Syst Rev",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 18 RCT; „probably generates similar or better health outcomes“ (low- or moderate-certainty); konzultace delší (moderate), více kontrolních návštěv (high); náklady nejisté (very low); „cannot ascertain what level of nursing education leads to the best outcomes“."
+        },
+        {
+          "claim_id": "",
+          "text": "Kvalitativní syntéza 66 studií (Karimi-Shahanjarini et al., 2019): sestry při přebírání úkolů potřebují jasně vymezené role, odpovídající vzdělání, supervizi a zdroje, a tyto podmínky nejsou vždy splněny. Oba přehledy se týkají primární péče a převážně zemí s vysokými příjmy.",
+          "location": "sekce „Co o přesunu činností říkají studie“",
+          "kind": "policy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "30982950",
+              "doi": "10.1002/14651858.CD010412.pub2",
+              "title": "Barriers and facilitators to the implementation of doctor-nurse substitution strategies in primary care: a qualitative evidence synthesis",
+              "year": 2019,
+              "journal": "Cochrane Database Syst Rev",
+              "study_type": "systematic review",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 66 studií (55 z vysokopříjmových zemí); sestry potřebují „proper resources; good referral systems; experienced leaders; clear roles; and adequate incentives, training and supervision. However, these needs are not always met.“"
+        }
+      ],
+      "summary": {
+        "supported": 2,
+        "partial": 0,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "none",
+          "detail": "Obě studie článek už cituje s PMID a DOI; zdroje beze změny."
+        }
+      ],
+      "notes": "Consensus v tomto běhu nepoužit (PubMed stačil); blok I rutiny, dávka 6 + 4."
+    },
+    {
+      "id": "clanek-diabetes-senzory-kraje-2025.html",
+      "type": "article",
+      "checked_at": "2026-12-20",
+      "run_id": "ea-2026-12-20-01",
+      "content_hash": "59bbf704617ee493c1263abdabf52ddab473db12",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "opus",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 3,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Systematický přehled a metaanalýza Zhu a Zhang (2026) spojila 13 randomizovaných studií s 1 550 pacienty s diabetem 2. typu na inzulinu. Kontinuální monitorace proti klasickému měření z prstu snížila glykovaný hemoglobin v průměru o 2,78 mmol/mol a zkrátila dobu strávenou v hypoglykémii. Výsledky jednotlivých studií se ale hodně lišily.",
+          "location": "sekce „Co o senzorech říká výzkum“",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "41942969",
+              "doi": "10.1186/s12902-026-02167-4",
+              "title": "Efficacy of continuous glucose monitoring in comparison to self-blood glucose monitoring in patients with type 2 diabetes mellitus under insulin treatment: a systematic review and meta-analysis",
+              "year": 2026,
+              "journal": "BMC Endocr Disord",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "40049630",
+              "doi": "10.1089/dia.2024.0599",
+              "title": "Continuous Glucose Monitoring in Type 1 Diabetes, Type 2 Diabetes, and Diabetes During Pregnancy: A Systematic Review with Meta-Analysis of Randomized Controlled Trials",
+              "year": 2025,
+              "journal": "Diabetes Technol Ther",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 13 RCT, n = 1 550; HbA1c −2,78 mmol/mol (−4,68 až −0,88), TBR −1,30 %, I² 89,66 %. Směr potvrzuje i širší metaanalýza Rizos 2025 (64 RCT; RT-CGM u DM2 HbA1c −0,40 %)."
+        },
+        {
+          "claim_id": "",
+          "text": "Starší metaanalýza Dicembrini et al. (2019) došla u diabetu 2. typu k rozdílu jen na hranici statistické významnosti a k závěru, že technologie přinášejí lidem s diabetem 2. typu na inzulinu jen malé zlepšení.",
+          "location": "sekce „Co o senzorech říká výzkum“",
+          "kind": "efficacy",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "31368658",
+              "doi": "10.1111/dom.13845",
+              "title": "Impact of technology on glycaemic control in type 2 diabetes: A meta-analysis of randomized trials on continuous glucose monitoring and continuous subcutaneous insulin infusion",
+              "year": 2019,
+              "journal": "Diabetes Obes Metab",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: CGM vs SMBG −0,24 % (−0,49; 0,00), P = 0,05; „CSII, CGM and FGM provide only small benefits“."
+        },
+        {
+          "claim_id": "",
+          "text": "U diabetu 1. typu jsou senzory standardem péče.",
+          "location": "sekce „Co o senzorech říká výzkum“, první věta",
+          "kind": "efficacy",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "35141761",
+              "doi": "10.1007/s00125-021-05648-4",
+              "title": "Effectiveness of continuous glucose monitoring in maintaining glycaemic control among people with type 1 diabetes mellitus: a systematic review of randomised controlled trials and meta-analysis",
+              "year": 2022,
+              "journal": "Diabetologia",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "40049630",
+              "doi": "10.1089/dia.2024.0599",
+              "title": "Continuous Glucose Monitoring in Type 1 Diabetes, Type 2 Diabetes, and Diabetes During Pregnancy: A Systematic Review with Meta-Analysis of Randomized Controlled Trials",
+              "year": 2025,
+              "journal": "Diabetes Technol Ther",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Metaanalýzy RCT dokládají přínos CGM u DM1: Teo 2022 (21 RCT, 2 149 osob) HbA1c −2,46 mmol/mol, větší efekt při HbA1c > 64 mmol/mol, bez vlivu na těžké hypoglykémie a DKA, střední jistota; Rizos 2025 nižší HbA1c, víc času v cílovém pásmu a méně v hypoglykémii. Formulace „standard péče“ je ale normativní (doporučené postupy), kterou abstrakty nedokládají; tvrzení není v rozporu, jen opřené o jiný typ zdroje."
+        }
+      ],
+      "summary": {
+        "supported": 2,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "source-added",
+          "detail": "Teo 2022 (Diabetologia, PMID 35141761) do article-sources (Recenzovaná literatura) k větě o diabetu 1. typu"
+        }
+      ],
+      "notes": "Consensus v tomto běhu nepoužit (PubMed stačil); blok I rutiny, dávka 6 + 4."
+    },
+    {
+      "id": "clanek-ai-strategie-protinavrh-2026.html",
+      "type": "article",
+      "checked_at": "2026-12-20",
+      "run_id": "ea-2026-12-20-01",
+      "content_hash": "09d9451af146328cd3fb6f04895619a7c9fa8f5d",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "opus",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 4,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Metaanalýza v BMJ Open (Robotham et al., 2016) přitom zjistila, že s připomínkou zprávou nepřišlo 15 % pacientů proti 21 % bez připomínky.",
+          "location": "oblast A, odstavec „Proč začít tady“",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "27798006",
+              "doi": "10.1136/bmjopen-2016-012116",
+              "title": "Using digital notifications to improve attendance in clinic: systematic review and meta-analysis",
+              "year": 2016,
+              "journal": "BMJ Open",
+              "study_type": "meta-analysis",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 21 studií v primární metaanalýze; no-show RR 0,75, „15% vs 21%“."
+        },
+        {
+          "claim_id": "",
+          "text": "Randomizovaná studie na 4 736 pacientech (Bressman et al., 2024, JAMA Network Open) nenašla po automatických zprávách méně návratů do nemocnice do 30 dnů: 23,9 % proti 23,4 %. Na aspoň jednu zprávu ale odpovědělo 79,5 % pacientů a u 41,9 % systém zachytil potřebu, kterou řešil člověk.",
+          "location": "oblast A, odstavec „Důkazy nejsou jednoznačné“",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "38564221",
+              "doi": "10.1001/jamanetworkopen.2024.3701",
+              "title": "Automated Text Message-Based Program and Use of Acute Health Care Resources After Hospital Discharge: A Randomized Clinical Trial",
+              "year": 2024,
+              "journal": "JAMA Netw Open",
+              "study_type": "rct",
+              "found_via": "article",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 4 736 účastníků; revisity 23,9 % (intervence) vs 23,4 % (kontrola), RR 1,02; 79,5 % odpovědělo, 41,9 % s identifikovanou potřebou. Jedna akademická síť ve Filadelfii."
+        },
+        {
+          "claim_id": "",
+          "text": "Model pro předpověď sepse nasazený ve stovkách nemocnic měl podle výrobce AUC 0,76 až 0,83. Nezávislé ověření na 38 455 hospitalizacích (Wong et al., 2021, JAMA Internal Medicine) naměřilo 0,63. Model nezachytil 67 % pacientů se sepsí a upozornění spustil u 18 % všech hospitalizací.",
+          "location": "oblast B, odstavec „Měření“",
+          "kind": "measurement",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "34152373",
+              "doi": "10.1001/jamainternmed.2021.2626",
+              "title": "External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients",
+              "year": 2021,
+              "journal": "JAMA Intern Med",
+              "study_type": "cohort study",
+              "found_via": "article",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Abstrakt doslova: 38 455 hospitalizací, AUC 0,63, nezachyceno 1 709 pacientů se sepsí (67 %), upozornění u 6 971 hospitalizací (18 %); Key Points: výkon „substantially worse than the performance reported by its developer“. Konkrétní rozpětí AUC výrobce 0,76–0,83 v abstraktu není a plný text PMC nevydal. Retrakce ne, evidována oprava (2021)."
+        },
+        {
+          "claim_id": "",
+          "text": "V britském průzkumu z roku 2025 používala generativní AI v klinické práci čtvrtina praktických lékařů a 95 % z nich nemělo žádné školení.",
+          "location": "oblast B, odstavec „Obecné jazykové modely“",
+          "kind": "epidemiology",
+          "verdict": "supported",
+          "confidence": "high",
+          "evidence": [
+            {
+              "pmid": "41312147",
+              "doi": "10.1177/20552076251394287",
+              "title": "General practitioners' adoption of generative artificial intelligence in clinical practice in the UK: An updated online survey",
+              "year": 2025,
+              "journal": "Digit Health",
+              "study_type": "cross-sectional survey",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Ověřena přímo publikace, na kterou článek odkazuje přes tiskovou zprávu (Blease et al., Digit Health 2025): 1 005 respondentů, 25 % používá GenAI v klinické praxi, 95 % bez profesního školení. Pozor: 95 % se v abstraktu vztahuje ke všem respondentům, ne jen k uživatelům AI („z nich“) — drobná nepřesnost formulace, bez vlivu na smysl. Vzorek je convenience sample z Doctors.net.uk."
+        }
+      ],
+      "summary": {
+        "supported": 3,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "none",
+          "detail": "Studie článek cituje; průzkum GP ověřen v PubMed (PMID 41312147), zdroje beze změny."
+        }
+      ],
+      "notes": "Tvrzení o průzkumu MZ (66,7 %, 39 %), ČSÚ (27 % ordinací online objednání) a odhad komor jsou administrativní / neodborné, do auditu nezahrnuta."
+    },
+    {
+      "id": "indicator:prevalence_koureni_adolescenti",
+      "type": "indicator",
+      "checked_at": "2026-12-20",
+      "run_id": "ea-2026-12-20-01",
+      "content_hash": "00a27363d2b7c060d43c3e8447f68436c49109ae",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "opus",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 7,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Ačkoliv je reklama na tabák v EU zakázána, elektronické cigarety (vapování) jsou intenzivně propagovány na sociálních sítích zaměřených na mládež — a v ČR jsou využívány jako vstupní brána ke kouření tabáku.",
+          "location": "determinants — „Reklamní a marketingové prostředí“",
+          "kind": "mechanism",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "28654986",
+              "doi": "10.1001/jamapediatrics.2017.1488",
+              "title": "Association Between Initial Use of e-Cigarettes and Subsequent Cigarette Smoking Among Adolescents and Young Adults: A Systematic Review and Meta-analysis",
+              "year": 2017,
+              "journal": "JAMA Pediatr",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Metaanalýza 9 longitudinálních studií (17 389 osob 14–30 let): po užití e-cigarety vyšší šance zahájit kouření cigaret (adj. OR 3,62) a kouřit v posledních 30 dnech (OR 4,28). Jde o asociaci, kauzalitu („vstupní brána“) observační data nedokládají, a studie jsou převážně z USA; údaj specificky pro ČR literatura v tomto běhu nedoložila."
+        },
+        {
+          "claim_id": "",
+          "text": "Kouření zahájené v adolescenci má výrazně horší prognózu závislosti než kouření zahájené v dospělosti — mozek dospívajícího je biologicky vulnerabilnější k závislosti na nikotinu.",
+          "location": "importance, první odstavec",
+          "kind": "mechanism",
+          "verdict": "partial",
+          "confidence": "low",
+          "evidence": [
+            {
+              "pmid": "27532746",
+              "doi": "10.1080/00952990.2016.1209512",
+              "title": "Mechanisms and genetic factors underlying co-use of nicotine and alcohol or other drugs of abuse",
+              "year": 2017,
+              "journal": "Am J Drug Alcohol Abuse",
+              "study_type": "narrative review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "26948756",
+              "doi": "10.1016/j.drugalcdep.2016.02.015",
+              "title": "White matter development and tobacco smoking in young adults: A systematic review with recommendations for future research",
+              "year": 2016,
+              "journal": "Drug Alcohol Depend",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "context",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Přehled Cross 2017 uvádí, že adolescence je citlivé období zrání mozku a expozice nikotinu v ní vytváří dlouhodobou zranitelnost k užívání návykových látek (cholinergní, dopaminergní a serotonergní systém), převážně na základě preklinických dat. Systematický přehled Gogliettino 2016 (5 DTI studií) popisuje adolescenci jako kritické období iniciace a možný odlišný vliv nikotinu na bílou hmotu. Směr tvrzení je podložen, „výrazně horší prognóza závislosti“ jako kvantifikace u lidí z abstraktů neplyne."
+        },
+        {
+          "claim_id": "",
+          "text": "90 % celoživotních kuřáků začalo před 18. rokem věku.",
+          "location": "importance, první odstavec",
+          "kind": "epidemiology",
+          "verdict": "no-evidence",
+          "confidence": "low",
+          "evidence": [],
+          "note": "Hledáno v PubMed („age of smoking initiation before 18 years adult daily smokers proportion“): žádná recenzovaná práce s tímto číslem v abstraktu mezi nalezenými. Údaj pochází typicky ze zprávy US Surgeon General (2012/2014), která v PubMed indexovaná není; jde o americká data. Karta zdroj neuvádí."
+        }
+      ],
+      "summary": {
+        "supported": 0,
+        "partial": 2,
+        "contradicted": 0,
+        "no_evidence": 1,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "card-note",
+          "detail": "literature: Soneji 2017, Cross 2017, Gogliettino 2016 doplněny do karty indicators/prevalence_koureni_adolescenti.json"
+        }
+      ],
+      "followup": "claim 3 (90 % kuřáků začalo před 18. rokem) bez recenzovaného zdroje — doložit primárním zdrojem (US Surgeon General) nebo údajem pro ČR/Evropu.",
+      "notes": "Consensus v tomto běhu nepoužit (PubMed stačil); blok I rutiny, dávka 6 + 4."
+    },
+    {
+      "id": "indicator:prohlidka_prakticky_lekar",
+      "type": "indicator",
+      "checked_at": "2026-12-20",
+      "run_id": "ea-2026-12-20-01",
+      "content_hash": "6c5f89635a6ff2a62351617b67c89e6dbf0546c5",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "opus",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 2,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Preventivní prohlídka je vstupní brána ke všem dalším screeningům a včasné diagnostice chronických nemocí. Indikátor v HSPA dashboardu sleduje účast v preventivní prohlídce jako klíčový ukazatel přístupnosti.",
+          "location": "patient_story, poslední odstavec",
+          "kind": "measurement",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "30699470",
+              "doi": "10.1002/14651858.CD009009.pub3",
+              "title": "General health checks in adults for reducing morbidity and mortality from disease",
+              "year": 2019,
+              "journal": "Cochrane Database Syst Rev",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Cochrane Krogsbøll 2019 (17 RCT, 251 891 účastníků; vysoká jistota): obecné preventivní prohlídky dospělých nemají vliv na celkovou (RR 1,00), nádorovou (RR 1,01) ani kardiovaskulární úmrtnost a na ischemickou chorobu srdeční; závěr „unlikely to be beneficial“. Karta tvrdí jen roli vstupní brány a ukazatele přístupnosti, což přehled nevyvrací, ale účast v prohlídce podle nejsilnější evidence neznamená sama o sobě zdravotní přínos. Jako indikátor procesu/přístupnosti je použitelný; výklad „vyšší je lepší“ jako proxy zdravotních výsledků literatura nepodporuje. Přehled pochází převážně ze zemí s jiným systémem (Dánsko, USA, UK) a nehodnotí navazující cílené screeningy."
+        }
+      ],
+      "summary": {
+        "supported": 0,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "card-note",
+          "detail": "literature: Krogsbøll 2019 doplněn do karty indicators/prohlidka_prakticky_lekar.json"
+        }
+      ],
+      "notes": "Consensus v tomto běhu nepoužit (PubMed stačil); blok I rutiny, dávka 6 + 4."
+    },
+    {
+      "id": "indicator:psychiatrie_prumerna_delka_hospitalizace",
+      "type": "indicator",
+      "checked_at": "2026-12-20",
+      "run_id": "ea-2026-12-20-01",
+      "content_hash": "acec7727733104f5db95ddca830220d87c98f466",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "opus",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 5,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Kratší hospitalizace není jen efektivnější, ale i klinicky lepší: metaanalýzy (Thornicroft & Tansella, BMJ 2003; WHO Evidence for Action, 2001) ukazují, že komunitní péče dosahuje srovnatelných nebo lepších výsledků v léčbě psychóz i depresí při výrazně nižším dopadu na rodinný a pracovní život pacienta.",
+          "location": "importance, druhý odstavec",
+          "kind": "effect",
+          "verdict": "partial",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "24477710",
+              "doi": "10.1002/14651858.CD000384.pub3",
+              "title": "Length of hospitalisation for people with severe mental illness",
+              "year": 2014,
+              "journal": "Cochrane Database Syst Rev",
+              "study_type": "systematic review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            },
+            {
+              "pmid": "15458987",
+              "doi": "10.1192/bjp.185.4.283",
+              "title": "Components of a modern mental health service: a pragmatic balance of community and hospital care: overview of systematic evidence",
+              "year": 2004,
+              "journal": "Br J Psychiatry",
+              "study_type": "narrative review",
+              "found_via": "pubmed",
+              "relation": "partial",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Cochrane Babalola 2014 (6 RCT z let 1969–1980, nízká až velmi nízká kvalita): plánovaný krátký pobyt nezvyšuje readmise ani úmrtí, rozdíl ve zlepšení duševního stavu nenalezen, lepší sociální fungování/zaměstnanost a méně opožděných propuštění. „Klinicky lepší“ tedy doloženo jen u sociálního fungování, jinak „ne horší“. Citace v kartě je nepřesná: práce Thornicroft & Tansella vyšla v Br J Psychiatry 2004 (PMID 15458987), ne v BMJ 2003, a není metaanalýza, ale přehled systematické evidence, který doporučuje vyvážený model komunitní i nemocniční péče, ne prostou převahu komunity."
+        },
+        {
+          "claim_id": "",
+          "text": "Průměrná délka psychiatrické hospitalizace je klíčovým ukazatelem míry deinstitucializace psychiatrické péče. Státy s kratší ALOS mají zpravidla rozvinutější komunitní psychiatrii.",
+          "location": "importance, první odstavec",
+          "kind": "measurement",
+          "verdict": "no-evidence",
+          "confidence": "low",
+          "evidence": [],
+          "note": "V rámci rozpočtu nenalezena recenzovaná práce, která by validovala ALOS jako ukazatel deinstitucializace na mezinárodní úrovni. Thornicroft & Tansella 2004 popisuje složky služeb, ne vztah ALOS ke komunitní péči. Ponecháno k dalšímu běhu."
+        }
+      ],
+      "summary": {
+        "supported": 0,
+        "partial": 1,
+        "contradicted": 0,
+        "no_evidence": 1,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "card-note",
+          "detail": "literature: Babalola 2014 a Thornicroft & Tansella 2004 doplněny do karty indicators/psychiatrie_prumerna_delka_hospitalizace.json (u Thornicrofta poznámka o nepřesné citaci v importance)"
+        }
+      ],
+      "followup": "claim 2 (ALOS jako ukazatel deinstitucializace) bez nalezené literatury — zkusit OECD/WHO metodické práce; citace „Thornicroft & Tansella, BMJ 2003“ v importance je nepřesná (správně Br J Psychiatry 2004;185:283–90) — k opravě redakcí.",
+      "notes": "Consensus v tomto běhu nepoužit (PubMed stačil); blok I rutiny, dávka 6 + 4."
+    },
+    {
+      "id": "indicator:rezistence_mrsa",
+      "type": "indicator",
+      "checked_at": "2026-12-20",
+      "run_id": "ea-2026-12-20-01",
+      "content_hash": "9ee9d1c0245fc9fc364590edcf5e147b2b98eb5a",
+      "tools": {
+        "pubmed": true,
+        "consensus": false
+      },
+      "models": {
+        "search": "opus",
+        "adjudicate": "opus",
+        "write": "opus"
+      },
+      "calls": {
+        "pubmed": 4,
+        "consensus": 0
+      },
+      "claims": [
+        {
+          "claim_id": "",
+          "text": "Vysoký podíl MRSA komplikuje léčbu sepse a chirurgických infekcí.",
+          "location": "method_notes",
+          "kind": "effect",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "12491202",
+              "doi": "10.1086/345476",
+              "title": "Comparison of mortality associated with methicillin-resistant and methicillin-susceptible Staphylococcus aureus bacteremia: a meta-analysis",
+              "year": 2003,
+              "journal": "Clin Infect Dis",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Metaanalýza Cosgrove 2003: bakteriémie MRSA má významně vyšší nemocniční úmrtnost než MSSA (OR 1,93; 1,54–2,42), s výraznou heterogenitou. Dokládá horší výsledky infekcí MRSA (sepse/bakteriémie); chirurgické infekce abstrakt zvlášť nerozebírá. Starší evidence (studie 1980–2000)."
+        },
+        {
+          "claim_id": "",
+          "text": "MRSA je klíčový ukazatel nemocniční hygieny a antibiotic stewardship.",
+          "location": "method_notes",
+          "kind": "measurement",
+          "verdict": "supported",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "pmid": "28629876",
+              "doi": "10.1016/S1473-3099(17)30325-0",
+              "title": "Effect of antibiotic stewardship on the incidence of infection and colonisation with antibiotic-resistant bacteria and Clostridium difficile infection: a systematic review and meta-analysis",
+              "year": 2017,
+              "journal": "Lancet Infect Dis",
+              "study_type": "meta-analysis",
+              "found_via": "pubmed",
+              "relation": "supports",
+              "verified_in_pubmed": true
+            }
+          ],
+          "note": "Metaanalýza Baur 2017 (32 studií, 9 mil. pacientodnů): programy antibiotic stewardship snížily incidenci infekce a kolonizace MRSA o 37 % (IR 0,63) a byly účinnější v kombinaci s opatřeními infekční kontroly, zejména hygienou rukou. MRSA tedy reaguje na obě oblasti, které karta jmenuje. Indikátor ale měří podíl rezistentních invazivních izolátů (EARS-Net), ne incidenci; vztah je nepřímý."
+        }
+      ],
+      "summary": {
+        "supported": 2,
+        "partial": 0,
+        "contradicted": 0,
+        "no_evidence": 0,
+        "not_applicable": 0,
+        "unclear": 0
+      },
+      "actions": [
+        {
+          "type": "card-note",
+          "detail": "literature: Cosgrove 2003 a Baur 2017 doplněny do karty indicators/rezistence_mrsa.json"
+        }
+      ],
+      "notes": "Consensus v tomto běhu nepoužit (PubMed stačil); blok I rutiny, dávka 6 + 4."
     }
   ]
 }
