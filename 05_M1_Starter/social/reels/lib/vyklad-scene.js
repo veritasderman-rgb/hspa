@@ -472,6 +472,19 @@ export function validate(script) {
   });
   if (beats.length && beats[beats.length - 1].type !== 'outro') err('poslední beat musí být outro');
   if (total > 110) err(`délka ${total.toFixed(1)} s > 110 s`);
+  // Tichý ořez textu: tabulka kreslí nejvýš 2 řádky v buňce, titulek 3 řádky, nadpis scény 2 řádky.
+  (script.beats || []).forEach((b, i) => {
+    const kde = `beat ${i + 1} (${b.type})`;
+    if (b.type === 'tabulka' && Array.isArray(b.rows) && b.rows.length) {
+      const cols = (b.head || b.rows[0]).length, first = cols > 2 ? 0.34 : 0.4;
+      const cw = k => AREA.w * (k === 0 ? first : (1 - first) / (cols - 1));
+      b.rows.forEach((r, j) => (r || []).forEach((c, k) => {
+        if (blockLines(String(c ?? ''), k === 0 ? 34 : 36, cw(k) - 40, k === 0 ? 700 : 800) > 2) err(`${kde}: buňka [${j + 1},${k + 1}] se nevejde na 2 řádky a ořízla by se („${String(c).slice(0, 40)}…“)`);
+      }));
+    }
+    if (b.line) sentences(b.line).forEach(v => { if (blockLines(v, 34, W - 2 * MX - 80, 700) > 3) err(`${kde}: věta titulků se nevejde na 3 řádky („${v.slice(0, 40)}…“)`); });
+    if (b.title && blockLines(b.title, 40, W - 2 * MX, 800) > 2) err(`${kde}: nadpis se nevejde na 2 řádky`);
+  });
   if (!script.source_line) err('chybí source_line');
   if (beats.some(b => b.voice) && !script.voice_credit) err('beat s hlasem vyžaduje voice_credit');
   return { errors, warnings, duration: total };
