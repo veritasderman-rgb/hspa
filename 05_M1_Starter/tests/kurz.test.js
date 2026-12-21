@@ -414,3 +414,11 @@ test('grafikaHtml: figure s titulkem a zdrojem pro každý typ, text escapovaný
   assert.deepEqual([...podle.keys()].sort(), [0, 2]);
   assert.equal(grafikyLekce(undefined, 1).size, 0);
 });
+
+test('mapa kurzu: každý modul právě jednou, hrany jen mezi sousedy a s popiskem', async () => {
+  const { MAPA_KURZU, validujMapuKurzu } = await import('../src/kurz-engine.js');
+  assert.deepEqual(validujMapuKurzu(MAPA_KURZU, kurz.moduly), []);
+  assert.ok(MAPA_KURZU.hrany.every(h => h.length === 3), 'každá hrana má popisek');
+  assert.ok(validujMapuKurzu({ ...MAPA_KURZU, hrany: [['penize', 'stret-zajmu', 'daleko']] }, kurz.moduly).some(c => c.includes('sousedními')));
+  assert.ok(validujMapuKurzu(MAPA_KURZU, [...kurz.moduly, { id: 'novy-modul' }]).some(c => c.includes('novy-modul')));
+});

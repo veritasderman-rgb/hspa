@@ -16,7 +16,7 @@ import {
   pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek, delkaVidea,
   krokyModulu, platnyKrok, nactiKroky, zapisKrok, prehravacHtml, KLIC_KROKY,
   jeHotovo, ocistiJmeno, EMAIL_RE, nactiUcastnika, nactiCertifikaty, slucCertifikaty, teloPostupu,
-  KLIC_EMAIL, KLIC_UCASTNIK, KLIC_CERTIFIKATY, cislovkyModulu,
+  KLIC_EMAIL, KLIC_UCASTNIK, KLIC_CERTIFIKATY, cislovkyModulu, MAPA_KURZU,
 } from './kurz-engine.js';
 
 const $ = id => document.getElementById(id);
@@ -273,17 +273,7 @@ function mapaModulu(m) {
   return { ...src, uzly };
 }
 
-// Mapa celého kurzu na úvodní stránce: všechny moduly jako jeden obrázek.
-// Uzly, které v datech nejsou, se vynechají i s hranami a prázdnými řádky.
-const MAPA_KURZU = {
-  radky: [
-    { stitek: 'Peníze a úhrady', uzly: ['penize', 'uhrady', 'leky-technologie'] },
-    { stitek: 'Lidé a místa', uzly: ['kdo-rozhoduje', 'sit-dostupnost', 'primarni-pece-prevence'] },
-    { stitek: 'Prostředí a pravidla hry', uzly: ['stret-zajmu', 'verejne-zdravi'] },
-    { stitek: 'Měření a změna', uzly: ['mereni-vykonu', 'jak-vznika-zmena'] },
-  ],
-  hrany: [['penize', 'uhrady'], ['uhrady', 'leky-technologie'], ['penize', 'kdo-rozhoduje'], ['kdo-rozhoduje', 'sit-dostupnost'], ['uhrady', 'sit-dostupnost'], ['sit-dostupnost', 'primarni-pece-prevence'], ['kdo-rozhoduje', 'stret-zajmu'], ['primarni-pece-prevence', 'verejne-zdravi'], ['verejne-zdravi', 'mereni-vykonu'], ['mereni-vykonu', 'jak-vznika-zmena']],
-};
+// Mapa celého kurzu na úvodní stránce (rozvržení MAPA_KURZU je v src/kurz-engine.js).
 function mapaKurzu(moduly, postup, odemceno) {
   const uzly = {};
   moduly.forEach((m, i) => {
@@ -295,10 +285,16 @@ function mapaKurzu(moduly, postup, odemceno) {
       cil: { href: `kurz.html?m=${encodeURIComponent(m.id)}`, text: hotovo ? 'Otevřít modul znovu' : 'Otevřít modul' },
     };
   });
+  for (const [a, b] of MAPA_KURZU.souvisi) {
+    if (!uzly[a] || !uzly[b]) continue;
+    const odkaz = id => ({ href: `kurz.html?m=${encodeURIComponent(id)}`, text: `Modul ${moduly.find(m => m.id === id).cislo}: ${uzly[id].nazev}` });
+    (uzly[a].souvisi ||= []).push(odkaz(b));
+    (uzly[b].souvisi ||= []).push(odkaz(a));
+  }
   const radky = MAPA_KURZU.radky.map(r => ({ ...r, uzly: r.uzly.filter(id => uzly[id]) })).filter(r => r.uzly.length);
   return {
     titul: 'Mapa kurzu', popis: `${velke(cislovkyModulu(moduly.length).moduly)} jako jeden obrázek systému. Klikněte na modul a uvidíte, o čem je.`,
-    radky, uzly, hrany: MAPA_KURZU.hrany.filter(([a, b]) => uzly[a] && uzly[b]).map(([z, d]) => ({ z, do: d })),
+    radky, uzly, hrany: MAPA_KURZU.hrany.filter(([a, b]) => uzly[a] && uzly[b]).map(([z, d, popis]) => ({ z, do: d, popis })),
   };
 }
 

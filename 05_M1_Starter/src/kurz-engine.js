@@ -454,6 +454,73 @@ export function validujMapu(mapa, modul) {
   return chyby;
 }
 
+/* ---------- Mapa kurzu (úvodní stránka) ---------- */
+
+// Mapa celého kurzu na úvodní stránce: všechny moduly jako jeden obrázek.
+// Uzly, které v datech nejsou, se vynechají i s hranami a prázdnými řádky.
+// Řádek má nejvýš tři uzly (na šířce 390 px by čtvrtý nebyl čitelný) a hrana vede
+// jen mezi sousedními řádky nebo sousedy v řádku; třetí prvek hrany je popisek.
+// Vazby přes víc řádků (šipka by vedla přes cizí uzly) jsou v `souvisi`
+// a ukážou se jako odkaz v detailu uzlu.
+export const MAPA_KURZU = {
+  radky: [
+    { stitek: 'Kdo a za co', uzly: ['penize', 'uhrady', 'kdo-rozhoduje'] },
+    { stitek: 'Péče', uzly: ['leky-technologie', 'sit-dostupnost', 'primarni-pece-prevence'] },
+    { stitek: 'Zdraví populace', uzly: ['verejne-zdravi', 'prevence-mimo-ordinaci', 'determinanty-zdravi'] },
+    { stitek: 'Čísla a měření', uzly: ['epidemiologie-nakazy', 'epidemiologie-cisla', 'mereni-vykonu'] },
+    { stitek: 'Kvalita a změna', uzly: ['kvalita-bezpeci', 'jak-vznika-zmena'] },
+    { stitek: 'Nové metody a zájmy', uzly: ['inovace', 'stret-zajmu'] },
+  ],
+  hrany: [
+    ['penize', 'uhrady', 'co se rozděluje'],
+    ['kdo-rozhoduje', 'uhrady', 'kdo o nich jedná'],
+    ['uhrady', 'leky-technologie', 'úhrada léků'],
+    ['uhrady', 'sit-dostupnost', 'úhrady tvoří síť'],
+    ['kdo-rozhoduje', 'sit-dostupnost', 'kdo za síť odpovídá'],
+    ['sit-dostupnost', 'primarni-pece-prevence', 'první kontakt'],
+    ['primarni-pece-prevence', 'prevence-mimo-ordinaci', 'patra prevence'],
+    ['primarni-pece-prevence', 'determinanty-zdravi', 'co ordinace nezmění'],
+    ['verejne-zdravi', 'prevence-mimo-ordinaci', 'hygiena dozírá'],
+    ['prevence-mimo-ordinaci', 'determinanty-zdravi', 'koho rizika zasahují'],
+    ['verejne-zdravi', 'epidemiologie-nakazy', 'hlášení a karanténa'],
+    ['determinanty-zdravi', 'epidemiologie-cisla', 'poměr a rozdíl'],
+    ['determinanty-zdravi', 'mereni-vykonu', 'odvratitelná úmrtí'],
+    ['epidemiologie-nakazy', 'epidemiologie-cisla', 'jak ta čísla číst'],
+    ['mereni-vykonu', 'epidemiologie-cisla', 'stejné míry podrobně'],
+    ['epidemiologie-cisla', 'kvalita-bezpeci', 'počet a jmenovatel'],
+    ['mereni-vykonu', 'jak-vznika-zmena', 'z dat k rozhodnutí'],
+    ['kvalita-bezpeci', 'inovace', 'pilot a jeho měření'],
+    ['jak-vznika-zmena', 'stret-zajmu', 'kdo do změny mluví'],
+    ['stret-zajmu', 'inovace', 'výrobce a odborník'],
+  ],
+  souvisi: [
+    ['kdo-rozhoduje', 'stret-zajmu'],
+    ['leky-technologie', 'inovace'],
+  ],
+};
+/** Kontrola rozvržení mapy kurzu proti modulům. Vrací pole chyb (prázdné = v pořádku). */
+export function validujMapuKurzu(mapa, moduly) {
+  const chyby = [];
+  const ids = new Set((moduly || []).map(m => m.id));
+  const vRadcich = (mapa?.radky || []).flatMap(r => r.uzly || []);
+  for (const id of ids) if (vRadcich.filter(x => x === id).length !== 1) chyby.push(`modul ${id} má být v mapě kurzu právě jednou`);
+  for (const id of vRadcich) if (!ids.has(id)) chyby.push(`mapa kurzu odkazuje na neznámý modul ${id}`);
+  (mapa?.radky || []).forEach((r, i) => {
+    if (!r.stitek || r.stitek.length > 28) chyby.push(`řádek ${i + 1}: štítek 1 až 28 znaků`);
+    if (!Array.isArray(r.uzly) || r.uzly.length < 1 || r.uzly.length > 3) chyby.push(`řádek ${i + 1}: 1 až 3 moduly`);
+  });
+  const radek = id => (mapa?.radky || []).findIndex(r => (r.uzly || []).includes(id));
+  for (const [z, d, popis] of mapa?.hrany || []) {
+    if (!ids.has(z) || !ids.has(d) || z === d) { chyby.push(`hrana ${z} → ${d}: neznámý nebo stejný modul`); continue; }
+    if (popis !== undefined && (typeof popis !== 'string' || !popis.trim() || popis.length > 22)) chyby.push(`hrana ${z} → ${d}: popisek 1 až 22 znaků`);
+    const rozdil = Math.abs(radek(z) - radek(d));
+    if (rozdil > 1) chyby.push(`hrana ${z} → ${d}: jen mezi sousedními řádky`);
+    if (rozdil === 0) { const u = mapa.radky[radek(z)].uzly; if (Math.abs(u.indexOf(z) - u.indexOf(d)) !== 1) chyby.push(`hrana ${z} → ${d}: v řádku jen mezi sousedy`); }
+  }
+  for (const [a, b] of mapa?.souvisi || []) if (!ids.has(a) || !ids.has(b) || a === b) chyby.push(`souvisi ${a} ↔ ${b}: neznámý nebo stejný modul`);
+  return chyby;
+}
+
 /* ---------- Obrázky v textu lekcí (data/kurz-grafiky.json, src/kurz-grafika.js) ---------- */
 
 export const TYPY_OBRAZKU = ['sloupce', 'rozpad', 'tok', 'osa', 'vypocet', 'karty', 'tabulka', 'cislo', 'organigram', 'cesta', 'stupne'];
