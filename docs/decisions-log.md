@@ -11,7 +11,7 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 - **PR**: `claude/kauzovnik-bez-jmena`
 - **Co**: U kauzy `farmakokorupce-ustecko` je z názvu, aktérů, časové osy a „co nevíme“ pryč jméno osoby se zahlazeným odsouzením i její pozdější veřejná funkce a názvy obou distribučních firem. Nahradil je popis role.
 - **Proč**: Rozhodnutí vydavatele: pokud jméno není nutné, neuvádět ho. Po zahlazení se na pachatele hledí, jako by nebyl odsouzen (§ 106 trestního zákoníku). U firem jsme odsouzení právnické osoby nezjistili (rozsudek 9 To 83/2021 se týká jen fyzických osob, kopie rejstříku trestů právnických osob na Hlídači státu je bez záznamu).
-- **Důsledek**: **Nevracet** jméno, funkci, která osobu prozradí, ani názvy firem. Obecně: u zahlazeného odsouzení se jméno neuvádí. Názvy zdrojových článků a jejich URL zůstávají beze změny jako bibliografický údaj, i když jméno obsahují.
+- **Důsledek**: **Nevracet** jméno, funkci, která osobu prozradí, ani názvy firem. Obecně: u zahlazeného odsouzení se jméno neuvádí. Titulky zdrojů, které osobu jmenují nebo prozrazují, se nahrazují neutrálním popisem „<médium>: zpráva o … (<datum>)“ (rozhodnutí vydavatele z 22. 12. 2026). URL zůstávají beze změny, protože je změnit nelze.
 
 ## 2026-12-21 — Kauzovník: opravy 13 kauz podle primárních zdrojů z kurzu
 
