@@ -17,7 +17,7 @@ import {
   krokyModulu, platnyKrok, nactiKroky, zapisKrok, prehravacHtml, KLIC_KROKY,
   jeHotovo, ocistiJmeno, EMAIL_RE, nactiUcastnika, nactiCertifikaty, slucCertifikaty, teloPostupu,
   KLIC_EMAIL, KLIC_UCASTNIK, KLIC_CERTIFIKATY, cislovkyModulu, MAPA_KURZU,
-  nastrojeLekce, vyzkousejteHtml,
+  nastrojeLekce, vyzkousejteHtml, cilOdkazuLekce,
 } from './kurz-engine.js';
 
 const $ = id => document.getElementById(id);
@@ -258,6 +258,8 @@ let NASTROJE = null;
 let LAB = null;
 // 3D město (src/kurz-mesto.js, three.js): data se načtou s prvním modulem, kód jen u modulu, který město má.
 let MESTO = null;
+// Inline glosář v textu lekcí: kód i pojmy se načtou s prvním otevřeným modulem.
+let GLOSAR = null;
 let MESTO_KOD = null;
 // Přepnutí kroku v právě zobrazeném modulu (nastaví renderModul).
 let prepniKrok = null;
@@ -311,7 +313,9 @@ function renderModul(data, index, postup, odemceno, nazvy) {
   const dalsi = data.moduly[index + 1];
   hlavicka(m.nazev);
   const zdrojIds = (m.zdroje || []).map(z => z.id);
-  const t = s => textSOdkazy(s, m.id, zdrojIds);
+  // Značky {{modul#lekce|text}} v textu jsou odkazy na lekce; zamčený modul vede na svůj přehled.
+  const cilLekce = cilOdkazuLekce(data.moduly, odemceno, m.id);
+  const t = s => textSOdkazy(s, m.id, zdrojIds, cilLekce);
 
   const navigace = `
     <nav class="kur-strankovani" aria-label="Moduly kurzu">
@@ -496,7 +500,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
         <h2 class="kur-h1 kur-h1--krok" tabindex="-1">${escapeHtml(o.nadpis)}</h2>
         ${prehravacHtml(k.videa)}
         ${k.videa.length ? `<h3 class="kur-cteni-nadpis">${obrazky.size ? 'Výklad se zdroji a obrázky' : 'Totéž k přečtení, se zdroji'}</h3>` : ''}
-        <div class="kur-oddil">${(o.odstavce || []).map((p, j) => `<p>${t(p)}</p>${(obrazky.get(j) || []).map(grafikaHtml).join('')}`).join('')}</div>
+        <div class="kur-oddil" data-gloss-scope>${(o.odstavce || []).map((p, j) => `<p>${t(p)}</p>${(obrazky.get(j) || []).map(grafikaHtml).join('')}`).join('')}</div>
         ${LAB ? LAB.labyLekce(m.id, k.lekce).map(LAB.labHtml).join('') : ''}
         ${vyzkousejteHtml(nastrojeLekce(NASTROJE, m.id, k.lekce), nazvy.indikatory)}
         ${mapa ? `<div class="kur-kde" data-mapa-pro="${k.id}"><h3 class="kur-cteni-nadpis">Kde jsme na mapě modulu</h3>${mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní vás přenesou jinam.' }, { zvyraznit: k.lekce, napoveda: 'Klikněte na prvek a přejděte do lekce, kde se probírá.' })}</div>` : ''}`;
@@ -555,6 +559,17 @@ function renderModul(data, index, postup, odemceno, nazvy) {
 
   if (mapa) koren.querySelectorAll('[data-mapa-pro] [data-mapa]').forEach(f => wireMapa(f, mapa));
   wireGrafiky(koren);
+  // Pojmy z glosáře: první výskyt v každé lekci dostane vysvětlivku (src/glossary-inline.js).
+  // Běží nad hotovým DOM, text v datech (citace map a obrázků) se nemění.
+  // Obrázky mezi odstavci se na tu chvíli vyjmou, aby se pojmy neobalovaly v grafech a tabulkách.
+  if (GLOSAR?.terms?.length) koren.querySelectorAll('.kur-oddil[data-gloss-scope]').forEach((el) => {
+    const vyjmute = [...el.querySelectorAll(':scope > figure, :scope > .kur-graf')].map((f) => {
+      const zastupce = document.createComment('obrázek');
+      f.replaceWith(zastupce);
+      return [zastupce, f];
+    });
+    try { GLOSAR.enhance(GLOSAR.terms, el); } finally { vyjmute.forEach(([z, f]) => z.replaceWith(f)); }
+  });
   if (mesto) MESTO_KOD.wireMesto(koren.querySelector('[data-mesto-pro] [data-mesto]'), mesto);
   if (LAB) koren.querySelectorAll('[data-lab]').forEach(b => LAB.wireLab(b, b.dataset.lab, { storage: storage() }));
 
@@ -813,6 +828,13 @@ async function zobraz() {
           document.head.appendChild(l);
         }
       } catch { MESTO_KOD = false; }
+    }
+    if (GLOSAR === null) {
+      try {
+        const [kod, pojmy] = await Promise.all([import('./glossary-inline.js'), nactiJson('data/glossary.json')]);
+        const terms = (Array.isArray(pojmy) ? pojmy : pojmy.terms || []).filter(x => x && x.key && x.short_def);
+        GLOSAR = { enhance: kod.enhanceInlineGlossary, terms };
+      } catch { GLOSAR = false; }
     }
     if (!NASTROJE) { try { NASTROJE = await nactiJson('data/kurz-nastroje.json'); } catch { NASTROJE = { moduly: {} }; } }
     renderModul(DATA, index, postup, odemceno, NAZVY);

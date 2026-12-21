@@ -784,7 +784,9 @@ function kurz() {
   const out = [];
   const walk = o => { if (typeof o === 'string') out.push(o); else if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') Object.values(o).forEach(walk); };
   walk(JSON.parse(readFileSync(resolve(ROOT, 'data', 'kurz.json'), 'utf8')));
-  kurzText = out.join('\n');
+  // Značky odkazů na lekce {{modul#lekce|text}} se před porovnáním citací mění na svůj viditelný text
+  // (stejně jako bezZnacek v src/kurz-engine.js).
+  kurzText = out.join('\n').replace(/\{\{[a-z0-9-]+(?:#\d+)?\|([^{}|]+)\}\}/g, '$1');
   return kurzText;
 }
 

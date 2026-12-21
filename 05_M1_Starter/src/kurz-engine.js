@@ -31,12 +31,32 @@ export function escapeHtml(s) {
 }
 
 /**
+ * Značka odkazu na jinou lekci nebo modul v textu kurzu:
+ *   {{id-modulu#3|lekce o dohodovacím řízení}}  → odkaz na 3. lekci modulu
+ *   {{id-modulu|modul Jak se platí za péči}}    → odkaz na přehled modulu
+ * Čtenář vidí jen text za svislítkem.
+ */
+const ZNACKA_LEKCE = /\{\{([a-z0-9-]+)(?:#(\d+))?\|([^{}|]+)\}\}/g;
+
+/** Text bez značek odkazů na lekce (zůstane jen viditelný text). Pro citace, počty slov a hledání. */
+export function bezZnacek(text) {
+  return String(text ?? '').replace(ZNACKA_LEKCE, '$3');
+}
+
+/** Všechny značky odkazů v textu: [{ modul, lekce (číslo nebo null), text }]. */
+export function znackyLekci(text) {
+  return [...String(text ?? '').matchAll(ZNACKA_LEKCE)].map(([, modul, lekce, t]) => ({ modul, lekce: lekce ? Number(lekce) : null, text: t }));
+}
+
+/**
  * Text odstavce → bezpečné HTML. Odkazy na zdroje „[1]“ nebo „[1, 3]“ se
  * změní na horní index s kotvou na zdroj v seznamu daného modulu.
  * Čísla, která v seznamu zdrojů nejsou, zůstanou jako prostý text, aby
  * nevznikl odkaz do prázdna.
+ * Značka {{modul#lekce|text}} se změní na odkaz, který vrátí `cilLekce(modul, lekce)`
+ * ({ href, krok? } nebo null); bez něj nebo bez cíle zůstane jen text.
  */
-export function textSOdkazy(text, modulId, zdrojeIds) {
+export function textSOdkazy(text, modulId, zdrojeIds, cilLekce = null) {
   const platne = new Set((zdrojeIds || []).map(Number));
   return escapeHtml(text).replace(/\[(\d+(?:\s*[,–-]\s*\d+)*)\]/g, (cele, obsah) => {
     const cisla = obsah.split(/\s*,\s*/).map(c => c.trim());
@@ -44,7 +64,28 @@ export function textSOdkazy(text, modulId, zdrojeIds) {
     const odkazy = cisla.map(c =>
       `<a href="#${escapeHtml(modulId)}-zdroj-${c}" class="kur-ref" aria-label="Zdroj ${c}">${c}</a>`);
     return `<sup class="kur-refs">${odkazy.join(', ')}</sup>`;
+  }).replace(ZNACKA_LEKCE, (cele, modul, lekce, viditelny) => {
+    const cil = typeof cilLekce === 'function' ? cilLekce(modul, lekce ? Number(lekce) : null) : null;
+    if (!cil?.href) return viditelny;
+    return `<a class="kur-odkaz-lekce" href="${escapeHtml(cil.href)}"${cil.krok ? ` data-krok="${escapeHtml(cil.krok)}"` : ''}>${viditelny}</a>`;
   });
+}
+
+/**
+ * Cíl odkazu na lekci pro textSOdkazy: adresa lekce (krok l<n>) nebo přehledu modulu.
+ * Zamčený cílový modul vede vždy na svůj přehled; odkaz uvnitř téhož modulu nese `krok`,
+ * aby se přepnul bez načtení. Neznámý modul nebo lekce mimo rozsah = null (zůstane text).
+ */
+export function cilOdkazuLekce(moduly, odemceno, zModulu = null) {
+  return (id, lekce) => {
+    const i = (moduly || []).findIndex(m => m.id === id);
+    if (i < 0) return null;
+    const m = moduly[i];
+    if (lekce !== null && (!Number.isInteger(lekce) || lekce < 1 || lekce > (m.lekce || []).length)) return null;
+    const zaklad = `kurz.html?m=${encodeURIComponent(id)}`;
+    if (lekce === null || !jeOdemceno(i, odemceno)) return { href: zaklad };
+    return id === zModulu ? { href: `${zaklad}&k=l${lekce}`, krok: `l${lekce}` } : { href: `${zaklad}&k=l${lekce}` };
+  };
 }
 
 /** Je modul na pozici `index` (0 = první) pro čtenáře přístupný? */
@@ -192,7 +233,7 @@ export function teloPostupu({ ucastnik, modulId, postup, moduly, souhlas = true,
 
 /** Odhad délky čtení lekce v minutách (220 slov za minutu, aspoň 1). */
 export function slovLekce(modul) {
-  const text = (modul.lekce || []).flatMap(o => o.odstavce || []).join(' ');
+  const text = bezZnacek((modul.lekce || []).flatMap(o => o.odstavce || []).join(' '));
   return text.split(/\s+/).filter(Boolean).length;
 }
 
@@ -238,6 +279,15 @@ export function validujKurz(data, ref = {}) {
           if (!zdrojIds.has(Number(c))) chyby.push(`${kde}: odkaz [${c}] nemá zdroj`);
         }
       }
+    }
+    // Každá značka {{modul#lekce|text}} musí mířit na existující modul a lekci.
+    for (const t of texty) {
+      for (const z of znackyLekci(t)) {
+        const cil = moduly.find(x => x.id === z.modul);
+        if (!cil) chyby.push(`${kde}: odkaz na neznámý modul „${z.modul}“`);
+        else if (z.lekce !== null && (z.lekce < 1 || z.lekce > (cil.lekce || []).length)) chyby.push(`${kde}: odkaz na lekci ${z.lekce} modulu „${z.modul}“, která neexistuje`);
+      }
+      if (/\{\{|\}\}/.test(bezZnacek(t))) chyby.push(`${kde}: poškozená značka odkazu na lekci`);
     }
     for (const k of m.klicova_cisla || []) {
       if (!zdrojIds.has(k.zdroj)) chyby.push(`${kde}: klíčové číslo „${k.hodnota}“ bez zdroje`);
@@ -326,7 +376,7 @@ export function krokyModulu(modul, manifest) {
   const kroky = [{ id: 'prehled', typ: 'prehled', nazev: 'Přehled modulu', popis: '' }];
   (modul.lekce || []).forEach((l, i) => {
     const videa = videaLekce(manifest, modul.id, i + 1);
-    const slov = (l.odstavce || []).join(' ').split(/\s+/).filter(Boolean).length;
+    const slov = bezZnacek((l.odstavce || []).join(' ')).split(/\s+/).filter(Boolean).length;
     kroky.push({ id: `l${i + 1}`, typ: 'lekce', lekce: i + 1, nazev: l.nadpis, popis: popisLekce(videa, slov), videa });
   });
   const casti = [];
@@ -421,7 +471,7 @@ export function validujMapu(mapa, modul) {
   for (const id of ids) if (vRadcich.filter(x => x === id).length !== 1) err(`uzel ${id} má být v řádcích právě jednou`);
   for (const id of vRadcich) if (!uzly[id]) err(`řádky odkazují na neznámý uzel ${id}`);
   const lekce = modul.lekce || [];
-  const text = i => (lekce[i - 1]?.odstavce || []).join('\n');
+  const text = i => bezZnacek((lekce[i - 1]?.odstavce || []).join('\n'));
   const pokryte = new Set();
   for (const [id, u] of Object.entries(uzly)) {
     if (!/^[a-z0-9-]+$/.test(id)) err(`uzel ${id}: id jen malá písmena, číslice a pomlčky`);
@@ -691,7 +741,7 @@ export function chybyObrazku(o, modul) {
   if (TVAR_OBRAZKU[o.typ]) chyby.push(...TVAR_OBRAZKU[o.typ](o.data));
   // Každé číslo v titulku a v datech musí stát v textu téže lekce
   // (value, col, row, s a level jsou jen pro kreslení).
-  const vTextu = new Set(cislaV(odstavce.join('\n')));
+  const vTextu = new Set(cislaV(bezZnacek(odstavce.join('\n'))));
   const texty = [];
   const projdi = v => {
     if (typeof v === 'string') texty.push(v);

@@ -457,3 +457,37 @@ test('blok Vyzkoušejte si: odkaz v nové záložce, adresa v textu je odkaz, te
   assert.equal((html.match(/target="_blank" rel="noopener"/g) || []).length, 3);
   assert.ok(vyzkousejteHtml([{ lekce: 1, href: 'https://www.nedovarenytapir.cz/#/prirucka', nazev: 'Tapír', druh: 'dokument', vyzva: 'Přečtěte si příručku.' }]).includes('na webu Nedovařený tapír'));
 });
+
+/* ---------- Odkazy mezi lekcemi (značka {{modul#lekce|text}}) ---------- */
+
+test('značka odkazu na lekci: odkaz, zamčený cíl, neznámý cíl a čistý text pro citace', async () => {
+  const { bezZnacek, znackyLekci, cilOdkazuLekce } = await import('../src/kurz-engine.js');
+  const veta = 'Viz {{uhrady#2|lekce o dohodovacím řízení}} a {{penize|modul Kudy tečou peníze}} [1].';
+  assert.equal(bezZnacek(veta), 'Viz lekce o dohodovacím řízení a modul Kudy tečou peníze [1].');
+  assert.deepEqual(znackyLekci(veta), [{ modul: 'uhrady', lekce: 2, text: 'lekce o dohodovacím řízení' }, { modul: 'penize', lekce: null, text: 'modul Kudy tečou peníze' }]);
+  // Bez cíle zůstane jen text, odkaz na zdroj funguje dál.
+  assert.equal(textSOdkazy(veta, 'x', [1]), 'Viz lekce o dohodovacím řízení a modul Kudy tečou peníze <sup class="kur-refs"><a href="#x-zdroj-1" class="kur-ref" aria-label="Zdroj 1">1</a></sup>.');
+  const odemceny = textSOdkazy(veta, 'kdo-rozhoduje', [1], cilOdkazuLekce(kurz.moduly, true, 'kdo-rozhoduje'));
+  assert.ok(odemceny.includes('<a class="kur-odkaz-lekce" href="kurz.html?m=uhrady&amp;k=l2">lekce o dohodovacím řízení</a>'));
+  assert.ok(odemceny.includes('<a class="kur-odkaz-lekce" href="kurz.html?m=penize">modul Kudy tečou peníze</a>'));
+  // Zamčený cílový modul vede na přehled; první modul je volný vždy.
+  const zamceny = cilOdkazuLekce(kurz.moduly, false, 'penize');
+  assert.deepEqual(zamceny('uhrady', 2), { href: 'kurz.html?m=uhrady' });
+  assert.deepEqual(zamceny('penize', 3), { href: 'kurz.html?m=penize&k=l3', krok: 'l3' });
+  assert.equal(zamceny('neni', 1), null);
+  assert.equal(zamceny('uhrady', 99), null);
+  assert.equal(textSOdkazy('{{neni#1|text <b>}}', 'x', [], zamceny), 'text &lt;b&gt;');
+  // Validace hlídá cíl značky.
+  const spatny = JSON.parse(JSON.stringify(kurz));
+  spatny.moduly[0].lekce[0].odstavce[0] += ' {{uhrady#99|lekce, která není}} {{neni|modul, který není}} {{rozbita';
+  const chyby = validujKurz(spatny, ref).join('\n');
+  for (const cast of ['lekci 99 modulu „uhrady“', 'neznámý modul „neni“', 'poškozená značka']) assert.ok(chyby.includes(cast), cast);
+  // V kurzu značky jsou a všechny míří na existující lekci (hlídá i první test souboru).
+  const vsechny = kurz.moduly.flatMap(m => m.lekce.flatMap(l => l.odstavce.flatMap(znackyLekci)));
+  assert.ok(vsechny.length >= 50, `značek v kurzu: ${vsechny.length}`);
+  // Kde text jmenuje jiný modul, vede do něj z téhož odstavce aspoň jedna značka.
+  for (const m of kurz.moduly) for (const l of m.lekce) for (const o of l.odstavce) {
+    const cile = new Set(znackyLekci(o).map(z => z.modul));
+    for (const x of kurz.moduly) if (bezZnacek(o).includes(`modul ${x.nazev}`)) assert.ok(cile.has(x.id), `${m.id}: „modul ${x.nazev}“ bez značky`);
+  }
+});

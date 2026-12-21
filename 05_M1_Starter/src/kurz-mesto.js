@@ -5,7 +5,7 @@
 // dynamickým importem, až když je město vidět.
 // Data: data/kurz-mesto.json, kontrola validujMesto, testy tests/kurz-mesto.test.js.
 
-import { escapeHtml } from './kurz-engine.js';
+import { escapeHtml, bezZnacek } from './kurz-engine.js';
 
 /** Známé tvary budov (pole `typ`); každý má stavbu v src/kurz-mesto-scena.js. */
 export const TYPY_BUDOV = Object.freeze({
@@ -92,7 +92,7 @@ export function validujMesto(mesto, modul, moduly = []) {
   if (mesto.zastupna) err('data jsou zástupná (zastupna: true), doplňte texty a citace z hotového modulu');
   if (!modul || mesto.modul !== modul.id) { err('pole modul nesedí'); return chyby; }
   const lekce = modul.lekce || [];
-  const text = (m, i) => (m.lekce?.[i - 1]?.odstavce || []).join('\n');
+  const text = (m, i) => bezZnacek((m.lekce?.[i - 1]?.odstavce || []).join('\n'));
   const pokryte = new Set();
   for (const b of Array.isArray(mesto.budovy) ? mesto.budovy : []) {
     if (!b || typeof b.id !== 'string') continue;
