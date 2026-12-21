@@ -8,6 +8,13 @@ export const VOLNE_MODULY = 1;
 export const KLIC_ODEMCENO = 'hspa-kurz-odemceno';
 export const KLIC_POSTUP = 'hspa-kurz-postup';
 
+// Dárkové odkazy: kurz.html?darek=<kód> odemkne všechny moduly bez e-mailu.
+// Kód není tajemství (brána je jen v prohlížeči); nový dárek = nový řádek.
+export const DARKOVE_KODY = ['vanoce-2026'];
+export function platnyDarek(kod) {
+  return typeof kod === 'string' && DARKOVE_KODY.includes(kod.trim().toLowerCase());
+}
+
 export function escapeHtml(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')

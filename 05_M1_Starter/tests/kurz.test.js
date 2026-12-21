@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  textSOdkazy, jeOdemceno, vyhodnotKviz, nactiPostup, zapisPostup, pocetHotovych,
+  textSOdkazy, jeOdemceno, platnyDarek, DARKOVE_KODY, vyhodnotKviz, nactiPostup, zapisPostup, pocetHotovych,
   validujKurz, VOLNE_MODULY, KLIC_POSTUP,
 } from '../src/kurz-engine.js';
 
@@ -95,4 +95,13 @@ test('stránka kurzu je v navigaci a v sitemapě', () => {
   assert.match(shared, /href: 'kurz\.html'/);
   const sitemap = fs.readFileSync(path.join(ROOT, 'scripts/generate-sitemap.js'), 'utf8');
   assert.match(sitemap, /\/kurz\.html/);
+});
+
+test('dárkový kód: platí jen kódy ze seznamu, bez ohledu na velikost písmen', () => {
+  assert.ok(DARKOVE_KODY.length >= 1);
+  assert.equal(platnyDarek(DARKOVE_KODY[0]), true);
+  assert.equal(platnyDarek(` ${DARKOVE_KODY[0].toUpperCase()} `), true);
+  assert.equal(platnyDarek('neco-jineho'), false);
+  assert.equal(platnyDarek(''), false);
+  assert.equal(platnyDarek(null), false);
 });
