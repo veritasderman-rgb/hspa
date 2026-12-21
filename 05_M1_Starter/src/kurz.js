@@ -256,6 +256,9 @@ let GRAFIKY = null;
 let NASTROJE = null;
 // Laboratoře (src/kurz-lab.js) se načítají až s prvním otevřeným modulem; úvodní stránka je nestahuje.
 let LAB = null;
+// 3D město (src/kurz-mesto.js, three.js): data se načtou s prvním modulem, kód jen u modulu, který město má.
+let MESTO = null;
+let MESTO_KOD = null;
 // Přepnutí kroku v právě zobrazeném modulu (nastaví renderModul).
 let prepniKrok = null;
 let modulKroku = null;
@@ -459,6 +462,10 @@ function renderModul(data, index, postup, odemceno, nazvy) {
   };
 
   const mapa = mapaModulu(m);
+  // Město na přehledu modulu: budovy vedou do lekcí tohoto modulu, některé do jiného (pole jinde).
+  const mesto = MESTO && MESTO_KOD && MESTO.modul === m.id
+    ? MESTO_KOD.mestoProModul(MESTO, m, data.moduly, id => jeOdemceno(data.moduly.findIndex(x => x.id === id), odemceno))
+    : null;
   const ulozeny = platnyKrok(kroky, stavKroku.krok);
   const pokracovat = ulozeny !== 'prehled' ? kroky.find(k => k.id === ulozeny) : null;
   const obsahKroku = (k, i) => {
@@ -472,6 +479,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
           <a class="kur-tlacitko kur-tlacitko--odkaz kur-tlacitko--velke" href="${odkazKroku(pokracovat || kroky[1])}" data-krok="${(pokracovat || kroky[1]).id}">${pokracovat ? `Pokračovat: ${escapeHtml(pokracovat.nazev)}` : 'Začít první lekcí'} →</a>
           ${pokracovat ? `<a class="kur-zpet" href="${odkazKroku(kroky[1])}" data-krok="${kroky[1].id}">Od začátku</a>` : ''}
         </p>
+        ${mesto ? `<div data-mesto-pro="prehled">${MESTO_KOD.mestoHtml(mesto)}</div>` : ''}
         ${mapa ? `<div data-mapa-pro="prehled">${mapaHtml(mapa, { napoveda: 'Klikněte na prvek obrázku: ukáže, co znamená a ve které lekci se probírá.' })}</div>` : ''}
         <h2 class="kur-h2">Co vás čeká</h2>
         <ol class="kur-obsah-modulu">${kroky.slice(1).map(x => `
@@ -547,6 +555,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
 
   if (mapa) koren.querySelectorAll('[data-mapa-pro] [data-mapa]').forEach(f => wireMapa(f, mapa));
   wireGrafiky(koren);
+  if (mesto) MESTO_KOD.wireMesto(koren.querySelector('[data-mesto-pro] [data-mesto]'), mesto);
   if (LAB) koren.querySelectorAll('[data-lab]').forEach(b => LAB.wireLab(b, b.dataset.lab, { storage: storage() }));
 
   // Odkaz na zdroj nejdřív rozbalí seznam zdrojů, teprve pak na něj prohlížeč skočí.
@@ -563,7 +572,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     koren.querySelectorAll('.kur-osnova-polozka').forEach(a => {
       if (a.dataset.krok === krokId) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
     });
-    koren.querySelectorAll('[data-stav]').forEach(s => {
+    koren.querySelectorAll('.kur-osnova-stav[data-stav]').forEach(s => {
       const k = kroky[Number(s.dataset.poradi)];
       const hotovo = k.typ === 'kviz' ? jeHotovo(nactiPostup(storage()), m) : videne.has(k.id) && k.id !== krokId;
       s.textContent = hotovo ? '✓' : '';
@@ -793,6 +802,17 @@ async function zobraz() {
         const [lab, engine] = await Promise.all([import('./kurz-lab.js'), import('./kurz-lab-engine.js')]);
         LAB = { labHtml: lab.labHtml, wireLab: lab.wireLab, labyLekce: engine.labyLekce };
       } catch { LAB = false; }
+    }
+    if (MESTO === null) { try { MESTO = await nactiJson('data/kurz-mesto.json'); } catch { MESTO = false; } }
+    if (MESTO && MESTO.modul === DATA.moduly[index].id && jeOdemceno(index, odemceno) && MESTO_KOD === null) {
+      try {
+        MESTO_KOD = await import('./kurz-mesto.js');
+        if (!document.querySelector('link[data-kurz-mesto-css]')) {
+          const l = document.createElement('link');
+          l.rel = 'stylesheet'; l.href = 'src/kurz-mesto.css'; l.dataset.kurzMestoCss = '1';
+          document.head.appendChild(l);
+        }
+      } catch { MESTO_KOD = false; }
     }
     if (!NASTROJE) { try { NASTROJE = await nactiJson('data/kurz-nastroje.json'); } catch { NASTROJE = { moduly: {} }; } }
     renderModul(DATA, index, postup, odemceno, NAZVY);

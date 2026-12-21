@@ -1,4 +1,4 @@
-// Klikací 3D město pro přehled modulu kurzu (modul „Veřejné zdraví a prostředí“).
+// Klikací 3D město pro přehled modulu kurzu (modul „Ochrana veřejného zdraví“).
 // Tady jsou jen čisté funkce a lehké oživení: kostra HTML se seznamem budov
 // (funguje i bez WebGL), detail budovy, kontrola dat. Scéna sama je v
 // src/kurz-mesto-scena.js a s knihovnou three.js (src/vendor/) se načte
@@ -56,6 +56,15 @@ export function validujTvarMesta(mesto) {
     if (typeof b.citace !== 'string') err(`budova ${id}: citace má být text`);
     if (b.dozor !== undefined && (typeof b.dozor !== 'string' || !b.dozor.trim() || b.dozor.length > 60)) err(`budova ${id}: dozor 1 až 60 znaků`);
     if (b.otoceni !== undefined && ![0, 90, 180, 270].includes(b.otoceni)) err(`budova ${id}: otoceni jen 0, 90, 180 nebo 270`);
+    if (b.jinde !== undefined) {
+      const j = b.jinde;
+      if (!j || typeof j !== 'object' || typeof j.modul !== 'string' || !/^[a-z0-9-]+$/.test(j.modul) || j.modul === mesto.modul) err(`budova ${id}: jinde.modul má být id jiného modulu`);
+      else {
+        if (!Number.isInteger(j.lekce) || j.lekce < 1) err(`budova ${id}: jinde.lekce má být celé číslo od 1`);
+        if (typeof j.popis !== 'string' || j.popis.length < 30 || j.popis.length > 240) err(`budova ${id}: jinde.popis 30 až 240 znaků`);
+        if (typeof j.citace !== 'string') err(`budova ${id}: jinde.citace má být text`);
+      }
+    }
     const p = b.pozice;
     if (!Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite) || p.some(v => Math.abs(v) > DESKA)) {
       err(`budova ${id}: pozice má být [x, z] v rozsahu ±${DESKA}`);
@@ -72,38 +81,61 @@ export function validujTvarMesta(mesto) {
 /**
  * Plná kontrola proti modulu z data/kurz.json, stejně přísná jako validujMapu:
  * citace každé budovy je doslova v textu její lekce a každá lekce má aspoň jednu budovu.
+ * Budova s polem `jinde` věcně patří do jiného modulu: její citace `jinde.citace` se hledá
+ * v lekci cílového modulu (`moduly` = všechny moduly kurzu) a do pokrytí lekcí se nepočítá.
  * Zástupná data (`zastupna: true`) neprojdou nikdy: nesmějí se vydat.
  */
-export function validujMesto(mesto, modul) {
+export function validujMesto(mesto, modul, moduly = []) {
   const chyby = validujTvarMesta(mesto);
   if (!mesto || typeof mesto !== 'object') return chyby;
   const err = s => chyby.push(`${mesto.modul || '?'}: ${s}`);
   if (mesto.zastupna) err('data jsou zástupná (zastupna: true), doplňte texty a citace z hotového modulu');
   if (!modul || mesto.modul !== modul.id) { err('pole modul nesedí'); return chyby; }
   const lekce = modul.lekce || [];
-  const text = i => (lekce[i - 1]?.odstavce || []).join('\n');
+  const text = (m, i) => (m.lekce?.[i - 1]?.odstavce || []).join('\n');
   const pokryte = new Set();
   for (const b of Array.isArray(mesto.budovy) ? mesto.budovy : []) {
     if (!b || typeof b.id !== 'string') continue;
     if (!Number.isInteger(b.lekce) || b.lekce < 1 || b.lekce > lekce.length) { err(`budova ${b.id}: lekce mimo rozsah`); continue; }
-    pokryte.add(b.lekce);
     if (typeof b.citace !== 'string' || b.citace.length < 20) err(`budova ${b.id}: citace aspoň 20 znaků`);
-    else if (!text(b.lekce).includes(b.citace)) err(`budova ${b.id}: citace není doslova v textu lekce ${b.lekce}`);
+    else if (!text(modul, b.lekce).includes(b.citace)) err(`budova ${b.id}: citace není doslova v textu lekce ${b.lekce}`);
+    if (!b.jinde) { pokryte.add(b.lekce); continue; }
+    const cil = (moduly || []).find(m => m.id === b.jinde.modul);
+    if (!cil) { err(`budova ${b.id}: jinde.modul ${b.jinde.modul} v kurzu není`); continue; }
+    if (!Number.isInteger(b.jinde.lekce) || b.jinde.lekce < 1 || b.jinde.lekce > (cil.lekce || []).length) { err(`budova ${b.id}: jinde.lekce mimo rozsah modulu ${cil.id}`); continue; }
+    if (typeof b.jinde.citace !== 'string' || b.jinde.citace.length < 20) err(`budova ${b.id}: jinde.citace aspoň 20 znaků`);
+    else if (!text(cil, b.jinde.lekce).includes(b.jinde.citace)) err(`budova ${b.id}: jinde.citace není doslova v textu lekce ${b.jinde.lekce} modulu ${cil.id}`);
   }
-  lekce.forEach((_, i) => { if (!pokryte.has(i + 1)) err(`lekce ${i + 1} nemá ve městě žádnou budovu`); });
+  lekce.forEach((_, i) => { if (!pokryte.has(i + 1)) err(`lekce ${i + 1} nemá ve městě žádnou vlastní budovu`); });
   return chyby;
 }
 
 /**
  * Doplní budovám to, co je vidět v detailu (stejně jako mapaModulu v kurz.js u mapy):
  * číslo, štítek lekce, kicker a odkaz na lekci. Budovy s lekcí mimo modul vypustí.
+ * Budova s polem `jinde` ukáže popis z něj a odkáže na lekci cílového modulu
+ * (`moduly` = všechny moduly kurzu; `jeOtevreny(id)` říká, zda je cílový modul odemčený,
+ * jinak odkaz vede na jeho přehled). Chybí-li cílový modul, zůstane budova u své lekce.
  */
-export function mestoProModul(mesto, modul) {
+export function mestoProModul(mesto, modul, moduly = [], jeOtevreny = () => true) {
   if (!mesto || !modul) return null;
   const budovy = [];
   for (const b of mesto.budovy || []) {
     const l = modul.lekce?.[b.lekce - 1];
     if (!l) continue;
+    const cilM = b.jinde ? (moduly || []).find(m => m.id === b.jinde.modul) : null;
+    const cilL = cilM?.lekce?.[b.jinde.lekce - 1];
+    if (cilM && cilL) {
+      const otevreny = jeOtevreny(cilM.id);
+      budovy.push({
+        ...b,
+        popis: b.jinde.popis,
+        znacka: `Modul ${cilM.cislo}`,
+        kicker: `Modul ${cilM.cislo} · ${cilM.nazev} · lekce ${b.jinde.lekce}: ${cilL.nadpis}`,
+        cil: { href: `kurz.html?m=${encodeURIComponent(cilM.id)}${otevreny ? `&k=l${b.jinde.lekce}` : ''}`, text: otevreny ? `Otevřít modul ${cilM.cislo}, lekci ${b.jinde.lekce}` : `Otevřít modul ${cilM.cislo}` },
+      });
+      continue;
+    }
     budovy.push({
       ...b,
       znacka: `Lekce ${b.lekce}`,

@@ -46,7 +46,7 @@ test('kurz-mesto: zástupná data se proti modulu nevalidují, hotová musí pro
     return;
   }
   assert.ok(m, `modul ${mesto.modul} není v data/kurz.json`);
-  assert.deepEqual(validujMesto(mesto, m), []);
+  assert.deepEqual(validujMesto(mesto, m, kurz.moduly), []);
 });
 
 test('validujMesto: správné město projde, chyby se hlásí', () => {
@@ -60,7 +60,7 @@ test('validujMesto: správné město projde, chyby se hlásí', () => {
   zkus(m => { m.budovy[0].citace = 'Tahle věta v lekci vůbec není, i když je dlouhá.'; }, /park: citace není doslova v textu lekce 1/);
   zkus(m => { m.budovy[0].citace = VETY[1]; }, /citace není doslova/);
   zkus(m => { m.budovy[0].citace = ''; }, /citace aspoň 20 znaků/);
-  zkus(m => { m.budovy[4].lekce = 2; m.budovy[4].citace = VETY[1]; m.budovy[5].lekce = 2; m.budovy[5].citace = VETY[1]; }, /lekce 3 nemá ve městě žádnou budovu/);
+  zkus(m => { m.budovy[4].lekce = 2; m.budovy[4].citace = VETY[1]; m.budovy[5].lekce = 2; m.budovy[5].citace = VETY[1]; }, /lekce 3 nemá ve městě žádnou vlastní budovu/);
   zkus(m => { m.budovy[0].lekce = 4; }, /lekce mimo rozsah/);
   zkus(m => { m.budovy[0].typ = 'nemocnice'; }, /neznámý typ nemocnice/);
   zkus(m => { m.budovy[0].nazev = 'x'.repeat(31); }, /název 1 až 30 znaků/);
@@ -165,4 +165,28 @@ test('three.js jde z vlastní domény, s licencí, a načítá se až dynamický
   // CSP stránky kurzu musí pustit skripty z vlastní domény
   const csp = JSON.parse(cti('vercel.json')).headers.flatMap(h => h.headers).filter(h => h.key === 'Content-Security-Policy').map(h => h.value);
   assert.ok(csp.length && csp.every(v => /script-src[^;]*'self'/.test(v)));
+});
+
+test('budova s polem jinde: text a odkaz z cílového modulu, citace se hledá tam', () => {
+  const kurz = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/kurz.json'), 'utf8'));
+  const mesto = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/kurz-mesto.json'), 'utf8'));
+  const m = kurz.moduly.find(x => x.id === mesto.modul);
+  const sJinde = mesto.budovy.filter(b => b.jinde);
+  assert.ok(sJinde.length >= 1, 'město má budovy, které patří do jiného modulu');
+  // Bez seznamu modulů cíl nejde ověřit.
+  assert.ok(validujMesto(mesto, m, []).some(e => e.includes('v kurzu není')));
+  const spatne = JSON.parse(JSON.stringify(mesto));
+  spatne.budovy.find(b => b.jinde).jinde.citace = 'Tahle věta v cílové lekci určitě není napsaná.';
+  assert.ok(validujMesto(spatne, m, kurz.moduly).some(e => e.includes('jinde.citace není doslova')));
+  const hotove = mestoProModul(mesto, m, kurz.moduly);
+  const b = hotove.budovy.find(x => x.id === sJinde[0].id);
+  const cil = kurz.moduly.find(x => x.id === sJinde[0].jinde.modul);
+  assert.equal(b.popis, sJinde[0].jinde.popis);
+  assert.equal(b.cil.href, `kurz.html?m=${cil.id}&k=l${sJinde[0].jinde.lekce}`);
+  assert.equal(b.cil.krok, undefined, 'odkaz do jiného modulu nepřepíná krok v tomto modulu');
+  assert.ok(b.kicker.includes(cil.nazev) && b.znacka === `Modul ${cil.cislo}`);
+  // Zamčený cílový modul: odkaz vede na jeho přehled.
+  assert.equal(mestoProModul(mesto, m, kurz.moduly, () => false).budovy.find(x => x.id === b.id).cil.href, `kurz.html?m=${cil.id}`);
+  // Bez seznamu modulů zůstane budova u své lekce.
+  assert.equal(mestoProModul(mesto, m).budovy.find(x => x.id === b.id).cil.krok, `l${sJinde[0].lekce}`);
 });
