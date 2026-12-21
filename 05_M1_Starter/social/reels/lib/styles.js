@@ -3,9 +3,10 @@
 
 import * as kompikStyle from './scene.js';
 import * as florenceStyle from './florence-scene.js';
+import * as vykladStyle from './vyklad-scene.js';
 import { formatOf } from './format.js';
 
-export const STYLES = { kompik: kompikStyle, florence: florenceStyle };
+export const STYLES = { kompik: kompikStyle, florence: florenceStyle, vyklad: vykladStyle };
 
 export function styleOf(scriptOrTimeline) {
   const name = scriptOrTimeline.style || scriptOrTimeline.script?.style || 'kompik';

@@ -534,3 +534,29 @@ z 21. 12. 2026: „co nejsme schopni doložit, vypustit“). Opravené explainer
 **Otevřené:** `pohotovosti_2026` a ostatní explainery mimo těchto 13 revizí neprošly; drafty
 `drafts/clanek-novela-leciva-lpod-2026.html` a `drafts/clanek-vzacna-onemocneni-strategie.html`
 stojí na „456/2025 Sb.“; kauza `regulacni-poplatky-2008` v `kauzy.json` má nepřesné formulace.
+
+## 2026-12-21 — Videa ke kurzu: styl „výklad“, hlas vydavatele, soubory ve Vercel Blob
+
+**Co:** renderer animovaných příspěvků má třetí styl `vyklad` (`social/reels/lib/vyklad-scene.js`):
+16:9, mluvený komentář, grafy a schémata místo postav, titulky podle časů slov z ElevenLabs.
+Scénáře jsou v `social/reels/kurz/`, hotová videa a hlasové stopy v repu nejsou (stovky MB).
+Videa leží ve Vercel Blob `hspa-kurz-videa`, adresy drží `data/kurz-videa.json` a `kurz.html`
+je ukazuje pod lekcí s textovým přepisem. Nahrává `scripts/kurz-videa-upload.mjs` přes
+`api/kurz-videa-token.js` (token na jeden soubor, klíč mimo repo). CSP dostalo `media-src`
+a `img-src` pro `*.public.blob.vercel-storage.com`.
+
+**Proč:** vydavatel chtěl ke kurzu krátká vysvětlující videa ke každé části lekce, s grafy
+a ukázkami, odkud se čísla berou, a namluvená vlastním hlasem.
+
+**Výjimka z pravidla o hlasech:** videa kurzu mluví klonovaným hlasem vydavatele („Josef own“,
+`vydavatel` ve `voices.json`). Je to jeho vlastní hlas, požádal o něj 21. 12. 2026. Koncová karta
+i přepis ho přiznávají. Pravidlo „nikdy klon hlasu cizí osoby“ platí dál beze změny.
+
+**Nevracet:** hlas vydavatele na sociální sítě nebo do dialogů Kompíka a Florence; videa kurzu
+do gitu; graf, který na jednu osu dává různé jednotky, roky nebo základy (patří do karet);
+číslo ve videu, které není v doslovné citaci z `data/kurz.json` (hlídá validátor stylu).
+
+**Otevřené:** resvg neuvolňuje paměť (≈ 9 MB na snímek 1920×1080), delší videa proto kreslí
+podprocesy po 150 snímcích; preview nasazení větví `claude/**` je vypnuté, nahrávání do Blob
+tedy jde až po merge do main.
+

@@ -79,7 +79,9 @@ export function posterTime(tl) {
   return tl.duration / 2;
 }
 
-async function encode(tl, outMp4, fps) {
+const CHUNK = 150;
+
+async function encode(tl, outMp4, fps, scriptPath) {
   const wav = resolve(tmpdir(), `reel-${process.pid}.wav`);
   writeWav(wav, audioTrack(tl));
   const ff = spawn('ffmpeg', [
@@ -97,7 +99,16 @@ async function encode(tl, outMp4, fps) {
   const done = new Promise((ok, ko) => ff.on('close', c => (c === 0 ? ok() : ko(new Error(`ffmpeg skončil kódem ${c}`)))));
   const frames = Math.round(tl.duration * fps);
   const t0 = Date.now();
-  for (let f = 0; f < frames; f++) {
+  if (scriptPath && frames > CHUNK * 2) {
+    // resvg neuvolňuje pixmapy (≈ 9 MB na snímek 1920×1080); delší video proto kreslí
+    // podprocesy po CHUNK snímcích a jejich PNG jdou rovnou do ffmpeg
+    for (let a = 0; a < frames; a += CHUNK) {
+      const child = spawn(process.execPath, [fileURLToPath(import.meta.url), scriptPath, '--pipe-frames', String(a), String(Math.min(frames, a + CHUNK)), '--fps', String(fps)], { stdio: ['ignore', 'pipe', 'inherit'] });
+      child.stdout.pipe(ff.stdin, { end: false });
+      await new Promise((ok, ko) => child.on('close', c => (c === 0 ? ok() : ko(new Error(`kreslení snímků ${a}+ skončilo kódem ${c}`)))));
+      process.stdout.write(`\r  snímek ${Math.min(frames, a + CHUNK)}/${frames} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+    }
+  } else for (let f = 0; f < frames; f++) {
     const png = renderPng(frameSvg(tl, f / fps), dims(tl).W);
     if (!ff.stdin.write(png)) await new Promise(r => ff.stdin.once('drain', r));
     if (f % fps === 0) process.stdout.write(`\r  snímek ${f}/${frames} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
@@ -109,6 +120,7 @@ async function encode(tl, outMp4, fps) {
 }
 
 async function main() {
+  if (has('--pipe-frames')) console.log = () => {};   // stdout patří snímkům
   if (has('--check') && has('--all')) {
     let bad = 0;
     for (const f of readdirSync(SCRIPTS).filter(x => x.endsWith('.json')).sort()) {
@@ -157,6 +169,14 @@ async function main() {
   const tl = compile(script);
   const fps = Number(arg('--fps', script.fps || 30));
 
+  if (has('--pipe-frames')) {
+    const i = process.argv.indexOf('--pipe-frames'), a = Number(process.argv[i + 1]), b = Number(process.argv[i + 2]);
+    for (let f = a; f < b; f++) {
+      const png = renderPng(frameSvg(tl, f / fps), dims(tl).W);
+      if (!process.stdout.write(png)) await new Promise(r => process.stdout.once('drain', r));
+    }
+    return;
+  }
   if (has('--poster-time')) {
     console.log(Math.round(posterTime(tl) * 1000));
     return;
@@ -175,7 +195,7 @@ async function main() {
     return;
   }
   const mp4 = resolve(out, `${slug}.mp4`);
-  await encode(tl, mp4, fps);
+  await encode(tl, mp4, fps, path);
   const posterT = posterTime(tl);
   writeFileSync(resolve(out, `${slug}.png`), renderPng(frameSvg(tl, posterT), dims(tl).W));
   console.log(`✓ video → ${mp4}\n✓ plakát (${posterT.toFixed(1)} s) → ${resolve(out, `${slug}.png`)}`);
