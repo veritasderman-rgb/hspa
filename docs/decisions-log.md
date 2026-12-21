@@ -601,3 +601,32 @@ tedy jde až po merge do main.
 - Text kurzu prošel revizí po modulech proti primárním zdrojům: 110 oprav (chybné paragrafy a data, nedoložená tvrzení vypuštěna, doplněné odkazy a roky, dvě kvízové položky). Dvě navržené opravy o pohotovosti jsme zamítli, vycházely ze znění zákona před novelou č. 290/2025 Sb.
 - 112 videí (16:9, hlas vydavatele, ElevenLabs v4 s režijními tagy). Přechodový „švih“ mezi scénami byl odstraněn na pokyn vydavatele (zněl jako odfrknutí); nevracet.
 - Videa citují věty kurzu doslova, proto se oprava textu a scénáře mění vždy v jednom PR.
+
+
+## 2026-12-22 — Laboratoře kurzu: převzaté jádro z Tapíra, rozhraní ve stylu webu
+
+**Co:** kurz má dvě laboratoře jako líně načítané ES moduly (`src/kurz-lab.js` exportuje
+`labHtml(id)` a `wireLab(prvek, id)`). Laboratoř šíření počítá holý SEIR/SEIRV
+(`src/kurz-lab-seir.js`), přeložený z `simulation-core` výukové aplikace vydavatele
+(Nedovařený tapír); shodu s původním jádrem hlídá test nad uloženými výstupy
+(`tests/fixtures/kurz-lab-tapir.json`). Laboratoř ohniska je Záhada z Oyster Bay přepsaná
+do kroků vyšetřování ohniska tak, jak je jmenuje lekce. Data `data/kurz-laboratore.json`,
+dočasný vstup `kurz-laborator.html?lab=<id>` (noindex, mimo navigaci a sitemapu).
+
+**Proč:** vydavatel nechtěl hry jako odkaz mimo web. React, Tailwind, Recharts ani Supabase
+se nepřenášejí, web zůstává bez frameworku a bez nových závislostí.
+
+**Co se proti Tapírovi změnilo:** z případu zmizela smyšlená jména členů domácnosti, vymyšlené
+novinové články s citáty a počty u starších domácností, které neseděly se Soperovou zprávou
+z roku 1907 (původní hra uváděla 7, 11 a 9 nemocných tam, kde zpráva uvádí 1, 1 a 7 z 9).
+Otázky stojí u dokumentu téhož kroku a další blok se ukáže až po rozhodnutí. Tabulka „kdo co
+jedl“ a dny čtyř prostředních případů jsou označené jako cvičné, protože je prameny neuvádějí.
+
+**Nevracet:** laboratoř jako podmínku certifikátu nebo zápis do postupu kurzu (vlastní klíč
+`hspa-kurz-laboratore`); jména žijících osob a firem; hodnoty R0 jiných nemocí než spalniček
+12 až 18 podle ECDC, dokud je nemá text lekce; větu, která by model vydávala za předpověď;
+vlastní barvy v `src/kurz-lab.css` (jen tokeny).
+
+**Otevřené:** modul `epidemiologie-nakazy` v této větvi v `data/kurz.json` ještě není, blok
+„Laboratoř“ proto v lekcích zapojený není. Tři řádky do `src/kurz.js` jsou popsané v hlavičce
+`src/kurz-lab.js`.

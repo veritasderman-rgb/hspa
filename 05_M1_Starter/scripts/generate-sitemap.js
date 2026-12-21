@@ -55,6 +55,7 @@ export const SITEMAP_EXCLUDED = {
   '/pracovni-osoba.html': { typ: 'sablona', duvod: 'šablona plněná ?id=' },
   '/embed.html': { typ: 'sablona', duvod: 'vkládaný widget, ne samostatná stránka' },
   '/404.html': { typ: 'sablona', duvod: 'chybová stránka' },
+  '/kurz-laborator.html': { typ: 'noindex', duvod: 'dočasný vstup do laboratoří kurzu, než budou v lekcích' },
   '/konference.html': { typ: 'noindex', duvod: 'akce, ne evergreen obsah' },
   '/konference-prezentace.html': { typ: 'noindex', duvod: 'podklad k prezentaci' },
   '/tiskovazprava.html': { typ: 'noindex', duvod: 'jednorázový podklad pro média' },
