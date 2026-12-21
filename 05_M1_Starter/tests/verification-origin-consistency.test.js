@@ -136,6 +136,10 @@ const KNOWN_SEED_VERIFIED_EXCEPTIONS = new Set([
   'mri_vysetreni_per_1000',
   'nadmerna_umrtnost_schizofrenie',
   'nahrada_kolenniho_kloubu_100k',
+  // nahrada_kycelniho_kloubu_100k: hodnota ověřena přímo z OECD SDMX DF_SURG_PROC
+  // (21. 12. 2026); trend jen 2022–2024 kvůli zlomům, proto zatím bez mapping
+  // pro oecd_sdmx2 (živý ingest by vrátil celou nesrovnatelnou řadu), origin:seed.
+  'nahrada_kycelniho_kloubu_100k',
   'nevydana_baleni_leku_pct',
   'nevyuzite_osetrovaci_dny_ip',
   'omezeni_zdravim_prijmovy_gap',

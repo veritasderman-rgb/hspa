@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-21
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-21
+    creation_phase: rutina+indicator-add
+    form: article
+    primary_sources_count: 8
+    visual_elements_count: 6
+    notes: "Vytvořeno v bloku F (INDICATOR-ADD) 2026-12-21 k novému indikátoru nahrada_kycelniho_kloubu_100k. KPI: 276,5 náhrad kyčle na 100 000 obyvatel (ČR 2024; 30 154 výkonů), OECD Health Statistics DF_SURG_PROC 1.2, CM8151_8153, PRC_10P5PS, MODE_PROVISION _T, data za ČR dodává ÚZIS; staženo a nezávisle podruhé ověřeno 21. 12. 2026 přes sdmx.oecd.org. BENCH: OECD 203,8 (34 zemí) a EU 220,0 (27 zemí) jsou VLASTNÍ nevážený průměr členských zemí s údajem za 2024 z téhož datasetu, OECD je nepublikuje; v textu výslovně uvedeno. Sousedé 2024: DEU 359,1; AUT 329,7; POL 175,2; SVK 169,4. Řada ČR: 2018 206,4; 2019 172,8 (OECD OBS_STATUS B, zlom); 2020 182,3; 2021 198,0; 2022 263,0; 2023 272,2; 2024 276,5; počty 2021 20 804, 2022 28 070, 2023 29 576, 2024 30 154. DEU 2019 314,9 a 2020 294,1; AUT 2019 294,9 a 2020 263,2. Počty 2024: AUT 30 260, DEU 299 948, POL 64 052, SVK 9 187; jednodenní (DAY, CS) 2024: DEU 142, POL 15, AUT 7, CZE 0, SVK 0. Skok 2021 na 2022 (+33 %) bez vysvětlení v datech; v textu jako výhrada, růst od 2019 se jako skutečný nevykládá, trend indikátoru jen 2022 až 2024. Pořadí ČR 9. z 34 (OECD) a 7. z 27 (EU) vlastní výpočet. NV 307/2012 Sb. příloha 2 (náhrada kyčelního kloubu 52 týdnů) a § 46 odst. 1 zák. 48/1997 Sb. ověřeny na zakonyprolidi.cz 21. 12. 2026. Z repa: cekaci_doba_kycel 65 týdnů (2024, předběžný, z tisku), nahrada_kolenniho_kloubu_100k 212,4 (2024) a NRKN počty kolene 2021 10 860 a 2022 18 270 (verifikace karty 12. 11. 2026), operace_zlomenina_kycle_48h 79,2 % (2021; OECD 80,1). ÚZIS a NRKN (datanzis.uzis.gov.cz, uzis.cz) z prostředí agenta nedostupné (spojení přerušeno), proto bez odkazu a bez křížové kontroly počtů proti registru. Studie necitovány. Forma: standardní článek, chybí doložená scéna a obrat ve výzkumu (8.2a). Čeká na schválení redakce."
+    audit_k: "Blok K 2026-12-21 (nezávislý auditor): všechna čísla OECD znovu stažena a sedí (ČR řada, sousedé, počty, DAY, průměry OECD 203,79 z 34 a EU 220,01 z 27, pořadí 9. a 7., Švédsko 279,7, Francie 272,9, MEX/COL/CRI pod 30). Repo indikátory sedí (65 týdnů, 212,4, 79,2/80,1, NRKN 10 860/18 270). NV 307/2012 příl. 2, § 46 odst. 1 zák. 48/1997, § 28 odst. 3 písm. b) zák. 372/2011 ověřeny na zakonyprolidi.cz. Opraveno: výkony vs lidé v úvodu; tvrzení Česko PROMs nesbírá zmírněno na veřejně nedostupné (primární doklad o sběru/nesběru nenalezen); pacient nezjistí ze žádného zdroje zmírněno; OECD DF_WAITING bez ČR doloženo; částečná náhrada u zlomenin doložena PMID 42573807; mezititulek Co s tím nahrazen; doplněny zdroje 372/2011 a DF_WAITING."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Česko dělá 276,5 náhrady kyčle na 100 000 lidí, nad průměrem EU · HSPA Monitor</title>
+<meta name="description" content="České nemocnice provedly v roce 2024 podle OECD Health Statistics 30 154 náhrad kyčelního kloubu, tedy 276,5 na 100 000 obyvatel. To je víc než nevážený průměr zemí EU (220,0) i OECD (203,8), který jsme z dat OECD spočítali sami, a méně než v Německu (359,1) a Rakousku (329,7). Polsko (175,2) a Slovensko (169,4) operují kyčle výrazně méně. Se staršími českými čísly ale srovnávat nejde, protože mezi lety 2021 a 2022 vyskočila řada o třetinu a data příčinu neuvádějí.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Česko dělá 276,5 náhrady kyčle na 100 000 lidí, nad průměrem EU">
+<meta property="og:description" content="30 154 náhrad kyčle v roce 2024. Česko je nad průměrem EU i OECD, pod Německem a Rakouskem, a jeho řada má v roce 2022 nevysvětlený skok o třetinu.">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:section" content="Dostupnost péče">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Česko dělá 276,5 náhrady kyčle na 100 000 lidí, nad průměrem EU",
+  "description": "České nemocnice provedly v roce 2024 podle OECD Health Statistics 30 154 náhrad kyčelního kloubu, tedy 276,5 na 100 000 obyvatel. To je víc než nevážený průměr zemí EU (220,0) i OECD (203,8), který jsme z dat OECD spočítali sami, a méně než v Německu (359,1) a Rakousku (329,7). Polsko (175,2) a Slovensko (169,4) operují kyčle výrazně méně. Se staršími českými čísly ale srovnávat nejde, protože mezi lety 2021 a 2022 vyskočila řada o třetinu a data příčinu neuvádějí.",
+  "datePublished": "2026-12-27T06:00:00+01:00",
+  "dateModified": "2026-12-21",
+  "inLanguage": "cs",
+  "articleSection": "Dostupnost péče",
+  "author": { "@type": "Organization", "name": "Redakce HSPA Monitoru" },
+  "publisher": { "@type": "Organization", "name": "HSPA Monitor · Skóre zdravotnictví", "url": "https://skorezdravotnictvi.cz" },
+  "mainEntityOfPage": "https://skorezdravotnictvi.cz/clanek-nahrady-kycle-oecd-2024.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Přeskočit na hlavní obsah</a>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Dostupnost péče</span>
+        <span class="article-tag article-tag-muted">elektivní ortopedie · náhrada kyčle · OECD · mezinárodní srovnání</span>
+      </div>
+      <h1 class="article-title">Česko dělá 276,5 náhrady kyčle na 100 000 lidí, nad průměrem EU</h1>
+      <p class="article-deck">
+        České nemocnice provedly v roce 2024 podle OECD Health Statistics 30 154 náhrad kyčelního kloubu, tedy 276,5 na 100 000 obyvatel. To je víc než nevážený průměr zemí EU (220,0) i OECD (203,8), který jsme z dat OECD spočítali sami, a méně než v Německu (359,1) a Rakousku (329,7). Polsko (175,2) a Slovensko (169,4) operují kyčle výrazně méně. Se staršími českými čísly ale srovnávat nejde, protože mezi lety 2021 a 2022 vyskočila řada o třetinu a data příčinu neuvádějí.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">27. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">9 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Každý den roku 2024 provedly české nemocnice v průměru přes osmdesát náhrad kyčelního kloubu. Za celý rok jich vykázaly 30 154, od plánované výměny kloubu zničeného artrózou přes částečnou náhradu po zlomenině až po revizi staré endoprotézy, která dosloužila. V přepočtu na obyvatele to Česko řadí mezi země, které kyčle operují hodně. Na deváté místo z 34 zemí OECD, které údaj za rok 2024 mají. Číslo ale vypovídá o dostupnosti méně, než se zdá. Česká řada má dva zlomy, o výsledcích operací nejsou veřejná data a čekací doby existují jen jako průměr hlášený nemocnicemi.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avKycelHeroH">
+        <figcaption class="av-figure-h" id="avKycelHeroH">Náhrady kyčelního kloubu v Česku a srovnání, rok 2024 (OECD Health Statistics, staženo 21. 12. 2026)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="276.5" data-decimals="1">276,5</span>
+            <span class="av-counter-label">náhrad kyčle na 100 000 obyvatel (Česko)</span>
+            <span class="av-counter-foot">signál neutrální, vyšší objem není sám o sobě lepší péče</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="30154">30 154</span>
+            <span class="av-counter-label">výkonů za rok včetně částečných náhrad a revizí</span>
+            <span class="av-counter-foot">28 070 v roce 2022, 29 576 v roce 2023</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="220" data-decimals="1">220,0</span>
+            <span class="av-counter-label">nevážený průměr 27 zemí EU</span>
+            <span class="av-counter-foot">vlastní výpočet z dat OECD; průměr 34 zemí OECD 203,8</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter" data-value="359.1" data-decimals="1">359,1</span>
+            <span class="av-counter-label">Německo, nejvíc mezi sousedy Česka</span>
+            <span class="av-counter-foot">Rakousko 329,7; Polsko 175,2; Slovensko 169,4</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> OECD Health Statistics, Surgical procedures (DF_SURG_PROC 1.2), výkon CM8151_8153 Hip replacement, total and partial, including revision; výkony na 100 000 obyvatel, všechny formy péče. Data za Česko dodává ÚZIS. Průměry EU a OECD jsou prostý průměr členských zemí s údajem za rok 2024, který spočítala redakce; OECD je nepublikuje.</p>
+      </figure>
+
+      <h3>Nemocnice v roce 2024 provedly 30 154 náhrad kyčle, o 2 084 víc než v roce 2022</h3>
+      <p>
+        Ukazatel OECD počítá všechny operace, při kterých chirurg nahradí kyčelní kloub endoprotézou. Patří sem totální náhrady, kdy se mění jamka i hlavice, částečné náhrady, kdy se mění jen hlavice stehenní kosti, a revize, tedy výměny dříve voperované náhrady. V Česku jde o operace s hospitalizací. Jednodenní náhrady kyčle vykazuje Česko za roky 2023 a 2024 nulové.
+      </p>
+      <p>
+        V roce 2022 provedly české nemocnice 28 070 náhrad kyčle, v roce 2023 29 576 a v roce 2024 30 154. Na 100 000 obyvatel to dělá 263,0, potom 272,2 a 276,5. Za dva roky tak objem vzrostl o 13,5 operace na 100 000 lidí, zhruba o pět procent. Tohle je jediný úsek řady, který lze číst jako vývoj, a proto z něj HSPA Monitor skládá trend nového indikátoru.
+      </p>
+      <p>
+        V mezinárodním žebříčku stojí Česko s 276,5 na devátém místě z 34 zemí OECD a na sedmém místě z 27 zemí EU. Těsně před ním je Švédsko s 279,7, těsně za ním Francie s 272,9. Pořadí jsme sestavili z téhož datasetu OECD jako průměry.
+      </p>
+
+      <aside class="av-aside">
+        <div class="av-counter-block av-counter-block-neutral">
+          <span class="av-counter" data-value="9" data-suffix=". místo">9. místo</span>
+          <span class="av-counter-label">z 34 zemí OECD s údajem za rok 2024</span>
+          <span class="av-counter-foot">v EU 7. místo z 27; pořadí sestavila redakce z dat OECD</span>
+        </div>
+      </aside>
+
+      <h3>Skok o třetinu v roce 2022 data nevysvětlují</h3>
+      <p>
+        Kdo by chtěl z řady OECD vyčíst, jak se Česku dařilo před pandemií a po ní, narazí na dva zlomy. První OECD sama označuje. U roku 2019 nese česká hodnota příznak přerušení řady a spadla ze 206,4 v roce 2018 na 172,8. Počet výkonů klesl z 21 940 na 18 446. Pokles o šestinu během jediného roku před epidemií odpovídá spíš změně metodiky než méně operacím.
+      </p>
+      <p>
+        Druhý zlom označený není. Mezi lety 2021 a 2022 vzrostla hodnota ze 198,0 na 263,0, o 33 procent, a počet výkonů z 20 804 na 28 070. Vysvětlení dohánění odložených operací po covidu se nabízí, ale data mu odporují. Česká řada v pandemii vůbec neklesla. Rok 2020 má 182,3 a rok 2021 198,0, oba víc než předpandemický rok 2019. Německo přitom v roce 2020 kleslo z 314,9 na 294,1 a Rakousko z 294,9 na 263,2, jak by se u odkládaných plánovaných operací čekalo.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avKycelRadaH">
+        <figcaption class="av-figure-h" id="avKycelRadaH">Náhrady kyčelního kloubu v Česku 2018–2024 (OECD Health Statistics, CM8151_8153, staženo 21. 12. 2026)</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr>
+                <th scope="col">Rok</th>
+                <th scope="col" class="av-num">Výkonů</th>
+                <th scope="col" class="av-num">Na 100 000 obyvatel</th>
+                <th scope="col">Poznámka</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2018</th><td class="av-num">21 940</td><td class="av-num">206,4</td><td>před zlomem</td></tr>
+              <tr><th scope="row">2019</th><td class="av-num">18 446</td><td class="av-num">172,8</td><td>OECD označuje přerušení řady</td></tr>
+              <tr><th scope="row">2020</th><td class="av-num">19 503</td><td class="av-num">182,3</td><td>bez pandemického propadu</td></tr>
+              <tr><th scope="row">2021</th><td class="av-num">20 804</td><td class="av-num">198,0</td><td></td></tr>
+              <tr><th scope="row">2022</th><td class="av-num">28 070</td><td class="av-num">263,0</td><td>skok o 33 %, bez vysvětlení</td></tr>
+              <tr><th scope="row">2023</th><td class="av-num">29 576</td><td class="av-num">272,2</td><td>srovnatelné s 2022</td></tr>
+              <tr class="av-row-highlight"><th scope="row">2024</th><td class="av-num">30 154</td><td class="av-num">276,5</td><td>srovnatelné s 2022</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> OECD Health Statistics, Surgical procedures (DF_SURG_PROC 1.2), Česko, výkony (PRC) a výkony na 100 000 obyvatel (PRC_10P5PS). Data za Česko dodává ÚZIS. Trend indikátoru HSPA Monitoru používá jen roky 2022 až 2024.</p>
+      </figure>
+
+      <p>
+        Ve stejném roce poskočila i druhá velká kloubní operace. Podle otevřených dat Národního registru kloubních náhrad stoupl počet náhrad kolene z 10 860 v roce 2021 na 18 270 v roce 2022, o dvě třetiny. Metodická karta indikátoru náhrad kolene označuje tento skok za neobjasněný. Když se dvě řady zlomí ve stejném roce, ukazuje to spíš na změnu ve sběru nebo vykazování dat než na náhlé rozšíření operačních kapacit. Jistotu dát může jen ÚZIS, který data do OECD posílá.
+      </p>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Jak číst českou řadu.</strong>
+        Hodnoty z let 2022 až 2024 jsou mezi sebou srovnatelné. Starší roky s nimi srovnávat nelze, protože řada má zlom v roce 2019 a nevysvětlený skok o třetinu v roce 2022. Růst z 172,8 v roce 2019 na 276,5 v roce 2024 proto nepopisuje skutečný nárůst péče a článek ho tak nevykládá. Průměry OECD (203,8) a EU (220,0) jsou prostý průměr zemí s údajem za rok 2024, který spočítala redakce HSPA Monitoru z téhož datasetu. Nejsou vážené počtem obyvatel, zahrnují i Česko a OECD je jako vlastní hodnotu nezveřejňuje.
+      </div>
+
+      <h3>Na náhradu kyčle se má podle nařízení čekat nejvýš 52 týdnů</h3>
+      <p>
+        Nařízení vlády č. 307/2012 Sb. o místní a časové dostupnosti zdravotních služeb řadí náhradu kyčelního kloubu mezi plánované hrazené služby a v příloze č. 2 jí dává lhůtu 52 týdnů, kterou nelze překročit. Stejnou lhůtu má náhrada kolene. Zajistit, aby se lhůta dodržela, musí zdravotní pojišťovna. Podle § 46 odst. 1 zákona č. 48/1997 Sb. je povinna zajistit svým pojištěncům hrazené služby včetně jejich místní a časové dostupnosti, a to přes smluvní nemocnice.
+      </p>
+      <p>
+        Jak dlouho lidé ve skutečnosti čekají, Česko měří jen nepřímo. Nemocnice hlásí ÚZIS v ročním výkazu odhad průměrné čekací doby. Za rok 2024 z něj podle čísel zveřejněných v tisku vyšlo 65 týdnů, tedy o třináct týdnů víc, než připouští nařízení. Indikátor čekací doby vede HSPA Monitor jako předběžný, protože ÚZIS tuto část výkazu v otevřených datech nezveřejňuje a údaj se nepodařilo ověřit v primární tabulce. Do mezinárodní databáze čekacích dob OECD Česko data nedodává. Celostátní srovnání čekacích dob po nemocnicích tak veřejně dostupné není, i když zákon o zdravotních službách (§ 28 odst. 3 písm. b) zákona č. 372/2011 Sb.) dává pacientovi právo vybrat si poskytovatele.
+      </p>
+      <p>
+        Objem operací řídí hlavně peníze. Kolik nemocnice za náhradu kyčle dostane, určuje úhradová vyhláška ministerstva zdravotnictví a klasifikace CZ-DRG, podle které pojišťovny hospitalizace platí. Kapacitu omezují operační sály, ortopedi, anesteziologové a lůžka. Poptávku zvyšuje stárnutí populace a artróza kyčle, a k tomu zlomeniny krčku stehenní kosti u seniorů, z nichž část se řeší částečnou náhradou.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avKycelFlowH">
+        <figcaption class="av-figure-h" id="avKycelFlowH">Co ukazatel objemu měří a co už ne (metodická karta indikátoru, OECD DF_SURG_PROC)</figcaption>
+        <ol class="av-flow">
+          <li class="av-flow-step av-flow-step-good">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Potřeba</h4>
+            <p class="av-flow-desc">Artróza kyčle u stárnoucí populace, zlomeniny krčku stehenní kosti u seniorů.</p>
+          </li>
+          <li class="av-flow-step av-flow-step-warn">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Čekání</h4>
+            <p class="av-flow-desc">Lhůta 52 týdnů podle NV 307/2012 Sb.; měří se jen průměr hlášený nemocnicemi.</p>
+          </li>
+          <li class="av-flow-step av-flow-step-good">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Operace</h4>
+            <p class="av-flow-desc">Totální či částečná náhrada nebo revize. Tohle ukazatel počítá.</p>
+          </li>
+          <li class="av-flow-step av-flow-step-bad">
+            <span class="av-flow-num"></span>
+            <h4 class="av-flow-title">Výsledek</h4>
+            <p class="av-flow-desc">Úleva od bolesti a návrat pohyblivosti. Výsledky hlášené pacienty ve veřejných datech nejsou.</p>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> metodická karta indikátoru nahrada_kycelniho_kloubu_100k; nařízení vlády č. 307/2012 Sb., příloha č. 2; indikátor cekaci_doba_kycel. Barva kroku vyjadřuje, jak dobře je daný úsek v Česku změřený.</p>
+      </figure>
+
+      <h3>Německo operuje kyčle o 30 % častěji než Česko, Polsko a Slovensko o víc než třetinu méně</h3>
+      <p>
+        Ze sousedů Česka dělá nejvíc náhrad kyčle Německo, 359,1 na 100 000 obyvatel, a je tím první ze všech 34 zemí OECD s údajem za rok 2024. Rakousko má 329,7. Německo tak operuje kyčle o 30 procent častěji než Česko s 276,5, Rakousko o 19 procent. Na východ od české hranice čísla klesají. Polsko provedlo 175,2 a Slovensko 169,4 náhrady na 100 000 obyvatel, zhruba o 37 a 39 procent méně než Česko. Obě země jsou pod průměrem EU i OECD.
+      </p>
+
+      <p>
+        V absolutních číslech vypadá srovnání ještě názorněji. Rakousko provedlo v roce 2024 celkem 30 260 náhrad kyčle, tedy prakticky stejně jako Česko s 30 154, přestože má méně obyvatel. Německo jich vykázalo 299 948, Polsko 64 052 a Slovensko 9 187. Polsko s výrazně větší populací tak operuje jen zhruba dvakrát tolik kyčlí co Česko.
+      </p>
+      <p>
+        Jednodenní náhrady kyčle, po kterých pacient jde domů ještě týž den, zůstávají ve střední Evropě výjimkou. Německo jich v roce 2024 vykázalo 142, Polsko 15 a Rakousko 7. Česko a Slovensko nevykázaly žádnou. Při desítkách tisíc operací ročně jde ve všech pěti zemích o zlomky procenta, takže rozdíly v objemu nevznikají tím, že by někde operovali ambulantně.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avKycelIntlH">
+        <figcaption class="av-figure-h" id="avKycelIntlH">Náhrady kyčelního kloubu na 100 000 obyvatel v roce 2024: Česko, sousedé a průměry (OECD Health Statistics, staženo 21. 12. 2026)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="370">
+          <li class="av-bar-row" data-value="359.1" data-label="Německo" data-display="359,1"></li>
+          <li class="av-bar-row" data-value="329.7" data-label="Rakousko" data-display="329,7"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="276.5" data-label="Česko" data-display="276,5"></li>
+          <li class="av-bar-row" data-value="220.0" data-label="průměr EU (27 zemí)" data-display="220,0" data-note="vlastní výpočet, nevážený"></li>
+          <li class="av-bar-row" data-value="203.8" data-label="průměr OECD (34 zemí)" data-display="203,8" data-note="vlastní výpočet, nevážený"></li>
+          <li class="av-bar-row" data-value="175.2" data-label="Polsko" data-display="175,2"></li>
+          <li class="av-bar-row" data-value="169.4" data-label="Slovensko" data-display="169,4"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> OECD Health Statistics, Surgical procedures (DF_SURG_PROC 1.2), CM8151_8153, výkony na 100 000 obyvatel, rok 2024. Průměry jsou prostý průměr členských zemí s údajem za rok 2024 včetně Česka, spočítaný redakcí; OECD je nepublikuje. Delší sloupec neznamená lepší péči.</p>
+      </figure>
+
+      <p>
+        Česko je nad neváženým průměrem 27 zemí EU (220,0) o 26 procent a nad průměrem 34 zemí OECD (203,8) o 36 procent. Průměry jsme spočítali sami jako prostý průměr zemí, které mají údaj za rok 2024. Malé Lucembursko v nich váží stejně jako Německo. Průměr OECD stahují dolů Mexiko, Kolumbie a Kostarika s hodnotami pod 30, proto vychází nižší než průměr EU. Srovnatelnost mezi zeměmi navíc omezuje to, jestli země vykazují i soukromá zařízení a jak počítají revize.
+      </p>
+      <p>
+        Vyšší objem v Německu a Rakousku sám neříká, že tam lidé dostávají lepší péči. Může znamenat kratší čekání a víc lidí bez bolesti. Stejně dobře může znamenat volnější indikaci, kdy se operuje i ve fázi, kdy by ještě stačila konzervativní léčba. Proto HSPA Monitor vede indikátor se směrem závislým na kontextu a se signálem neutrálním, stejně jako náhrady kolene. Rozhodnout mezi oběma výklady by šlo jen s daty o výsledcích operací a o čekání, a ta v mezinárodně srovnatelné podobě za Česko chybějí.
+      </p>
+
+      <h3>Kyčel i koleno se operují víc, o výsledcích veřejná data nejsou</h3>
+      <p>
+        Náhrady kyčle a kolene tvoří páteř plánované ortopedie. U kolene vykazuje HSPA Monitor podle registru kloubních náhrad pro rok 2024 hodnotu 212,4 na 100 000 obyvatel, u kyčle podle OECD 276,5. Obě čísla pocházejí z jiného zdroje, takže jejich poměr je jen orientační. Shodují se ale v tom podstatném. Obě řady po roce 2022 rostou, obě mají v témže roce skok, který nikdo nevysvětlil, a ani u jedné nevíme, kolika lidem operace ulevila.
+      </p>
+      <p>
+        Výsledky hlášené pacienty, tedy dotazníky o bolesti a pohyblivosti vyplněné před operací a po ní, za Česko u kloubních náhrad veřejně dostupné nejsou. Otevřená data registru kloubních náhrad obsahují počty operací, nikoli to, jestli člověk po roce chodí bez hole. Dokud tahle data chybějí, dá se o objemu 276,5 říct jen to, že je vysoký. Jestli je přiměřený, zůstává otevřené.
+      </p>
+      <p>
+        Do objemu se počítají i operace po úrazu. Část zlomenin krčku stehenní kosti u seniorů chirurgové řeší částečnou náhradou kloubu a tyto výkony data OECD od plánovaných neoddělují. U zlomenin kyčle sleduje HSPA Monitor jiný ukazatel, podíl pacientů operovaných do dvou dnů od přijetí. Ten byl v roce 2021 79,2 procenta, těsně pod průměrem OECD 80,1. Podrobně ho rozebírá článek <a href="clanek-casna-operace-zlomeniny-kycle.html">Páteční úraz, pondělní sál</a>. Čekání na plánovanou náhradu popisuje text <a href="clanek-cekaci-doby-kycel.html">Sto osmnáct dní na kyčel</a> a vývoj u kolene článek <a href="clanek-nahrada-kolenniho-kloubu.html">Náhrady kolenního kloubu</a>.
+      </p>
+
+      <h3>ÚZIS, pojišťovny a ministerstvo mají v datech čtyři mezery</h3>
+      <p>
+        <strong>Vysvětlit skok v roce 2022.</strong> ÚZIS posílá data o operacích do OECD a ví, co se mezi lety 2021 a 2022 změnilo. Pokud se změnil zdroj nebo způsob vykazování, měl by to zveřejnit v metodice a ideálně přepočítat starší roky podle nové metody. Bez toho nelze říct, jestli se dnes v Česku operuje víc kyčlí než před pandemií.
+      </p>
+      <p>
+        <strong>Oddělit plánované operace od úrazů.</strong> Otevřená data by měla rozlišit totální náhrady, částečné náhrady a revize. Teprve pak půjde sledovat plánovanou ortopedii u artrózy zvlášť od operací po zlomeninách, které mají jiné příčiny i jinou politiku.
+      </p>
+      <p>
+        <strong>Měřit výsledek, nejen počet.</strong> Česká společnost pro ortopedii a traumatologii a ÚZIS mohou v registru kloubních náhrad plošně sbírat a zveřejňovat dotazník před operací a rok po ní. Bez toho Česko umí říct jen, kolik operací bylo, a ne, kolika lidem pomohly.
+      </p>
+      <p>
+        <strong>Zveřejnit čekací doby po nemocnicích.</strong> Nemocnice čekací doby ÚZIS hlásí, ale v otevřených datech nejsou. Pojišťovny, které mají podle § 46 zákona č. 48/1997 Sb. časovou dostupnost zajistit, by měly ukázat, kde se lhůta 52 týdnů překračuje a kam mohou pacienty poslat dřív. Otázka pro ministerstvo zdravotnictví a pojišťovny zní, proč se v zemi, která operuje kyčle častěji než většina EU, podle hlášení nemocnic čeká o čtvrt roku déle, než dovoluje nařízení.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=nahrada_kycelniho_kloubu_100k"><strong>Náhrady kyčelního kloubu na 100 000 obyvatel</strong></a> — 276,5 (ČR, 2024), OECD Health Statistics, data za ČR ÚZIS. Srovnání: nevážený průměr OECD 203,8 a EU 220,0, vlastní výpočet.</li>
+        <li><a href="indicator.html?id=nahrada_kolenniho_kloubu_100k"><strong>Náhrada kolenního kloubu na 100 000 obyvatel</strong></a> — 212,4 (ČR, 2024) a 229,1 (2025), Národní registr kloubních náhrad, ÚZIS.</li>
+        <li><a href="indicator.html?id=cekaci_doba_kycel"><strong>Čekací doba na náhradu kyčelního kloubu</strong></a> — 65 týdnů (ČR, 2024), průměr hlášený nemocnicemi, předběžný údaj; lhůta podle NV 307/2012 Sb. je 52 týdnů.</li>
+        <li><a href="indicator.html?id=operace_zlomenina_kycle_48h"><strong>Časná operace zlomeniny kyčle (do 2 dnů od přijetí)</strong></a> — 79,2 % (ČR, 2021), OECD 80,1 %.</li>
+      </ul>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroje (staženo 21. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>OECD Health Statistics — Surgical procedures, Česko a sousedé</strong> — dataflow DSD_HEALTH_PROC@DF_SURG_PROC 1.2, výkon CM8151_8153 (náhrada kyčle totální i částečná včetně revizí), Česko, Německo, Rakousko, Polsko a Slovensko od roku 2010, počty výkonů i hodnoty na 100 000 obyvatel. Data za Česko dodává ÚZIS. <a href="https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_SURG_PROC,1.2/CZE+DEU+AUT+POL+SVK.PRC..CM8151_8153..............?startPeriod=2010&amp;format=csvfilewithlabels" target="_blank" rel="noopener">sdmx.oecd.org ↗</a></li>
+          <li><strong>OECD Health Statistics — Surgical procedures, všechny země</strong> — tentýž výkon, výkony na 100 000 obyvatel od roku 2022; z tohoto souboru redakce spočítala nevážené průměry OECD (34 zemí) a EU (27 zemí) a pořadí Česka. <a href="https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_SURG_PROC,1.2/.PRC.PRC_10P5PS.CM8151_8153..............?startPeriod=2022&amp;format=csvfilewithlabels" target="_blank" rel="noopener">sdmx.oecd.org ↗</a></li>
+          <li><strong>OECD Data Explorer</strong> — prohlížeč téže databáze, Health Care Utilisation, Surgical procedures. <a href="https://data-explorer.oecd.org/" target="_blank" rel="noopener">data-explorer.oecd.org ↗</a></li>
+          <li><strong>Nařízení vlády č. 307/2012 Sb., o místní a časové dostupnosti zdravotních služeb</strong> — příloha č. 2, lhůta 52 týdnů pro náhradu kyčelního i kolenního kloubu. <a href="https://www.zakonyprolidi.cz/cs/2012-307" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+          <li><strong>OECD Health Statistics — Waiting times (DF_WAITING 1.2)</strong> — databáze čekacích dob na plánované operace; Česko v ní 21. 12. 2026 nemělo žádný údaj. <a href="https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_WAITING,1.2/all?startPeriod=2015&amp;format=csvfilewithlabels" target="_blank" rel="noopener">sdmx.oecd.org ↗</a></li>
+          <li><strong>Zákon č. 48/1997 Sb., o veřejném zdravotním pojištění</strong> — § 46 odst. 1, povinnost zdravotní pojišťovny zajistit místní a časovou dostupnost hrazených služeb. <a href="https://www.zakonyprolidi.cz/cs/1997-48" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+          <li><strong>Zákon č. 372/2011 Sb., o zdravotních službách</strong> — § 28 odst. 3 písm. b), právo pacienta zvolit si poskytovatele. <a href="https://www.zakonyprolidi.cz/cs/2011-372" target="_blank" rel="noopener">zakonyprolidi.cz ↗</a></li>
+          <li><strong>Maman D, Steinfield Y, Berkovich Y. Factors associated with selection of total hip arthroplasty versus hemiarthroplasty for femoral neck fracture in older adults: a nationwide analysis of 99,084 cases.</strong> Arch Orthop Trauma Surg. 2026;146(1). DOI 10.1007/s00402-026-06459-1. PMID 42573807; ověřeno v PubMed 21. 12. 2026. Doklad, že dislokované zlomeniny krčku se u seniorů řeší částečnou nebo totální náhradou kyčle (v USA 2022 částečnou u 81,8 % z nich). <a href="https://doi.org/10.1007/s00402-026-06459-1" target="_blank" rel="noopener">doi.org ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Česká řada OECD má zlom v roce 2019 (označený) a nevysvětlený skok v roce 2022, srovnatelné jsou jen roky 2022 až 2024. Průměry OECD a EU a pořadí zemí jsou výpočet redakce HSPA Monitoru, ne publikované hodnoty OECD. Počty náhrad kolene pocházejí z Národního registru kloubních náhrad, jak je uvádí metodická karta indikátoru; registr ani web ÚZIS nebyly 21. 12. 2026 z našeho prostředí dostupné, a proto jsme počty kyčlí s registrem neporovnali.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
