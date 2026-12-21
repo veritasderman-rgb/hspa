@@ -123,6 +123,7 @@ export const STATIC_PAGES = [
   { loc: '/kvalita-pece.html', priority: '0.7', changefreq: 'weekly' },
   { loc: '/glosar.html', priority: '0.7', changefreq: 'monthly' },
   { loc: '/jak-funguje.html', priority: '0.6', changefreq: 'monthly' },
+  { loc: '/kurz.html', priority: '0.7', changefreq: 'monthly' },
   { loc: '/o-projektu.html', priority: '0.5', changefreq: 'monthly' },
   { loc: '/newsletter.html', priority: '0.5', changefreq: 'weekly' },
   { loc: '/redakce.html', priority: '0.4', changefreq: 'monthly' },

@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-21 — Kurz „Jak funguje české zdravotnictví“ (kurz.html)
+
+- **PR**: `claude/kurz-jak-funguje-zdravotnictvi`, třída C (nová stránka webu, sběr e-mailů)
+- **Co**: Bezplatný kurz pro lidi z praxe (management zařízení, úřady a politika, novináři a NGO): 8 modulů v `data/kurz.json` (výklad se zdroji [n], klíčová čísla, omyly, případ z Kauzovníku, „co s tím v praxi“ pro tři skupiny, kvíz o 5 otázkách, odkazy na explainery, indikátory, články a kauzy). První modul volně, ostatní se odemknou přihlášením k newsletteru přes existující `/api/subscribe` (zdroj `kurz`, souhlas povinný). Odemčení a postup jen v localStorage, nic dalšího se neukládá. Odkaz v navigaci pod „Jak funguje“ a v souvisejících na `jak-funguje.html`.
+- **Proč**: Rozhodnutí vydavatele z 21. 12. 2026: kurz s přidanou hodnotou pro praxi, zdarma za e-mail, všech 8 modulů najednou, videa až později.
+- **Důsledek**: Brána je měkká (klientská), text všech modulů je veřejně v `data/kurz.json`; jde o lead magnet newsletteru, ne o ochranu obsahu. Otevřené body a rozpory v explainerech zjištěné při psaní jsou v `docs/kurz-nejistoty.md`; do veřejného textu kurzu se nedostaly. Kurz se reviduje jednou ročně po vydání úhradové vyhlášky.
+
 ## 2026-12-16 — Skripty v /src se revalidují při každém načtení (incident: web bez dat)
 
 Po nasazení PR #1576 zůstala na iPadu homepage bez navigace, článků i čísel. Moduly v `/src` měly `Cache-Control: public, max-age=3600` a v názvu nemají otisk obsahu. Prohlížeč tak smíchal nové moduly se starými z cache: nový `page-shared.js` importoval `HONEYPOT_HTML` z `newsletter-signup.js`, stará kopie z cache ho neměla, celý graf importů spadl a nenaběhl žádný skript. **Oprava:** `/src/*` má `public, max-age=0, must-revalidate` (ve `vercel.json` i v `scripts/build-pohotovosti-site.js`); prohlížeč se ptá přes ETag a dostane levné 304. Hlídá `tests/src-cache-revalidate.test.js`. **Nevracet** delší cache u `/src`, dokud moduly nemají otisk v názvu.
