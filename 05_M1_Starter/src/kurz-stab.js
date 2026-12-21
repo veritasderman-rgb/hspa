@@ -192,14 +192,14 @@ function brifinkyHtml(hra) {
         <h4 id="kurStabBrif" class="kur-stab-h4">Brífink štábu</h4>
         ${zvuk ? `<label class="kur-stab-zvuk"><input type="checkbox" data-stab-zvuk ${hra.zvuk ? 'checked' : ''}> Zvuk brífinků</label>` : ''}
       </div>
-      <p class="kur-stab-pozn">Postavy jsou smyšlené. Poradci radí každý za svůj obor, takže si často odporují. Rozhodnutí je na vás.</p>
+      <p class="kur-stab-pozn">Postavy jsou smyšlené. Poradci radí každý za svůj obor, takže si často odporují. Rozhodnutí je na vás.${zvuk && hra.zvuk ? ' Namluvená je část vět (úvod, stav, události a doporučení), a zatím ne u všech poradců; hlasy jsou syntetické.' : ''}</p>
       <ol class="kur-stab-karty">
         ${hra.karty.map(k => `
           <li class="kur-stab-karta${k.novy ? ' kur-stab-karta--novy' : ''}">
             <div class="kur-stab-karta-hlava">
               <span class="kur-stab-avatar" aria-hidden="true">${e(k.jmeno.split(' ').map(s => s[0]).join(''))}</span>
               <div><strong class="kur-stab-jmeno">${e(k.jmeno)}</strong>${k.novy ? ' <span class="kur-stab-stitek">nově ve štábu</span>' : ''}<span class="kur-stab-role">${e(k.roleNazev)}</span></div>
-              ${zvuk && hra.zvuk ? `<button type="button" class="kur-stab-male kur-stab-prehrat" data-stab-prehrat="${e(k.role)}" aria-label="Přehrát brífink: ${e(k.jmeno)}">Přehrát</button>` : ''}
+              ${zvuk && hra.zvuk && k.vety.some(v => hlasManifest.vety[v.id]) ? `<button type="button" class="kur-stab-male kur-stab-prehrat" data-stab-prehrat="${e(k.role)}" aria-label="Přehrát brífink: ${e(k.jmeno)}">Přehrát</button>` : ''}
             </div>
             <p class="kur-stab-rec">${k.vety.map(v => e(v.text)).join(' ')}</p>
             <p class="kur-stab-data">${e(k.data)}</p>

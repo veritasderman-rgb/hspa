@@ -512,3 +512,17 @@ test('brífinky: doporučení je čistá funkce stavu a brifinky nemění vstup'
   assert.equal(JSON.stringify(stab), kopie);
   for (const o of brif.osoby) assert.deepEqual(doporuceni(o, stav, data), doporuceni(o, stav, data));
 });
+
+test('brífinky: manifest zvuku odkazuje jen na existující věty a zvuk je ve výchozím stavu vypnutý', () => {
+  const hlas = nacti('../data/kurz-stab-hlas.json');
+  const ids = new Set(vsechnyVety(brif).map(v => v.id));
+  for (const [id, z] of Object.entries(hlas.vety)) {
+    assert.ok(ids.has(id), `manifest zná neexistující větu ${id}`);
+    assert.match(z.soubor, /^[a-z0-9_-]+\.mp3$/);
+    assert.ok(z.delka > 0.5 && z.delka < 12);
+  }
+  assert.equal(brif.hlas.zaklad, null, 'adresa zvuku se doplní až po nahrání souborů');
+  for (const o of brif.osoby) assert.ok(brif.hlas.hlasy[o.id]?.voice_id, `${o.id}: chybí zvolený hlas`);
+  assert.equal(new Set(Object.values(brif.hlas.hlasy).map(h => h.voice_id)).size, brif.osoby.length, 'každý poradce má jiný hlas');
+  assert.ok(!Object.values(brif.hlas.hlasy).some(h => h.voice_id === '3HGyMAGE3hJLkGVcCeFP'), 'hlas vydavatele se nepoužívá');
+});
