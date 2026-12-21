@@ -865,3 +865,158 @@ export function validujNastroje(nastroje, kurz, ref = {}) {
   }
   return chyby;
 }
+
+/* ---------- Úvod, závěr a cesty kurzem (data/kurz-ramec.json) ---------- */
+
+export const KLIC_CESTA = 'hspa-kurz-cesta';
+/** Stránky rámce: kurz.html?s=uvod a kurz.html?s=zaver. Nejsou to moduly. */
+export const STRANKY_RAMCE = ['uvod', 'zaver'];
+
+/**
+ * Kontrola úvodu, závěru a cest. Vrací pole chyb (prázdné = v pořádku).
+ * Každá položka úvodu a závěru má aspoň jednu oporu { modul, lekce, citace }, citace je doslova
+ * v textu lekce a každé číslo z názvu a textu položky stojí v některé z jejích citací:
+ * rámec nesmí přinést číslo ani tvrzení, které v kurzu není.
+ */
+export function validujRamec(ramec, kurz) {
+  const chyby = [];
+  const moduly = new Map((kurz?.moduly || []).map(m => [m.id, m]));
+  const textLekce = (m, l) => bezZnacek((m.lekce?.[l - 1]?.odstavce || []).join('\n'));
+  for (const klic of STRANKY_RAMCE) {
+    const s = ramec?.[klic];
+    const err = t => chyby.push(`${klic}: ${t}`);
+    if (!s || typeof s !== 'object') { err('chybí'); continue; }
+    if (!jeText(s.titul, 70)) err('titul 1 až 70 znaků');
+    if (!jeText(s.perex, 400)) err('perex 1 až 400 znaků');
+    if (!Number.isInteger(s.minut) || s.minut < 1) err('minut má být celé kladné číslo');
+    if (!rozsah(s.casti, 1, 8)) { err('1 až 8 částí'); continue; }
+    s.casti.forEach((c, ci) => {
+      if (!jeText(c?.nadpis, 90)) err(`část ${ci + 1}: chybí nadpis`);
+      if (!volText(c?.uvod, 300)) err(`část ${ci + 1}: úvod nejvýš 300 znaků`);
+      if (!rozsah(c?.polozky, 1, 10)) { err(`část ${ci + 1}: 1 až 10 položek`); return; }
+      c.polozky.forEach((po, pi) => {
+        const kde = `část ${ci + 1}, položka ${pi + 1}`;
+        if (!jeText(po?.nazev, 80)) err(`${kde}: název 1 až 80 znaků`);
+        if (!jeText(po?.text, 320) || po.text.length < 20) err(`${kde}: text 20 až 320 znaků`);
+        if (!rozsah(po?.opory, 1, 4)) { err(`${kde}: 1 až 4 opory v textu lekcí`); return; }
+        const vCitacich = new Set();
+        for (const op of po.opory) {
+          const m = moduly.get(op?.modul);
+          if (!m) { err(`${kde}: opora v neznámém modulu ${op?.modul}`); continue; }
+          if (!Number.isInteger(op.lekce) || op.lekce < 1 || op.lekce > m.lekce.length) { err(`${kde}: lekce ${op.lekce} modulu ${m.id} neexistuje`); continue; }
+          if (typeof op.citace !== 'string' || op.citace.length < 15) err(`${kde}: citace aspoň 15 znaků`);
+          else if (!textLekce(m, op.lekce).includes(op.citace)) err(`${kde}: citace není doslova v lekci ${op.lekce} modulu ${m.id}: „${op.citace.slice(0, 50)}…“`);
+          else cislaV(op.citace).forEach(c => vCitacich.add(c));
+        }
+        for (const c of new Set(cislaV(`${po.nazev || ''} ${po.text || ''}`))) if (!vCitacich.has(c)) err(`${kde}: číslo ${c} není v žádné citaci`);
+        if (/(MUDr\.|prof\.|doc\.|Ing\.)\s+[A-ZÁ-Ž]/.test(`${po.nazev} ${po.text}`)) err(`${kde}: možné jméno osoby`);
+      });
+    });
+    if (s.jak_cist !== undefined && (!rozsah(s.jak_cist, 1, 6) || !s.jak_cist.every(x => jeText(x, 240) && !/\d/.test(x)))) err('jak_cist: 1 až 6 krátkých vět bez čísel');
+  }
+  const cesty = Array.isArray(ramec?.cesty) ? ramec.cesty : [];
+  if (cesty.length < 2 || cesty.length > 8) chyby.push(`cesty: 2 až 8 rolí, je ${cesty.length}`);
+  const idCest = new Set();
+  for (const c of cesty) {
+    const err = t => chyby.push(`cesta ${c?.id}: ${t}`);
+    if (typeof c?.id !== 'string' || !/^[a-z0-9-]+$/.test(c.id) || idCest.has(c.id)) { err('id má být jedinečné, malými písmeny'); continue; }
+    idCest.add(c.id);
+    if (!jeText(c.nazev, 60)) err('název 1 až 60 znaků');
+    if (!volText(c.poznamka, 240)) err('poznámka nejvýš 240 znaků');
+    if (!rozsah(c.poradi, 3, 20)) { err('pořadí má mít 3 až 20 modulů'); continue; }
+    const videne = new Set();
+    for (const k of c.poradi) {
+      const m = moduly.get(k?.modul);
+      if (!m) { err(`neznámý modul ${k?.modul}`); continue; }
+      if (videne.has(m.id)) err(`modul ${m.id} je v pořadí dvakrát`);
+      videne.add(m.id);
+      if (k.lekce !== undefined && (!rozsah(k.lekce, 1, m.lekce.length - 1) || !k.lekce.every(l => Number.isInteger(l) && l >= 1 && l <= m.lekce.length) || new Set(k.lekce).size !== k.lekce.length)) err(`modul ${m.id}: lekce mají být různá čísla v rozsahu modulu a ne všechny`);
+    }
+    for (const id of c.odlozit || []) {
+      if (!moduly.has(id)) err(`odlozit: neznámý modul ${id}`);
+      else if (videne.has(id)) err(`modul ${id} je v pořadí i mezi odloženými`);
+    }
+  }
+  return chyby;
+}
+
+const lekceSlovy = l => (l.length === 1 ? `jen lekce ${l[0]}` : `jen lekce ${l.slice(0, -1).join(', ')} a ${l[l.length - 1]}`);
+
+/**
+ * Stránka úvodu nebo závěru (HTML). `cilLekce` je funkce z cilOdkazuLekce: u zamčeného modulu
+ * vede odkaz na jeho přehled. Opory se ukazují jako odkazy „Modul 2, lekce 5“.
+ */
+export function ramecHtml(stranka, moduly, cilLekce) {
+  if (!stranka) return '';
+  const podleId = new Map((moduly || []).map(m => [m.id, m]));
+  const odkazy = (opory) => {
+    const videne = new Set();
+    const cile = [];
+    for (const op of opory || []) {
+      const k = `${op.modul}#${op.lekce}`;
+      const m = podleId.get(op.modul);
+      if (!m || videne.has(k)) continue;
+      videne.add(k);
+      const cil = cilLekce?.(op.modul, op.lekce);
+      const text = `Modul ${m.cislo}, lekce ${op.lekce}: ${m.lekce[op.lekce - 1]?.nadpis || m.nazev}`;
+      cile.push(cil?.href ? `<a href="${escapeHtml(cil.href)}">${escapeHtml(text)}</a>` : escapeHtml(text));
+    }
+    return cile.length ? `<p class="kur-ramec-opory"><span class="kur-sr">Vykládá se v: </span>${cile.join(' · ')}</p>` : '';
+  };
+  const cast = (c, i) => `
+      <section class="kur-ramec-cast" aria-labelledby="kurRamec-${i}">
+        <h2 class="kur-h2" id="kurRamec-${i}">${escapeHtml(c.nadpis)}</h2>
+        ${c.uvod ? `<p class="kur-ramec-uvod">${escapeHtml(c.uvod)}</p>` : ''}
+        <ol class="kur-ramec-polozky">${(c.polozky || []).map(po => `
+          <li class="kur-ramec-polozka">
+            <h3 class="kur-ramec-nazev">${escapeHtml(po.nazev)}</h3>
+            <p class="kur-ramec-text">${escapeHtml(po.text)}</p>
+            ${odkazy(po.opory)}
+          </li>`).join('')}
+        </ol>
+      </section>`;
+  return `${(stranka.casti || []).map(cast).join('')}${stranka.jak_cist?.length ? `
+      <section class="kur-ramec-cast" aria-labelledby="kurRamecCist">
+        <h2 class="kur-h2" id="kurRamecCist">Jak kurz číst</h2>
+        <ul class="kur-ramec-cist">${stranka.jak_cist.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+      </section>` : ''}`;
+}
+
+/**
+ * Výběr role a doporučené pořadí modulů na úvodní stránce. Jen doporučení:
+ * odemykání ani certifikát se neřídí cestou. `vybrana` = id cesty nebo null.
+ */
+export function cestyHtml(cesty, vybrana, moduly, postup = {}) {
+  if (!cesty?.length) return '';
+  const podleId = new Map((moduly || []).map(m => [m.id, m]));
+  const c = cesty.find(x => x.id === vybrana) || null;
+  const tlacitka = cesty.map(x => `<button type="button" class="kur-cesta-role" data-cesta="${escapeHtml(x.id)}" aria-pressed="${x.id === c?.id}">${escapeHtml(x.nazev)}</button>`).join('');
+  let vysledek = '<p class="kur-cesty-napoveda">Vyberte, co je vám nejblíž. Ukážeme, kterými moduly začít a co může počkat. Certifikát za celý kurz dál vyžaduje všechny moduly.</p>';
+  if (c) {
+    const kroky = c.poradi.map((k) => {
+      const m = podleId.get(k.modul);
+      if (!m) return '';
+      const hotovo = jeHotovo(postup, m);
+      return `<li class="kur-cesta-krok${hotovo ? ' kur-cesta-krok--hotovo' : ''}"><a href="kurz.html?m=${encodeURIComponent(m.id)}"><span class="kur-cesta-modul">Modul ${m.cislo}</span> ${escapeHtml(m.nazev)}</a>${k.lekce ? ` <span class="kur-cesta-jen">${lekceSlovy(k.lekce)}</span>` : ''}${hotovo ? ' <span class="kur-cesta-hotovo">hotovo</span>' : ''}</li>`;
+    }).join('');
+    const odlozit = (c.odlozit || []).map(id => podleId.get(id)).filter(Boolean).map(m => `${m.cislo}. ${escapeHtml(m.nazev)}`);
+    vysledek = `
+      <h3 class="kur-cesta-nadpis">Doporučené pořadí: ${escapeHtml(c.nazev)}</h3>
+      <ol class="kur-cesta-kroky">${kroky}</ol>
+      ${odlozit.length ? `<p class="kur-cesta-pozn"><strong>Může počkat:</strong> ${odlozit.join(', ')}.</p>` : ''}
+      ${c.poznamka ? `<p class="kur-cesta-pozn">${escapeHtml(c.poznamka)}</p>` : ''}
+      <p class="kur-cesta-pozn"><button type="button" class="kur-odkaz-tlacitko" data-cesta="">Zrušit výběr</button></p>`;
+  }
+  return `
+    <section class="kur-cesty" aria-labelledby="kurCestyNadpis" data-cesty>
+      <h2 class="kur-h2" id="kurCestyNadpis">Kdo jste? Cesta kurzem podle role</h2>
+      <div class="kur-cesty-role" role="group" aria-label="Vyberte svou roli">${tlacitka}</div>
+      <div class="kur-cesty-vysledek" aria-live="polite">${vysledek}</div>
+    </section>`;
+}
+
+/** Upoutávka kurzu a krátká úvodní videa modulů z data/kurz-videa.json (pole `upoutavka`, `hacky[<id modulu>]`). */
+export function videoRamce(manifest, modulId = null) {
+  const v = modulId ? manifest?.hacky?.[modulId] : manifest?.upoutavka;
+  return v && typeof v === 'object' && /^https:\/\//.test(v.url || '') && typeof v.nazev === 'string' && v.nazev.trim() ? v : null;
+}

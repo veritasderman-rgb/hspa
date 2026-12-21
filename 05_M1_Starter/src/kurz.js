@@ -18,6 +18,7 @@ import {
   jeHotovo, ocistiJmeno, EMAIL_RE, nactiUcastnika, nactiCertifikaty, slucCertifikaty, teloPostupu,
   KLIC_EMAIL, KLIC_UCASTNIK, KLIC_CERTIFIKATY, cislovkyModulu, MAPA_KURZU,
   nastrojeLekce, vyzkousejteHtml, cilOdkazuLekce,
+  ramecHtml, cestyHtml, videoRamce, videoHtml, KLIC_CESTA, STRANKY_RAMCE,
 } from './kurz-engine.js';
 
 const $ = id => document.getElementById(id);
@@ -140,6 +141,13 @@ function renderUvod(data, postup, odemceno) {
   }).join('');
 
   const mapaK = mapaKurzu(moduly, postup, odemceno);
+  // Úvod a závěr kurzu nejsou moduly: nemají číslo, kvíz ani certifikát.
+  const kartaRamce = (klic, stitek) => (RAMEC?.[klic] ? `
+      <p class="kur-karta-ramec"><a href="kurz.html?s=${klic}" class="kur-karta-odkaz">
+        <span class="kur-karta-cislo" aria-hidden="true">${klic === 'uvod' ? '→' : '✓'}</span>
+        <span class="kur-karta-text"><span class="kur-karta-nazev">${escapeHtml(RAMEC[klic].titul)}</span><span class="kur-karta-podtitul">${escapeHtml(stitek)}</span></span>
+        <span class="kur-karta-stav">${RAMEC[klic].minut} minut${klic === 'uvod' ? ' · volně' : ''}</span>
+      </a></p>` : '');
   $('kurObsah').innerHTML = `
     <section class="kur-uvod" aria-labelledby="kurNadpis">
       <p class="kur-kicker">Kurz zdarma · ${moduly.length} modulů po čtvrthodině</p>
@@ -155,12 +163,30 @@ function renderUvod(data, postup, odemceno) {
     </section>
     ${finalniBlokHtml(moduly, postup, certifikaty)}
     ${mapaHtml(mapaK, { napoveda: 'Klikněte na modul. Šipky ukazují, co na co navazuje.' })}
+    <div id="kurCesty">${cestyHtml(RAMEC?.cesty, nactiText(KLIC_CESTA), moduly, postup)}</div>
     <h2 class="kur-h2">Moduly popořadě</h2>
+    ${kartaRamce('uvod', 'Než začnete: hráči, toky, druhy pravidel a rok ve zdravotnictví')}
     <ol class="kur-karty" aria-label="Moduly kurzu">${karty}</ol>
+    ${kartaRamce('zaver', 'Na závěr: jeden případ napříč kurzem, napětí systému a otázky ke každé zprávě')}
+    <div id="kurUpoutavka"></div>
     ${odemceno ? '' : branaHtml('uvod')}
     ${oKurzuHtml(data)}
     ${soukromiHtml()}`;
   wireMapa($('kurObsah').querySelector('[data-mapa]'), mapaK);
+  // Cesta podle role: jen doporučené pořadí, volbu si pamatuje prohlížeč.
+  $('kurCesty').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-cesta]');
+    if (!b) return;
+    uloz(KLIC_CESTA, b.dataset.cesta);
+    $('kurCesty').innerHTML = cestyHtml(RAMEC?.cesty, b.dataset.cesta, moduly, nactiPostup(storage()));
+    $('kurCesty').querySelector(b.dataset.cesta ? '.kur-cesta-nadpis' : '[data-cesta]')?.focus?.();
+  });
+  // Upoutávka se ukáže jen tehdy, když ji manifest videí má; úvodní stránku její načtení nezdržuje.
+  nactiVidea().then(() => {
+    const v = videoRamce(VIDEA);
+    const misto = $('kurUpoutavka');
+    if (v && misto) misto.innerHTML = `<section class="kur-upoutavka" aria-label="Upoutávka kurzu"><h2 class="kur-h2">Kurz ve dvou minutách</h2>${videoHtml(v)}</section>`;
+  });
   if (!odemceno) wireBrana('uvod', () => renderUvod(data, nactiPostup(storage()), true));
 }
 
@@ -186,6 +212,39 @@ function oKurzuHtml(data) {
 function formatDatum(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
   return m ? `${Number(m[3])}. ${Number(m[2])}. ${m[1]}` : String(iso || '');
+}
+
+/* ---------- Úvod a závěr kurzu (data/kurz-ramec.json) ---------- */
+
+let RAMEC = null;
+
+async function nactiVidea() {
+  if (!VIDEA) { try { VIDEA = await nactiJson('data/kurz-videa.json'); } catch { VIDEA = { videa: [] }; } }
+  return VIDEA;
+}
+
+function renderRamec(klic, data, odemceno) {
+  const s = RAMEC[klic];
+  hlavicka(s.titul);
+  const zamceno = klic === 'zaver' && !odemceno;
+  const zahlavi = `
+    <header class="kur-modul-hlava">
+      <p class="kur-kicker"><a href="kurz.html">Kurz</a> · ${klic === 'uvod' ? 'Než začnete' : 'Na závěr'} · asi ${s.minut} minut${klic === 'uvod' ? ' · volně' : ''}</p>
+      <h1 class="kur-h1">${escapeHtml(s.titul)}</h1>
+      <p class="kur-perex">${escapeHtml(s.perex)}</p>
+    </header>`;
+  const prvni = data.moduly[0];
+  const navigace = `
+    <nav class="kur-strankovani" aria-label="Kam dál">
+      <a href="kurz.html">← Přehled kurzu</a>
+      ${klic === 'uvod' ? `<a href="kurz.html?m=${escapeHtml(prvni.id)}">Začít modulem 1: ${escapeHtml(prvni.nazev)} →</a>` : '<a href="newsletter.html">Newsletter Skóre zdravotnictví →</a>'}
+    </nav>`;
+  $('kurObsah').innerHTML = zamceno
+    ? `${zahlavi}${branaHtml('ramec')}${navigace}`
+    : `<div class="kur-ramec">${zahlavi}${ramecHtml(s, data.moduly, cilOdkazuLekce(data.moduly, odemceno))}
+        <p class="kur-ramec-pozn">Tato stránka není modul: nemá kvíz ani certifikát. Všechna tvrzení a čísla jsou z lekcí, na které odkazuje.</p>
+        ${navigace}</div>`;
+  if (zamceno) wireBrana('ramec', () => renderRamec(klic, data, true));
 }
 
 /* ---------- Brána (přihlášení k newsletteru) ---------- */
@@ -320,7 +379,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
   const navigace = `
     <nav class="kur-strankovani" aria-label="Moduly kurzu">
       ${predchozi ? `<a href="kurz.html?m=${escapeHtml(predchozi.id)}">← ${predchozi.cislo}. ${escapeHtml(predchozi.nazev)}</a>` : '<a href="kurz.html">← Přehled kurzu</a>'}
-      ${dalsi ? `<a href="kurz.html?m=${escapeHtml(dalsi.id)}">${dalsi.cislo}. ${escapeHtml(dalsi.nazev)} →</a>` : '<a href="kurz.html">Přehled kurzu →</a>'}
+      ${dalsi ? `<a href="kurz.html?m=${escapeHtml(dalsi.id)}">${dalsi.cislo}. ${escapeHtml(dalsi.nazev)} →</a>` : (RAMEC?.zaver ? `<a href="kurz.html?s=zaver">Na závěr: ${escapeHtml(RAMEC.zaver.titul)} →</a>` : '<a href="kurz.html">Přehled kurzu →</a>')}
     </nav>`;
 
   const zahlavi = `
@@ -457,7 +516,9 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     const po = kroky[i + 1];
     const dalsiModul = dalsi
       ? `<a class="kur-tlacitko kur-tlacitko--odkaz kur-dalsi" href="kurz.html?m=${escapeHtml(dalsi.id)}">Další modul: ${escapeHtml(dalsi.nazev)} →</a>`
-      : '<a class="kur-tlacitko kur-tlacitko--odkaz kur-dalsi" href="kurz.html">Přehled kurzu →</a>';
+      : (RAMEC?.zaver
+        ? `<a class="kur-tlacitko kur-tlacitko--odkaz kur-dalsi" href="kurz.html?s=zaver">Na závěr: ${escapeHtml(RAMEC.zaver.titul)} →</a>`
+        : '<a class="kur-tlacitko kur-tlacitko--odkaz kur-dalsi" href="kurz.html">Přehled kurzu →</a>');
     return `
       <nav class="kur-kroky-nav" aria-label="Další krok">
         ${pred ? `<a class="kur-zpet" href="${odkazKroku(pred)}" data-krok="${pred.id}">← ${escapeHtml(pred.nazev)}</a>` : '<span></span>'}
@@ -474,7 +535,9 @@ function renderModul(data, index, postup, odemceno, nazvy) {
   const pokracovat = ulozeny !== 'prehled' ? kroky.find(k => k.id === ulozeny) : null;
   const obsahKroku = (k, i) => {
     if (k.typ === 'prehled') {
+      const hacek = videoRamce(VIDEA, m.id);
       return `${zahlavi}
+        ${hacek ? videoHtml(hacek) : ''}
         <section class="kur-cile" aria-label="Co se v modulu naučíte">
           <h2 class="kur-h3">Co si z modulu odnesete</h2>
           <ul>${(m.cile || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
@@ -802,14 +865,22 @@ async function zobraz() {
   const postup = nactiPostup(storage());
   const odemceno = jeOdemcenoUlozeno();
   const index = id ? DATA.moduly.findIndex(m => m.id === id) : -1;
+  const stranka = new URLSearchParams(location.search).get('s');
   prepniKrok = null; modulKroku = null;
+  if (RAMEC === null) { try { RAMEC = await nactiJson('data/kurz-ramec.json'); } catch { RAMEC = false; } }
+  if (index < 0 && RAMEC && STRANKY_RAMCE.includes(stranka) && RAMEC[stranka]) {
+    document.getElementById('content').classList.remove('kur-stranka--modul');
+    renderRamec(stranka, DATA, odemceno);
+    window.scrollTo(0, 0);
+    return;
+  }
   document.getElementById('content').classList.toggle('kur-stranka--modul', index >= 0 && jeOdemceno(index, odemceno));
   if (index < 0) {
     hlavicka(null);
     renderUvod(DATA, postup, odemceno);
   } else {
     if (!NAZVY) NAZVY = await nactiNazvy();
-    if (!VIDEA) { try { VIDEA = await nactiJson('data/kurz-videa.json'); } catch { VIDEA = { videa: [] }; } }
+    await nactiVidea();
     if (!MAPY) { try { MAPY = await nactiJson('data/kurz-mapy.json'); } catch { MAPY = { moduly: {} }; } }
     if (!GRAFIKY) { try { GRAFIKY = await nactiJson('data/kurz-grafiky.json'); } catch { GRAFIKY = { moduly: {} }; } }
     if (LAB === null) {

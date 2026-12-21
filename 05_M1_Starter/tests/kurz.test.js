@@ -491,3 +491,37 @@ test('značka odkazu na lekci: odkaz, zamčený cíl, neznámý cíl a čistý t
     for (const x of kurz.moduly) if (bezZnacek(o).includes(`modul ${x.nazev}`)) assert.ok(cile.has(x.id), `${m.id}: „modul ${x.nazev}“ bez značky`);
   }
 });
+
+/* ---------- Úvod, závěr a cesty kurzem ---------- */
+
+test('data/kurz-ramec.json: úvod a závěr jen z vět a čísel kurzu, cesty míří na existující moduly', async () => {
+  const { validujRamec, ramecHtml, cestyHtml, cilOdkazuLekce, videoRamce } = await import('../src/kurz-engine.js');
+  const ramec = cti('data/kurz-ramec.json');
+  assert.deepEqual(validujRamec(ramec, kurz), []);
+  // Nové číslo nebo věta, která v lekci není, neprojde.
+  const spatny = JSON.parse(JSON.stringify(ramec));
+  spatny.uvod.casti[0].polozky[0].text += ' Platí to pro 123 456 lidí.';
+  spatny.zaver.casti[0].polozky[0].opory[0].citace = 'Tahle věta v žádné lekci kurzu napsaná není.';
+  spatny.cesty[0].poradi.push({ modul: 'neni-takovy' });
+  const chyby = validujRamec(spatny, kurz).join('\n');
+  for (const cast of ['číslo 123456 není v žádné citaci', 'citace není doslova', 'neznámý modul neni-takovy']) assert.ok(chyby.includes(cast), cast);
+  // Stránka: každá položka má odkaz na lekci; zamčený modul vede na přehled.
+  const html = ramecHtml(ramec.uvod, kurz.moduly, cilOdkazuLekce(kurz.moduly, false));
+  assert.ok(html.includes('href="kurz.html?m=penize&amp;k=l1"'), 'volný modul vede na lekci');
+  assert.ok(html.includes('href="kurz.html?m=uhrady"') && !html.includes('m=uhrady&amp;k='), 'zamčený modul vede na přehled');
+  assert.ok(html.includes('Jak kurz číst'));
+  // Cesty: bez výběru jen tlačítka, s výběrem pořadí s odkazy; neznámá cesta = bez výběru.
+  const bez = cestyHtml(ramec.cesty, null, kurz.moduly);
+  assert.equal((bez.match(/data-cesta="[a-z]/g) || []).length, ramec.cesty.length);
+  assert.ok(!bez.includes('kur-cesta-kroky'));
+  const s = cestyHtml(ramec.cesty, ramec.cesty[0].id, kurz.moduly, { [ramec.cesty[0].poradi[0].modul]: { kviz: 5 } });
+  assert.ok(s.includes('kur-cesta-kroky') && s.includes('aria-pressed="true"') && s.includes('hotovo') && s.includes('jen lekce'));
+  assert.ok(!cestyHtml(ramec.cesty, 'nesmysl', kurz.moduly).includes('kur-cesta-kroky'));
+  // Místa pro upoutávku a háčky se ukážou jen se záznamem v manifestu videí.
+  assert.equal(videoRamce({ videa: [] }), null);
+  assert.equal(videoRamce({ hacky: { penize: { url: 'http://x', nazev: 'a' } } }, 'penize'), null);
+  assert.ok(videoRamce({ upoutavka: { url: 'https://x/y.mp4', nazev: 'Upoutávka' } }));
+  const man = cti('data/kurz-videa.json');
+  if (man.upoutavka) assert.ok(videoRamce(man), 'upoutávka má https adresu a název');
+  for (const id of Object.keys(man.hacky || {})) assert.ok(kurz.moduly.some(m => m.id === id) && videoRamce(man, id), `háček ${id}`);
+});
