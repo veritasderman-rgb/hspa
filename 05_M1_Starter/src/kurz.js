@@ -543,9 +543,15 @@ async function odesliCertifikat(m, data, ucastnik, postup, { stav, tlacitko, web
   poUspechu?.(certifikaty);
   // poUspechu mohl blok překreslit; stav se zapíše do aktuálního.
   const s = $('kurCertStav') || stav;
+  const t = $('kurCertPoslat');
+  if (odpoved.email === false) {
+    // Certifikát jde stáhnout z odkazu, jen e-mail neodešel: tlačítko zůstává pro další pokus.
+    s.textContent = `E-mail na ${ucastnik.email} se teď nepodařilo odeslat. Certifikát si můžete stáhnout z odkazu a odeslání zkusit znovu.`;
+    if (t) { t.hidden = false; t.textContent = 'Poslat e-mail znovu'; }
+    return;
+  }
   s.classList.add('kur-chyba--ok');
   s.textContent = `Certifikát jsme poslali na ${ucastnik.email}.${odpoved.certifikat_kurz ? ' Máte hotový celý kurz.' : ''}`;
-  const t = $('kurCertPoslat');
   if (t && nactiUcastnika(storage())) { t.hidden = true; }
 }
 

@@ -521,3 +521,35 @@ test('vercel.json: cron připomínek a přibalená data a písma', () => {
     assert.ok(fs.existsSync(path.join(ROOT, 'api', '_fonts', f)), f);
   }
 });
+
+test('kurz-postup: když e-mail selže, postup se nezapíše a další pokus e-mail zopakuje', async () => {
+  const { default: handler, __resetForTests } = await import('../api/kurz-postup.js');
+  __resetForTests?.();
+  const kurz = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/kurz.json', import.meta.url), 'utf8'));
+  const m = kurz.moduly[0];
+  const stary = process.env.BREVO_API_KEY; process.env.BREVO_API_KEY = 'xkeysib-test-klic-pro-testy-0000';
+  const volani = []; let mailOk = false;
+  const fetchFn = async (url, init = {}) => {
+    const u = String(url); volani.push(`${init.method || 'GET'} ${u.replace('https://api.brevo.com/v3', '')}`);
+    const j = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => JSON.stringify(body) });
+    if (u.includes('/smtp/email')) return mailOk ? j(201, { messageId: 'x' }) : j(500, {});
+    if (u.includes('/contacts/lists')) return j(200, { lists: [{ id: 77, name: 'Kurz – účastníci' }], count: 1 });
+    if (/\/contacts\/[^/]+$/.test(u) && (init.method || 'GET') === 'GET') return j(404, {});
+    return j(201, {});
+  };
+  const zavolej = async () => {
+    const res = { hlavicky: {}, setHeader(k, v) { this.hlavicky[k] = v; }, status(c) { this.kod = c; return this; }, json(o) { this.telo = o; return this; } };
+    await handler({ method: 'POST', headers: { 'x-forwarded-for': '10.9.8.7' }, body: { email: 'a@example.cz', jmeno: 'Jana Nováková', modul: m.id, odpovedi: m.kviz.map(q => q.spravne), souhlas: true, web: '' } }, res, { fetchFn });
+    return res;
+  };
+  try {
+    const r1 = await zavolej();
+    assert.equal(r1.kod, 200); assert.equal(r1.telo.hotovo, true); assert.equal(r1.telo.email, false);
+    assert.ok(r1.telo.certifikat, 'certifikát jde stáhnout i bez e-mailu');
+    assert.ok(!volani.some(v => v.startsWith('POST /contacts') && !v.includes('attributes') && !v.includes('lists')), 'postup se při neodeslaném e-mailu nezapsal');
+    mailOk = true; volani.length = 0;
+    const r2 = await zavolej();
+    assert.equal(r2.telo.email, true);
+    assert.ok(volani.some(v => v.includes('/smtp/email')), 'druhý pokus e-mail poslal');
+  } finally { if (stary === undefined) delete process.env.BREVO_API_KEY; else process.env.BREVO_API_KEY = stary; }
+});
