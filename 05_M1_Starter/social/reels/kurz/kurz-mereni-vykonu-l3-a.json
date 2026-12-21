@@ -1,127 +1,126 @@
 {
- "slug": "kurz-mereni-vykonu-l3-a",
- "style": "vyklad",
- "format": "landscape",
- "module": "mereni-vykonu",
- "lesson": 3,
- "video": "mereni-vykonu-L3-a",
- "title": "Odkud se v Česku berou zdravotní data a jak jsou čerstvá",
- "kicker": "Kurz · Modul 7 · Jak poznat, jestli systém funguje",
- "source_line": "Zdroje: zákon č. 372/2011 Sb., ÚZIS, ČSÚ, Eurostat, OECD",
- "voice_credit": "Hlas: syntetický hlas vydavatele (ElevenLabs). Text a grafika: AI.",
- "fps": 30,
- "facts": [
-  {
-   "quote": "Zákon o zdravotních službách č. 372/2011 Sb. ho zakládá a spravuje ho Ústav zdravotnických informací a statistiky [9]."
-  },
-  {
-   "quote": "Obsahuje registry jako onkologický, hospitalizací nebo poskytovatelů zdravotních služeb."
-  },
-  {
-   "quote": "podle vysvětlujícího textu webu vychází ročenka s odstupem zhruba roku po skončení sledovaného období [10]"
-  },
-  {
-   "quote": "Za rok 2023 vyšla v listopadu 2024."
-  },
-  {
-   "quote": "Druhý zdroj je Český statistický úřad. Z jeho datové sady zdravotnických účtů pochází například podíl výdajů na zdravotnictví na HDP"
-  },
-  {
-   "quote": "Třetí zdroj tvoří data zdravotních pojišťoven, která zachycují, co se skutečně vykázalo a zaplatilo. Čtvrtý jsou mezinárodní databáze, tedy OECD a Eurostat, které umožňují srovnání se zahraničím [15]."
-  },
-  {
-   "quote": "Počítejte s tím, že nejnovější rok ve většině zdrojů ještě chybí."
-  }
- ],
- "beats": [
-  {
-   "type": "tok",
-   "title": "Čtyři zdroje českých zdravotních dat",
-   "nodes": [
+  "slug": "kurz-mereni-vykonu-l3-a",
+  "style": "vyklad",
+  "format": "landscape",
+  "module": "mereni-vykonu",
+  "lesson": 3,
+  "video": "mereni-vykonu-L3-a",
+  "title": "Odkud se v Česku berou zdravotní data a jak jsou čerstvá",
+  "kicker": "Kurz · Modul 7 · Jak poznat, jestli systém funguje",
+  "source_line": "Zdroje: zákon č. 372/2011 Sb., ÚZIS, ČSÚ, Eurostat, OECD",
+  "voice_credit": "Hlas: syntetický hlas vydavatele (ElevenLabs). Text a grafika: AI.",
+  "fps": 30,
+  "facts": [
     {
-     "id": "n",
-     "label": "NZIS",
-     "sub": "zákon č. 372/2011 Sb., správce ÚZIS",
-     "col": 0,
-     "row": 0
+      "quote": "Zákon o zdravotních službách č. 372/2011 Sb. ho zakládá a spravuje ho Ústav zdravotnických informací a statistiky [9]."
     },
     {
-     "id": "c",
-     "label": "Český statistický úřad",
-     "sub": "zdravotnické účty",
-     "col": 0,
-     "row": 1
+      "quote": "Obsahuje registry jako onkologický, hospitalizací nebo poskytovatelů zdravotních služeb."
     },
     {
-     "id": "p",
-     "label": "Zdravotní pojišťovny",
-     "sub": "co se vykázalo a zaplatilo",
-     "col": 0,
-     "row": 2
+      "quote": "podle vysvětlujícího textu webu vychází ročenka s odstupem zhruba roku po skončení sledovaného období [10]"
     },
     {
-     "id": "o",
-     "label": "OECD a Eurostat",
-     "sub": "srovnání se zahraničím",
-     "col": 1,
-     "row": 0
+      "quote": "Druhý zdroj je Český statistický úřad. Z jeho datové sady zdravotnických účtů pochází například podíl výdajů na zdravotnictví na HDP"
     },
     {
-     "id": "i",
-     "label": "Indikátor",
-     "col": 1,
-     "row": 1,
-     "hi": true
+      "quote": "Třetí zdroj tvoří data zdravotních pojišťoven, která zachycují, co se skutečně vykázalo a zaplatilo. Čtvrtý jsou mezinárodní databáze, tedy OECD a Eurostat, které umožňují srovnání se zahraničím [15]."
+    },
+    {
+      "quote": "Počítejte s tím, že nejnovější rok ve většině zdrojů ještě chybí."
     }
-   ],
-   "edges": [
+  ],
+  "beats": [
     {
-     "from": "n",
-     "to": "i"
+      "type": "tok",
+      "title": "Čtyři zdroje českých zdravotních dat",
+      "nodes": [
+        {
+          "id": "n",
+          "label": "NZIS",
+          "sub": "zákon č. 372/2011 Sb., správce ÚZIS",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "c",
+          "label": "Český statistický úřad",
+          "sub": "zdravotnické účty",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "p",
+          "label": "Zdravotní pojišťovny",
+          "sub": "co se vykázalo a zaplatilo",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "o",
+          "label": "OECD a Eurostat",
+          "sub": "srovnání se zahraničím",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "i",
+          "label": "Indikátor",
+          "col": 1,
+          "row": 1,
+          "hi": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "n",
+          "to": "i"
+        },
+        {
+          "from": "c",
+          "to": "i"
+        },
+        {
+          "from": "p",
+          "to": "i"
+        },
+        {
+          "from": "o",
+          "to": "i"
+        }
+      ],
+      "line": "Páteří je Národní zdravotnický informační systém. Zákon o zdravotních službách č. 372/2011 Sb. ho zakládá a spravuje ho ÚZIS. Obsahuje registry, například onkologický, hospitalizací nebo poskytovatelů. Druhý zdroj je ČSÚ, třetí data pojišťoven o tom, co se skutečně vykázalo a zaplatilo, čtvrtý OECD a Eurostat pro srovnání se zahraničím.",
+      "spoken": "Páteří je Národní zdravotnický informační systém. Zákon o zdravotních službách číslo tři sta sedmdesát dva z roku dva tisíce jedenáct ho zakládá a spravuje ho Ústav zdravotnických informací a statistiky. Obsahuje registry, například onkologický, hospitalizací nebo poskytovatelů. Druhý zdroj je Český statistický úřad, třetí data pojišťoven o tom, co se skutečně vykázalo a zaplatilo, čtvrtý ó é cé dé a Eurostat pro srovnání se zahraničím.",
+      "tts": "Páteří je Národní zdravotnický informační systém. [slowly] Zákon o zdravotních službách číslo tři sta sedmdesát dva z roku dva tisíce jedenáct ho zakládá a spravuje ho Ústav zdravotnických informací a statistiky. [calmly] Obsahuje registry, například onkologický, hospitalizací nebo poskytovatelů. Druhý zdroj je Český statistický úřad, třetí data pojišťoven o tom, co se skutečně vykázalo a zaplatilo, čtvrtý ó é cé dé a Eurostat pro srovnání se zahraničím.",
+      "source": "zákon č. 372/2011 Sb.",
+      "dur": 33.9,
+      "voice": "social/reels/kurz/voice/kurz-mereni-vykonu-l3-a/01.mp3"
     },
     {
-     "from": "c",
-     "to": "i"
+      "type": "osa",
+      "title": "Ročenka vychází s odstupem zhruba roku",
+      "points": [
+        {
+          "date": "Konec sledovaného období",
+          "label": "Rok, za který se údaje zpracovávají"
+        },
+        {
+          "date": "Zhruba o rok později",
+          "label": "Vychází ročenka Zdravotnictví ČR ve statistických údajích",
+          "hi": true
+        }
+      ],
+      "line": "ÚZIS vydává ročenku Zdravotnictví ČR ve statistických údajích a otevřená data. Ročenka ale vychází s odstupem zhruba roku po skončení sledovaného období. Nejnovější rok ve většině zdrojů proto ještě chybí.",
+      "spoken": "Ústav zdravotnických informací a statistiky vydává ročenku Zdravotnictví České republiky ve statistických údajích a otevřená data. Ročenka ale vychází s odstupem zhruba roku po skončení sledovaného období. Nejnovější rok ve většině zdrojů proto ještě chybí.",
+      "tts": "Ústav zdravotnických informací a statistiky vydává ročenku Zdravotnictví České republiky ve statistických údajích a otevřená data. Ročenka ale vychází s odstupem zhruba roku po skončení sledovaného období. [seriously] Nejnovější rok ve většině zdrojů proto ještě chybí.",
+      "source": "ÚZIS ČR",
+      "dur": 17.7,
+      "voice": "social/reels/kurz/voice/kurz-mereni-vykonu-l3-a/02.mp3"
     },
     {
-     "from": "p",
-     "to": "i"
-    },
-    {
-     "from": "o",
-     "to": "i"
+      "type": "outro",
+      "dur": 6,
+      "punch": "České zdravotní statistiky mají čtyři zdroje a ročenka ÚZIS vychází zhruba rok po skončení sledovaného období."
     }
-   ],
-   "line": "Páteří je Národní zdravotnický informační systém. Zákon o zdravotních službách č. 372/2011 Sb. ho zakládá a spravuje ho ÚZIS. Obsahuje registry, například onkologický, hospitalizací nebo poskytovatelů. Druhý zdroj je ČSÚ, třetí data pojišťoven o tom, co se skutečně vykázalo a zaplatilo, čtvrtý OECD a Eurostat pro srovnání se zahraničím.",
-   "spoken": "Páteří je Národní zdravotnický informační systém. Zákon o zdravotních službách číslo tři sta sedmdesát dva z roku dva tisíce jedenáct ho zakládá a spravuje ho Ústav zdravotnických informací a statistiky. Obsahuje registry, například onkologický, hospitalizací nebo poskytovatelů. Druhý zdroj je Český statistický úřad, třetí data pojišťoven o tom, co se skutečně vykázalo a zaplatilo, čtvrtý ó é cé dé a Eurostat pro srovnání se zahraničím.",
-   "tts": "Páteří je Národní zdravotnický informační systém. [slowly] Zákon o zdravotních službách číslo tři sta sedmdesát dva z roku dva tisíce jedenáct ho zakládá a spravuje ho Ústav zdravotnických informací a statistiky. [calmly] Obsahuje registry, například onkologický, hospitalizací nebo poskytovatelů. Druhý zdroj je Český statistický úřad, třetí data pojišťoven o tom, co se skutečně vykázalo a zaplatilo, čtvrtý ó é cé dé a Eurostat pro srovnání se zahraničím.",
-   "source": "zákon č. 372/2011 Sb.",
-   "dur": 29.8
-  },
-  {
-   "type": "osa",
-   "title": "Ročenka vychází s odstupem zhruba roku",
-   "points": [
-    {
-     "date": "2023",
-     "label": "Sledovaný rok"
-    },
-    {
-     "date": "listopad 2024",
-     "label": "Vyšla ročenka Zdravotnictví ČR ve statistických údajích",
-     "hi": true
-    }
-   ],
-   "line": "ÚZIS vydává ročenku Zdravotnictví ČR ve statistických údajích a otevřená data. Ročenka ale vychází s odstupem zhruba roku po skončení sledovaného období. Za rok 2023 vyšla v listopadu 2024. Nejnovější rok ve většině zdrojů proto ještě chybí.",
-   "spoken": "Ústav zdravotnických informací a statistiky vydává ročenku Zdravotnictví České republiky ve statistických údajích a otevřená data. Ročenka ale vychází s odstupem zhruba roku po skončení sledovaného období. Za rok dva tisíce dvacet tři vyšla v listopadu dva tisíce dvacet čtyři. Nejnovější rok ve většině zdrojů proto ještě chybí.",
-   "tts": "Ústav zdravotnických informací a statistiky vydává ročenku Zdravotnictví České republiky ve statistických údajích a otevřená data. Ročenka ale vychází s odstupem zhruba roku po skončení sledovaného období. [short pause] Za rok dva tisíce dvacet tři vyšla v listopadu dva tisíce dvacet čtyři. [seriously] Nejnovější rok ve většině zdrojů proto ještě chybí.",
-   "source": "ÚZIS ČR",
-   "dur": 22.4
-  },
-  {
-   "type": "outro",
-   "dur": 6,
-   "punch": "České zdravotní statistiky mají čtyři zdroje a ročenka ÚZIS vychází zhruba rok po skončení sledovaného období."
-  }
- ]
+  ]
 }

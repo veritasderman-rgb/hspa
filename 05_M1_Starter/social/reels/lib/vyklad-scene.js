@@ -388,7 +388,6 @@ export function audioTrack(tl) {
   if (bed?.pcm) mixMusic(buf, tl.duration, bed, tl.script.music_gain ?? 0.1);
   tl.beats.forEach(b => { if (b.v) duck(buf, b.voiceAt + b.v.start, b.voiceAt + b.v.end, 0.3); });
   tl.beats.forEach((b, i) => {
-    if (i > 0) sfx.whoosh(buf, b.t0);
     if (b.v) mixVoice(buf, b.voiceAt, b.v);
   });
   return buf;
@@ -472,7 +471,7 @@ export function validate(script) {
     }
   });
   if (beats.length && beats[beats.length - 1].type !== 'outro') err('poslední beat musí být outro');
-  if (total > 100) err(`délka ${total.toFixed(1)} s > 100 s`);
+  if (total > 110) err(`délka ${total.toFixed(1)} s > 110 s`);
   if (!script.source_line) err('chybí source_line');
   if (beats.some(b => b.voice) && !script.voice_credit) err('beat s hlasem vyžaduje voice_credit');
   return { errors, warnings, duration: total };
