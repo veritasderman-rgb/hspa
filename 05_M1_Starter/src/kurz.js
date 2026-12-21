@@ -11,7 +11,7 @@ import { renderModuleNav, renderMastheadDate, renderFooter, renderErrorState } f
 import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newsletter-signup.js';
 import {
   escapeHtml, textSOdkazy, jeOdemceno, vyhodnotKviz, nactiPostup, zapisPostup,
-  pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY,
+  pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek,
 } from './kurz-engine.js';
 
 const $ = id => document.getElementById(id);
@@ -388,6 +388,17 @@ async function init() {
     $('kurObsah').innerHTML = renderErrorState('Kurz se nepodařilo načíst. Zkuste stránku obnovit.', e);
     return;
   }
+  // Dárkový odkaz (?darek=kód) odemkne všechny moduly a z adresy zmizí,
+  // aby se dál sdílel jen čistý odkaz na kurz.
+  const parametry = new URLSearchParams(location.search);
+  const darek = parametry.get('darek');
+  let darekPrijat = false;
+  if (darek !== null) {
+    if (platnyDarek(darek)) { ulozOdemceno(); darekPrijat = true; }
+    parametry.delete('darek');
+    const zbytek = parametry.toString();
+    history.replaceState(null, '', `${location.pathname}${zbytek ? `?${zbytek}` : ''}`);
+  }
   // Odkazy mezi moduly kurzu se otevírají bez načtení stránky. Kotvy na
   // zdroje (#…) a odkazy mimo kurz jdou dál normálně.
   $('kurObsah').addEventListener('click', (ev) => {
@@ -401,6 +412,13 @@ async function init() {
   });
   window.addEventListener('popstate', () => { if (location.search !== zobrazeno) zobraz(); });
   await zobraz();
+  if (darekPrijat) {
+    const pruh = document.createElement('p');
+    pruh.className = 'kur-darek';
+    pruh.setAttribute('role', 'status');
+    pruh.textContent = 'Dárek je rozbalený: všech osm modulů kurzu máte v tomto prohlížeči odemčených.';
+    $('kurObsah').prepend(pruh);
+  }
 }
 
 init();
