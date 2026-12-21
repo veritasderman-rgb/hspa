@@ -147,23 +147,24 @@ function drawCislo(b, t) {
 
 function drawSloupce(b, t) {
   const bars = b.bars, n = bars.length;
-  const labelW = Math.min(620, Math.max(...bars.map(x => measure(x.label, 30, 700))) + 10);
+  const labelW = Math.min(620, Math.max(...bars.map(x => measure(x.label, bars.length <= 4 ? 36 : 30, 700))) + 10);
   const x0 = AREA.x + labelW + 30, xMax = W - MX - 330;
   const max = b.max || Math.max(...bars.map(x => num(x.value)));
-  const rowH = Math.min(96, (AREA.h - (b.note ? 60 : 0)) / n), barH = Math.min(56, rowH * 0.62);
+  const big = n <= 4, fs = big ? 36 : 30;
+  const rowH = Math.min(big ? 132 : 96, (AREA.h - (b.note ? 60 : 0)) / n), barH = Math.min(big ? 76 : 56, rowH * 0.62);
   const top = AREA.y + (AREA.h - (b.note ? 60 : 0) - rowH * n) / 2;
   let s = `<line x1="${x0}" y1="${r1(top - 8)}" x2="${x0}" y2="${r1(top + rowH * n + 8)}" stroke="${C.ink}" stroke-width="3"/>`;
   bars.forEach((x, i) => {
     const ta = at(b, i, n, x), k = ease.out(prog(t, ta, ta + 0.7)), op = fade(t, ta, 0.25);
     const y = top + i * rowH + (rowH - barH) / 2, w = Math.max(4, (num(x.value) / max) * (xMax - x0)) * k;
-    s += txt(x0 - 24, y + barH / 2 + 11, x.label, 30, { anchor: 'end', op });
+    s += txt(x0 - 24, y + barH / 2 + fs * 0.36, x.label, fs, { anchor: 'end', op });
     s += `<rect x="${x0}" y="${r1(y)}" width="${r1(w)}" height="${r1(barH)}" rx="6" fill="${x.hi ? HI : x.mute ? MUTE : BAR}" stroke="${C.ink}" stroke-width="3" opacity="${r1(op * 100) / 100}"/>`;
     if (x.inner) {
       const wi = (num(x.inner.value) / max) * (xMax - x0) * k;
       s += `<rect x="${x0}" y="${r1(y)}" width="${r1(wi)}" height="${r1(barH)}" rx="6" fill="${C.ink}" opacity="${r1(op * 0.82 * 100) / 100}"/>`;
       s += txt(x0 + 14, y + barH / 2 + 9, `${x.inner.label} ${x.inner.text}`, 24, { fill: C.paper, op: fade(t, ta + 0.6) });
     }
-    s += txt(x0 + w + 18, y + barH / 2 + 12, x.text ?? String(x.value), 34, { weight: 800, op: fade(t, ta + 0.35) });
+    s += txt(x0 + w + 18, y + barH / 2 + (fs + 4) * 0.36, x.text ?? String(x.value), fs + 4, { weight: 800, op: fade(t, ta + 0.35) });
   });
   if (b.note) s += block(W / 2, AREA.y + AREA.h - 14, b.note, 28, AREA.w, { weight: 600, fill: C.inkSoft, anchor: 'middle', op: fade(t, b.s0 + 0.6) }).svg;
   return s;

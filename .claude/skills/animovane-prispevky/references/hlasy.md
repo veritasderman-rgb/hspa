@@ -31,6 +31,9 @@ nikdy z paměti. Soubor nese i režijní poznámku ke každé postavě (jak mluv
 Pravidla (červené linie):
 - Jen hlasy z knihovny ElevenLabs nebo hlasy **navržené z textového popisu** (Voice
   Design). **Nikdy klon hlasu skutečné osoby**, nikdy imitace politika, lékaře, moderátora.
+  Jediná výjimka (rozhodnutí vydavatele z 21. 12. 2026): videa kurzu ve stylu `vyklad` smí mluvit
+  **vlastním klonovaným hlasem vydavatele** (`vydavatel` ve `voices.json`). Koncová karta nese
+  „Hlas: syntetický hlas vydavatele (ElevenLabs)“. Na sociální sítě a do dialogů postav tento hlas nesmí.
 - Žádný dětský hlas (role `dite` v dialogu nemluví).
 - Koncová karta vždy nese `voice_credit` („ElevenLabs (syntetické hlasy)“), popisek
   příspěvku „Animace, text a hlasy: AI“. Florence se představuje jako AI.

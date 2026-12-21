@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  textSOdkazy, jeOdemceno, platnyDarek, DARKOVE_KODY, vyhodnotKviz, nactiPostup, zapisPostup, pocetHotovych,
+  textSOdkazy, jeOdemceno, platnyDarek, DARKOVE_KODY, videaLekce, videoHtml, delkaVidea, vyhodnotKviz, nactiPostup, zapisPostup, pocetHotovych,
   validujKurz, VOLNE_MODULY, KLIC_POSTUP,
 } from '../src/kurz-engine.js';
 
@@ -104,4 +104,30 @@ test('dárkový kód: platí jen kódy ze seznamu, bez ohledu na velikost písme
   assert.equal(platnyDarek('neco-jineho'), false);
   assert.equal(platnyDarek(''), false);
   assert.equal(platnyDarek(null), false);
+});
+
+test('videa k lekci: jen videa modulu a lekce s https adresou, v pořadí id', () => {
+  const m = { videa: [
+    { id: 'penize-L1-b', modul: 'penize', lekce: 1, url: 'https://x/b.mp4', nazev: 'B', delka_s: 67 },
+    { id: 'penize-L1-a', modul: 'penize', lekce: 1, url: 'https://x/a.mp4', nazev: 'A <b>', delka_s: 59, prepis: ['První věta.'] },
+    { id: 'penize-L2-a', modul: 'penize', lekce: 2, url: 'https://x/c.mp4', nazev: 'C' },
+    { id: 'uhrady-L1-a', modul: 'uhrady', lekce: 1, url: 'javascript:alert(1)', nazev: 'D' },
+  ] };
+  assert.deepEqual(videaLekce(m, 'penize', 1).map(v => v.id), ['penize-L1-a', 'penize-L1-b']);
+  assert.equal(videaLekce(m, 'uhrady', 1).length, 0);
+  assert.equal(videaLekce(null, 'penize', 1).length, 0);
+  assert.equal(delkaVidea(67), '1:07');
+  const html = videoHtml(m.videa[1]);
+  assert.ok(html.includes('preload="none"') && html.includes('A &lt;b&gt;') && html.includes('Přepis komentáře'));
+});
+
+test('data/kurz-videa.json: každé video patří k existující lekci a má https adresu', () => {
+  const man = cti('data/kurz-videa.json');
+  const kurz = cti('data/kurz.json');
+  for (const v of man.videa) {
+    const mod = kurz.moduly.find(x => x.id === v.modul);
+    assert.ok(mod, `${v.id}: neznámý modul`);
+    assert.ok(v.lekce >= 1 && v.lekce <= mod.lekce.length, `${v.id}: lekce mimo rozsah`);
+    assert.ok(/^https:\/\//.test(v.url), `${v.id}: adresa videa`);
+  }
 });

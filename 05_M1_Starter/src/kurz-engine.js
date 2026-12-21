@@ -176,3 +176,27 @@ export function validujKurz(data, ref = {}) {
   });
   return chyby;
 }
+
+// ---- Videa k lekcím (data/kurz-videa.json, soubory ve Vercel Blob) ----
+
+/** Videa jedné lekce v pořadí podle id (L1-a, L1-b, …). `lekce` je pořadí od 1. */
+export function videaLekce(manifest, modulId, lekce) {
+  return (manifest?.videa || [])
+    .filter(v => v.modul === modulId && v.lekce === lekce && /^https:\/\//.test(v.url || ''))
+    .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+}
+
+export function delkaVidea(s) {
+  const n = Math.max(0, Math.round(Number(s) || 0));
+  return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+}
+
+/** HTML jednoho videa: přehrávač bez přednačtení, popisek a textový přepis komentáře. */
+export function videoHtml(v) {
+  const prepis = (v.prepis || []).map(p => `<p>${escapeHtml(p)}</p>`).join('');
+  return `<figure class="kur-video">
+      <video controls preload="none" playsinline${v.poster ? ` poster="${escapeHtml(v.poster)}"` : ''} src="${escapeHtml(v.url)}"></video>
+      <figcaption><strong>${escapeHtml(v.nazev)}</strong> · ${delkaVidea(v.delka_s)}</figcaption>
+      ${prepis ? `<details class="kur-video-prepis"><summary>Přepis komentáře</summary>${prepis}</details>` : ''}
+    </figure>`;
+}

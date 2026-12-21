@@ -11,7 +11,7 @@ import { renderModuleNav, renderMastheadDate, renderFooter, renderErrorState } f
 import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newsletter-signup.js';
 import {
   escapeHtml, textSOdkazy, jeOdemceno, vyhodnotKviz, nactiPostup, zapisPostup,
-  pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek,
+  pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek, videaLekce, videoHtml,
 } from './kurz-engine.js';
 
 const $ = id => document.getElementById(id);
@@ -185,6 +185,13 @@ function wireBrana(kde, poOdemceni) {
 
 /* ---------- Modul ---------- */
 
+let VIDEA = null;
+function videaHtml(modulId, lekce) {
+  const vs = videaLekce(VIDEA, modulId, lekce);
+  if (!vs.length) return '';
+  return `<div class="kur-videa" aria-label="Videa k lekci"><p class="kur-videa-nadpis">${vs.length === 1 ? 'Video k lekci' : 'Videa k lekci'}</p>${vs.map(videoHtml).join('')}</div>`;
+}
+
 function renderModul(data, index, postup, odemceno, nazvy) {
   const m = data.moduly[index];
   const predchozi = data.moduly[index - 1];
@@ -228,6 +235,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     <section class="kur-oddil" aria-labelledby="${escapeHtml(m.id)}-oddil-${i}">
       <h2 class="kur-h2" id="${escapeHtml(m.id)}-oddil-${i}">${escapeHtml(o.nadpis)}</h2>
       ${(o.odstavce || []).map(p => `<p>${t(p)}</p>`).join('')}
+      ${videaHtml(m.id, i + 1)}
     </section>`).join('');
 
   const omyly = (m.omyly || []).length ? `
@@ -373,6 +381,7 @@ async function zobraz() {
     renderUvod(DATA, postup, odemceno);
   } else {
     if (!NAZVY) NAZVY = await nactiNazvy();
+    if (!VIDEA) { try { VIDEA = await nactiJson('data/kurz-videa.json'); } catch { VIDEA = { videa: [] }; } }
     renderModul(DATA, index, postup, odemceno, NAZVY);
   }
   window.scrollTo(0, 0);
