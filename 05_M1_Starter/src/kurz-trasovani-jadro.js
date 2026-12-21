@@ -539,6 +539,16 @@ export function nejlepsiUdalost(vi) {
   return nej;
 }
 
+/** Známá setkání seřazená podle toho, kolika nemocným sedí zpětné okno. */
+export function spolecneUdalosti(vi) {
+  return Object.values(vi.setkani).filter(s => s.typ !== 'domov' && s.typ !== 'anonym')
+    .map(s => ({ klic: s.klic, misto: s.misto, den: s.den, zpet: stopaSetkani(vi, s).zpet.length, akce: s.typ === 'akce' }))
+    .sort((a, b) => b.zpet - a.zpet || Number(b.akce) - Number(a.akce) || b.den - a.den);
+}
+
+/** Klíč setkání „den|id“ zpátky na akci případu. */
+export const rozlozKlic = (klic, pripad) => pripad.akce.find(a => `${a.den}|${a.id}` === klic);
+
 /** Kdo mohl nákazu na akci přinést: nejdřívější příznaky mezi účastníky, nejpozději den po akci. */
 export function nejlepsiZdroj(vi) {
   const s = vi.udalost && vi.setkani[vi.udalost];
