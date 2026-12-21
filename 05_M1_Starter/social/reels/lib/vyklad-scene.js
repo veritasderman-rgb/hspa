@@ -555,7 +555,14 @@ function drawCesta(b, t) {
 // ── stupne ──
 
 export const VARIANTY = ['schody', 'pyramida', 'skala'];
-const RAMPY = { semafor: [C.greenDeep, C.green, C.amberSoft, C.amber, C.skin3], neutral: [C.paper, C.cream, C.sand2, C.amberSoft, C.amber] };
+// `semafor` = skutečné barvy značení potravin A až E. Červený konec je vědomá výjimka z pravidla
+// „červená jen pro hrot střelky“: je to informační barva dat a škála bez ní by značení zkreslovala.
+// Platí jen tady; jinde ve stylu se červená nepoužívá (hlídá test).
+export const SEMAFOR = ['#038141', '#85BB2F', '#FECB02', '#EE8100', '#E63E11'];
+const RAMPY = { zemita: [C.greenDeep, C.green, C.amberSoft, C.amber, C.skin3], semafor: SEMAFOR, neutral: [C.paper, C.cream, C.sand2, C.amberSoft, C.amber] };
+/** Světlé písmo na tmavém poli, inkoust na světlém (podle relativního jasu barvy pole). */
+const jas = hex => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+export const pismoNa = hex => (jas(hex) < 0.24 ? C.paper : C.ink);
 const SCH = { hmin: 200, hmax: 540, base: AREA.y + AREA.h - 4 };
 const PYR = { x: AREA.x + 30, wBase: 720, wTop: 170, y: AREA.y + 8, h: 544, tx: AREA.x + 830 };
 const SKA = { y: 322, h: 150, gap: 12 };
@@ -626,16 +633,16 @@ function drawStupne(b, t) {
   }
   // skala: celá škála se ukáže hned (dílek po dílku), ukazatel pak s větou zvýrazněného stupně
   // (`s`, jinak v půli řeči) dojede na něj a ten povyroste
-  const sw = skaW(n), x0 = AREA.x + (AREA.w - (n * sw + (n - 1) * SKA.gap)) / 2, ramp = RAMPY[b.ramp] || RAMPY.semafor;
+  const sw = skaW(n), x0 = AREA.x + (AREA.w - (n * sw + (n - 1) * SKA.gap)) / 2, ramp = RAMPY[b.ramp] || RAMPY.zemita;
   const hi = steps.findIndex(st => st.hi), cxOf = i => x0 + i * (sw + SKA.gap) + sw / 2;
   const th = hi >= 0 ? (steps[hi].s && b.subs[steps[hi].s - 1] ? b.subs[steps[hi].s - 1].t0 : b.s0 + (b.s1 - b.s0) * 0.5) : 0;
   steps.forEach((st, i) => { tn[i] = b.s0 + 0.1 + i * 0.16; });
   const tg = hi >= 0 ? Math.max(th, tn[n - 1] + 0.3) + 0.15 : 0, kg = hi > 0 ? ease.inOut(prog(t, tg, tg + 1.0)) : hi === 0 ? 1 : 0, big = hi >= 0 ? ease.out(prog(t, tg + (hi > 0 ? 0.85 : 0.1), tg + (hi > 0 ? 1.3 : 0.6))) : 0;
   steps.forEach((st, i) => {
-    const col = ramp[n > 1 ? Math.round(i * (ramp.length - 1) / (n - 1)) : 0], o = fade(t, tn[i]), e = i === hi ? 14 * big : 0, x = cxOf(i) - sw / 2, dark = col === C.greenDeep || col === C.skin3;
+    const col = ramp[n > 1 ? Math.round(i * (ramp.length - 1) / (n - 1)) : 0], o = fade(t, tn[i]), e = i === hi ? 14 * big : 0, x = cxOf(i) - sw / 2;
     const tag = String(st.tag ?? ''), fs = measure(tag, 84, 900) > sw - 50 ? 50 : 84;
     s += `<g opacity="${op2(o)}" transform="translate(0 ${r1(rise(t, tn[i]))})"><rect x="${r1(x - e)}" y="${r1(SKA.y - e)}" width="${r1(sw + 2 * e)}" height="${r1(SKA.h + 2 * e)}" rx="18" fill="${col}" stroke="${C.ink}" stroke-width="${i === hi ? r1(4 + 3 * big) : 4}"/>`;
-    s += txt(cxOf(i), SKA.y + SKA.h / 2 + fs * 0.36, tag, fs, { weight: 900, anchor: 'middle', fill: dark ? C.paper : C.ink });
+    s += txt(cxOf(i), SKA.y + SKA.h / 2 + fs * 0.36, tag, fs, { weight: 900, anchor: 'middle', fill: pismoNa(col) });
     const lab = block(cxOf(i), SKA.y + SKA.h + 62, st.label, 27, sw - 16, { weight: 800, anchor: 'middle', lh: 1.2 });
     s += lab.svg;
     if (st.sub) s += block(cxOf(i), SKA.y + SKA.h + 62 + lab.h + 4, st.sub, 22, sw - 16, { weight: 600, fill: C.inkSoft, anchor: 'middle' }).svg;

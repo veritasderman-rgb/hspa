@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validate, compile, frameSvg, sentences, TYPES, ICONS, SCENES, VARIANTY, anchorsOf } from '../social/reels/lib/vyklad-scene.js';
+import { validate, compile, frameSvg, sentences, TYPES, ICONS, SCENES, VARIANTY, SEMAFOR, pismoNa, anchorsOf } from '../social/reels/lib/vyklad-scene.js';
 import { sceneSvg, icon } from '../social/reels/lib/vyklad-kresby.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -215,4 +215,25 @@ test('vyklad: žeton na cestě dojede od prvního stanoviště k poslednímu a s
   assert.ok(xs[3] - xs[0] > 1000, 'žeton nedojel na konec');
   for (let i = 1; i < xs.length; i++) assert.ok(xs[i] >= xs[i - 1], 'žeton couvá');
   assert.ok(!/sfx\.|whoosh/.test(fs.readFileSync(path.join(ROOT, 'social', 'reels', 'lib', 'vyklad-scene.js'), 'utf8').replace(/import \{ track, sfx \}/, '')));
+});
+
+test('vyklad: ramp „semafor“ má skutečné barvy A až E, čitelná písmena a červená není nikde jinde', () => {
+  const kontrast = (a, b) => { const L = h => { const [r, g, bl] = [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; }; const [x, y] = [L(a), L(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  assert.deepEqual(SEMAFOR, ['#038141', '#85BB2F', '#FECB02', '#EE8100', '#E63E11']);
+  for (const c of SEMAFOR) assert.ok(kontrast(c, pismoNa(c)) >= 3, `písmeno na ${c} má kontrast ${kontrast(c, pismoNa(c)).toFixed(2)}`);
+  const beat = { type: 'stupne', variant: 'skala', ramp: 'semafor', steps: ['A', 'B', 'C', 'D', 'E'].map((tag, i) => ({ tag, label: 'stupeň', hi: i === 3, s: i === 3 ? 2 : undefined })) };
+  assert.deepEqual(validate(scenar(beat)).errors, []);
+  const tl = compile(scenar(beat)), svg = frameSvg(tl, 7);
+  for (const c of SEMAFOR) assert.ok(svg.includes(`fill="${c}"`), `chybí ${c}`);
+  // ukazatel dojede na zvýrazněný stupeň stejně jako u ostatních ramp
+  const px = (s, t) => Number(frameSvg(compile(scenar(s)), t).match(/<path d="M-24 -40[^>]*translate\(([\d.]+)/)[1]);
+  assert.ok(px(beat, 7) - px(beat, 1) > 500);
+  assert.equal(px(beat, 7), px({ ...beat, ramp: undefined }, 7));
+  // bez `ramp: "semafor"` červená ve scéně není: výchozí škála, ostatní typy ani výjevy ji nenesou
+  const cervena = /#E63E11|#B8361E/i;
+  assert.ok(!cervena.test(frameSvg(compile(scenar({ ...beat, ramp: undefined })), 7)));
+  assert.ok(!cervena.test(frameSvg(compile(scenar({ ...beat, ramp: 'neutral' })), 7)));
+  for (const b of [ORG(), CESTA(), STUPNE('schody'), STUPNE('pyramida'), VYJEV()]) assert.ok(!cervena.test(frameSvg(compile(scenar(b)), 7)), b.type);
+  for (const scene of SCENES) assert.ok(!cervena.test(sceneSvg(scene, 0, 0, 1)), scene);
+  for (const n of ICONS) assert.ok(!cervena.test(icon(n, 0, 0, 64)), n);
 });

@@ -55,7 +55,7 @@ druhé věty titulků.
 | `dokument` | `doc` (název předpisu nebo dokumentu), `part?` (paragraf, tabulka), `quote?` (krátká doslovná věta), `points?: [..]` |
 | `organigram` | `nodes: [{ id, label, sub?, parent?, level?, icon?, hi?, s? }]`, `edges?: [{ from, to, label?, dash?, s? }]`; strom institucí shora dolů, nejvýš 9 uzlů, 4 úrovně a 5 větví vedle sebe |
 | `cesta` | `stops: [{ label, sub?, icon?, s? }]`, `token?: { label?, icon? }`; 3–5 stanovišť zleva doprava, mezi nimi se nese žeton |
-| `stupne` | `variant`: `schody` \| `pyramida` \| `skala`, `steps: [{ label, sub?, tag?, hi?, s? }]`, u škály `ramp?`: `semafor` \| `neutral`; 3–5 stupňů |
+| `stupne` | `variant`: `schody` \| `pyramida` \| `skala`, `steps: [{ label, sub?, tag?, hi?, s? }]`, u škály `ramp?`: `zemita` (výchozí) \| `semafor` \| `neutral`; 3–5 stupňů |
 | `vyjev` | `scene` (jméno z knihovny), `labels: [{ text, at, s? }]`; kreslený výjev, nejvýš 5 popisků |
 | `outro` | `punch` (pointa), `cta?` |
 
@@ -79,8 +79,10 @@ projitá stanoviště a dráha zůstanou zvýrazněné. Stanoviště bez `icon` 
 - `pyramida`: `steps[0]` je základna, patra se staví odspodu, popisky stojí vpravo; `tag` (do 3 znaků) uvnitř patra.
 - `skala`: barevná škála zleva doprava, každý stupeň potřebuje `tag` (písmeno nebo značka do 3 znaků).
   Celá škála se ukáže hned; ukazatel pak dojede na stupeň s `hi` (s jeho větou `s`, jinak v půli řeči)
-  a ten povyroste. Barvy `semafor` jdou od zelené po hnědou. Červenou paleta nemá (patří jen hrotu
-  střelky v logu), takže to není věrná kopie žádného obchodního značení potravin.
+  a ten povyroste. Výchozí `ramp: "zemita"` jde od zelené po hnědou, `neutral` od papírové po jantarovou.
+  `ramp: "semafor"` nese skutečné barvy značení potravin A až E (tmavě zelená, světle zelená, žlutá,
+  oranžová, červená): je to vědomá výjimka z pravidla „červená jen pro hrot střelky“, platí jen pro tuhle
+  škálu jako informační barva dat a nikde jinde se červená nepoužívá.
 
 **`vyjev`** Kresba se do 1,2 s dokreslí tah po tahu, popisky s vodicí linkou přicházejí s větami.
 `at` je jméno kotvy, nebo `[x, y]` v rozsahu 0–1 (zlomek šířky a výšky plátna výjevu). Popisky stojí
