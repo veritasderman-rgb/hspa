@@ -254,6 +254,8 @@ let VIDEA = null;
 let MAPY = null;
 let GRAFIKY = null;
 let NASTROJE = null;
+// Laboratoře (src/kurz-lab.js) se načítají až s prvním otevřeným modulem; úvodní stránka je nestahuje.
+let LAB = null;
 // Přepnutí kroku v právě zobrazeném modulu (nastaví renderModul).
 let prepniKrok = null;
 let modulKroku = null;
@@ -487,6 +489,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
         ${prehravacHtml(k.videa)}
         ${k.videa.length ? `<h3 class="kur-cteni-nadpis">${obrazky.size ? 'Výklad se zdroji a obrázky' : 'Totéž k přečtení, se zdroji'}</h3>` : ''}
         <div class="kur-oddil">${(o.odstavce || []).map((p, j) => `<p>${t(p)}</p>${(obrazky.get(j) || []).map(grafikaHtml).join('')}`).join('')}</div>
+        ${LAB ? LAB.labyLekce(m.id, k.lekce).map(LAB.labHtml).join('') : ''}
         ${vyzkousejteHtml(nastrojeLekce(NASTROJE, m.id, k.lekce), nazvy.indikatory)}
         ${mapa ? `<div class="kur-kde" data-mapa-pro="${k.id}"><h3 class="kur-cteni-nadpis">Kde jsme na mapě modulu</h3>${mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní vás přenesou jinam.' }, { zvyraznit: k.lekce, napoveda: 'Klikněte na prvek a přejděte do lekce, kde se probírá.' })}</div>` : ''}`;
     }
@@ -544,6 +547,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
 
   if (mapa) koren.querySelectorAll('[data-mapa-pro] [data-mapa]').forEach(f => wireMapa(f, mapa));
   wireGrafiky(koren);
+  if (LAB) koren.querySelectorAll('[data-lab]').forEach(b => LAB.wireLab(b, b.dataset.lab, { storage: storage() }));
 
   // Odkaz na zdroj nejdřív rozbalí seznam zdrojů, teprve pak na něj prohlížeč skočí.
   koren.querySelectorAll('.kur-ref').forEach(a => a.addEventListener('click', () => { $('kurZdroje').open = true; }));
@@ -784,6 +788,12 @@ async function zobraz() {
     if (!VIDEA) { try { VIDEA = await nactiJson('data/kurz-videa.json'); } catch { VIDEA = { videa: [] }; } }
     if (!MAPY) { try { MAPY = await nactiJson('data/kurz-mapy.json'); } catch { MAPY = { moduly: {} }; } }
     if (!GRAFIKY) { try { GRAFIKY = await nactiJson('data/kurz-grafiky.json'); } catch { GRAFIKY = { moduly: {} }; } }
+    if (LAB === null) {
+      try {
+        const [lab, engine] = await Promise.all([import('./kurz-lab.js'), import('./kurz-lab-engine.js')]);
+        LAB = { labHtml: lab.labHtml, wireLab: lab.wireLab, labyLekce: engine.labyLekce };
+      } catch { LAB = false; }
+    }
     if (!NASTROJE) { try { NASTROJE = await nactiJson('data/kurz-nastroje.json'); } catch { NASTROJE = { moduly: {} }; } }
     renderModul(DATA, index, postup, odemceno, NAZVY);
   }

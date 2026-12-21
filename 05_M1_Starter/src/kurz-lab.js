@@ -5,13 +5,9 @@
 // Data: data/kurz-laboratore.json. Čisté funkce: src/kurz-lab-engine.js.
 // Postup se ukládá jen do localStorage a nepodmiňuje certifikát.
 //
-// Zapojení do lekce (src/kurz.js), až bude modul v data/kurz.json:
-//   1) import { labHtml, wireLab } from './kurz-lab.js';
-//      import { labyLekce } from './kurz-lab-engine.js';
-//   2) v obsahKroku, větev k.typ === 'lekce', hned za <div class="kur-oddil">…</div>:
-//      ${labyLekce(m.id, k.lekce).map(labHtml).join('')}
-//   3) v renderModul za wireGrafiky(koren):
-//      koren.querySelectorAll('[data-lab]').forEach(b => wireLab(b, b.dataset.lab, { storage: storage() }));
+// Zapojení do lekce: src/kurz.js načte tento soubor dynamicky s prvním otevřeným modulem
+// (úvodní stránka kurzu ho nestahuje), za text lekce vloží labHtml(id) pro každou laboratoř
+// z labyLekce(modul, lekce) a po vykreslení zavolá wireLab.
 // Ke které lekci laboratoř patří, říká LABORATORE v src/kurz-lab-engine.js.
 
 import { escapeHtml } from './kurz-engine.js';
