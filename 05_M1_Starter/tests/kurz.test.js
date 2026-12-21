@@ -1,0 +1,98 @@
+// Kurz „Jak funguje české zdravotnictví“ (kurz.html, data/kurz.json).
+// Hlídá úplnost dat (zdroje, kvízy, odkazy na zbytek webu) a čisté funkce
+// rendereru (odkazy na zdroje, brána, vyhodnocení kvízu, postup).
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  textSOdkazy, jeOdemceno, vyhodnotKviz, nactiPostup, zapisPostup, pocetHotovych,
+  validujKurz, VOLNE_MODULY, KLIC_POSTUP,
+} from '../src/kurz-engine.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const cti = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+const kurz = cti('data/kurz.json');
+const seznam = (d, klic) => (Array.isArray(d) ? d : d[klic]);
+
+const ref = {
+  explainers: new Set(seznam(cti('data/explainers.json'), 'explainers').map(e => e.id)),
+  kauzy: new Set(cti('data/kauzy.json').kauzy.map(k => k.id)),
+  indikatory: new Set(cti('data/indicators.json').indicators.map(i => i.id)),
+  clanky: new Set(seznam(cti('data/articles.json'), 'articles')
+    .filter(a => a.published === true || a.published === 'True')
+    .map(a => String(a.slug).replace(/\.html$/, ''))),
+};
+
+test('kurz má osm modulů a data projdou validací', () => {
+  assert.equal(kurz.moduly.length, 8);
+  assert.deepEqual(validujKurz(kurz, ref), []);
+});
+
+test('kurz má datum aktualizace', () => {
+  assert.match(kurz.aktualizovano, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('ve veřejných datech nejsou interní poznámky', () => {
+  for (const m of kurz.moduly) {
+    assert.equal(m.nejistoty, undefined, `${m.id}: pole nejistoty patří do docs, ne na web`);
+    const text = JSON.stringify(m);
+    assert.doesNotMatch(text, /Chybějící údaj|DOPLNIT|TODO/, `${m.id}: v textu zůstala redakční značka`);
+  }
+});
+
+test('odkazované články existují jako soubory', () => {
+  for (const m of kurz.moduly) {
+    for (const slug of m.navazujici?.clanky || []) {
+      assert.ok(fs.existsSync(path.join(ROOT, `${slug}.html`)), `${m.id}: chybí ${slug}.html`);
+    }
+  }
+});
+
+test('textSOdkazy převede [n] na odkaz jen u existujícího zdroje a escapuje HTML', () => {
+  const html = textSOdkazy('Výdaje <b>rostou</b> [1], viz také [9].', 'penize', [1, 2]);
+  assert.match(html, /&lt;b&gt;rostou&lt;\/b&gt;/);
+  assert.match(html, /href="#penize-zdroj-1"/);
+  assert.match(html, /\[9\]/);
+  assert.doesNotMatch(html, /zdroj-9/);
+  assert.match(textSOdkazy('Data [1, 2].', 'x', [1, 2]), /zdroj-1.*zdroj-2/);
+});
+
+test('brána: volné moduly jsou přístupné vždy, ostatní až po odemčení', () => {
+  assert.equal(jeOdemceno(0, false), true);
+  assert.equal(jeOdemceno(VOLNE_MODULY, false), false);
+  assert.equal(jeOdemceno(VOLNE_MODULY, true), true);
+  assert.equal(jeOdemceno(7, undefined), false);
+});
+
+test('vyhodnocení kvízu počítá správné a nezodpovězené odpovědi', () => {
+  const kviz = [{ spravne: 0 }, { spravne: 2 }, { spravne: 1 }];
+  assert.deepEqual(
+    { ...vyhodnotKviz(kviz, [0, 1, null]), detail: undefined },
+    { spravne: 1, celkem: 3, nezodpovezeno: 1, detail: undefined },
+  );
+});
+
+test('postup přežije poškozené nebo chybějící úložiště', () => {
+  assert.deepEqual(nactiPostup(null), {});
+  assert.deepEqual(nactiPostup({ getItem: () => '{nejde' }), {});
+  assert.deepEqual(nactiPostup({ getItem: () => { throw new Error('zakázáno'); } }), {});
+  const ulozene = { getItem: k => (k === KLIC_POSTUP ? '{"penize":{"kviz":5}}' : null) };
+  assert.deepEqual(nactiPostup(ulozene), { penize: { kviz: 5 } });
+});
+
+test('hotový modul = kvíz aspoň na 80 %', () => {
+  const moduly = [{ id: 'a', kviz: [1, 2, 3, 4, 5] }, { id: 'b', kviz: [1, 2, 3, 4, 5] }];
+  let p = zapisPostup({}, 'a', { kviz: 4 });
+  p = zapisPostup(p, 'b', { kviz: 3 });
+  assert.equal(pocetHotovych(p, moduly), 1);
+});
+
+test('stránka kurzu je v navigaci a v sitemapě', () => {
+  const shared = fs.readFileSync(path.join(ROOT, 'src/page-shared.js'), 'utf8');
+  assert.match(shared, /href: 'kurz\.html'/);
+  const sitemap = fs.readFileSync(path.join(ROOT, 'scripts/generate-sitemap.js'), 'utf8');
+  assert.match(sitemap, /\/kurz\.html/);
+});

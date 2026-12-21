@@ -113,6 +113,7 @@ git push -u origin claude/<branch-name>
 | `.clinical-*` | (plánováno) clinical-quality vizuálky | kvalita-pece.html |
 | `.timeline-*` | Časová osa (HSPA, projekt) | o-projektu.html |
 | `.dlz-*` | Doložka (klikatelné doložky tvrzení, panel, badge) | clanek-*.html, redakce.html |
+| `.kur-*` | Kurz „Jak funguje české zdravotnictví“ (úvod, karty modulů, brána, lekce, kvíz) | kurz.html, `src/kurz.css` |
 | `.poh-*` | Pohotovosti (triáž, vyhledávání, karty, mapa, kontext) | pohotovosti.html |
 | `.pop-*` | Poplatky u lékaře (kontrola poplatku, mapa smí/nesmí, průvodce stížností, generátor, plné znění) | poplatky.html |
 | `.zpc-*` | Srovnávač pojišťoven — stránky (shell: strip, kicker, záložky `.zpc-tabs`; přehled `.zpc-overview-grid`, `.zpc-ov-*`, `.zpc-tema-*`; karty pojišťoven, tabulky, akordeony, boxy; síť `.zpc-sit-*`) | pojistovny.html, pojistovny-*.html |

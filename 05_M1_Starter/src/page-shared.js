@@ -640,9 +640,10 @@ export function renderModuleNav(activeId, { popups = 'auto' } = {}) {
         // direct-URL přístup s upozorněním, ale není v navigaci.
       ],
     },
-    { id: 'explainers',  label: 'Jak funguje',             href: 'jak-funguje.html',        match: ['jak-funguje.html', 'cesta-pacienta.html', 'model-systemu.html', 'simulator.html', 'hra.html', 'pribeh-pacienta.html', 'porovnani.html'],
+    { id: 'explainers',  label: 'Jak funguje',             href: 'jak-funguje.html',        match: ['jak-funguje.html', 'kurz.html', 'cesta-pacienta.html', 'model-systemu.html', 'simulator.html', 'hra.html', 'pribeh-pacienta.html', 'porovnani.html'],
       children: [
         { id: 'jak-zdravotnictvi', label: 'Zdravotnictví',           href: 'jak-funguje.html',    match: ['jak-funguje.html'] },
+        { id: 'kurz',              label: 'Kurz pro lidi z praxe',    href: 'kurz.html',          match: ['kurz.html'] },
         { id: 'cesta-pacienta',    label: 'Cesta pacienta systémem',  href: 'cesta-pacienta.html', match: ['cesta-pacienta.html'] },
         { id: 'model-systemu',     label: 'Model systému',            href: 'model-systemu.html', match: ['model-systemu.html'] },
         { id: 'simulator',         label: 'Simulátor pák',            href: 'simulator.html',     match: ['simulator.html'] },
