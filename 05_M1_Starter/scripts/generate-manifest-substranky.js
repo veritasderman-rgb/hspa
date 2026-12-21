@@ -240,7 +240,7 @@ const PRIORITIES = [
       { flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿 Skotsko', name: 'SMC', text: '<strong>Scottish Medicines Consortium</strong> — oddělený HTA pro orphan a moderní léky, transparentní rozhodování, předem stanovený cap.' },
     ],
     timeline: [
-      { time: 'Rok 1', text: 'Novela LPOD (456/2025 Sb.) — kategorie LP s omezenou dostupností. EU Critical Medicines Act doplnit do národního práva' },
+      { time: 'Rok 1', text: 'Novela LPOD (456/2023 Sb.) — kategorie LP s omezenou dostupností. EU Critical Medicines Act doplnit do národního práva' },
       { time: 'Rok 2', text: 'Rozšíření Emergency Stock na 500+ LP + sankce za nehlášené přerušení' },
       { time: 'Rok 3', text: 'Online srovnávač doplatků v reálném čase' },
       { time: 'Rok 4', text: 'Rozšíření pravomocí lékárníků v očkování a prevenci' },

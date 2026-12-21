@@ -3,6 +3,26 @@
 Body, které autoři modulů nedokázali ověřit z primárního zdroje (21. 12. 2026).
 Do veřejného textu kurzu se nedostaly; vydavatel je projde a rozhodne.
 
+## Stav po druhé revizi (21. 12. 2026)
+
+Všech osm modulů prošlo nezávislou revizí proti primárním zdrojům. Nalezené chyby jsou opravené
+a tvrzení bez dohledatelného zdroje vypuštěná. Rozpory v explainerech, které zmiňují oddíly níže,
+jsou vyřešené (viz `docs/decisions-log.md`, záznam z 21. 12. 2026).
+
+Vypuštěno jako nedoložené: počet hlasů ve 3. čtení zákona 273/2026 Sb., podíl dvou krajů na růstu
+doplatků (70 %), počet pojišťoven v 90. letech (27), nezdrojované věty o zastáncích a kriticích
+přerozdělení, „většina výpadků má registrovanou náhradu“, tvrzení, že stát nebuduje žádné centrální
+úložiště dat, srovnání národních čísel ÚZIS s průměrem OECD u infarktu a mamografie, odpovědnost
+pojišťoven za pohotovost „podle důvodové zprávy“, podmínka nepřeregistrace u fondu prevence.
+Vybrané pojistné tří pojišťoven za rok 2024 je zaokrouhleno, protože přesnou roční hodnotu MZ neuvádí.
+
+Zůstává ověřeno jen přes články webu nebo datový kontrakt, primární dokument se nepodařilo otevřít:
+datové sady ÚZIS na nzip.cz (centrové léky 43,8 mld. Kč, OIS-11-20, PPS-08-03, NR-28-02), otevřená
+data SÚKL (1 420 výpadků), OECD SHA (2,7 % na prevenci) a počet konzultací, Eurostat (platby z kapsy,
+hlth_cd_asdr2), kontrolní závěr NKÚ 25/07, sněmovní tisk 373, data nařízení (EU) 2021/2282 pro roky
+2028 a 2030, plný text vyhlášky 205/2026 Sb. Zda ministerstvo někdy uložilo pojišťovně pokutu
+podle § 44 odst. 5 písm. e) zákona 48/1997 Sb., se nepodařilo zjistit; kurz to tak i říká.
+
 ## Modul 1: Kudy tečou peníze
 
 - Počet 6,016 mil. státních pojištěnců pro rok 2027 a čísla ze sněmovního tisku 280 byly převzaty ze sekundárních zdrojů (HSPA články a důvodová zpráva), originální PDF se nepodařilo otevřít.

@@ -505,3 +505,32 @@ na tvary slova vláda; počítání sdělení instituce jako důležitého, doku
 **Otevřené:** zahraniční zprávy pravidla neodliší; premiér není v seznamu osob; případný výběr
 hlavní zprávy editorem (jazykový model) je samostatné rozhodnutí vydavatele.
 
+
+## 2026-12-21 — Explainery a kurz: revize proti primárním zdrojům, nedoložené vypuštěno
+
+**Co:** 13 explainerů (`nv_307_2012`, `dostupnost_pravni_ramec`, `odpovednost_dostupnost`,
+`specializovana_centra`, `pojistovny`, `deficit_zdravotniho_pojisteni`, `dohodovaci_rizeni`,
+`cz_drg`, `lpod_lekovy_trh_2026`, `sukl`, `hta`, `profesni_komory`, `prevence_jako_politika`)
+opraveno proti zákonům, vyhláškám a důvodovým zprávám; všech 8 modulů kurzu prošlo druhou,
+nezávislou revizí. Citáty a čísla, která se nepodařilo doložit, jsou pryč (pokyn vydavatele
+z 21. 12. 2026: „co nejsme schopni doložit, vypustit“). Opravené explainery mají
+`verification_status: needs_verification` a `verified_at: 2026-12-21`. Článek
+`clanek-reforma-primarni-pece-2027.html` má viditelnou opravu podílu praktických lékařů.
+
+**Proč:** při psaní kurzu se ukázalo, že explainery odporují primárním zdrojům.
+
+**Nevracet:**
+- „§ 45a zákona 48/1997 Sb.“ a tvrzení, že pojišťovně za nedostupnost žádná pokuta nehrozí.
+  Přestupek je v § 44 odst. 5 písm. e), pokuta do 10 mil. Kč v § 44 odst. 7 písm. c), projednává MZ (§ 44a).
+- „reaudit center každé 4 roky“. Status centra se uděluje na 5 let (§ 112 odst. 3 zákona 372/2011 Sb.).
+  Pozor: LawGPT má u zákona 372/2011 Sb. znění z roku 2022, kde pětiletá doba chybí.
+- „novela LPOD 456/2025 Sb.“. Správně 456/2023 Sb.; 456/2025 Sb. je nařízení vlády o kratomu.
+- zmocnění k NV 307/2012 Sb. v „§ 46 odst. 2“. Je v § 40 odst. 3 zákona 48/1997 Sb.
+- podíl praktických lékařů „4–5 %, 25 mld. Kč“. Důvodová zpráva k ÚV 2027: 37,6 z 583,7 mld. Kč, tedy 6,4 %.
+- vypuštěné citáty (NKÚ 18/30, Asociace krajů, výroční zprávy ČSK a AZZS, volby ČLK 2024, analýzy AIFP
+  a KCE, výrok o kolapsu pojištění, −4 % / +10 % v dohodovacím řízení, podíl LPOD 5,4 % a cíl pod 4 %,
+  počty center, 98 % pPCI) bez odkazu na konkrétní dokument.
+
+**Otevřené:** `pohotovosti_2026` a ostatní explainery mimo těchto 13 revizí neprošly; drafty
+`drafts/clanek-novela-leciva-lpod-2026.html` a `drafts/clanek-vzacna-onemocneni-strategie.html`
+stojí na „456/2025 Sb.“; kauza `regulacni-poplatky-2008` v `kauzy.json` má nepřesné formulace.
