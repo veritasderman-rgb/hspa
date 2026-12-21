@@ -6,17 +6,27 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-22 — Kurz: hra Trasování v městečku (laboratoř, 3D město)
+
+- **PR**: `claude/kurz-trasovani`, třída C (nová stránka webu)
+- **Co**: Hra `kurz-trasovani.html` (noindex, mimo navigaci a sitemapu): hráč jako epidemiolog hygienické stanice šetří ohnisko smyšlené nemoci ve smyšleném Vymyšlově. 41 obyvatel, 33 míst, osm dní, jeden rozpočet v hodinách týmu, zpětné a dopředné okno z rozhovoru, společná událost, křivka a strom přenosů. Pravidla `src/kurz-trasovani-jadro.js` (čisté funkce, přehratelné ze seedu a tahů), rozhraní `src/kurz-trasovani.js`, 3D `src/kurz-trasovani-scena.js` + `-stavebnice.js`, 2D náhrada `-mapa.js`, data `data/kurz-trasovani.json`.
+- **Proč**: Rozhodnutí vydavatele z 21. 12. 2026: trasování z projektu Tapír („Ósacká horečka“) přestěhovat do městečka z modulu 9, aby bylo součástí webu kurzu. Předloha měla tři různé rozpočty a nejlepší dosažitelný výsledek kolem 40 %.
+- **Důsledek**: Postavy, místa a značky ze seriálu, které používá Tapír, se nesmějí vrátit (hlídá test). Hráči se nabízejí jen případy, ve kterých vzorový řešitel získá aspoň 90 bodů a čte přitom jen to, co hráč; po změně obyvatel, rozvrhu nebo pravidel spustit `node scripts/build-trasovani-pripady.mjs`. Budovy modulu 9 stojí ve hře na stejných místech jako v `data/kurz-mesto.json` (hlídá test), klikací město modulu 9 se nezměnilo. Hra nepodmiňuje certifikát, nic neposílá, stav je jen v localStorage. Karanténa jde nařídit jen u člověka se známým stykem; je to výklad lekce o pravomocích, neuvolňovat.
+
 ## 2026-12-22 — Kurz: hra Krizový štáb jako laboratoř modulu o nákazách
+
 - **PR**: `claude/kurz-krizovy-stab` (necommitnuto do mainu, čeká na sloučení s větví laboratoří)
 - **Co**: Hra na 12 kol po 14 dnech přímo ve webu kurzu (dočasně `kurz-stab.html`, noindex; cílově blok „Laboratoř“ přes `src/kurz-stab-registrace.js`). Jádro `src/kurz-stab-jadro.js` je převod deterministického SEIR z výukové aplikace vydavatele (Tapír) do ES modulu bez závislostí; shodu hlídají fixtury `tests/fixtures/kurz-stab-tapir.json`. Všechna herní pravidla (důvěra, lůžka, kdo smí co nařídit, vláda a Sněmovna u nouzového stavu, zákon, soud, události) jsou čisté funkce a náhoda se losuje jen ze seedu při založení hry. Poradci: `src/kurz-stab-brifinky.js` + `data/kurz-stab-brifinky.json` (5 rolí × 2 osoby, 580 vět). Rozhraní `src/kurz-stab.js` + `src/kurz-stab.css`, data `data/kurz-stab.json`, testy `tests/kurz-stab.test.js`.
 - **Proč**: Rozhodnutí vydavatele z 21. 12. 2026: hru z Tapíra nepsat znovu, ale převzít jádro, zkrátit na 12 kol, brífinky každé kolo jiné a namluvené, poradci se mají střídat, hra je součást webu a certifikát nepodmiňuje. Posudek Tapíra (vyvážení: 1,17 mil. mrtvých při rozumné hře, z toho čtvrt milionu dětí; pravidla v netestovaném skladu rozhraní; „podpis prezidenta“ u krizového opatření; jména poradců s tituly).
 - **Důsledek**: (1) Vyvážení je test, ne dojem: tři vzorové strategie musí u každého scénáře ležet v mezích `kalibrace.meze` a nadměrná úmrtí z přetížení se rozdělují podle smrtnosti hospitalizovaných ve věkové skupině, nikdy plošně. Po změně parametrů spustit `node --test tests/kurz-stab.test.js`. (2) Každé opatření s právním aktem má v datech `pravo.zdroje` s citací a zněním ze zakonyprolidi.cz; úroveň `kdo` (bez/khs/mz/vlada/zakon) musí sedět na zdroj (test). Nevracet „premiér přebírá štáb“, „podpis prezidenta“ ani smyšlené orgány; co je výklad redakce (roušky pod § 69 odst. 1 písm. j), zákaz návštěv), je tak v datech označeno. (3) Hráč je hlavní hygienik; štáb poradců je přiznaná herní zkratka. (4) Jména poradců jsou mluvící a bez titulů, věty bez číslic (čísla nese datový řádek), aby šla banka namluvit předem; ve hře se žádná věta nezopakuje (test). Novou větu přidávat přes zdroj banky, ne ručně do JSON s duplicitou. (5) Zvuk je volitelný, nikdy se nespouští sám a soubory nejsou v repu (Vercel Blob, manifest `data/kurz-stab-hlas.json`, adresa v `hlas.zaklad`). (6) Žebříček ani podmínění certifikátu se nezavádí.
+
 ## 2026-12-21 — Kauzovník: farmakokorupce bez jména osoby a názvů firem
 
 - **PR**: `claude/kauzovnik-bez-jmena`
 - **Co**: U kauzy `farmakokorupce-ustecko` je z názvu, aktérů, časové osy a „co nevíme“ pryč jméno osoby se zahlazeným odsouzením i její pozdější veřejná funkce a názvy obou distribučních firem. Nahradil je popis role.
 - **Proč**: Rozhodnutí vydavatele: pokud jméno není nutné, neuvádět ho. Po zahlazení se na pachatele hledí, jako by nebyl odsouzen (§ 106 trestního zákoníku). U firem jsme odsouzení právnické osoby nezjistili (rozsudek 9 To 83/2021 se týká jen fyzických osob, kopie rejstříku trestů právnických osob na Hlídači státu je bez záznamu).
 - **Důsledek**: **Nevracet** jméno, funkci, která osobu prozradí, ani názvy firem. Obecně: u zahlazeného odsouzení se jméno neuvádí. Titulky zdrojů, které osobu jmenují nebo prozrazují, se nahrazují neutrálním popisem „<médium>: zpráva o … (<datum>)“ (rozhodnutí vydavatele z 22. 12. 2026). URL zůstávají beze změny, protože je změnit nelze.
+
 ## 2026-12-22 — Kurz: 16 modulů, odkazy mezi lekcemi, výzvy, laboratoře, město, úvod a závěr
 
 - **PR**: `claude/kurz-16-modulu`
@@ -191,6 +201,7 @@ Postgres 18, databáze `dotazniky`), větve `main` (produkce) a `test` (Preview/
 migrace `api/migrations/0001_dotaznik.sql` a `0002_agregace.sql` spuštěny na obou větvích a
 ověřeny. `DATABASE_URL` ve Vercelu nastavuje vydavatel ručně (konektor nemá oprávnění).
 Podrobnosti: `05_M1_Starter/api/migrations/README.md`.
+
 ## 2026-11-02 — Srovnávač pojišťoven: P0.1 (validace, Neon, ochrana podkladů, brána semaforu)
 
 - **PR**: balíček P0.1 z `05_M1_Starter/PLAN-SROVNAVAC-POJISTOVEN.md`, třída C (merguje vydavatel)

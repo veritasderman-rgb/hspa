@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as J from '../src/kurz-trasovani-jadro.js';
 import { mistoV, cestaMezi, bodNaCeste, mapaSvg, IKONY } from '../src/kurz-trasovani-mapa.js';
-import { trasovaniHtml, pohledSceny, stavCloveka, kdeJe, odpovedTelefon, sklon, POZNAMKA } from '../src/kurz-trasovani.js';
+import { trasovaniHtml, pohledSceny, stavCloveka, kdeJe, odpovedTelefon, sklon, POZNAMKA, LEKCE } from '../src/kurz-trasovani.js';
 import { TYPY_STAVEB } from '../src/kurz-trasovani-stavebnice.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -163,4 +163,12 @@ test('trasování: v datech a textech nejsou postavy z předlohy a hra nesahá v
   const vse = ['data/kurz-trasovani.json', 'src/kurz-trasovani.js', 'src/kurz-trasovani-jadro.js', 'src/kurz-trasovani-mapa.js', 'src/kurz-trasovani-scena.js', 'src/kurz-trasovani-stavebnice.js', 'kurz-trasovani.html'].map(cti).join('\n');
   assert.doesNotMatch(vse, /simpson|springfield|skinner|homer|quimby|krabappel|burns|\bduff\b|kwik|vočk/i);
   assert.doesNotMatch(vse, /document\.cookie|https?:\/\/(?!skorezdravotnictvi|www\.w3)/);
+});
+
+test('trasování: odkazy závěru vedou na správné lekce (moduly, které už v kurzu jsou)', () => {
+  const kurz = JSON.parse(cti('data/kurz.json'));
+  for (const l of Object.values(LEKCE)) {
+    const m = kurz.moduly.find(x => x.id === l.modul);
+    if (m) assert.equal(m.lekce[l.lekce - 1]?.nadpis, l.nadpis, `${l.modul} lekce ${l.lekce}`);
+  }
 });

@@ -171,7 +171,7 @@ const VNITRKY = {
 const STENY = [B.stena, B.stena2, B.stena3, B.stena4], STRECHY = [B.strecha2, B.strecha, B.strecha3];
 
 /**
- * Domek pro panenky. Vrací čtyři sady dílů: telo (stojí), celo (průčelí, sklápí se dolů),
+ * Domek pro panenky. Vrací sady dílů: telo (stojí), celo a celoOkna (průčelí, sklápí se dolů),
  * viko (střecha, odklápí se dozadu), okna (svítí v tmavém režimu) a panty pro obojí.
  */
 function domek(o) {
@@ -192,13 +192,13 @@ function domek(o) {
   }
   // průčelí: vlastní počátek v dolní hraně, aby se mohlo sklopit
   celo.kvadr(w, h, T, 0, 0, 0, o.stenaCelo || stena);
-  const oknaCela = [];
+  const celoOkna = new Dily();
   for (let p = 0; p < pater; p++) for (let i = 0; i < oken; i++) {
     const x = -w / 2 + w * (i + 0.5) / oken;
     if (p === 0 && Math.abs(x - dvere) < 0.24) continue;
     const yy = p * vp + Math.min(0.24, vp * 0.36), hh = Math.min(0.28, vp * 0.44), ww = o.vyloha ? 0.34 : 0.21;
-    celo.kvadr(ww + 0.05, hh + 0.05, T + 0.035, x, yy - 0.025, 0, B.bila, { r: 0 }); oknaCela.push([x, yy, ww, hh]);
-    celo.kvadr(ww, hh, T + 0.05, x, yy, 0, '#bfe0ea', { r: 0 }); celo.kvadr(0.015, hh, T + 0.06, x, yy, 0, B.bila, { r: 0 });
+    celo.kvadr(ww + 0.05, hh + 0.05, T + 0.035, x, yy - 0.025, 0, B.bila, { r: 0 });
+    celoOkna.kvadr(ww, hh, T + 0.05, x, yy, 0, '#bfe0ea', { r: 0 }); celo.kvadr(0.015, hh, T + 0.06, x, yy, 0, B.bila, { r: 0 });
     if (o.truhliky && p === 0) { celo.kvadr(ww + 0.06, 0.05, 0.07, x, yy - 0.08, 0.05, B.drevo2, { r: 0 }); for (let q = 0; q < 3; q++) celo.koule(0.035, x - 0.08 + q * 0.08, yy - 0.02, 0.06, [B.cervena, B.okr, B.zelena][q], { seg: 6, seg2: 4 }); }
   }
   celo.kvadr(0.27, 0.46, T + 0.02, dvere, 0, 0, B.bila, { r: 0 }); celo.kvadr(0.22, 0.43, T + 0.04, dvere, 0, 0, o.bDvere || B.modra3, { r: 0 }); celo.koule(0.014, dvere + 0.075, 0.2, T / 2 + 0.03, B.okr, { seg: 5, seg2: 4 });
@@ -225,7 +225,7 @@ function domek(o) {
   if (pater > 1 && o.patra) for (let p = 0; p < pater; p++) { if (p) telo.kvadr(w - 0.08, 0.03, d - 0.08, 0, y + p * vp - 0.03, z, podlaha, { r: 0 }); VNITRKY[vnitrek](telo, y + p * vp, w - 0.1, d - 0.1, z); }
   else VNITRKY[vnitrek](telo, y, w - 0.1, d - 0.1, z);
   o.okolo?.(telo, okna);
-  return { telo, celo, viko, okna, pantCela: [0, y, z + d / 2 - T / 2], pantVika: [0, y + h, z - d / 2], podlazi: vp, y, w, h, d, z };
+  return { telo, celo, celoOkna, viko, okna, pantCela: [0, y, z + d / 2 - T / 2], pantVika: [0, y + h, z - d / 2], podlazi: vp, y, w, h, d, z };
 }
 
 const kriz = (k, x, y, z, m, b) => { k.kvadr(0.2 * m, 0.065 * m, 0.03, x, y - 0.032 * m, z, b, { r: 0 }); k.kvadr(0.065 * m, 0.2 * m, 0.032, x, y - 0.1 * m, z, b, { r: 0 }); };

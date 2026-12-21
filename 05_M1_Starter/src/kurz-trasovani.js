@@ -9,11 +9,19 @@ import * as J from './kurz-trasovani-jadro.js';
 import { spustMapu, ikona } from './kurz-trasovani-mapa.js';
 
 export const KLIC_TRASOVANI = 'hspa-kurz-trasovani';
-const LEKCE = { ohnisko: 'kurz.html?m=epidemiologie-nakazy&k=l3', sireni: 'kurz.html?m=epidemiologie-nakazy&k=l4', pravomoci: 'kurz.html?m=verejne-zdravi&k=l3' };
+/** Lekce, na které závěr odkazuje; nadpis hlídá test, aby odkaz po změně kurzu nevedl jinam. */
+export const LEKCE = Object.freeze({
+  ohnisko: { modul: 'epidemiologie-nakazy', lekce: 3, nadpis: 'Ohnisko krok za krokem' },
+  sireni: { modul: 'epidemiologie-nakazy', lekce: 4, nadpis: 'Jak se nákaza šíří a proč čísla zaostávají za skutečností' },
+  pravomoci: { modul: 'verejne-zdravi', lekce: 2, nadpis: 'Praktik a dětský lékař: co hlásit, co nařídit a kdo je kontroluje' },
+});
+const odkazLekce = (k, predpona = 'Lekce ') => `<a href="kurz.html?m=${LEKCE[k].modul}&amp;k=l${LEKCE[k].lekce}">${predpona}${e(LEKCE[k].nadpis)} →</a>`;
 export const POZNAMKA = 'Zjednodušený model. Nemoc, město i jeho obyvatelé jsou smyšlení, čísla neodpovídají žádné skutečné nákaze.';
 
 /** 1 den, 2 dny, 5 dní */
 export const sklon = (n, [a, b, c]) => `${n} ${n === 1 ? a : n >= 2 && n <= 4 ? b : c}`;
+/** Datum končí tečkou; na konci věty nesmí být dvě. */
+const jednaTecka = t => t.replace(/\.\.(?!\.)/g, '.');
 const lidi = n => sklon(n, ['člověk', 'lidé', 'lidí']);
 const NAZEV_STAVU = { nemocny: 'nemocný nebo s příznaky', izolace: 'v izolaci', karantena: 'v karanténě', test: 'čeká na výsledek testu', kontakt: 'kontakt', zdravy: 'test negativní' };
 const NAZEV_TAHU = { rozhovor: 'Rozhovor', seznam: 'Vyžádat seznam', telefon: 'Zavolat', test: 'Test', karantena: 'Karanténa', izolace: 'Izolace' };
@@ -78,7 +86,7 @@ export function odpovedTelefon(data, h, id) {
   const vyber = (pole, klic) => pole[Math.floor(J.nahoda(h.pripad.seed, id, klic) * pole.length)];
   if (c.priznaky !== null) {
     const kdy = J.datum(h.pripad, c.priznaky);
-    return `${o.rec} ${vyber([`Příznaky? Ano, od ${kdy}. Teplota a kašel.`, `Od ${kdy} mě škrábe v krku a bolí celé tělo.`, `Začalo to ${kdy}. Hlava, zimnice, pak kašel. K lékaři se mi kvůli tomu nechtělo.`], 'tel')}`;
+    return jednaTecka(`${o.rec} ${vyber([`Příznaky? Ano, od ${kdy}. Teplota a kašel.`, `Od ${kdy} mě škrábe v krku a bolí celé tělo.`, `Začalo to ${kdy}. Hlava, zimnice, pak kašel. K lékaři se mi kvůli tomu nechtělo.`], 'tel')}`);
   }
   return `${o.rec} ${vyber(['Teď mi nic není, teplota normální.', 'Žádné potíže, cítím se dobře.', 'Ne, nemoc na sobě nepozoruju. Mám se něčeho obávat?'], 'tel')}`;
 }
@@ -140,7 +148,7 @@ function stromHtml(data, h, u, hloubka = 0) {
 
 // ---------- hra ----------
 
-export function wireTrasovani(prvek, { data = null, storage, nactiScenu = () => import('./kurz-trasovani-scena.js') } = {}) {
+export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nactiScenu = () => import('./kurz-trasovani-scena.js') } = {}) {
   const koren = prvek?.matches?.('[data-ktr]') ? prvek : prvek?.querySelector?.('[data-ktr]');
   if (!koren || koren.dataset.zapojeno) return null;
   koren.dataset.zapojeno = '1';
@@ -181,8 +189,8 @@ export function wireTrasovani(prvek, { data = null, storage, nactiScenu = () => 
     try {
       const m = await nactiScenu();
       if (zruseno) return;
-      svet = await m.spustScenu(scenaEl, data, { pohyb: !klidne, naMisto, naChybu: () => doMapy('chyba') });
-      koren.dataset.svet = '3d'; $('[data-nacitani]').hidden = true; $('[data-ovladani]').hidden = false;
+      svet = await m.spustScenu(scenaEl, data, { pohyb: !klidne, naMisto, naChybu: () => doMapy('chyba'), naPomale: drz3d ? null : () => setTimeout(() => { if (koren.dataset.svet !== '3d' || zamceno) return; oznam('3D město je na tomhle zařízení pomalé, přepnuto na mapu. Zpátky se dostanete tlačítkem v rohu.'); doMapy('pomale'); if (h && !h.konec) ukaz(); }, 0) });
+      koren.dataset.svet = '3d'; delete koren.dataset.duvod; $('[data-nacitani]').hidden = true; $('[data-ovladani]').hidden = false;
       prepinac(); aktualizujSvet();
     } catch (err) {
       console.warn('[trasovani] 3D město se nenačetlo, zůstává mapa:', err?.message || err);
@@ -303,13 +311,14 @@ export function wireTrasovani(prvek, { data = null, storage, nactiScenu = () => 
   const setkaniKarta = (s) => {
     const st = J.stopaSetkani(h.vi, s), je = h.vi.udalost === s.klic;
     return `<div class="ktr-karta${je ? ' ktr-karta--oznacena' : ''}"><p><b>${e(s.nazev)}</b> · ${e(dne(s.den))} · ${e(misto(s.misto).kde)}</p>
-      <p class="ktr-stopy"><span class="ktr-stopa ktr-stopa--zpet">◀ zpět sedí ${sklon(st.zpet.length, ['nemocnému', 'nemocným', 'nemocným'])}</span><span class="ktr-stopa ktr-stopa--dopredu">▶ nakažlivých tu bylo ${st.dopredu.length}</span></p>
+      <p class="ktr-stopy"><span class="ktr-stopa ktr-stopa--zpet">◀ zpět sedí ${sklon(st.zpet.length, ['nemocnému', 'nemocným', 'nemocným'])}</span><span class="ktr-stopa ktr-stopa--dopredu">▶ známých nakažlivých tu bylo ${st.dopredu.length}</span></p>
       ${s.typ === 'anonym' ? '<p>Seznam lidí tu nikdo nevede.</p>' : `<div class="ktr-lidi">${s.znami.map(odkazClovek).join('')}</div><p class="ktr-male">${s.uplny ? 'Seznam je úplný.' : 'Známe jen ty, které si někdo vybavil.'}</p>
       <div class="ktr-tahy">${s.uplny ? '' : tlacitko({ typ: 'seznam', klic: s.klic }, { male: true, text: 'Vyžádat úplný seznam' })}<button type="button" class="ktr-tah ktr-tah--maly" data-tah='${e(JSON.stringify({ typ: 'udalost', klic: je ? null : s.klic }))}' aria-pressed="${je}">${je ? '✓ Společná událost' : 'Tady to začalo'}</button></div>`}</div>`;
   };
 
   const nastenkaHtml = () => {
-    const u = J.spolecneUdalosti(h.vi).filter(s => s.zpet >= 1).slice(0, 5);
+    const vsechny = J.spolecneUdalosti(h.vi), silne = vsechny.filter(s => s.zpet >= 2 || s.klic === h.vi.udalost);
+    const u = (silne.length ? silne : vsechny.filter(s => s.zpet === 1)).slice(0, 4);
     const ud = h.vi.udalost && h.vi.setkani[h.vi.udalost];
     const kand = ud ? ud.znami.filter(id => J.jeNemocny(h.vi.lide[id])).sort((a, b) => (h.vi.lide[a].priznaky ?? 99) - (h.vi.lide[b].priznaky ?? 99)) : [];
     return `<h3 class="ktr-kdo" tabindex="-1" data-nadpis>Nástěnka</h3><h4>Křivka podle prvních příznaků</h4>${krivkaSvg(h.pripad, J.krivkaZnama(h), [{ klic: 'znami', trida: 'ktr-g-znami', popis: 'nemocní, o kterých víte' }], 'Počet známých nemocných podle dne prvních příznaků', 380)}
@@ -347,10 +356,10 @@ export function wireTrasovani(prvek, { data = null, storage, nactiScenu = () => 
     const posun = panel.scrollTop;
     lista.hidden = false; lista.innerHTML = listaHtml();
     panel.innerHTML = panelHtml();
-    if (novyObraz) { panel.scrollTop = 0; panel.querySelector('[data-nadpis]')?.focus({ preventScroll: true }); } else { panel.scrollTop = posun; if (klic) panel.querySelector(klic)?.focus({ preventScroll: true }); }
+    if (novyObraz) { panel.scrollTop = 0; if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start' }); panel.querySelector('[data-nadpis]')?.focus({ preventScroll: true }); } else { panel.scrollTop = posun; if (klic) panel.querySelector(klic)?.focus({ preventScroll: true }); }
     aktualizujSvet();
   };
-  const oznam = (text, typ = 'info') => { zprava = { text, typ }; hlaseni.textContent = text; };
+  const oznam = (surovy, typ = 'info') => { const text = jednaTecka(surovy); zprava = { text, typ }; hlaseni.textContent = text; };
 
   const ulozHru = () => { pamet.uroven = uroven; pamet.hra = h ? { seed: h.seed, uroven: h.pripad.uroven, tahy: h.tahy, rad: h.rad || 0 } : null; zapis(); };
 
@@ -444,7 +453,7 @@ export function wireTrasovani(prvek, { data = null, storage, nactiScenu = () => 
     const prvniSeznam = h.vi.setkani[h.pripad.udalost]?.uplny;
     panel.innerHTML = `<div class="ktr-vysledek"><p class="ktr-stitek-hry">Šetření uzavřeno · ${e(h.pripad.u.nazev)} · případ ${e(String(h.seed ?? ''))}</p><h2 tabindex="-1" data-nadpis>${e(J.hodnoceni(b.celkem))}</h2>
       <p class="ktr-body"><b>${b.celkem}</b> ze 100 bodů${h.rad ? ` <small>s ${h.rad === 1 ? 'jednou radou' : `${h.rad} radami`}</small>` : ''}</p>
-      <ul class="ktr-casti">${radky.map(([k, n, t]) => `<li><div><b>${n}</b><span>${b[k]} / ${J.VAHY[k]}</span></div><i class="ktr-pruh"><i style="width:${(b[k] / J.VAHY[k]) * 100}%"></i></i><p>${e(t)}</p></li>`).join('')}</ul>
+      <ul class="ktr-casti">${radky.map(([k, n, t]) => `<li><div><b>${n}</b><span>${b[k]} / ${J.VAHY[k]}</span></div><i class="ktr-pruh"><i style="width:${(b[k] / J.VAHY[k]) * 100}%"></i></i><p>${e(jednaTecka(t))}</p></li>`).join('')}</ul>
       <p>Vzorové řešení s týmiž hodinami má ${v.body.celkem} bodů a ${v.nakazenych} nakažených. Vidělo jen to, co vy.</p>
       <div class="ktr-tahy"><button type="button" class="ktr-tah ktr-tah--hlavni" data-znovu>Nový případ</button><button type="button" class="ktr-tah" data-stejny>Zkusit tenhle znovu</button></div></div>`;
     zaver.hidden = false;
@@ -453,10 +462,10 @@ export function wireTrasovani(prvek, { data = null, storage, nactiScenu = () => 
       <section><h3>Kdy jste se o nich dozvěděli</h3>${krivkaSvg(h.pripad, kr, [{ klic: 'skutecne', trida: 'ktr-g-bez', popis: 'projevila se nemoc', obrys: true }, { klic: 'hlaseno', trida: 'ktr-g-hlas', popis: 'potvrzeno u vás na stole' }], 'Srovnání dne, kdy se nemoc projevila, a dne, kdy byl případ potvrzen')}<p class="ktr-male">${prum ? `Od nákazy k potvrzení uplynulo v průměru ${prum} dne.` : 'Žádný případ nebyl potvrzen.'}</p></section></div>
       <details class="ktr-strom-obal" open><summary>Strom přenosů: kdo koho nakazil</summary><ul class="ktr-strom">${stromHtml(data, h, J.stromPrenosu(h))}</ul><p class="ktr-male">Modře lidé nakažení na společné události, tečkovaně ti, o kterých jste se nedozvěděli.</p></details>
       <h2>Co jste dělali, slovy lekce</h2>
-      <div class="ktr-vyklad"><section><h3>Zpět a dopředu</h3><p>Příručka epidemiologa rozlišuje dohledávání kontaktů dopředné, které hledá, koho nemocný mohl nakazit, a zpětné, které hledá, kdo nakazil jeho. V tomhle případu vedla zpětná okna k jedné akci, na které se od jednoho člověka nakazilo ${lidi(naAkci)}. ${prvniSeznam ? 'Úplný seznam účastníků jste si vyžádali.' : 'Úplný seznam účastníků jste si nevyžádali, část lidí tak zůstala mimo váš dohled.'}</p><p><a href="${LEKCE.ohnisko}">Lekce Ohnisko krok za krokem →</a></p></section>
-      <section><h3>Proč rozhoduje čas</h3><p>Růst nákazy je násobný a v téhle hře lidé nakažují už den před příznaky. Kdo je v karanténě včas, nemoc dál nepředá, i kdyby v něm už byla. Opatření se proto podle lekce zavádějí, jakmile je zdroj a cesta přenosu známa, a ne až po dokončení celého šetření.</p><p><a href="${LEKCE.sireni}">Lekce Jak se nákaza šíří →</a></p></section>
-      <section><h3>Proč čísla zaostávají</h3><p>Mezi nákazou a číslem v tabulce leží inkubační doba, návštěva lékaře, laboratorní potvrzení a hlášení. ${prum ? `U vás to dělalo v průměru ${prum} dne.` : ''} Kdo k lékaři nejde, v hlášení chybí úplně, dokud ho někdo nenajde mezi kontakty.</p><p><a href="${LEKCE.sireni}">Tatáž lekce, část o zpoždění →</a></p></section>
-      <section><h3>Co hygiena smí</h3><p>Povinnost podrobit se izolaci, vyšetření a karanténním opatřením má podle zákona nemocný a člověk podezřelý z nákazy. O opatřeních v ohnisku rozhoduje hygienická stanice, protiepidemické opatření může nařídit i poskytovatel, který nákazu zjistil. Proto hra karanténu bez známého styku odmítla.</p><p><a href="${LEKCE.pravomoci}">Lekce Praktik a dětský lékař →</a></p></section></div>
+      <div class="ktr-vyklad"><section><h3>Zpět a dopředu</h3><p>Příručka epidemiologa rozlišuje dohledávání kontaktů dopředné, které hledá, koho nemocný mohl nakazit, a zpětné, které hledá, kdo nakazil jeho. V tomhle případu vedla zpětná okna k jedné akci, na které se od jednoho člověka nakazilo ${lidi(naAkci)}. ${prvniSeznam ? 'Úplný seznam účastníků jste si vyžádali.' : 'Úplný seznam účastníků jste si nevyžádali, část lidí tak zůstala mimo váš dohled.'}</p><p>${odkazLekce('ohnisko')}</p></section>
+      <section><h3>Proč rozhoduje čas</h3><p>Růst nákazy je násobný a v téhle hře lidé nakažují už den před příznaky. Kdo je v karanténě včas, nepředá nemoc nikomu mimo domácnost, i kdyby už nakažený byl. Opatření se proto podle lekce zavádějí, jakmile je zdroj a cesta přenosu známa, a ne až po dokončení celého šetření.</p><p>${odkazLekce('sireni')}</p></section>
+      <section><h3>Proč čísla zaostávají</h3><p>Mezi nákazou a číslem v tabulce leží inkubační doba, návštěva lékaře, laboratorní potvrzení a hlášení. ${prum ? `U vás to dělalo v průměru ${prum} dne.` : ''} Kdo k lékaři nejde, v hlášení chybí úplně, dokud ho někdo nenajde mezi kontakty.</p><p>${odkazLekce('sireni', 'Tatáž lekce: ')}</p></section>
+      <section><h3>Co hygiena smí</h3><p>Povinnost podrobit se izolaci, vyšetření a karanténním opatřením má podle zákona nemocný a člověk podezřelý z nákazy. O opatřeních v ohnisku rozhoduje hygienická stanice, protiepidemické opatření může nařídit i poskytovatel, který nákazu zjistil. Proto hra karanténu bez známého styku odmítá.</p><p>${odkazLekce('pravomoci')}</p></section></div>
       <details class="ktr-legenda"><summary>Jak začal vzorový tým</summary><ol class="ktr-vzor">${vzorKroky(v.tahy)}</ol></details>`;
     if (poprve) { panel.scrollTop = 0; panel.querySelector('[data-nadpis]')?.focus({ preventScroll: true }); koren.scrollIntoView?.({ block: 'start', behavior: klidne ? 'auto' : 'smooth' }); }
     aktualizujSvet();

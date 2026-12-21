@@ -13,7 +13,7 @@ const CELEK = { x: 0, z: 1.1, naklon: 0.9, otoceni: -0.3 };
 const mix = (a, b, t) => a + (b - a) * t;
 const hladce = t => t * t * (3 - 2 * t);
 
-export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {}, naChybu = () => {} } = {}) {
+export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {}, naChybu = () => {}, naPomale = null } = {}) {
   const platno = plocha.querySelector('[data-platno]');
   const vrstva = plocha.querySelector('[data-stitky]');
   const renderer = new THREE.WebGLRenderer({ canvas: platno, antialias: true, powerPreference: 'low-power' });
@@ -47,7 +47,7 @@ export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {
     casti.push(s.telo.geometrie().translate(x, 0, z));
     if (s.okna && s.okna.l.length) oknaG.push(s.okna.geometrie().translate(x, 0, z));
     const zaz = { data: m, x, z, s, vyska: s.h ? s.y + s.h + 0.45 : m.typ === 'vodarna' ? 2.5 : 0.7, otevreno: 0, cil: 0, dily: [] };
-    if (s.viko) { lidGeo.push({ zaz, druh: 'viko', geo: s.viko.geometrie() }, { zaz, druh: 'celo', geo: s.celo.geometrie() }); }
+    if (s.viko) { lidGeo.push({ zaz, druh: 'viko', geo: s.viko.geometrie() }, { zaz, druh: 'celo', geo: s.celo.geometrie() }, { zaz, druh: 'celo', okna: true, geo: s.celoOkna.geometrie() }); }
     mista.set(m.id, zaz);
   });
   const slej = (geos) => {
@@ -68,20 +68,24 @@ export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {
   const okna = new THREE.Mesh(slej(oknaG), matOken);
   scena.add(mesto, okna);
 
-  const vrcholu = lidGeo.reduce((a, l) => a + l.geo.attributes.position.count, 0);
-  const lids = new THREE.BatchedMesh(lidGeo.length, vrcholu, 0, latka);
+  const davka = (pole, mat) => {
+    const d = new THREE.BatchedMesh(pole.length, pole.reduce((n, l) => n + l.geo.attributes.position.count, 0), 0, mat);
+    d.frustumCulled = false;
+    for (const l of pole) { l.sit = d; l.id = d.addInstance(d.addGeometry(l.geo)); l.zaz.dily.push(l); l.geo.dispose(); }
+    scena.add(d);
+    return d;
+  };
+  const lids = davka(lidGeo.filter(l => !l.okna), latka);
   lids.castShadow = lids.receiveShadow = true;
-  lids.frustumCulled = false;
+  davka(lidGeo.filter(l => l.okna), matOken);
   const m4 = new THREE.Matrix4(), kvat = new THREE.Quaternion(), eul = new THREE.Euler(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3(1, 1, 1);
-  for (const l of lidGeo) { l.id = lids.addInstance(lids.addGeometry(l.geo)); l.zaz.dily.push(l); l.geo.dispose(); }
-  scena.add(lids);
   const polozLid = (zaz) => {
     const e = hladce(zaz.otevreno), { s } = zaz;
     for (const l of zaz.dily) {
       const p = l.druh === 'viko' ? s.pantVika : s.pantCela;
       const uhel = l.druh === 'viko' ? -e * 1.85 : hladce(Math.max(0, zaz.otevreno * 1.4 - 0.4)) * 1.5;
       m4.compose(v1.set(zaz.x + p[0], p[1], zaz.z + p[2]), kvat.setFromEuler(eul.set(uhel, 0, 0)), v2.set(1, 1, 1));
-      lids.setMatrixAt(l.id, m4);
+      l.sit.setMatrixAt(l.id, m4);
     }
   };
   for (const z of mista.values()) if (z.dily.length) polozLid(z);
@@ -136,7 +140,7 @@ export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {
   for (const k of ZNACKY) { znSite[k] = new THREE.InstancedMesh(znGeo[k], latkaZnacek, N); znSite[k].count = 0; znSite[k].frustumCulled = false; scena.add(znSite[k]); }
 
   /** Z dálky se značky zvětší, aby šly přečíst i na mobilu. */
-  const velikostZnacek = () => (stav.zoom < 0.6 ? 1 : stav.sirka < 560 ? 3 : 1.9);
+  const velikostZnacek = () => (stav.zoom < 0.6 ? 1 : stav.sirka < 560 ? 3 : 2.3);
   const polozLidi = () => {
     const pocet = Object.fromEntries(ZNACKY.map(k => [k, 0]));
     const nadDomem = new Map(), vz = velikostZnacek();
@@ -195,7 +199,7 @@ export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {
       const kr = new THREE.QuadraticBezierCurve3(A, K, C), kusu = Math.max(6, Math.round(kr.getLength() / 0.34));
       for (let i = 0; i <= kusu && n < 900; i++) {
         const t = i / kusu, p = kr.getPoint(t), s = kr.getTangent(t);
-        const v = smer === 'zpet' ? 1 : i === kusu ? 2.2 : 1;   // dopředu: silný konec ukazuje směr
+        const v = smer === 'prenos' ? 1.1 : i === kusu && smer === 'dopredu' ? 4 : 1.9;   // dopředu: silný konec ukazuje směr
         m4.compose(p, kvat.setFromUnitVectors(NAHORU, s), v2.set(v, 1, v));
         obloukSit.setMatrixAt(n, m4);
         obloukSit.setColorAt(n, barva.set({ zpet: B.modra3, dopredu: '#e08a1e', prenos: B.cervena }[smer] || B.seda)); n++;
@@ -224,11 +228,11 @@ export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {
     const tv = Math.tan(kamera.fov * Math.PI / 360), th = tv * stav.sirka / Math.max(1, stav.vyska);
     const [W, H] = data.deska, c = Math.abs(Math.cos(stav.otoceni)), s = Math.abs(Math.sin(stav.otoceni));
     const sir = W * c + H * s, hl = W * s + H * c, e = stav.naklon;
-    return Math.max(sir * 0.5 / th + hl * 0.3, (hl * Math.sin(e) * 0.5 + 1.2) / tv + hl * 0.22) * 0.87;
+    return Math.max(sir * 0.5 / th + hl * 0.3, (hl * Math.sin(e) * 0.5 + 1.2) / tv + hl * 0.22) * (stav.sirka < 560 ? 0.97 : 0.9);
   };
   const cilKamery = (id) => {
     const z = id && mista.get(id);
-    if (!z) return { x: CELEK.x, z: CELEK.z, naklon: CELEK.naklon, zoom: 1, otoceni: CELEK.otoceni };
+    if (!z) return { x: CELEK.x, z: CELEK.z, naklon: CELEK.naklon, zoom: 1, otoceni: stav.sirka < 560 ? -0.14 : CELEK.otoceni };
     return { x: z.x, z: z.z + 0.1, naklon: 0.8, zoom: ((z.data.sirka || 1) === 2 ? 0.34 : 0.27) * (stav.sirka < 560 ? 1.12 : 1), otoceni: -0.16 };
   };
   const let_ = (cil, hned = false) => {
@@ -258,7 +262,7 @@ export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {
       const dulezite = !!info || id === stav.vybrane || id === stav.nad;
       const blizko = stav.zoom < 0.6;
       const verejne = m.data.typ !== 'dum';
-      const chci = !stav.den && (dulezite || (verejne && !blizko && stav.sirka > 620 && !Object.keys(pohledDat.mista).length) || (blizko && Math.hypot(m.x - stav.x, m.z - stav.z) < 4));
+      const chci = !stav.den && (dulezite || (verejne && !blizko && stav.sirka > 620 && !pohledDat.cary?.length) || (blizko && Math.hypot(m.x - stav.x, m.z - stav.z) < 4));
       const text = `${info?.znak || ''}${m.data.nazev}${info?.pocet ? ` · ${info.pocet}` : ''}`;
       if (s.text !== text) { s.el.textContent = text; s.text = text; s.w = 0; }
       s.el.classList.toggle('ktr-stitek--zpet', info?.smer === 'zpet');
@@ -303,9 +307,9 @@ export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {
   /** den = 1 poledne, 0 noc; v tmavém režimu je ve městě večer pořád. */
   const svetla = (den) => {
     stav.svetlo = den;
-    const d = paleta.tmavy ? 0.2 + den * 0.22 : den;
+    const d = paleta.tmavy ? 0.12 + den * 0.2 : den;
     okoli.intensity = mix(0.75, 1.9, d); slunce.intensity = mix(0.35, 2.3, d);
-    okoli.color.set(d < 0.5 ? '#c4d2f2' : '#fff6e4'); slunce.color.set(d < 0.5 ? '#c9d6ff' : '#fff0d2');
+    okoli.color.set(d < 0.5 ? '#b9c6ea' : '#fff6e4'); slunce.color.set(d < 0.5 ? '#c9d6ff' : '#fff0d2');
     matOken.emissiveIntensity = mix(1.0, 0, Math.min(1, d * 1.5));
     const c = smichej(paleta.tmavy ? paleta.pozadi : [0.28, 0.31, 0.42], paleta.pozadi, paleta.tmavy ? 1 : d);
     scena.background = (scena.background || new THREE.Color()).setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace);
@@ -321,7 +325,7 @@ export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {
       stav.kvalita -= 1; stav.zmenKvalitu = true;
       if (stav.kvalita === 0) { renderer.shadowMap.enabled = false; slunce.castShadow = false; latka.needsUpdate = true; }
       zmenVelikost();
-    }
+    } else if (s > 220 && stav.kvalita === 0) naPomale?.();
   };
 
   const smycka = (t) => {
@@ -460,10 +464,12 @@ export async function spustScenu(plocha, data, { pohyb = true, naMisto = () => {
   document.addEventListener('visibilitychange', naViditelnost);
   document.fonts?.ready?.then(() => { for (const s of stitky.values()) s.w = 0; if (!stav.zruseno) probud(); });
 
-  obarvi(); zmenVelikost(); prekresliPohled(); renderer.shadowMap.needsUpdate = true; probud();
+  obarvi(); zmenVelikost(); stav.otoceni = cilKamery(null).otoceni; prekresliPohled(); renderer.shadowMap.needsUpdate = true; probud();
 
   return {
     aktualizuj, kamera: kameraAkce,
+    /** Vykreslí hned; pro otisk plátna (kontrolní snímky). */
+    nakresli: () => kresli(),
     /** Přehraje den; mistaDne[id] = [ráno, den, večer, noc]. */
     den: mistaDne => new Promise((hotovo) => {
       if (!pohyb || !stav.viditelne || document.hidden) { hotovo(); return; }

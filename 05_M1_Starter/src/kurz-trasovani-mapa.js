@@ -91,12 +91,21 @@ export function spustMapu(plocha, data, { naMisto = () => {} } = {}) {
   const obal = plocha.querySelector('[data-mapa]');
   let pohled = { lide: {}, mista: {}, cary: [], vybrane: null };
   const kresli = () => { obal.innerHTML = mapaSvg(data, pohled, { uzka: plocha.clientWidth < 560 }); };
+  /** Na úzkém displeji je mapa širší než okno: posune ji k vybranému nebo zvýrazněnému místu. */
+  const ukazMisto = () => {
+    const id = pohled.vybrane || Object.keys(pohled.mista).find(k => pohled.mista[k].smer);
+    const el = id && obal.querySelector(`[data-misto="${id}"]`);
+    if (!el || obal.scrollWidth <= obal.clientWidth + 4) return;
+    const a = el.getBoundingClientRect(), b = obal.getBoundingClientRect();
+    obal.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
+    obal.scrollTop += a.top + a.height / 2 - b.top - b.height / 2;
+  };
   const naKlik = (ev) => { const t = ev.target.closest('[data-misto]'); if (t) naMisto(t.dataset.misto); };
   obal.addEventListener('click', naKlik);
   obal.hidden = false;
   kresli();
   return {
-    aktualizuj(p) { pohled = p; kresli(); },
+    aktualizuj(p) { pohled = p; kresli(); ukazMisto(); },
     kamera() {}, den: async () => {}, viditelnost() {}, stav: () => ({ mapa: true }),
     zrus() { obal.removeEventListener('click', naKlik); obal.innerHTML = ''; obal.hidden = true; },
   };

@@ -9,6 +9,7 @@ renderMastheadDate();
 renderFooter();
 const obsah = document.getElementById('ktrObsah');
 obsah.innerHTML = trasovaniHtml();
-const hra = wireTrasovani(obsah);
-// pro kontrolu v prohlížeči a testy výkonu
-if (new URLSearchParams(location.search).has('ladeni')) window.__trasovani = hra;
+// ?ladeni: přístup ke stavu pro kontrolu v prohlížeči a 3D i na pomalém zařízení
+const ladeni = new URLSearchParams(location.search).has('ladeni');
+const hra = wireTrasovani(obsah, { drz3d: ladeni });
+if (ladeni) window.__trasovani = hra;

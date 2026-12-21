@@ -277,7 +277,7 @@ function rano(data, h) {
     }
     const o = c.opatreni;
     // dohled nad karanténou: kdo onemocní, přejde do izolace sám, bez další práce týmu
-    if (o && o.typ === 'karantena' && n && priznakyOd(n) !== null && priznakyOd(n) < d && d <= o.do + 1) {
+    if (o && o.typ === 'karantena' && n && priznakyOd(n) !== null && priznakyOd(n) < d && d <= priznakyOd(n) + NEMOC.nakazlivaPo + 1 && d <= o.do + 1) {
       potvrd(h, id, 'dohled');
       nastavOpatreni(h, id, 'izolace', priznakyOd(n) + NEMOC.nakazlivaPo);
       zpravy.push({ typ: 'dohled', id });
@@ -344,7 +344,7 @@ export function duvodyKontaktu(vi, id) {
 
 /**
  * Smí hygiena tenhle krok udělat? Vrací null (ano), nebo větu, proč ne.
- * Meze jsou z lekce 9.3: povinnosti má nemocný a člověk podezřelý z nákazy.
+ * Meze jsou z lekce „Praktik a dětský lékař“ (modul verejne-zdravi): povinnosti má nemocný a člověk podezřelý z nákazy.
  */
 export function procNe(h, tah) {
   const { typ, id } = tah;
