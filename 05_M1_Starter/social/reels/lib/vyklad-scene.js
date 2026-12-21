@@ -45,7 +45,7 @@ function block(x, y, s, size, maxW, { weight = 700, fill = C.ink, anchor = 'star
 }
 const blockLines = (s, size, maxW, weight = 700) => wrapWords(words(s), size, maxW, weight).length;
 
-const ABBR = /(?:^|[\s(])(?:mld|mil|tis|č|např|tzv|odst|písm|str|resp|cca|tj|popř|příp|ev|atd|apod)\.$/i;
+const ABBR = /(?:^|[\s(])(?:mld|mil|tis|č|např|tzv|odst|písm|str|resp|cca|tj|popř|příp|ev|atd|apod|pl|sp|zn|čl|sv|vyhl|zák|čís|max|min)\.$/i;
 /** Rozdělí text na věty. Nedělí za zkratkou („mld.“), za řadovou číslovkou („31. března“) ani uvnitř čísla. */
 export function sentences(s) {
   const out = [], str = String(s || '').trim();
@@ -54,7 +54,7 @@ export function sentences(s) {
     if (!'.!?…'.includes(str[i])) continue;
     const rest = str.slice(i + 1), head = str.slice(from, i + 1);
     if (rest && !/^["“”)]?\s+["„(]?[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ0-9§]/.test(rest)) continue;       // věta pokračuje
-    if (str[i] === '.' && rest && (ABBR.test(head) || (/\d\.$/.test(head) && /^\s+[a-záčďéěíňóřšťúůýž]/.test(rest)))) continue;
+    if (str[i] === '.' && rest && (ABBR.test(head) || (/\d\.$/.test(head) && /^\s+(?:[a-záčďéěíňóřšťúůýž]|\d{1,2}\.(?:\s|$)|\d{4}\b)/.test(rest)))) continue;
     const m = rest.match(/^["“”)]?/)[0];
     out.push(str.slice(from, i + 1 + m.length).trim());
     from = i + 1 + m.length; i = from - 1;
@@ -388,7 +388,6 @@ export function audioTrack(tl) {
   if (bed?.pcm) mixMusic(buf, tl.duration, bed, tl.script.music_gain ?? 0.1);
   tl.beats.forEach(b => { if (b.v) duck(buf, b.voiceAt + b.v.start, b.voiceAt + b.v.end, 0.3); });
   tl.beats.forEach((b, i) => {
-    if (i > 0) sfx.whoosh(buf, b.t0);
     if (b.v) mixVoice(buf, b.voiceAt, b.v);
   });
   return buf;
@@ -408,7 +407,7 @@ function kurz() {
   return kurzText;
 }
 
-function texts(o, skip = new Set(['voice', 'type', 'spoken', 'id', 'from', 'to', 'source', 'doc', 'part'])) {
+function texts(o, skip = new Set(['voice', 'type', 'spoken', 'tts', 'id', 'from', 'to', 'source', 'doc', 'part'])) {
   const out = [];
   const walk = (v, k) => {
     if (skip.has(k)) return;
@@ -472,7 +471,20 @@ export function validate(script) {
     }
   });
   if (beats.length && beats[beats.length - 1].type !== 'outro') err('poslední beat musí být outro');
-  if (total > 100) err(`délka ${total.toFixed(1)} s > 100 s`);
+  if (total > 110) err(`délka ${total.toFixed(1)} s > 110 s`);
+  // Tichý ořez textu: tabulka kreslí nejvýš 2 řádky v buňce, titulek 3 řádky, nadpis scény 2 řádky.
+  (script.beats || []).forEach((b, i) => {
+    const kde = `beat ${i + 1} (${b.type})`;
+    if (b.type === 'tabulka' && Array.isArray(b.rows) && b.rows.length) {
+      const cols = (b.head || b.rows[0]).length, first = cols > 2 ? 0.34 : 0.4;
+      const cw = k => AREA.w * (k === 0 ? first : (1 - first) / (cols - 1));
+      b.rows.forEach((r, j) => (r || []).forEach((c, k) => {
+        if (blockLines(String(c ?? ''), k === 0 ? 34 : 36, cw(k) - 40, k === 0 ? 700 : 800) > 2) err(`${kde}: buňka [${j + 1},${k + 1}] se nevejde na 2 řádky a ořízla by se („${String(c).slice(0, 40)}…“)`);
+      }));
+    }
+    if (b.line) sentences(b.line).forEach(v => { if (blockLines(v, 34, W - 2 * MX - 80, 700) > 3) err(`${kde}: věta titulků se nevejde na 3 řádky („${v.slice(0, 40)}…“)`); });
+    if (b.title && blockLines(b.title, 40, W - 2 * MX, 800) > 2) err(`${kde}: nadpis se nevejde na 2 řádky`);
+  });
   if (!script.source_line) err('chybí source_line');
   if (beats.some(b => b.voice) && !script.voice_credit) err('beat s hlasem vyžaduje voice_credit');
   return { errors, warnings, duration: total };
