@@ -37,3 +37,10 @@ for (const f of scripts) {
     for (const b of tl.beats) assert.ok(frameSvg(tl, (b.t0 + b.t1) / 2).startsWith('<svg'));
   });
 }
+
+test('vyklad: hodnota, která řídí délku sloupce, musí odpovídat popisku', () => {
+  const s = bezHlasu(JSON.parse(fs.readFileSync(path.join(DIR, 'kurz-penize-l3-a.json'), 'utf8')));
+  const b = s.beats.find(x => x.type === 'sloupce');
+  b.bars[0].value = 9999;
+  assert.ok(validate(s).errors.some(e => e.includes('9999')));
+});
