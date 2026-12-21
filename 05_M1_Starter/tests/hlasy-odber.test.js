@@ -228,6 +228,6 @@ test('odběr: migrace, cron a text o soukromí jsou na místě', () => {
   const sloupce = [...sqlText.split('create table if not exists hlasy_odber (')[1].split(');')[0].matchAll(/^\s{2}(\w+)\s/gm)].map(m => m[1]);
   assert.deepEqual(sloupce, ['id', 'email', 'tag', 'vytvoreno_at', 'potvrzeno_at', 'posledni_den', 'unique'], 'tabulka nese jen e-mail, tag a data');
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
-  assert.deepEqual(vercel.crons.map(c => c.path), ['/api/hlasy-odber-rozeslat']);
+  assert.ok(vercel.crons.some(c => c.path === '/api/hlasy-odber-rozeslat'));
   assert.match(fs.readFileSync(path.join(ROOT, 'o-projektu.html'), 'utf8'), /Odběr tagu e-mailem ve Zdravotnictví dnes/);
 });

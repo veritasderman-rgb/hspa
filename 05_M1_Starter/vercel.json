@@ -21,12 +21,26 @@
     "api/hlasy-odber-rozeslat.js": {
       "includeFiles": "data/hlasy*.json",
       "maxDuration": 60
+    },
+    "api/kurz-postup.js": {
+      "includeFiles": "{data/kurz.json,api/_fonts/*.ttf}"
+    },
+    "api/kurz-certifikat.js": {
+      "includeFiles": "{data/kurz.json,api/_fonts/*.ttf}"
+    },
+    "api/kurz-pripominky.js": {
+      "includeFiles": "data/kurz.json",
+      "maxDuration": 60
     }
   },
   "crons": [
     {
       "path": "/api/hlasy-odber-rozeslat",
       "schedule": "23 5 * * *"
+    },
+    {
+      "path": "/api/kurz-pripominky",
+      "schedule": "41 7 * * *"
     }
   ],
   "redirects": [

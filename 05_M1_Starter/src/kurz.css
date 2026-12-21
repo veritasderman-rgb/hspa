@@ -126,3 +126,34 @@
 .kur-video-prepis { margin-top: 6px; font-family: var(--sans); font-size: 14px; color: var(--ink-mut); }
 .kur-video-prepis summary { cursor: pointer; }
 .kur-video-prepis p { margin: 8px 0 0; }
+
+/* Postup a certifikáty (api/kurz-postup.js, api/kurz-certifikat.js) */
+.kur-pruh { margin: 8px 0 0; padding: 12px 14px; background: var(--paper2); border-left: 3px solid var(--ink); }
+.kur-pruh-text { font-family: var(--sans) !important; font-size: 15px !important; margin: 0 0 8px; }
+.kur-pruh-dilky { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.kur-pruh-dilek { height: 8px; border: 1px solid var(--ink); background: transparent; }
+.kur-pruh-dilek--hotovo { background: var(--ink); }
+
+.kur-karta-cert { display: inline-block; margin: -8px 0 12px 62px; font-family: var(--sans); font-size: 13px; }
+.kur-karta--hotovo .kur-karta-stav { color: var(--good); }
+
+.kur-finale { border: 2px solid var(--ink); padding: 18px 22px; margin: 28px 0; background: var(--paper); }
+.kur-finale .kur-h2 { margin-top: 0; }
+.kur-finale p { margin: 0 0 12px; }
+.kur-tlacitko--odkaz { display: inline-block; text-decoration: none; color: var(--paper) !important; }
+
+.kur-upozorneni { font-family: var(--sans) !important; font-size: 14px !important; padding: 10px 12px; border-left: 3px solid var(--red); background: var(--red-soft); }
+
+.kur-cert { border: 1px solid var(--rule2); border-top: 3px solid var(--ink); background: var(--paper2); padding: 16px 20px; margin: 24px 0 0; }
+.kur-cert-nadpis { font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 0 0 8px; color: var(--ink); }
+.kur-cert p { margin: 0 0 12px; }
+.kur-cert-stav { font-family: var(--sans) !important; font-size: 15px !important; min-height: 1.4em; }
+.kur-cert-odkazy p { font-family: var(--sans) !important; font-size: 15px !important; margin: 0 0 6px; }
+.kur-cert-final { font-weight: 600; }
+.kur-cert-akce { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.kur-odkaz-tlacitko { font-family: var(--sans); font-size: 14px; background: none; border: 0; padding: 4px 0; color: var(--red); text-decoration: underline; cursor: pointer; }
+.kur-odkaz-tlacitko:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .kur-karta-cert { margin-left: 52px; }
+}
