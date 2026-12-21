@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-21 — Kurz po krocích a klikací mapy (UX modulů)
+
+- **PR**: `claude/kurz-ux-kroky`
+- **Co**: Odemčený modul už není jedna stránka dlouhá přes 20 000 px. Prochází se po krocích: přehled, pět lekcí, „omyly, případ, praxe“, kvíz s certifikátem. Krok je v adrese (`?k=l2`), osnova modulu je vlevo (na mobilu rozbalovací lišta s ukazatelem), poslední krok si prohlížeč pamatuje. V lekci je nahoře jeden přehrávač se seznamem videí (po dohrání naskočí další), text je pod ním. Zdroje jsou rozbalovací blok pod každým krokem; odkaz na zdroj ho rozbalí. Nově klikací mapy: mapa kurzu na úvodu, mapa modulu na přehledu a v každé lekci se zvýrazněním „tady jste“ (`data/kurz-mapy.json`, `src/kurz-mapa.js`).
+- **Proč**: Vydavatel: obsah a videa dobré, řazení působí divně a chybí obrázky, na které jde klikat (Komenský, Orbis pictus). Videa stála pod zdí textu naskládaná pod sebou, kvíz byl na konci dlouhého scrollu, nikde nebylo vidět, kde čtenář je.
+- **Důsledek**: Nevracet modul do jedné stránky ani videa pod sebe. Každý uzel mapy musí mít `citace` doslova z textu své lekce a číslo v `hodnota` musí být v citaci (`validujMapu`, tests/kurz.test.js); po úpravě textu lekce se mapa kontroluje stejně jako scénáře videí. Šipky a popisy uzlů test neověřuje, čte je člověk. Kvíz zůstává v DOM, takže rozpracované odpovědi přežijí návrat do lekce.
+
 ## 2026-12-21 — Certifikáty kurzu, e-maily o postupu a připomínky (Brevo, bez databáze)
 
 - **PR**: `claude/kurz-certifikat`, třída C (nové API s osobními údaji, e-maily účastníkům, cron)
