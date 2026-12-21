@@ -50,10 +50,65 @@ druhé věty titulků.
 | `tok` | `nodes: [{ id, label, sub?, col, row, hi? }]`, `edges: [{ from, to, label?, dash? }]`; nejvýš 4 sloupce × 3 řady |
 | `osa` | `points: [{ date, label, hi? }]`; 2–5 bodů |
 | `vypocet` | `lines: [{ text, note?, result? }]`; 2–4 řádky, poslední `result: true` |
-| `karty` | `cards: [{ title?, value?, text?, hi? }]`, `note?`; 2–6 karet. Pro údaje, které se nemají srovnávat na jedné ose |
+| `karty` | `cards: [{ title?, value?, text?, hi?, icon? }]`, `note?`; 2–6 karet. Pro údaje, které se nemají srovnávat na jedné ose |
 | `tabulka` | `head?: [..]`, `rows: [[..], ..]`; nejvýš 4 sloupce × 6 řádků, krátké buňky |
 | `dokument` | `doc` (název předpisu nebo dokumentu), `part?` (paragraf, tabulka), `quote?` (krátká doslovná věta), `points?: [..]` |
+| `organigram` | `nodes: [{ id, label, sub?, parent?, level?, icon?, hi?, s? }]`, `edges?: [{ from, to, label?, dash?, s? }]`; strom institucí shora dolů, nejvýš 9 uzlů, 4 úrovně a 5 větví vedle sebe |
+| `cesta` | `stops: [{ label, sub?, icon?, s? }]`, `token?: { label?, icon? }`; 3–5 stanovišť zleva doprava, mezi nimi se nese žeton |
+| `stupne` | `variant`: `schody` \| `pyramida` \| `skala`, `steps: [{ label, sub?, tag?, hi?, s? }]`, u škály `ramp?`: `semafor` \| `neutral`; 3–5 stupňů |
+| `vyjev` | `scene` (jméno z knihovny), `labels: [{ text, at, s? }]`; kreslený výjev, nejvýš 5 popisků |
 | `outro` | `punch` (pointa), `cta?` |
+
+## Obrazy, které se staví s hlasem
+
+Čtyři typy jsou určené pro výklad „po komenském“: obraz vzniká před očima a jeho části přicházejí
+s větou, která o nich mluví (`"s": 2` = se začátkem druhé věty titulků; `s` mimo počet vět je chyba).
+Kreslí je `lib/vyklad-scene.js`, kresby samotné jsou v `lib/vyklad-kresby.js`.
+
+**`organigram`** Uzel bez `parent` je kořen. Úroveň se bere z hloubky ve stromu, `level` (1–4) ji
+přepíše. Spojnice k uzlu vyroste od rodiče a teprve pak se uzel objeví. `edges` jsou vazby mimo strom
+(radí, dozoruje): šipka s popiskem, `dash` = čárkovaně. U čtyř úrovní je mezi řadami málo místa, vazbu
+mimo strom tam veď jen mezi sousedy a popisek drž na jednom slově.
+
+**`cesta`** Všechna stanoviště jsou vidět hned, zatím šedě. Žeton (`token.label`, jedno dvě slova,
+a/nebo `token.icon`) stojí nad prvním a s větou každého dalšího stanoviště k němu obloukem přeletí;
+projitá stanoviště a dráha zůstanou zvýrazněné. Stanoviště bez `icon` dostane pořadové číslo.
+
+**`stupne`** První stupeň je vždy ten nejnižší.
+- `schody`: schody rostou zleva doprava, text je uvnitř schodu (`tag` = krátký nadpisek).
+- `pyramida`: `steps[0]` je základna, patra se staví odspodu, popisky stojí vpravo; `tag` (do 3 znaků) uvnitř patra.
+- `skala`: barevná škála zleva doprava, každý stupeň potřebuje `tag` (písmeno nebo značka do 3 znaků).
+  Celá škála se ukáže hned; ukazatel pak dojede na stupeň s `hi` (s jeho větou `s`, jinak v půli řeči)
+  a ten povyroste. Barvy `semafor` jdou od zelené po hnědou. Červenou paleta nemá (patří jen hrotu
+  střelky v logu), takže to není věrná kopie žádného obchodního značení potravin.
+
+**`vyjev`** Kresba se do 1,2 s dokreslí tah po tahu, popisky s vodicí linkou přicházejí s větami.
+`at` je jméno kotvy, nebo `[x, y]` v rozsahu 0–1 (zlomek šířky a výšky plátna výjevu). Popisky stojí
+ve sloupcích vlevo a vpravo; linka vede od popisku vodorovně prázdným pruhem nad kresbou a nad kotvou
+spadne dolů. Na jedné straně smějí být nejvýš 3 popisky a dohromady 4 řádky (šířka sloupce je asi
+17 znaků), jinak by linky vedly přes kresbu. Vlastní `[x, y]` vol tak, aby nad bodem nic nebylo.
+
+| `scene` | Co je na obraze | Kotvy |
+|---|---|---|
+| `ordinace` | lékař za stolem s kartou, pacient na lehátku, zelený kříž | `lekar`, `pacient`, `karta`, `stul`, `lehatko`, `kriz` |
+| `detska-ordinace` | lékař se stříkačkou, dítě na lehátku, rodič s očkovacím průkazem, výškový metr | `lekar`, `dite`, `rodic`, `prukaz`, `strikacka`, `metr` |
+| `hygiena` | budova úřadu, úředník s razítkem, rozhodnutí na úřední desce | `urad`, `urednik`, `razitko`, `rozhodnuti`, `deska`, `stul` |
+| `laborator` | mikroskop, laborantka, stojan se zkumavkami, baňka, Petriho miska | `mikroskop`, `laborant`, `zkumavky`, `banka`, `miska`, `stul` |
+| `firma` | výrobní hala s linkou a strojem, dva pracovníci v přilbách, závodní lékař s brašnou | `hala`, `linka`, `stroj`, `pracovnik`, `lekar`, `brasna` |
+| `jidelna` | výdejní pult, kuchařka podává talíř, hrnec, mísa ovoce, dítě s tácem a další ve frontě | `pult`, `kucharka`, `hrnec`, `ovoce`, `tac`, `dite` |
+| `obchod` | regál s obaly, zákaznice drží obal s pětidílným štítkem vpředu, košík | `regal`, `obal`, `stitek`, `zakaznik`, `kosik` |
+| `domacnost` | kuchyňská linka s kohoutkem a sklenicí vody, rodina u stolu s jídlem | `kohoutek`, `voda`, `rodina`, `dite`, `jidlo`, `stul` |
+| `kongres` | plátno s grafem, řečník u pultu na pódiu, publikum zezadu, stánek vystavovatele s dárkem | `platno`, `recnik`, `podium`, `publikum`, `stanek`, `darek` |
+| `komise` | jednací stůl se čtyřmi členy, předseda drží dokument, jeden člen hlasuje, hodiny | `clen`, `predseda`, `dokument`, `hlasovani`, `hodiny`, `stul` |
+
+Nový výjev se přidá do `DEF` v `lib/vyklad-kresby.js`: plátno 1000 × 540, podlaha na y = 505, jedna
+tloušťka tahu, tahy v pořadí odzadu dopředu, žádný text. Nad y = 175 nesmí být nic (vedou tudy linky)
+a kotva má ležet na horním okraji věci tak, aby svislice nad ní nic neprotínala. Polohu kotev hlídá test.
+
+**Piktogramy (`icon`)** pro uzly organigramu, stanoviště a žeton cesty a pro `karty`
+(`cards: [{ …, icon }]`, kreslí se v pravém horním rohu karty):
+`lekar`, `pacient`, `dite`, `urad`, `laborator`, `tovarna`, `skola`, `talir`, `lahev`, `cigareta`, `voda`,
+`dum`, `koruna`, `dokument`, `lupa`, `obalka`, `pilulka`, `darek`, `podium`, `vaha`, `stit`.
 
 ## Pravidla (hlídá validátor)
 
@@ -61,6 +116,8 @@ druhé věty titulků.
   citace musí být doslova v `data/kurz.json`. Čísla zapsaná slovy ve `spoken` hlídá autor.
 - Graf nesmí klamat: sloupce jen stejné jednotky a období, rozpad jen skutečné části celku.
   Co se nedá poctivě nakreslit na jednu osu, patří do `karty` nebo `tabulka`.
+- Co se nevejde, je chyba, ne ořez: počty prvků, délky textů v uzlech, pod stanovišti, ve stupních
+  a vedle výjevu, neznámý `scene`, `icon`, `variant` nebo kotva.
 - Žádná jména osob. Poslední beat je `outro`.
 
 ## Hlas
