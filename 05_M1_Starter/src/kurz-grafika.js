@@ -124,16 +124,23 @@ function osa(d) {
     </ol>`;
 }
 
+/** Názvy barev semaforu A až E: text, který barvu nese i bez barvy (čtečky, tisk, barvoslepost). */
+export const SEMAFOR = ['tmavě zelená', 'světle zelená', 'žlutá', 'oranžová', 'tmavě oranžová'];
+
 function stupne(d) {
   const steps = pole(d.steps);
   const variant = ['schody', 'pyramida', 'skala'].includes(d.variant) ? d.variant : 'schody';
   const n = Math.max(1, steps.length);
   if (variant === 'skala') {
     const znak = (s, i) => e(s.tag || String(i + 1));
+    // `ramp: "semafor"` = skutečné barvy značení potravin A až E. Jediná výjimka z pravidla
+    // o barvách obrázků (docs/visual-components.md); barvu vždy říká i text v seznamu pod škálou.
+    const semafor = d.ramp === 'semafor' && n === SEMAFOR.length;
+    const poleTrida = i => (semafor ? `kur-graf-skala-pole--s${i}` : `kur-graf-skala-pole--${Math.min(4, Math.round((i / Math.max(1, n - 1)) * 4))}`);
     return `
-    <div class="kur-graf-skala" aria-hidden="true">${steps.map((s, i) => `<span class="${trida('kur-graf-skala-pole', s)} kur-graf-skala-pole--${Math.min(4, Math.round((i / Math.max(1, n - 1)) * 4))}">${znak(s, i)}</span>`).join('')}</div>
+    <div class="kur-graf-skala${semafor ? ' kur-graf-skala--semafor' : ''}" aria-hidden="true">${steps.map((s, i) => `<span class="${trida('kur-graf-skala-pole', s)} ${poleTrida(i)}">${znak(s, i)}</span>`).join('')}</div>
     <ol class="kur-graf-skala-popis">${steps.map((s, i) => `
-      <li class="${trida('kur-graf-skala-radek', s)}"><span class="kur-graf-skala-znak">${znak(s, i)}</span><span class="kur-graf-stupen-text"><span class="kur-graf-stupen-nazev">${e(s.label)}</span>${s.sub ? `<span class="kur-graf-stupen-pod">${e(s.sub)}</span>` : ''}</span></li>`).join('')}
+      <li class="${trida('kur-graf-skala-radek', s)}"><span class="kur-graf-skala-znak${semafor ? ` kur-graf-skala-pole--s${i}` : ''}">${znak(s, i)}</span><span class="kur-graf-stupen-text"><span class="kur-graf-stupen-nazev">${e(s.label)}</span>${s.sub ? `<span class="kur-graf-stupen-pod">${e(s.sub)}</span>` : ''}${semafor ? `<span class="kur-graf-stupen-pod kur-graf-skala-barva">barva pole: ${SEMAFOR[i]}</span>` : ''}</span></li>`).join('')}
     </ol>`;
   }
   return `<ol class="kur-graf-stupne kur-graf-stupne--${variant}" style="--n:${n}">${steps.map((s, i) => `

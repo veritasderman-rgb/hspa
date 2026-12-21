@@ -25,7 +25,8 @@ const ref = {
   kauzy: new Set(cti('data/kauzy.json').kauzy.map(k => k.id)),
   indikatory: new Set(cti('data/indicators.json').indicators.map(i => i.id)),
   clanky: new Set(seznam(cti('data/articles.json'), 'articles')
-    .filter(a => a.published === true || a.published === 'True')
+    // Stejně jako isArticleVisible (src/page-shared.js): skrytý je jen článek s published === false.
+    .filter(a => a.published !== false && a.published !== 'False')
     .map(a => String(a.slug).replace(/\.html$/, ''))),
 };
 
@@ -218,7 +219,12 @@ test('kroky modulu: přehled, lekce s videi, souvislosti a kvíz', async () => {
     assert.equal(kroky[0].id, 'prehled');
     assert.equal(kroky.at(-1).id, 'kviz');
     assert.equal(new Set(kroky.map(k => k.id)).size, kroky.length);
-    for (const k of kroky.filter(x => x.typ === 'lekce')) assert.ok(k.videa.length >= 1 && /min/.test(k.popis), `${m.id} ${k.id}`);
+    // Moduly prvního vydání mají video u každé lekce; novější modul smí být zatím bez videí,
+    // pak ale nesmí mít videa jen u některých lekcí a popis lekce říká aspoň délku čtení.
+    const sVideem = kroky.filter(x => x.typ === 'lekce' && x.videa.length).length;
+    if (m.cislo <= 8) assert.equal(sVideem, m.lekce.length, `${m.id}: video u každé lekce`);
+    else assert.ok(sVideem === 0 || sVideem === m.lekce.length, `${m.id}: videa buď u všech lekcí, nebo u žádné`);
+    for (const k of kroky.filter(x => x.typ === 'lekce')) assert.ok(/min/.test(k.popis), `${m.id} ${k.id}`);
   }
   const kroky = krokyModulu(kurz.moduly[0], null);
   assert.equal(platnyKrok(kroky, 'l2'), 'l2');

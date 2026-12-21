@@ -562,6 +562,8 @@ const TVAR_OBRAZKU = {
     const ch = [];
     if (!['schody', 'pyramida', 'skala'].includes(d.variant)) ch.push('stupne: variant má být schody, pyramida nebo skala');
     if (!rozsah(d.steps, 3, 5)) return [...ch, 'stupne: 3 až 5 stupňů (steps)'];
+    // Barevný semafor (značení potravin A až E) je jediná povolená barevná rampa a jen u škály o pěti stupních.
+    if (d.ramp !== undefined && (d.ramp !== 'semafor' || d.variant !== 'skala' || d.steps.length !== 5)) ch.push('stupne: ramp smí být jen "semafor" u varianty skala s pěti stupni');
     d.steps.forEach((s, i) => { if (!jeText(s?.label, 80) || !volText(s?.sub, 160) || !volText(s?.tag, 12)) ch.push(`stupne: stupeň ${i + 1} potřebuje label (sub a tag jako text)`); });
     return ch;
   },

@@ -398,6 +398,15 @@ details.kur-zdroje > summary { font-family: var(--sans); font-size: 14px; color:
 .kur-graf-skala-pole--2 { background: var(--graf-2); color: var(--ink); }
 .kur-graf-skala-pole--3 { background: var(--graf-1); color: var(--paper); }
 .kur-graf-skala-pole--4 { background: var(--ink); color: var(--paper); }
+/* Semafor značení potravin (ramp: "semafor"): jediné místo, kde obrázek kurzu nese barvy mimo tokeny.
+   Jsou to barvy samotného značení, stejné ve světlém i tmavém režimu; barvu vždy říká i text pod škálou. */
+.kur-graf-skala-pole--s0 { background: #038141; color: #fff; }
+.kur-graf-skala-pole--s1 { background: #85bb2f; color: #1f1a14; }
+.kur-graf-skala-pole--s2 { background: #fecb02; color: #1f1a14; }
+.kur-graf-skala-pole--s3 { background: #ee8100; color: #1f1a14; }
+.kur-graf-skala-pole--s4 { background: #e63e11; color: #fff; }
+.kur-graf-skala--semafor .kur-graf-skala-pole { border-color: transparent; }
+.kur-graf-skala-barva { font-size: 12px; letter-spacing: .02em; }
 .kur-graf-skala-pole--hi { outline: 3px solid var(--red); outline-offset: 2px; z-index: 1; margin-bottom: 0; }
 .kur-graf-skala-pole--hi::after { content: ''; position: absolute; left: 50%; bottom: -15px; margin-left: -6px; border: 6px solid transparent; border-bottom-color: var(--red); border-top: 0; }
 .kur-graf-skala-popis { display: grid; gap: 8px; }

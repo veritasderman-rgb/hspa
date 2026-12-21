@@ -3655,6 +3655,3560 @@
     "zdroj": "Ministerstvo zdravotnictví; HSPA Monitor",
     "ze_scenare": "kurz-jak-vznika-zmena-l5-b#4"
    }
+  ],
+  "verejne-zdravi": [
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "karty",
+    "titulek": "Co smí krajská hygienická stanice sama nařídit",
+    "data": {
+     "cards": [
+      {
+       "title": "Provoz",
+       "text": "pozastavit činnost do odstranění závady"
+      },
+      {
+       "title": "Pitná voda",
+       "text": "zakázat používání nejakostní vody"
+      },
+      {
+       "title": "Výrobek",
+       "text": "nařídit jeho stažení z trhu"
+      },
+      {
+       "title": "Epidemie",
+       "text": "na svém území zavřít školu nebo zakázat hromadnou akci"
+      }
+     ],
+     "note": "Mimořádné očkování jen s předchozím povolením ministerstva."
+    },
+    "zdroj": "zákon č. 258/2000 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 3,
+    "typ": "organigram",
+    "titulek": "Ministerstvo a hygiena nařizují, ústavy měří a radí",
+    "data": {
+     "nodes": [
+      {
+       "id": "mz",
+       "label": "Ministerstvo zdravotnictví",
+       "sub": "řídí, nařizuje celostátně"
+      },
+      {
+       "id": "khs",
+       "label": "Krajské hygienické stanice",
+       "sub": "nařizují a dozorují",
+       "parent": "mz",
+       "hi": true
+      },
+      {
+       "id": "zu",
+       "label": "Zdravotní ústavy",
+       "sub": "vyšetřují a měří",
+       "parent": "mz"
+      },
+      {
+       "id": "szu",
+       "label": "Státní zdravotní ústav",
+       "sub": "radí a dává metodiku",
+       "parent": "mz"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 258/2000 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 4,
+    "typ": "tok",
+    "titulek": "Návrh novely: tři druhy institucí by nahradil jeden úřad",
+    "data": {
+     "nodes": [
+      {
+       "id": "khs",
+       "label": "Krajské hygienické stanice",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "zu",
+       "label": "Zdravotní ústavy",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "id": "szu",
+       "label": "Státní zdravotní ústav",
+       "col": 0,
+       "row": 2
+      },
+      {
+       "id": "niv",
+       "label": "Institut veřejného zdraví",
+       "sub": "národní, zatím jen návrh",
+       "col": 1,
+       "row": 1,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "khs",
+       "to": "niv",
+       "dash": true
+      },
+      {
+       "from": "zu",
+       "to": "niv",
+       "dash": true
+      },
+      {
+       "from": "szu",
+       "to": "niv",
+       "dash": true
+      }
+     ]
+    },
+    "zdroj": "legislativní přehled MZ, prosinec 2026",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 0,
+    "typ": "cesta",
+    "titulek": "Cesta hlášení infekce z ordinace na hygienu",
+    "data": {
+     "stops": [
+      {
+       "label": "Lékař zjistí nákazu",
+       "sub": "i podezření nebo úmrtí"
+      },
+      {
+       "label": "Neprodlené hlášení",
+       "sub": "do registru nebo na tiskopise"
+      },
+      {
+       "label": "Hygienická stanice",
+       "sub": "podle místa výskytu, dává pokyny"
+      }
+     ],
+     "token": {
+      "label": "hlášení"
+     }
+    },
+    "zdroj": "zákon č. 258/2000 Sb., vyhláška č. 306/2012 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "cesta",
+    "titulek": "Jak se pacient brání proti opatření, které nařídil lékař",
+    "data": {
+     "stops": [
+      {
+       "label": "Lékař nařídí opatření",
+       "sub": "platí od předání"
+      },
+      {
+       "label": "Pacient žádá přezkum",
+       "sub": "do tří pracovních dnů"
+      },
+      {
+       "label": "Lékař postoupí věc",
+       "sub": "když nevyhoví úplně, do tří pracovních dnů"
+      },
+      {
+       "label": "Hygiena rozhodne",
+       "sub": "bez dalšího odvolání"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 258/2000 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Kolik hrozí za chybějící povinné očkování dítěte",
+    "data": {
+     "bars": [
+      {
+       "label": "Rodič",
+       "value": 10000,
+       "text": "do 10 000 Kč"
+      },
+      {
+       "label": "Mateřská škola, dět. skupina",
+       "value": 500000,
+       "text": "do 500 000 Kč"
+      },
+      {
+       "label": "Poskytovatel zdravot. služeb",
+       "value": 1000000,
+       "text": "do milionu Kč",
+       "hi": true
+      }
+     ],
+     "note": "Horní hranice pokut."
+    },
+    "zdroj": "zákon č. 258/2000 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 0,
+    "typ": "rozpad",
+    "titulek": "Kdo dodal údaje o kvalitě pitné vody za rok 2024",
+    "data": {
+     "total": {
+      "label": "Rozbory pitné vody",
+      "text": "1 477 271 hodnot",
+      "value": 100
+     },
+     "parts": [
+      {
+       "label": "Provozovatelé vodovodů",
+       "value": 98.2,
+       "text": "přes 98 %",
+       "hi": true
+      },
+      {
+       "label": "Hygienická služba",
+       "value": 1.8,
+       "text": "necelá dvě procenta"
+      }
+     ]
+    },
+    "zdroj": "Státní zdravotní ústav",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "cislo",
+    "titulek": "Kolik lidí žije v nočním hluku 55 decibelů a víc",
+    "data": {
+     "value": "770 771",
+     "label": "lidí v mapovaných oblastech, asi sedm procent obyvatel",
+     "items": [
+      "1 616 školských zařízení",
+      "111 zdravotnických zařízení",
+      "mapy z roku 2022"
+     ]
+    },
+    "zdroj": "hlukové mapy MZ, zpracování tohoto webu",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 3,
+    "typ": "karty",
+    "titulek": "Dozor nad tábory v létě 2026",
+    "data": {
+     "cards": [
+      {
+       "title": "Ohlášené tábory",
+       "text": "s 204 770 dětmi",
+       "value": "2 608"
+      },
+      {
+       "title": "Kontroly",
+       "text": "provedly hygienické stanice",
+       "value": "1 364"
+      },
+      {
+       "title": "Pokuty",
+       "text": "celkem za 170 500 korun",
+       "value": "53"
+      },
+      {
+       "title": "Zákazy vody",
+       "text": "k pití",
+       "value": "v pěti případech"
+      }
+     ]
+    },
+    "zdroj": "hygienické stanice, sezona 2026",
+    "ze_scenare": "vlastni"
+   }
+  ],
+  "prevence-mimo-ordinaci": [
+   {
+    "lekce": 1,
+    "po_odstavci": 0,
+    "typ": "stupne",
+    "titulek": "Čtyři patra prevence: od podmínek rizika po následky nemoci",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "Primordiální",
+       "sub": "daně a omezení reklamy na tabák",
+       "hi": true
+      },
+      {
+       "label": "Primární",
+       "sub": "očkování, poradenství o rizicích"
+      },
+      {
+       "label": "Sekundární",
+       "sub": "včasný záchyt, hlavně screening"
+      },
+      {
+       "label": "Terciární",
+       "sub": "rehabilitace a jiné zmírnění následků"
+      }
+     ]
+    },
+    "zdroj": "učebnice prevence, WHO",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "karty",
+    "titulek": "Kdo má v ruce který nástroj prevence",
+    "data": {
+     "cards": [
+      {
+       "title": "Stát",
+       "text": "zákonem zakazuje kouření a prodej alkoholu na vyjmenovaných místech",
+       "hi": true
+      },
+      {
+       "title": "Obec",
+       "text": "vyhláškou může zakázat alkohol nebo kouření na veřejných místech"
+      },
+      {
+       "title": "Zaměstnavatel",
+       "text": "odpovídá za pracoviště a zajišťuje pracovnělékařské služby"
+      },
+      {
+       "title": "Lékař",
+       "text": "očkuje, zve na screening, pečuje o chronicky nemocné"
+      }
+     ]
+    },
+    "zdroj": "text zákonů citovaných v lekci",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "stupne",
+    "titulek": "Čtyři kategorie práce a kdo o zařazení rozhoduje",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "První",
+       "sub": "všechny ostatní práce"
+      },
+      {
+       "label": "Druhá",
+       "sub": "zařazuje zaměstnavatel a oznámí to hygieně"
+      },
+      {
+       "label": "Třetí",
+       "sub": "rozhoduje hygiena, riziková práce"
+      },
+      {
+       "label": "Čtvrtá",
+       "sub": "rozhoduje hygiena, riziková práce",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "zákon č. 258/2000 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Čím rizikovější práce, tím častější prohlídky",
+    "data": {
+     "head": [
+      "Kategorie",
+      "Dohled na pracovišti",
+      "Periodická prohlídka"
+     ],
+     "rows": [
+      [
+       "Čtvrtá",
+       "aspoň jednou za tři roky",
+       "každý rok"
+      ],
+      [
+       "Třetí",
+       "aspoň jednou za tři roky",
+       "jednou za dva roky"
+      ],
+      [
+       "Druhá riziková",
+       "aspoň jednou za tři roky",
+       "jednou za dva roky"
+      ],
+      [
+       "První a druhá neriziková",
+       "jen na vyžádání",
+       "na písemnou žádost"
+      ]
+     ]
+    },
+    "zdroj": "vyhláška č. 79/2013 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 3,
+    "typ": "osa",
+    "titulek": "Jak se v poslední době měnila pravidla pracovních prohlídek",
+    "data": {
+     "points": [
+      {
+       "date": "1. června 2025",
+       "label": "Vstupní prohlídka v první kategorii často dobrovolná"
+      },
+      {
+       "date": "30. září 2025",
+       "label": "Úleva pro dohody mimo rizikové práce"
+      },
+      {
+       "date": "1. ledna 2026",
+       "label": "Nově sledování při expozici olovu a diisokyanátům"
+      }
+     ]
+    },
+    "zdroj": "novely citované v lekci",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "osa",
+    "titulek": "Nová pravidla pro školní jídelny nabíhají postupně",
+    "data": {
+     "points": [
+      {
+       "date": "1. září 2025",
+       "label": "Účinná novela: méně soli a přidaného cukru"
+      },
+      {
+       "date": "4. prosince 2026",
+       "label": "Vychází vyhláška č. 247/2026 Sb."
+      },
+      {
+       "date": "31. srpna 2027",
+       "label": "Poslední den, kdy lze vařit podle starých pravidel"
+      },
+      {
+       "date": "1. září 2027",
+       "label": "Účinnost vyhlášky č. 247/2026 Sb.",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "Sbírka zákonů, MŠMT a MZ",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 3,
+    "typ": "stupne",
+    "titulek": "Nutri-Score: semafor na obalu od A po E",
+    "data": {
+     "variant": "skala",
+     "ramp": "semafor",
+     "steps": [
+      {
+       "label": "Tmavě zelená",
+       "tag": "A"
+      },
+      {
+       "label": "Druhý stupeň",
+       "tag": "B"
+      },
+      {
+       "label": "Prostřední",
+       "tag": "C"
+      },
+      {
+       "label": "Čtvrtý stupeň",
+       "tag": "D"
+      },
+      {
+       "label": "Tmavě oranžová",
+       "tag": "E"
+      }
+     ]
+    },
+    "zdroj": "Santé publique France",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Denně kouřících dospělých v Česku ubylo",
+    "data": {
+     "bars": [
+      {
+       "label": "2012",
+       "value": 23,
+       "text": "23 %",
+       "mute": true
+      },
+      {
+       "label": "2024",
+       "value": 16,
+       "text": "šestnáct procent",
+       "hi": true
+      }
+     ],
+     "note": "Podíl dospělých, kteří kouří denně."
+    },
+    "zdroj": "OECD, profil Česka",
+    "ze_scenare": "vlastni"
+   }
+  ],
+  "determinanty-zdravi": [
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "stupne",
+    "titulek": "Duha z roku 1991: vrstvy vlivů od člověka po celou společnost",
+    "data": {
+     "variant": "pyramida",
+     "steps": [
+      {
+       "label": "Člověk",
+       "sub": "věk, pohlaví, vrozené dispozice",
+       "hi": true
+      },
+      {
+       "label": "Životní styl"
+      },
+      {
+       "label": "Sociální a komunitní vazby"
+      },
+      {
+       "label": "Životní a pracovní podmínky",
+       "sub": "patří sem i zdravotní služby"
+      },
+      {
+       "label": "Obecné podmínky",
+       "sub": "socioekonomické, kulturní a environmentální"
+      }
+     ]
+    },
+    "zdroj": "model Dahlgrena a Whiteheadové",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Kolik předčasných úmrtí v USA jde na vrub péče a kolik chování: rozpětí odhadů",
+    "data": {
+     "bars": [
+      {
+       "label": "Péče: nejnižší odhad",
+       "value": 0,
+       "text": "0 %",
+       "mute": true
+      },
+      {
+       "label": "Péče: nejvyšší odhad",
+       "value": 17,
+       "text": "17 %",
+       "hi": true
+      },
+      {
+       "label": "Chování: nejnižší odhad",
+       "value": 16,
+       "text": "16 %",
+       "mute": true
+      },
+      {
+       "label": "Chování: nejvyšší odhad",
+       "value": 65,
+       "text": "65 %"
+      }
+     ],
+     "note": "Čtyři metody odhadu na amerických datech. U péče se autoři přiklánějí k hodnotě kolem deseti procent. Neplatí pro zdraví jako celek ani pro Česko."
+    },
+    "zdroj": "recenzovaný přehled čtyř metod, 2019",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 4,
+    "typ": "sloupce",
+    "titulek": "Odvratitelná úmrtí do 75 let na 100 000 obyvatel, Česko a EU v roce 2023",
+    "data": {
+     "bars": [
+      {
+       "label": "Preventabilní, Česko",
+       "value": 174,
+       "text": "174",
+       "hi": true
+      },
+      {
+       "label": "Preventabilní, průměr EU",
+       "value": 151,
+       "text": "151",
+       "mute": true
+      },
+      {
+       "label": "Léčitelná, Česko",
+       "value": 107,
+       "text": "107",
+       "hi": true
+      },
+      {
+       "label": "Léčitelná, průměr EU",
+       "value": 87,
+       "text": "87",
+       "mute": true
+      }
+     ],
+     "note": "Preventabilním má zabránit veřejné zdraví a primární prevence, léčitelným včasná a účinná léčba. V Česku tvoří preventabilní 62 procent odvratitelných úmrtí."
+    },
+    "zdroj": "Eurostat",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Naděje dožití mužů při narození podle vzdělání, rok 2025",
+    "data": {
+     "bars": [
+      {
+       "label": "Základní",
+       "value": 68.7,
+       "text": "68,7 roku",
+       "hi": true
+      },
+      {
+       "label": "Střední bez maturity",
+       "value": 75.9,
+       "text": "75,9 roku"
+      },
+      {
+       "label": "S maturitou",
+       "value": 79.6,
+       "text": "79,6 roku"
+      },
+      {
+       "label": "Vysokoškolské",
+       "value": 82.5,
+       "text": "82,5 roku"
+      }
+     ],
+     "note": "Mezi krajními skupinami je 13,8 roku. U žen 77,9 a 86,5 roku, rozdíl 8,6 roku. Vzdělání je ukazatel postavení, ne přímá příčina; jde o odhad."
+    },
+    "zdroj": "Český statistický úřad",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 4,
+    "typ": "sloupce",
+    "titulek": "Naděje dožití v okresech na opačných koncích, pětiletí 2021 až 2025",
+    "data": {
+     "bars": [
+      {
+       "label": "Muži, okres Most",
+       "value": 73.1,
+       "text": "73,1 roku",
+       "hi": true
+      },
+      {
+       "label": "Muži, okres Praha-západ",
+       "value": 78.5,
+       "text": "78,5 roku"
+      },
+      {
+       "label": "Ženy, okres Most",
+       "value": 79.5,
+       "text": "79,5 roku",
+       "hi": true
+      },
+      {
+       "label": "Ženy, Praha",
+       "value": 83.8,
+       "text": "83,8 roku"
+      }
+     ],
+     "note": "Rozdíl je 5,5 roku u mužů a 4,3 roku u žen. Do pětiletí spadá pandemický rok 2021."
+    },
+    "zdroj": "Český statistický úřad, úmrtnostní tabulky",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 5,
+    "typ": "sloupce",
+    "titulek": "Dlouhodobé omezení kvůli zdraví podle příjmu domácnosti, rok 2025",
+    "data": {
+     "bars": [
+      {
+       "label": "Česko, nejchudší pětina",
+       "value": 26.6,
+       "text": "26,6 %",
+       "hi": true
+      },
+      {
+       "label": "Česko, nejbohatší pětina",
+       "value": 11.2,
+       "text": "11,2 %"
+      },
+      {
+       "label": "EU, nejchudší pětina",
+       "value": 24.6,
+       "text": "24,6 %",
+       "mute": true
+      },
+      {
+       "label": "EU, nejbohatší pětina",
+       "value": 11.1,
+       "text": "11,1 %",
+       "mute": true
+      }
+     ],
+     "note": "Podíl lidí ve věku 16 až 64 let. Delší pruh znamená horší zdraví."
+    },
+    "zdroj": "Eurostat",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Kdo v Česku denně kouří: podíl podle vzdělání, šetření 2019",
+    "data": {
+     "bars": [
+      {
+       "label": "Nejvýše základní",
+       "value": 21.8,
+       "text": "21,8 %"
+      },
+      {
+       "label": "Střední",
+       "value": 23,
+       "text": "23,0 %"
+      },
+      {
+       "label": "Terciární",
+       "value": 8,
+       "text": "8,0 %",
+       "hi": true
+      }
+     ],
+     "note": "Průměr EU: 19,4, 23,0 a 13,4 procenta. Terciární vzdělání je vysokoškolské a vyšší odborné."
+    },
+    "zdroj": "Eurostat, evropské šetření o zdraví",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "tabulka",
+    "titulek": "Obezita podle vzdělání v roce 2019: obraz méně přímočarý",
+    "data": {
+     "head": [
+      "Vzdělání",
+      "Česko",
+      "EU"
+     ],
+     "rows": [
+      [
+       "Nejvýše základní",
+       "18,1 %",
+       "18,4 %"
+      ],
+      [
+       "Střední",
+       "21,4 %",
+       "17,1 %"
+      ],
+      [
+       "Terciární",
+       "13,2 %",
+       "11,4 %"
+      ]
+     ]
+    },
+    "zdroj": "Eurostat, evropské šetření o zdraví",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Rozdíl v úmrtnosti na rakovinu mezi méně a více vzdělanými muži",
+    "data": {
+     "bars": [
+      {
+       "label": "Česko",
+       "value": 559,
+       "text": "559",
+       "hi": true
+      },
+      {
+       "label": "Švédsko",
+       "value": 110,
+       "text": "110"
+      }
+     ],
+     "note": "Absolutní rozdíl v počtu úmrtí na 100 000 osoboroků, muži ve věku 40 až 79 let, data za roky 1990 až 2015. Nejvíc přispívala rakovina plic."
+    },
+    "zdroj": "studie 18 evropských zemí",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Nenaplněná potřeba lékařského vyšetření podle příjmu, rok 2025",
+    "data": {
+     "bars": [
+      {
+       "label": "Česko, nejchudší pětina",
+       "value": 0.6,
+       "text": "0,6 %",
+       "hi": true
+      },
+      {
+       "label": "Česko, nejbohatší pětina",
+       "value": 0.2,
+       "text": "0,2 %",
+       "hi": true
+      },
+      {
+       "label": "EU, nejchudší pětina",
+       "value": 3.7,
+       "text": "3,7 %",
+       "mute": true
+      },
+      {
+       "label": "EU, nejbohatší pětina",
+       "value": 1.4,
+       "text": "1,4 %",
+       "mute": true
+      }
+     ],
+     "note": "Kvůli ceně, vzdálenosti nebo čekání. Celkem 0,3 procenta v Česku a 2,4 procenta v EU."
+    },
+    "zdroj": "Eurostat",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Podíl dospělých s omezenou zdravotní gramotností ve dvou šetřeních",
+    "data": {
+     "bars": [
+      {
+       "label": "Sběr v prosinci 2014",
+       "value": 59.4,
+       "text": "59,4 %",
+       "mute": true
+      },
+      {
+       "label": "Šetření 2020",
+       "value": 47,
+       "text": "47 %",
+       "hi": true
+      }
+     ],
+     "note": "V roce 2020 odpovídalo 1 650 respondentů."
+    },
+    "zdroj": "šetření zdravotní gramotnosti",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 2,
+    "typ": "tok",
+    "titulek": "Co podle vládní strategie přispívá k chudobě a nerovnosti",
+    "data": {
+     "nodes": [
+      {
+       "id": "dluh",
+       "label": "Nadměrné zadlužení",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "bezd",
+       "label": "Bezdomovectví",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "id": "lok",
+       "label": "Sociálně vyloučené lokality",
+       "sub": "jejich počet roste",
+       "col": 0,
+       "row": 2
+      },
+      {
+       "id": "chud",
+       "label": "Chudoba a nerovnost",
+       "col": 1,
+       "row": 1,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "dluh",
+       "to": "chud"
+      },
+      {
+       "from": "bezd",
+       "to": "chud"
+      },
+      {
+       "from": "lok",
+       "to": "chud"
+      }
+     ]
+    },
+    "zdroj": "Strategický rámec Zdraví 2035",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Cíl do roku 2035: méně lidí s dlouhodobým omezením v obou pětinách",
+    "data": {
+     "bars": [
+      {
+       "label": "Nejchudší pětina, rok 2017",
+       "value": 23.2,
+       "text": "23,2 %",
+       "hi": true
+      },
+      {
+       "label": "Nejchudší pětina, cíl 2035",
+       "value": 19,
+       "text": "19 %"
+      },
+      {
+       "label": "Nejbohatší pětina, rok 2017",
+       "value": 12,
+       "text": "12,0 %",
+       "hi": true
+      },
+      {
+       "label": "Nejbohatší pětina, cíl 2035",
+       "value": 10,
+       "text": "10 %"
+      }
+     ],
+     "note": "Lidé ve věku 25 až 64 let. Rozdíl klesne z 11,2 na 9 procentních bodů, poměr zůstane 1,9krát."
+    },
+    "zdroj": "Strategický rámec Zdraví 2035",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "karty",
+    "titulek": "Páky leží většinou mimo resort zdravotnictví",
+    "data": {
+     "cards": [
+      {
+       "title": "Stát",
+       "text": "zákonem stanoví sazby spotřební daně; tiché víno má nula korun za hektolitr, šumivé 2 340 korun",
+       "hi": true
+      },
+      {
+       "title": "Obec",
+       "text": "pečuje o bydlení, ochranu a rozvoj zdraví, dopravu a vzdělávání"
+      },
+      {
+       "title": "Kraj",
+       "text": "pečuje o všestranný rozvoj území a potřeby občanů"
+      },
+      {
+       "title": "Zdravotní pojišťovny",
+       "text": "mohou platit preventivní programy z fondu prevence"
+      }
+     ]
+    },
+    "zdroj": "zákony citované v lekci",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 5,
+    "typ": "tabulka",
+    "titulek": "Kde se dopad na zdraví posuzuje povinně a kde ne",
+    "data": {
+     "head": [
+      "Co se posuzuje",
+      "Dopad na zdraví"
+     ],
+     "rows": [
+      [
+       "Vyjmenované záměry a koncepce",
+       "ano, vlivy na obyvatelstvo a veřejné zdraví"
+      ],
+      [
+       "Návrhy zákonů a vyhlášek",
+       "ne, jen uvnitř dopadů na životní prostředí"
+      ]
+     ]
+    },
+    "zdroj": "zákon o posuzování vlivů, zásady hodnocení dopadů regulace",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 6,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Finsko po 35 letech: pokles koronární úmrtnosti mužů středního věku",
+    "data": {
+     "bars": [
+      {
+       "label": "Skutečný pokles",
+       "value": 80,
+       "text": "o 80 procent",
+       "hi": true,
+       "inner": {
+        "label": "pokles, který by vysvětlily změny rizikových faktorů",
+        "value": 60,
+        "text": "o 60 procent"
+       }
+      }
+     ],
+     "note": "Rizikové faktory: cholesterol, krevní tlak a u mužů kouření. Pozorovací studie, vliv projektu od ostatních změn neoddělí."
+    },
+    "zdroj": "vyhodnocení projektu Severní Karélie",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 6,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Skotsko: 32 měsíců s minimální cenou alkoholu",
+    "data": {
+     "bars": [
+      {
+       "label": "Úmrtí plně přičitatelná alkoholu",
+       "value": 13.4,
+       "text": "pokles o 13,4 %",
+       "hi": true
+      },
+      {
+       "label": "Hospitalizace",
+       "value": 4.1,
+       "text": "pokles o 4,1 %",
+       "mute": true
+      }
+     ],
+     "note": "Srovnání s Anglií. U úmrtí 95% interval spolehlivosti 8,3 až 18,4 procenta; pokles hospitalizací nebyl statisticky průkazný."
+    },
+    "zdroj": "studie v časopise Lancet",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 6,
+    "po_odstavci": 3,
+    "typ": "tabulka",
+    "titulek": "Dva zahraniční příklady: nástroj mimo zdravotnictví, výsledek v úmrtích",
+    "data": {
+     "head": [
+      "",
+      "Finsko",
+      "Skotsko"
+     ],
+     "rows": [
+      [
+       "Nástroj",
+       "dlouhodobá a široká prevence",
+       "minimální cena alkoholu"
+      ],
+      [
+       "Sledování",
+       "35 let",
+       "32 měsíců"
+      ],
+      [
+       "Výsledek",
+       "koronární úmrtnost nižší o 80 procent",
+       "úmrtí z alkoholu nižší o 13,4 procenta"
+      ]
+     ]
+    },
+    "zdroj": "studie citované v lekci",
+    "ze_scenare": "vlastni"
+   }
+  ],
+  "epidemiologie-cisla": [
+   {
+    "lekce": 1,
+    "po_odstavci": 0,
+    "typ": "tabulka",
+    "titulek": "Tři čísla, tři různé zlomky: kdo je nahoře, kdo dole",
+    "data": {
+     "head": [
+      "Nemoc a rok",
+      "Hodnota",
+      "Jmenovatel"
+     ],
+     "rows": [
+      [
+       "Hepatitida A, 2025",
+       "29,9 hlášeného případu",
+       "100 tisíc obyvatel"
+      ],
+      [
+       "Demence, 2024",
+       "60,2 léčeného člověka",
+       "tisíc lidí starších 65 let"
+      ],
+      [
+       "Infarkt, 2024",
+       "4,57 procenta zemřelých",
+       "hospitalizovaní s infarktem"
+      ]
+     ]
+    },
+    "zdroj": "data tohoto webu, ÚZIS",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "vypocet",
+    "titulek": "Úmrtnost a smrtnost na jednom městě s 10 000 obyvateli",
+    "data": {
+     "lines": [
+      {
+       "text": "Onemocní 100 lidí a 5 z nich zemře",
+       "note": "ilustrativní příklad"
+      },
+      {
+       "text": "Úmrtnost: 5 z 10 000 = 0,05 procenta",
+       "note": "zemřelí k celé populaci"
+      },
+      {
+       "text": "Smrtnost: 5 ze 100 = 5 procent",
+       "note": "zemřelí k těm, kdo nemoc mají",
+       "result": true
+      }
+     ]
+    },
+    "zdroj": "příklad z lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Stejná nemoc, jiná smrtnost: záleží, kolik nemocných se zachytí",
+    "data": {
+     "bars": [
+      {
+       "label": "Zachyceno všech 100 nemocných",
+       "value": 5,
+       "text": "5 procent"
+      },
+      {
+       "label": "Zachyceno jen 50 nemocných",
+       "value": 10,
+       "text": "10 procent",
+       "hi": true
+      }
+     ],
+     "note": "V obou případech zemřelo 5 lidí. Mění se jen jmenovatel."
+    },
+    "zdroj": "příklad z lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 0,
+    "typ": "tabulka",
+    "titulek": "Dvě města s 10 000 obyvateli a stejným rizikem v každém věku",
+    "data": {
+     "head": [
+      "",
+      "První město",
+      "Druhé město"
+     ],
+     "rows": [
+      [
+       "Mladší obyvatelé",
+       "9 000",
+       "5 000"
+      ],
+      [
+       "Starší obyvatelé",
+       "1 000",
+       "5 000"
+      ],
+      [
+       "Zemřelí mladší",
+       "9",
+       "5"
+      ],
+      [
+       "Zemřelí starší",
+       "10",
+       "50"
+      ],
+      [
+       "Zemřelí celkem",
+       "19",
+       "55"
+      ]
+     ]
+    },
+    "zdroj": "ilustrativní příklad z lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Hrubá míra klame: zemřelí na 10 000 obyvatel ve dvou městech",
+    "data": {
+     "bars": [
+      {
+       "label": "První město, víc mladších",
+       "value": 19,
+       "text": "19"
+      },
+      {
+       "label": "Druhé město, víc starších",
+       "value": 55,
+       "text": "55",
+       "hi": true
+      }
+     ],
+     "note": "Po přepočtu na jednu společnou věkovou strukturu by standardizovaná míra vyšla v obou městech stejně."
+    },
+    "zdroj": "ilustrativní příklad z lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Meningokokové infekce v Česku: nárůst o polovinu, rozdíl osmi lidí",
+    "data": {
+     "bars": [
+      {
+       "label": "Rok 2024",
+       "value": 16,
+       "text": "16 hlášení",
+       "mute": true
+      },
+      {
+       "label": "Rok 2025",
+       "value": 24,
+       "text": "24 hlášení",
+       "hi": true
+      }
+     ],
+     "note": "Číslo z malého počtu případů bez intervalu spolehlivosti je ilustrace, ne důkaz změny."
+    },
+    "zdroj": "ISIN, otevřená data ÚZIS",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Hepatitida A v roce 2025: hlášené případy na 100 tisíc obyvatel",
+    "data": {
+     "bars": [
+      {
+       "label": "Praha",
+       "value": 98.4,
+       "text": "98,4",
+       "hi": true
+      },
+      {
+       "label": "Celá země",
+       "value": 29.9,
+       "text": "29,9"
+      }
+     ],
+     "note": "Relativně 3,3krát víc. Absolutně deset lidí z deseti tisíc za rok proti třem, rozdíl je sedm lidí z deseti tisíc."
+    },
+    "zdroj": "ISIN, otevřená data ÚZIS",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "rozpad",
+    "titulek": "Mamografický screening: o 20 procent nižší riziko v absolutních číslech",
+    "data": {
+     "total": {
+      "label": "Ženy zvané dvacet let",
+      "text": "10 000",
+      "value": 10000
+     },
+     "parts": [
+      {
+       "label": "Odvrácená úmrtí na rakovinu prsu",
+       "value": 43,
+       "text": "43",
+       "hi": true
+      },
+      {
+       "label": "Ostatní zvané ženy",
+       "value": 9957,
+       "text": "zbytek z 10 000"
+      }
+     ],
+     "note": "Relativní riziko 0,80. První dílek je v pruhu sotva vidět: asi čtyři odvrácená úmrtí na tisíc žen."
+    },
+    "zdroj": "nezávislý britský panel, jedenáct randomizovaných studií",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "tok",
+    "titulek": "Matoucí faktor: hluk lékaře nepřivádí, obojí patří k velkým městům",
+    "data": {
+     "nodes": [
+      {
+       "id": "mesto",
+       "label": "Velké město",
+       "sub": "třetí veličina",
+       "col": 0,
+       "row": 0,
+       "hi": true
+      },
+      {
+       "id": "hluk",
+       "label": "Noční hluk",
+       "col": 1,
+       "row": 0
+      },
+      {
+       "id": "lek",
+       "label": "Lékaři na tisíc obyvatel",
+       "col": 1,
+       "row": 1
+      }
+     ],
+     "edges": [
+      {
+       "from": "mesto",
+       "to": "hluk"
+      },
+      {
+       "from": "mesto",
+       "to": "lek"
+      },
+      {
+       "from": "hluk",
+       "to": "lek",
+       "label": "korelace 0,75",
+       "dash": true
+      }
+     ]
+    },
+    "zdroj": "krajské souvislosti na tomto webu",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 1,
+    "typ": "tok",
+    "titulek": "Test s 90% senzitivitou i specificitou: z 1 080 pozitivních má nemoc 90",
+    "data": {
+     "nodes": [
+      {
+       "id": "vse",
+       "label": "10 000 vyšetřených",
+       "sub": "nemoc má jeden ze sta",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "nem",
+       "label": "100 nemocných",
+       "col": 1,
+       "row": 0
+      },
+      {
+       "id": "zdr",
+       "label": "9 900 zdravých",
+       "col": 1,
+       "row": 1
+      },
+      {
+       "id": "tp",
+       "label": "90 test najde",
+       "col": 2,
+       "row": 0,
+       "hi": true
+      },
+      {
+       "id": "fp",
+       "label": "990 označí mylně",
+       "col": 2,
+       "row": 1
+      },
+      {
+       "id": "poz",
+       "label": "1 080 pozitivních",
+       "sub": "nemoc má 90, tedy jeden z dvanácti",
+       "col": 3,
+       "row": 0,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "vse",
+       "to": "nem"
+      },
+      {
+       "from": "vse",
+       "to": "zdr"
+      },
+      {
+       "from": "nem",
+       "to": "tp"
+      },
+      {
+       "from": "zdr",
+       "to": "fp"
+      },
+      {
+       "from": "tp",
+       "to": "poz"
+      },
+      {
+       "from": "fp",
+       "to": "poz"
+      }
+     ]
+    },
+    "zdroj": "ilustrativní výpočet z lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 3,
+    "typ": "rozpad",
+    "titulek": "Po pozitivním testu stolice: kdo má v datech následnou kolonoskopii",
+    "data": {
+     "total": {
+      "label": "Pozitivní testy v roce 2024",
+      "text": "61 695",
+      "value": 61695
+     },
+     "parts": [
+      {
+       "label": "S následnou kolonoskopií",
+       "value": 38081,
+       "text": "38 081, tedy 61,7 procenta",
+       "hi": true
+      },
+      {
+       "label": "Bez kolonoskopie v datech",
+       "value": 23614,
+       "text": "23 614"
+      }
+     ],
+     "note": "V roce 2010 mělo kolonoskopii 73,6 procenta. Kdo došel, čekal ve čtvrtém čtvrtletí 2024 průměrně 83 dní."
+    },
+    "zdroj": "otevřená data ÚZIS a ministerstva",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 4,
+    "typ": "osa",
+    "titulek": "Zkreslení časovým předstihem: delší přežití od diagnózy, stejně dlouhý život",
+    "data": {
+     "points": [
+      {
+       "date": "v 60 letech",
+       "label": "Diagnóza se screeningem: s diagnózou žije pět let",
+       "hi": true
+      },
+      {
+       "date": "v 63 letech",
+       "label": "Diagnóza bez screeningu: s diagnózou žije dva roky"
+      },
+      {
+       "date": "v 65 letech",
+       "label": "Úmrtí v obou případech"
+      }
+     ]
+    },
+    "zdroj": "příklad z lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "cesta",
+    "titulek": "Jak se z prohlídky zemřelého stane jedna příčina ve statistice",
+    "data": {
+     "stops": [
+      {
+       "label": "Lékař prohlédne tělo",
+       "sub": "vyplní List o prohlídce zemřelého"
+      },
+      {
+       "label": "Řetězec nemocí",
+       "sub": "všechno, co lékař zapsal"
+      },
+      {
+       "label": "Výběr základní příčiny",
+       "sub": "určuje ČSÚ, vybírá program IRIS"
+      },
+      {
+       "label": "Statistika příčin smrti",
+       "sub": "jedna příčina na jedno úmrtí",
+       "hi": true
+      }
+     ],
+     "token": {
+      "label": "List o prohlídce zemřelého"
+     }
+    },
+    "zdroj": "zákon o zdravotních službách, ČSÚ, ÚZIS",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Odvratitelná úmrtnost v roce 2023 na 100 tisíc obyvatel mladších 75 let",
+    "data": {
+     "bars": [
+      {
+       "label": "Preventabilní, Česko",
+       "value": 173.86,
+       "text": "173,86",
+       "hi": true
+      },
+      {
+       "label": "Preventabilní, průměr EU",
+       "value": 150.85,
+       "text": "150,85",
+       "mute": true
+      },
+      {
+       "label": "Léčitelná, Česko",
+       "value": 107.19,
+       "text": "107,19",
+       "hi": true
+      },
+      {
+       "label": "Léčitelná, průměr EU",
+       "value": 86.81,
+       "text": "86,81",
+       "mute": true
+      }
+     ],
+     "note": "Preventabilní úmrtnost je o 15 procent nad průměrem EU, léčitelná o 23 procent."
+    },
+    "zdroj": "Eurostat",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 3,
+    "typ": "tabulka",
+    "titulek": "Stejný název, jiné číslo: odvratitelná úmrtnost Česka podle dvou zdrojů",
+    "data": {
+     "head": [
+      "Zdroj",
+      "Preventabilní",
+      "Léčitelná"
+     ],
+     "rows": [
+      [
+       "Eurostat",
+       "173,86",
+       "107,19"
+      ],
+      [
+       "OECD",
+       "142",
+       "87"
+      ]
+     ]
+    },
+    "zdroj": "Eurostat; OECD, Health at a Glance",
+    "ze_scenare": "vlastni"
+   }
+  ],
+  "epidemiologie-nakazy": [
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "organigram",
+    "titulek": "Co tvoří Informační systém infekčních nemocí a kdo za něj odpovídá",
+    "data": {
+     "nodes": [
+      {
+       "id": "isin",
+       "label": "ISIN",
+       "sub": "správce ministerstvo, provozovatel ÚZIS",
+       "hi": true
+      },
+      {
+       "id": "pripady",
+       "label": "Registr případů infekcí a očkování",
+       "sub": "jádro systému",
+       "parent": "isin"
+      },
+      {
+       "id": "tbc",
+       "label": "Registr tuberkulózy",
+       "parent": "isin"
+      },
+      {
+       "id": "pohl",
+       "label": "Registr pohlavních nemocí",
+       "parent": "isin"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 258/2000 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "cesta",
+    "titulek": "Cesta hlášení: od ordinace a laboratoře až do evropské sítě",
+    "data": {
+     "stops": [
+      {
+       "label": "Lékař a laboratoř hlásí",
+       "sub": "laboratoř elektronicky přímo do registru"
+      },
+      {
+       "label": "Hygienická stanice šetří",
+       "sub": "ověřuje diagnózu, hledá ohnisko"
+      },
+      {
+       "label": "Zápis do ISIN",
+       "sub": "případ možný, pravděpodobný, nebo potvrzený"
+      },
+      {
+       "label": "Ministerstvo předává dál",
+       "sub": "do evropské sítě a systému včasného varování"
+      },
+      {
+       "label": "ECDC",
+       "sub": "provozuje evropskou síť dozoru",
+       "hi": true
+      }
+     ],
+     "token": {
+      "label": "hlášení infekce"
+     }
+    },
+    "zdroj": "zákon č. 258/2000 Sb., nařízení EU 2022/2371",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 4,
+    "typ": "sloupce",
+    "titulek": "Lymeská borelióza: skok v hlášeních udělal hlavně nový kanál",
+    "data": {
+     "bars": [
+      {
+       "label": "Rok 2024",
+       "value": 4029,
+       "text": "4 029 hlášení",
+       "mute": true
+      },
+      {
+       "label": "Rok 2025",
+       "value": 11384,
+       "text": "11 384 hlášení",
+       "hi": true,
+       "inner": {
+        "label": "novým kanálem z ordinací",
+        "value": 6744,
+        "text": "6 744"
+       }
+      }
+     ],
+     "note": "Lymeská borelióza a jiné spirochetové infekce. Bez automatizovaného hlášení by rok 2025 vyšel na 4 640."
+    },
+    "zdroj": "otevřená data ÚZIS z ISIN",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "ARI ve 49. týdnu 2026 proti obvyklému pásmu téhož týdne",
+    "data": {
+     "bars": [
+      {
+       "label": "Dolní hranice pásma",
+       "value": 1122,
+       "text": "1 122",
+       "mute": true
+      },
+      {
+       "label": "49. týden 2026",
+       "value": 1403,
+       "text": "1 403",
+       "hi": true
+      },
+      {
+       "label": "Horní hranice pásma",
+       "value": 1543,
+       "text": "1 543",
+       "mute": true
+      }
+     ],
+     "note": "Případy na 100 tisíc obyvatel; pásmo je 10. až 90. percentil ukončených sezon. ILI ve stejném týdnu: 55 případů, těsně nad horní hranicí pásma 54."
+    },
+    "zdroj": "geoportál ministerstva, výpočet webu",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Hlášené ARI na 100 tisíc podle věku v témže týdnu",
+    "data": {
+     "bars": [
+      {
+       "label": "Děti do pěti let",
+       "value": 4531,
+       "text": "4 531",
+       "hi": true
+      },
+      {
+       "label": "Lidé nad šedesát",
+       "value": 456,
+       "text": "456"
+      }
+     ],
+     "note": "Hlášená nemocnost měří i to, kdo k lékaři chodí."
+    },
+    "zdroj": "geoportál ministerstva",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 4,
+    "typ": "osa",
+    "titulek": "25 sezon jako měřítko: nejvyšší a nejnižší vrchol ARI a letošek",
+    "data": {
+     "points": [
+      {
+       "date": "únor 2005",
+       "label": "Nejvyšší týdenní vrchol: 3 039 případů na 100 tisíc"
+      },
+      {
+       "date": "sezona 2020/21",
+       "label": "Nejnižší vrchol: 663 případů, sezona covidových opatření"
+      },
+      {
+       "date": "49. týden 2026",
+       "label": "1 403 případů, uvnitř obvyklého pásma",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "geoportál ministerstva",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Hepatitida A: hlášené případy ve třech letech po sobě",
+    "data": {
+     "bars": [
+      {
+       "label": "Rok 2023",
+       "value": 65,
+       "text": "65",
+       "mute": true
+      },
+      {
+       "label": "Rok 2024",
+       "value": 636,
+       "text": "636"
+      },
+      {
+       "label": "Rok 2025",
+       "value": 3253,
+       "text": "3 253",
+       "hi": true,
+       "inner": {
+        "label": "Praha",
+        "value": 1376,
+        "text": "1 376"
+       }
+      }
+     ],
+     "note": "V Praze 98,4 případu na 100 tisíc obyvatel, v celé zemi 29,9. Nejvíc hlášení přišlo v říjnu 2025: 599."
+    },
+    "zdroj": "otevřená data ÚZIS z ISIN",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "cesta",
+    "titulek": "Vyšetřování ohniska: třináct kroků učebnice v pěti zastávkách",
+    "data": {
+     "stops": [
+      {
+       "label": "Potvrdit ohnisko a diagnózu",
+       "sub": "je případů víc než obvykle?"
+      },
+      {
+       "label": "Definice případu",
+       "sub": "a systematické hledání dalších nemocných"
+      },
+      {
+       "label": "Popis případů",
+       "sub": "podle času, místa a osob"
+      },
+      {
+       "label": "Hypotéza a její ověření",
+       "sub": "zdroj a cesta přenosu; srovnání s laboratoří a prostředím"
+      },
+      {
+       "label": "Opatření a sdělení výsledků",
+       "sub": "pořadí je pomyslné, kroky běží souběžně",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "učebnice amerického Střediska pro kontrolu a prevenci nemocí",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 3,
+    "typ": "osa",
+    "titulek": "Hepatitida A: lhůty, které se počítají od kontaktu s nemocným",
+    "data": {
+     "points": [
+      {
+       "date": "do dvou týdnů",
+       "label": "Kontakty lze po expozici mimořádně očkovat"
+      },
+      {
+       "date": "15 až 50 dní",
+       "label": "Rozmezí inkubační doby podle ECDC"
+      },
+      {
+       "date": "50 dní",
+       "label": "Lékařský dohled nad kontakty a vyloučení ze závažných činností",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "vyhláška o epidemiologické bdělosti, ECDC",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "vypocet",
+    "titulek": "Násobný růst: kdyby každý nakazil dva další",
+    "data": {
+     "lines": [
+      {
+       "text": "Jeden nemocný nakazí dva další"
+      },
+      {
+       "text": "Jedna generace nákazy trvá pět dní"
+      },
+      {
+       "text": "Za 25 dní: 32 nových případů v jediné generaci",
+       "note": "ilustrativní výpočet",
+       "result": true
+      }
+     ]
+    },
+    "zdroj": "příklad z lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Spalničky: práh kolektivní imunity a skutečná proočkovanost",
+    "data": {
+     "bars": [
+      {
+       "label": "Práh, dolní odhad",
+       "value": 92,
+       "text": "92 %",
+       "mute": true
+      },
+      {
+       "label": "Práh, horní odhad",
+       "value": 94,
+       "text": "94 %",
+       "mute": true
+      },
+      {
+       "label": "První dávka do dvou let",
+       "value": 84.6,
+       "text": "84,6 %",
+       "hi": true
+      }
+     ],
+     "note": "Práh plyne z odhadů R0 mezi 12 a 18. První dávka: děti narozené v roce 2023. Jedna dávka navodí imunitu asi u 95 procent očkovaných, k přerušení přenosu jsou potřeba dvě."
+    },
+    "zdroj": "ECDC; přehled ÚZIS",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 3,
+    "typ": "cesta",
+    "titulek": "Mezi nákazou a číslem v tabulce leží několik zpoždění",
+    "data": {
+     "stops": [
+      {
+       "label": "Nákaza"
+      },
+      {
+       "label": "Inkubační doba",
+       "sub": "spalničky 10 až 12 dní, hepatitida A průměrně 28 až 30 dní"
+      },
+      {
+       "label": "Návštěva lékaře"
+      },
+      {
+       "label": "Laboratorní potvrzení"
+      },
+      {
+       "label": "Hlášení",
+       "sub": "bulletin i otevřená data pracují s datem hlášení",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "ECDC, metodika otevřených dat",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "organigram",
+    "titulek": "Dva zákonné informační systémy hygienické služby",
+    "data": {
+     "nodes": [
+      {
+       "id": "mz",
+       "label": "Ministerstvo zdravotnictví",
+       "sub": "správce obou; provozovatelem je ÚZIS"
+      },
+      {
+       "id": "isin",
+       "label": "ISIN",
+       "sub": "data o infekcích",
+       "parent": "mz",
+       "hi": true
+      },
+      {
+       "id": "dozor",
+       "label": "Systém výkonu státního zdravotního dozoru",
+       "sub": "registr epidemiologie, vod, hygieny výživy, kategorizace prací",
+       "parent": "mz"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 258/2000 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 1,
+    "typ": "tabulka",
+    "titulek": "Co hygienická služba dělá a co ne",
+    "data": {
+     "head": [
+      "Instituce",
+      "Dělá",
+      "Nedělá"
+     ],
+     "rows": [
+      [
+       "Hygienická stanice",
+       "šetří ohniska, nařizuje opatření, vykonává dozor",
+       "neléčí; nesbírá data o nádorech a hospitalizacích"
+      ],
+      [
+       "Státní zdravotní ústav",
+       "analyzuje data, vede národní referenční laboratoře",
+       "nemůže nic nařizovat"
+      ]
+     ]
+    },
+    "zdroj": "zákon č. 258/2000 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "karty",
+    "titulek": "Pět datových sad, které stát má a nezveřejňuje",
+    "data": {
+     "cards": [
+      {
+       "title": "Pitná voda",
+       "text": "rozbory po zásobovaných oblastech"
+      },
+      {
+       "title": "Výkaz dozoru",
+       "text": "po jednotlivých hygienických stanicích"
+      },
+      {
+       "title": "Dětské tábory",
+       "text": "historie kontrol"
+      },
+      {
+       "title": "Legionely",
+       "text": "nálezy ve vodě"
+      },
+      {
+       "title": "Kategorizace prací",
+       "text": "po krajích"
+      }
+     ],
+     "note": "Zjištění redakce k prosinci 2026, žádný úřední seznam neexistuje."
+    },
+    "zdroj": "zjištění redakce tohoto webu",
+    "ze_scenare": "vlastni"
+   }
+  ],
+  "kvalita-bezpeci": [
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "tabulka",
+    "titulek": "Tři strany, ze kterých se dá kvalita posuzovat",
+    "data": {
+     "head": [
+      "Strana",
+      "Co to je",
+      "Příklad"
+     ],
+     "rows": [
+      [
+       "Struktura",
+       "podmínky, ve kterých péče vzniká",
+       "počet sester na oddělení"
+      ],
+      [
+       "Proces",
+       "co se s pacientem skutečně dělá",
+       "podíl operací s vyplněným kontrolním seznamem"
+      ],
+      [
+       "Výsledek",
+       "jak péče dopadla",
+       "podíl pacientů se sepsí po operaci"
+      ]
+     ]
+    },
+    "zdroj": "rozdělení z roku 1966",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 4,
+    "typ": "karty",
+    "titulek": "Tři slova, která se pletou",
+    "data": {
+     "cards": [
+      {
+       "title": "Kvalita",
+       "text": "jak dobře péče odpovídá současným poznatkům a potřebám pacienta"
+      },
+      {
+       "title": "Bezpečí",
+       "text": "péče sama pacienta nepoškodí"
+      },
+      {
+       "title": "Práva pacienta",
+       "text": "co si člověk může vyžádat bez ohledu na to, jak dobrá nemocnice je"
+      }
+     ]
+    },
+    "zdroj": "výklad lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 4,
+    "typ": "tabulka",
+    "titulek": "Povinné minimum a dobrovolný certifikát vedle sebe",
+    "data": {
+     "head": [
+      "",
+      "Interní systém",
+      "Externí hodnocení"
+     ],
+     "rows": [
+      [
+       "Koho se týká",
+       "každého poskytovatele, i samostatné ordinace",
+       "dobrovolné; standardy jen pro lůžkovou péči"
+      ],
+      [
+       "Kdo hodnotí",
+       "poskytovatel sám, jde o sebehodnocení",
+       "osoba s oprávněním od ministerstva, za úplatu"
+      ],
+      [
+       "Co z toho vzejde",
+       "žádný certifikát",
+       "certifikát kvality a bezpečí na tři roky"
+      ]
+     ]
+    },
+    "zdroj": "zákon o zdravotních službách, vyhláška č. 102/2012 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 5,
+    "typ": "stupne",
+    "titulek": "Tři vrstvy českého rámce kvality",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "Interní systém hodnocení",
+       "sub": "povinný pro každého poskytovatele",
+       "hi": true
+      },
+      {
+       "label": "Externí hodnocení",
+       "sub": "dobrovolné, běžně se mu říká akreditace"
+      },
+      {
+       "label": "Doporučené postupy a ukazatele",
+       "sub": "věstníky ministerstva, referenční statistiky ÚZIS"
+      }
+     ]
+    },
+    "zdroj": "zákon o zdravotních službách",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 6,
+    "typ": "cislo",
+    "titulek": "Pooperační sepse: první výsledky zveřejněné po nemocnicích",
+    "data": {
+     "value": "0,84 %",
+     "label": "národní referenční hodnota za rok 2024",
+     "items": [
+      "2,75 milionu hospitalizací",
+      "roky 2020 až 2024",
+      "data vykázaná pojišťovnám"
+     ]
+    },
+    "zdroj": "Portál ukazatelů kvality",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "cesta",
+    "titulek": "Kudy putuje hlášení nežádoucí události",
+    "data": {
+     "stops": [
+      {
+       "label": "Nemocnice eviduje události",
+       "sub": "hledá příčiny a přijímá preventivní opatření"
+      },
+      {
+       "label": "Roční souhrnný výkaz",
+       "sub": "od roku 2018 všichni poskytovatelé lůžkové péče"
+      },
+      {
+       "label": "Národní systém u ÚZIS",
+       "sub": "povinně pády a proleženiny",
+       "hi": true
+      }
+     ],
+     "token": {
+      "label": "počty, ne jednotlivé případy se jmény"
+     }
+    },
+    "zdroj": "ÚZIS, Systém hlášení nežádoucích událostí",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 3,
+    "typ": "rozpad",
+    "titulek": "Nežádoucí události nahlášené za rok 2025",
+    "data": {
+     "total": {
+      "label": "Všechny nahlášené události",
+      "text": "125 127",
+      "value": 125127
+     },
+     "parts": [
+      {
+       "label": "Proleženiny",
+       "value": 55101,
+       "text": "55 101",
+       "hi": true
+      }
+     ],
+     "note": "Data odevzdalo 398 poskytovatelů, kteří sledovali 2 561 535 pacientů."
+    },
+    "zdroj": "ÚZIS, Systém hlášení nežádoucích událostí",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 4,
+    "typ": "sloupce",
+    "titulek": "Ne každý poskytovatel sleduje všechny typy událostí",
+    "data": {
+     "bars": [
+      {
+       "label": "Odevzdali data za rok 2025",
+       "value": 398,
+       "text": "398 poskytovatelů",
+       "inner": {
+        "label": "sledovali události s léky a infuzemi",
+        "value": 245,
+        "text": "245, tedy 62 procent"
+       }
+      }
+     ],
+     "note": "Vysoký počet hlášení může ukazovat na zařízení, které sleduje víc typů událostí a hlásí je důsledně."
+    },
+    "zdroj": "ÚZIS, Systém hlášení nežádoucích událostí",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "cesta",
+    "titulek": "Informovaný souhlas krok za krokem",
+    "data": {
+     "stops": [
+      {
+       "label": "Srozumitelná informace",
+       "sub": "stav, účel, přínos a rizika postupu, jiné možnosti"
+      },
+      {
+       "label": "Svobodný souhlas",
+       "sub": "s hospitalizací musí být písemný"
+      },
+      {
+       "label": "Odvolání nebo odmítnutí",
+       "sub": "souhlas lze odvolat; odmítnutí se zapisuje jako revers",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "zákon o zdravotních službách",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 1,
+    "typ": "karty",
+    "titulek": "Kdy lze poskytnout péči bez souhlasu",
+    "data": {
+     "cards": [
+      {
+       "title": "Neodkladná péče",
+       "text": "pacient kvůli svému stavu souhlas dát nemůže"
+      },
+      {
+       "title": "Vážná duševní porucha",
+       "text": "neléčení by nejspíš vážně poškodilo zdraví"
+      },
+      {
+       "title": "Hospitalizace",
+       "text": "jen v případech vyjmenovaných zákonem, například nařízená izolace nebo bezprostřední ohrožení sebe či okolí"
+      }
+     ],
+     "note": "Péče bez souhlasu mimo tyto případy je přestupek s pokutou do 500 000 korun."
+    },
+    "zdroj": "zákon o zdravotních službách",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 4,
+    "typ": "tabulka",
+    "titulek": "Zdravotnická dokumentace: co pacient žádá a co platí",
+    "data": {
+     "head": [
+      "Pacient chce",
+      "Pravidlo"
+     ],
+     "rows": [
+      [
+       "Nahlížet, pořídit si výpis nebo kopii",
+       "smí"
+      ],
+      [
+       "Kopii od poskytovatele",
+       "do 30 dnů od žádosti"
+      ],
+      [
+       "První kopii",
+       "bez úhrady"
+      ],
+      [
+       "Opakovanou kopii",
+       "jen účelně vynaložené náklady"
+      ],
+      [
+       "Elektronickou dokumentaci",
+       "dálkový přístup nebo kopie na nosiči dat"
+      ]
+     ]
+    },
+    "zdroj": "zákon o zdravotních službách",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 3,
+    "typ": "cesta",
+    "titulek": "Stížnost krok za krokem a zákonné lhůty",
+    "data": {
+     "stops": [
+      {
+       "label": "Stížnost poskytovateli",
+       "sub": "vyřídí do 30 dnů, lhůtu může prodloužit o dalších 30"
+      },
+      {
+       "label": "Nesouhlas s vyřízením",
+       "sub": "do 60 dnů na správní orgán, většinou krajský úřad"
+      },
+      {
+       "label": "Úřad stížnost vyřídí",
+       "sub": "má 30 dnů"
+      },
+      {
+       "label": "Odborný postup nebo újma",
+       "sub": "s nezávislým odborníkem 90 dnů, s komisí 120 dnů; lze prodloužit o 60",
+       "hi": true
+      }
+     ],
+     "token": {
+      "label": "stížnost"
+     }
+    },
+    "zdroj": "zákon o zdravotních službách",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 4,
+    "typ": "sloupce",
+    "titulek": "Zákonná lhůta a skutečná průměrná doba šetření u krajských úřadů",
+    "data": {
+     "bars": [
+      {
+       "label": "Odborník: lhůta",
+       "value": 90,
+       "text": "90 dnů",
+       "mute": true
+      },
+      {
+       "label": "Odborník: skutečnost",
+       "value": 172,
+       "text": "172 dnů",
+       "hi": true
+      },
+      {
+       "label": "Komise: lhůta",
+       "value": 120,
+       "text": "120 dnů",
+       "mute": true
+      },
+      {
+       "label": "Komise: skutečnost",
+       "value": 270,
+       "text": "270 dnů",
+       "hi": true
+      }
+     ],
+     "note": "V letech 2020 až 2025 vyřídily krajské úřady 2 290 stížností. Důvodných bylo 366, nápravné opatření uložily ve 208 případech. Lhůty běží až od ustavení odborníka či komise."
+    },
+    "zdroj": "zpráva ministerstva o stížnostech, září 2026",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 5,
+    "typ": "tabulka",
+    "titulek": "Co stížnost umí a kudy vede cesta k odškodnění",
+    "data": {
+     "head": [
+      "Cesta",
+      "Výsledek"
+     ],
+     "rows": [
+      [
+       "Stížnost u úřadu umí",
+       "nápravná opatření a podnět komoře nebo jinému orgánu"
+      ],
+      [
+       "Stížnost u úřadu neumí",
+       "nařídit poskytnutí výkonu ani náhradu újmy"
+      ],
+      [
+       "Dohoda nebo žaloba u civilního soudu",
+       "odškodnění"
+      ]
+     ]
+    },
+    "zdroj": "zákon o zdravotních službách",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 6,
+    "po_odstavci": 2,
+    "typ": "organigram",
+    "titulek": "Kdo dohlíží na poskytovatele: žádný úřad nevidí všechno",
+    "data": {
+     "nodes": [
+      {
+       "id": "kraj",
+       "label": "Krajský úřad",
+       "sub": "povinnosti, nápravná opatření, přestupky",
+       "level": 0
+      },
+      {
+       "id": "mz",
+       "label": "Ministerstvo zdravotnictví",
+       "sub": "kontroluje také; dohlíží na vydavatele certifikátů",
+       "level": 0
+      },
+      {
+       "id": "sukl",
+       "label": "Ústav pro kontrolu léčiv",
+       "sub": "léčiva, prostředky, lékárny",
+       "level": 0
+      },
+      {
+       "id": "posk",
+       "label": "Poskytovatel",
+       "level": 1,
+       "hi": true
+      },
+      {
+       "id": "komory",
+       "label": "Komory",
+       "sub": "výkon povolání svých členů",
+       "level": 2
+      },
+      {
+       "id": "sujb",
+       "label": "Jaderný úřad",
+       "sub": "úřad pro jadernou bezpečnost: lékařské ozáření",
+       "level": 2
+      },
+      {
+       "id": "uoou",
+       "label": "Ochrana údajů",
+       "sub": "úřad pro ochranu osobních údajů: i dokumentace",
+       "level": 2
+      }
+     ],
+     "edges": [
+      {
+       "from": "kraj",
+       "to": "posk",
+       "dash": false
+      },
+      {
+       "from": "mz",
+       "to": "posk",
+       "dash": false
+      },
+      {
+       "from": "sukl",
+       "to": "posk",
+       "dash": false
+      },
+      {
+       "from": "komory",
+       "to": "posk",
+       "dash": false
+      },
+      {
+       "from": "sujb",
+       "to": "posk",
+       "dash": false
+      },
+      {
+       "from": "uoou",
+       "to": "posk",
+       "dash": false
+      }
+     ]
+    },
+    "zdroj": "zákon o zdravotních službách a další zákony citované v lekci",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 6,
+    "po_odstavci": 5,
+    "typ": "tabulka",
+    "titulek": "Dvě zahraniční zkušenosti a co z nich plyne pro Česko",
+    "data": {
+     "head": [
+      "",
+      "Zveřejňování výsledků",
+      "Hlášení událostí"
+     ],
+     "rows": [
+      [
+       "Zdroj",
+       "Cochranův přehled, 12 studií",
+       "systematický přehled 43 studií"
+      ],
+      [
+       "Nález",
+       "jen málo jisté doklady o změně chování",
+       "dílčí změny postupů, málo dokladů o lepších výsledcích"
+      ],
+      [
+       "Česko",
+       "rozhoduje, co s číslem udělá nemocnice a plátce",
+       "záleží, co s hlášeními udělá každé oddělení"
+      ]
+     ]
+    },
+    "zdroj": "Cochranův přehled 2018; systematický přehled hlášení",
+    "ze_scenare": "vlastni"
+   }
+  ],
+  "inovace": [
+   {
+    "lekce": 1,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Operace tříselné kýly, po které jde pacient domů týž den (2024)",
+    "data": {
+     "bars": [
+      {
+       "label": "Česko",
+       "value": 1.4,
+       "text": "1,4 %",
+       "hi": true
+      },
+      {
+       "label": "Průměr Evropské unie",
+       "value": 46,
+       "text": "46,0 %"
+      }
+     ],
+     "note": "V Česku 263 pacientů z 18 741 operací. Eurostat počítá jen propuštěné týž den, český zákon bere jako jednodenní péči pobyt kratší než 24 hodin."
+    },
+    "zdroj": "Eurostat",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "osa",
+    "titulek": "Elektronický recept a žádanka: možnost sama nestačila",
+    "data": {
+     "points": [
+      {
+       "date": "srpen 2011",
+       "label": "Úložiště elektronických receptů funguje"
+      },
+      {
+       "date": "říjen 2016",
+       "label": "Prošlo jím dosud asi 1,5 % všech receptů"
+      },
+      {
+       "date": "listopad 2026",
+       "label": "Vláda schválila novelu o povinné žádance"
+      },
+      {
+       "date": "1. července 2027",
+       "label": "Žádanka povinná pro zobrazovací, konziliární a fyzioterapeutická vyšetření",
+       "hi": true
+      },
+      {
+       "date": "leden 2028",
+       "label": "Povinná i pro laboratorní vyšetření"
+      }
+     ]
+    },
+    "zdroj": "Nejvyšší kontrolní úřad, ministerstvo zdravotnictví",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "cesta",
+    "titulek": "Čtyři brány, kterými prochází každá novinka",
+    "data": {
+     "stops": [
+      {
+       "label": "Smí se používat?",
+       "sub": "registrace léku, soulad prostředku s nařízením, oprávnění poskytovatele"
+      },
+      {
+       "label": "Kdo ji zaplatí?"
+      },
+      {
+       "label": "Kdo ji umí a smí dělat a kde?"
+      },
+      {
+       "label": "Používá se opravdu?",
+       "hi": true
+      }
+     ],
+     "token": {
+      "label": "novinka; každou bránu drží někdo jiný"
+     }
+    },
+    "zdroj": "výklad lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "tabulka",
+    "titulek": "Nový výkon: kdo smí návrh podat a kdo o něm hlasuje",
+    "data": {
+     "head": [
+      "Role",
+      "Kdo"
+     ],
+     "rows": [
+      [
+       "Návrh podává",
+       "ministerstvo, pojišťovna, profesní sdružení poskytovatelů, odborná společnost"
+      ],
+      [
+       "Návrh nepodává",
+       "jednotlivá nemocnice ani výrobce"
+      ],
+      [
+       "Hlasuje pět členů",
+       "ministerstvo, VZP, Svaz zdravotních pojišťoven, lékařská společnost, ÚZIS"
+      ]
+     ]
+    },
+    "zdroj": "zákon o veřejném zdravotním pojištění, statut pracovní skupiny",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 2,
+    "typ": "cesta",
+    "titulek": "Pět kroků od zahraniční praxe k české úhradě",
+    "data": {
+     "stops": [
+      {
+       "label": "Doložit přínos",
+       "sub": "proti péči, která se v Česku skutečně používá a hradí"
+      },
+      {
+       "label": "Výkon v seznamu výkonů",
+       "sub": "návrh, registrační list, analýza dopadu na tři roky"
+      },
+      {
+       "label": "Vyhláška",
+       "sub": "výkon zapíše ministerstvo, cenu bodu určí úhradová vyhláška"
+      },
+      {
+       "label": "Drahá technika",
+       "sub": "přístroj nad 5 milionů korun bez DPH posuzuje komise"
+      },
+      {
+       "label": "Smlouva s pojišťovnou",
+       "hi": true
+      }
+     ],
+     "token": {
+      "label": "metoda běžná v zahraničí"
+     }
+    },
+    "zdroj": "zákon o veřejném zdravotním pojištění, pravidla ministerstva",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 4,
+    "typ": "osa",
+    "titulek": "Doložený případ: časný záchyt rakoviny plic",
+    "data": {
+     "points": [
+      {
+       "date": "2022",
+       "label": "Program začal jako pilot"
+      },
+      {
+       "date": "1. ledna 2027",
+       "label": "Stane se národním programem",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "ministerstvo zdravotnictví",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 0,
+    "typ": "rozpad",
+    "titulek": "Kdo sedí v poradním sboru pro vstup inovací",
+    "data": {
+     "total": {
+      "label": "Poradní sbor",
+      "text": "jedenáct členů",
+      "value": 11
+     },
+     "parts": [
+      {
+       "label": "Ministerstvo",
+       "value": 2,
+       "text": "dva"
+      },
+      {
+       "label": "VZP",
+       "value": 2,
+       "text": "dva"
+      },
+      {
+       "label": "Svaz zdravotních pojišťoven",
+       "value": 2,
+       "text": "dva"
+      },
+      {
+       "label": "Lékařská společnost, ÚZIS, institut kvality, SÚKL",
+       "value": 4,
+       "text": "po jednom"
+      },
+      {
+       "label": "Pacienti",
+       "value": 1,
+       "text": "jeden",
+       "hi": true
+      }
+     ],
+     "note": "Sbor se zabývá postupy v lůžkové péči a digitálními technologiemi. Léky do jeho působnosti nepatří."
+    },
+    "zdroj": "statut poradního sboru",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "stupne",
+    "titulek": "Čtyři kategorie, do kterých sbor návrh zařadí",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "Nedoporučeno",
+       "sub": "lze požádat o přehodnocení s novými podklady"
+      },
+      {
+       "label": "Doplnit podklady",
+       "sub": "lze požádat o přehodnocení s novými podklady"
+      },
+      {
+       "label": "Zvážit pilotní nebo dočasný režim"
+      },
+      {
+       "label": "Pokračovat v navazujících procesech",
+       "sub": "ani tato kategorie nezakládá nárok na úhradu",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "metodika poradního sboru",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "osa",
+    "titulek": "Podzim 2026: tři nové nástroje krok za krokem",
+    "data": {
+     "points": [
+      {
+       "date": "21. září 2026",
+       "label": "VZP přijímá žádosti o řízený vstup inovací"
+      },
+      {
+       "date": "8. října 2026",
+       "label": "Zřízen poradní sbor"
+      },
+      {
+       "date": "10. listopadu 2026",
+       "label": "Ministerstvo informuje o memorandu s pojišťovnami a lékaři"
+      },
+      {
+       "date": "27. listopadu 2026",
+       "label": "První jednání sboru: čtyři návrhy"
+      },
+      {
+       "date": "2. prosince 2026",
+       "label": "Ministerstvo sbor veřejně oznamuje",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "ministerstvo zdravotnictví, VZP",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Lidé ošetření v centrech duševního zdraví",
+    "data": {
+     "bars": [
+      {
+       "label": "Rok 2018",
+       "value": 289,
+       "text": "289",
+       "mute": true
+      },
+      {
+       "label": "Rok 2024",
+       "value": 9150,
+       "text": "zhruba 9 150",
+       "hi": true
+      }
+     ],
+     "note": "Koncem roku 2025 fungovalo padesát center. Dotace na provoz je časově omezená."
+    },
+    "zdroj": "otevřená data ÚZIS",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 2,
+    "typ": "rozpad",
+    "titulek": "Německý inovační fond: jak dopadlo 158 ukončených projektů",
+    "data": {
+     "total": {
+      "label": "Ukončené projekty nových forem péče",
+      "text": "158",
+      "value": 158
+     },
+     "parts": [
+      {
+       "label": "Doporučen převod nebo jeho prověření",
+       "value": 36,
+       "text": "36",
+       "hi": true
+      },
+      {
+       "label": "Doporučeno předání poznatků",
+       "value": 44,
+       "text": "44"
+      },
+      {
+       "label": "Bez doporučení",
+       "value": 78,
+       "text": "78"
+      }
+     ],
+     "note": "Stav k prosinci 2026."
+    },
+    "zdroj": "inovační výbor, Německo",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 3,
+    "typ": "cesta",
+    "titulek": "Německo: zákon určuje, kdo po pilotu rozhodne a do kdy",
+    "data": {
+     "stops": [
+      {
+       "label": "Hodnoticí zpráva",
+       "sub": "podpora je podmíněna vědeckým vyhodnocením"
+      },
+      {
+       "label": "Inovační výbor rozhodne",
+       "sub": "do tří měsíců; určí, kdo za převod odpovídá"
+      },
+      {
+       "label": "Adresát hlásí, co udělal",
+       "sub": "do dvanácti měsíců"
+      },
+      {
+       "label": "Zveřejnění",
+       "sub": "rozhodnutí i odpovědi",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "německý sociální zákoník",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Tři způsoby, jak se přenos ze zahraničí pokazí",
+    "data": {
+     "head": [
+      "Přenos",
+      "Co se stane",
+      "Příklad z lekce"
+     ],
+     "rows": [
+      [
+       "Neinformovaný",
+       "o cizím nástroji se neví dost",
+       "pojistné s odkazem na Nizozemsko"
+      ],
+      [
+       "Neúplný",
+       "vynechá prvky, na kterých úspěch stál",
+       "jednodenní chirurgie: úhrada bez organizace"
+      ],
+      [
+       "Nevhodný",
+       "nebere v úvahu rozdíly mezi zeměmi",
+       "financování, role praktika, data"
+      ]
+     ]
+    },
+    "zdroj": "politologická literatura o přenosu politik",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 3,
+    "typ": "stupne",
+    "titulek": "Co se ze zahraničí přenáší nejlépe a co nejhůř",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "Organizace",
+       "sub": "nejhůř: stojí na tom, kdo je zřizovatel a kdo plátce"
+      },
+      {
+       "label": "Způsob úhrady",
+       "sub": "hůř: stojí na jiném financování"
+      },
+      {
+       "label": "Klinický postup",
+       "sub": "nejlépe: měřitelný výsledek a jasný vlastník",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "výklad lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 4,
+    "typ": "karty",
+    "titulek": "Šest otázek, než zahraniční vzor použijete jako argument",
+    "data": {
+     "cards": [
+      {
+       "title": "Problém",
+       "text": "Jaký tam řešil a máme ho také?"
+      },
+      {
+       "title": "Měření",
+       "text": "Co se měřilo a s čím se srovnávalo?"
+      },
+      {
+       "title": "Podmínky",
+       "text": "Co ho drželo: data, peníze, pravomoc?"
+      },
+      {
+       "title": "Vlastník",
+       "text": "Kdo by jím byl u nás?"
+      },
+      {
+       "title": "Brána",
+       "text": "Kterou z českých bran potřebuje otevřít?"
+      },
+      {
+       "title": "Neúspěchy",
+       "text": "Co se tam nepovedlo?",
+       "hi": true
+      }
+     ],
+     "note": "Poslední otázku je dobré položit jako první."
+    },
+    "zdroj": "výklad lekce",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 6,
+    "po_odstavci": 0,
+    "typ": "osa",
+    "titulek": "Společné klinické hodnocení léků nabíhá ve třech vlnách",
+    "data": {
+     "points": [
+      {
+       "date": "12. ledna 2025",
+       "label": "Nařízení se používá: onkologie a moderní terapie",
+       "hi": true
+      },
+      {
+       "date": "leden 2028",
+       "label": "Léky na vzácná onemocnění"
+      },
+      {
+       "date": "leden 2030",
+       "label": "Ostatní léky"
+      }
+     ]
+    },
+    "zdroj": "nařízení (EU) 2021/2282",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 6,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Stav společného hodnocení k 23. listopadu 2026",
+    "data": {
+     "bars": [
+      {
+       "label": "Běžící hodnocení léků",
+       "value": 21,
+       "text": "21",
+       "hi": true
+      },
+      {
+       "label": "Zveřejněné zprávy",
+       "value": 5,
+       "text": "pět"
+      },
+      {
+       "label": "Vybrané zdravotnické prostředky",
+       "value": 3,
+       "text": "tři"
+      }
+     ],
+     "note": "První dva prostředky vybrala Komise 6. října 2026, třetí 23. listopadu 2026."
+    },
+    "zdroj": "Evropská komise",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 6,
+    "po_odstavci": 3,
+    "typ": "tabulka",
+    "titulek": "Co se hodnotí společně v EU a co zůstává české",
+    "data": {
+     "head": [
+      "Otázka",
+      "Společné hodnocení",
+      "Česko"
+     ],
+     "rows": [
+      [
+       "Klinické důkazy",
+       "relativní účinky a míra jistoty důkazů",
+       "zprávu zohlední, údaje znovu nežádá"
+      ],
+      [
+       "Přidaná hodnota",
+       "zpráva úsudek obsahovat nesmí",
+       "závěr si dělá stát sám"
+      ],
+      [
+       "Cena a úhrada",
+       "neřeší",
+       "zůstávají české, stejně jako ekonomické posouzení"
+      ]
+     ]
+    },
+    "zdroj": "nařízení (EU) 2021/2282, zákon o veřejném zdravotním pojištění",
+    "ze_scenare": "vlastni"
+   }
+  ],
+  "stret-zajmu": [
+   {
+    "lekce": 1,
+    "po_odstavci": 0,
+    "typ": "tok",
+    "titulek": "Střet zájmů: vedlejší zájem může převážit nad hlavním",
+    "data": {
+     "nodes": [
+      {
+       "id": "p",
+       "label": "Primární zájem",
+       "sub": "pacient, výzkum, vzdělávání",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "s",
+       "label": "Sekundární zájem",
+       "sub": "zisk, kariéra, uznání",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "id": "u",
+       "label": "Odborný úsudek",
+       "col": 1,
+       "row": 0,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "p",
+       "to": "u"
+      },
+      {
+       "from": "s",
+       "to": "u",
+       "label": "riziko vlivu",
+       "dash": true
+      }
+     ]
+    },
+    "zdroj": "Institute of Medicine, 2009",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "stupne",
+    "titulek": "Pět stupňů: čím výš, tím víc dokladů je potřeba",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "Vazba",
+       "sub": "doložená vnější role"
+      },
+      {
+       "label": "Relevantní vazba",
+       "sub": "týká se tématu rozhodování"
+      },
+      {
+       "label": "Potenciální střet",
+       "sub": "rozhoduje se o dotčeném subjektu"
+      },
+      {
+       "label": "Doložený projev",
+       "sub": "podle zápisu se podílel"
+      },
+      {
+       "label": "Porušení pravidla",
+       "sub": "pravidlo existuje a nebylo dodrženo",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "pracovní škála tohoto webu",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "cislo",
+    "titulek": "Kde podle výkladu ústavu končí nepatrný dar",
+    "data": {
+     "value": "2 000 Kč",
+     "label": "od jednoho subjektu jednomu odborníkovi za kalendářní rok",
+     "items": [
+      "zákon částku neuvádí",
+      "pokyn UST-16 je doporučující"
+     ]
+    },
+    "zdroj": "SÚKL, pokyn UST-16",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Co firma smí odborníkovi poskytnout a za jakých podmínek",
+    "data": {
+     "head": [
+      "Plnění",
+      "Smí?",
+      "Podmínka"
+     ],
+     "rows": [
+      [
+       "Dar",
+       "jen výjimečně",
+       "nepatrný a k odborné práci"
+      ],
+      [
+       "Pohoštění, ubytování",
+       "ano",
+       "přiměřené a vedlejší"
+      ],
+      [
+       "Vzorky léků",
+       "výjimečně",
+       "písemná žádost předepisujícího"
+      ],
+      [
+       "Úhrada doprovodu",
+       "ne",
+       "podle výkladu ústavu"
+      ]
+     ]
+    },
+    "zdroj": "zákon č. 40/1995 Sb., pokyn SÚKL",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Horní hranice pokut za zakázané výhody",
+    "data": {
+     "bars": [
+      {
+       "label": "Odborník, který je přijme",
+       "value": 100000,
+       "text": "do 100 000 Kč"
+      },
+      {
+       "label": "Firma: pohoštění",
+       "value": 1000000,
+       "text": "až 1 000 000 Kč"
+      },
+      {
+       "label": "Firma: dar",
+       "value": 1000000,
+       "text": "1 000 000 Kč"
+      },
+      {
+       "label": "Firma jako šiřitel: dar",
+       "value": 2000000,
+       "text": "2 000 000 Kč",
+       "hi": true
+      }
+     ],
+     "note": "U darů má zákon dvě hranice."
+    },
+    "zdroj": "zákon č. 40/1995 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "cesta",
+    "titulek": "Od platby firmy ke zveřejněnému údaji",
+    "data": {
+     "stops": [
+      {
+       "label": "Firma zaplatí",
+       "sub": "cesta, honorář, grant"
+      },
+      {
+       "label": "Zveřejnění",
+       "sub": "do šesti měsíců po skončení roku"
+      },
+      {
+       "label": "Veřejnost čte",
+       "sub": "údaje dostupné nejméně tři roky"
+      }
+     ],
+     "token": {
+      "label": "platba"
+     }
+    },
+    "zdroj": "etický kodex AIFP",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "tok",
+    "titulek": "Bez souhlasu jméno lékaře v seznamu chybí",
+    "data": {
+     "nodes": [
+      {
+       "id": "l",
+       "label": "Lékař jako příjemce",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "o",
+       "label": "Nemocnice, společnost",
+       "sub": "právnická osoba",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "id": "s",
+       "label": "Souhrnná částka",
+       "sub": "počet a procento příjemců",
+       "col": 1,
+       "row": 0,
+       "hi": true
+      },
+      {
+       "id": "j",
+       "label": "Uvedeno jmenovitě",
+       "col": 1,
+       "row": 1
+      }
+     ],
+     "edges": [
+      {
+       "from": "l",
+       "to": "s",
+       "label": "bez souhlasu"
+      },
+      {
+       "from": "l",
+       "to": "j",
+       "label": "se souhlasem"
+      },
+      {
+       "from": "o",
+       "to": "j"
+      }
+     ]
+    },
+    "zdroj": "etický kodex AIFP",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 3,
+    "typ": "karty",
+    "titulek": "V čem je kodex asociace přísnější než zákon",
+    "data": {
+     "cards": [
+      {
+       "title": "Dary a hotovost",
+       "text": "zakázány dary pro osobní prospěch i hotovost"
+      },
+      {
+       "title": "Léky na předpis",
+       "text": "žádné propagační předměty"
+      },
+      {
+       "title": "Materiály pro praxi",
+       "text": "ročně na jednoho odborníka",
+       "value": "do 1 500 Kč"
+      },
+      {
+       "title": "Pokuta etické komise",
+       "text": "nejvyšší ze tří sazeb podle závažnosti",
+       "value": "1 000 000 Kč"
+      }
+     ],
+     "note": "Kodex zavazuje jen členy a ty, kdo k němu přistoupili."
+    },
+    "zdroj": "etický kodex AIFP",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "karty",
+    "titulek": "Pojistky ve správním řízení o lécích",
+    "data": {
+     "cards": [
+      {
+       "title": "Podjatost",
+       "text": "úřední osoba i znalec jsou z úkonů vyloučeni"
+      },
+      {
+       "title": "Prohlášení o vazbách",
+       "text": "za nejméně pět let, na vyžádání přístupné veřejnosti"
+      }
+     ]
+    },
+    "zdroj": "správní řád, zákon o léčivech",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 2,
+    "typ": "rozpad",
+    "titulek": "Střet zájmů zmiňuje jen málo dostupných statutů",
+    "data": {
+     "total": {
+      "label": "Dostupné statuty a řády",
+      "text": "57 orgánů",
+      "value": 57
+     },
+     "parts": [
+      {
+       "label": "Zmiňují střet zájmů",
+       "value": 5,
+       "text": "pět",
+       "hi": true
+      }
+     ],
+     "note": "Orgány, jejichž statut nebo jednací řád je na portálu."
+    },
+    "zdroj": "portál poradních orgánů MZ",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 4,
+    "typ": "tabulka",
+    "titulek": "Co zjistily přehledy studií o vlivu peněz",
+    "data": {
+     "head": [
+      "Přehled",
+      "Zjištění"
+     ],
+     "rows": [
+      [
+       "36 studií o předepisování",
+       "u 30 souvislost ve všech analýzách"
+      ],
+      [
+       "Metaanalýza šesti studií",
+       "poměr šancí 2,52"
+      ],
+      [
+       "Doporučené postupy, 2020",
+       "riziko 1,26, samo neprůkazné"
+      ],
+      [
+       "Cochrane, placené studie",
+       "příznivé závěry častěji (1,34)"
+      ]
+     ]
+    },
+    "zdroj": "systematické přehledy citované v lekci",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "karty",
+    "titulek": "Co si hlídá lékař",
+    "data": {
+     "cards": [
+      {
+       "title": "Přehled plnění",
+       "text": "hranice 2 000 Kč na subjekt a rok"
+      },
+      {
+       "title": "Kongres",
+       "text": "jen poplatek, cesta, ubytování, přiměřené pohoštění"
+      },
+      {
+       "title": "Vzorky",
+       "text": "jen na vlastní písemnou žádost"
+      },
+      {
+       "title": "Přednáška",
+       "text": "písemná smlouva uzavřená předem"
+      },
+      {
+       "title": "Otevřenost",
+       "text": "souhlas se zveřejněním a oznámení vazby"
+      }
+     ]
+    },
+    "zdroj": "pokyn SÚKL, kodex AIFP, zákon č. 40/1995 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "cesta",
+    "titulek": "Dar krajské nebo obecní organizaci má pevná pravidla",
+    "data": {
+     "stops": [
+      {
+       "label": "Souhlas zřizovatele",
+       "sub": "předchozí a písemný"
+      },
+      {
+       "label": "Přijetí daru",
+       "sub": "darovací smlouva"
+      },
+      {
+       "label": "Registr smluv",
+       "sub": "nad 50 000 Kč bez daně, s výjimkami"
+      }
+     ],
+     "token": {
+      "label": "dar"
+     }
+    },
+    "zdroj": "zákon č. 250/2000 Sb., registr smluv",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 3,
+    "typ": "stupne",
+    "titulek": "Co smí novinář tvrdit a kdy",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "Vazba",
+       "sub": "honorář od výrobce"
+      },
+      {
+       "label": "Střet",
+       "sub": "rozhodoval o věci, která se výrobce týkala"
+      },
+      {
+       "label": "Porušení",
+       "sub": "existovalo pravidlo a nebylo dodrženo",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "pracovní škála tohoto webu",
+    "ze_scenare": "vlastni"
+   }
   ]
  }
 }
