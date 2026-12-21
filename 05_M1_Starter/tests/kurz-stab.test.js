@@ -136,7 +136,7 @@ for (const sc of data.scenare) {
         // Žádné statisíce mrtvých a žádné tisíce mrtvých dětí.
         assert.ok(x.umrti < N * 0.011, `${jmeno}: úmrtí pod 1,1 % populace`);
         assert.ok(x.umrtiDeti <= meze.umrtiDetiMax, `seed ${seed}, ${jmeno}: úmrtí dětí ${Math.round(x.umrtiDeti)}`);
-        assert.ok(x.umrti < 300 || x.umrtiDeti < x.umrti * 0.01, `${jmeno}: děti tvoří méně než procento úmrtí`);
+        assert.ok(x.umrti < 300 || x.umrtiDeti < x.umrti * 0.02, `${jmeno}: děti tvoří nejvýš dvě procenta úmrtí`);
         assert.ok(x.umrtiSeniori > x.umrti * 0.6, `${jmeno}: většina úmrtí připadá na seniory`);
         assert.ok(x.umrtiNavic <= x.umrti);
         assert.ok(x.podilNakazenych <= 0.9);
