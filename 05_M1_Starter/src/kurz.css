@@ -157,3 +157,129 @@
 @media (max-width: 560px) {
   .kur-karta-cert { margin-left: 52px; }
 }
+
+/* ---------- Modul po krocích: osnova vlevo, jedna lekce na obrazovku ---------- */
+.kur-stranka--modul { max-width: 1120px; }
+.kur-modul { display: grid; grid-template-columns: 270px minmax(0, 720px); gap: 48px; align-items: start; justify-content: center; }
+.kur-modul-obsah { min-width: 0; }
+.kur-krok:focus, .kur-h1--krok:focus { outline: none; }
+.kur-h1--krok { font-size: clamp(26px, 4vw, 34px); margin-bottom: 20px; }
+
+.kur-osnova--bok { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; padding-right: 4px; }
+.kur-osnova--lista, .kur-ukazatel { display: none; }
+.kur-osnova-kurz { font-family: var(--sans) !important; font-size: 13px !important; margin: 0 0 10px; }
+.kur-osnova-modul { font-family: var(--sans) !important; font-size: 13px !important; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-mut) !important; margin: 0 0 8px; line-height: 1.4 !important; }
+.kur-osnova-seznam { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule2); }
+.kur-osnova-seznam li { margin: 0; border-bottom: 1px solid var(--rule); }
+.kur-osnova-polozka { display: grid; grid-template-columns: 26px 1fr 16px; gap: 8px; align-items: start; padding: 10px 8px 10px 6px; text-decoration: none; color: var(--ink) !important; border-left: 3px solid transparent; }
+.kur-osnova-polozka:hover, .kur-osnova-polozka:focus-visible { background: var(--paper2); }
+.kur-osnova-polozka[aria-current="step"] { border-left-color: var(--red); background: var(--paper2); }
+.kur-osnova-znak { font-family: var(--serif); font-size: 17px; line-height: 1.3; color: var(--red); text-align: center; }
+.kur-osnova-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kur-osnova-nazev { font-family: var(--sans); font-size: 14px; line-height: 1.35; font-weight: 500; }
+.kur-osnova-polozka[aria-current="step"] .kur-osnova-nazev { font-weight: 700; }
+.kur-osnova-popis { font-family: var(--sans); font-size: 12px; color: var(--ink-mut); }
+.kur-osnova-stav { font-family: var(--sans); font-size: 13px; color: var(--good); line-height: 1.5; }
+
+.kur-start { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 8px 0 8px !important; }
+.kur-tlacitko--velke { font-size: 17px; padding: 13px 22px; }
+.kur-obsah-modulu { list-style: none; counter-reset: krok; margin: 0; padding: 0; border-top: 1px solid var(--rule2); }
+.kur-obsah-modulu li { margin: 0; border-bottom: 1px solid var(--rule); counter-increment: krok; }
+.kur-obsah-modulu a { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: baseline; padding: 11px 4px; text-decoration: none; color: var(--ink) !important; }
+.kur-obsah-modulu a::before { content: counter(krok); font-family: var(--serif); font-size: 19px; color: var(--red); }
+.kur-obsah-modulu a:hover, .kur-obsah-modulu a:focus-visible { background: var(--paper2); }
+.kur-obsah-nazev { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.35; }
+.kur-obsah-popis { font-family: var(--sans); font-size: 13px; color: var(--ink-mut); white-space: nowrap; }
+
+.kur-cteni-nadpis { font-family: var(--sans); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-mut); font-weight: 600; margin: 32px 0 12px; padding-top: 16px; border-top: 1px solid var(--rule2); }
+
+.kur-kroky-nav { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; border-top: 1px solid var(--rule2); margin-top: 40px; padding-top: 18px; }
+.kur-zpet { font-family: var(--sans); font-size: 14px; color: var(--ink-mut) !important; }
+.kur-dalsi { font-size: 16px; padding: 12px 18px; text-align: right; line-height: 1.35; max-width: 420px; }
+.kur-dalsi-stitek { font-weight: 400; opacity: .75; margin-right: 4px; }
+
+details.kur-zdroje { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 12px; }
+details.kur-zdroje > summary { font-family: var(--sans); font-size: 14px; color: var(--ink-mut); cursor: pointer; }
+
+/* Přehrávač lekce */
+.kur-prehravac { margin: 0 0 8px; }
+.kur-prehravac video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #16110b; border-radius: 6px; }
+.kur-prehravac-titul { font-family: var(--sans) !important; font-size: 14px !important; margin: 8px 0 10px; }
+.kur-playlist { list-style: none; margin: 0 0 8px; padding: 0; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.kur-playlist li { margin: 0; border-bottom: 1px solid var(--rule); }
+.kur-playlist li:last-child { border-bottom: 0; }
+.kur-playlist-polozka { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: baseline; width: 100%; text-align: left; padding: 9px 12px; background: var(--paper); border: 0; cursor: pointer; font-family: var(--sans); font-size: 14px; line-height: 1.35; color: var(--ink); }
+.kur-playlist-polozka:hover, .kur-playlist-polozka:focus-visible { background: var(--paper2); }
+.kur-playlist-polozka:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.kur-playlist-polozka[aria-current="true"] { background: var(--paper2); font-weight: 700; box-shadow: inset 3px 0 0 var(--red); }
+.kur-playlist-cislo { color: var(--red); font-family: var(--serif); font-size: 16px; }
+.kur-playlist-polozka--videno .kur-playlist-cislo::after { content: ' ✓'; color: var(--good); font-family: var(--sans); font-size: 12px; }
+.kur-playlist-delka { color: var(--ink-mut); font-variant-numeric: tabular-nums; }
+
+/* Klikací mapa (src/kurz-mapa.js) */
+.kur-mapa { margin: 28px 0; border: 1px solid var(--rule2); background: var(--paper); }
+.kur-mapa-hlava { padding: 12px 16px; border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: 14px; line-height: 1.45; color: var(--ink-mut); }
+.kur-mapa-hlava strong { display: block; font-family: var(--serif); font-size: 19px; color: var(--ink); }
+.kur-mapa-plocha { position: relative; padding: 18px 16px 20px; display: grid; gap: 38px; background: var(--paper2); }
+.kur-mapa-hrany { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.kur-mapa-cara { stroke: var(--ink-mut); stroke-width: 1.4; }
+.kur-mapa-cara--aktivni { stroke: var(--red); stroke-width: 2.2; }
+.kur-mapa-hrot { fill: var(--ink-mut); }
+.kur-mapa-popisek { font-family: var(--sans); font-size: 11px; fill: var(--ink); paint-order: stroke; stroke: var(--paper2); stroke-width: 5px; stroke-linejoin: round; }
+.kur-mapa-radek { position: relative; }
+.kur-mapa-stitek { position: relative; z-index: 1; display: inline-block; background: var(--paper2); padding-right: 6px; font-family: var(--sans) !important; font-size: 11px !important; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-mut) !important; margin: 0 0 6px; line-height: 1.3 !important; }
+.kur-mapa-uzly { display: flex; justify-content: center; gap: 44px; }
+.kur-mapa-uzel { position: relative; flex: 0 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 3px; align-items: flex-start; text-align: left; padding: 9px 11px 10px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 5px; cursor: pointer; color: var(--ink); font-family: var(--sans); transition: transform .12s ease, box-shadow .12s ease; }
+.kur-mapa-uzel:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--ink); }
+.kur-mapa-uzel:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.kur-mapa-uzel[aria-pressed="true"] { border-color: var(--red); box-shadow: 0 3px 0 var(--red); transform: translateY(-2px); }
+.kur-mapa-uzel--tady { background: var(--ink); color: var(--paper); }
+.kur-mapa-uzel--tady .kur-mapa-znacka, .kur-mapa-uzel--tady .kur-mapa-hodnota { color: var(--paper); }
+.kur-mapa-znacka { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--red); font-weight: 600; }
+.kur-mapa-uzel--hotovo .kur-mapa-znacka { color: var(--good); }
+.kur-mapa-hodnota { font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.1; }
+.kur-mapa-nazev { font-size: 13.5px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; hyphens: auto; }
+.kur-mapa-detail { padding: 14px 16px 16px; border-top: 1px solid var(--rule); min-height: 92px; }
+.kur-mapa-napoveda { font-family: var(--sans) !important; font-size: 14px !important; color: var(--ink-mut) !important; margin: 0; }
+.kur-mapa-kicker { font-family: var(--sans) !important; font-size: 12px !important; letter-spacing: .04em; text-transform: uppercase; color: var(--red) !important; margin: 0 0 2px; }
+.kur-mapa-detail-nazev { font-family: var(--serif) !important; font-size: 19px !important; font-weight: 600; margin: 0 0 4px; }
+.kur-mapa-detail-nazev span { font-weight: 400; color: var(--ink-mut); }
+.kur-mapa-detail-popis { font-size: 16px !important; margin: 0 0 10px; }
+.kur-mapa-cil { margin: 0; }
+.kur-kde { margin: 24px 0 0; }
+.kur-kde > summary { font-family: var(--sans); font-size: 14px; color: var(--red); cursor: pointer; }
+.kur-kde .kur-mapa { margin-top: 12px; }
+
+@media (max-width: 980px) {
+  .kur-stranka--modul { max-width: 760px; }
+  .kur-modul { display: block; }
+  .kur-osnova--bok { display: none; }
+  .kur-osnova--lista { display: block; position: sticky; top: 0; z-index: 50; margin: -32px -20px 0; background: var(--paper); border-bottom: 1px solid var(--ink); }
+  .kur-osnova--lista > summary { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: baseline; padding: 10px 20px; cursor: pointer; list-style: none; font-family: var(--sans); font-size: 14px; }
+  .kur-osnova--lista > summary::-webkit-details-marker { display: none; }
+  .kur-lista-pozice { color: var(--red); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kur-lista-nazev { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kur-lista-sipka { color: var(--ink-mut); font-size: 13px; }
+  .kur-osnova--lista[open] { box-shadow: 0 12px 24px rgba(0, 0, 0, .18); max-height: 80vh; overflow: auto; }
+  .kur-osnova--lista .kur-osnova-kurz { padding: 0 20px; }
+  .kur-osnova--lista .kur-osnova-polozka { padding-left: 17px; padding-right: 20px; }
+  .kur-ukazatel { display: block; position: sticky; top: 41px; z-index: 49; height: 3px; margin: 0 -20px 24px; background: var(--rule); }
+  .kur-ukazatel-plocha { height: 100%; background: var(--red); transition: width .25s ease; }
+}
+@media (max-width: 560px) {
+  .kur-mapa-plocha { padding: 14px 10px 16px; gap: 30px; }
+  .kur-mapa-uzly { gap: 14px; }
+  .kur-mapa-uzel { flex: 1 1 0; padding: 7px 8px 8px; }
+  .kur-mapa-nazev { font-size: 12.5px; }
+  .kur-mapa-hodnota { font-size: 17px; }
+  .kur-kroky-nav { grid-template-columns: 1fr; }
+  .kur-dalsi { max-width: none; text-align: left; }
+  .kur-obsah-modulu a { grid-template-columns: 26px 1fr; }
+  .kur-obsah-popis { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .kur-mapa-uzel, .kur-ukazatel-plocha { transition: none; } }
+@media print {
+  .kur-krok[hidden] { display: block !important; }
+  .kur-osnova, .kur-ukazatel, .kur-kroky-nav, .kur-prehravac, .kur-start, .kur-mapa-detail { display: none !important; }
+  .kur-modul { display: block; }
+}

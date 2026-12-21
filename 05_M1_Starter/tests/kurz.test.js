@@ -183,3 +183,86 @@ test('certifikát: tělo požadavku nese hlavní modul a ostatní hotové s odpo
   assert.equal(t.souhlas, true);
   assert.equal(t.web, '');
 });
+
+/* ---------- Kroky modulu, přehrávač a mapy ---------- */
+
+test('kroky modulu: přehled, lekce s videi, souvislosti a kvíz', async () => {
+  const { krokyModulu, platnyKrok, zapisKrok, nactiKroky, KLIC_KROKY } = await import('../src/kurz-engine.js');
+  const kurz = cti('data/kurz.json');
+  const videa = cti('data/kurz-videa.json');
+  for (const m of kurz.moduly) {
+    const kroky = krokyModulu(m, videa);
+    assert.equal(kroky.length, m.lekce.length + 3, m.id);
+    assert.equal(kroky[0].id, 'prehled');
+    assert.equal(kroky.at(-1).id, 'kviz');
+    assert.equal(new Set(kroky.map(k => k.id)).size, kroky.length);
+    for (const k of kroky.filter(x => x.typ === 'lekce')) assert.ok(k.videa.length >= 1 && /min/.test(k.popis), `${m.id} ${k.id}`);
+  }
+  const kroky = krokyModulu(kurz.moduly[0], null);
+  assert.equal(platnyKrok(kroky, 'l2'), 'l2');
+  assert.equal(platnyKrok(kroky, 'nesmysl'), 'prehled');
+  assert.equal(platnyKrok(kroky, null), 'prehled');
+  let stav = zapisKrok({}, 'penize', 'l1');
+  stav = zapisKrok(stav, 'penize', 'l2');
+  stav = zapisKrok(stav, 'penize', 'l1');
+  assert.deepEqual(stav.penize, { krok: 'l1', videne: ['l1', 'l2'] });
+  const uloziste = { getItem: k => (k === KLIC_KROKY ? JSON.stringify(stav) : null) };
+  assert.deepEqual(nactiKroky(uloziste), stav);
+  assert.deepEqual(nactiKroky({ getItem: () => '{rozbité' }), {});
+  assert.deepEqual(nactiKroky({ getItem: () => '[1]' }), {});
+  assert.deepEqual(nactiKroky(null), {});
+});
+
+test('přehrávač lekce: jedno okno, seznam jen u víc videí, text je escapovaný', async () => {
+  const { prehravacHtml } = await import('../src/kurz-engine.js');
+  const v = [
+    { id: 'a', url: 'https://x/a.mp4', poster: 'https://x/a.png', nazev: 'A <b>', delka_s: 59, prepis: ['První <věta>.'] },
+    { id: 'b', url: 'https://x/b.mp4', nazev: 'B', delka_s: 67 },
+  ];
+  assert.equal(prehravacHtml([]), '');
+  const jedno = prehravacHtml([v[0]]);
+  assert.equal((jedno.match(/<video /g) || []).length, 1);
+  assert.ok(!jedno.includes('kur-playlist'));
+  assert.ok(jedno.includes('preload="none"') && jedno.includes('A &lt;b&gt;') && jedno.includes('První &lt;věta&gt;.'));
+  const dve = prehravacHtml(v);
+  assert.equal((dve.match(/<video /g) || []).length, 1);
+  assert.equal((dve.match(/data-video="/g) || []).length, 2);
+  assert.ok(dve.includes('1:07'));
+});
+
+test('data/kurz-mapy.json: každý modul má mapu a každý uzel doslovnou oporu v textu lekce', async () => {
+  const { validujMapu } = await import('../src/kurz-engine.js');
+  const kurz = cti('data/kurz.json');
+  const mapy = cti('data/kurz-mapy.json');
+  assert.deepEqual(Object.keys(mapy.moduly).sort(), kurz.moduly.map(m => m.id).sort());
+  for (const m of kurz.moduly) assert.deepEqual(validujMapu(mapy.moduly[m.id], m), [], m.id);
+});
+
+test('validujMapu: chytí citaci mimo text, číslo bez opory a lekci bez uzlu', async () => {
+  const { validujMapu } = await import('../src/kurz-engine.js');
+  const kurz = cti('data/kurz.json');
+  const m = kurz.moduly[0];
+  const dobra = cti('data/kurz-mapy.json').moduly[m.id];
+  const kopie = () => JSON.parse(JSON.stringify(dobra));
+  const prvni = Object.keys(dobra.uzly)[0];
+  let x = kopie(); x.uzly[prvni].citace = 'tahle věta v textu lekce určitě nikde není';
+  assert.ok(validujMapu(x, m).some(c => c.includes('citace není doslova')));
+  x = kopie(); x.uzly[prvni].hodnota = '999 %';
+  assert.ok(validujMapu(x, m).some(c => c.includes('číslo 999')));
+  x = kopie(); for (const u of Object.values(x.uzly)) if (u.lekce === 2) u.lekce = 1;
+  assert.ok(validujMapu(x, m).some(c => c.includes('lekce 2 nemá')));
+  x = kopie(); x.hrany.push({ z: prvni, do: 'neexistuje' });
+  assert.ok(validujMapu(x, m).some(c => c.includes('neznámý nebo stejný uzel')));
+});
+
+test('mapa: HTML má tlačítko na každý uzel, zvýrazní lekci a escapuje text', async () => {
+  const { mapaHtml } = await import('../src/kurz-mapa.js');
+  const mapa = {
+    titul: 'T <i>', popis: 'P', radky: [{ stitek: 'Řádek', uzly: ['a', 'b'] }], hrany: [{ z: 'a', do: 'b' }],
+    uzly: { a: { nazev: 'A <b>', skupina: 1, znacka: 'Lekce 1', popis: 'x' }, b: { nazev: 'B', skupina: 2, hodnota: '5 %', popis: 'y' } },
+  };
+  const html = mapaHtml(mapa, { zvyraznit: 2 });
+  assert.equal((html.match(/data-uzel="/g) || []).length, 2);
+  assert.equal((html.match(/kur-mapa-uzel--tady/g) || []).length, 1);
+  assert.ok(html.includes('A &lt;b&gt;') && html.includes('T &lt;i&gt;') && !html.includes('<b>'));
+});

@@ -1,0 +1,1276 @@
+{
+  "popis": "Klikací mapy modulů kurzu (kurz.html, src/kurz-mapa.js). Každý uzel patří k lekci a jeho citace je doslova v jejím textu; hlídá validujMapu v src/kurz-engine.js a tests/kurz.test.js.",
+  "moduly": {
+    "penize": {
+      "modul": "penize",
+      "titul": "Kudy jde koruna od plátce k péči",
+      "popis": "Čtěte shora dolů: tři plátci, společný účet, sedm pojišťoven a výdaje na péči. Dole je to, co pacient platí sám.",
+      "radky": [
+        {
+          "stitek": "Kdo platí",
+          "uzly": [
+            "zamestnanci",
+            "osvc",
+            "stat"
+          ]
+        },
+        {
+          "stitek": "Kde se peníze sejdou",
+          "uzly": [
+            "ucet"
+          ]
+        },
+        {
+          "stitek": "Kdo s penězi hospodaří",
+          "uzly": [
+            "fond",
+            "pojistovny",
+            "rezervy"
+          ]
+        },
+        {
+          "stitek": "Kam peníze jdou",
+          "uzly": [
+            "luzkova",
+            "ambulantni",
+            "leky"
+          ]
+        },
+        {
+          "stitek": "Co platí pacient",
+          "uzly": [
+            "doplatky"
+          ]
+        }
+      ],
+      "uzly": {
+        "zamestnanci": {
+          "nazev": "Zaměstnanci a zaměstnavatelé",
+          "hodnota": "13,5 %",
+          "lekce": 1,
+          "popis": "Pojistné za zaměstnance odvádí zaměstnavatel, a to svou část i část sraženou ze mzdy. Sazba se počítá z vyměřovacího základu.",
+          "citace": "Veřejné zdravotní pojištění stojí na pojistném, které se počítá jako 13,5 % z vyměřovacího základu"
+        },
+        "osvc": {
+          "nazev": "Osoby samostatně výdělečně činné",
+          "lekce": 1,
+          "popis": "OSVČ platí pojistné z poloviny daňového základu a během roku skládají minimální zálohy. Pro paušální režim existují pevné částky.",
+          "citace": "Osoba samostatně výdělečně činná (OSVČ) platí z poloviny daňového základu."
+        },
+        "stat": {
+          "nazev": "Stát za státní pojištěnce",
+          "hodnota": "2 368 Kč",
+          "lekce": 2,
+          "popis": "Stát platí například za děti, důchodce nebo evidované na úřadu práce. Výši platby na rok 2027 určil zákon a je to parametr, o kterém rozhoduje politika.",
+          "citace": "Platba státu v roce 2027 tak bude zhruba 2 368 Kč měsíčně."
+        },
+        "ucet": {
+          "nazev": "Zvláštní účet a přerozdělování",
+          "lekce": 3,
+          "popis": "Vybrané pojistné a platby státu se shromažďují na účtu spravovaném VZP. Každý měsíc se rozdělují podle počtu a rizikovosti pojištěnců.",
+          "citace": "Peníze se z něj každý měsíc rozdělují podle počtu pojištěnců a jejich rizikovosti."
+        },
+        "fond": {
+          "nazev": "Fond prevence",
+          "hodnota": "až 3 %",
+          "lekce": 5,
+          "popis": "Z fondu prevence pojišťovny nabízejí programy a příspěvky. Pojištěnec na příspěvek nemá právní nárok.",
+          "citace": "Zaměstnanecké pojišťovny mohou do fondu prevence dát až 3 % pojistného po přerozdělení z předchozího roku"
+        },
+        "pojistovny": {
+          "nazev": "Sedm zdravotních pojišťoven",
+          "lekce": 3,
+          "popis": "Pojišťovny dostávají peníze po přerozdělení a platí z nich péči. Největší je VZP, která měla v říjnu 2026 přes polovinu pojištěnců.",
+          "citace": "V Česku působí sedm zdravotních pojišťoven."
+        },
+        "rezervy": {
+          "nazev": "Zůstatky na účtech pojišťoven",
+          "hodnota": "−14,9 mld. Kč",
+          "lekce": 4,
+          "popis": "Rezervy se tenčí, protože plány na rok 2026 počítají s vyššími výdaji než příjmy. Pod kritickou hranicí hrozí pojišťovnám dluhy po splatnosti.",
+          "citace": "tedy se saldem minus 14,9 mld. Kč"
+        },
+        "luzkova": {
+          "nazev": "Lůžková péče",
+          "hodnota": "283,3 mld. Kč",
+          "lekce": 4,
+          "popis": "Největší díl nákladů pojišťoven. Částka za nemocnice zahrnuje i ambulantní péči poskytovanou přímo v nich.",
+          "citace": "Největší část šla do lůžkové péče, tedy 283,3 mld. Kč (56,1 %)."
+        },
+        "ambulantni": {
+          "nazev": "Ambulantní péče",
+          "hodnota": "143,8 mld. Kč",
+          "lekce": 4,
+          "popis": "Druhý největší díl nákladů na zdravotní služby v roce 2024. Jednotlivé zdroje třídí ambulantní péči různě, proto se jejich podíly liší.",
+          "citace": "Do ambulantní péče šlo 143,8 mld. Kč (28,5 %)"
+        },
+        "leky": {
+          "nazev": "Léky na recept",
+          "hodnota": "46,6 mld. Kč",
+          "lekce": 4,
+          "popis": "Část peněz z pojištění jde na léky na recept. Na některé z nich pacient ještě doplácí v lékárně.",
+          "citace": "do léků na recept 46,6 mld. Kč (9,2 %)"
+        },
+        "doplatky": {
+          "nazev": "Doplatky pacienta a roční limit",
+          "hodnota": "5 000 Kč",
+          "lekce": 5,
+          "popis": "U léků a potravin pro zvláštní účely chrání pacienta roční limit započitatelných doplatků. Pro děti a starší lidi je nižší než základní.",
+          "citace": "U léků a potravin pro zvláštní účely platí roční limit doplatků 5 000 Kč."
+        }
+      },
+      "hrany": [
+        {
+          "z": "zamestnanci",
+          "do": "ucet",
+          "popis": "pojistné"
+        },
+        {
+          "z": "osvc",
+          "do": "ucet",
+          "popis": "pojistné"
+        },
+        {
+          "z": "stat",
+          "do": "ucet",
+          "popis": "platba státu"
+        },
+        {
+          "z": "ucet",
+          "do": "pojistovny",
+          "popis": "podle rizika"
+        },
+        {
+          "z": "pojistovny",
+          "do": "fond",
+          "popis": "prevence"
+        },
+        {
+          "z": "pojistovny",
+          "do": "rezervy",
+          "popis": "zůstatky"
+        },
+        {
+          "z": "pojistovny",
+          "do": "luzkova",
+          "popis": "úhrady"
+        },
+        {
+          "z": "pojistovny",
+          "do": "ambulantni",
+          "popis": "úhrady"
+        },
+        {
+          "z": "pojistovny",
+          "do": "leky",
+          "popis": "úhrady"
+        },
+        {
+          "z": "doplatky",
+          "do": "leky",
+          "popis": "doplácí"
+        }
+      ]
+    },
+    "uhrady": {
+      "modul": "uhrady",
+      "titul": "Od dohodovacího řízení k penězům za péči",
+      "popis": "Shora dolů: kdo tvoří pravidla, v jakých dokumentech jsou, jakými způsoby se platí a co výslednou částku omezuje nebo zvyšuje.",
+      "radky": [
+        {
+          "stitek": "Kdo tvoří pravidla",
+          "uzly": [
+            "ministerstvo",
+            "dohodovaci"
+          ]
+        },
+        {
+          "stitek": "Tři vrstvy plateb",
+          "uzly": [
+            "seznam",
+            "vyhlaska",
+            "smlouva"
+          ]
+        },
+        {
+          "stitek": "Čím se platí",
+          "uzly": [
+            "vykony",
+            "kapitace",
+            "drg"
+          ]
+        },
+        {
+          "stitek": "Co mění částku",
+          "uzly": [
+            "limity",
+            "bonusy"
+          ]
+        }
+      ],
+      "uzly": {
+        "ministerstvo": {
+          "nazev": "Ministerstvo zdravotnictví",
+          "lekce": 1,
+          "popis": "Svolává dohodovací řízení, posuzuje dohody a vydává vyhlášky. Kde dohoda není nebo odporuje veřejnému zájmu, stanoví úhrady samo.",
+          "citace": "Dohodu posoudí z hlediska souladu s právem a s veřejným zájmem a vydá ji jako vyhlášku"
+        },
+        "dohodovaci": {
+          "nazev": "Dohodovací řízení",
+          "hodnota": "15 segmentů",
+          "lekce": 2,
+          "popis": "Pojišťovny a profesní sdružení poskytovatelů v něm po segmentech jednají o úhradách na další rok. Pro rok 2027 se úplně dohodlo 11 segmentů.",
+          "citace": "Dohodovací řízení probíhá v 15 segmentech péče"
+        },
+        "seznam": {
+          "nazev": "Seznam zdravotních výkonů",
+          "lekce": 1,
+          "popis": "Vyhláška ministerstva, která dává jednotlivým výkonům bodové hodnoty. Říká, co se dá vykázat.",
+          "citace": "Odstavec 4 svěřuje ministerstvu zdravotnictví seznam zdravotních výkonů s bodovými hodnotami"
+        },
+        "vyhlaska": {
+          "nazev": "Úhradová vyhláška",
+          "lekce": 3,
+          "popis": "Stanoví hodnoty bodu, výše úhrad a regulační omezení na další rok. Použije se, když se poskytovatel a pojišťovna nedohodnou jinak.",
+          "citace": "Vyhláška č. 205/2026 Sb. byla podepsána 26. října 2026, vyhlášena ve Sbírce zákonů 30. října a platí od 1. ledna do 31. prosince 2027"
+        },
+        "smlouva": {
+          "nazev": "Smlouva o úhradě péče",
+          "lekce": 5,
+          "popis": "Sjednává způsob a výši úhrady i regulační omezení. Může se od vyhlášky odchýlit a takovou dohodu pak pojišťovna zveřejňuje.",
+          "citace": "Smlouva mezi pojišťovnou a poskytovatelem musí obsahovat období, pro které platí sjednaný způsob úhrady, výše úhrady a regulační omezení."
+        },
+        "vykony": {
+          "nazev": "Platba za výkon v bodech",
+          "lekce": 4,
+          "popis": "Ambulantní péče se z velké části platí za vykázané výkony. Body výkonu se násobí cenou bodu z vyhlášky.",
+          "citace": "Každý výkon v seznamu zdravotních výkonů má bodovou hodnotu a vyhláška stanoví, kolik korun stojí jeden bod"
+        },
+        "kapitace": {
+          "nazev": "Kapitace u praktických lékařů",
+          "lekce": 4,
+          "popis": "Měsíční částka za každého registrovaného pojištěnce. Doplňují ji platby za vybrané výkony a za epizodu péče.",
+          "citace": "Kapitační část je měsíční částka za každého registrovaného pojištěnce."
+        },
+        "drg": {
+          "nazev": "CZ-DRG v nemocnicích",
+          "lekce": 4,
+          "popis": "Hospitalizace se řadí do skupin podle diagnózy a výkonů. Úhrada vychází z váhy skupiny a základní sazby.",
+          "citace": "Každá skupina má relativní váhu a úhrada vychází z násobku váhy a základní sazby"
+        },
+        "limity": {
+          "nazev": "Regulace a limity",
+          "hodnota": "do 40 %",
+          "lekce": 4,
+          "popis": "Ve většině segmentů hlídá limit průměrná úhrada na pojištěnce za preskripci a vyžádanou péči. Při překročení pojišťovna úhradu krátí.",
+          "citace": "Při překročení pojišťovna úhradu krátí progresivně, obvykle nejvýše do 40 % překročení"
+        },
+        "bonusy": {
+          "nazev": "Bonusy za chování",
+          "lekce": 5,
+          "popis": "Vyhláška zvyšuje sazby za splněné podmínky, například za preventivní prohlídky u praktiků nebo za očkování personálu nemocnic proti chřipce.",
+          "citace": "Poskytovatel reaguje na to, co úhrada odměňuje, a vyhláška to otevřeně používá jako nástroj."
+        }
+      },
+      "hrany": [
+        {
+          "z": "dohodovaci",
+          "do": "ministerstvo",
+          "popis": "dohoda"
+        },
+        {
+          "z": "ministerstvo",
+          "do": "seznam",
+          "popis": "vydává"
+        },
+        {
+          "z": "ministerstvo",
+          "do": "vyhlaska",
+          "popis": "vydává"
+        },
+        {
+          "z": "smlouva",
+          "do": "vyhlaska",
+          "popis": "má přednost"
+        },
+        {
+          "z": "seznam",
+          "do": "vykony",
+          "popis": "body"
+        },
+        {
+          "z": "vyhlaska",
+          "do": "vykony",
+          "popis": "cena bodu"
+        },
+        {
+          "z": "vyhlaska",
+          "do": "kapitace",
+          "popis": "sazba"
+        },
+        {
+          "z": "vyhlaska",
+          "do": "drg",
+          "popis": "sazba"
+        },
+        {
+          "z": "vykony",
+          "do": "limity",
+          "popis": "omezují"
+        },
+        {
+          "z": "kapitace",
+          "do": "bonusy",
+          "popis": "navýšení"
+        },
+        {
+          "z": "drg",
+          "do": "bonusy",
+          "popis": "navýšení"
+        }
+      ]
+    },
+    "leky-technologie": {
+      "modul": "leky-technologie",
+      "titul": "Cesta léku od registrace k pacientovi",
+      "popis": "Shora dolů: povolení na trh, rozhodování o ceně a úhradě, režim úhrady a cesta k pacientovi. Výjimka podle § 16 stojí mimo běžnou cestu.",
+      "radky": [
+        {
+          "stitek": "Smí se prodávat?",
+          "uzly": [
+            "registrace"
+          ]
+        },
+        {
+          "stitek": "Kdo a podle čeho rozhoduje",
+          "uzly": [
+            "eu",
+            "sukl",
+            "hta"
+          ]
+        },
+        {
+          "stitek": "Režim úhrady",
+          "uzly": [
+            "skupiny",
+            "inovativni"
+          ]
+        },
+        {
+          "stitek": "Cesta k pacientovi",
+          "uzly": [
+            "dodavky",
+            "centrum",
+            "paragraf16"
+          ]
+        },
+        {
+          "stitek": "Na konci",
+          "uzly": [
+            "pacient"
+          ]
+        }
+      ],
+      "uzly": {
+        "registrace": {
+          "nazev": "Registrace léku",
+          "lekce": 1,
+          "popis": "Potvrzuje, že je lék kvalitní, bezpečný a účinný. O ceně ani o tom, kdo ho zaplatí, nerozhoduje.",
+          "citace": "Registrace říká, že je lék kvalitní, bezpečný a účinný."
+        },
+        "eu": {
+          "nazev": "Společné klinické hodnocení EU",
+          "lekce": 4,
+          "popis": "Členské státy společně posuzují relativní účinnost nových přípravků. Cenu a úhradu dál rozhoduje každý stát sám.",
+          "citace": "Zavádí společné klinické hodnocení, ve kterém členské státy společně posoudí relativní účinnost nového přípravku."
+        },
+        "sukl": {
+          "nazev": "SÚKL: cena a úhrada",
+          "lekce": 1,
+          "popis": "Ve správním řízení stanovuje maximální cenu a úhradu. Cena říká, kolik smí lék stát, úhrada, kolik z ní zaplatí pojišťovna.",
+          "citace": "Obojí vydává SÚKL ve správním řízení podle § 39a až 39h zákona 48/1997 Sb."
+        },
+        "hta": {
+          "nazev": "HTA a QALY",
+          "lekce": 3,
+          "popis": "Hodnocení zdravotnických technologií zvažuje, zda přínos léku odpovídá ceně. Hranici za rok života v plném zdraví žádný právní předpis nenastavuje.",
+          "citace": "Hodnocení zdravotnických technologií, zkráceně HTA, odpovídá na otázku, zda přínos léku odpovídá ceně."
+        },
+        "skupiny": {
+          "nazev": "Referenční skupiny",
+          "lekce": 1,
+          "popis": "Skupiny v zásadě zaměnitelných přípravků. Úhrada léku se odvozuje ze základní úhrady skupiny a podle posouzení se upraví.",
+          "citace": "Základním nástrojem úhrady jsou referenční skupiny, tedy skupiny v zásadě terapeuticky zaměnitelných přípravků."
+        },
+        "inovativni": {
+          "nazev": "Vysoce inovativní přípravek",
+          "lekce": 2,
+          "popis": "Dostane dočasnou úhradu bez podmínky nákladové efektivity. Držitel registrace na oplátku nese náklady nad sjednaný strop.",
+          "citace": "Místo trvalé úhrady SÚKL stanoví dočasnou, a to na tři roky s možností jednoho prodloužení nejvýše o dva roky"
+        },
+        "dodavky": {
+          "nazev": "Dodávky a výpadky léků",
+          "lekce": 5,
+          "popis": "Přerušení dodávek musí držitel registrace hlásit SÚKL. Lék, kterého je málo a nemá náhradu, ústav označí jako omezeně dostupný.",
+          "citace": "Držitel registrace musí přerušení nebo ukončení dodávek oznámit SÚKL zpravidla nejméně dva měsíce předem"
+        },
+        "centrum": {
+          "nazev": "Specializované pracoviště",
+          "lekce": 5,
+          "popis": "Některé léky se hradí jen při podání na specializovaném pracovišti, a to podle jeho smlouvy s pojišťovnou.",
+          "citace": "Léky, jejichž úhrada je vázaná na specializované pracoviště, hradí pojišťovna podle smlouvy s tímto pracovištěm"
+        },
+        "paragraf16": {
+          "nazev": "Výjimečná úhrada podle § 16",
+          "lekce": 2,
+          "popis": "Pojišťovna předem posoudí konkrétního pacienta a uhradí i jinak nehrazenou službu, pokud je to jediná možnost. Celý lék se tím do úhrad nedostane.",
+          "citace": "Posuzuje ji pojišťovna před poskytnutím služby u konkrétního pojištěnce"
+        },
+        "pacient": {
+          "nazev": "Pacient",
+          "lekce": 1,
+          "popis": "I registrovaný lék potřebuje rozhodnutí o ceně a úhradě. Teprve pak ho pacient může mít z pojištění, někdy i bez doplatku.",
+          "citace": "Lék, který pacient vyzvedne v lékárně bez doplatku, prošel třemi samostatnými rozhodnutími."
+        }
+      },
+      "hrany": [
+        {
+          "z": "registrace",
+          "do": "sukl",
+          "popis": "pak žádost"
+        },
+        {
+          "z": "eu",
+          "do": "sukl",
+          "popis": "zpráva"
+        },
+        {
+          "z": "hta",
+          "do": "sukl",
+          "popis": "přínos a cena"
+        },
+        {
+          "z": "sukl",
+          "do": "skupiny",
+          "popis": "zařadí"
+        },
+        {
+          "z": "sukl",
+          "do": "inovativni",
+          "popis": "dočasná úhrada"
+        },
+        {
+          "z": "skupiny",
+          "do": "dodavky",
+          "popis": "do lékáren"
+        },
+        {
+          "z": "inovativni",
+          "do": "centrum",
+          "popis": "jen v centru"
+        },
+        {
+          "z": "dodavky",
+          "do": "pacient"
+        },
+        {
+          "z": "centrum",
+          "do": "pacient",
+          "popis": "léčba"
+        },
+        {
+          "z": "paragraf16",
+          "do": "pacient",
+          "popis": "výjimka"
+        }
+      ]
+    },
+    "kdo-rozhoduje": {
+      "modul": "kdo-rozhoduje",
+      "titul": "Organigram: kdo koho volí, jmenuje, zřizuje a komu radí",
+      "popis": "Šipka ukazuje, kdo koho volí, jmenuje nebo zřizuje, případně komu radí. Čtěte shora od vlády a Sněmovny.",
+      "radky": [
+        {
+          "stitek": "Kdo volí a jmenuje",
+          "uzly": [
+            "snemovna",
+            "vlada"
+          ]
+        },
+        {
+          "stitek": "Pojišťovny a ministerstvo",
+          "uzly": [
+            "vzp",
+            "zp",
+            "ministerstvo"
+          ]
+        },
+        {
+          "stitek": "Kolem ministerstva",
+          "uzly": [
+            "komory",
+            "statni",
+            "poradni"
+          ]
+        },
+        {
+          "stitek": "Kraje a obory",
+          "uzly": [
+            "kraj",
+            "zzs",
+            "spolecnosti"
+          ]
+        }
+      ],
+      "uzly": {
+        "snemovna": {
+          "nazev": "Poslanecká sněmovna",
+          "hodnota": "20 členů",
+          "lekce": 2,
+          "popis": "Volí 20 z 30 členů správní rady VZP podle poměrného zastoupení stran. Složení rady tak sleduje volební cyklus.",
+          "citace": "20 členů volených Poslaneckou sněmovnou podle poměrného zastoupení politických stran"
+        },
+        "vlada": {
+          "nazev": "Vláda",
+          "hodnota": "10 členů",
+          "lekce": 2,
+          "popis": "Jmenuje 10 členů správní rady VZP na návrh ministra zdravotnictví a také pět členů správní rady každé zaměstnanecké pojišťovny.",
+          "citace": "Správní radu tvoří 10 členů jmenovaných vládou na návrh ministra zdravotnictví"
+        },
+        "vzp": {
+          "nazev": "Správní rada VZP",
+          "lekce": 2,
+          "popis": "Rozhoduje o zdravotně pojistném plánu, objemu úhrad, smluvní politice a o řediteli pojišťovny.",
+          "citace": "Správní rada rozhoduje o zdravotně pojistném plánu, o objemu úhrad poskytovatelům, o zásadách smluvní politiky a o jmenování a odvolání ředitele pojišťovny"
+        },
+        "zp": {
+          "nazev": "Zaměstnanecké pojišťovny",
+          "hodnota": "15 členů",
+          "lekce": 2,
+          "popis": "Z 15 členů správní rady jmenuje pět vláda a deset volí plátci pojistného, tedy zaměstnavatelé, OSVČ, zaměstnanci a lidé bez příjmů.",
+          "citace": "Správní rada má 15 členů: pět jmenuje vláda na návrh ministra zdravotnictví"
+        },
+        "ministerstvo": {
+          "nazev": "Ministerstvo zdravotnictví",
+          "lekce": 1,
+          "popis": "Píše vyhlášky včetně úhradové a zároveň je zřizovatelem nemocnic a dalších organizací.",
+          "citace": "ministerstvo není jen autor pravidel, je také zřizovatelem nemocnic"
+        },
+        "komory": {
+          "nazev": "Profesní komory",
+          "lekce": 4,
+          "popis": "Lékařská, stomatologická a lékárnická komora jsou samosprávy s povinným členstvím. Vydávají závazná stanoviska a připomínkují předpisy.",
+          "citace": "samosprávné nepolitické stavovské organizace s povinným členstvím"
+        },
+        "statni": {
+          "nazev": "Státní nemocnice a ústavy",
+          "hodnota": "67 položek",
+          "lekce": 1,
+          "popis": "Ministerstvo zřizuje fakultní nemocnice a další organizace. Pod ním působí také SÚKL, který rozhoduje o lécích, a ÚZIS se zdravotnickými daty.",
+          "citace": "Seznam organizací zřízených ministerstvem, který resort zveřejnil v březnu 2023, uvádí 67 položek"
+        },
+        "poradni": {
+          "nazev": "Poradní orgány ministerstva",
+          "hodnota": "103 orgánů",
+          "lekce": 5,
+          "popis": "Komise, rady a pracovní skupiny, kde se rozhodnutí předjednávají. Zákony tuto vrstvu nevymezují.",
+          "citace": "Portál pracovních a poradních orgánů ministerstva k 1. červnu 2026 eviduje 103 orgánů"
+        },
+        "kraj": {
+          "nazev": "Kraj a krajský úřad",
+          "lekce": 3,
+          "popis": "Krajský úřad uděluje oprávnění poskytovatelům a kraj zřizuje záchrannou službu. O vlastních zdravotnických zařízeních rozhodují i obce.",
+          "citace": "O udělení oprávnění k poskytování zdravotních služeb rozhoduje krajský úřad, v jehož obvodu je zdravotnické zařízení"
+        },
+        "zzs": {
+          "nazev": "Záchranná služba",
+          "lekce": 3,
+          "popis": "V každém kraji ji zajišťuje jedna krajská příspěvková organizace. Plán základen vydává kraj, ministerstvo k němu dává stanovisko.",
+          "citace": "Zdravotnickou záchrannou službu zajišťuje v každém kraji jeden poskytovatel, kterým je příspěvková organizace zřízená krajem"
+        },
+        "spolecnosti": {
+          "nazev": "Odborné společnosti a pacienti",
+          "lekce": 4,
+          "popis": "Odborné společnosti nemají vlastní rozhodovací pravomoc, ministr je ale jmenuje do poradních orgánů. Zapsané pacientské organizace mohou zastupovat pacienty v řízeních.",
+          "citace": "Odborné společnosti nemají v zákonech o systému vlastní rozhodovací pravomoc, ale ministr je jmenuje do poradních orgánů jako zástupce oborů"
+        }
+      },
+      "hrany": [
+        {
+          "z": "snemovna",
+          "do": "vzp",
+          "popis": "volí 20"
+        },
+        {
+          "z": "vlada",
+          "do": "vzp",
+          "popis": "jmenuje 10"
+        },
+        {
+          "z": "vlada",
+          "do": "zp",
+          "popis": "jmenuje 5"
+        },
+        {
+          "z": "komory",
+          "do": "ministerstvo",
+          "popis": "připomínkují"
+        },
+        {
+          "z": "ministerstvo",
+          "do": "statni",
+          "popis": "zřizuje"
+        },
+        {
+          "z": "poradni",
+          "do": "ministerstvo",
+          "popis": "radí"
+        },
+        {
+          "z": "kraj",
+          "do": "zzs",
+          "popis": "zřizuje"
+        },
+        {
+          "z": "spolecnosti",
+          "do": "poradni",
+          "popis": "zástupci oborů"
+        }
+      ]
+    },
+    "sit-dostupnost": {
+      "modul": "sit-dostupnost",
+      "titul": "Kdo má pacientovi zajistit péči v dosahu",
+      "popis": "Shora dolů: kdo nastavuje pravidla, kdo za dostupnost odpovídá, z čeho se síť skládá a co může dělat pacient.",
+      "radky": [
+        {
+          "stitek": "Pravidla státu",
+          "uzly": [
+            "ministerstvo",
+            "narizeni"
+          ]
+        },
+        {
+          "stitek": "Kdo za co odpovídá",
+          "uzly": [
+            "centra",
+            "kraj",
+            "pojistovna"
+          ]
+        },
+        {
+          "stitek": "Z čeho je síť",
+          "uzly": [
+            "zzs",
+            "pohotovost",
+            "sit"
+          ]
+        },
+        {
+          "stitek": "Informace a obrana",
+          "uzly": [
+            "zprava",
+            "pacient",
+            "zahranici"
+          ]
+        }
+      ],
+      "uzly": {
+        "ministerstvo": {
+          "nazev": "Ministerstvo zdravotnictví",
+          "hodnota": "do 10 mil. Kč",
+          "lekce": 3,
+          "popis": "Projednává přestupek pojišťovny, která nezajistí hrazené služby, a může jí uložit pokutu. Pokuta není automatická.",
+          "citace": "za to lze uložit pokutu do 10 milionů korun"
+        },
+        "narizeni": {
+          "nazev": "Nařízení vlády o dostupnosti",
+          "lekce": 2,
+          "popis": "Určuje nejzazší dojezdové doby po oborech a lhůty pro vyjmenované plánované výkony. Na akutní péči se nepoužije.",
+          "citace": "Nařízení je krátké, má tři paragrafy a dvě přílohy"
+        },
+        "centra": {
+          "nazev": "Centra specializované péče",
+          "lekce": 4,
+          "popis": "Status centra uděluje ministerstvo na základě výzvy. Po pěti letech zaniká, pokud se neobnoví.",
+          "citace": "po pěti letech status zaniká, pokud se neobnoví"
+        },
+        "kraj": {
+          "nazev": "Kraj",
+          "lekce": 1,
+          "popis": "Vydává plán pokrytí záchrannou službou a jako vlastník rozhoduje o odděleních svých nemocnic. U smluvní sítě má jen slabé nástroje.",
+          "citace": "Kraj také zřizuje velkou část nemocnic, a o jejich oddělení tedy rozhoduje jako vlastník, ne jako garant dostupnosti"
+        },
+        "pojistovna": {
+          "nazev": "Zdravotní pojišťovna",
+          "lekce": 1,
+          "popis": "Ze zákona musí svým pojištěncům zajistit místní a časovou dostupnost hrazených služeb. Odpovídá jen za své pojištěnce.",
+          "citace": "zdravotní pojišťovna povinna zajistit hrazené služby svým pojištěncům"
+        },
+        "zzs": {
+          "nazev": "Záchranná služba",
+          "hodnota": "do 20 minut",
+          "lekce": 1,
+          "popis": "Místo události má být dosažitelné z nejbližší výjezdové základny v zákonné dojezdové době.",
+          "citace": "Místo události má být dosažitelné z nejbližší základny do 20 minut"
+        },
+        "pohotovost": {
+          "nazev": "Lékařská a zubní pohotovost",
+          "lekce": 4,
+          "popis": "Od roku 2026 za ni podle VZP odpovídají pojišťovny místo krajů a obcí. Zubní pohotovost se zajišťuje hůř.",
+          "citace": "převzaly odpovědnost za lékařské i stomatologické pohotovosti od krajů a obcí zdravotní pojišťovny"
+        },
+        "sit": {
+          "nazev": "Síť smluvních poskytovatelů",
+          "lekce": 1,
+          "popis": "Pojišťovna plní svou povinnost smlouvami. Poskytovatelé se smlouvou dohromady tvoří její síť.",
+          "citace": "Plní to smlouvami s poskytovateli a ti dohromady tvoří síť smluvních poskytovatelů pojišťovny"
+        },
+        "zprava": {
+          "nazev": "Zpráva o síti",
+          "hodnota": "do 30. listopadu",
+          "lekce": 3,
+          "popis": "Pojišťovna ji zveřejňuje každý rok. Dá se z ní spočítat počet pojištěnců na úvazek a porovnat pojišťovny.",
+          "citace": "nejpozději do 30. listopadu každého roku zveřejnit na svém webu zprávu o síti smluvních poskytovatelů ambulantní péče"
+        },
+        "pacient": {
+          "nazev": "Pacient bez dostupné péče",
+          "lekce": 5,
+          "popis": "Obrací se nejdřív na svou pojišťovnu. Může podat stížnost, zvolit jiného smluvního poskytovatele nebo změnit pojišťovnu.",
+          "citace": "První adresou při nedostupnosti je vlastní pojišťovna, protože zákon ukládá povinnost jí."
+        },
+        "zahranici": {
+          "nazev": "Povolení k péči v zahraničí",
+          "lekce": 5,
+          "popis": "Pokud pojišťovna na žádost nezajistí poskytovatele nebo službu podle nařízení, musí povolení vydat. Řízení není rychlé.",
+          "citace": "pojišťovna vydat povolení k péči v zahraničí podle koordinačních nařízení EU"
+        }
+      },
+      "hrany": [
+        {
+          "z": "ministerstvo",
+          "do": "centra",
+          "popis": "uděluje status"
+        },
+        {
+          "z": "ministerstvo",
+          "do": "pojistovna",
+          "popis": "může pokutovat"
+        },
+        {
+          "z": "narizeni",
+          "do": "pojistovna",
+          "popis": "stanoví limity"
+        },
+        {
+          "z": "kraj",
+          "do": "zzs",
+          "popis": "plán pokrytí"
+        },
+        {
+          "z": "pojistovna",
+          "do": "pohotovost",
+          "popis": "odpovídá"
+        },
+        {
+          "z": "pojistovna",
+          "do": "sit",
+          "popis": "smlouvy"
+        },
+        {
+          "z": "sit",
+          "do": "zprava",
+          "popis": "popisuje ji"
+        },
+        {
+          "z": "sit",
+          "do": "pacient",
+          "popis": "péče"
+        },
+        {
+          "z": "pacient",
+          "do": "zahranici",
+          "popis": "žádá"
+        }
+      ]
+    },
+    "primarni-pece-prevence": {
+      "modul": "primarni-pece-prevence",
+      "titul": "Praktik, jeho úhrada a cesta k prevenci",
+      "popis": "Shora dolů: jak vyhláška platí praktika, co se v ordinaci a kolem ní děje a jak na tom je prevence.",
+      "radky": [
+        {
+          "stitek": "Pravidla úhrady",
+          "uzly": [
+            "vyhlaska"
+          ]
+        },
+        {
+          "stitek": "Jak se platí",
+          "uzly": [
+            "kapitace",
+            "vykony"
+          ]
+        },
+        {
+          "stitek": "Primární péče",
+          "uzly": [
+            "kompetence",
+            "praktik",
+            "specialista"
+          ]
+        },
+        {
+          "stitek": "Prevence",
+          "uzly": [
+            "fond",
+            "prohlidky"
+          ]
+        },
+        {
+          "stitek": "Výsledky a rozdíly",
+          "uzly": [
+            "ockovani",
+            "screening",
+            "rozdily"
+          ]
+        }
+      ],
+      "uzly": {
+        "vyhlaska": {
+          "nazev": "Úhradová vyhláška",
+          "lekce": 4,
+          "popis": "Platí jeden rok a hradí to, co ordinace vykáže. Přínosy prevence, které přijdou po letech, v ní nemají paměť.",
+          "citace": "Úhradová vyhláška platí jeden rok a hradí to, co ordinace vykáže"
+        },
+        "kapitace": {
+          "nazev": "Kapitace",
+          "hodnota": "78 Kč",
+          "lekce": 2,
+          "popis": "Měsíční paušál za každého registrovaného pojištěnce, upravený podle věku. Uvedená sazba platí pro rok 2027 při splnění ordinačních podmínek.",
+          "citace": "Pro rok 2027 činí základní sazba 78 korun"
+        },
+        "vykony": {
+          "nazev": "Výkony a bonusy",
+          "hodnota": "1,44 Kč/bod",
+          "lekce": 2,
+          "popis": "Menší část úhrady tvoří výkony, například preventivní prohlídky, a bonusy. Bonusy za screening a očkování se v roce 2027 přesouvají k pojišťovnám.",
+          "citace": "Pro rok 2027 je hodnota bodu 1,44 koruny za preventivní prohlídku dospělého"
+        },
+        "kompetence": {
+          "nazev": "Nové kompetence",
+          "lekce": 3,
+          "popis": "Praktici se smlouvou mohou od července 2026 předepisovat i část léků s omezením E. Kompetence se rozšiřují po částech.",
+          "citace": "umožnila od 1. července 2026 praktikům se smlouvou s pojišťovnou předepisovat i přípravky s omezením"
+        },
+        "praktik": {
+          "nazev": "Praktický lékař",
+          "hodnota": "1 538 na úvazek",
+          "lekce": 1,
+          "popis": "Registruje si pacienty, poskytuje a koordinuje péči. Na jeden úvazek praktika pro dospělé připadá stále víc pojištěnců.",
+          "citace": "na jeden úvazek připadlo 1 538 pojištěnců místo 1 491"
+        },
+        "specialista": {
+          "nazev": "Ambulantní specialista",
+          "lekce": 3,
+          "popis": "Pacient za ním může jít přímo. Praktik v Česku nemá roli vrátného, který by cestu ke specialistovi hlídal.",
+          "citace": "praktici nemají roli vrátných a pacienti mohou vyhledat specialistu přímo"
+        },
+        "fond": {
+          "nazev": "Fond prevence pojišťoven",
+          "hodnota": "4,8 mld. Kč",
+          "lekce": 4,
+          "popis": "Zaměstnanecká pojišťovna z něj může přispívat na služby mimo pojištění nebo odměnit prohlídky a očkování. Částka je odhad pro rok 2027.",
+          "citace": "v roce 2027 vzrůst z 3,8 na 4,8 miliardy korun"
+        },
+        "prohlidky": {
+          "nazev": "Preventivní prohlídky",
+          "hodnota": "57,5 %",
+          "lekce": 4,
+          "popis": "Účast dospělých roste. Data vycházejí z vykázaných výkonů, ne z toho, co lékař při prohlídce udělal.",
+          "citace": "preventivní prohlídku mělo v dvouletém intervalu 57,5 procenta dospělých v roce 2025"
+        },
+        "ockovani": {
+          "nazev": "Očkování",
+          "hodnota": "24,6 %",
+          "lekce": 5,
+          "popis": "Proti chřipce se u seniorů očkuje málo, proočkovanost proti HPV je naopak nad průměrem EU.",
+          "citace": "ÚZIS uvádí pro seniory od 65 let 24,6 procenta v sezóně 2025/26"
+        },
+        "screening": {
+          "nazev": "Screeningy nádorů",
+          "hodnota": "30 %",
+          "lekce": 5,
+          "popis": "Účast je nerovnoměrná. U prsu a děložního hrdla je nad průměrem EU, u kolorektálního screeningu výrazně pod ním.",
+          "citace": "u kolorektálního screeningu jen 30 procent cílové skupiny proti 48 procentům v EU"
+        },
+        "rozdily": {
+          "nazev": "Rozdíly mezi kraji",
+          "hodnota": "3,83 roku",
+          "lekce": 5,
+          "popis": "Zdraví nezávisí jen na zdravotnictví. Muži v Praze se dožívají déle než v Ústeckém kraji, příčinu z toho vyčíst nelze.",
+          "citace": "v Ústeckém kraji 75,39 roku, rozdíl je 3,83 roku"
+        }
+      },
+      "hrany": [
+        {
+          "z": "vyhlaska",
+          "do": "kapitace",
+          "popis": "určuje"
+        },
+        {
+          "z": "vyhlaska",
+          "do": "vykony",
+          "popis": "určuje"
+        },
+        {
+          "z": "kapitace",
+          "do": "praktik",
+          "popis": "platí"
+        },
+        {
+          "z": "vykony",
+          "do": "praktik",
+          "popis": "platí"
+        },
+        {
+          "z": "kompetence",
+          "do": "praktik",
+          "popis": "rozšiřují"
+        },
+        {
+          "z": "praktik",
+          "do": "specialista",
+          "popis": "bez brány"
+        },
+        {
+          "z": "praktik",
+          "do": "prohlidky",
+          "popis": "provádí"
+        },
+        {
+          "z": "fond",
+          "do": "prohlidky",
+          "popis": "může odměnit"
+        },
+        {
+          "z": "fond",
+          "do": "ockovani",
+          "popis": "může odměnit"
+        }
+      ]
+    },
+    "mereni-vykonu": {
+      "modul": "mereni-vykonu",
+      "titul": "Od dat k verdiktu, jestli zdravotní systém funguje",
+      "popis": "Shora dolů: odkud čísla jsou, jak je třídí rámec HSPA, jak je číst a co z nich v roce 2025 vychází pro Česko.",
+      "radky": [
+        {
+          "stitek": "Odkud jsou čísla",
+          "uzly": [
+            "poskytovatel",
+            "nzis",
+            "mezinarodni"
+          ]
+        },
+        {
+          "stitek": "Rámec",
+          "uzly": [
+            "hspa"
+          ]
+        },
+        {
+          "stitek": "Co se měří",
+          "uzly": [
+            "struktury",
+            "procesy",
+            "vysledky"
+          ]
+        },
+        {
+          "stitek": "Jak číst",
+          "uzly": [
+            "indikator",
+            "chyby"
+          ]
+        },
+        {
+          "stitek": "Obraz Česka",
+          "uzly": [
+            "glance"
+          ]
+        }
+      ],
+      "uzly": {
+        "poskytovatel": {
+          "nazev": "Dokumentace u poskytovatele",
+          "lekce": 3,
+          "popis": "Praktik, nemocnice nebo laboratoř dokumentaci sami vedou a uchovávají. Co z ní nikam nepošlou, to se v žádné statistice neobjeví.",
+          "citace": "Zdravotnickou dokumentaci přitom vede a uchovává poskytovatel, tedy praktik, nemocnice nebo laboratoř"
+        },
+        "nzis": {
+          "nazev": "Registry NZIS",
+          "lekce": 3,
+          "popis": "Národní zdravotnický informační systém je páteř českých zdravotních dat. Spravuje ho ÚZIS a patří do něj například onkologický registr nebo registr hospitalizací.",
+          "citace": "Páteří je Národní zdravotnický informační systém. Zákon o zdravotních službách č. 372/2011 Sb. ho zakládá a spravuje ho Ústav zdravotnických informací a statistiky"
+        },
+        "mezinarodni": {
+          "nazev": "Databáze OECD a Eurostatu",
+          "lekce": 3,
+          "popis": "Mezinárodní databáze dovolují porovnat Česko se zahraničím. Vedle nich slouží jako zdroje také ČSÚ a data zdravotních pojišťoven.",
+          "citace": "Čtvrtý jsou mezinárodní databáze, tedy OECD a Eurostat, které umožňují srovnání se zahraničím"
+        },
+        "hspa": {
+          "nazev": "Rámec HSPA",
+          "hodnota": "122 indikátorů",
+          "lekce": 1,
+          "popis": "Hodnocení výkonnosti zdravotního systému určuje, co se měří a proč. Indikátory třídí do čtyř oblastí: výsledky, výstupy, procesy a struktury.",
+          "citace": "Český rámec obsahuje 122 indikátorů"
+        },
+        "struktury": {
+          "nazev": "Struktury",
+          "lekce": 1,
+          "popis": "Podmínky, ve kterých se v systému pracuje, například lůžka, lékaři, sestry a digitální infrastruktura.",
+          "citace": "Struktury jsou podmínky, ve kterých se pracuje: lůžka, lékaři, sestry, digitální infrastruktura"
+        },
+        "procesy": {
+          "nazev": "Procesy a výstupy",
+          "lekce": 1,
+          "popis": "Procesy popisují, jak se péče dělá, výstupy ukazují, co systém odevzdal. Kdo posuzuje práci systému, dívá se hlavně sem.",
+          "citace": "Kdo chce posuzovat práci systému, dívá se hlavně na procesy a výstupy."
+        },
+        "vysledky": {
+          "nazev": "Výsledky",
+          "lekce": 1,
+          "popis": "Říkají, jak na tom lidé jsou, třeba naději dožití nebo úmrtnost. Podílí se na nich i mnoho vlivů mimo zdravotnictví, takže za ně zdravotnictví nemůže samo.",
+          "citace": "Výsledky říkají, jak na tom lidé jsou: naděje dožití, úmrtnost, kojenecká úmrtnost."
+        },
+        "indikator": {
+          "nazev": "Benchmark, trend a směr",
+          "lekce": 4,
+          "popis": "U každého indikátoru se ptáme, s čím se srovnává, kam se vyvíjí a kterým směrem je dobře. U některých, třeba u výdajů, směr závisí na kontextu.",
+          "citace": "Každý indikátor stojí na třech otázkách. S čím se srovnává, kam se vyvíjí a kterým směrem je dobře."
+        },
+        "chyby": {
+          "nazev": "Chyby při čtení dat",
+          "lekce": 5,
+          "popis": "Srovnání bez věkové standardizace, závěry z malých čísel a přehlédnutá změna metodiky. Pozor také na stejně nazvané údaje z různých zdrojů.",
+          "citace": "První chyba je srovnání bez standardizace."
+        },
+        "glance": {
+          "nazev": "Health at a Glance 2025",
+          "hodnota": "7 z 10",
+          "lekce": 2,
+          "popis": "Publikace OECD ukazuje, že dostupnost a kvalita péče vycházejí pro Česko většinou lépe než průměr, zdravotní stav a rizikové faktory většinou hůře.",
+          "citace": "Česko je lepší než průměr OECD u 7 z 10 klíčových ukazatelů dostupnosti a kvality péče, ale jen u 2 z 10 ukazatelů zdravotního stavu a rizikových faktorů"
+        }
+      },
+      "hrany": [
+        {
+          "z": "poskytovatel",
+          "do": "nzis",
+          "popis": "vykazuje"
+        },
+        {
+          "z": "nzis",
+          "do": "hspa",
+          "popis": "data"
+        },
+        {
+          "z": "mezinarodni",
+          "do": "hspa",
+          "popis": "srovnání"
+        },
+        {
+          "z": "hspa",
+          "do": "struktury"
+        },
+        {
+          "z": "hspa",
+          "do": "procesy"
+        },
+        {
+          "z": "hspa",
+          "do": "vysledky"
+        },
+        {
+          "z": "procesy",
+          "do": "indikator"
+        },
+        {
+          "z": "chyby",
+          "do": "indikator",
+          "popis": "zkreslují"
+        },
+        {
+          "z": "indikator",
+          "do": "glance"
+        }
+      ]
+    },
+    "jak-vznika-zmena": {
+      "modul": "jak-vznika-zmena",
+      "titul": "Cesta předpisu od plánu vlády po Sbírku zákonů",
+      "popis": "Čtěte shora dolů po šipkách. Vládní zákon jde celou cestou, vyhláška odbočuje mimo Parlament a poslanecký návrh vstupuje rovnou do Sněmovny.",
+      "radky": [
+        {
+          "stitek": "1. Plán",
+          "uzly": [
+            "plan"
+          ]
+        },
+        {
+          "stitek": "2. Příprava návrhu",
+          "uzly": [
+            "pripominky",
+            "vlada",
+            "poslanci"
+          ]
+        },
+        {
+          "stitek": "3. Sněmovna nebo resort",
+          "uzly": [
+            "vyhlaska",
+            "snemovna",
+            "prilepek"
+          ]
+        },
+        {
+          "stitek": "4. Senát a prezident",
+          "uzly": [
+            "senat",
+            "prezident"
+          ]
+        },
+        {
+          "stitek": "5. Platnost a kontrola",
+          "uzly": [
+            "soud",
+            "sbirka"
+          ]
+        }
+      ],
+      "uzly": {
+        "plan": {
+          "nazev": "Plán legislativních prací",
+          "lekce": 2,
+          "popis": "Vládní návrh zákona začíná v plánu legislativních prací vlády. Plán je jen výhled, takže předpis může přijít i mimo něj.",
+          "citace": "Vládní návrh zákona začíná v plánu legislativních prací vlády."
+        },
+        "pripominky": {
+          "nazev": "Připomínkové řízení",
+          "hodnota": "20 prac. dnů",
+          "lekce": 1,
+          "popis": "Připomínková místa dostávají k návrhu zákona 20 pracovních dnů, k nařízení vlády a k vyhlášce 15. Ve zvláštních případech může být lhůta kratší.",
+          "citace": "k návrhu zákona 20 pracovních dnů, k nařízení vlády a k vyhlášce 15"
+        },
+        "vlada": {
+          "nazev": "Legislativní rada a vláda",
+          "lekce": 2,
+          "popis": "Po vypořádání připomínek projedná návrh Legislativní rada vlády jako poradní orgán a potom sama vláda.",
+          "citace": "Po vypořádání připomínek návrh projedná Legislativní rada vlády, poradní orgán vlády, a pak vláda"
+        },
+        "poslanci": {
+          "nazev": "Nevládní návrh zákona",
+          "lekce": 3,
+          "popis": "Zákon může navrhnout i poslanec, skupina poslanců, Senát nebo kraj. Takový návrh meziresortním připomínkovým řízením neprochází.",
+          "citace": "Návrhy, které nepředkládá vláda, meziresortním připomínkovým řízením neprocházejí."
+        },
+        "vyhlaska": {
+          "nazev": "Vyhláška ministerstva",
+          "lekce": 1,
+          "popis": "Ministerstvo ji smí vydat jen na základě zmocnění v zákoně a v jeho mezích. Souhlas Parlamentu nepotřebuje, proto vzniká mnohem rychleji než zákon.",
+          "citace": "Vyhláška projde jen resortem a vládními komisemi."
+        },
+        "snemovna": {
+          "nazev": "Sněmovna: tři čtení",
+          "lekce": 3,
+          "popis": "V prvním čtení může návrh zamítnout, vrátit nebo přikázat výboru, ve druhém se podávají pozměňovací návrhy a ve třetím se hlasuje. Zrychlené schválení je možné už v prvním čtení.",
+          "citace": "Ve druhém čtení se podávají pozměňovací návrhy, třetí čtení lze zahájit nejdříve za 14 dnů"
+        },
+        "prilepek": {
+          "nazev": "Přílepek",
+          "lekce": 3,
+          "popis": "Pozměňovací návrh, který s předmětem zákona věcně nesouvisí. Ústavní soud v roce 2007 ustanovení přijaté tímto způsobem zrušil.",
+          "citace": "Přílepek je pozměňovací návrh, který s předmětem zákona věcně nesouvisí."
+        },
+        "senat": {
+          "nazev": "Senát",
+          "hodnota": "30 dnů",
+          "lekce": 3,
+          "popis": "Má na projednání 30 dnů. Návrh může schválit, zamítnout, vrátit s pozměňovacími návrhy nebo se jím nezabývat.",
+          "citace": "Senát projedná návrh do 30 dnů."
+        },
+        "prezident": {
+          "nazev": "Prezident",
+          "hodnota": "15 dnů",
+          "lekce": 3,
+          "popis": "Zákon může do 15 dnů vrátit. Sněmovna ho pak přijme jen tehdy, když na něm setrvá nadpoloviční většinou všech poslanců.",
+          "citace": "Prezident může zákon do 15 dnů vrátit."
+        },
+        "sbirka": {
+          "nazev": "Vyhlášení ve Sbírce",
+          "lekce": 5,
+          "popis": "Příklad: novela 290/2025 Sb. prošla od schválení vládou po vyhlášení ve Sbírce za jedenáct měsíců a v závěrečném hlasování Sněmovny nebyl nikdo proti.",
+          "citace": "se od schválení vládou do vyhlášení ve Sbírce dostala za jedenáct měsíců"
+        },
+        "soud": {
+          "nazev": "Ústavní soud",
+          "lekce": 4,
+          "popis": "Na návrh oprávněného navrhovatele může zrušit zákon i podzákonný předpis. Nemění politiku, hlídá meze zmocnění a základní práva.",
+          "citace": "Ústavní soud rozhoduje o zrušení zákonů a podzákonných předpisů, pokud se na něj obrátí oprávněný navrhovatel."
+        }
+      },
+      "hrany": [
+        {
+          "z": "plan",
+          "do": "pripominky",
+          "popis": "návrh"
+        },
+        {
+          "z": "pripominky",
+          "do": "vlada",
+          "popis": "vypořádání"
+        },
+        {
+          "z": "pripominky",
+          "do": "vyhlaska",
+          "popis": "u vyhlášky"
+        },
+        {
+          "z": "vlada",
+          "do": "snemovna",
+          "popis": "předkládá"
+        },
+        {
+          "z": "poslanci",
+          "do": "snemovna",
+          "popis": "podávají"
+        },
+        {
+          "z": "prilepek",
+          "do": "snemovna",
+          "popis": "2. čtení"
+        },
+        {
+          "z": "snemovna",
+          "do": "senat",
+          "popis": "postoupí"
+        },
+        {
+          "z": "senat",
+          "do": "prezident"
+        },
+        {
+          "z": "prezident",
+          "do": "sbirka"
+        },
+        {
+          "z": "soud",
+          "do": "sbirka",
+          "popis": "může zrušit"
+        }
+      ]
+    }
+  }
+}

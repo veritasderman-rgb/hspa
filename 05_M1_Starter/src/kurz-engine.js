@@ -273,3 +273,152 @@ export function videoHtml(v) {
       ${prepis ? `<details class="kur-video-prepis"><summary>Přepis komentáře</summary>${prepis}</details>` : ''}
     </figure>`;
 }
+
+/* ---------- Kroky modulu (jedna lekce na obrazovku) ---------- */
+
+export const KLIC_KROKY = 'hspa-kurz-kroky';
+
+/** Minuty videa a čtení jako krátký popisek: „3 videa · 4 min“. */
+export function popisLekce(videa, slov) {
+  const casti = [];
+  if (videa.length) {
+    const min = Math.max(1, Math.round(videa.reduce((s, v) => s + (Number(v.delka_s) || 0), 0) / 60));
+    const n = videa.length;
+    casti.push(`${n} ${n === 1 ? 'video' : n < 5 ? 'videa' : 'videí'} · ${min} min`);
+  }
+  if (slov) casti.push(`čtení ${Math.max(1, Math.round(slov / 200))} min`);
+  return casti.join(' · ');
+}
+
+/**
+ * Kroky, kterými čtenář modul prochází: přehled, lekce, souvislosti, kvíz.
+ * Každý krok je jedna obrazovka; id jde do adresy (?k=<id>).
+ */
+export function krokyModulu(modul, manifest) {
+  const kroky = [{ id: 'prehled', typ: 'prehled', nazev: 'Přehled modulu', popis: '' }];
+  (modul.lekce || []).forEach((l, i) => {
+    const videa = videaLekce(manifest, modul.id, i + 1);
+    const slov = (l.odstavce || []).join(' ').split(/\s+/).filter(Boolean).length;
+    kroky.push({ id: `l${i + 1}`, typ: 'lekce', lekce: i + 1, nazev: l.nadpis, popis: popisLekce(videa, slov), videa });
+  });
+  const casti = [];
+  if ((modul.omyly || []).length) casti.push('omyly');
+  if (modul.pripad) casti.push('případ');
+  casti.push('praxe');
+  const nazev = casti.join(', ');
+  kroky.push({ id: 'praxe', typ: 'praxe', nazev: nazev.charAt(0).toUpperCase() + nazev.slice(1), popis: '' });
+  kroky.push({ id: 'kviz', typ: 'kviz', nazev: 'Kvíz a certifikát', popis: `${(modul.kviz || []).length} otázek` });
+  return kroky;
+}
+
+/** Platné id kroku, jinak přehled. */
+export function platnyKrok(kroky, id) {
+  return kroky.some(k => k.id === id) ? id : kroky[0].id;
+}
+
+/** Uložený stav kroků: { [modulId]: { krok, videne: [id kroků] } }. Vadná data = prázdný stav. */
+export function nactiKroky(storage) {
+  try {
+    const o = JSON.parse(storage?.getItem(KLIC_KROKY) || '{}');
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return {};
+    const cisty = {};
+    for (const [m, s] of Object.entries(o)) {
+      if (!s || typeof s !== 'object') continue;
+      cisty[m] = { krok: typeof s.krok === 'string' ? s.krok : '', videne: Array.isArray(s.videne) ? s.videne.filter(x => typeof x === 'string') : [] };
+    }
+    return cisty;
+  } catch { return {}; }
+}
+
+/** Nový stav po otevření kroku (nemění vstup). */
+export function zapisKrok(stav, modulId, krokId) {
+  const s = stav[modulId] || { krok: '', videne: [] };
+  return { ...stav, [modulId]: { krok: krokId, videne: s.videne.includes(krokId) ? s.videne : [...s.videne, krokId] } };
+}
+
+/**
+ * Jeden přehrávač na lekci se seznamem videí. Video se mění bez načtení
+ * stránky (src/kurz.js), po dohrání naskočí další.
+ */
+export function prehravacHtml(videa) {
+  if (!videa.length) return '';
+  const v = videa[0];
+  const prepis = x => (x.prepis || []).map(p => `<p>${escapeHtml(p)}</p>`).join('');
+  const seznam = videa.length > 1 ? `
+      <ol class="kur-playlist" aria-label="Videa k lekci">${videa.map((x, i) => `
+        <li><button type="button" class="kur-playlist-polozka" data-video="${i}"${i === 0 ? ' aria-current="true"' : ''}>
+          <span class="kur-playlist-cislo" aria-hidden="true">${i + 1}</span>
+          <span class="kur-playlist-nazev">${escapeHtml(x.nazev)}</span>
+          <span class="kur-playlist-delka">${delkaVidea(x.delka_s)}</span>
+        </button></li>`).join('')}
+      </ol>` : '';
+  return `<div class="kur-prehravac" data-prehravac>
+      <video controls preload="none" playsinline${v.poster ? ` poster="${escapeHtml(v.poster)}"` : ''} src="${escapeHtml(v.url)}"></video>
+      <p class="kur-prehravac-titul" data-titul aria-live="polite"><strong>${escapeHtml(v.nazev)}</strong> · ${delkaVidea(v.delka_s)}</p>
+      ${seznam}
+      <details class="kur-video-prepis"><summary>Přepis komentáře</summary><div data-prepis>${prepis(v)}</div></details>
+    </div>`;
+}
+
+/* ---------- Mapa modulu (klikací schéma na přehledu) ---------- */
+
+/**
+ * Kontrola mapy modulu. Vrací pole chyb (prázdné = v pořádku).
+ * Mapa: { modul, titul, popis, radky: [{ stitek?, uzly: [id] }], uzly: { id: { nazev, hodnota?, lekce, popis, citace } }, hrany: [{ z, do, popis? }] }
+ * Každý uzel patří k lekci a jeho `citace` musí být doslova v textu té lekce.
+ */
+export function validujMapu(mapa, modul) {
+  const chyby = [];
+  const err = s => chyby.push(`${mapa?.modul || '?'}: ${s}`);
+  if (!mapa || typeof mapa !== 'object') return ['mapa není objekt'];
+  if (mapa.modul !== modul.id) err('pole modul nesedí');
+  for (const k of ['titul', 'popis']) if (typeof mapa[k] !== 'string' || !mapa[k].trim()) err(`chybí ${k}`);
+  if ((mapa.titul || '').length > 70) err('titul je delší než 70 znaků');
+  if ((mapa.popis || '').length > 200) err('popis je delší než 200 znaků');
+  const uzly = mapa.uzly && typeof mapa.uzly === 'object' ? mapa.uzly : {};
+  const ids = Object.keys(uzly);
+  if (ids.length < 6 || ids.length > 12) err(`uzlů má být 6 až 12, je ${ids.length}`);
+  const radky = Array.isArray(mapa.radky) ? mapa.radky : [];
+  if (radky.length < 3 || radky.length > 5) err(`řádků má být 3 až 5, je ${radky.length}`);
+  const vRadcich = [];
+  radky.forEach((r, i) => {
+    const u = Array.isArray(r?.uzly) ? r.uzly : [];
+    if (u.length < 1 || u.length > 3) err(`řádek ${i + 1}: 1 až 3 uzly, je ${u.length}`);
+    if (r?.stitek !== undefined && (typeof r.stitek !== 'string' || r.stitek.length > 28)) err(`řádek ${i + 1}: štítek nejvýš 28 znaků`);
+    vRadcich.push(...u);
+  });
+  for (const id of ids) if (vRadcich.filter(x => x === id).length !== 1) err(`uzel ${id} má být v řádcích právě jednou`);
+  for (const id of vRadcich) if (!uzly[id]) err(`řádky odkazují na neznámý uzel ${id}`);
+  const lekce = modul.lekce || [];
+  const text = i => (lekce[i - 1]?.odstavce || []).join('\n');
+  const pokryte = new Set();
+  for (const [id, u] of Object.entries(uzly)) {
+    if (!/^[a-z0-9-]+$/.test(id)) err(`uzel ${id}: id jen malá písmena, číslice a pomlčky`);
+    if (typeof u.nazev !== 'string' || !u.nazev.trim() || u.nazev.length > 34) err(`uzel ${id}: název 1 až 34 znaků`);
+    if (u.hodnota !== undefined && (typeof u.hodnota !== 'string' || u.hodnota.length > 16)) err(`uzel ${id}: hodnota nejvýš 16 znaků`);
+    if (typeof u.popis !== 'string' || u.popis.length < 30 || u.popis.length > 240) err(`uzel ${id}: popis 30 až 240 znaků`);
+    if (!Number.isInteger(u.lekce) || u.lekce < 1 || u.lekce > lekce.length) { err(`uzel ${id}: lekce mimo rozsah`); continue; }
+    pokryte.add(u.lekce);
+    if (typeof u.citace !== 'string' || u.citace.length < 20) err(`uzel ${id}: citace aspoň 20 znaků`);
+    else if (!text(u.lekce).includes(u.citace)) err(`uzel ${id}: citace není doslova v textu lekce ${u.lekce}`);
+    else if (u.hodnota) {
+      const cisla = u.hodnota.match(/\d+(?:[,.]\d+)?/g) || [];
+      for (const c of cisla) if (!u.citace.includes(c)) err(`uzel ${id}: číslo ${c} z hodnoty není v citaci`);
+    }
+  }
+  lekce.forEach((_, i) => { if (!pokryte.has(i + 1)) err(`lekce ${i + 1} nemá v mapě žádný uzel`); });
+  const hrany = Array.isArray(mapa.hrany) ? mapa.hrany : [];
+  if (hrany.length < ids.length - 3) err('hran je málo, mapa má ukazovat vztahy');
+  const radekUzlu = id => radky.findIndex(r => (r.uzly || []).includes(id));
+  for (const h of hrany) {
+    if (!uzly[h?.z] || !uzly[h?.do] || h.z === h.do) { err(`hrana ${h?.z} → ${h?.do}: neznámý nebo stejný uzel`); continue; }
+    if (h.popis !== undefined && (typeof h.popis !== 'string' || h.popis.length > 20)) err(`hrana ${h.z} → ${h.do}: popis nejvýš 20 znaků`);
+    const d = Math.abs(radekUzlu(h.z) - radekUzlu(h.do));
+    if (d > 1) err(`hrana ${h.z} → ${h.do}: jen mezi sousedními řádky nebo v jednom řádku`);
+    if (d === 0) {
+      const r = radky[radekUzlu(h.z)].uzly;
+      if (Math.abs(r.indexOf(h.z) - r.indexOf(h.do)) !== 1) err(`hrana ${h.z} → ${h.do}: v řádku jen mezi sousedy`);
+    }
+  }
+  return chyby;
+}
