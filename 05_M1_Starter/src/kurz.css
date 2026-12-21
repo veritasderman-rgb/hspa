@@ -58,6 +58,8 @@
 .kur-cislo-popis { font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--ink-mut); margin-top: 6px; }
 
 .kur-refs { font-family: var(--sans); font-size: 11px; line-height: 0; margin-left: 1px; }
+/* Dva odkazy na zdroje těsně za sebou ([29][30]) se nesmějí slít v jedno číslo. */
+.kur-refs + .kur-refs::before { content: ', '; }
 .kur-ref { text-decoration: none; }
 
 .kur-omyly dl { margin: 0; }
