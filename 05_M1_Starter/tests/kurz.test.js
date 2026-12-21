@@ -11,9 +11,9 @@ import {
   textSOdkazy, jeOdemceno, platnyDarek, DARKOVE_KODY, videaLekce, videoHtml, delkaVidea, vyhodnotKviz, nactiPostup, zapisPostup, pocetHotovych,
   validujKurz, VOLNE_MODULY, KLIC_POSTUP,
   jeHotovo, ocistiJmeno, nactiUcastnika, nactiCertifikaty, slucCertifikaty, modulyBezOdpovedi, teloPostupu,
-  KLIC_UCASTNIK, KLIC_CERTIFIKATY, KLIC_EMAIL,
+  KLIC_UCASTNIK, KLIC_CERTIFIKATY, KLIC_EMAIL, cislovkyModulu,
 } from '../src/kurz-engine.js';
-import { ocistiJmeno as ocistiJmenoServer } from '../api/_kurz.js';
+import { ocistiJmeno as ocistiJmenoServer, cislovkyModulu as cislovkyServer } from '../api/_kurz.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cti = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -29,9 +29,31 @@ const ref = {
     .map(a => String(a.slug).replace(/\.html$/, ''))),
 };
 
-test('kurz má osm modulů a data projdou validací', () => {
-  assert.equal(kurz.moduly.length, 8);
+test('kurz má aspoň osm modulů a data projdou validací', () => {
+  assert.ok(kurz.moduly.length >= 8, 'moduly prvního vydání z kurzu nemizí');
   assert.deepEqual(validujKurz(kurz, ref), []);
+});
+
+test('číslovky pro počet modulů: tvary pro 1 až 20, stejné v prohlížeči i na serveru', () => {
+  assert.deepEqual(cislovkyModulu(8), { moduly: 'osm modulů', vsechny: 'všech osm modulů', vsech: 'všech osmi modulů', po: 'po osmém modulu', kviz: 'osmého modulu' });
+  assert.deepEqual(cislovkyModulu(10), { moduly: 'deset modulů', vsechny: 'všech deset modulů', vsech: 'všech deseti modulů', po: 'po desátém modulu', kviz: 'desátého modulu' });
+  assert.deepEqual(cislovkyModulu(3), { moduly: 'tři moduly', vsechny: 'všechny tři moduly', vsech: 'všech tří modulů', po: 'po třetím modulu', kviz: 'třetího modulu' });
+  assert.equal(cislovkyModulu(1).vsechny, 'jeden modul');
+  assert.equal(cislovkyModulu(1).po, 'po prvním modulu');
+  assert.equal(cislovkyModulu(9).vsech, 'všech devíti modulů');
+  assert.equal(cislovkyModulu(12).kviz, 'dvanáctého modulu');
+  assert.equal(cislovkyModulu(20).po, 'po dvacátém modulu');
+  for (let n = 1; n <= 20; n++) {
+    assert.deepEqual(cislovkyServer(n), cislovkyModulu(n), String(n));
+    assert.doesNotMatch(JSON.stringify(cislovkyModulu(n)), /undefined/);
+  }
+  for (const n of [0, 21, 2.5]) assert.throws(() => cislovkyModulu(n), RangeError);
+});
+
+test('počet modulů není v textech kurzu napevno', () => {
+  for (const f of ['src/kurz.js', 'kurz.html', 'api/kurz-postup.js', 'api/kurz-pripominky.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'), /\b(osm|osmi|osmého|osmém)\s+modul/i, f);
+  }
 });
 
 test('kurz má datum aktualizace', () => {

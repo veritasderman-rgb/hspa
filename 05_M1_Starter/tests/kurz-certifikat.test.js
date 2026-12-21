@@ -8,14 +8,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PDFDocument } from 'pdf-lib';
+import fontkit from '@pdf-lib/fontkit';
 
 import {
   konfigurace, podepis, overToken, cisloCertifikatu, ocistiJmeno, ocistiEmail, platneOdpovedi,
   vyhodnotNaServeru, nactiModuly, slucModuly, stavKurzu, rozeberModuly, modulu, zbyvaModulu,
-  zpravaPoModulu, zpravaDokonceno, zpravaPripominka, vyberPripominky, tokenCertifikatu,
+  cislovkyModulu, MODULU_PRVNIHO_VYDANI, zpravaPoModulu, zpravaDokonceno, zpravaPripominka, vyberPripominky, tokenCertifikatu,
   certifikatZTokenu, tokenStop, dnesPraha, dniMezi, datumCesky, __resetPripravuForTests, ATRIBUTY,
 } from '../api/_kurz.js';
-import { certifikatPdf, velikostNaSirku, jmenoJdeVysazet } from '../api/_kurz-certifikat.js';
+import { certifikatPdf, velikostNaSirku, jmenoJdeVysazet, rozvrzeniModulu } from '../api/_kurz-certifikat.js';
 import postup, { __resetForTests as resetPostup, RATE_MAX } from '../api/kurz-postup.js';
 import certifikat, { slugJmena } from '../api/kurz-certifikat.js';
 import pripominky, { STROP } from '../api/kurz-pripominky.js';
@@ -24,6 +25,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SECRET = 'testovaci-tajemstvi-123456';
 const moduly = nactiModuly();
 const ids = moduly.map(m => m.id);
+const n = ids.length;
 const spravne = id => moduly.find(m => m.id === id).spravne;
 const spatne = id => spravne(id).map(s => (s + 1) % 4);
 
@@ -138,12 +140,22 @@ test('certifikát z tokenu: kontrola tvaru a druhu', () => {
   const fin = certifikatZTokenu(tokenCertifikatu({ ...zaklad, moduly: ids, druh: 'kurz' }, SECRET), SECRET, moduly);
   assert.equal(fin.druh, 'kurz');
   assert.match(fin.cislo, /^[0-9A-F]{5}-[0-9A-F]{5}$/);
-  assert.equal(certifikatZTokenu(tokenCertifikatu({ ...zaklad, moduly: ids.slice(0, 7), druh: 'kurz' }, SECRET), SECRET, moduly), null, 'finální jen s osmi moduly');
+  assert.equal(certifikatZTokenu(tokenCertifikatu({ ...zaklad, moduly: ids.slice(0, MODULU_PRVNIHO_VYDANI - 1), druh: 'kurz' }, SECRET), SECRET, moduly), null, 'finální jen s celým kurzem');
   const mod = certifikatZTokenu(tokenCertifikatu({ ...zaklad, moduly: ids.slice(0, 2), druh: 'modul', modul: ids[1] }, SECRET), SECRET, moduly);
   assert.equal(mod.modul, ids[1]);
   assert.equal(certifikatZTokenu(tokenCertifikatu({ ...zaklad, moduly: ids.slice(0, 2), druh: 'modul', modul: ids[5] }, SECRET), SECRET, moduly), null, 'modul musí být mezi hotovými');
   assert.equal(certifikatZTokenu(tokenStop('jana@example.cz', SECRET), SECRET, moduly), null, 'token vypnutí není certifikát');
   assert.equal(certifikatZTokenu(podepis({ e: 'x', j: 'Jana', m: ids, d: '2026-12-21', k: 'kurz' }, SECRET), SECRET, moduly), null);
+});
+
+test('certifikát z tokenu: po přidání modulů dřív vydaný finální certifikát platí dál', () => {
+  const zaklad = { email: 'jana@example.cz', jmeno: 'Jana Nováková', datum: '2026-12-21', druh: 'kurz' };
+  const prvni = moduly.slice(0, MODULU_PRVNIHO_VYDANI);
+  const delsi = [...prvni, { id: 'novy-9' }, { id: 'novy-10' }];
+  const over = hotove => certifikatZTokenu(tokenCertifikatu({ ...zaklad, moduly: hotove }, SECRET), SECRET, delsi);
+  assert.deepEqual(over(prvni.map(m => m.id)).moduly, prvni.map(m => m.id));
+  assert.equal(over(delsi.map(m => m.id)).moduly.length, delsi.length);
+  assert.equal(over([...prvni.slice(1).map(m => m.id), 'novy-9']), null, 'děravý výběr není absolvovaný kurz');
 });
 
 /* ---------- Vstupy, kvíz, postup ---------- */
@@ -180,7 +192,7 @@ test('slučování modulů jen přidává a drží pořadí kurzu', () => {
   assert.deepEqual(rozeberModuly('', moduly), []);
   const s = stavKurzu(['penize', 'leky-technologie'], moduly);
   assert.equal(s.pocet, 2);
-  assert.equal(s.zbyva, 6);
+  assert.equal(s.zbyva, n - 2);
   assert.equal(s.dalsi.id, 'uhrady');
   assert.equal(stavKurzu(ids, moduly).dokonceno, true);
 });
@@ -200,28 +212,30 @@ test('skloňování a data', () => {
 test('e-mail po modulu: počty, zbývající moduly, odkazy a hlavičky odhlášení', () => {
   const stav = stavKurzu(ids.slice(0, 3), moduly);
   const z = zpravaPoModulu({ modul: moduly[2], stav, certUrl: 'https://skorezdravotnictvi.cz/api/kurz-certifikat?t=X', stopUrl: 'https://skorezdravotnictvi.cz/api/kurz-pripominky?stop=Y' });
-  assert.equal(z.subject, 'Modul 3 hotov: máte 3 z 8');
-  assert.match(z.text, /zbývá 5 modulů/);
+  assert.equal(z.subject, `Modul 3 hotov: máte 3 z ${n}`);
+  assert.ok(z.text.includes(zbyvaModulu(n - 3)));
   assert.match(z.text, /4\. Kdo opravdu rozhoduje/);
   assert.match(z.text, /kurz\?m=kdo-rozhoduje/);
-  assert.match(z.text, /po osmém modulu|osmého modulu/);
+  assert.ok(z.text.includes(`kvíz ${cislovkyModulu(n).kviz}`));
   assert.match(z.html, /kurz-certifikat\?t=X/);
   assert.equal(z.headers['List-Unsubscribe'], '<https://skorezdravotnictvi.cz/api/kurz-pripominky?stop=Y>');
   assert.equal(z.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
   assert.doesNotMatch(z.text + z.subject, /!/, 'bez vykřičníků');
-  const sedm = zpravaPoModulu({ modul: moduly[6], stav: stavKurzu(ids.slice(0, 7), moduly), certUrl: 'u', stopUrl: 's' });
-  assert.match(sedm.text, /zbývá 1 modul:/);
-  const sest = zpravaPoModulu({ modul: moduly[5], stav: stavKurzu(ids.slice(0, 6), moduly), certUrl: 'u', stopUrl: 's' });
-  assert.match(sest.text, /zbývají 2 moduly/);
+  const predposledni = zpravaPoModulu({ modul: moduly[n - 2], stav: stavKurzu(ids.slice(0, n - 1), moduly), certUrl: 'u', stopUrl: 's' });
+  assert.match(predposledni.text, /zbývá 1 modul:/);
+  const dvaZbyvaji = zpravaPoModulu({ modul: moduly[n - 3], stav: stavKurzu(ids.slice(0, n - 2), moduly), certUrl: 'u', stopUrl: 's' });
+  assert.match(dvaZbyvaji.text, /zbývají 2 moduly/);
 });
 
 test('e-mail po dokončení a připomínka', () => {
   const d = zpravaDokonceno({ certUrl: 'https://x/c', datum: '2026-12-21' });
   assert.equal(d.subject, 'Kurz dokončen: váš certifikát');
+  assert.ok(d.text.includes(`kvízy ${cislovkyModulu(n).vsech} kurzu`));
+  assert.ok(d.html.includes(`kvízy ${cislovkyModulu(n).vsech} kurzu`));
   assert.match(d.text, /A4 na šířku/);
   assert.match(d.text, /21\. 12\. 2026/);
   const p = zpravaPripominka({ stav: stavKurzu(ids.slice(0, 1), moduly), stopUrl: 'https://x/s' });
-  assert.equal(p.subject, 'Do certifikátu vám zbývá 7 z 8 modulů');
+  assert.equal(p.subject, `Do certifikátu vám zbývá ${n - 1} z ${n} modulů`);
   assert.match(p.text, /kurz\?m=uhrady/);
   assert.match(p.text, /Vypnout připomínky: https:\/\/x\/s/);
   assert.doesNotMatch(p.text + d.text, /!/);
@@ -247,12 +261,14 @@ test('připomínky: hranice 7/14/28 dní, STOP, dokončení, strop tří', () =>
   assert.equal(vyberPripominky([k({ KURZ_PRIPOMINEK: 3, KURZ_PRIPOMINKA: '2026-01-01' })], '2026-12-29', moduly).length, 0, 'po třetí už nic');
   assert.equal(vyberPripominky([k({ KURZ_STOP: true })], '2026-12-29', moduly).length, 0);
   assert.equal(vyberPripominky([k({}, { emailBlacklisted: true })], '2026-12-29', moduly).length, 0);
-  assert.equal(vyberPripominky([k({ KURZ_HOTOVO: 8, KURZ_MODULY: ids.join(','), KURZ_DOKONCEN: '2026-12-02' })], '2026-12-29', moduly).length, 0);
+  assert.equal(vyberPripominky([k({ KURZ_HOTOVO: n, KURZ_MODULY: ids.join(','), KURZ_DOKONCEN: '2026-12-02' })], '2026-12-29', moduly).length, 0);
+  // Absolvent dřívějšího, kratšího vydání připomínky po přidání modulů nedostává.
+  assert.equal(vyberPripominky([k({ KURZ_HOTOVO: 8, KURZ_MODULY: ids.slice(0, 8).join(','), KURZ_DOKONCEN: '2026-12-02' })], '2026-12-29', [...moduly, { id: 'novy' }]).length, 0);
   assert.equal(vyberPripominky([k({ KURZ_HOTOVO: 0, KURZ_MODULY: '' })], '2026-12-29', moduly).length, 0);
   // Novější aktivita posouvá odpočet.
   assert.equal(vyberPripominky([k({ KURZ_PRIPOMINEK: 1, KURZ_PRIPOMINKA: '2026-12-08', KURZ_AKTIVITA: '2026-12-20' })], '2026-12-30', moduly).length, 0);
   const v = vyberPripominky([k({ KURZ_MODULY: 'penize,uhrady' })], '2026-12-29', moduly)[0];
-  assert.equal(v.stav.zbyva, 6);
+  assert.equal(v.stav.zbyva, n - 2);
 });
 
 /* ---------- PDF ---------- */
@@ -275,6 +291,48 @@ test('PDF: finální i průběžný certifikát jsou platné A4 na šířku, dia
   const znovu = await certifikatPdf({ jmeno: 'Jana Nováková', email: 'jana@example.cz', moduly: ids.slice(0, 5), datum: '2026-12-18', druh: 'modul', modul: ids[4], cislo: 'CCCCC-DDDDD' });
   assert.deepEqual(Buffer.from(znovu), Buffer.from(prub), 'stejný vstup = stejné PDF');
   assert.ok(fin.length < 150000, `PDF má rozumnou velikost (${fin.length} B)`);
+});
+
+/** Deset modulů bez ohledu na to, kolik jich je právě v datech. */
+const desetModulu = () => [
+  ...moduly.slice(0, 8),
+  { id: 'verejne-zdravi', cislo: 9, nazev: 'Veřejné zdraví a prostředí' },
+  { id: 'stret-zajmu', cislo: 10, nazev: 'Střet zájmů a nezávislost odborníků' },
+];
+
+test('rozvržení certifikátu: políčka se nepřekrývají, vejdou se na stránku a názvy se neořezávají', async () => {
+  const doc = await PDFDocument.create();
+  doc.registerFontkit(fontkit);
+  const font = await doc.embedFont(fs.readFileSync(path.join(ROOT, 'api/_fonts/Inter-Regular.ttf')));
+  const dlouhe = [...desetModulu(), ...[11, 12].map(c => ({ id: `m${c}`, cislo: c, nazev: 'Vzdělávání zdravotníků a plánování personálu' }))];
+  for (const pocet of [8, 9, 10, 12]) {
+    const seznam = dlouhe.slice(0, pocet);
+    const r = rozvrzeniModulu(seznam, font);
+    assert.equal(r.pole.length, pocet);
+    assert.ok(r.rady <= 2);
+    r.pole.forEach((p, i) => {
+      assert.ok(p.x >= 40 && p.x + p.w <= 841.89 - 40, `${pocet}: políčko ${i + 1} mimo stránku`);
+      assert.equal(p.radky.join(' '), `${seznam[i].cislo}. ${seznam[i].nazev}`, `${pocet}: název ${i + 1} je celý`);
+      assert.ok(p.radky.length <= 3);
+      for (const radek of p.radky) assert.ok(font.widthOfTextAtSize(radek, r.pismo) <= p.w, `${pocet}: „${radek}“ přetéká`);
+      const dalsi = r.pole[i + 1];
+      if (dalsi && dalsi.rada === p.rada) assert.ok(dalsi.x >= p.x + p.w, `${pocet}: překryv u ${i + 1}`);
+    });
+  }
+  assert.equal(rozvrzeniModulu(dlouhe.slice(0, 8), font).rady, 1);
+  assert.equal(rozvrzeniModulu(dlouhe, font).rady, 2);
+});
+
+test('PDF: certifikáty pro deset modulů mají jednu stranu; finální pro osm dál jde vystavit', async () => {
+  const seznam = desetModulu();
+  const vse = seznam.map(m => m.id);
+  const zaklad = { jmeno: 'Jana Nováková', email: 'jana@example.cz', datum: '2026-12-21', cislo: 'AAAAA-BBBBB', seznam };
+  for (const vstup of [
+    { moduly: vse.slice(0, 1), druh: 'modul', modul: vse[0] },
+    { moduly: vse.slice(0, 9), druh: 'modul', modul: vse[8] },
+    { moduly: vse, druh: 'kurz' },
+    { moduly: vse.slice(0, 8), druh: 'kurz' },
+  ]) await overPdf(await certifikatPdf({ ...zaklad, ...vstup }));
 });
 
 test('PDF: dlouhé jméno se zmenší, znaky mimo písmo se odmítnou', () => {
@@ -301,7 +359,7 @@ test('postup: první modul založí kontakt, pošle e-mail a vrátí odkaz na pr
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.hotovo, true);
   assert.equal(res.body.pocet, 1);
-  assert.equal(res.body.zbyva, 7);
+  assert.equal(res.body.zbyva, n - 1);
   assert.match(res.body.certifikat, /^https:\/\/skorezdravotnictvi\.cz\/api\/kurz-certifikat\?t=/);
   assert.equal(res.body.certifikat_kurz, undefined);
   const k = b.kontakty['jana@example.cz'];
@@ -313,7 +371,7 @@ test('postup: první modul založí kontakt, pošle e-mail a vrátí odkaz na pr
   assert.equal(k.attributes.KURZ_DOKONCEN, undefined);
   assert.deepEqual(k.listIds, [7], 'jen seznam kurzu, ne newsletter');
   assert.equal(b.emaily.length, 1);
-  assert.equal(b.emaily[0].subject, 'Modul 1 hotov: máte 1 z 8');
+  assert.equal(b.emaily[0].subject, `Modul 1 hotov: máte 1 z ${n}`);
   assert.equal(b.emaily[0].to[0].email, 'jana@example.cz');
   assert.equal(b.emaily[0].sender.email, 'josef@josefpavlovic.cz');
   assert.ok(b.emaily[0].headers['List-Unsubscribe']);
@@ -346,20 +404,20 @@ test('postup: opakovaný modul e-mail znovu nepošle, nový ano; postup se nikdy
   assert.equal(a.KURZ_ZAHAJEN, '2026-12-01');
   assert.equal(a.KURZ_AKTIVITA, '2026-12-21');
   assert.equal(b.emaily.length, 1);
-  assert.equal(b.emaily[0].subject, 'Modul 4 hotov: máte 3 z 8');
+  assert.equal(b.emaily[0].subject, `Modul 4 hotov: máte 3 z ${n}`);
 });
 
-test('postup: osmý modul pošle e-mail s finálním certifikátem; dřívější odpovědi jdou v `dalsi`', async () => {
+test('postup: poslední modul pošle e-mail s finálním certifikátem; dřívější odpovědi jdou v `dalsi`', async () => {
   const b = fakeBrevo();
-  const dalsi = ids.slice(0, 7).map(id => ({ modul: id, odpovedi: spravne(id) }));
+  const dalsi = ids.slice(0, -1).map(id => ({ modul: id, odpovedi: spravne(id) }));
   dalsi.push({ modul: 'penize', odpovedi: spatne('penize') }, { modul: 'neexistuje', odpovedi: [0, 0, 0, 0, 0] });
   const res = fakeRes();
-  await postup(req({ body: teloPozadavku({ modul: 'jak-vznika-zmena', odpovedi: spravne('jak-vznika-zmena'), dalsi }) }), res, { fetchFn: b.fetchFn, ted: TED });
-  assert.equal(res.body.pocet, 8);
-  assert.equal(Object.keys(res.body.certifikaty).length, 8);
+  await postup(req({ body: teloPozadavku({ modul: ids.at(-1), odpovedi: spravne(ids.at(-1)), dalsi }) }), res, { fetchFn: b.fetchFn, ted: TED });
+  assert.equal(res.body.pocet, n);
+  assert.equal(Object.keys(res.body.certifikaty).length, n);
   assert.match(res.body.certifikat_kurz, /kurz-certifikat\?t=/);
   const a = b.kontakty['jana@example.cz'].attributes;
-  assert.equal(a.KURZ_HOTOVO, 8);
+  assert.equal(a.KURZ_HOTOVO, n);
   assert.equal(a.KURZ_DOKONCEN, '2026-12-21');
   assert.equal(b.emaily.length, 1);
   assert.equal(b.emaily[0].subject, 'Kurz dokončen: váš certifikát');
@@ -369,6 +427,19 @@ test('postup: osmý modul pošle e-mail s finálním certifikátem; dřívějš�
   await certifikat({ method: 'GET', query: { t } }, r2);
   assert.equal(r2.statusCode, 200);
   assert.match(r2.headers['content-disposition'], /certifikat-kurz-jana-novakova\.pdf/);
+});
+
+test('postup: absolvent po přidání modulů dostane po dokončení nový certifikát s novým datem', async () => {
+  // Stav jako po dokončení kratšího kurzu: chybí jen poslední modul, KURZ_DOKONCEN už je vyplněný.
+  const b = fakeBrevo({ kontakty: { 'jana@example.cz': { attributes: { KURZ_MODULY: ids.slice(0, -1).join(','), KURZ_HOTOVO: n - 1, KURZ_DOKONCEN: '2026-12-02' }, listIds: [7] } } });
+  const res = fakeRes();
+  const dalsi = ids.slice(0, -1).map(id => ({ modul: id, odpovedi: spravne(id) }));
+  await postup(req({ body: teloPozadavku({ modul: ids.at(-1), odpovedi: spravne(ids.at(-1)), dalsi }) }), res, { fetchFn: b.fetchFn, ted: TED });
+  assert.equal(b.emaily.length, 1);
+  assert.equal(b.emaily[0].subject, 'Kurz dokončen: váš certifikát');
+  assert.equal(b.kontakty['jana@example.cz'].attributes.KURZ_DOKONCEN, '2026-12-21');
+  const t = new URL(res.body.certifikat_kurz).searchParams.get('t');
+  assert.equal(certifikatZTokenu(t, SECRET, moduly).datum, '2026-12-21');
 });
 
 test('postup: špatný kvíz nic neukládá ani neposílá', async () => {
@@ -475,7 +546,7 @@ test('denní běh: pošle připomínku jednou, zapíše počet, druhý běh nic 
   assert.equal(r.body.odeslano, 1);
   assert.equal(r.body.preskoceno, 2);
   assert.doesNotMatch(JSON.stringify(r.body), /@/);
-  assert.equal(b.emaily[0].subject, 'Do certifikátu vám zbývá 7 z 8 modulů');
+  assert.equal(b.emaily[0].subject, `Do certifikátu vám zbývá ${n - 1} z ${n} modulů`);
   assert.equal(b.emaily[0].to[0].email, 'a@example.cz');
   assert.equal(kontakty['a@example.cz'].attributes.KURZ_PRIPOMINEK, 1);
   assert.equal(kontakty['a@example.cz'].attributes.KURZ_PRIPOMINKA, '2026-12-21');

@@ -1,7 +1,7 @@
 // Generátor certifikátu kurzu „Jak funguje české zdravotnictví“ (PDF, A4 na šířku).
 //
 // certifikatPdf({ jmeno, email, moduly, datum, druh, modul, cislo }) → Uint8Array
-//   druh 'kurz'  = certifikát o absolvování (všech osm modulů)
+//   druh 'kurz'  = certifikát o absolvování (všechny moduly; u dřív vydaných ty, které tehdy kurz měl)
 //   druh 'modul' = průběžné osvědčení po jednom modulu (`modul` = jeho id)
 //
 // Čistá funkce: bez sítě a bez zápisu, stejný vstup = stejné PDF (datum
@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { PDFDocument, rgb, LineCapStyle } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
-import { nactiModuly, datumCesky, zbyvaModulu, VYDAVATEL } from './_kurz.js';
+import { nactiModuly, datumCesky, zbyvaModulu, cislovkyModulu, VYDAVATEL } from './_kurz.js';
 
 const A4_SIRKA = 841.89;
 const A4_VYSKA = 595.28;
@@ -175,7 +175,7 @@ function pecet(page, f, cx, cy, horni, dolni) {
   stred(page, dolni, { font: f.sansTucne, size: 5.4, y: cy - 10.5, cx, prostrkani: 1.1, color: BARVY.tlumena });
 }
 
-/** Ciferník postupu: kruh rozdělený na osm dílů, hotové díly silně, s počtem uprostřed. */
+/** Ciferník postupu: kruh rozdělený na tolik dílů, kolik je modulů, hotové díly silně, s počtem uprostřed. */
 function cifernikPostupu(page, f, cx, cy, moduly, hotove) {
   const R = 30;
   const n = moduly.length;
@@ -204,17 +204,56 @@ function blokPodpisu(page, f, { cx, y, text, popisek }) {
   stred(page, popisek, { font: f.sans, size: 7, y: y - 12, cx, prostrkani: 0.9, color: BARVY.tlumena });
 }
 
-/** Políčka osmi modulů s názvy; hotové vyplněné. `vyrazny` = id modulu zvýrazněného šipkou. */
-function pruhModulu(page, f, { y, moduly, hotove, vyrazny = null, sirkaPruhu = 680, osa = false }) {
+const POLE = { mezera: 8, pismo: 7.4, radek: 9.4, maxRadku: 3 };
+
+/** Popisek modulu zalomený pod políčko šířky `w`, nebo null, když se při dané velikosti nevejde. */
+function popisekModulu(m, font, size, w) {
+  const radky = zalom(`${m.cislo}. ${m.nazev}`, font, size, w - 2);
+  const vejde = radky.length <= POLE.maxRadku && radky.every(r => font.widthOfTextAtSize(r, size) <= w);
+  return vejde ? radky : null;
+}
+
+/**
+ * Rozvržení políček modulů: jedna řada, dokud se do ní všechny názvy vejdou
+ * nejvýš na tři řádky, jinak dvě řady. Vrací polohu a popisek každého políčka;
+ * `dy` = posun řady dolů. Písmo se zmenší jen tehdy, když název nejde jinak.
+ */
+export function rozvrzeniModulu(moduly, font, sirkaPruhu = 680) {
   const n = moduly.length;
-  const mezera = 8;
-  const w = (sirkaPruhu - mezera * (n - 1)) / n;
-  const x0 = (A4_SIRKA - sirkaPruhu) / 2;
+  const sirkaPole = vRade => (sirkaPruhu - POLE.mezera * (vRade - 1)) / vRade;
+  const rady = moduly.every(m => popisekModulu(m, font, POLE.pismo, sirkaPole(n))) ? 1 : 2;
+  const vRade = Math.ceil(n / rady);
+  const w = sirkaPole(vRade);
+  let pismo = POLE.pismo;
+  while (pismo > 5.5 && !moduly.every(m => popisekModulu(m, font, pismo, w))) pismo -= 0.2;
+  const popisky = moduly.map(m => popisekModulu(m, font, pismo, w) || zalom(`${m.cislo}. ${m.nazev}`, font, pismo, w - 2));
+  // Výška řady: kroužek, popisky nejvyšší první řady a místo na šipku nad další.
+  const vyskaRady = 45 + Math.max(...popisky.slice(0, vRade).map(r => r.length)) * POLE.radek;
+  const pole = popisky.map((radky, i) => {
+    const rada = Math.floor(i / vRade);
+    const vTeto = Math.min(vRade, n - rada * vRade);
+    const zacatek = (A4_SIRKA - (vTeto * w + POLE.mezera * (vTeto - 1))) / 2;
+    return { x: zacatek + (i - rada * vRade) * (w + POLE.mezera), dy: rada * vyskaRady, rada, w, radky };
+  });
+  return { rady, pismo, pole };
+}
+
+/** Políčka modulů s názvy; hotové vyplněné. `vyrazny` = id modulu zvýrazněného šipkou. */
+function pruhModulu(page, f, { y: horni, moduly, rozvrzeni, hotove, vyrazny = null, osa = false }) {
   const h = new Set(hotove);
+  const { pole, pismo, rady } = rozvrzeni;
   // Časová osa (finální certifikát): tenká linka spojující kroužky místo dílků stupnice.
-  if (osa) linka(page, x0 + w / 2, y - 15, x0 + sirkaPruhu - w / 2, y - 15, 0.6, BARVY.inkoust);
+  if (osa) {
+    for (let r = 0; r < rady; r++) {
+      const vRade = pole.filter(p => p.rada === r);
+      const prvni = vRade[0];
+      const posledni = vRade[vRade.length - 1];
+      linka(page, prvni.x + prvni.w / 2, horni - prvni.dy - 15, posledni.x + posledni.w / 2, horni - prvni.dy - 15, 0.6, BARVY.inkoust);
+    }
+  }
   moduly.forEach((m, i) => {
-    const x = x0 + i * (w + mezera);
+    const { x, dy, w, radky } = pole[i];
+    const y = horni - dy;
     const hotovo = h.has(m.id);
     const cx = x + w / 2;
     // dílek stupnice
@@ -229,8 +268,7 @@ function pruhModulu(page, f, { y, moduly, hotove, vyrazny = null, sirkaPruhu = 6
       page.drawCircle({ x: cx, y: ky, size: 7.5, color: BARVY.papir, borderColor: BARVY.jemna, borderWidth: 0.6 });
       stred(page, String(m.cislo), { font: f.sansTucne, size: 7, y: ky - 2.5, cx, color: BARVY.jemna });
     }
-    const radky = zalom(`${m.cislo}. ${m.nazev}`, f.sans, 7.4, w - 2).slice(0, 3);
-    radky.forEach((r, ri) => stred(page, r, { font: f.sans, size: 7.4, y: ky - 19 - ri * 9.4, cx, color: hotovo ? BARVY.inkoust : BARVY.jemna }));
+    radky.forEach((r, ri) => stred(page, r, { font: f.sans, size: pismo, y: ky - 19 - ri * POLE.radek, cx, color: hotovo ? BARVY.inkoust : BARVY.jemna }));
   });
 }
 
@@ -248,11 +286,13 @@ function paticka(page, f, cislo, veta) {
 /* ---------- Certifikát ---------- */
 
 /**
- * @param {{ jmeno: string, email: string, moduly: string[], datum: string, druh: 'kurz'|'modul', modul?: string|null, cislo?: string }} vstup
+ * `moduly` = id hotových modulů; `seznam` = všechny moduly kurzu (výchozí data/kurz.json).
+ * @param {{ jmeno: string, email: string, moduly: string[], datum: string, druh: 'kurz'|'modul', modul?: string|null, cislo?: string, seznam?: {id: string, cislo: number, nazev: string}[] }} vstup
  * @returns {Promise<Uint8Array>}
  */
-export async function certifikatPdf({ jmeno, email, moduly: hotoveIds, datum, druh, modul = null, cislo = '' }) {
-  const kurz = nactiModuly();
+export async function certifikatPdf({ jmeno, email, moduly: hotoveIds, datum, druh, modul = null, cislo = '', seznam = nactiModuly() }) {
+  // Certifikát o absolvování drží rozsah, v jakém byl kurz dokončen.
+  const kurz = druh === 'kurz' ? seznam.filter(m => hotoveIds.includes(m.id)) : seznam;
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const p = pisma();
@@ -285,6 +325,10 @@ export async function certifikatPdf({ jmeno, email, moduly: hotoveIds, datum, dr
   // E-mail sází Inter (podmnožina latinky); adresu s jinými znaky převezme serif.
   const pismoEmailu = emailJdeVysazetSans(email) ? f.sans : f.serif;
 
+  const rozvrzeni = rozvrzeniModulu(kurz, f.sans);
+  // Dvě řady políček potřebují místo: patička certifikátu se posune níž.
+  const dveRady = rozvrzeni.rady > 1;
+
   if (finalni) {
     hlavickaZnacky(page, f, 516);
     stred(page, 'Certifikát o absolvování kurzu', { font: f.serifTucne, size: 31, y: 430 });
@@ -294,34 +338,48 @@ export async function certifikatPdf({ jmeno, email, moduly: hotoveIds, datum, dr
     const vel = velikostNaSirku(jmeno, f.serifTucne, 42, maxSirkaJmena, 14);
     stred(page, jmeno, { font: f.serifTucne, size: vel, y: 318 });
     stred(page, email, { font: pismoEmailu, size: 8.6, y: 298, color: BARVY.tlumena, prostrkani: 0.3 });
-    stred(page, 'úspěšně dokončil(a) všech osm modulů kurzu a složil(a) závěrečné kvízy', { font: f.serif, size: 13, y: 270 });
-    pruhModulu(page, f, { y: 238, moduly: kurz, hotove: hotoveIds, osa: true });
-    blokPodpisu(page, f, { cx: 200, y: 112, text: `Dokončeno ${datumCesky(datum)}`, popisek: 'DATUM' });
-    blokPodpisu(page, f, { cx: A4_SIRKA - 200, y: 112, text: `${VYDAVATEL}, vydavatel`, popisek: 'SKÓRE ZDRAVOTNICTVÍ' });
-    pecet(page, f, A4_SIRKA / 2, 118, `${hotove.length}/${kurz.length}`, 'MODULŮ');
+    stred(page, `úspěšně dokončil(a) ${cislovkyModulu(kurz.length).vsechny} kurzu a složil(a) závěrečné kvízy`, { font: f.serif, size: 13, y: 270 });
+    pruhModulu(page, f, { y: dveRady ? 250 : 238, moduly: kurz, rozvrzeni, hotove: hotoveIds, osa: true });
+    const yPodpisu = dveRady ? 92 : 112;
+    blokPodpisu(page, f, { cx: 200, y: yPodpisu, text: `Dokončeno ${datumCesky(datum)}`, popisek: 'DATUM' });
+    blokPodpisu(page, f, { cx: A4_SIRKA - 200, y: yPodpisu, text: `${VYDAVATEL}, vydavatel`, popisek: 'SKÓRE ZDRAVOTNICTVÍ' });
+    pecet(page, f, A4_SIRKA / 2, yPodpisu + 6, `${hotove.length}/${kurz.length}`, 'MODULŮ');
     paticka(page, f, cislo, 'Neakreditovaný vzdělávací kurz. Certifikát potvrzuje složení kvízů všech modulů na skorezdravotnictvi.cz/kurz.');
   } else {
-    hlavickaZnacky(page, f, 516);
-    stred(page, 'PRŮBĚŽNÉ OSVĚDČENÍ', { font: f.sansTucne, size: 9, y: 438, prostrkani: 3.2, color: BARVY.inkoust });
-    stred(page, 'Kurz Jak funguje české zdravotnictví', { font: f.serifKurziva, size: 14, y: 418, color: BARVY.tlumena });
+    // Se dvěma řadami políček se horní část posune o `zdvih` výš.
+    const zdvih = dveRady ? 18 : 0;
+    hlavickaZnacky(page, f, 516 + zdvih);
+    stred(page, 'PRŮBĚŽNÉ OSVĚDČENÍ', { font: f.sansTucne, size: 9, y: 438 + zdvih, prostrkani: 3.2, color: BARVY.inkoust });
+    stred(page, 'Kurz Jak funguje české zdravotnictví', { font: f.serifKurziva, size: 14, y: 418 + zdvih, color: BARVY.tlumena });
     const nadpis = `Modul ${tentoModul.cislo}: ${tentoModul.nazev}`;
-    stred(page, nadpis, { font: f.serifTucne, size: velikostNaSirku(nadpis, f.serifTucne, 29, 660, 16), y: 378 });
-    ozdoba(page, 358);
-    stred(page, 'SLOŽIL(A)', { font: f.sans, size: 7.6, y: 334, prostrkani: 1.8, color: BARVY.tlumena });
-    stred(page, jmeno, { font: f.serifTucne, size: velikostNaSirku(jmeno, f.serifTucne, 26, maxSirkaJmena, 12), y: 302 });
-    stred(page, email, { font: pismoEmailu, size: 8.6, y: 284, color: BARVY.tlumena, prostrkani: 0.3 });
-    pruhModulu(page, f, { y: 248, moduly: kurz, hotove: hotoveIds, vyrazny: tentoModul.id });
+    stred(page, nadpis, { font: f.serifTucne, size: velikostNaSirku(nadpis, f.serifTucne, 29, 660, 16), y: 378 + zdvih });
+    ozdoba(page, 358 + zdvih);
+    stred(page, 'SLOŽIL(A)', { font: f.sans, size: 7.6, y: 334 + zdvih, prostrkani: 1.8, color: BARVY.tlumena });
+    stred(page, jmeno, { font: f.serifTucne, size: velikostNaSirku(jmeno, f.serifTucne, 26, maxSirkaJmena, 12), y: 302 + zdvih });
+    stred(page, email, { font: pismoEmailu, size: 8.6, y: 284 + zdvih, color: BARVY.tlumena, prostrkani: 0.3 });
+    pruhModulu(page, f, { y: dveRady ? 272 : 248, moduly: kurz, rozvrzeni, hotove: hotoveIds, vyrazny: tentoModul.id });
     const veta = zbyvajici.length
       ? `Hotovo ${hotove.length} z ${kurz.length} modulů. Do certifikátu kurzu ${zbyvaModulu(zbyvajici.length)}.`
       : `Hotovo ${hotove.length} z ${kurz.length} modulů. Kurz je dokončený.`;
-    stred(page, veta, { font: f.serif, size: 13, y: 176 });
-    if (zbyvajici.length) {
-      const seznam = `Zbývá: ${zbyvajici.map(m => `${m.cislo}. ${m.nazev}`).join(' · ')}`;
-      stred(page, seznam, { font: f.sans, size: velikostNaSirku(seznam, f.sans, 7.6, 700, 6.2), y: 159, color: BARVY.tlumena });
+    stred(page, veta, { font: f.serif, size: 13, y: dveRady ? 134 : 176 });
+    // Se dvěma řadami se seznam zbývajících vynechá: jsou vidět v políčkách.
+    if (zbyvajici.length && !dveRady) {
+      const text = `Zbývá: ${zbyvajici.map(m => `${m.cislo}. ${m.nazev}`).join(' · ')}`;
+      const size = velikostNaSirku(text, f.sans, 7.6, 700, 6.2);
+      // Na druhý řádek se láme jen mezi moduly, aby se číslo neodtrhlo od názvu.
+      const radky = [''];
+      for (const [i, m] of zbyvajici.entries()) {
+        const polozka = `${m.cislo}. ${m.nazev}`;
+        const posledni = radky.length - 1;
+        const zkus = i ? `${radky[posledni]} · ${polozka}` : `Zbývá: ${polozka}`;
+        if (i && f.sans.widthOfTextAtSize(zkus, size) > 700) radky.push(polozka); else radky[posledni] = zkus;
+      }
+      radky.forEach((r, i) => stred(page, r, { font: f.sans, size, y: 159 - i * 10, color: BARVY.tlumena }));
     }
-    blokPodpisu(page, f, { cx: 200, y: 98, text: `Složeno ${datumCesky(datum)}`, popisek: 'DATUM' });
-    blokPodpisu(page, f, { cx: A4_SIRKA - 200, y: 98, text: `${VYDAVATEL}, vydavatel`, popisek: 'SKÓRE ZDRAVOTNICTVÍ' });
-    cifernikPostupu(page, f, A4_SIRKA / 2, 102, kurz, hotove.map(m => m.id));
+    const yPodpisu = dveRady ? 84 : 98;
+    blokPodpisu(page, f, { cx: 200, y: yPodpisu, text: `Složeno ${datumCesky(datum)}`, popisek: 'DATUM' });
+    blokPodpisu(page, f, { cx: A4_SIRKA - 200, y: yPodpisu, text: `${VYDAVATEL}, vydavatel`, popisek: 'SKÓRE ZDRAVOTNICTVÍ' });
+    cifernikPostupu(page, f, A4_SIRKA / 2, dveRady ? 90 : 102, kurz, hotove.map(m => m.id));
     paticka(page, f, cislo, `Průběžné osvědčení o složení kvízu modulu ${tentoModul.cislo}. Neakreditovaný vzdělávací kurz na skorezdravotnictvi.cz/kurz.`);
   }
 

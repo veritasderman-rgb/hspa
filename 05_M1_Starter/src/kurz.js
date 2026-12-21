@@ -15,10 +15,11 @@ import {
   pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek, delkaVidea,
   krokyModulu, platnyKrok, nactiKroky, zapisKrok, prehravacHtml, KLIC_KROKY,
   jeHotovo, ocistiJmeno, EMAIL_RE, nactiUcastnika, nactiCertifikaty, slucCertifikaty, teloPostupu,
-  KLIC_EMAIL, KLIC_UCASTNIK, KLIC_CERTIFIKATY,
+  KLIC_EMAIL, KLIC_UCASTNIK, KLIC_CERTIFIKATY, cislovkyModulu,
 } from './kurz-engine.js';
 
 const $ = id => document.getElementById(id);
+const velke = s => s.charAt(0).toUpperCase() + s.slice(1);
 const SKUPINY = [
   ['management', 'Management zařízení'],
   ['urady', 'Úřady a politika'],
@@ -97,14 +98,14 @@ function finalniBlokHtml(moduly, postup, certifikaty) {
       <section class="kur-finale" aria-labelledby="kurFinale">
         <p class="kur-kicker">Kurz dokončen</p>
         <h2 id="kurFinale" class="kur-h2">Certifikát o absolvování kurzu</h2>
-        <p>Všech osm modulů máte za sebou. Certifikát je připravený pro tisk na A4 na šířku.</p>
+        <p>${velke(cislovkyModulu(moduly.length).vsechny)} máte za sebou. Certifikát je připravený pro tisk na A4 na šířku.</p>
         <p><a class="kur-tlacitko kur-tlacitko--odkaz" href="${escapeHtml(certifikaty.kurz)}" target="_blank" rel="noopener">Stáhnout certifikát (PDF)</a></p>
       </section>`;
   }
   return `
     <section class="kur-finale" aria-labelledby="kurFinale">
       <p class="kur-kicker">Kurz dokončen</p>
-      <h2 id="kurFinale" class="kur-h2">Všech osm modulů máte hotových</h2>
+      <h2 id="kurFinale" class="kur-h2">${velke(cislovkyModulu(moduly.length).vsechny)} máte hotových</h2>
       <p>Certifikát o absolvování si necháte poslat pod kvízem kteréhokoli modulu. Kde se ukáže výzva ke kvízu, zopakujte ho: prohlížeč si u modulů hotových před spuštěním certifikátů nepamatuje odpovědi.</p>
     </section>`;
 }
@@ -145,7 +146,7 @@ function renderUvod(data, postup, odemceno) {
       <ul class="kur-fakta">
         <li>Každý modul: výklad, klíčová čísla, častý omyl, jedna kauza jako příklad, co si vzít do praxe a kvíz o pěti otázkách.</li>
         <li>${VOLNE_MODULY === 1 ? 'První modul je volně' : `Prvních ${VOLNE_MODULY} modulů je volně`}. Ostatní odemknete e-mailem, na který vám pak bude chodit newsletter Skóre zdravotnictví. Odhlásit se dá jedním klikem.</li>
-        <li>Po každém složeném kvízu si můžete nechat poslat průběžné osvědčení a po osmém modulu certifikát o absolvování k vytištění.</li>
+        <li>Po každém složeném kvízu si můžete nechat poslat průběžné osvědčení a ${cislovkyModulu(moduly.length).po} certifikát o absolvování k vytištění.</li>
         <li>Postup si pamatuje váš prohlížeč. Na server ho pošleme, jen když si po kvízu řeknete o certifikát (<a href="#kurSoukromi">co o vás ukládáme</a>).</li>
       </ul>
       ${hotovo ? pruhPostupuHtml(moduly, postup) : ''}
@@ -190,7 +191,7 @@ function formatDatum(iso) {
 function branaHtml(kde) {
   return `
     <section class="kur-brana" aria-labelledby="kurBrana-${kde}">
-      <h2 id="kurBrana-${kde}" class="kur-h2">Odemkněte všech osm modulů</h2>
+      <h2 id="kurBrana-${kde}" class="kur-h2">Odemkněte ${cislovkyModulu(DATA.moduly.length).vsechny}</h2>
       <p>Zadejte e-mail. Odemknete tím celý kurz v tomto prohlížeči a začne vám chodit newsletter Skóre zdravotnictví o tom, co se ve zdravotnictví děje a co o tom říkají data.</p>
       <form class="kur-brana-form" id="kurForm-${kde}" novalidate>
         <label class="kur-label" for="kurEmail-${kde}">E-mail</label>
@@ -270,14 +271,16 @@ function mapaModulu(m) {
   return { ...src, uzly };
 }
 
-// Mapa celého kurzu na úvodní stránce: osm modulů jako jeden obrázek.
+// Mapa celého kurzu na úvodní stránce: všechny moduly jako jeden obrázek.
+// Uzly, které v datech nejsou, se vynechají i s hranami a prázdnými řádky.
 const MAPA_KURZU = {
   radky: [
     { stitek: 'Peníze a úhrady', uzly: ['penize', 'uhrady', 'leky-technologie'] },
     { stitek: 'Lidé a místa', uzly: ['kdo-rozhoduje', 'sit-dostupnost', 'primarni-pece-prevence'] },
+    { stitek: 'Prostředí a pravidla hry', uzly: ['stret-zajmu', 'verejne-zdravi'] },
     { stitek: 'Měření a změna', uzly: ['mereni-vykonu', 'jak-vznika-zmena'] },
   ],
-  hrany: [['penize', 'uhrady'], ['uhrady', 'leky-technologie'], ['penize', 'kdo-rozhoduje'], ['kdo-rozhoduje', 'sit-dostupnost'], ['uhrady', 'sit-dostupnost'], ['sit-dostupnost', 'primarni-pece-prevence'], ['sit-dostupnost', 'mereni-vykonu'], ['mereni-vykonu', 'jak-vznika-zmena']],
+  hrany: [['penize', 'uhrady'], ['uhrady', 'leky-technologie'], ['penize', 'kdo-rozhoduje'], ['kdo-rozhoduje', 'sit-dostupnost'], ['uhrady', 'sit-dostupnost'], ['sit-dostupnost', 'primarni-pece-prevence'], ['kdo-rozhoduje', 'stret-zajmu'], ['primarni-pece-prevence', 'verejne-zdravi'], ['verejne-zdravi', 'mereni-vykonu'], ['mereni-vykonu', 'jak-vznika-zmena']],
 };
 function mapaKurzu(moduly, postup, odemceno) {
   const uzly = {};
@@ -292,7 +295,7 @@ function mapaKurzu(moduly, postup, odemceno) {
   });
   const radky = MAPA_KURZU.radky.map(r => ({ ...r, uzly: r.uzly.filter(id => uzly[id]) })).filter(r => r.uzly.length);
   return {
-    titul: 'Mapa kurzu', popis: 'Osm modulů jako jeden obrázek systému. Klikněte na modul a uvidíte, o čem je.',
+    titul: 'Mapa kurzu', popis: `${velke(cislovkyModulu(moduly.length).moduly)} jako jeden obrázek systému. Klikněte na modul a uvidíte, o čem je.`,
     radky, uzly, hrany: MAPA_KURZU.hrany.filter(([a, b]) => uzly[a] && uzly[b]).map(([z, d]) => ({ z, do: d })),
   };
 }
@@ -678,7 +681,7 @@ function renderCertifikat(m, data, { automaticky, postupPoKvizu = null, zmenit =
   box.innerHTML = `
     <section class="kur-cert" aria-labelledby="kurCertNadpis">
       <h3 id="kurCertNadpis" class="kur-cert-nadpis">Certifikát</h3>
-      <p>Po každém složeném kvízu vám pošleme průběžné osvědčení s tím, kolik modulů zbývá, a po osmém modulu certifikát o absolvování k vytištění (PDF, A4 na šířku).</p>
+      <p>Po každém složeném kvízu vám pošleme průběžné osvědčení s tím, kolik modulů zbývá, a ${cislovkyModulu(data.moduly.length).po} certifikát o absolvování k vytištění (PDF, A4 na šířku).</p>
       <form class="kur-brana-form" id="kurCertForm" novalidate>
         <label class="kur-label" for="kurCertJmeno">Jméno a příjmení</label>
         <input class="kur-input" type="text" id="kurCertJmeno" name="jmeno" autocomplete="name" maxlength="80" required value="${escapeHtml(jmeno)}">
@@ -824,7 +827,7 @@ async function init() {
     const pruh = document.createElement('p');
     pruh.className = 'kur-darek';
     pruh.setAttribute('role', 'status');
-    pruh.textContent = 'Dárek je rozbalený: všech osm modulů kurzu máte v tomto prohlížeči odemčených.';
+    pruh.textContent = `Dárek je rozbalený: ${cislovkyModulu(DATA.moduly.length).vsechny} kurzu máte v tomto prohlížeči odemčených.`;
     $('kurObsah').prepend(pruh);
   }
 }

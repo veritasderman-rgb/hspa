@@ -22,6 +22,9 @@ export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const PRAH = 4;                     // správných odpovědí z 5, aby byl modul hotový
 export const PRIPOMINKY_DNI = [7, 14, 28]; // odstup 1., 2. a 3. připomínky od poslední aktivity
 export const MAX_PRIPOMINEK = PRIPOMINKY_DNI.length;
+// První vydání kurzu mělo tolik modulů. Finální certifikáty vydané tehdy (a při
+// každém dalším rozšíření) zůstávají platné; nové moduly se jen přidávají na konec.
+export const MODULU_PRVNIHO_VYDANI = 8;
 export const NAZEV_SEZNAMU = 'Kurz – účastníci';
 export const VYDAVATEL = 'Josef Pavlovic';
 
@@ -50,6 +53,34 @@ export function nactiModuly() {
     kurzCache = data.moduly.map(m => ({ id: m.id, cislo: m.cislo, nazev: m.nazev, spravne: m.kviz.map(q => q.spravne) }));
   }
   return kurzCache;
+}
+
+/* ---------- Číslovky pro počet modulů ---------- */
+
+// Stejná tabulka a funkce je i v src/kurz-engine.js (API a prohlížeč kód nesdílejí); shodu hlídá tests/kurz.test.js.
+const ZAKLADNI = ['jeden', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset', 'jedenáct', 'dvanáct', 'třináct', 'čtrnáct', 'patnáct', 'šestnáct', 'sedmnáct', 'osmnáct', 'devatenáct', 'dvacet'];
+const DRUHY_PAD = ['jednoho', 'dvou', 'tří', 'čtyř', 'pěti', 'šesti', 'sedmi', 'osmi', 'devíti', 'deseti', 'jedenácti', 'dvanácti', 'třinácti', 'čtrnácti', 'patnácti', 'šestnácti', 'sedmnácti', 'osmnácti', 'devatenácti', 'dvaceti'];
+const RADOVE = ['první', 'druhý', 'třetí', 'čtvrtý', 'pátý', 'šestý', 'sedmý', 'osmý', 'devátý', 'desátý', 'jedenáctý', 'dvanáctý', 'třináctý', 'čtrnáctý', 'patnáctý', 'šestnáctý', 'sedmnáctý', 'osmnáctý', 'devatenáctý', 'dvacátý'];
+
+/**
+ * Tvary pro počet modulů 1 až 20:
+ *   moduly  „osm modulů“          vsechny „všech osm modulů“    vsech „všech osmi modulů“
+ *   po      „po osmém modulu“     kviz    „osmého modulu“ (kvíz osmého modulu)
+ */
+export function cislovkyModulu(n) {
+  if (!Number.isInteger(n) || n < 1 || n > 20) throw new RangeError(`počet modulů mimo 1 až 20: ${n}`);
+  const i = n - 1;
+  const malo = n >= 2 && n <= 4;
+  const moduly = `${ZAKLADNI[i]} ${n === 1 ? 'modul' : malo ? 'moduly' : 'modulů'}`;
+  const radova = RADOVE[i];
+  const konci = radova.endsWith('í');
+  return {
+    moduly,
+    vsechny: n === 1 ? moduly : `${malo ? 'všechny' : 'všech'} ${moduly}`,
+    vsech: n === 1 ? 'jednoho modulu' : `všech ${DRUHY_PAD[i]} modulů`,
+    po: `po ${konci ? `${radova}m` : `${radova.slice(0, -1)}ém`} modulu`,
+    kviz: `${konci ? `${radova}ho` : `${radova.slice(0, -1)}ého`} modulu`,
+  };
 }
 
 /* ---------- Konfigurace ---------- */
@@ -218,7 +249,9 @@ export function certifikatZTokenu(t, secret, moduly) {
   const datum = /^\d{4}-\d{2}-\d{2}$/.test(String(p.d)) ? p.d : null;
   if (!email || !jmeno || !datum || !ids.length) return null;
   if (p.k === 'kurz') {
-    if (ids.length !== moduly.length) return null;
+    // Platí celý kurz v rozsahu, v jakém ho účastník dokončil: souvislý začátek dnešního
+    // seznamu modulů, aspoň první vydání. Podpis zaručuje, že ho vystavil server.
+    if (ids.length < Math.min(MODULU_PRVNIHO_VYDANI, moduly.length) || !ids.every((id, i) => id === moduly[i].id)) return null;
     return { jmeno, email, moduly: ids, datum, druh: 'kurz', modul: null, cislo: cisloCertifikatu(t) };
   }
   if (p.k === 'modul' && ids.includes(p.x)) {
@@ -244,9 +277,10 @@ const hlavicky = stopUrl => (stopUrl ? { 'List-Unsubscribe': `<${stopUrl}>`, 'Li
 const seznamText = ms => ms.map(m => `  ${m.cislo}. ${m.nazev}`).join('\n');
 const seznamHtml = ms => `<ul style="padding-left:20px;margin:6px 0 14px">${ms.map(m => `<li>${m.cislo}. ${esc(m.nazev)}</li>`).join('')}</ul>`;
 
-/** E-mail po modulu (1–7 hotových). */
+/** E-mail po modulu, dokud kurz není celý hotový. */
 export function zpravaPoModulu({ modul, stav, certUrl, stopUrl }) {
   const { pocet, celkem, zbyvajici, dalsi } = stav;
+  const { kviz } = cislovkyModulu(celkem);
   const dalsiUrl = dalsi ? odkazModul(dalsi.id) : `${WEB}/kurz`;
   const subject = `Modul ${modul.cislo} hotov: máte ${pocet} z ${celkem}`;
   const text = [
@@ -259,7 +293,7 @@ export function zpravaPoModulu({ modul, stav, certUrl, stopUrl }) {
     '',
     `Průběžné osvědčení (PDF): ${certUrl}`,
     '',
-    'Certifikát o absolvování kurzu vám pošleme, až složíte kvíz osmého modulu.',
+    `Certifikát o absolvování kurzu vám pošleme, až složíte kvíz ${kviz}.`,
     '',
     pataText(stopUrl),
   ].join('\n').replace(/\n{3,}/g, '\n\n');
@@ -269,17 +303,18 @@ export function zpravaPoModulu({ modul, stav, certUrl, stopUrl }) {
     ${seznamHtml(zbyvajici)}
     ${dalsi ? `<p>Další na řadě: <a href="${esc(dalsiUrl)}" style="color:#B8361E">modul ${dalsi.cislo} ${esc(dalsi.nazev)}</a></p>` : ''}
     <p><a href="${esc(certUrl)}" style="color:#B8361E">Stáhnout průběžné osvědčení (PDF)</a></p>
-    <p>Certifikát o absolvování kurzu vám pošleme, až složíte kvíz osmého modulu.</p>`, stopUrl);
+    <p>Certifikát o absolvování kurzu vám pošleme, až složíte kvíz ${kviz}.</p>`, stopUrl);
   return { subject, text, html, headers: hlavicky(stopUrl) };
 }
 
 /** E-mail po posledním modulu. */
-export function zpravaDokonceno({ certUrl, datum }) {
+export function zpravaDokonceno({ certUrl, datum, celkem = nactiModuly().length }) {
+  const { vsech } = cislovkyModulu(celkem);
   const subject = 'Kurz dokončen: váš certifikát';
   const text = [
     'Dobrý den,',
     '',
-    `složili jste kvízy všech osmi modulů kurzu Jak funguje české zdravotnictví. Certifikát o absolvování s datem ${datumCesky(datum)} si stáhnete tady:`,
+    `složili jste kvízy ${vsech} kurzu Jak funguje české zdravotnictví. Certifikát o absolvování s datem ${datumCesky(datum)} si stáhnete tady:`,
     certUrl,
     '',
     'Certifikát je připravený pro tisk na A4 na šířku. V dialogu tisku zvolte skutečnou velikost (100 %), ať zůstanou okraje rámečku.',
@@ -290,7 +325,7 @@ export function zpravaDokonceno({ certUrl, datum }) {
   ].join('\n');
   const html = obal(`
     <p>Dobrý den,</p>
-    <p>složili jste kvízy všech osmi modulů kurzu Jak funguje české zdravotnictví. Certifikát o absolvování s datem ${esc(datumCesky(datum))} si stáhnete tady:</p>
+    <p>složili jste kvízy ${vsech} kurzu Jak funguje české zdravotnictví. Certifikát o absolvování s datem ${esc(datumCesky(datum))} si stáhnete tady:</p>
     <p><a href="${esc(certUrl)}" style="color:#B8361E;font-weight:bold">Stáhnout certifikát (PDF)</a></p>
     <p>Certifikát je připravený pro tisk na A4 na šířku. V dialogu tisku zvolte skutečnou velikost (100 %), ať zůstanou okraje rámečku.</p>
     <p>Děkujeme, že jste kurz prošli až do konce.</p>`, null);

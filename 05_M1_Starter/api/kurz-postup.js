@@ -101,7 +101,8 @@ export default async function handler(req, res, { fetchFn = fetch, ted = new Dat
   const nove = vse.filter(id => !stare.includes(id));
   const stav = stavKurzu(vse, moduly);
   const dokoncenDrive = denZAtributu(a.KURZ_DOKONCEN);
-  const dokoncen = stav.dokonceno ? (dokoncenDrive || dnes) : null;
+  // Kdo teď dokončil kurz (poprvé, nebo znovu po přidání modulů), má dnešní datum.
+  const dokoncen = stav.dokonceno ? ((!nove.length && dokoncenDrive) || dnes) : null;
 
   // Nejdřív e-mail, až potom zápis postupu: když e-mail selže, nové moduly se nezapíšou,
   // takže další odeslání z prohlížeče je znovu uvidí jako nové a e-mail zopakuje.
@@ -110,9 +111,9 @@ export default async function handler(req, res, { fetchFn = fetch, ted = new Dat
     if (nove.length) {
       try {
         let zprava;
-        if (stav.dokonceno && !dokoncenDrive) {
+        if (stav.dokonceno) {
           const t = tokenCertifikatu({ email, jmeno, moduly: vse, datum: dokoncen, druh: 'kurz' }, cfg.secret);
-          zprava = zpravaDokonceno({ certUrl: odkazCertifikat(t), datum: dokoncen });
+          zprava = zpravaDokonceno({ certUrl: odkazCertifikat(t), datum: dokoncen, celkem: stav.celkem });
         } else {
           const tenhle = nove.includes(modul.id) ? modul : moduly.find(m => m.id === nove[nove.length - 1]);
           const t = tokenCertifikatu({ email, jmeno, moduly: vse, datum: dnes, druh: 'modul', modul: tenhle.id }, cfg.secret);
@@ -164,7 +165,7 @@ export default async function handler(req, res, { fetchFn = fetch, ted = new Dat
     certifikaty,
   };
   if (stavOdpovedi.dokonceno) {
-    odpoved.certifikat_kurz = odkazCertifikat(tokenCertifikatu({ email, jmeno, moduly: dolozeneIds, datum: dokoncenDrive || dnes, druh: 'kurz' }, cfg.secret));
+    odpoved.certifikat_kurz = odkazCertifikat(tokenCertifikatu({ email, jmeno, moduly: dolozeneIds, datum: dokoncen || dnes, druh: 'kurz' }, cfg.secret));
   }
   return res.status(200).json(odpoved);
 }

@@ -98,6 +98,34 @@ export function jeHotovo(postup, modul) {
   return !!p && typeof p.kviz === 'number' && p.kviz >= Math.ceil((modul.kviz?.length || 5) * 0.8);
 }
 
+/* ---------- Číslovky pro počet modulů ---------- */
+
+// Stejná tabulka a funkce je i v api/_kurz.js (API a prohlížeč kód nesdílejí); shodu hlídá tests/kurz.test.js.
+const ZAKLADNI = ['jeden', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset', 'jedenáct', 'dvanáct', 'třináct', 'čtrnáct', 'patnáct', 'šestnáct', 'sedmnáct', 'osmnáct', 'devatenáct', 'dvacet'];
+const DRUHY_PAD = ['jednoho', 'dvou', 'tří', 'čtyř', 'pěti', 'šesti', 'sedmi', 'osmi', 'devíti', 'deseti', 'jedenácti', 'dvanácti', 'třinácti', 'čtrnácti', 'patnácti', 'šestnácti', 'sedmnácti', 'osmnácti', 'devatenácti', 'dvaceti'];
+const RADOVE = ['první', 'druhý', 'třetí', 'čtvrtý', 'pátý', 'šestý', 'sedmý', 'osmý', 'devátý', 'desátý', 'jedenáctý', 'dvanáctý', 'třináctý', 'čtrnáctý', 'patnáctý', 'šestnáctý', 'sedmnáctý', 'osmnáctý', 'devatenáctý', 'dvacátý'];
+
+/**
+ * Tvary pro počet modulů 1 až 20:
+ *   moduly  „osm modulů“          vsechny „všech osm modulů“    vsech „všech osmi modulů“
+ *   po      „po osmém modulu“     kviz    „osmého modulu“ (kvíz osmého modulu)
+ */
+export function cislovkyModulu(n) {
+  if (!Number.isInteger(n) || n < 1 || n > 20) throw new RangeError(`počet modulů mimo 1 až 20: ${n}`);
+  const i = n - 1;
+  const malo = n >= 2 && n <= 4;
+  const moduly = `${ZAKLADNI[i]} ${n === 1 ? 'modul' : malo ? 'moduly' : 'modulů'}`;
+  const radova = RADOVE[i];
+  const konci = radova.endsWith('í');
+  return {
+    moduly,
+    vsechny: n === 1 ? moduly : `${malo ? 'všechny' : 'všech'} ${moduly}`,
+    vsech: n === 1 ? 'jednoho modulu' : `všech ${DRUHY_PAD[i]} modulů`,
+    po: `po ${konci ? `${radova}m` : `${radova.slice(0, -1)}ém`} modulu`,
+    kviz: `${konci ? `${radova}ho` : `${radova.slice(0, -1)}ého`} modulu`,
+  };
+}
+
 /* ---- Certifikát (api/kurz-postup.js) ---- */
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
