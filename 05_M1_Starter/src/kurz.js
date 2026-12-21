@@ -24,10 +24,16 @@ const SKUPINY = [
 function storage() {
   try { return window.localStorage; } catch { return null; }
 }
+// Odemčení drží i proměnná stránky: když úložiště nejde zapsat, kurz zůstane
+// odemčený aspoň do zavření stránky, protože mezi moduly se přechází bez
+// načtení stránky (viz zobraz() a zachytávání odkazů v init()).
+let odemcenoVPameti = false;
 function jeOdemcenoUlozeno() {
+  if (odemcenoVPameti) return true;
   try { return storage()?.getItem(KLIC_ODEMCENO) === '1'; } catch { return false; }
 }
 function ulozOdemceno() {
+  odemcenoVPameti = true;
   try { storage()?.setItem(KLIC_ODEMCENO, '1'); } catch { /* bez úložiště */ }
 }
 function ulozPostup(postup) {
@@ -352,29 +358,49 @@ function wireKviz(m, postup) {
 
 /* ---------- Start ---------- */
 
+let DATA = null;
+let NAZVY = null;
+let zobrazeno = null;
+
+async function zobraz() {
+  zobrazeno = location.search;
+  const id = new URLSearchParams(location.search).get('m');
+  const postup = nactiPostup(storage());
+  const odemceno = jeOdemcenoUlozeno();
+  const index = id ? DATA.moduly.findIndex(m => m.id === id) : -1;
+  if (index < 0) {
+    hlavicka(null);
+    renderUvod(DATA, postup, odemceno);
+  } else {
+    if (!NAZVY) NAZVY = await nactiNazvy();
+    renderModul(DATA, index, postup, odemceno, NAZVY);
+  }
+  window.scrollTo(0, 0);
+}
+
 async function init() {
   renderModuleNav('explainers');
   renderMastheadDate();
   renderFooter();
-  let data;
   try {
-    data = await nactiJson('data/kurz.json');
+    DATA = await nactiJson('data/kurz.json');
   } catch (e) {
     $('kurObsah').innerHTML = renderErrorState('Kurz se nepodařilo načíst. Zkuste stránku obnovit.', e);
     return;
   }
-  const id = new URLSearchParams(location.search).get('m');
-  const postup = nactiPostup(storage());
-  const odemceno = jeOdemcenoUlozeno();
-  const index = id ? data.moduly.findIndex(m => m.id === id) : -1;
-  if (index < 0) {
-    hlavicka(null);
-    renderUvod(data, postup, odemceno);
-    return;
-  }
-  const nazvy = await nactiNazvy();
-  renderModul(data, index, postup, odemceno, nazvy);
-  window.scrollTo(0, 0);
+  // Odkazy mezi moduly kurzu se otevírají bez načtení stránky. Kotvy na
+  // zdroje (#…) a odkazy mimo kurz jdou dál normálně.
+  $('kurObsah').addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href]');
+    if (!a || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const url = new URL(a.getAttribute('href'), location.href);
+    if (url.origin !== location.origin || !/\/kurz(\.html)?$/.test(url.pathname) || url.hash) return;
+    ev.preventDefault();
+    history.pushState(null, '', `${url.pathname}${url.search}`);
+    zobraz();
+  });
+  window.addEventListener('popstate', () => { if (location.search !== zobrazeno) zobraz(); });
+  await zobraz();
 }
 
 init();
