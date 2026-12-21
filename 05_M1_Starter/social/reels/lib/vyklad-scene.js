@@ -45,7 +45,7 @@ function block(x, y, s, size, maxW, { weight = 700, fill = C.ink, anchor = 'star
 }
 const blockLines = (s, size, maxW, weight = 700) => wrapWords(words(s), size, maxW, weight).length;
 
-const ABBR = /(?:^|[\s(])(?:mld|mil|tis|č|např|tzv|odst|písm|str|resp|cca|tj|popř|příp|ev|atd|apod)\.$/i;
+const ABBR = /(?:^|[\s(])(?:mld|mil|tis|č|např|tzv|odst|písm|str|resp|cca|tj|popř|příp|ev|atd|apod|pl|sp|zn|čl|sv|vyhl|zák|čís|max|min)\.$/i;
 /** Rozdělí text na věty. Nedělí za zkratkou („mld.“), za řadovou číslovkou („31. března“) ani uvnitř čísla. */
 export function sentences(s) {
   const out = [], str = String(s || '').trim();
@@ -54,7 +54,7 @@ export function sentences(s) {
     if (!'.!?…'.includes(str[i])) continue;
     const rest = str.slice(i + 1), head = str.slice(from, i + 1);
     if (rest && !/^["“”)]?\s+["„(]?[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ0-9§]/.test(rest)) continue;       // věta pokračuje
-    if (str[i] === '.' && rest && (ABBR.test(head) || (/\d\.$/.test(head) && /^\s+[a-záčďéěíňóřšťúůýž]/.test(rest)))) continue;
+    if (str[i] === '.' && rest && (ABBR.test(head) || (/\d\.$/.test(head) && /^\s+(?:[a-záčďéěíňóřšťúůýž]|\d{1,2}\.(?:\s|$)|\d{4}\b)/.test(rest)))) continue;
     const m = rest.match(/^["“”)]?/)[0];
     out.push(str.slice(from, i + 1 + m.length).trim());
     from = i + 1 + m.length; i = from - 1;
@@ -408,7 +408,7 @@ function kurz() {
   return kurzText;
 }
 
-function texts(o, skip = new Set(['voice', 'type', 'spoken', 'id', 'from', 'to', 'source', 'doc', 'part'])) {
+function texts(o, skip = new Set(['voice', 'type', 'spoken', 'tts', 'id', 'from', 'to', 'source', 'doc', 'part'])) {
   const out = [];
   const walk = (v, k) => {
     if (skip.has(k)) return;

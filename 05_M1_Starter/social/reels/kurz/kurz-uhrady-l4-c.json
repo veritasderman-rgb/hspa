@@ -1,0 +1,142 @@
+{
+  "slug": "kurz-uhrady-l4-c",
+  "style": "vyklad",
+  "format": "landscape",
+  "module": "uhrady",
+  "lesson": 4,
+  "video": "uhrady-L4-c",
+  "title": "CZ-DRG: váha skupiny krát základní sazba",
+  "kicker": "Kurz · Modul 2 · Jak se platí za péči",
+  "source_line": "Zdroje: ÚZIS (DRG Restart), Důvodová zpráva k úhradové vyhlášce pro rok 2027, Občan v síti",
+  "voice_credit": "Hlas: syntetický hlas vydavatele (ElevenLabs). Text a grafika: AI.",
+  "fps": 30,
+  "facts": [
+    {
+      "quote": "Klasifikaci vyvíjí ÚZIS, vznikla v projektu DRG Restart"
+    },
+    {
+      "quote": "V akutní lůžkové péči se hospitalizace zařazují do skupin podle diagnózy a provedených výkonů, diagnózy se zapisují kódy MKN-10"
+    },
+    {
+      "quote": "Každá skupina má relativní váhu a úhrada vychází z násobku váhy a základní sazby"
+    },
+    {
+      "quote": "Základem je relativní váha skupiny a základní sazba, pro rok 2027 centrálně 84 000 Kč"
+    },
+    {
+      "quote": "hypertenze bez komplikací v nemocnici mimo centrum vysoce specializované péče má úhradu 20 550 Kč, s komplikacemi 34 340 Kč a s komplikacemi v centru 69 947 Kč"
+    },
+    {
+      "quote": "Zařazení případu do skupiny podle komplikací mění úhradu, jak ukazuje příklad hypertenze."
+    }
+  ],
+  "beats": [
+    {
+      "type": "tok",
+      "dur": 19.3,
+      "title": "Jak se hospitalizace zařadí do skupiny",
+      "nodes": [
+        {
+          "id": "p",
+          "label": "Pacient",
+          "sub": "diagnóza (kód MKN-10) a provedené výkony",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "s",
+          "label": "Skupina CZ-DRG",
+          "col": 1,
+          "row": 0,
+          "hi": true
+        },
+        {
+          "id": "v",
+          "label": "Relativní váha",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "u",
+          "label": "Vývoj klasifikace",
+          "sub": "ÚZIS, projekt DRG Restart",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "p",
+          "to": "s"
+        },
+        {
+          "from": "s",
+          "to": "v"
+        },
+        {
+          "from": "u",
+          "to": "s",
+          "dash": true
+        }
+      ],
+      "line": "Klasifikaci CZ-DRG vyvíjí ÚZIS, vznikla v projektu DRG Restart. V akutní lůžkové péči se hospitalizace zařazují do skupin podle diagnózy a provedených výkonů. Diagnózy se zapisují kódy MKN-10.",
+      "spoken": "Klasifikaci cé zet dé er gé vyvíjí Ústav zdravotnických informací a statistiky, vznikla v projektu dé er gé Restart. V akutní lůžkové péči se hospitalizace zařazují do skupin podle diagnózy a provedených výkonů. Diagnózy se zapisují kódy em ká en deset.",
+      "tts": "Klasifikaci cé zet dé er gé vyvíjí Ústav zdravotnických informací a statistiky, vznikla v projektu dé er gé Restart. [short pause] V akutní lůžkové péči se hospitalizace zařazují do skupin podle diagnózy a provedených výkonů. Diagnózy se zapisují kódy em ká en deset.",
+      "source": "DRG Restart (ÚZIS), MKN-10 (ÚZIS)"
+    },
+    {
+      "type": "vypocet",
+      "dur": 13.2,
+      "title": "Úhrada hospitalizace: váha krát sazba",
+      "lines": [
+        {
+          "text": "úhrada = relativní váha skupiny × základní sazba",
+          "note": "vzorec"
+        },
+        {
+          "text": "základní sazba CZ-DRG = 84 000 Kč",
+          "note": "rok 2027",
+          "result": true
+        }
+      ],
+      "line": "Každá skupina má relativní váhu a úhrada vychází z násobku váhy a základní sazby. Pro rok 2027 je základní sazba 84 000 Kč.",
+      "spoken": "Každá skupina má relativní váhu a úhrada vychází z násobku váhy a základní sazby. Pro rok dva tisíce dvacet sedm je základní sazba osmdesát čtyři tisíc korun.",
+      "tts": "Každá skupina má relativní váhu a úhrada vychází z násobku váhy a základní sazby. [short pause] Pro rok dva tisíce dvacet sedm je základní sazba osmdesát čtyři tisíc korun.",
+      "source": "Důvodová zpráva k úhradové vyhlášce 2027 (MZ)"
+    },
+    {
+      "type": "sloupce",
+      "dur": 23.2,
+      "title": "Příklad: hypertenze a tři různé úhrady",
+      "bars": [
+        {
+          "label": "Bez komplikací, mimo centrum",
+          "value": 20550,
+          "text": "20 550 Kč",
+          "mute": true
+        },
+        {
+          "label": "S komplikacemi",
+          "value": 34340,
+          "text": "34 340 Kč"
+        },
+        {
+          "label": "S komplikacemi v centru",
+          "value": 69947,
+          "text": "69 947 Kč",
+          "hi": true
+        }
+      ],
+      "note": "Hypertenze; první sloupec: nemocnice mimo centrum vysoce specializované péče.",
+      "line": "Příklad z newsletteru Občan v síti počítá se stejnou sazbou. Hypertenze bez komplikací v nemocnici mimo centrum vysoce specializované péče má úhradu 20 550 Kč. S komplikacemi v centru je to 69 947 Kč. Stejná diagnóza tedy může mít několik různých úhrad.",
+      "spoken": "Příklad z newsletteru Občan v síti počítá se stejnou sazbou. Hypertenze bez komplikací v nemocnici mimo centrum vysoce specializované péče má úhradu dvacet tisíc pět set padesát korun. S komplikacemi v centru je to šedesát devět tisíc devět set čtyřicet sedm korun. Stejná diagnóza tedy může mít několik různých úhrad.",
+      "tts": "Příklad z newsletteru Občan v síti počítá se stejnou sazbou. Hypertenze bez komplikací v nemocnici mimo centrum vysoce specializované péče má úhradu dvacet tisíc pět set padesát korun. S komplikacemi v centru je to šedesát devět tisíc devět set čtyřicet sedm korun. [pause] Stejná diagnóza tedy může mít několik různých úhrad.",
+      "source": "Občan v síti 11/2026"
+    },
+    {
+      "type": "outro",
+      "dur": 6,
+      "punch": "Úhrada hospitalizace je relativní váha skupiny krát základní sazba a zařazení do skupiny mění výslednou částku."
+    }
+  ]
+}
