@@ -351,3 +351,164 @@ test('data: každý scénář má všechny události popsané a každé opatřen
     assert.equal(opatreniScenare(data, sc).length, sc.opatreni.length);
   }
 });
+
+/* ---------- poradci a brífinky ---------- */
+
+import {
+  novyStab, vymenyKola, brifinky, zapisRozhodnuti, doporuceni, vyhovel, kosRole, textVymeny, vsechnyVety, validujBrifinky, ZAVAZNOST,
+} from '../src/kurz-stab-brifinky.js';
+
+const brif = nacti('../data/kurz-stab-brifinky.json');
+
+/** Hráč, který každé kolo udělá přesně to, co mu poradci řeknou. */
+function poslusna(stav, _data, karty) {
+  const vyber = new Set(Object.keys(stav.aktivni).filter(id => data.opatreni.find(o => o.id === id).kdo !== 'zakon'));
+  const zakony = [];
+  let nouze = false;
+  for (const k of karty) {
+    const d = k.doporuceni;
+    if (!d.opatreni) continue;
+    const o = data.opatreni.find(x => x.id === d.opatreni);
+    if (d.typ === 'ubrat') vyber.delete(d.opatreni);
+    else if (o.kdo === 'zakon') zakony.push(o.id);
+    else { vyber.add(o.id); if (o.kdo === 'vlada') nouze = true; }
+  }
+  return { opatreni: [...vyber], nouzovyStav: nouze, zakony };
+}
+const HRACI = { ...STRATEGIE, poslusna };
+
+/** Odehraje hru i se štábem; vrací brífinky všech kol. */
+function hraSeStabem(scenarId, seed, hrac) {
+  let stav = novaHra(data, scenarId, seed);
+  let stab = novyStab(brif, seed);
+  const kola = [];
+  while (!stav.konec) {
+    const v = vymenyKola(stab, stav, brif);
+    stab = v.stab;
+    const b = brifinky(stab, stav, data, brif);
+    stab = b.stab;
+    const roz = hrac(stav, data, b.karty);
+    kola.push({ kolo: stav.kolo + 1, karty: b.karty, vymena: v.vymena, stavPred: stav, roz });
+    stab = zapisRozhodnuti(stab, b.karty, roz, stav, data);
+    stav = odehrajKolo(stav, data, roz).stav;
+  }
+  return { stav, stab, kola };
+}
+
+test('brífinky: banka vět je úplná, bez duplicit, bez čísel a bez titulů', () => {
+  assert.deepEqual(validujBrifinky(brif, data), []);
+  assert.equal(brif.role.length, 5);
+  for (const r of brif.role) {
+    const lide = brif.osoby.filter(o => o.role === r.id);
+    assert.ok(lide.length >= 2 && lide.length <= 3, `${r.id}: 2 až 3 osoby`);
+    assert.deepEqual(Object.keys(ZAVAZNOST[r.id]).sort(), r.kose.slice().sort());
+  }
+  const vety = vsechnyVety(brif);
+  assert.equal(new Set(vety.map(v => v.id)).size, vety.length, 'id vět jsou jedinečná');
+  assert.ok(vety.length >= 500);
+  const jmena = brif.osoby.map(o => o.jmeno);
+  assert.equal(new Set(jmena).size, jmena.length);
+});
+
+for (const sc of data.scenare) {
+  for (const [jmeno, hrac] of Object.entries(HRACI)) {
+    test(`brífinky ${sc.id}/${jmeno}: 12 kol, žádná věta dvakrát, každý brífink odpovídá stavu`, () => {
+      for (const seed of SEEDY) {
+        const { kola, stab } = hraSeStabem(sc.id, seed, hrac);
+        assert.equal(kola.length, POCET_KOL);
+        const videno = new Map();
+        for (const k of kola) {
+          assert.equal(k.karty.length, 5);
+          assert.deepEqual(k.karty.map(x => x.role), brif.role.map(r => r.id));
+          for (const karta of k.karty) {
+            assert.ok(karta.vety.length >= 1 && karta.vety.length <= 4, `seed ${seed}, kolo ${k.kolo}, ${karta.osoba}: ${karta.vety.length} vět`);
+            assert.ok(karta.data.length > 10);
+            for (const v of karta.vety) {
+              assert.ok(!videno.has(v.text), `seed ${seed}: věta „${v.text}“ zazněla v kole ${videno.get(v.text)} i ${k.kolo}`);
+              videno.set(v.text, k.kolo);
+              assert.ok(v.id.startsWith(`${karta.osoba}/`), 'poradce říká jen své věty');
+            }
+            // Věta o stavu patří do koše, který odpovídá stavu hry.
+            const kos = kosRole(karta.role, k.stavPred, sc);
+            assert.equal(karta.kos, kos);
+            for (const v of karta.vety.filter(x => x.druh === 'stav')) assert.ok(v.id.startsWith(`${karta.osoba}/stav/${kos}/`), `${v.id} × koš ${kos}`);
+            if (k.kolo === 1) assert.equal(karta.vety[0].druh, 'uvod');
+            else assert.ok(karta.vety.some(v => v.druh === 'stav' || v.druh === 'obecne'), `kolo ${k.kolo}, ${karta.osoba}: chybí věta o stavu`);
+            if (karta.novy) assert.equal(karta.vety[0].druh, 'nastup');
+            // Doporučení dává smysl: přidat jde jen to, co neplatí, ubrat jen to, co platí.
+            const d = karta.doporuceni;
+            const aktivni = Object.keys(k.stavPred.aktivni);
+            if (d.typ === 'pridat') { assert.ok(sc.opatreni.includes(d.opatreni)); assert.ok(!aktivni.includes(d.opatreni), `${karta.osoba} chce přidat platné ${d.opatreni}`); }
+            if (d.typ === 'ubrat') assert.ok(aktivni.includes(d.opatreni), `${karta.osoba} chce ubrat neplatné ${d.opatreni}`);
+            if (d.typ === 'drzet') assert.equal(d.opatreni, null);
+            const dopVeta = karta.vety.find(v => v.druh === 'doporuceni');
+            if (dopVeta && d.typ === 'pridat' && !d.dalsi) assert.ok(dopVeta.id.includes(`/pridat/${d.opatreni}/`));
+            if (dopVeta && d.typ !== 'pridat') assert.ok(dopVeta.id.includes(`/${d.typ}/`));
+          }
+        }
+        // Výměny: aspoň jedna, nejvýš tři, každá role jednou, ne v prvních dvou kolech.
+        const v = stab.vymeny;
+        assert.ok(v.length >= 1 && v.length <= brif.pravidla.maxVymen, `seed ${seed}: ${v.length} výměn`);
+        assert.equal(new Set(v.map(x => x.role)).size, v.length);
+        for (const x of v) {
+          assert.ok(x.kolo > brif.pravidla.bezVymenyDoKola);
+          const s = brif.osoby.find(o => o.id === x.stary), n = brif.osoby.find(o => o.id === x.novy);
+          assert.equal(s.role, x.role); assert.equal(n.role, x.role); assert.notEqual(s.id, n.id);
+          const t = textVymeny(x, brif);
+          assert.ok(t.text.includes(s.jmeno) && t.text.includes(n.jmeno) && !/\{/.test(t.text));
+          const kolo = kola.find(k => k.kolo === x.kolo);
+          assert.equal(kolo.karty.find(c => c.role === x.role).osoba, x.novy, 'nový poradce mluví hned v kole výměny');
+        }
+      }
+    });
+  }
+}
+
+test('brífinky: stejný seed dá stejné texty, různé seedy různé hry', () => {
+  const text = seed => hraSeStabem('respiracni', seed, STRATEGIE.rozumna).kola.map(k => k.karty.map(c => c.vety.map(v => v.text).join(' ')).join('|')).join('\n');
+  assert.equal(text(5), text(5));
+  const hry = SEEDY.map(text);
+  assert.equal(new Set(hry).size, SEEDY.length, 'žádné dvě hry nemají stejný text');
+  const prvni = new Set(SEEDY.map(s => Object.values(novyStab(brif, s).sestava).join(',')));
+  assert.ok(prvni.size >= 4, 'úvodní sestava štábu se mezi hrami mění');
+  // Ani první kolo, kdy je stav hry vždy stejný, nezní pokaždé stejně.
+  assert.ok(new Set(hry.map(h => h.split('\n')[0])).size >= 4);
+});
+
+test('brífinky: poradci si odporují a hráč nemůže vyhovět všem', () => {
+  let spory = 0;
+  for (const seed of SEEDY) {
+    for (const k of hraSeStabem('respiracni', seed, STRATEGIE.rozumna).kola) {
+      const typy = new Set(k.karty.map(c => c.doporuceni.typ));
+      if (typy.has('pridat') && typy.has('ubrat')) spory++;
+    }
+  }
+  assert.ok(spory >= SEEDY.length, `kol, kde jeden chce přidat a druhý ubrat: ${spory}`);
+});
+
+test('brífinky: nevyslyšená rada vede k rezignaci, propad důvěry k odvolání', () => {
+  const duvody = new Set();
+  for (const seed of SEEDY) for (const hrac of Object.values(HRACI)) for (const v of hraSeStabem('respiracni', seed, hrac).stab.vymeny) duvody.add(v.duvod);
+  for (const d of ['rezignace', 'odvolani_duvera', 'odvolani_nemocnice', 'rotace']) assert.ok(duvody.has(d), `ve vzorových hrách chybí výměna z důvodu ${d}`);
+  for (const d of duvody) assert.ok(brif.vymeny[d]);
+});
+
+test('brífinky: vyhovět radě znamená zapnout, vypnout, navrhnout zákon nebo nouzový stav', () => {
+  assert.equal(vyhovel({ typ: 'drzet', opatreni: null }, { opatreni: [] }, data), null);
+  assert.equal(vyhovel({ typ: 'pridat', opatreni: 'mz_rousky' }, { opatreni: ['mz_rousky'] }, data), true);
+  assert.equal(vyhovel({ typ: 'pridat', opatreni: 'mz_rousky' }, { opatreni: [] }, data), false);
+  assert.equal(vyhovel({ typ: 'ubrat', opatreni: 'mz_rousky' }, { opatreni: [] }, data), true);
+  assert.equal(vyhovel({ typ: 'pridat', opatreni: 'zk_kompenzace' }, { opatreni: [], zakony: ['zk_kompenzace'] }, data), true);
+  assert.equal(vyhovel({ typ: 'pridat', opatreni: 'vl_vojaci' }, { opatreni: [], nouzovyStav: true }, data), true);
+  assert.equal(vyhovel({ typ: 'pridat', opatreni: 'vl_vojaci' }, { opatreni: [], nouzovyStav: false }, data), false);
+});
+
+test('brífinky: doporučení je čistá funkce stavu a brifinky nemění vstup', () => {
+  const stav = novaHra(data, 'respiracni', 3);
+  const stab = novyStab(brif, 3);
+  const kopie = JSON.stringify(stab);
+  const a = brifinky(stab, stav, data, brif), b = brifinky(stab, stav, data, brif);
+  assert.deepEqual(a, b);
+  assert.equal(JSON.stringify(stab), kopie);
+  for (const o of brif.osoby) assert.deepEqual(doporuceni(o, stav, data), doporuceni(o, stav, data));
+});
