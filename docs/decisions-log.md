@@ -12,6 +12,19 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 - **Co**: U kauzy `farmakokorupce-ustecko` je z názvu, aktérů, časové osy a „co nevíme“ pryč jméno osoby se zahlazeným odsouzením i její pozdější veřejná funkce a názvy obou distribučních firem. Nahradil je popis role.
 - **Proč**: Rozhodnutí vydavatele: pokud jméno není nutné, neuvádět ho. Po zahlazení se na pachatele hledí, jako by nebyl odsouzen (§ 106 trestního zákoníku). U firem jsme odsouzení právnické osoby nezjistili (rozsudek 9 To 83/2021 se týká jen fyzických osob, kopie rejstříku trestů právnických osob na Hlídači státu je bez záznamu).
 - **Důsledek**: **Nevracet** jméno, funkci, která osobu prozradí, ani názvy firem. Obecně: u zahlazeného odsouzení se jméno neuvádí. Titulky zdrojů, které osobu jmenují nebo prozrazují, se nahrazují neutrálním popisem „<médium>: zpráva o … (<datum>)“ (rozhodnutí vydavatele z 22. 12. 2026). URL zůstávají beze změny, protože je změnit nelze.
+## 2026-12-22 — Kurz: 16 modulů, odkazy mezi lekcemi, výzvy, laboratoře, město, úvod a závěr
+
+- **PR**: `claude/kurz-16-modulu`
+- **Co**: Kurz má 16 modulů. Moduly 1 až 8 si drží id, pořadí i čísla; nové jsou 9 Ochrana veřejného zdraví, 10 Prevence mimo ordinaci (vznikly rozdělením jednoho textu), 11 Co ovlivňuje zdraví, 12 Jak číst čísla o nemocech, 13 Jak stát hlídá nákazy, 14 Kvalita, bezpečí a práva pacienta, 15 Inovace, 16 Střet zájmů a nezávislost. Přibylo: klikací odkazy mezi lekcemi (značka `{{id-modulu#lekce|text}}`), pojmy z glosáře v textu lekcí, výzvy „Vyzkoušejte si“ (`data/kurz-nastroje.json`), laboratoře ohniska a šíření v modulu 13, 3D město na přehledu modulu 9, mapa kurzu s popisky šipek, úvod „Mapa systému na jedné stránce“ a závěr „Co si odnést“ (`data/kurz-ramec.json`), cesty kurzem podle role, místa pro upoutávku a krátká videa modulů.
+- **Proč**: Rozhodnutí vydavatele z noci 21. na 22. 12. 2026: rozšíření kurzu, rozdělení modulu 9, úvod a závěr, mapa kurzu, cesty podle role a barevné Nutri-Score přijaty.
+- **Důsledek**: **Nevracet a nepřidávat:**
+  - Nové moduly jen **na konec** `data/kurz.json`; moduly prvního vydání (1 až 8, `MODULU_PRVNIHO_VYDANI`) se nepřečíslovávají ani nedělí, jinak přestanou platit vydané certifikáty.
+  - Úvod a závěr **nejsou moduly**: nemají kvíz ani certifikát a nesmějí přinést číslo ani tvrzení, které není v lekci (každá položka má oporu s doslovnou citací, `validujRamec`). Cesty podle role jsou jen doporučení; odemykání ani certifikát se podle nich neřídí.
+  - Citace map, obrázků, města, rámce a scénářů videí se porovnávají s textem **bez značek** odkazů (`bezZnacek`); kdo přidá nového čtenáře textu lekcí, musí značky odstranit stejně.
+  - Výzvy „Vyzkoušejte si“ nesmějí vést na stránky pod heslem (`pojistovn*`, hlídá `jePodHeslem` a test proti `middleware.js`); vnější cíl je jen Nedovařený tapír. Laboratoře ani výzvy nepodmiňují certifikát.
+  - **Barva v obrázcích kurzu**: jedinou výjimkou z pravidla „inkoust a tokeny, červená jen pro zvýraznění“ je škála `stupne/skala` s `ramp: "semafor"` (skutečné barvy značení potravin A až E, stejně jako ve videu). Barvu vždy říká i text pod škálou. Jinou rampu validace odmítne.
+  - Úvodní stránka kurzu nesmí staticky importovat laboratoře, město ani three.js (dynamický import až u modulu, který je potřebuje).
+  - Dvě videa (jak-vznika-zmena L4-b, mereni-vykonu L3-d) říkají starší znění opravených vět; scénáře jsou opravené a nesou pole `pretocit`, nové namluvení čeká na vydavatele (`docs/kurz-nejistoty.md`).
 
 ## 2026-12-21 — Kauzovník: opravy 13 kauz podle primárních zdrojů z kurzu
 
