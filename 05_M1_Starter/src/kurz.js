@@ -10,6 +10,7 @@ import './analytics.js';
 import { renderModuleNav, renderMastheadDate, renderFooter, renderErrorState } from './page-shared.js';
 import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newsletter-signup.js';
 import { mapaHtml, wireMapa } from './kurz-mapa.js';
+import { grafikaHtml, grafikyLekce, wireGrafiky } from './kurz-grafika.js';
 import {
   escapeHtml, textSOdkazy, jeOdemceno, vyhodnotKviz, nactiPostup, zapisPostup,
   pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek, delkaVidea,
@@ -250,6 +251,7 @@ function wireBrana(kde, poOdemceni) {
 
 let VIDEA = null;
 let MAPY = null;
+let GRAFIKY = null;
 // Přepnutí kroku v právě zobrazeném modulu (nastaví renderModul).
 let prepniKrok = null;
 let modulKroku = null;
@@ -479,12 +481,14 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     }
     if (k.typ === 'lekce') {
       const o = m.lekce[k.lekce - 1];
+      // Obrázky v textu: stojí za odstavcem, který o věci mluví (data/kurz-grafiky.json).
+      const obrazky = grafikyLekce(GRAFIKY?.moduly?.[m.id], k.lekce);
       return `
         <p class="kur-kicker">Lekce ${k.lekce} z ${m.lekce.length}${k.popis ? ` · ${escapeHtml(k.popis)}` : ''}</p>
         <h2 class="kur-h1 kur-h1--krok" tabindex="-1">${escapeHtml(o.nadpis)}</h2>
         ${prehravacHtml(k.videa)}
-        ${k.videa.length ? '<h3 class="kur-cteni-nadpis">Totéž k přečtení, se zdroji</h3>' : ''}
-        <div class="kur-oddil">${(o.odstavce || []).map(p => `<p>${t(p)}</p>`).join('')}</div>
+        ${k.videa.length ? `<h3 class="kur-cteni-nadpis">${obrazky.size ? 'Výklad se zdroji a obrázky' : 'Totéž k přečtení, se zdroji'}</h3>` : ''}
+        <div class="kur-oddil">${(o.odstavce || []).map((p, j) => `<p>${t(p)}</p>${(obrazky.get(j) || []).map(grafikaHtml).join('')}`).join('')}</div>
         ${mapa ? `<div class="kur-kde" data-mapa-pro="${k.id}"><h3 class="kur-cteni-nadpis">Kde jsme na mapě modulu</h3>${mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní vás přenesou jinam.' }, { zvyraznit: k.lekce, napoveda: 'Klikněte na prvek a přejděte do lekce, kde se probírá.' })}</div>` : ''}`;
     }
     if (k.typ === 'praxe') {
@@ -540,6 +544,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
   });
 
   if (mapa) koren.querySelectorAll('[data-mapa-pro] [data-mapa]').forEach(f => wireMapa(f, mapa));
+  wireGrafiky(koren);
 
   // Odkaz na zdroj nejdřív rozbalí seznam zdrojů, teprve pak na něj prohlížeč skočí.
   koren.querySelectorAll('.kur-ref').forEach(a => a.addEventListener('click', () => { $('kurZdroje').open = true; }));
@@ -779,6 +784,7 @@ async function zobraz() {
     if (!NAZVY) NAZVY = await nactiNazvy();
     if (!VIDEA) { try { VIDEA = await nactiJson('data/kurz-videa.json'); } catch { VIDEA = { videa: [] }; } }
     if (!MAPY) { try { MAPY = await nactiJson('data/kurz-mapy.json'); } catch { MAPY = { moduly: {} }; } }
+    if (!GRAFIKY) { try { GRAFIKY = await nactiJson('data/kurz-grafiky.json'); } catch { GRAFIKY = { moduly: {} }; } }
     renderModul(DATA, index, postup, odemceno, NAZVY);
   }
   window.scrollTo(0, 0);

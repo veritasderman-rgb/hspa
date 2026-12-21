@@ -292,3 +292,119 @@ test('mapa: HTML má tlačítko na každý uzel, zvýrazní lekci a escapuje tex
   assert.equal((html.match(/kur-mapa-uzel--tady/g) || []).length, 1);
   assert.ok(html.includes('A &lt;b&gt;') && html.includes('T &lt;i&gt;') && !html.includes('<b>'));
 });
+
+/* ---------- Obrázky v textu lekcí ---------- */
+
+// Jeden platný vzorek od každého typu (bez čísel, aby prošel proti kterékoli lekci).
+const VZORKY_OBRAZKU = {
+  sloupce: { bars: [{ label: 'První <b>', value: 3, text: 'tři', hi: true, inner: { label: 'uvnitř', value: 1, text: 'jedna' } }, { label: 'Druhý', value: 2, text: 'dva', mute: true }], note: 'Poznámka' },
+  rozpad: { total: { label: 'Celek', text: 'vše', value: 10 }, parts: [{ label: 'Část <i>', value: 4, text: 'čtyři', hi: true }, { label: 'Jiná', value: 2, text: 'dvě' }] },
+  tok: { nodes: [{ id: 'a', label: 'A <b>', sub: 'pod', col: 0, row: 0 }, { id: 'b', label: 'B', col: 1, row: 0, hi: true }], edges: [{ from: 'a', to: 'b', label: 'platí' }] },
+  organigram: { nodes: [{ id: 'r', label: 'Kořen <b>' }, { id: 'd', label: 'Dítě', parent: 'r', icon: 'urad', s: 2 }, { id: 'v', label: 'Vnouče', parent: 'd' }], edges: [{ from: 'v', to: 'r', label: 'radí' }] },
+  cesta: { token: { label: 'hlášení' }, stops: [{ label: 'Lékař <b>', sub: 'hlásí' }, { label: 'Hygiena', hi: true }, { label: 'Laboratoř' }] },
+  osa: { points: [{ date: 'jaro', label: 'Začátek <b>' }, { date: 'léto', label: 'Konec', hi: true }] },
+  stupne: { variant: 'skala', steps: [{ tag: 'A', label: 'Nejlepší <b>' }, { tag: 'B', label: 'Střed', hi: true }, { tag: 'C', label: 'Nejhorší', sub: 'pod' }] },
+  vypocet: { lines: [{ text: 'a × b <c>', note: 'pozn.' }, { text: '= výsledek', result: true }] },
+  karty: { cards: [{ title: 'Karta <b>', value: 'hodně', text: 'text' }, { text: 'jen text', hi: true }] },
+  tabulka: { head: ['', 'Sloupec <b>'], rows: [['Řádek', 'buňka <i>'], ['Druhý', 'jiná']] },
+  cislo: { value: 'mnoho <b>', label: 'popis čísla', items: ['štítek'] },
+};
+const obrazekVzorek = typ => ({ lekce: 1, po_odstavci: 0, typ, titulek: `Zkušební obrázek <${typ}>`, zdroj: 'Zdroj & spol.', data: JSON.parse(JSON.stringify(VZORKY_OBRAZKU[typ])) });
+
+test('data/kurz-grafiky.json: obrázky všech modulů projdou kontrolou proti textu lekcí', async () => {
+  const { validujGrafiky, TYPY_OBRAZKU } = await import('../src/kurz-engine.js');
+  const kurz = cti('data/kurz.json');
+  const grafiky = cti('data/kurz-grafiky.json');
+  const idModulu = kurz.moduly.map(m => m.id);
+  for (const id of Object.keys(grafiky.moduly)) assert.ok(idModulu.includes(id), `neznámý modul ${id}`);
+  const videne = new Set();
+  for (const m of kurz.moduly) {
+    const obrazky = grafiky.moduly[m.id] || [];
+    assert.deepEqual(validujGrafiky(obrazky, m), [], m.id);
+    obrazky.forEach(o => videne.add(o.typ));
+  }
+  assert.ok(Object.values(grafiky.moduly).flat().length >= 20, 'obrázků je podezřele málo');
+  for (const t of videne) assert.ok(TYPY_OBRAZKU.includes(t));
+});
+
+test('validujGrafiky: chytí číslo mimo text, neznámý typ, špatný odstavec, špatný tvar dat a dva obrázky na jednom místě', async () => {
+  const { validujGrafiky, TYPY_OBRAZKU } = await import('../src/kurz-engine.js');
+  const m = cti('data/kurz.json').moduly[0];
+  for (const typ of TYPY_OBRAZKU) assert.deepEqual(validujGrafiky([obrazekVzorek(typ)], m), [], typ);
+  let o = obrazekVzorek('sloupce'); o.data.bars[0].text = '987654 Kč';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('číslo 987654 není v textu lekce 1')));
+  o = obrazekVzorek('sloupce'); o.titulek = 'Titulek s číslem 987654';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('číslo 987654')));
+  o = obrazekVzorek('sloupce'); o.data.bars[0].value = 987654;
+  assert.deepEqual(validujGrafiky([o], m), [], 'value je jen délka pruhu, nekontroluje se proti textu');
+  o = obrazekVzorek('sloupce'); o.typ = 'kolac';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('neznámý typ kolac')));
+  o = obrazekVzorek('osa'); o.po_odstavci = m.lekce[0].odstavce.length;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('po_odstavci mimo rozsah')));
+  o = obrazekVzorek('osa'); o.lekce = 99;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('lekce neexistuje')));
+  o = obrazekVzorek('osa'); o.titulek = 'Krátký';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('titulek 8 až 90')));
+  o = obrazekVzorek('osa'); delete o.zdroj;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('chybí zdroj')));
+  o = obrazekVzorek('sloupce'); delete o.data.bars[1].value;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('číselnou hodnotu')));
+  o = obrazekVzorek('rozpad'); o.data.parts[0].value = 9;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('nad celek')));
+  o = obrazekVzorek('tok'); o.data.edges.push({ from: 'a', to: 'zzz' });
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('neznámého')));
+  o = obrazekVzorek('organigram'); o.data.nodes[1].parent = 'nikdo';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('neznámého rodiče')));
+  o = obrazekVzorek('cesta'); o.data.stops.length = 2;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('3 až 5 stanovišť')));
+  o = obrazekVzorek('stupne'); o.data.variant = 'kopec';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('variant')));
+  o = obrazekVzorek('vypocet'); delete o.data.lines[1].result;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('result: true')));
+  o = obrazekVzorek('tabulka'); o.data.rows[1].push('navíc');
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('jiný počet buněk')));
+  o = obrazekVzorek('cislo'); delete o.data.value;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('chybí value')));
+  o = obrazekVzorek('karty'); o.data.cards[0].text = 'MUDr. Novák to řekl';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('jméno osoby')));
+  assert.ok(validujGrafiky([obrazekVzorek('osa'), obrazekVzorek('karty')], m).some(c => c.includes('dva obrázky za stejným odstavcem')));
+  const ctyri = ['osa', 'karty', 'cislo', 'cesta'].map((t, i) => ({ ...obrazekVzorek(t), po_odstavci: i }));
+  if (m.lekce[0].odstavce.length >= 4) assert.ok(validujGrafiky(ctyri, m).some(c => c.includes('víc než 3 obrázky')));
+});
+
+test('grafikaHtml: figure s titulkem a zdrojem pro každý typ, text escapovaný, údaje i jako text', async () => {
+  const { grafikaHtml, grafikyLekce, TYPY_GRAFIKY, urovneOrganigramu } = await import('../src/kurz-grafika.js');
+  const { TYPY_OBRAZKU } = await import('../src/kurz-engine.js');
+  assert.deepEqual([...TYPY_GRAFIKY].sort(), [...TYPY_OBRAZKU].sort());
+  for (const typ of TYPY_OBRAZKU) {
+    const html = grafikaHtml(obrazekVzorek(typ));
+    assert.ok(html.startsWith(`<figure class="kur-graf kur-graf--${typ}"`), typ);
+    assert.equal((html.match(/<figcaption/g) || []).length, 1, typ);
+    assert.ok(html.includes(`Zkušební obrázek &lt;${typ}&gt;`) && html.includes('Zdroj: Zdroj &amp; spol.'), typ);
+    assert.ok(!/<(b|i|c)>/.test(html), `${typ}: neescapovaný text z dat`);
+    assert.ok(!html.includes('<canvas') && !html.includes('<script'), typ);
+    assert.ok(!html.includes('undefined') && !html.includes('NaN'), typ);
+  }
+  const sl = grafikaHtml(obrazekVzorek('sloupce'));
+  assert.ok(sl.includes('width:100%') && sl.includes('width:66.67%') && sl.includes('width:33.33%'), 'délky pruhů podle value');
+  assert.ok(sl.includes('kur-graf-sloupec--hi') && sl.includes('kur-graf-sloupec--mute') && sl.includes('z toho uvnitř'));
+  const ro = grafikaHtml(obrazekVzorek('rozpad'));
+  assert.ok(ro.includes('width:40%') && ro.includes('kur-graf-dil--zbytek') && ro.includes('bez údaje v textu'));
+  const tab = grafikaHtml(obrazekVzorek('tabulka'));
+  assert.ok(tab.includes('<th scope="col">') && tab.includes('<th scope="row">') && tab.includes('<caption'));
+  const org = grafikaHtml(obrazekVzorek('organigram'));
+  assert.equal((org.match(/data-guzel="/g) || []).length, 3);
+  assert.equal((org.match(/class="kur-graf-radek/g) || []).length, 3, 'tři úrovně = tři řádky');
+  assert.ok(org.includes('Vnouče → Kořen &lt;b&gt; (radí)'), 'vazby i jako text pro čtečky');
+  assert.ok(!org.includes('urad'), 'piktogram icon se na webu nekreslí');
+  assert.deepEqual([...urovneOrganigramu(VZORKY_OBRAZKU.organigram.nodes).values()], [0, 1, 2]);
+  const tk = grafikaHtml(obrazekVzorek('tok'));
+  assert.ok(tk.includes('A &lt;b&gt; → B (platí)') && tk.includes('aria-hidden="true"'));
+  assert.ok(grafikaHtml(obrazekVzorek('stupne')).includes('kur-graf-skala-pole--hi'));
+  assert.equal(grafikaHtml({ typ: 'kolac', titulek: 'x', data: {} }), '');
+  assert.equal(grafikaHtml({ typ: 'sloupce', titulek: 'x' }), '');
+  assert.equal(grafikaHtml(null), '');
+  const podle = grafikyLekce([{ lekce: 1, po_odstavci: 2 }, { lekce: 2, po_odstavci: 0 }, { lekce: 1, po_odstavci: 0 }], 1);
+  assert.deepEqual([...podle.keys()].sort(), [0, 2]);
+  assert.equal(grafikyLekce(undefined, 1).size, 0);
+});

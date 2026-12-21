@@ -1,0 +1,3660 @@
+{
+ "popis": "Obrázky v textu lekcí kurzu (grafy, schémata, organigramy, osy). Klíč = id modulu; obrázek stojí za odstavcem po_odstavci (index od 0) lekce `lekce` (od 1). Každé číslo v titulku a datech stojí v textu téže lekce (validujGrafiky v src/kurz-engine.js); kreslí src/kurz-grafika.js.",
+ "moduly": {
+  "penize": [
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "tok",
+    "titulek": "Kdo odvádí pojistné zaměstnance",
+    "data": {
+     "nodes": [
+      {
+       "id": "z",
+       "label": "Část zaměstnance",
+       "sub": "sražená ze mzdy",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "f",
+       "label": "Část zaměstnavatele",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "id": "o",
+       "label": "Zaměstnavatel",
+       "sub": "odvede obě části",
+       "col": 1,
+       "row": 0,
+       "hi": true
+      },
+      {
+       "id": "p",
+       "label": "Zdravotní pojišťovna",
+       "col": 2,
+       "row": 0
+      }
+     ],
+     "edges": [
+      {
+       "from": "z",
+       "to": "o"
+      },
+      {
+       "from": "f",
+       "to": "o"
+      },
+      {
+       "from": "o",
+       "to": "p"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 592/1992 Sb.",
+    "ze_scenare": "kurz-penize-l1-a#3"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 4,
+    "typ": "rozpad",
+    "titulek": "Odkud přišlo zhruba 494 mld. Kč v roce 2024",
+    "data": {
+     "total": {
+      "label": "Celkem 2024",
+      "text": "zhruba 494 mld. Kč",
+      "value": 494
+     },
+     "parts": [
+      {
+       "label": "Pojistné vybrané ZP",
+       "value": 342.6,
+       "text": "342,6 mld. Kč"
+      },
+      {
+       "label": "Platba státu, kolem 30 %",
+       "value": 151.5,
+       "text": "151,5 mld. Kč",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "Ministerstvo zdravotnictví",
+    "ze_scenare": "kurz-penize-l1-b#1"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 5,
+    "typ": "rozpad",
+    "titulek": "Za většinu pojištěnců platí stát",
+    "data": {
+     "total": {
+      "label": "Pojištěnci, průměr 2024",
+      "text": "10,84 mil.",
+      "value": 10.84
+     },
+     "parts": [
+      {
+       "label": "Státní pojištěnci, asi 56 %",
+       "value": 6.05,
+       "text": "6,05 mil.",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "Ministerstvo zdravotnictví",
+    "ze_scenare": "kurz-penize-l1-b#2"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "vypocet",
+    "titulek": "Jak vychází platba státu pro rok 2026",
+    "data": {
+     "lines": [
+      {
+       "text": "16 206 Kč × 13,5 %",
+       "note": "vyměřovací základ × sazba"
+      },
+      {
+       "text": "= 2 188 Kč měsíčně",
+       "note": "za jednoho státního pojištěnce",
+       "result": true
+      }
+     ]
+    },
+    "zdroj": "nařízení vlády č. 357/2025 Sb.",
+    "ze_scenare": "kurz-penize-l2-a#3"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Měsíční platba státu za jednoho státního pojištěnce",
+    "data": {
+     "bars": [
+      {
+       "label": "Rok 2025",
+       "value": 2127,
+       "text": "2 127 Kč",
+       "mute": true
+      },
+      {
+       "label": "Rok 2026",
+       "value": 2188,
+       "text": "2 188 Kč"
+      },
+      {
+       "label": "Rok 2027",
+       "value": 2368,
+       "text": "zhruba 2 368 Kč",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "zákon č. 273/2026 Sb.",
+    "ze_scenare": "kurz-penize-l2-b#5"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 4,
+    "typ": "cesta",
+    "titulek": "Od vládního návrhu k zákonu č. 273/2026 Sb.",
+    "data": {
+     "stops": [
+      {
+       "label": "Vládní návrh",
+       "sub": "základ 18 362 Kč"
+      },
+      {
+       "label": "Sněmovna",
+       "sub": "4. listopadu 2026, základ snížen"
+      },
+      {
+       "label": "Senát",
+       "sub": "schválil 25. listopadu"
+      },
+      {
+       "label": "Vyhlášení",
+       "sub": "18. prosince"
+      },
+      {
+       "label": "Účinnost",
+       "sub": "1. ledna 2027, základ 17 540 Kč"
+      }
+     ],
+     "token": {
+      "label": "zákon"
+     }
+    },
+    "zdroj": "ČTK",
+    "ze_scenare": "kurz-penize-l2-b#2"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Podíl pojišťoven na počtu pojištěných, říjen 2026",
+    "data": {
+     "bars": [
+      {
+       "label": "Všeobecná (VZP)",
+       "value": 57.2,
+       "text": "57,2 %",
+       "hi": true
+      },
+      {
+       "label": "Ministerstva vnitra",
+       "value": 12.4,
+       "text": "12,4 %"
+      },
+      {
+       "label": "Česká průmyslová",
+       "value": 12,
+       "text": "12,0 %"
+      },
+      {
+       "label": "Oborová",
+       "value": 6.9,
+       "text": "6,9 %"
+      },
+      {
+       "label": "Vojenská",
+       "value": 6.4,
+       "text": "6,4 %"
+      },
+      {
+       "label": "Revírní bratrská pokladna",
+       "value": 3.9,
+       "text": "3,9 %"
+      },
+      {
+       "label": "Škoda",
+       "value": 1.3,
+       "text": "1,3 %"
+      }
+     ]
+    },
+    "zdroj": "Ministerstvo zdravotnictví, vlastní výpočet podílů",
+    "ze_scenare": "kurz-penize-l3-a#1"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "tok",
+    "titulek": "Kudy teče pojistné přes přerozdělování",
+    "data": {
+     "nodes": [
+      {
+       "id": "a",
+       "label": "Vybrané pojistné",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "b",
+       "label": "Platby státu",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "id": "c",
+       "label": "Zvláštní účet",
+       "sub": "spravuje VZP",
+       "col": 1,
+       "row": 0,
+       "hi": true
+      },
+      {
+       "id": "d",
+       "label": "Sedm pojišťoven",
+       "sub": "podle pojištěnců a rizika",
+       "col": 2,
+       "row": 0
+      }
+     ],
+     "edges": [
+      {
+       "from": "a",
+       "to": "c"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "label": "každý měsíc"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 592/1992 Sb.",
+    "ze_scenare": "kurz-penize-l3-b#1"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Vybráno a získáno po přerozdělení, 2024",
+    "data": {
+     "bars": [
+      {
+       "label": "VZP vybrala",
+       "value": 190,
+       "text": "necelých 190 mld. Kč",
+       "mute": true
+      },
+      {
+       "label": "VZP po přerozdělení",
+       "value": 293.1,
+       "text": "293,1 mld. Kč",
+       "hi": true
+      },
+      {
+       "label": "ZP MV vybrala",
+       "value": 46,
+       "text": "zhruba 46 mld. Kč",
+       "mute": true
+      },
+      {
+       "label": "ZP MV získala",
+       "value": 61.5,
+       "text": "61,5 mld. Kč"
+      },
+      {
+       "label": "ČPZP vybrala",
+       "value": 37,
+       "text": "zhruba 37 mld. Kč",
+       "mute": true
+      },
+      {
+       "label": "ČPZP získala",
+       "value": 55.4,
+       "text": "55,4 mld. Kč"
+      }
+     ]
+    },
+    "zdroj": "Ministerstvo zdravotnictví",
+    "ze_scenare": "kurz-penize-l3-c#1"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Náklady pojišťoven 2024: nejvíc bere lůžková péče",
+    "data": {
+     "bars": [
+      {
+       "label": "Lůžková péče",
+       "value": 283.3,
+       "text": "283,3 mld. Kč (56,1 %)",
+       "hi": true,
+       "inner": {
+        "label": "z toho nemocnice",
+        "value": 251.5,
+        "text": "251,5 mld. Kč"
+       }
+      },
+      {
+       "label": "Ambulantní péče",
+       "value": 143.8,
+       "text": "143,8 mld. Kč (28,5 %)"
+      },
+      {
+       "label": "Léky na recept",
+       "value": 46.6,
+       "text": "46,6 mld. Kč (9,2 %)"
+      },
+      {
+       "label": "Zdravotnické prostředky",
+       "value": 12.8,
+       "text": "12,8 mld. Kč (2,5 %)"
+      },
+      {
+       "label": "Záchranné služby",
+       "value": 6.2,
+       "text": "6,2 mld. Kč"
+      },
+      {
+       "label": "Lázně",
+       "value": 4.6,
+       "text": "4,6 mld. Kč"
+      },
+      {
+       "label": "Doprava",
+       "value": 2.3,
+       "text": "2,3 mld. Kč"
+      }
+     ]
+    },
+    "zdroj": "MZ, Hodnocení 2024",
+    "ze_scenare": "kurz-penize-l4-a#1"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Zůstatky na účtech: plány a novější údaje ministerstva",
+    "data": {
+     "bars": [
+      {
+       "label": "Konec 2025: plán",
+       "value": 39.2,
+       "text": "39,2 mld. Kč",
+       "mute": true
+      },
+      {
+       "label": "Konec 2025: MZ",
+       "value": 43.2,
+       "text": "43,2 mld. Kč",
+       "hi": true
+      },
+      {
+       "label": "Konec 2026: plán",
+       "value": 24.3,
+       "text": "24,3 mld. Kč",
+       "mute": true
+      },
+      {
+       "label": "Konec 2026: odhad MZ",
+       "value": 33.2,
+       "text": "33,2 mld. Kč",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "zdravotně pojistné plány; MZ, podzim 2026",
+    "ze_scenare": "kurz-penize-l4-b#3"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 4,
+    "typ": "vypocet",
+    "titulek": "Vyhláška 2027 počítá s nepatrným přebytkem",
+    "data": {
+     "lines": [
+      {
+       "text": "příjmy 605 mld. Kč",
+       "note": "odhad pro rok 2027"
+      },
+      {
+       "text": "− náklady 604,9 mld. Kč"
+      },
+      {
+       "text": "= přebytek asi 100 mil. Kč",
+       "note": "plán, ne skutečnost",
+       "result": true
+      }
+     ]
+    },
+    "zdroj": "úhradová vyhláška 2027",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "karty",
+    "titulek": "Fond prevence: strop a skutečnost",
+    "data": {
+     "cards": [
+      {
+       "title": "Strop",
+       "value": "až 3 %",
+       "text": "pojistného po přerozdělení, jen při neschodkovém plánu"
+      },
+      {
+       "title": "Skutečnost 2024",
+       "value": "3,55 mld. Kč",
+       "text": "asi 0,77 % pojistného",
+       "hi": true
+      },
+      {
+       "title": "Nárok pojištěnce",
+       "value": "není",
+       "text": "právní nárok na příspěvek"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 280/1992 Sb.; MZ",
+    "ze_scenare": "kurz-penize-l5-a#2"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Roční limit doplatků je nižší pro děti a starší",
+    "data": {
+     "bars": [
+      {
+       "label": "Základní limit",
+       "value": 5000,
+       "text": "5 000 Kč"
+      },
+      {
+       "label": "Do 18 a nad 65 let",
+       "value": 1000,
+       "text": "1 000 Kč"
+      },
+      {
+       "label": "III. stupeň a nad 70 let",
+       "value": 500,
+       "text": "500 Kč",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-penize-l5-b#2"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "rozpad",
+    "titulek": "Kolik z výdajů na zdravotnictví platí lidé z kapsy",
+    "data": {
+     "total": {
+      "label": "Výdaje na zdravotnictví 2024",
+      "text": "696,7 mld. Kč",
+      "value": 696.7
+     },
+     "parts": [
+      {
+       "label": "Z vlastní kapsy, 13,6 %",
+       "value": 94.5,
+       "text": "94,5 mld. Kč",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "ČSÚ, předběžný údaj",
+    "ze_scenare": "kurz-penize-l5-c#1"
+   }
+  ],
+  "uhrady": [
+   {
+    "lekce": 1,
+    "po_odstavci": 0,
+    "typ": "stupne",
+    "titulek": "Tři vrstvy, podle kterých pojišťovna platí",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "Smlouva",
+       "tag": "vrstva 1"
+      },
+      {
+       "label": "Seznam výkonů",
+       "tag": "vrstva 2"
+      },
+      {
+       "label": "Úhradová vyhláška",
+       "tag": "vrstva 3"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-uhrady-l1-a#1"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "osa",
+    "titulek": "Dvě lhůty, které rozhodují o vyhlášce",
+    "data": {
+     "points": [
+      {
+       "date": "30. června",
+       "label": "lhůta pro dohodu stran"
+      },
+      {
+       "date": "31. října",
+       "label": "úhrady stanoví ministerstvo",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-uhrady-l1-b#1"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 4,
+    "typ": "rozpad",
+    "titulek": "Lůžková péče je největší díl nákladů pojišťoven",
+    "data": {
+     "total": {
+      "label": "Zdravotní služby 2024",
+      "text": "504,6 mld. Kč",
+      "value": 504.6
+     },
+     "parts": [
+      {
+       "label": "Lůžková péče, asi 56 %",
+       "value": 283.3,
+       "text": "283,3 mld. Kč",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "MZ, Hodnocení 2024",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 0,
+    "typ": "tok",
+    "titulek": "Kdo sedí v dohodovacím řízení",
+    "data": {
+     "nodes": [
+      {
+       "id": "a",
+       "label": "Zdravotní pojišťovny",
+       "sub": "VZP a ostatní",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "b",
+       "label": "Sdružení poskytovatelů",
+       "sub": "profesní",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "id": "c",
+       "label": "15 segmentů péče",
+       "sub": "jedná se v každém zvlášť",
+       "col": 1,
+       "row": 0,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "a",
+       "to": "c"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-uhrady-l2-a#1"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Počet segmentů s úplnou dohodou",
+    "data": {
+     "bars": [
+      {
+       "label": "Pro rok 2025",
+       "value": 3,
+       "text": "3 ze 14",
+       "mute": true
+      },
+      {
+       "label": "Pro rok 2026",
+       "value": 3,
+       "text": "3 z 15",
+       "mute": true
+      },
+      {
+       "label": "Pro rok 2027",
+       "value": 11,
+       "text": "11 z 15",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "odůvodnění úhradových vyhlášek",
+    "ze_scenare": "kurz-uhrady-l2-a#2"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 4,
+    "typ": "cesta",
+    "titulek": "Rozhodčí panel v následné lůžkové péči",
+    "data": {
+     "stops": [
+      {
+       "label": "Koridor",
+       "sub": "růst nákladů 3 až 8 %"
+      },
+      {
+       "label": "Dva návrhy",
+       "sub": "každá strana jeden"
+      },
+      {
+       "label": "Panel",
+       "sub": "vybral návrh pojišťoven"
+      }
+     ],
+     "token": {
+      "label": "návrh"
+     }
+    },
+    "zdroj": "odůvodnění vyhlášky 2027",
+    "ze_scenare": "kurz-uhrady-l2-c#1"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "rozpad",
+    "titulek": "O kolik má vzrůst platba za státní pojištěnce",
+    "data": {
+     "total": {
+      "label": "Navýšení platby státu",
+      "text": "16,5 mld. Kč",
+      "value": 16.5
+     },
+     "parts": [
+      {
+       "label": "Mimořádná valorizace",
+       "value": 13,
+       "text": "13 mld. Kč",
+       "hi": true
+      },
+      {
+       "label": "Více státních pojištěnců",
+       "value": 3.5,
+       "text": "3,5 mld. Kč"
+      }
+     ]
+    },
+    "zdroj": "odůvodnění vyhlášky 2027",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Očekávaný růst úhrad nemocnic v roce 2027",
+    "data": {
+     "bars": [
+      {
+       "label": "Regionální s urgentem",
+       "value": 5.36,
+       "text": "5,36 %",
+       "hi": true
+      },
+      {
+       "label": "Regionální bez urgentu",
+       "value": 4.47,
+       "text": "4,47 %"
+      },
+      {
+       "label": "Velké krajské",
+       "value": 4.33,
+       "text": "4,33 %"
+      },
+      {
+       "label": "Fakultní",
+       "value": 2.45,
+       "text": "2,45 %"
+      }
+     ]
+    },
+    "zdroj": "MZ, modelace v tiskové zprávě",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Centrální sazba se vzdaluje té technické",
+    "data": {
+     "bars": [
+      {
+       "label": "Rok 2025",
+       "value": 95.3,
+       "text": "95,3 %",
+       "mute": true
+      },
+      {
+       "label": "Rok 2026",
+       "value": 93.4,
+       "text": "93,4 %",
+       "mute": true
+      },
+      {
+       "label": "Rok 2027",
+       "value": 88.4,
+       "text": "88,4 %",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "odůvodnění vyhlášky 2027: poměr obou sazeb",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "vypocet",
+    "titulek": "Jak se z bodů stanou koruny: výkon 09555",
+    "data": {
+     "lines": [
+      {
+       "text": "200 bodů",
+       "note": "bodová hodnota ze seznamu výkonů"
+      },
+      {
+       "text": "× 1,12 Kč za bod",
+       "note": "stanoví vyhláška"
+      },
+      {
+       "text": "= 224 Kč",
+       "result": true
+      }
+     ]
+    },
+    "zdroj": "odůvodnění vyhlášky 2027",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 1,
+    "typ": "organigram",
+    "titulek": "Z čeho se skládá platba praktickému lékaři",
+    "data": {
+     "nodes": [
+      {
+       "id": "p",
+       "label": "Praktický lékař",
+       "sub": "kombinovaná platba",
+       "level": 0
+      },
+      {
+       "id": "k",
+       "label": "Kapitace",
+       "sub": "2027 základ 78 Kč měsíčně",
+       "parent": "p",
+       "level": 1,
+       "hi": true
+      },
+      {
+       "id": "v",
+       "label": "Vybrané výkony",
+       "sub": "platí se zvlášť",
+       "parent": "p",
+       "level": 1
+      },
+      {
+       "id": "e",
+       "label": "Epizoda péče",
+       "sub": "90 Kč v roce 2027",
+       "parent": "p",
+       "level": 1
+      }
+     ]
+    },
+    "zdroj": "vyhláška č. 205/2026 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Stejná hypertenze, tři různé úhrady",
+    "data": {
+     "bars": [
+      {
+       "label": "Bez komplikací, mimo centrum",
+       "value": 20550,
+       "text": "20 550 Kč"
+      },
+      {
+       "label": "S komplikacemi",
+       "value": 34340,
+       "text": "34 340 Kč"
+      },
+      {
+       "label": "S komplikacemi v centru",
+       "value": 69947,
+       "text": "69 947 Kč",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "newsletter Občan v síti",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "cesta",
+    "titulek": "Jiná dohoda než ve vyhlášce se musí zveřejnit",
+    "data": {
+     "stops": [
+      {
+       "label": "Dohoda stran",
+       "sub": "jiný způsob nebo výše úhrady"
+      },
+      {
+       "label": "Zveřejnění",
+       "sub": "nejpozději do 60 dnů"
+      },
+      {
+       "label": "Účinnost",
+       "sub": "dnem zveřejnění"
+      }
+     ],
+     "token": {
+      "label": "dodatek"
+     }
+    },
+    "zdroj": "zákon č. 48/1997 Sb., § 17 odst. 9",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 1,
+    "typ": "tok",
+    "titulek": "Endoprotézy kyčle a kolena v roce 2027",
+    "data": {
+     "nodes": [
+      {
+       "id": "j",
+       "label": "Jednání o úhradě",
+       "sub": "do konce března 2027",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "a",
+       "label": "Dohoda",
+       "sub": "úhrada podle dohody",
+       "col": 1,
+       "row": 0
+      },
+      {
+       "id": "b",
+       "label": "Bez dohody",
+       "sub": "minimum 87,5 % standardu",
+       "col": 1,
+       "row": 1,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "j",
+       "to": "a"
+      },
+      {
+       "from": "j",
+       "to": "b"
+      }
+     ]
+    },
+    "zdroj": "vyhláška pro rok 2027",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Jaké chování vyhláška odměňuje",
+    "data": {
+     "head": [
+      "Kdo",
+      "Podmínka",
+      "Navíc"
+     ],
+     "rows": [
+      [
+       "Praktik",
+       "prevence u 30 % lidí 40 až 80 let",
+       "2 Kč ke kapitaci"
+      ],
+      [
+       "Praktik",
+       "doklad o vzdělávání",
+       "1 Kč ke kapitaci"
+      ],
+      [
+       "Nemocnice",
+       "chřipka: 33 % lékařů, 15 % nelékařů",
+       "1 000 Kč k sazbě"
+      ]
+     ]
+    },
+    "zdroj": "odůvodnění vyhlášky 2027",
+    "ze_scenare": "vlastni"
+   }
+  ],
+  "leky-technologie": [
+   {
+    "lekce": 1,
+    "po_odstavci": 0,
+    "typ": "cesta",
+    "titulek": "Tři rozhodnutí mezi lékem a pacientem",
+    "data": {
+     "stops": [
+      {
+       "label": "Registrace",
+       "sub": "kvalita, bezpečnost, účinnost"
+      },
+      {
+       "label": "Maximální cena",
+       "sub": "kolik smí lék stát"
+      },
+      {
+       "label": "Úhrada",
+       "sub": "kolik zaplatí pojišťovna"
+      },
+      {
+       "label": "Pacient",
+       "sub": "lék v lékárně"
+      }
+     ],
+     "token": {
+      "label": "lék"
+     }
+    },
+    "zdroj": "zákon o léčivech; zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-leky-technologie-l1-a#1"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "tok",
+    "titulek": "Kdo je účastníkem řízení o ceně a úhradě",
+    "data": {
+     "nodes": [
+      {
+       "id": "z",
+       "label": "Žadatel",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "p",
+       "label": "Zdravotní pojišťovny",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "id": "d",
+       "label": "Držitel registrace",
+       "col": 0,
+       "row": 2
+      },
+      {
+       "id": "s",
+       "label": "SÚKL",
+       "sub": "vede správní řízení",
+       "col": 1,
+       "row": 1,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "z",
+       "to": "s"
+      },
+      {
+       "from": "p",
+       "to": "s"
+      },
+      {
+       "from": "d",
+       "to": "s"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-leky-technologie-l1-b#1"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Zákonné lhůty u SÚKL ve dnech",
+    "data": {
+     "bars": [
+      {
+       "label": "Podobný přípravek",
+       "value": 30,
+       "text": "30 dnů",
+       "hi": true
+      },
+      {
+       "label": "Obecná lhůta řízení",
+       "value": 75,
+       "text": "75 dnů"
+      },
+      {
+       "label": "Cena a úhrada společně",
+       "value": 165,
+       "text": "165 dnů"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-leky-technologie-l1-b#2"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 0,
+    "typ": "karty",
+    "titulek": "Kdy může být lék vysoce inovativní",
+    "data": {
+     "cards": [
+      {
+       "title": "Závažné onemocnění",
+       "value": "o více než 20 %",
+       "text": "příklad: o tolik zkracuje předpokládaný život"
+      },
+      {
+       "title": "Přímé srovnání",
+       "value": "nejméně 30 %",
+       "text": "zlepšení sledovaného parametru"
+      },
+      {
+       "title": "Nebo přežití",
+       "value": "o 30 % delší",
+       "text": "medián, a nejméně o tři měsíce"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-leky-technologie-l2-a#3"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "cesta",
+    "titulek": "Dočasná úhrada: rychlejší vstup s pojistkami",
+    "data": {
+     "stops": [
+      {
+       "label": "Dočasná úhrada",
+       "sub": "na tři roky"
+      },
+      {
+       "label": "Prodloužení",
+       "sub": "jednou, nejvýše o dva roky"
+      },
+      {
+       "label": "Doléčení",
+       "sub": "když trvalá nenásleduje: nejdéle 24 měsíců"
+      }
+     ],
+     "token": {
+      "label": "lék"
+     }
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-leky-technologie-l2-b#1"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 3,
+    "typ": "tok",
+    "titulek": "Výjimečná úhrada podle § 16 je pro jednoho člověka",
+    "data": {
+     "nodes": [
+      {
+       "id": "p",
+       "label": "Konkrétní pojištěnec",
+       "sub": "jediná možnost léčby",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "z",
+       "label": "Pojišťovna",
+       "sub": "posoudí předem",
+       "col": 1,
+       "row": 0,
+       "hi": true
+      },
+      {
+       "id": "v",
+       "label": "Individuální výjimka",
+       "sub": "ne úhrada celého léku",
+       "col": 2,
+       "row": 0
+      }
+     ],
+     "edges": [
+      {
+       "from": "p",
+       "to": "z"
+      },
+      {
+       "from": "z",
+       "to": "v"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb., § 16",
+    "ze_scenare": "kurz-leky-technologie-l2-c#4"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 0,
+    "typ": "vypocet",
+    "titulek": "Ilustrativní výpočet ceny za jeden QALY",
+    "data": {
+     "lines": [
+      {
+       "text": "600 000 Kč navíc",
+       "note": "na pacienta proti dosavadní léčbě"
+      },
+      {
+       "text": "÷ 0,4 QALY navíc"
+      },
+      {
+       "text": "= 1,5 milionu Kč za QALY",
+       "note": "ICER",
+       "result": true
+      }
+     ]
+    },
+    "zdroj": "ilustrativní příklad z lekce",
+    "ze_scenare": "kurz-leky-technologie-l3-a#4"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "tabulka",
+    "titulek": "Výslovný práh za QALY má jen málo zemí",
+    "data": {
+     "head": [
+      "Země",
+      "Práh"
+     ],
+     "rows": [
+      [
+       "Irsko",
+       "výslovně stanovený"
+      ],
+      [
+       "Nizozemsko",
+       "výslovně stanovený"
+      ],
+      [
+       "Anglie",
+       "výslovně stanovený"
+      ],
+      [
+       "Česko",
+       "v zákoně ani vyhlášce není"
+      ],
+      [
+       "Ostatní",
+       "implicitní, nebo žádný"
+      ]
+     ]
+    },
+    "zdroj": "mezinárodní srovnání, únor 2026",
+    "ze_scenare": "kurz-leky-technologie-l3-c#2"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "osa",
+    "titulek": "Společné klinické hodnocení v EU se rozšiřuje",
+    "data": {
+     "points": [
+      {
+       "date": "12. ledna 2025",
+       "label": "rakovina, moderní terapie",
+       "hi": true
+      },
+      {
+       "date": "13. ledna 2028",
+       "label": "i léky na vzácné nemoci"
+      },
+      {
+       "date": "13. ledna 2030",
+       "label": "všechny nové přípravky"
+      }
+     ]
+    },
+    "zdroj": "nařízení (EU) 2021/2282",
+    "ze_scenare": "kurz-leky-technologie-l4-a#1"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 2,
+    "typ": "organigram",
+    "titulek": "Dvě výjimky u nekategorizovaných prostředků",
+    "data": {
+     "nodes": [
+      {
+       "id": "n",
+       "label": "Nekategorizované",
+       "sub": "prostředky na poukaz",
+       "level": 0
+      },
+      {
+       "id": "a",
+       "label": "Limit 50 %",
+       "sub": "písemný souhlas ministerstva",
+       "parent": "n",
+       "level": 1
+      },
+      {
+       "id": "b",
+       "label": "Limit 100 %",
+       "sub": "smlouva o sdílení rizik",
+       "parent": "n",
+       "level": 1
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-leky-technologie-l4-b#3"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Hlášení o dodávkách léků v roce 2025",
+    "data": {
+     "bars": [
+      {
+       "label": "Přerušení dodávek",
+       "value": 2127,
+       "text": "2 127",
+       "hi": true
+      },
+      {
+       "label": "Ukončení dodávek",
+       "value": 712,
+       "text": "712"
+      }
+     ],
+     "note": "Nenahraditelných přípravků se týkalo jen 116 z nich."
+    },
+    "zdroj": "SÚKL",
+    "ze_scenare": "kurz-leky-technologie-l5-a#2"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "organigram",
+    "titulek": "Tři nástroje ministerstva proti nedostatku",
+    "data": {
+     "nodes": [
+      {
+       "id": "m",
+       "label": "Ministerstvo",
+       "level": 0
+      },
+      {
+       "id": "c",
+       "label": "Hlášení vývozu",
+       "sub": "seznam podle § 77c",
+       "parent": "m",
+       "level": 1
+      },
+      {
+       "id": "d",
+       "label": "Omezení či zákaz vývozu",
+       "sub": "§ 77d, podnět dává SÚKL",
+       "parent": "m",
+       "level": 1
+      },
+      {
+       "id": "e",
+       "label": "Rezervní zásoby",
+       "sub": "§ 77e, až 12 měsíců",
+       "parent": "m",
+       "level": 1
+      }
+     ]
+    },
+    "zdroj": "zákon č. 378/2007 Sb.",
+    "ze_scenare": "kurz-leky-technologie-l5-c#4"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 3,
+    "typ": "cesta",
+    "titulek": "Jak pracoviště získá status centra",
+    "data": {
+     "stops": [
+      {
+       "label": "Výzva",
+       "sub": "vybavení, personál, případně počty"
+      },
+      {
+       "label": "Výběr",
+       "sub": "ministerstvo podle § 112"
+      },
+      {
+       "label": "Status centra",
+       "sub": "na pět let, bez právního nároku"
+      }
+     ],
+     "token": {
+      "label": "žádost"
+     }
+    },
+    "zdroj": "zákon č. 372/2011 Sb., § 112",
+    "ze_scenare": "kurz-leky-technologie-l5-d#3"
+   }
+  ],
+  "kdo-rozhoduje": [
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "rozpad",
+    "titulek": "Co všechno ministerstvo samo zřizuje",
+    "data": {
+     "total": {
+      "label": "Seznam z března 2023",
+      "text": "67 položek",
+      "value": 67
+     },
+     "parts": [
+      {
+       "label": "Fakultní a velké nemocnice",
+       "value": 12,
+       "text": "12",
+       "hi": true
+      },
+      {
+       "label": "Specializovaná centra",
+       "value": 8,
+       "text": "osm"
+      },
+      {
+       "label": "Psychiatrické nemocnice",
+       "value": 15,
+       "text": "15"
+      },
+      {
+       "label": "Rehabilitační ústavy, lázně",
+       "value": 8,
+       "text": "osm"
+      },
+      {
+       "label": "Hygienické stanice",
+       "value": 14,
+       "text": "14"
+      }
+     ]
+    },
+    "zdroj": "Ministerstvo zdravotnictví, březen 2023; součet z položek",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "cesta",
+    "titulek": "Jak vzniká úhradová vyhláška",
+    "data": {
+     "stops": [
+      {
+       "label": "Dohodovací řízení",
+       "sub": "pojišťovny a poskytovatelé"
+      },
+      {
+       "label": "Lhůta",
+       "sub": "dohoda do 30. června"
+      },
+      {
+       "label": "Ministerstvo",
+       "sub": "posoudí, nebo rozhodne samo"
+      },
+      {
+       "label": "Vyhláška",
+       "sub": "bez dohody do 31. října"
+      }
+     ],
+     "token": {
+      "label": "úhrady"
+     }
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 3,
+    "typ": "organigram",
+    "titulek": "Dva úřady s vlastním vlivem na systém",
+    "data": {
+     "nodes": [
+      {
+       "id": "m",
+       "label": "Ministerstvo",
+       "level": 0
+      },
+      {
+       "id": "s",
+       "label": "SÚKL",
+       "sub": "registrace a úhrady léčiv",
+       "parent": "m",
+       "level": 1
+      },
+      {
+       "id": "u",
+       "label": "ÚZIS",
+       "sub": "správce zdravotnických dat",
+       "parent": "m",
+       "level": 1
+      }
+     ]
+    },
+    "zdroj": "zákon č. 378/2007 Sb.; zákon č. 372/2011 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 0,
+    "typ": "organigram",
+    "titulek": "O čem rozhoduje správní rada VZP",
+    "data": {
+     "nodes": [
+      {
+       "id": "v",
+       "label": "VZP",
+       "level": 0
+      },
+      {
+       "id": "s",
+       "label": "Správní rada",
+       "parent": "v",
+       "level": 1,
+       "hi": true
+      },
+      {
+       "id": "d",
+       "label": "Dozorčí rada",
+       "parent": "v",
+       "level": 1
+      },
+      {
+       "id": "a",
+       "label": "Pojistný plán",
+       "parent": "s",
+       "level": 2
+      },
+      {
+       "id": "b",
+       "label": "Úhrady a smlouvy",
+       "sub": "objem úhrad, zásady",
+       "parent": "s",
+       "level": 2
+      },
+      {
+       "id": "c",
+       "label": "Ředitel",
+       "sub": "jmenuje a odvolává",
+       "parent": "s",
+       "level": 2
+      }
+     ]
+    },
+    "zdroj": "zákon č. 551/1991 Sb.",
+    "ze_scenare": "kurz-kdo-rozhoduje-l2-a#1"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Správní radu VZP obsazuje hlavně Sněmovna",
+    "data": {
+     "bars": [
+      {
+       "label": "Jmenuje vláda",
+       "value": 10,
+       "text": "10 členů"
+      },
+      {
+       "label": "Volí Poslanecká sněmovna",
+       "value": 20,
+       "text": "20 členů",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "zákon č. 551/1991 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Kdo vybírá správní radu: VZP a ostatní",
+    "data": {
+     "head": [
+      "Kdo vybírá",
+      "VZP",
+      "Zaměstnanecká ZP"
+     ],
+     "rows": [
+      [
+       "Vláda",
+       "10",
+       "pět"
+      ],
+      [
+       "Sněmovna",
+       "20",
+       "–"
+      ],
+      [
+       "Zaměstnavatelé a OSVČ",
+       "–",
+       "pět"
+      ],
+      [
+       "Zaměstnanci a lidé bez příjmu",
+       "–",
+       "pět"
+      ]
+     ]
+    },
+    "zdroj": "zákon č. 551/1991 Sb.; zákon č. 280/1992 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "organigram",
+    "titulek": "Záchranná služba je věcí kraje",
+    "data": {
+     "nodes": [
+      {
+       "id": "k",
+       "label": "Kraj",
+       "sub": "plán pokrytí, kontrola",
+       "level": 0,
+       "hi": true
+      },
+      {
+       "id": "z",
+       "label": "Záchranná služba",
+       "sub": "dojezd do 20 minut",
+       "parent": "k",
+       "level": 1
+      },
+      {
+       "id": "m",
+       "label": "Ministerstvo",
+       "sub": "stanovisko k plánu",
+       "level": 1
+      }
+     ],
+     "edges": [
+      {
+       "from": "m",
+       "to": "z",
+       "label": "metodicky řídí",
+       "dash": true
+      }
+     ]
+    },
+    "zdroj": "zákon č. 374/2011 Sb.",
+    "ze_scenare": "kurz-kdo-rozhoduje-l3-a#4"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 3,
+    "typ": "tabulka",
+    "titulek": "Pravomoci jsou rozdělené, síť jako celek nemá nikdo",
+    "data": {
+     "head": [
+      "Kdo",
+      "Co dělá"
+     ],
+     "rows": [
+      [
+       "Ministerstvo",
+       "řídí státní organizace"
+      ],
+      [
+       "Kraj a krajský úřad",
+       "plán záchranky, registrace"
+      ],
+      [
+       "Pojišťovna",
+       "uzavírá smlouvy"
+      ],
+      [
+       "Obec",
+       "vlastní zařízení"
+      ],
+      [
+       "Celostátní síť",
+       "citované zákony ji nesvěřují"
+      ]
+     ]
+    },
+    "zdroj": "zákony citované v modulu",
+    "ze_scenare": "kurz-kdo-rozhoduje-l3-b#4"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 1,
+    "typ": "stupne",
+    "titulek": "Disciplinární řízení v komoře má tři patra",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "Okresní čestná rada",
+       "sub": "důtka nebo pokuta"
+      },
+      {
+       "label": "Čestná rada komory",
+       "hi": true,
+       "sub": "pokuta až vyloučení"
+      },
+      {
+       "label": "Soud",
+       "sub": "opravný prostředek"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 220/1991 Sb.",
+    "ze_scenare": "kurz-kdo-rozhoduje-l4-a#4"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 3,
+    "typ": "cesta",
+    "titulek": "Cesta pacientské organizace ke slovu v řízení",
+    "data": {
+     "stops": [
+      {
+       "label": "Spolek",
+       "sub": "také ústav nebo o.p.s."
+      },
+      {
+       "label": "Zveřejní finance",
+       "sub": "závěrku a zdroje"
+      },
+      {
+       "label": "Seznam",
+       "sub": "vede ho ministerstvo"
+      },
+      {
+       "label": "Řízení",
+       "sub": "jen když to zákon dá nebo úřad přizve"
+      }
+     ],
+     "token": {
+      "label": "organizace"
+     }
+    },
+    "zdroj": "zákon č. 372/2011 Sb., § 113f",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "rozpad",
+    "titulek": "Ze 103 poradních orgánů je aktivních 45",
+    "data": {
+     "total": {
+      "label": "Poradní orgány, červen 2026",
+      "text": "103",
+      "value": 103
+     },
+     "parts": [
+      {
+       "label": "Aktivní",
+       "value": 45,
+       "text": "45",
+       "hi": true
+      },
+      {
+       "label": "Spící",
+       "value": 23,
+       "text": "23"
+      },
+      {
+       "label": "V útlumu",
+       "value": 4,
+       "text": "čtyři"
+      },
+      {
+       "label": "Bez datovaného dokumentu",
+       "value": 31,
+       "text": "31"
+      }
+     ]
+    },
+    "zdroj": "portál poradních orgánů MZ",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "tok",
+    "titulek": "Dva hlasy proti návrh zastaví",
+    "data": {
+     "nodes": [
+      {
+       "id": "a",
+       "label": "VZP",
+       "sub": "hlas proti",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "b",
+       "label": "Svaz pojišťoven",
+       "sub": "hlas proti",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "id": "c",
+       "label": "Návrh není přijat",
+       "sub": "i při většině pro",
+       "col": 1,
+       "row": 0,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "a",
+       "to": "c"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      }
+     ]
+    },
+    "zdroj": "analýza webu: jednací řád skupiny",
+    "ze_scenare": "kurz-kdo-rozhoduje-l5-c#2"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 3,
+    "typ": "rozpad",
+    "titulek": "Střet zájmů zmiňuje jen pět z 57 orgánů",
+    "data": {
+     "total": {
+      "label": "Orgány s dostupným textem",
+      "text": "57",
+      "value": 57
+     },
+     "parts": [
+      {
+       "label": "Zmiňují střet zájmů",
+       "value": 5,
+       "text": "pět",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "HSPA Monitor, 2026",
+    "ze_scenare": "vlastni"
+   }
+  ],
+  "sit-dostupnost": [
+   {
+    "lekce": 1,
+    "po_odstavci": 0,
+    "typ": "tok",
+    "titulek": "Dostupnost zajišťuje pojišťovna smlouvami s poskytovateli",
+    "data": {
+     "nodes": [
+      {
+       "id": "p",
+       "label": "Zdravotní pojišťovna",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "s",
+       "label": "Poskytovatelé",
+       "col": 1,
+       "row": 0
+      },
+      {
+       "id": "n",
+       "label": "Smluvní síť",
+       "col": 2,
+       "row": 0,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "p",
+       "to": "s",
+       "label": "smlouvy"
+      },
+      {
+       "from": "s",
+       "to": "n"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-sit-dostupnost-l1-a#3"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "cislo",
+    "titulek": "Záchranka: do kdy má být místo události dosažitelné",
+    "data": {
+     "value": "20 minut",
+     "label": "z nejbližší výjezdové základny",
+     "items": [
+      "plán pokrytí vydává kraj"
+     ]
+    },
+    "zdroj": "zákon č. 374/2011 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Pojišťovna, kraj a stát: každý má v ruce něco jiného",
+    "data": {
+     "head": [
+      "Kdo",
+      "Co má v ruce"
+     ],
+     "rows": [
+      [
+       "Pojišťovna",
+       "smlouvy; nese sankci za chybějícího lékaře"
+      ],
+      [
+       "Kraj",
+       "plán pro záchranku, vlastní nemocnice"
+      ],
+      [
+       "Stát",
+       "dojezdové doby a lhůty, centra, vlastní nemocnice"
+      ]
+     ]
+    },
+    "zdroj": "zákony č. 48/1997, 372/2011 a 374/2011 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 0,
+    "typ": "stupne",
+    "titulek": "Dojezd k ambulantní péči: pět stupňů podle oboru",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "35 minut",
+       "sub": "praktik, dětský praktik, gynekolog, zubař, lékárna",
+       "hi": true
+      },
+      {
+       "label": "45 minut",
+       "sub": "např. chirurgie, neurologie, ortopedie"
+      },
+      {
+       "label": "60 minut",
+       "sub": "např. kardiologie, psychiatrie"
+      },
+      {
+       "label": "90 minut",
+       "sub": "např. klinická onkologie, CT"
+      },
+      {
+       "label": "120 minut",
+       "sub": "např. magnetická rezonance"
+      }
+     ]
+    },
+    "zdroj": "nařízení vlády č. 307/2012 Sb.",
+    "ze_scenare": "kurz-sit-dostupnost-l2-a#3"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "stupne",
+    "titulek": "U lůžkové péče jsou dojezdové limity delší",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "60 minut",
+       "sub": "interna, chirurgie, porodnictví, ARO"
+      },
+      {
+       "label": "75 minut",
+       "sub": "neurologie, ortopedie"
+      },
+      {
+       "label": "120 minut",
+       "sub": "např. traumatologie, onkologie"
+      },
+      {
+       "label": "180 minut",
+       "sub": "kardiochirurgie, neurochirurgie"
+      }
+     ]
+    },
+    "zdroj": "nařízení vlády č. 307/2012 Sb.",
+    "ze_scenare": "kurz-sit-dostupnost-l2-b#1"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Nejzazší lhůty plánovaných výkonů se liší od 52 do 2 týdnů",
+    "data": {
+     "bars": [
+      {
+       "label": "Kloub kyčelní a kolenní",
+       "value": 52,
+       "text": "52 týdnů",
+       "hi": true
+      },
+      {
+       "label": "Operace šedého zákalu",
+       "value": 30,
+       "text": "30 týdnů"
+      },
+      {
+       "label": "Denzitometrie",
+       "value": 16,
+       "text": "16 týdnů"
+      },
+      {
+       "label": "Echokardiografie",
+       "value": 10,
+       "text": "10 týdnů"
+      },
+      {
+       "label": "Artroskopie",
+       "value": 8,
+       "text": "8 týdnů"
+      },
+      {
+       "label": "Mamografie",
+       "value": 6,
+       "text": "6 týdnů"
+      },
+      {
+       "label": "Magnetická rezonance",
+       "value": 5,
+       "text": "5 týdnů"
+      },
+      {
+       "label": "Rentgen a ultrazvuk",
+       "value": 2,
+       "text": "2 týdny"
+      }
+     ],
+     "note": "Výběr výkonů z přílohy č. 2."
+    },
+    "zdroj": "nařízení vlády č. 307/2012 Sb.",
+    "ze_scenare": "kurz-sit-dostupnost-l2-c#1"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 0,
+    "typ": "cesta",
+    "titulek": "Pokuta pojišťovně není automatická",
+    "data": {
+     "stops": [
+      {
+       "label": "Nezajištěná péče",
+       "sub": "§ 44 odst. 5 písm. e)"
+      },
+      {
+       "label": "Řízení ministerstva",
+       "sub": "§ 44a"
+      },
+      {
+       "label": "Pokuta lze uložit",
+       "sub": "do 10 milionů korun, § 44 odst. 7 písm. c)"
+      }
+     ],
+     "token": {
+      "label": "podnět"
+     }
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-sit-dostupnost-l3-a#1"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "stupne",
+    "titulek": "Čím kratší dojezdový limit, tím podrobnější území ve zprávě",
+    "data": {
+     "variant": "pyramida",
+     "steps": [
+      {
+       "label": "Nad 60 minut",
+       "sub": "po krajích"
+      },
+      {
+       "label": "45 až 60 minut",
+       "sub": "po okresech"
+      },
+      {
+       "label": "Pod 45 minut",
+       "sub": "po obvodech obcí s rozšířenou působností"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 48/1997 Sb., § 52a",
+    "ze_scenare": "kurz-sit-dostupnost-l3-b#3"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Náhrada kyčle: průměr z dat je nad limitem nařízení",
+    "data": {
+     "bars": [
+      {
+       "label": "Limit",
+       "value": 52,
+       "text": "52 týdnů",
+       "mute": true
+      },
+      {
+       "label": "Průměr nemocnic 2024",
+       "value": 65,
+       "text": "65 týdnů",
+       "hi": true
+      }
+     ],
+     "note": "15 procent zařízení na dotazník neodpovědělo."
+    },
+    "zdroj": "data ÚZIS, iROZHLAS",
+    "ze_scenare": "kurz-sit-dostupnost-l3-c#3"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "cesta",
+    "titulek": "Status centra se uděluje na výzvu a po pěti letech končí",
+    "data": {
+     "stops": [
+      {
+       "label": "Výzva ministerstva"
+      },
+      {
+       "label": "Požadavky",
+       "sub": "vybavení, personál, počty, případně území"
+      },
+      {
+       "label": "Status centra",
+       "sub": "uděluje ministerstvo"
+      },
+      {
+       "label": "Zánik po pěti letech",
+       "sub": "pokud se neobnoví"
+      }
+     ],
+     "token": {
+      "label": "status"
+     }
+    },
+    "zdroj": "zákon č. 372/2011 Sb.",
+    "ze_scenare": "kurz-sit-dostupnost-l4-a#2"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Minimální rozsah pohotovosti od roku 2026",
+    "data": {
+     "head": [
+      "Kdy",
+      "Nejméně"
+     ],
+     "rows": [
+      [
+       "Lékařská, pracovní den",
+       "tři hodiny mezi 16. a 22. hodinou"
+      ],
+      [
+       "Lékařská, víkend a volno",
+       "osm hodin v kuse, vždy 10 až 16"
+      ],
+      [
+       "Zubní, víkend a volno",
+       "čtyři hodiny mezi 7. a 15. hodinou"
+      ]
+     ]
+    },
+    "zdroj": "VZP ČR",
+    "ze_scenare": "kurz-sit-dostupnost-l4-b#3"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 3,
+    "typ": "rozpad",
+    "titulek": "Zubní pohotovost: souhlasila jen část oslovených",
+    "data": {
+     "total": {
+      "label": "Oslovení poskytovatelé",
+      "text": "asi 60",
+      "value": 60
+     },
+     "parts": [
+      {
+       "label": "Souhlasilo",
+       "value": 27,
+       "text": "27",
+       "hi": true
+      }
+     ],
+     "note": "Pojišťovny proto vypsaly výběrová řízení."
+    },
+    "zdroj": "VZP ČR",
+    "ze_scenare": "kurz-sit-dostupnost-l4-b#5"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Na kolenní endoprotézu se v krajích čeká velmi různě",
+    "data": {
+     "bars": [
+      {
+       "label": "Praha",
+       "value": 43,
+       "text": "43 týdnů"
+      },
+      {
+       "label": "Zlínský kraj",
+       "value": 114,
+       "text": "114 týdnů",
+       "hi": true
+      },
+      {
+       "label": "Pardubický kraj",
+       "value": 115,
+       "text": "115 týdnů",
+       "hi": true
+      },
+      {
+       "label": "Limit nařízení",
+       "value": 52,
+       "text": "52 týdnů",
+       "mute": true
+      }
+     ],
+     "note": "Údaje nemocnic za rok 2024."
+    },
+    "zdroj": "data ÚZIS, iROZHLAS",
+    "ze_scenare": "kurz-sit-dostupnost-l5-b#1"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 1,
+    "typ": "cesta",
+    "titulek": "Když pojišťovna péči nezajistí, lze žádat o léčbu v zahraničí",
+    "data": {
+     "stops": [
+      {
+       "label": "Žádost pojištěnce"
+      },
+      {
+       "label": "Poskytovatel nezajištěn",
+       "sub": "obor nebo služba podle nařízení"
+      },
+      {
+       "label": "Povolení do zahraničí",
+       "sub": "§ 14e odst. 2"
+      },
+      {
+       "label": "Péče",
+       "sub": "nejméně po nezbytnou dobu"
+      }
+     ],
+     "token": {
+      "label": "žádost"
+     }
+    },
+    "zdroj": "zákon č. 48/1997 Sb.",
+    "ze_scenare": "kurz-sit-dostupnost-l5-c#2"
+   }
+  ],
+  "primarni-pece-prevence": [
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "rozpad",
+    "titulek": "Registraci u praktika má většina pojištěnců",
+    "data": {
+     "total": {
+      "label": "Pojištěnci",
+      "text": "10,9 milionu",
+      "value": 10.9
+     },
+     "parts": [
+      {
+       "label": "Registrováni u praktika",
+       "value": 10.35,
+       "text": "10,35 milionu",
+       "hi": true
+      }
+     ],
+     "note": "Bez praktika asi 554 tisíc lidí, tedy pět procent."
+    },
+    "zdroj": "Ministerstvo zdravotnictví, červenec 2025",
+    "ze_scenare": "kurz-primarni-pece-prevence-l1-a#3"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "rozpad",
+    "titulek": "Na praktiky jde z nákladů na zdravotní služby 6,4 procenta",
+    "data": {
+     "total": {
+      "label": "Zdravotní služby 2027",
+      "text": "583,7 mld. Kč",
+      "value": 583.7
+     },
+     "parts": [
+      {
+       "label": "Lůžková péče",
+       "value": 318.6,
+       "text": "318,6 mld. Kč"
+      },
+      {
+       "label": "Praktičtí lékaři",
+       "value": 37.6,
+       "text": "37,6 mld. Kč",
+       "hi": true
+      }
+     ],
+     "note": "Odhad; podíl 6,4 % je vlastní výpočet."
+    },
+    "zdroj": "důvodová zpráva k úhradové vyhlášce 2027",
+    "ze_scenare": "kurz-primarni-pece-prevence-l1-b#2"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Na jeden úvazek praktika připadá v krajích různě lidí",
+    "data": {
+     "bars": [
+      {
+       "label": "Praha",
+       "value": 1394,
+       "text": "1 394"
+      },
+      {
+       "label": "Česko",
+       "value": 1538,
+       "text": "1 538",
+       "mute": true
+      },
+      {
+       "label": "Ústecký kraj",
+       "value": 1716,
+       "text": "1 716",
+       "hi": true
+      }
+     ],
+     "note": "Pojištěnců na přepočtený úvazek, 2025."
+    },
+    "zdroj": "ÚZIS ČR",
+    "ze_scenare": "kurz-primarni-pece-prevence-l1-c#3"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 0,
+    "typ": "stupne",
+    "titulek": "Sazba kapitace 2027 roste s tím, co ordinace splní",
+    "data": {
+     "variant": "schody",
+     "steps": [
+      {
+       "label": "Bez podmínek",
+       "tag": "60 Kč",
+       "sub": "praktik pro dospělé; dětský 66 Kč"
+      },
+      {
+       "label": "25 hodin týdně",
+       "tag": "69 Kč",
+       "sub": "a ordinace do 18 hodin"
+      },
+      {
+       "label": "30 hodin v pěti dnech",
+       "tag": "78 Kč",
+       "sub": "den do 18 hodin, dva dny objednávání",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "vyhláška č. 205/2026 Sb.",
+    "ze_scenare": "kurz-primarni-pece-prevence-l2-a#2"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Kapitaci násobí věkový index pojištěnce",
+    "data": {
+     "bars": [
+      {
+       "label": "30 let",
+       "value": 1,
+       "text": "1,00"
+      },
+      {
+       "label": "85 až 89 let",
+       "value": 3.8,
+       "text": "3,80"
+      },
+      {
+       "label": "Dítě do čtyř let",
+       "value": 4.57,
+       "text": "4,57",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "vyhláška č. 205/2026 Sb.",
+    "ze_scenare": "kurz-primarni-pece-prevence-l2-a#3"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Bonusy k sazbě v roce 2026: nejvíc vážila kvalita",
+    "data": {
+     "bars": [
+      {
+       "label": "Vzdělávání",
+       "value": 1,
+       "text": "1 Kč"
+      },
+      {
+       "label": "Preventivní prohlídky",
+       "value": 2,
+       "text": "2 Kč"
+      },
+      {
+       "label": "Školicí pracoviště",
+       "value": 1,
+       "text": "1 Kč"
+      },
+      {
+       "label": "Kvalita",
+       "value": 5,
+       "text": "5 Kč",
+       "hi": true
+      }
+     ],
+     "note": "Bonusy za očkování a screening pro rok 2027 z vyhlášky mizí."
+    },
+    "zdroj": "vyhláška č. 432/2025 Sb.",
+    "ze_scenare": "kurz-primarni-pece-prevence-l2-d#1"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 0,
+    "typ": "tok",
+    "titulek": "Ke specialistovi může pacient i bez praktika",
+    "data": {
+     "nodes": [
+      {
+       "id": "p",
+       "label": "Pacient",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "g",
+       "label": "Registrující praktik",
+       "col": 1,
+       "row": 0
+      },
+      {
+       "id": "s",
+       "label": "Specialista",
+       "col": 1,
+       "row": 1,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "p",
+       "to": "g",
+       "label": "registrace"
+      },
+      {
+       "from": "p",
+       "to": "s",
+       "label": "přímo"
+      }
+     ]
+    },
+    "zdroj": "OECD",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Kompetence přibývají po částech a různě rychle",
+    "data": {
+     "head": [
+      "Změna",
+      "Stav"
+     ],
+     "rows": [
+      [
+       "Předpis léků s omezením E",
+       "platí od 1. července 2026"
+      ],
+      [
+       "Terénní sestra",
+       "platí se od roku 2027"
+      ],
+      [
+       "Očkování dospělých jinde",
+       "jen návrh, sněmovní tisk 373"
+      ]
+     ]
+    },
+    "zdroj": "vyhláška č. 119/2026 Sb.; sněmovní tisk 373",
+    "ze_scenare": "kurz-primarni-pece-prevence-l3-c#1"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Fond prevence pojišťoven má v roce 2027 vzrůst",
+    "data": {
+     "bars": [
+      {
+       "label": "Výchozí stav",
+       "value": 3.8,
+       "text": "3,8 mld. Kč",
+       "mute": true
+      },
+      {
+       "label": "Plán 2027",
+       "value": 4.8,
+       "text": "4,8 mld. Kč",
+       "hi": true
+      }
+     ],
+     "note": "I po zvýšení jde o 0,8 procenta nákladů systému."
+    },
+    "zdroj": "důvodová zpráva k úhradové vyhlášce 2027",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 2,
+    "typ": "cesta",
+    "titulek": "Úhrada stojí na tom, co ordinace v daném roce vykáže",
+    "data": {
+     "stops": [
+      {
+       "label": "Úhradová vyhláška",
+       "sub": "platí jeden rok"
+      },
+      {
+       "label": "Ordinace vykazuje"
+      },
+      {
+       "label": "Platba",
+       "sub": "kapitace, body, epizody, malý bonus"
+      }
+     ],
+     "token": {
+      "label": "výkaz"
+     }
+    },
+    "zdroj": "vyhláška č. 432/2025 Sb.",
+    "ze_scenare": "kurz-primarni-pece-prevence-l4-b#1"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Preventivních prohlídek přesto přibývá",
+    "data": {
+     "bars": [
+      {
+       "label": "2022",
+       "value": 49.8,
+       "text": "49,8 %",
+       "mute": true
+      },
+      {
+       "label": "2025",
+       "value": 57.5,
+       "text": "57,5 %",
+       "hi": true
+      }
+     ],
+     "note": "Dospělí s prohlídkou v dvouletém intervalu."
+    },
+    "zdroj": "ÚZIS ČR",
+    "ze_scenare": "kurz-primarni-pece-prevence-l4-b#7"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Kolorektální screening v Česku zaostává za EU",
+    "data": {
+     "bars": [
+      {
+       "label": "Prs, Česko",
+       "value": 60,
+       "text": "60 %"
+      },
+      {
+       "label": "Prs, EU",
+       "value": 58,
+       "text": "58 %",
+       "mute": true
+      },
+      {
+       "label": "Děložní hrdlo, Česko",
+       "value": 75,
+       "text": "75 %"
+      },
+      {
+       "label": "Děložní hrdlo, EU",
+       "value": 58,
+       "text": "58 %",
+       "mute": true
+      },
+      {
+       "label": "Kolorektum, Česko",
+       "value": 30,
+       "text": "30 %",
+       "hi": true
+      },
+      {
+       "label": "Kolorektum, EU",
+       "value": 48,
+       "text": "48 %",
+       "mute": true
+      }
+     ],
+     "note": "Účast v cílové skupině, 2023; bez testů mimo program."
+    },
+    "zdroj": "OECD",
+    "ze_scenare": "kurz-primarni-pece-prevence-l5-a#1"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 1,
+    "typ": "tabulka",
+    "titulek": "Očkování: chřipka hluboko pod EU, HPV nad ní",
+    "data": {
+     "head": [
+      "Očkování",
+      "Česko",
+      "EU"
+     ],
+     "rows": [
+      [
+       "Chřipka, starší lidé (2022/23)",
+       "25 %",
+       "47 %"
+      ],
+      [
+       "Spalničky, první dávka (2024)",
+       "89 %",
+       "92 %"
+      ],
+      [
+       "HPV, patnáctileté dívky",
+       "69 %",
+       "63 %"
+      ]
+     ]
+    },
+    "zdroj": "OECD",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Praha a Ústecký kraj: rozdíl v naději dožití",
+    "data": {
+     "bars": [
+      {
+       "label": "Muži, Praha",
+       "value": 79.22,
+       "text": "79,22 roku"
+      },
+      {
+       "label": "Muži, Ústecký kraj",
+       "value": 75.39,
+       "text": "75,39 roku",
+       "hi": true
+      },
+      {
+       "label": "Ženy, Praha",
+       "value": 84.56,
+       "text": "84,56 roku"
+      },
+      {
+       "label": "Ženy, Ústecký kraj",
+       "value": 81.01,
+       "text": "81,01 roku",
+       "hi": true
+      }
+     ],
+     "note": "Období 2024 až 2025."
+    },
+    "zdroj": "ČSÚ",
+    "ze_scenare": "kurz-primarni-pece-prevence-l5-d#1"
+   }
+  ],
+  "mereni-vykonu": [
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "osa",
+    "titulek": "Od studie pro WHO k českému rámci HSPA",
+    "data": {
+     "points": [
+      {
+       "date": "2000",
+       "label": "studie pro Světovou zdravotnickou organizaci"
+      },
+      {
+       "date": "23. května 2023",
+       "label": "vychází rámec OECD pro Česko",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "OECD",
+    "ze_scenare": "kurz-mereni-vykonu-l1-a#1"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Čtyři oblasti indikátorů a co v nich najdete",
+    "data": {
+     "head": [
+      "Oblast",
+      "Příklady"
+     ],
+     "rows": [
+      [
+       "Výsledky",
+       "naděje dožití, úmrtnost"
+      ],
+      [
+       "Výstupy",
+       "úmrtí v nemocnici po infarktu"
+      ],
+      [
+       "Procesy",
+       "screening, čekací doby"
+      ],
+      [
+       "Struktury",
+       "lůžka, lékaři, sestry"
+      ]
+     ]
+    },
+    "zdroj": "HSPA Monitor",
+    "ze_scenare": "kurz-mereni-vykonu-l1-a#2"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 4,
+    "typ": "tok",
+    "titulek": "Podle otázky se díváte na jiné oblasti",
+    "data": {
+     "nodes": [
+      {
+       "id": "a",
+       "label": "Práce systému",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "b",
+       "label": "Procesy a výstupy",
+       "col": 1,
+       "row": 0,
+       "hi": true
+      },
+      {
+       "id": "c",
+       "label": "Stav populace",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "id": "d",
+       "label": "Výsledky",
+       "sub": "nejsou jen dílem zdravotnictví",
+       "col": 1,
+       "row": 1,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      }
+     ]
+    },
+    "zdroj": "HSPA Monitor",
+    "ze_scenare": "kurz-mereni-vykonu-l1-a#4"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "V dostupnosti a kvalitě vychází Česko lépe než ve zdraví",
+    "data": {
+     "bars": [
+      {
+       "label": "Dostupnost a kvalita",
+       "value": 7,
+       "text": "7 z 10",
+       "hi": true
+      },
+      {
+       "label": "Zdraví a rizika",
+       "value": 2,
+       "text": "2 z 10"
+      }
+     ],
+     "max": 10,
+     "note": "U kolika z 10 ukazatelů je Česko lepší než průměr OECD."
+    },
+    "zdroj": "OECD, Health at a Glance 2025",
+    "ze_scenare": "kurz-mereni-vykonu-l2-a#2"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Léčitelná úmrtnost je nad průměrem OECD",
+    "data": {
+     "bars": [
+      {
+       "label": "Preventabilní, Česko",
+       "value": 142,
+       "text": "142"
+      },
+      {
+       "label": "Preventabilní, OECD",
+       "value": 145,
+       "text": "145",
+       "mute": true
+      },
+      {
+       "label": "Léčitelná, Česko",
+       "value": 87,
+       "text": "87",
+       "hi": true
+      },
+      {
+       "label": "Léčitelná, OECD",
+       "value": 77,
+       "text": "77",
+       "mute": true
+      }
+     ],
+     "note": "Úmrtí na 100 000 obyvatel."
+    },
+    "zdroj": "OECD, Health at a Glance 2025",
+    "ze_scenare": "kurz-mereni-vykonu-l2-b#1"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 3,
+    "typ": "tabulka",
+    "titulek": "Peníze a péče: Česko proti průměru OECD",
+    "data": {
+     "head": [
+      "Ukazatel",
+      "Česko",
+      "OECD"
+     ],
+     "rows": [
+      [
+       "Výdaje, podíl HDP",
+       "8,5 %",
+       "9,3 %"
+      ],
+      [
+       "Podíl veřejných zdrojů",
+       "85 %",
+       "75 %"
+      ],
+      [
+       "Odvratitelné hospitalizace na 100 000",
+       "592",
+       "473"
+      ]
+     ]
+    },
+    "zdroj": "OECD, Health at a Glance 2025",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "tok",
+    "titulek": "Čtyři zdroje, ze kterých se skládají česká data",
+    "data": {
+     "nodes": [
+      {
+       "id": "n",
+       "label": "NZIS",
+       "sub": "registry, správce ÚZIS",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "c",
+       "label": "ČSÚ",
+       "sub": "zdravotnické účty",
+       "col": 1,
+       "row": 0
+      },
+      {
+       "id": "p",
+       "label": "Pojišťovny",
+       "sub": "vykázáno a zaplaceno",
+       "col": 0,
+       "row": 2
+      },
+      {
+       "id": "o",
+       "label": "OECD a Eurostat",
+       "sub": "srovnání se zahraničím",
+       "col": 1,
+       "row": 2
+      },
+      {
+       "id": "i",
+       "label": "Data o zdravotnictví",
+       "col": 0,
+       "row": 1,
+       "hi": true
+      }
+     ],
+     "edges": [
+      {
+       "from": "n",
+       "to": "i"
+      },
+      {
+       "from": "c",
+       "to": "i"
+      },
+      {
+       "from": "p",
+       "to": "i"
+      },
+      {
+       "from": "o",
+       "to": "i"
+      }
+     ]
+    },
+    "zdroj": "zákon č. 372/2011 Sb.; ČSÚ",
+    "ze_scenare": "kurz-mereni-vykonu-l3-a#1"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "karty",
+    "titulek": "INDIKO začal dvěma pohledy na onkologickou péči",
+    "data": {
+     "cards": [
+      {
+       "title": "Čas",
+       "text": "od prvního zobrazení do zahájení léčby"
+      },
+      {
+       "title": "Spolupráce",
+       "text": "podíl případů s vykázaným projednáním v multidisciplinárním týmu"
+      }
+     ],
+     "note": "Karcinom plic, prsu a slinivky; není to žebříček pracovišť."
+    },
+    "zdroj": "Ministerstvo zdravotnictví, portál INDIKO",
+    "ze_scenare": "kurz-mereni-vykonu-l3-b#2"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 3,
+    "typ": "tabulka",
+    "titulek": "Dokumentace není v jedné státní databázi",
+    "data": {
+     "head": [
+      "Kde",
+      "Co tam je"
+     ],
+     "rows": [
+      [
+       "U poskytovatele",
+       "zdravotnická dokumentace"
+      ],
+      [
+       "Centrální služby NCEZ",
+       "registr oprávnění, žurnál, dočasné úložiště"
+      ],
+      [
+       "Sdílený záznam",
+       "vybrané údaje o pacientovi"
+      ]
+     ]
+    },
+    "zdroj": "zákony č. 372/2011 a 325/2021 Sb.",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 1,
+    "typ": "sloupce",
+    "titulek": "Naděje dožití roste, ale zůstává pod průměrem EU",
+    "data": {
+     "bars": [
+      {
+       "label": "2022",
+       "value": 79,
+       "text": "79,0 roku"
+      },
+      {
+       "label": "2023",
+       "value": 79.8,
+       "text": "79,8 roku"
+      },
+      {
+       "label": "2024",
+       "value": 80.1,
+       "text": "80,1 roku",
+       "hi": true
+      },
+      {
+       "label": "Benchmark EU 2024",
+       "value": 81.5,
+       "text": "81,5 roku",
+       "mute": true
+      }
+     ],
+     "note": "Vyšší je lépe."
+    },
+    "zdroj": "Eurostat",
+    "ze_scenare": "kurz-mereni-vykonu-l4-a#2"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Tři indikátory, tři různé části péče",
+    "data": {
+     "head": [
+      "Indikátor",
+      "Hodnota",
+      "Měří"
+     ],
+     "rows": [
+      [
+       "Úmrtnost po infarktu",
+       "4,57 % (2024)",
+       "výstup péče"
+      ],
+      [
+       "Mamografický screening",
+       "61,4 % (2024)",
+       "proces prevence"
+      ],
+      [
+       "Odvratitelné hospitalizace",
+       "592 na 100 000",
+       "primární péči"
+      ]
+     ]
+    },
+    "zdroj": "ÚZIS ČR; OECD",
+    "ze_scenare": "kurz-mereni-vykonu-l4-b#1"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 4,
+    "typ": "sloupce",
+    "titulek": "Skok v řadě je důvod otevřít metodickou kartu",
+    "data": {
+     "bars": [
+      {
+       "label": "2023",
+       "value": 51.1,
+       "text": "51,1"
+      },
+      {
+       "label": "2024",
+       "value": 77.4,
+       "text": "77,4",
+       "hi": true
+      },
+      {
+       "label": "2025",
+       "value": 77.4,
+       "text": "77,4"
+      }
+     ],
+     "max": 100,
+     "note": "Online přístup k dokumentaci, body ze 100."
+    },
+    "zdroj": "Digitální dekáda, Evropská komise",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "sloupce",
+    "titulek": "Po standardizaci má Česko vyšší úmrtnost na diabetes než EU",
+    "data": {
+     "bars": [
+      {
+       "label": "Česko",
+       "value": 49.37,
+       "text": "49,37",
+       "hi": true
+      },
+      {
+       "label": "Průměr EU",
+       "value": 23.53,
+       "text": "23,53",
+       "mute": true
+      }
+     ],
+     "note": "Standardizovaně, na 100 000 obyvatel, 2023."
+    },
+    "zdroj": "Eurostat",
+    "ze_scenare": "kurz-mereni-vykonu-l5-a#2"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 1,
+    "typ": "vypocet",
+    "titulek": "U malých čísel rozhoduje jediný případ",
+    "data": {
+     "lines": [
+      {
+       "text": "dvanáct pacientů za rok"
+      },
+      {
+       "text": "o jednu komplikaci víc nebo míň",
+       "note": "aritmetický příklad, ne skutečné pracoviště"
+      },
+      {
+       "text": "podíl se změní o osm procentních bodů",
+       "result": true
+      }
+     ]
+    },
+    "zdroj": "aritmetický příklad",
+    "ze_scenare": "kurz-mereni-vykonu-l5-b#1"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "sloupce",
+    "titulek": "Skok úmrtí na diabetes se časově kryje s novým listem",
+    "data": {
+     "bars": [
+      {
+       "label": "2012",
+       "value": 2250,
+       "text": "2 250"
+      },
+      {
+       "label": "2013",
+       "value": 3753,
+       "text": "3 753",
+       "hi": true
+      }
+     ],
+     "note": "Nový List o prohlídce zemřelého platí od 1. ledna 2013; příčina skoku zkoumána nebyla."
+    },
+    "zdroj": "ČSÚ, HSPA Monitor",
+    "ze_scenare": "kurz-mereni-vykonu-l5-c#1"
+   }
+  ],
+  "jak-vznika-zmena": [
+   {
+    "lekce": 1,
+    "po_odstavci": 0,
+    "typ": "organigram",
+    "titulek": "Ústava určuje, kdo vydává který předpis",
+    "data": {
+     "nodes": [
+      {
+       "id": "ust",
+       "label": "Ústava",
+       "sub": "určuje pořadí předpisů",
+       "hi": true
+      },
+      {
+       "id": "par",
+       "label": "Parlament",
+       "sub": "zákon",
+       "parent": "ust"
+      },
+      {
+       "id": "vla",
+       "label": "Vláda",
+       "sub": "nařízení vlády",
+       "parent": "ust"
+      },
+      {
+       "id": "min",
+       "label": "Ministerstvo",
+       "sub": "vyhláška",
+       "parent": "ust"
+      }
+     ]
+    },
+    "zdroj": "Ústava České republiky",
+    "ze_scenare": "kurz-jak-vznika-zmena-l1-a#1"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 1,
+    "typ": "tabulka",
+    "titulek": "Zákon potřeboval 326 dní, úhradová vyhláška 47",
+    "data": {
+     "head": [
+      "Měřeno",
+      "Zákon (tisk 798)",
+      "Vyhláška 2027"
+     ],
+     "rows": [
+      [
+       "Od",
+       "předložení Sněmovně",
+       "vstupu do VeKLEP"
+      ],
+      [
+       "Do",
+       "vyhlášení",
+       "ohlášeného podpisu"
+      ],
+      [
+       "Dní",
+       "326",
+       "47"
+      ]
+     ]
+    },
+    "zdroj": "sněmovní tisk 798; VeKLEP",
+    "ze_scenare": "kurz-jak-vznika-zmena-l1-b#5"
+   },
+   {
+    "lekce": 1,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Lhůty pro připomínky se podle druhu předpisu liší",
+    "data": {
+     "bars": [
+      {
+       "label": "Návrh zákona",
+       "value": 20,
+       "text": "20 dnů",
+       "hi": true
+      },
+      {
+       "label": "Nařízení a vyhláška",
+       "value": 15,
+       "text": "15 dnů"
+      },
+      {
+       "label": "Vyjmenovaná nařízení",
+       "value": 10,
+       "text": "nejméně 10"
+      },
+      {
+       "label": "Vyjmenované vyhlášky",
+       "value": 5,
+       "text": "nejméně 5"
+      }
+     ],
+     "note": "Pracovní dny. Kratší lhůtu umožní i výjimka."
+    },
+    "zdroj": "Legislativní pravidla vlády",
+    "ze_scenare": "kurz-jak-vznika-zmena-l2-b#4"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 1,
+    "typ": "cesta",
+    "titulek": "Od plánu vlády k připomínkovému řízení",
+    "data": {
+     "stops": [
+      {
+       "label": "Plán prací vlády"
+      },
+      {
+       "label": "Věcný záměr",
+       "sub": "jen u některých zákonů"
+      },
+      {
+       "label": "Paragrafované znění"
+      },
+      {
+       "label": "Připomínky",
+       "sub": "meziresortní řízení, VeKLEP"
+      }
+     ],
+     "token": {
+      "label": "návrh"
+     }
+    },
+    "zdroj": "Legislativní pravidla vlády",
+    "ze_scenare": "kurz-jak-vznika-zmena-l2-a#1"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Kdo návrh dostane a kdo se může jen ozvat",
+    "data": {
+     "head": [
+      "Kdo",
+      "Jak se k návrhu dostane"
+     ],
+     "rows": [
+      [
+       "Povinná místa",
+       "návrh dostávají"
+      ],
+      [
+       "Ostatní subjekty",
+       "předkladatel je může oslovit"
+      ],
+      [
+       "Veřejnost",
+       "vyjádří se v knihovně VeKLEP"
+      ]
+     ]
+    },
+    "zdroj": "Legislativní pravidla vlády",
+    "ze_scenare": "kurz-jak-vznika-zmena-l2-b#3"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 3,
+    "typ": "rozpad",
+    "titulek": "Většinu rozpracovaných předpisů zvenčí nebylo vidět",
+    "data": {
+     "total": {
+      "label": "Uvnitř úřadu",
+      "text": "dvanáct",
+      "value": 12
+     },
+     "parts": [
+      {
+       "label": "Bez stopy ve VeKLEP",
+       "value": 11,
+       "text": "jedenáct",
+       "hi": true
+      }
+     ],
+     "note": "Newsletter z konce srpna 2026, stav VeKLEP k 18. září."
+    },
+    "zdroj": "legislativní newsletter MZ; HSPA Monitor",
+    "ze_scenare": "kurz-jak-vznika-zmena-l2-a#6"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 1,
+    "typ": "cesta",
+    "titulek": "Tři čtení: kde se dá návrh ještě měnit",
+    "data": {
+     "stops": [
+      {
+       "label": "První čtení",
+       "sub": "zamítnout, vrátit, nebo výboru"
+      },
+      {
+       "label": "Druhé čtení",
+       "sub": "pozměňovací návrhy"
+      },
+      {
+       "label": "Třetí čtení",
+       "sub": "nejdřív za 14 dnů, lze zkrátit na 7"
+      }
+     ],
+     "token": {
+      "label": "návrh zákona"
+     }
+    },
+    "zdroj": "zákon č. 90/1995 Sb.",
+    "ze_scenare": "kurz-jak-vznika-zmena-l3-b#1"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 2,
+    "typ": "rozpad",
+    "titulek": "Sedm z osmi návrhů mimo předmět mířilo do jednoho zákona",
+    "data": {
+     "total": {
+      "label": "Mimo předmět návrhu",
+      "text": "osm",
+      "value": 8
+     },
+     "parts": [
+      {
+       "label": "Ochrana veřejného zdraví",
+       "value": 7,
+       "text": "sedm",
+       "hi": true
+      },
+      {
+       "label": "Další dva zákony",
+       "value": 1,
+       "text": "osmý návrh"
+      }
+     ],
+     "note": "10. volební období, stav k 15. 12. 2026."
+    },
+    "zdroj": "otevřená data Poslanecké sněmovny",
+    "ze_scenare": "kurz-jak-vznika-zmena-l3-d#5"
+   },
+   {
+    "lekce": 3,
+    "po_odstavci": 3,
+    "typ": "cesta",
+    "titulek": "Senát a prezident zákon zpomalí, Sněmovnu neobejdou",
+    "data": {
+     "stops": [
+      {
+       "label": "Sněmovna"
+      },
+      {
+       "label": "Senát",
+       "sub": "do 30 dnů"
+      },
+      {
+       "label": "Prezident",
+       "sub": "do 15 dnů může vrátit"
+      }
+     ],
+     "token": {
+      "label": "zákon"
+     }
+    },
+    "zdroj": "Ústava České republiky",
+    "ze_scenare": "kurz-jak-vznika-zmena-l3-c#1"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 0,
+    "typ": "tok",
+    "titulek": "Ústavní soud jedná, jen když se na něj někdo obrátí",
+    "data": {
+     "nodes": [
+      {
+       "id": "n",
+       "label": "Navrhovatel",
+       "sub": "např. poslanci či senátoři",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "id": "u",
+       "label": "Ústavní soud",
+       "col": 1,
+       "row": 0,
+       "hi": true
+      },
+      {
+       "id": "z",
+       "label": "Zákony a předpisy",
+       "sub": "může je zrušit",
+       "col": 2,
+       "row": 0
+      }
+     ],
+     "edges": [
+      {
+       "from": "n",
+       "to": "u",
+       "label": "návrh"
+      },
+      {
+       "from": "u",
+       "to": "z"
+      }
+     ]
+    },
+    "zdroj": "nálezy Ústavního soudu",
+    "ze_scenare": "kurz-jak-vznika-zmena-l4-a#1"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 1,
+    "typ": "osa",
+    "titulek": "Regulační poplatky před Ústavním soudem",
+    "data": {
+     "points": [
+      {
+       "date": "Květen 2008",
+       "label": "Pl. ÚS 1/08: návrhy proti poplatkům zamítnuty"
+      },
+      {
+       "date": "O pět let později",
+       "label": "Pl. ÚS 36/11: zrušen standard a dražší varianta i poplatek za den v nemocnici",
+       "hi": true
+      },
+      {
+       "date": "31. prosince 2013",
+       "label": "k tomuto dni zrušen poplatek a pokuty pojišťoven"
+      }
+     ]
+    },
+    "zdroj": "nálezy Ústavního soudu",
+    "ze_scenare": "kurz-jak-vznika-zmena-l4-a#4"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 2,
+    "typ": "karty",
+    "titulek": "U úhradových vyhlášek soud zasahuje zdrženlivě",
+    "data": {
+     "cards": [
+      {
+       "title": "2013",
+       "text": "vyhláška pro rok 2013 protiústavní, zrušena s odkladem do konce roku 2014"
+      },
+      {
+       "title": "Říjen 2025",
+       "text": "návrh 31 senátorů proti koeficientu centralizace zamítnut",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "nálezy Ústavního soudu",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 0,
+    "typ": "osa",
+    "titulek": "Novela 290/2025 Sb.: od vlády k účinnosti",
+    "data": {
+     "points": [
+      {
+       "date": "11. září 2024",
+       "label": "schválila vláda"
+      },
+      {
+       "date": "13. února 2025",
+       "label": "první čtení"
+      },
+      {
+       "date": "4. června 2025",
+       "label": "závěr třetího čtení"
+      },
+      {
+       "date": "12. srpna 2025",
+       "label": "vyhlášení ve Sbírce"
+      },
+      {
+       "date": "1. ledna 2026",
+       "label": "účinnost",
+       "hi": true
+      }
+     ]
+    },
+    "zdroj": "sněmovní tisk 798",
+    "ze_scenare": "kurz-jak-vznika-zmena-l5-a#1"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 2,
+    "typ": "tabulka",
+    "titulek": "Sporný balík se rozpadl, shodnutá novela prošla",
+    "data": {
+     "head": [
+      "",
+      "Reforma 2007 až 2009",
+      "Novela 290/2025"
+     ],
+     "rows": [
+      [
+       "Obsah",
+       "balík šesti zákonů",
+       "zdravotní služby a dvanáct dalších"
+      ],
+      [
+       "Spor",
+       "stávka odborů, hodnotové spory",
+       "v závěru nikdo proti"
+      ],
+      [
+       "Výsledek",
+       "rozdělen; zákon až 2011",
+       "vyhlášena roku 2025"
+      ]
+     ]
+    },
+    "zdroj": "MZ ČR; sněmovní tisk 798",
+    "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 5,
+    "po_odstavci": 3,
+    "typ": "sloupce",
+    "titulek": "Dohod o úhradách pro rok 2027 výrazně přibylo",
+    "data": {
+     "bars": [
+      {
+       "label": "Pro rok 2026",
+       "value": 3,
+       "text": "3 z 15",
+       "mute": true
+      },
+      {
+       "label": "Pro rok 2027",
+       "value": 11,
+       "text": "11 z 15",
+       "hi": true
+      }
+     ],
+     "max": 15,
+     "note": "Segmenty, v nichž se pojišťovny a poskytovatelé dohodli."
+    },
+    "zdroj": "Ministerstvo zdravotnictví; HSPA Monitor",
+    "ze_scenare": "kurz-jak-vznika-zmena-l5-b#4"
+   }
+  ]
+ }
+}

@@ -453,3 +453,207 @@ export function validujMapu(mapa, modul) {
   }
   return chyby;
 }
+
+/* ---------- Obrázky v textu lekcí (data/kurz-grafiky.json, src/kurz-grafika.js) ---------- */
+
+export const TYPY_OBRAZKU = ['sloupce', 'rozpad', 'tok', 'osa', 'vypocet', 'karty', 'tabulka', 'cislo', 'organigram', 'cesta', 'stupne'];
+
+const jeText = (v, max = 400) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
+const jeCislo = v => typeof v === 'number' && Number.isFinite(v);
+const volText = (v, max = 400) => v === undefined || v === null || jeText(v, max);
+const rozsah = (a, min, max) => Array.isArray(a) && a.length >= min && a.length <= max;
+
+// Tvar pole `data` podle typu. Vrací pole chyb (bez předpony).
+const TVAR_OBRAZKU = {
+  sloupce(d) {
+    const ch = [];
+    if (!rozsah(d.bars, 1, 8)) return ['sloupce: 1 až 8 sloupců (bars)'];
+    d.bars.forEach((b, i) => {
+      if (!jeText(b?.label, 80)) ch.push(`sloupce: sloupec ${i + 1} nemá popisek (label)`);
+      if (!jeCislo(b?.value) || b.value < 0) ch.push(`sloupce: sloupec ${i + 1} nemá nezápornou číselnou hodnotu (value)`);
+      if (!jeText(b?.text, 60)) ch.push(`sloupce: sloupec ${i + 1} nemá text hodnoty (text)`);
+      if (b?.inner !== undefined) {
+        if (!jeText(b.inner?.label, 80) || !jeCislo(b.inner?.value) || !jeText(b.inner?.text, 60)) ch.push(`sloupce: sloupec ${i + 1} má neúplný vnořený pruh (inner: label, value, text)`);
+        else if (jeCislo(b.value) && b.inner.value > b.value) ch.push(`sloupce: sloupec ${i + 1} má vnořený pruh větší než celek`);
+      }
+    });
+    if (!volText(d.note, 400)) ch.push('sloupce: note má být text');
+    return ch;
+  },
+  rozpad(d) {
+    const ch = [];
+    const t = d.total;
+    if (!t || !jeText(t.label, 80) || !jeText(t.text, 60) || !jeCislo(t.value) || t.value <= 0) ch.push('rozpad: total potřebuje label, text a kladné value');
+    if (!rozsah(d.parts, 1, 6)) return [...ch, 'rozpad: 1 až 6 částí (parts)'];
+    let soucet = 0;
+    d.parts.forEach((p, i) => {
+      if (!jeText(p?.label, 80) || !jeText(p?.text, 60) || !jeCislo(p?.value) || p.value < 0) ch.push(`rozpad: část ${i + 1} potřebuje label, text a nezáporné value`);
+      else soucet += p.value;
+    });
+    if (t && jeCislo(t.value) && soucet > t.value * 1.0005) ch.push('rozpad: části se sčítají nad celek');
+    if (!volText(d.note, 400)) ch.push('rozpad: note má být text');
+    return ch;
+  },
+  tok(d) {
+    const ch = [];
+    if (!rozsah(d.nodes, 2, 9)) return ['tok: 2 až 9 uzlů (nodes)'];
+    const ids = new Set();
+    const mista = new Set();
+    d.nodes.forEach((n, i) => {
+      if (!jeText(String(n?.id ?? ''), 40) || ids.has(n.id)) ch.push(`tok: uzel ${i + 1} nemá jedinečné id`);
+      ids.add(n?.id);
+      if (!jeText(n?.label, 60)) ch.push(`tok: uzel ${i + 1} nemá popisek (label)`);
+      if (!volText(n?.sub, 80)) ch.push(`tok: uzel ${i + 1} má špatné sub`);
+      if (!Number.isInteger(n?.col) || n.col < 0 || n.col > 3 || !Number.isInteger(n?.row) || n.row < 0 || n.row > 2) ch.push(`tok: uzel ${i + 1} má být v mřížce col 0–3 × row 0–2`);
+      else { const k = `${n.col}:${n.row}`; if (mista.has(k)) ch.push(`tok: dva uzly na stejném místě (${k})`); mista.add(k); }
+    });
+    if (!Array.isArray(d.edges) || !d.edges.length) ch.push('tok: chybí šipky (edges)');
+    for (const h of d.edges || []) {
+      if (!ids.has(h?.from) || !ids.has(h?.to) || h.from === h.to) ch.push(`tok: šipka ${h?.from} → ${h?.to} vede z neznámého nebo do stejného uzlu`);
+      if (!volText(h?.label, 30)) ch.push(`tok: popisek šipky ${h?.from} → ${h?.to} nejvýš 30 znaků`);
+    }
+    return ch;
+  },
+  organigram(d) {
+    const ch = [];
+    if (!rozsah(d.nodes, 2, 9)) return ['organigram: 2 až 9 uzlů (nodes)'];
+    const podle = new Map();
+    d.nodes.forEach((n, i) => {
+      if (!jeText(String(n?.id ?? ''), 40) || podle.has(n.id)) ch.push(`organigram: uzel ${i + 1} nemá jedinečné id`);
+      podle.set(n?.id, n);
+      if (!jeText(n?.label, 60)) ch.push(`organigram: uzel ${i + 1} nemá popisek (label)`);
+      if (!volText(n?.sub, 80)) ch.push(`organigram: uzel ${i + 1} má špatné sub`);
+      if (n?.level !== undefined && (!Number.isInteger(n.level) || n.level < 0 || n.level > 3)) ch.push(`organigram: uzel ${i + 1} má level mimo 0–3`);
+    });
+    const naUrovni = {};
+    for (const n of d.nodes) {
+      if (n?.parent !== undefined && !podle.has(n.parent)) { ch.push(`organigram: uzel ${n.id} má neznámého rodiče ${n.parent}`); continue; }
+      let h = 0; let x = n; const videno = new Set();
+      while (x && x.parent !== undefined && !Number.isInteger(x.level)) {
+        if (videno.has(x.id)) { ch.push(`organigram: uzel ${n.id} je v kruhu`); h = 0; break; }
+        videno.add(x.id); x = podle.get(x.parent); h++;
+      }
+      if (x && Number.isInteger(x.level)) h += x.level;
+      if (h > 3) ch.push(`organigram: uzel ${n.id} je hlouběji než 4 úrovně`);
+      naUrovni[h] = (naUrovni[h] || 0) + 1;
+    }
+    for (const [u, n] of Object.entries(naUrovni)) if (n > 4) ch.push(`organigram: úroveň ${Number(u) + 1} má víc než 4 uzly`);
+    if (!d.nodes.some(n => n?.parent !== undefined) && !(d.edges || []).length) ch.push('organigram: uzly nejsou ničím spojené (parent nebo edges)');
+    for (const h of d.edges || []) {
+      if (!podle.has(h?.from) || !podle.has(h?.to) || h.from === h.to) ch.push(`organigram: vazba ${h?.from} → ${h?.to} vede z neznámého nebo do stejného uzlu`);
+      if (!volText(h?.label, 30)) ch.push(`organigram: popisek vazby ${h?.from} → ${h?.to} nejvýš 30 znaků`);
+    }
+    return ch;
+  },
+  cesta(d) {
+    const ch = [];
+    if (!rozsah(d.stops, 3, 5)) return ['cesta: 3 až 5 stanovišť (stops)'];
+    d.stops.forEach((s, i) => { if (!jeText(s?.label, 60) || !volText(s?.sub, 120)) ch.push(`cesta: stanoviště ${i + 1} potřebuje label (a sub jako text)`); });
+    if (d.token !== undefined && !jeText(d.token?.label, 40)) ch.push('cesta: token potřebuje label');
+    return ch;
+  },
+  osa(d) {
+    const ch = [];
+    if (!rozsah(d.points, 2, 5)) return ['osa: 2 až 5 bodů (points)'];
+    d.points.forEach((p, i) => { if (!jeText(p?.date, 40) || !jeText(p?.label, 120)) ch.push(`osa: bod ${i + 1} potřebuje date a label`); });
+    return ch;
+  },
+  stupne(d) {
+    const ch = [];
+    if (!['schody', 'pyramida', 'skala'].includes(d.variant)) ch.push('stupne: variant má být schody, pyramida nebo skala');
+    if (!rozsah(d.steps, 3, 5)) return [...ch, 'stupne: 3 až 5 stupňů (steps)'];
+    d.steps.forEach((s, i) => { if (!jeText(s?.label, 80) || !volText(s?.sub, 160) || !volText(s?.tag, 12)) ch.push(`stupne: stupeň ${i + 1} potřebuje label (sub a tag jako text)`); });
+    return ch;
+  },
+  vypocet(d) {
+    const ch = [];
+    if (!rozsah(d.lines, 2, 4)) return ['vypocet: 2 až 4 řádky (lines)'];
+    d.lines.forEach((l, i) => { if (!jeText(l?.text, 120) || !volText(l?.note, 120)) ch.push(`vypocet: řádek ${i + 1} potřebuje text (a note jako text)`); });
+    if (d.lines[d.lines.length - 1]?.result !== true) ch.push('vypocet: poslední řádek má mít result: true');
+    return ch;
+  },
+  karty(d) {
+    const ch = [];
+    if (!rozsah(d.cards, 2, 6)) return ['karty: 2 až 6 karet (cards)'];
+    d.cards.forEach((c, i) => {
+      if (!volText(c?.title, 80) || !volText(c?.value, 40) || !volText(c?.text, 240)) ch.push(`karty: karta ${i + 1} má špatný text`);
+      if (!c || (!c.title && !c.value && !c.text)) ch.push(`karty: karta ${i + 1} je prázdná`);
+    });
+    if (!volText(d.note, 400)) ch.push('karty: note má být text');
+    return ch;
+  },
+  tabulka(d) {
+    const ch = [];
+    if (!rozsah(d.rows, 1, 6)) return ['tabulka: 1 až 6 řádků (rows)'];
+    const sloupcu = Array.isArray(d.rows[0]) ? d.rows[0].length : 0;
+    if (sloupcu < 2 || sloupcu > 4) ch.push('tabulka: 2 až 4 sloupce');
+    d.rows.forEach((r, i) => {
+      if (!Array.isArray(r) || r.length !== sloupcu) ch.push(`tabulka: řádek ${i + 1} má jiný počet buněk`);
+      else if (!r.every(b => typeof b === 'string' && b.length <= 80)) ch.push(`tabulka: řádek ${i + 1} má mít krátké textové buňky`);
+    });
+    // Roh nad sloupcem s názvy řádků smí zůstat prázdný.
+    if (d.head !== undefined && (!Array.isArray(d.head) || d.head.length !== sloupcu || !d.head.every((h, i) => typeof h === 'string' && h.length <= 40 && (i === 0 || h.trim())))) ch.push('tabulka: head má mít stejný počet textových buněk jako řádky');
+    return ch;
+  },
+  cislo(d) {
+    const ch = [];
+    if (!jeText(d.value, 24)) ch.push('cislo: chybí value (nejvýš 24 znaků)');
+    if (!jeText(d.label, 200)) ch.push('cislo: chybí label');
+    if (d.items !== undefined && (!rozsah(d.items, 0, 4) || !d.items.every(x => jeText(x, 80)))) ch.push('cislo: items nejvýš 4 krátké štítky');
+    return ch;
+  },
+};
+
+const normCisla = s => String(s).replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').replace(/\u00a0/g, ' ');
+const cislaV = s => normCisla(s).match(/\d+(?:[,.]\d+)?/g) || [];
+
+/** Chyby jednoho obrázku proti textu jeho lekce (bez předpony). */
+export function chybyObrazku(o, modul) {
+  const chyby = [];
+  if (!o || typeof o !== 'object') return ['obrázek není objekt'];
+  const l = (modul.lekce || [])[o.lekce - 1];
+  if (!Number.isInteger(o.lekce) || !l) return ['lekce neexistuje'];
+  const odstavce = l.odstavce || [];
+  if (!TYPY_OBRAZKU.includes(o.typ)) chyby.push(`neznámý typ ${o.typ}`);
+  if (!Number.isInteger(o.po_odstavci) || o.po_odstavci < 0 || o.po_odstavci >= odstavce.length) chyby.push(`po_odstavci mimo rozsah 0..${odstavce.length - 1}`);
+  if (typeof o.titulek !== 'string' || o.titulek.length < 8 || o.titulek.length > 90) chyby.push('titulek 8 až 90 znaků');
+  if (typeof o.zdroj !== 'string' || !o.zdroj.trim()) chyby.push('chybí zdroj');
+  if (!o.data || typeof o.data !== 'object' || Array.isArray(o.data)) { chyby.push('chybí data'); return chyby; }
+  if (TVAR_OBRAZKU[o.typ]) chyby.push(...TVAR_OBRAZKU[o.typ](o.data));
+  // Každé číslo v titulku a v datech musí stát v textu téže lekce
+  // (value, col, row, s a level jsou jen pro kreslení).
+  const vTextu = new Set(cislaV(odstavce.join('\n')));
+  const texty = [];
+  const projdi = v => {
+    if (typeof v === 'string') texty.push(v);
+    else if (Array.isArray(v)) v.forEach(projdi);
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!['value', 'col', 'row', 's', 'level'].includes(k)) projdi(x);
+  };
+  projdi(o.data);
+  if (typeof o.titulek === 'string') texty.push(o.titulek);
+  for (const c of new Set(texty.flatMap(cislaV))) if (!vTextu.has(c)) chyby.push(`číslo ${c} není v textu lekce ${o.lekce}`);
+  if (/(MUDr\.|prof\.|doc\.)\s+[A-ZÁ-Ž]/.test(JSON.stringify(o))) chyby.push('možné jméno osoby');
+  return chyby;
+}
+
+/**
+ * Kontrola obrázků jednoho modulu. Vrací pole chyb (prázdné = v pořádku).
+ * obrazky: [{ lekce, po_odstavci, typ, titulek, data, zdroj, ze_scenare? }]
+ */
+export function validujGrafiky(obrazky, modul) {
+  const chyby = [];
+  if (!Array.isArray(obrazky)) return [`${modul?.id || '?'}: obrázky nejsou pole`];
+  const err = s => chyby.push(`${modul.id}: ${s}`);
+  const naLekci = {};
+  const naMiste = {};
+  obrazky.forEach((o, i) => {
+    for (const c of chybyObrazku(o, modul)) err(`obrázek ${i + 1} (lekce ${o?.lekce}): ${c}`);
+    if (!o || !Number.isInteger(o.lekce)) return;
+    naLekci[o.lekce] = (naLekci[o.lekce] || 0) + 1;
+    const k = `${o.lekce}:${o.po_odstavci}`;
+    naMiste[k] = (naMiste[k] || 0) + 1;
+  });
+  for (const [k, n] of Object.entries(naMiste)) if (n > 1) err(`dva obrázky za stejným odstavcem (${k})`);
+  for (const [l, n] of Object.entries(naLekci)) if (n > 3) err(`lekce ${l}: víc než 3 obrázky`);
+  return chyby;
+}
