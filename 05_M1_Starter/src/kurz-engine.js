@@ -7,6 +7,12 @@ export const VOLNE_MODULY = 1;
 /** Klíče v localStorage. Úložiště patří jednomu čtenáři v jednom prohlížeči. */
 export const KLIC_ODEMCENO = 'hspa-kurz-odemceno';
 export const KLIC_POSTUP = 'hspa-kurz-postup';
+/** E-mail z brány kurzu (předvyplní formulář certifikátu). */
+export const KLIC_EMAIL = 'hspa-kurz-email';
+/** Jméno a e-mail pro certifikát; uloží se až po prvním odeslání. */
+export const KLIC_UCASTNIK = 'hspa-kurz-ucastnik';
+/** Odkazy na certifikáty z odpovědí serveru: { moduly: { id: url }, kurz: url }. */
+export const KLIC_CERTIFIKATY = 'hspa-kurz-certifikaty';
 
 // Dárkové odkazy: kurz.html?darek=<kód> odemkne všechny moduly bez e-mailu.
 // Kód není tajemství (brána je jen v prohlížeči); nový dárek = nový řádek.
@@ -83,10 +89,77 @@ export function zapisPostup(postup, modulId, zmena) {
 
 /** Kolik modulů má čtenář hotových (kvíz aspoň na 4 z 5). */
 export function pocetHotovych(postup, moduly) {
-  return (moduly || []).filter(m => {
-    const p = postup?.[m.id];
-    return p && typeof p.kviz === 'number' && p.kviz >= Math.ceil((m.kviz?.length || 5) * 0.8);
-  }).length;
+  return (moduly || []).filter(m => jeHotovo(postup, m)).length;
+}
+
+/** Je modul hotový (kvíz aspoň na 4 z 5)? */
+export function jeHotovo(postup, modul) {
+  const p = postup?.[modul.id];
+  return !!p && typeof p.kviz === 'number' && p.kviz >= Math.ceil((modul.kviz?.length || 5) * 0.8);
+}
+
+/* ---- Certifikát (api/kurz-postup.js) ---- */
+
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** Stejná pravidla jako server (api/_kurz.js ocistiJmeno): 2–80 znaků, písmeno, bez < > a řídicích znaků. */
+export function ocistiJmeno(s) {
+  if (typeof s !== 'string') return null;
+  // eslint-disable-next-line no-control-regex
+  if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f<>]/.test(s)) return null;
+  const j = s.replace(/\s+/g, ' ').trim();
+  return j.length >= 2 && j.length <= 80 && /\p{L}/u.test(j) ? j : null;
+}
+
+function nactiObjekt(storage, klic) {
+  try {
+    const raw = storage?.getItem(klic);
+    const v = raw ? JSON.parse(raw) : null;
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Uložený účastník { jmeno, email }, nebo null. */
+export function nactiUcastnika(storage) {
+  const v = nactiObjekt(storage, KLIC_UCASTNIK);
+  const jmeno = ocistiJmeno(v?.jmeno);
+  const email = String(v?.email ?? '').trim();
+  return jmeno && EMAIL_RE.test(email) ? { jmeno, email } : null;
+}
+
+export function nactiCertifikaty(storage) {
+  const v = nactiObjekt(storage, KLIC_CERTIFIKATY) || {};
+  const moduly = v.moduly && typeof v.moduly === 'object' ? v.moduly : {};
+  return { moduly, kurz: typeof v.kurz === 'string' ? v.kurz : null };
+}
+
+const jeOdkazCertifikatu = u => typeof u === 'string' && /^https:\/\/[^/]+\/api\/kurz-certifikat\?t=[A-Za-z0-9_.%-]+$/.test(u);
+
+/** Sloučí odkazy z odpovědi serveru do uložených; cizí adresy zahodí. */
+export function slucCertifikaty(ulozene, odpoved) {
+  const dalsi = { moduly: { ...(ulozene?.moduly || {}) }, kurz: ulozene?.kurz || null };
+  for (const [id, url] of Object.entries(odpoved?.certifikaty || {})) if (jeOdkazCertifikatu(url)) dalsi.moduly[id] = url;
+  if (jeOdkazCertifikatu(odpoved?.certifikat_kurz)) dalsi.kurz = odpoved.certifikat_kurz;
+  return dalsi;
+}
+
+/** Moduly hotové dřív bez uložených odpovědí (pro certifikát je nutné kvíz zopakovat). */
+export function modulyBezOdpovedi(postup, moduly) {
+  return (moduly || []).filter(m => jeHotovo(postup, m) && !Array.isArray(postup[m.id].odpovedi)).map(m => m.id);
+}
+
+/**
+ * Tělo požadavku na /api/kurz-postup: hlavní modul a všechny ostatní hotové
+ * moduly s uloženými odpověďmi (server je ověří znovu a e-mail pošle jen jednou).
+ */
+export function teloPostupu({ ucastnik, modulId, postup, moduly, souhlas = true, web = '' }) {
+  const odpovedi = postup?.[modulId]?.odpovedi;
+  const dalsi = (moduly || [])
+    .filter(m => m.id !== modulId && jeHotovo(postup, m) && Array.isArray(postup[m.id].odpovedi))
+    .map(m => ({ modul: m.id, odpovedi: postup[m.id].odpovedi }));
+  return { email: ucastnik.email, jmeno: ucastnik.jmeno, modul: modulId, odpovedi, souhlas, web, dalsi };
 }
 
 /** Odhad délky čtení lekce v minutách (220 slov za minutu, aspoň 1). */

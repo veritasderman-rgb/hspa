@@ -12,6 +12,8 @@ import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newslette
 import {
   escapeHtml, textSOdkazy, jeOdemceno, vyhodnotKviz, nactiPostup, zapisPostup,
   pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek, videaLekce, videoHtml,
+  jeHotovo, ocistiJmeno, EMAIL_RE, nactiUcastnika, nactiCertifikaty, slucCertifikaty, teloPostupu,
+  KLIC_EMAIL, KLIC_UCASTNIK, KLIC_CERTIFIKATY,
 } from './kurz-engine.js';
 
 const $ = id => document.getElementById(id);
@@ -38,6 +40,12 @@ function ulozOdemceno() {
 }
 function ulozPostup(postup) {
   try { storage()?.setItem(KLIC_POSTUP, JSON.stringify(postup)); } catch { /* bez úložiště */ }
+}
+function uloz(klic, hodnota) {
+  try { storage()?.setItem(klic, typeof hodnota === 'string' ? hodnota : JSON.stringify(hodnota)); } catch { /* bez úložiště */ }
+}
+function nactiText(klic) {
+  try { return storage()?.getItem(klic) || ''; } catch { return ''; }
 }
 
 async function nactiJson(url) {
@@ -70,17 +78,50 @@ function hlavicka(stranka) {
 
 /* ---------- Úvod ---------- */
 
+function pruhPostupuHtml(moduly, postup) {
+  const hotovo = pocetHotovych(postup, moduly);
+  const dilky = moduly.map(m => `<span class="kur-pruh-dilek${jeHotovo(postup, m) ? ' kur-pruh-dilek--hotovo' : ''}" title="${m.cislo}. ${escapeHtml(m.nazev)}${jeHotovo(postup, m) ? ': hotovo' : ''}"></span>`).join('');
+  return `
+    <div class="kur-pruh" role="group" aria-label="Postup kurzem">
+      <p class="kur-pruh-text"><strong>Hotovo ${hotovo} z ${moduly.length}</strong>${hotovo < moduly.length ? ` · do certifikátu zbývá ${moduly.length - hotovo}` : ' · kurz máte za sebou'}</p>
+      <div class="kur-pruh-dilky" aria-hidden="true">${dilky}</div>
+    </div>`;
+}
+
+function finalniBlokHtml(moduly, postup, certifikaty) {
+  if (pocetHotovych(postup, moduly) < moduly.length) return '';
+  if (certifikaty.kurz) {
+    return `
+      <section class="kur-finale" aria-labelledby="kurFinale">
+        <p class="kur-kicker">Kurz dokončen</p>
+        <h2 id="kurFinale" class="kur-h2">Certifikát o absolvování kurzu</h2>
+        <p>Všech osm modulů máte za sebou. Certifikát je připravený pro tisk na A4 na šířku.</p>
+        <p><a class="kur-tlacitko kur-tlacitko--odkaz" href="${escapeHtml(certifikaty.kurz)}" target="_blank" rel="noopener">Stáhnout certifikát (PDF)</a></p>
+      </section>`;
+  }
+  return `
+    <section class="kur-finale" aria-labelledby="kurFinale">
+      <p class="kur-kicker">Kurz dokončen</p>
+      <h2 id="kurFinale" class="kur-h2">Všech osm modulů máte hotových</h2>
+      <p>Certifikát o absolvování si necháte poslat pod kvízem kteréhokoli modulu. Kde se ukáže výzva ke kvízu, zopakujte ho: prohlížeč si u modulů hotových před spuštěním certifikátů nepamatuje odpovědi.</p>
+    </section>`;
+}
+
 function renderUvod(data, postup, odemceno) {
   const moduly = data.moduly;
   const hotovo = pocetHotovych(postup, moduly);
+  const certifikaty = nactiCertifikaty(storage());
   const karty = moduly.map((m, i) => {
     const otevreny = jeOdemceno(i, odemceno);
     const p = postup[m.id];
     const stav = p && typeof p.kviz === 'number'
       ? `Kvíz ${p.kviz} z ${m.kviz.length}`
       : (otevreny ? `${m.minut || 15} minut` : 'Odemkne se e-mailem');
+    const cert = jeHotovo(postup, m) && certifikaty.moduly[m.id]
+      ? `<a class="kur-karta-cert" href="${escapeHtml(certifikaty.moduly[m.id])}" target="_blank" rel="noopener">Průběžné osvědčení k modulu ${m.cislo} (PDF)</a>`
+      : '';
     return `
-      <li class="kur-karta${otevreny ? '' : ' kur-karta--zamek'}">
+      <li class="kur-karta${otevreny ? '' : ' kur-karta--zamek'}${jeHotovo(postup, m) ? ' kur-karta--hotovo' : ''}">
         <a href="kurz.html?m=${escapeHtml(m.id)}" class="kur-karta-odkaz">
           <span class="kur-karta-cislo">${m.cislo}</span>
           <span class="kur-karta-text">
@@ -89,6 +130,7 @@ function renderUvod(data, postup, odemceno) {
           </span>
           <span class="kur-karta-stav">${escapeHtml(stav)}</span>
         </a>
+        ${cert}
       </li>`;
   }).join('');
 
@@ -100,14 +142,27 @@ function renderUvod(data, postup, odemceno) {
       <ul class="kur-fakta">
         <li>Každý modul: výklad, klíčová čísla, častý omyl, jedna kauza jako příklad, co si vzít do praxe a kvíz o pěti otázkách.</li>
         <li>${VOLNE_MODULY === 1 ? 'První modul je volně' : `Prvních ${VOLNE_MODULY} modulů je volně`}. Ostatní odemknete e-mailem, na který vám pak bude chodit newsletter Skóre zdravotnictví. Odhlásit se dá jedním klikem.</li>
-        <li>Postup si pamatuje váš prohlížeč, nikam ho neposíláme.</li>
+        <li>Po každém složeném kvízu si můžete nechat poslat průběžné osvědčení a po osmém modulu certifikát o absolvování k vytištění.</li>
+        <li>Postup si pamatuje váš prohlížeč. Na server ho pošleme, jen když si po kvízu řeknete o certifikát (<a href="#kurSoukromi">co o vás ukládáme</a>).</li>
       </ul>
-      ${hotovo ? `<p class="kur-postup" role="status">Máte hotovo ${hotovo} z ${moduly.length} modulů.</p>` : ''}
+      ${hotovo ? pruhPostupuHtml(moduly, postup) : ''}
     </section>
+    ${finalniBlokHtml(moduly, postup, certifikaty)}
     <ol class="kur-karty" aria-label="Moduly kurzu">${karty}</ol>
     ${odemceno ? '' : branaHtml('uvod')}
-    ${oKurzuHtml(data)}`;
+    ${oKurzuHtml(data)}
+    ${soukromiHtml()}`;
   if (!odemceno) wireBrana('uvod', () => renderUvod(data, nactiPostup(storage()), true));
+}
+
+function soukromiHtml() {
+  return `
+    <section class="kur-o" id="kurSoukromi" aria-labelledby="kurSoukromiNadpis">
+      <h2 id="kurSoukromiNadpis" class="kur-h2">Co o vás ukládáme</h2>
+      <p>Bez certifikátu nic: postup kurzem zůstává jen ve vašem prohlížeči. Když si po kvízu necháte poslat certifikát, uložíme vaše jméno, e-mail, hotové moduly a data jejich složení. Údaje drží služba Brevo, přes kterou rozesíláme i newsletter, a e-maily odesílá také ona.</p>
+      <p>Kdo kurz nedokončí, dostane nejvýš tři připomínky, první po týdnu. Vypnout se dají jedním klikem v každé z nich. Smazání údajů si vyžádáte e-mailem vydavateli na josef@josefpavlovic.cz.</p>
+      <p>Odkaz na certifikát obsahuje vaše jméno a e-mail, aby certifikát šel vystavit bez databáze. Neposílejte ho dál, pokud to nechcete.</p>
+    </section>`;
 }
 
 function oKurzuHtml(data) {
@@ -177,6 +232,7 @@ function wireBrana(kde, poOdemceni) {
       return;
     }
     ulozOdemceno();
+    uloz(KLIC_EMAIL, adresa);
     stav.classList.add('kur-chyba--ok');
     stav.textContent = `Kurz je odemčený. ${vysledek.message}`;
     setTimeout(poOdemceni, 900);
@@ -272,6 +328,9 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     <section class="kur-kviz" aria-labelledby="${escapeHtml(m.id)}-kviz">
       <h2 class="kur-h2" id="${escapeHtml(m.id)}-kviz">Kvíz</h2>
       <p>Pět otázek k modulu. Výsledek uvidíte hned i s vysvětlením.</p>
+      ${jeHotovo(postup, m) && !Array.isArray(postup[m.id]?.odpovedi)
+        ? '<p class="kur-upozorneni">Modul máte hotový z dřívějška. Pro certifikát kvíz zopakujte: prohlížeč si odpovědi začal pamatovat až s certifikáty.</p>'
+        : ''}
       <form id="kurKviz" novalidate>
         ${(m.kviz || []).map((q, qi) => `
           <fieldset class="kur-otazka" id="kurOtazka-${qi}">
@@ -285,6 +344,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
         <button type="submit" class="kur-tlacitko">Vyhodnotit</button>
         <p class="kur-chyba" id="kurKvizStav" role="status" aria-live="polite"></p>
       </form>
+      <div id="kurCert"></div>
     </section>`;
 
   const odkazyNa = (ids, mapa, href) => (ids || [])
@@ -328,10 +388,12 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     ${zdroje}
     ${navigace}`;
 
-  wireKviz(m, postup);
+  wireKviz(m, postup, data);
+  // Modul složený dřív (s odpověďmi): blok certifikátu je vidět hned, nic se neposílá samo.
+  if (jeHotovo(postup, m) && Array.isArray(postup[m.id]?.odpovedi)) renderCertifikat(m, data, { automaticky: false });
 }
 
-function wireKviz(m, postup) {
+function wireKviz(m, postup, data) {
   const form = $('kurKviz');
   if (!form) return;
   const stav = $('kurKvizStav');
@@ -359,9 +421,138 @@ function wireKviz(m, postup) {
     });
     stav.classList.add('kur-chyba--ok');
     stav.textContent = `Správně ${vysledek.spravne} z ${vysledek.celkem}.${vysledek.spravne >= 4 ? ' Modul máte hotový.' : ' Zkuste se k výkladu vrátit a kvíz zopakovat.'}`;
-    const dalsiPostup = zapisPostup(nactiPostup(storage()) || postup, m.id, { kviz: vysledek.spravne, datum: new Date().toISOString().slice(0, 10) });
-    ulozPostup(dalsiPostup);
+    const predtim = nactiPostup(storage()) || postup;
+    const hotovoNyni = vysledek.spravne >= 4;
+    // Horší pokus neruší dřív složený modul ani jeho odpovědi.
+    if (hotovoNyni || !jeHotovo(predtim, m)) {
+      const zmena = { kviz: vysledek.spravne, datum: new Date().toISOString().slice(0, 10) };
+      if (hotovoNyni) zmena.odpovedi = odpovedi;
+      ulozPostup(zapisPostup(predtim, m.id, zmena));
+    }
+    if (hotovoNyni) renderCertifikat(m, data, { automaticky: true, postupPoKvizu: zapisPostup(predtim, m.id, { kviz: vysledek.spravne, odpovedi }) });
   });
+}
+
+/* ---------- Certifikát (api/kurz-postup.js) ---------- */
+
+// Postup z tohoto zobrazení, kdyby úložiště nešlo zapsat.
+let postupVPameti = null;
+
+function renderCertifikat(m, data, { automaticky, postupPoKvizu = null, zmenit = false } = {}) {
+  const box = $('kurCert');
+  if (!box) return;
+  if (postupPoKvizu) postupVPameti = postupPoKvizu;
+  const postup = postupPoKvizu || postupVPameti || nactiPostup(storage());
+  const ucastnik = zmenit ? null : nactiUcastnika(storage());
+  const certifikaty = nactiCertifikaty(storage());
+
+  if (ucastnik) {
+    box.innerHTML = `
+      <section class="kur-cert" aria-labelledby="kurCertNadpis">
+        <h3 id="kurCertNadpis" class="kur-cert-nadpis">Certifikát</h3>
+        <p class="kur-cert-stav" id="kurCertStav" role="status" aria-live="polite"></p>
+        <div class="kur-cert-odkazy" id="kurCertOdkazy"></div>
+        <p class="kur-cert-akce">
+          <button type="button" class="kur-tlacitko" id="kurCertPoslat"${automaticky ? ' hidden' : ''}>Poslat certifikát na ${escapeHtml(ucastnik.email)}</button>
+          <button type="button" class="kur-odkaz-tlacitko" id="kurCertZmenit">Změnit jméno nebo e-mail</button>
+        </p>
+      </section>`;
+    const odkazy = $('kurCertOdkazy');
+    const ukazOdkazy = (c) => {
+      const radky = [];
+      if (c.moduly[m.id]) radky.push(`<a href="${escapeHtml(c.moduly[m.id])}" target="_blank" rel="noopener">Stáhnout certifikát (PDF): průběžné osvědčení k modulu ${m.cislo}</a>`);
+      if (c.kurz) radky.push(`<a class="kur-cert-final" href="${escapeHtml(c.kurz)}" target="_blank" rel="noopener">Stáhnout certifikát o absolvování kurzu (PDF)</a>`);
+      odkazy.innerHTML = radky.map(r => `<p>${r}</p>`).join('');
+    };
+    ukazOdkazy(certifikaty);
+    $('kurCertZmenit').addEventListener('click', () => renderCertifikat(m, data, { automaticky: false, zmenit: true }));
+    const poslat = $('kurCertPoslat');
+    poslat.addEventListener('click', () => odesliCertifikat(m, data, ucastnik, postup, { stav: $('kurCertStav'), tlacitko: poslat, poUspechu: ukazOdkazy }));
+    if (automaticky) odesliCertifikat(m, data, ucastnik, postup, { stav: $('kurCertStav'), tlacitko: poslat, poUspechu: ukazOdkazy });
+    return;
+  }
+
+  const ulozeny = nactiUcastnika(storage());
+  const jmeno = ulozeny?.jmeno || '';
+  const email = ulozeny?.email || nactiText(KLIC_EMAIL);
+  box.innerHTML = `
+    <section class="kur-cert" aria-labelledby="kurCertNadpis">
+      <h3 id="kurCertNadpis" class="kur-cert-nadpis">Certifikát</h3>
+      <p>Po každém složeném kvízu vám pošleme průběžné osvědčení s tím, kolik modulů zbývá, a po osmém modulu certifikát o absolvování k vytištění (PDF, A4 na šířku).</p>
+      <form class="kur-brana-form" id="kurCertForm" novalidate>
+        <label class="kur-label" for="kurCertJmeno">Jméno a příjmení</label>
+        <input class="kur-input" type="text" id="kurCertJmeno" name="jmeno" autocomplete="name" maxlength="80" required value="${escapeHtml(jmeno)}">
+        <label class="kur-label" for="kurCertEmail">E-mail</label>
+        <input class="kur-input" type="email" id="kurCertEmail" name="email" autocomplete="email" required value="${escapeHtml(email)}">
+        <label class="kur-souhlas">
+          <input type="checkbox" name="souhlas" id="kurCertSouhlas">
+          <span>Chci dostat certifikát e-mailem a připomínku, když kurz nedokončím. Uložíme jméno, e-mail a postup kurzem. <a href="kurz.html#kurSoukromi" target="_blank" rel="noopener">Co o vás ukládáme</a></span>
+        </label>
+        ${HONEYPOT_HTML}
+        <button type="submit" class="kur-tlacitko" id="kurCertPoslat">Poslat certifikát</button>
+        <p class="kur-chyba" id="kurCertStav" role="status" aria-live="polite"></p>
+        <div class="kur-cert-odkazy" id="kurCertOdkazy"></div>
+      </form>
+    </section>`;
+  const form = $('kurCertForm');
+  const stav = $('kurCertStav');
+  form.addEventListener('input', () => { stav.textContent = ''; stav.classList.remove('kur-chyba--ok'); });
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const j = ocistiJmeno($('kurCertJmeno').value);
+    const e = $('kurCertEmail').value.trim();
+    if (!j) { stav.textContent = 'Zadejte prosím jméno a příjmení, jak mají být na certifikátu.'; $('kurCertJmeno').focus(); return; }
+    if (!EMAIL_RE.test(e)) { stav.textContent = 'Zadejte prosím platnou e-mailovou adresu.'; $('kurCertEmail').focus(); return; }
+    if (!$('kurCertSouhlas').checked) { stav.textContent = 'Bez souhlasu s uložením jména, e-mailu a postupu certifikát poslat nejde.'; $('kurCertSouhlas').focus(); return; }
+    odesliCertifikat(m, data, { jmeno: j, email: e }, postup, {
+      stav, tlacitko: $('kurCertPoslat'), web: readHoneypot(form),
+      poUspechu: () => renderCertifikat(m, data, { automaticky: false }),
+    });
+  });
+}
+
+async function odesliCertifikat(m, data, ucastnik, postup, { stav, tlacitko, web = '', poUspechu }) {
+  const telo = teloPostupu({ ucastnik, modulId: m.id, postup, moduly: data.moduly, web });
+  if (!Array.isArray(telo.odpovedi)) {
+    stav.textContent = 'Pro certifikát kvíz tohoto modulu zopakujte.';
+    return;
+  }
+  tlacitko.disabled = true;
+  tlacitko.hidden = false;
+  stav.classList.remove('kur-chyba--ok');
+  stav.textContent = 'Posílám certifikát…';
+  let odpoved = null;
+  try {
+    const r = await fetch('/api/kurz-postup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(telo) });
+    odpoved = await r.json().catch(() => null);
+    if (!r.ok || !odpoved?.ok) throw new Error(odpoved?.message || `HTTP ${r.status}`);
+  } catch (err) {
+    tlacitko.disabled = false;
+    tlacitko.textContent = 'Zkusit znovu';
+    stav.textContent = `Certifikát se teď nepodařilo poslat. ${odpoved?.message || 'Zkuste to prosím za chvíli.'} Výsledek kvízu zůstává uložený.`;
+    return;
+  }
+  tlacitko.disabled = false;
+  if (!odpoved.hotovo) {
+    stav.textContent = 'Server kvíz neuznal. Zkuste ho prosím zopakovat.';
+    return;
+  }
+  uloz(KLIC_UCASTNIK, { jmeno: ucastnik.jmeno, email: ucastnik.email });
+  const certifikaty = slucCertifikaty(nactiCertifikaty(storage()), odpoved);
+  uloz(KLIC_CERTIFIKATY, certifikaty);
+  poUspechu?.(certifikaty);
+  // poUspechu mohl blok překreslit; stav se zapíše do aktuálního.
+  const s = $('kurCertStav') || stav;
+  const t = $('kurCertPoslat');
+  if (odpoved.email === false) {
+    // Certifikát jde stáhnout z odkazu, jen e-mail neodešel: tlačítko zůstává pro další pokus.
+    s.textContent = `E-mail na ${ucastnik.email} se teď nepodařilo odeslat. Certifikát si můžete stáhnout z odkazu a odeslání zkusit znovu.`;
+    if (t) { t.hidden = false; t.textContent = 'Poslat e-mail znovu'; }
+    return;
+  }
+  s.classList.add('kur-chyba--ok');
+  s.textContent = `Certifikát jsme poslali na ${ucastnik.email}.${odpoved.certifikat_kurz ? ' Máte hotový celý kurz.' : ''}`;
+  if (t && nactiUcastnika(storage())) { t.hidden = true; }
 }
 
 /* ---------- Start ---------- */

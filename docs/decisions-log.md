@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-21 — Certifikáty kurzu, e-maily o postupu a připomínky (Brevo, bez databáze)
+
+- **PR**: `claude/kurz-certifikat`, třída C (nové API s osobními údaji, e-maily účastníkům, cron)
+- **Co**: Po složeném kvízu (server ho vyhodnotí znovu, aspoň 4 z 5) si účastník nechá poslat průběžné osvědčení (PDF, A4 na šířku) a po osmém modulu certifikát o absolvování. Kdo kurz začal a nedokončil, dostane nejvýš tři připomínky (7, 14 a 28 dní od poslední aktivity). Endpointy `api/kurz-postup.js`, `api/kurz-certifikat.js`, `api/kurz-pripominky.js` (cron `41 7 * * *`), sdílená logika `api/_kurz.js`, generátor PDF `api/_kurz-certifikat.js` (pdf-lib, písma Source Serif 4 a Inter v `api/_fonts/`, OFL). Popis v `docs/kurz-certifikaty.md`.
+- **Proč**: Zadání vydavatele z 21. 12. 2026: certifikát na zeď, průběžný certifikát po každém modulu s e-mailem a týdenní upomínky, aby lidé kurz dokončili.
+- **Důsledek**: Stav účastníka drží Brevo v atributech kontaktu `KURZ_*` a v seznamu „Kurz – účastníci“ (ne v newsletterovém seznamu). Certifikát se vyrábí jen z podepsaného odkazu (HMAC), takže jméno a e-mail jsou v URL odkazu; odkaz platí napořád. Odpověď API stojí jen na modulech doložených v požadavku, ne na stavu v Brevu, aby neprozradila, zda adresa v kurzu je. Změna `KURZ_SECRET` nebo klíče Breva (bez `KURZ_SECRET`) zneplatní všechny rozeslané odkazy. Nevracet na databázi bez důvodu.
+
 ## 2026-12-21 — Kurz „Jak funguje české zdravotnictví“ (kurz.html)
 
 - **PR**: `claude/kurz-jak-funguje-zdravotnictvi`, třída C (nová stránka webu, sběr e-mailů)

@@ -56,7 +56,7 @@ function parseBody(req) {
  * {"api_key":"xkeysib-…"} nebo tentýž JSON v base64. Bereme všechny tři
  * formáty, aby špatně vložená hodnota nepůsobila tiché 401 od Breva.
  */
-function normalizeApiKey(raw) {
+export function normalizeApiKey(raw) {
   let v = String(raw || '').trim();
   for (let i = 0; i < 2 && v && !v.startsWith('xkeysib-'); i++) {
     if (v.startsWith('{')) {

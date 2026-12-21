@@ -10,7 +10,10 @@ import { fileURLToPath } from 'node:url';
 import {
   textSOdkazy, jeOdemceno, platnyDarek, DARKOVE_KODY, videaLekce, videoHtml, delkaVidea, vyhodnotKviz, nactiPostup, zapisPostup, pocetHotovych,
   validujKurz, VOLNE_MODULY, KLIC_POSTUP,
+  jeHotovo, ocistiJmeno, nactiUcastnika, nactiCertifikaty, slucCertifikaty, modulyBezOdpovedi, teloPostupu,
+  KLIC_UCASTNIK, KLIC_CERTIFIKATY, KLIC_EMAIL,
 } from '../src/kurz-engine.js';
+import { ocistiJmeno as ocistiJmenoServer } from '../api/_kurz.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cti = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -130,4 +133,53 @@ test('data/kurz-videa.json: každé video patří k existující lekci a má htt
     assert.ok(v.lekce >= 1 && v.lekce <= mod.lekce.length, `${v.id}: lekce mimo rozsah`);
     assert.ok(/^https:\/\//.test(v.url), `${v.id}: adresa videa`);
   }
+});
+
+
+/* ---------- Certifikáty: čisté funkce prohlížeče ---------- */
+
+const pamet = (data = {}) => ({ getItem: k => (k in data ? data[k] : null), setItem: (k, v) => { data[k] = v; } });
+
+test('certifikát: klíče úložiště jsou oddělené', () => {
+  assert.equal(new Set([KLIC_POSTUP, KLIC_UCASTNIK, KLIC_CERTIFIKATY, KLIC_EMAIL]).size, 4);
+});
+
+test('certifikát: jméno validuje prohlížeč stejně jako server', () => {
+  for (const j of ['Jana Nováková', '  Jana   N ', 'J', '<b>x</b>', 'x'.repeat(81), '1234', 'Žofie Šťastná-Příhodová Němečková']) {
+    assert.equal(ocistiJmeno(j), ocistiJmenoServer(j), j);
+  }
+});
+
+test('certifikát: účastník a odkazy z úložiště', () => {
+  assert.equal(nactiUcastnika(pamet()), null);
+  assert.equal(nactiUcastnika(pamet({ [KLIC_UCASTNIK]: '{"jmeno":"J","email":"a@b.cz"}' })), null);
+  assert.deepEqual(nactiUcastnika(pamet({ [KLIC_UCASTNIK]: '{"jmeno":"Jana Nová","email":"a@b.cz"}' })), { jmeno: 'Jana Nová', email: 'a@b.cz' });
+  assert.equal(nactiUcastnika({ getItem() { throw new Error('zakázáno'); } }), null);
+  assert.deepEqual(nactiCertifikaty(pamet({ [KLIC_CERTIFIKATY]: 'rozbité' })), { moduly: {}, kurz: null });
+  const url = 'https://skorezdravotnictvi.cz/api/kurz-certifikat?t=abc.0123';
+  const c = slucCertifikaty({ moduly: { penize: url }, kurz: null }, {
+    certifikaty: { uhrady: url, zle: 'https://jinde.example/x', xss: 'javascript:alert(1)' },
+    certifikat_kurz: url,
+  });
+  assert.deepEqual(Object.keys(c.moduly), ['penize', 'uhrady']);
+  assert.equal(c.kurz, url);
+});
+
+test('certifikát: tělo požadavku nese hlavní modul a ostatní hotové s odpověďmi', () => {
+  const moduly = kurz.moduly;
+  const postup = {
+    penize: { kviz: 5, odpovedi: [0, 1, 2, 3, 0] },
+    uhrady: { kviz: 4 },
+    'leky-technologie': { kviz: 2, odpovedi: [0, 0, 0, 0, 0] },
+    'kdo-rozhoduje': { kviz: 4, odpovedi: [1, 1, 1, 1, 1] },
+  };
+  assert.ok(jeHotovo(postup, moduly[0]));
+  assert.ok(!jeHotovo(postup, moduly[2]));
+  assert.deepEqual(modulyBezOdpovedi(postup, moduly), ['uhrady']);
+  const t = teloPostupu({ ucastnik: { jmeno: 'Jana Nová', email: 'a@b.cz' }, modulId: 'kdo-rozhoduje', postup, moduly });
+  assert.equal(t.modul, 'kdo-rozhoduje');
+  assert.deepEqual(t.odpovedi, [1, 1, 1, 1, 1]);
+  assert.deepEqual(t.dalsi.map(d => d.modul), ['penize']);
+  assert.equal(t.souhlas, true);
+  assert.equal(t.web, '');
 });
