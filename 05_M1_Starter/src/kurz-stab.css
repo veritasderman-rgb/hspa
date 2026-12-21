@@ -1,0 +1,176 @@
+/* Krizový štáb (src/kurz-stab.js). Prefix .kur-stab-*.
+   Barvy a písma jen z tokenů ze styles.css, tmavý režim řeší přepnutí tokenů.
+   Červená je akcent: aktuální kolo, kapacita lůžek, stav „zle“. */
+
+.kur-stab { font-family: var(--sans); color: var(--ink); }
+.kur-stab p, .kur-stab li, .kur-stab dd { font-family: var(--sans); font-size: 15px; line-height: 1.55; color: var(--ink); }
+.kur-stab p { margin: 0 0 12px; }
+.kur-stab a { color: var(--red); }
+.kur-stab button { font-family: var(--sans); }
+.kur-stab button:focus-visible, .kur-stab summary:focus-visible, .kur-stab input:focus-visible, .kur-stab a:focus-visible, .kur-stab [tabindex]:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.kur-stab-kicker { font-size: 13px !important; letter-spacing: .04em; text-transform: uppercase; color: var(--red) !important; margin: 0 0 6px !important; }
+.kur-stab-h3 { font-family: var(--serif); font-size: 24px; line-height: 1.25; font-weight: 600; margin: 22px 0 10px; color: var(--ink); }
+.kur-stab-h3:first-child { margin-top: 0; }
+.kur-stab-h3 span { font-family: var(--sans); font-size: 14px; font-weight: 400; color: var(--ink-mut); }
+.kur-stab-h3:focus { outline: none; }
+.kur-stab-h4 { font-family: var(--sans); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; font-weight: 700; color: var(--ink); margin: 28px 0 10px; padding-top: 10px; border-top: 2px solid var(--ink); }
+.kur-stab-pozn { font-size: 13px !important; color: var(--ink-mut) !important; }
+.kur-stab-upozorneni { font-size: 13px !important; line-height: 1.5 !important; padding: 8px 12px; margin: 0 0 16px !important; border-left: 3px solid var(--ink); background: var(--paper2); }
+
+/* úvod */
+.kur-stab-pravidla { padding-left: 20px; margin: 0 0 8px; }
+.kur-stab-pravidla li { margin-bottom: 6px; }
+.kur-stab-scenare { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kur-stab-scenar { display: flex; flex-direction: column; gap: 6px; width: 100%; height: 100%; text-align: left; padding: 14px 16px; border: 1px solid var(--rule2); border-top: 3px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; font-size: 14px; line-height: 1.5; border-radius: 0 0 4px 4px; }
+.kur-stab-scenar:hover { background: var(--paper2); border-color: var(--ink); }
+.kur-stab-scenar strong { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.kur-stab-scenar-stitek { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--red); }
+.kur-stab-pokracovat { border: 1px solid var(--good); padding: 12px 14px; margin: 0 0 18px; }
+.kur-stab-pokracovat p:last-child { margin: 0; }
+
+/* záhlaví kola */
+.kur-stab-zahlavi { margin-bottom: 10px; }
+.kur-stab-tecky { display: flex; gap: 4px; }
+.kur-stab-tecka { flex: 1; max-width: 40px; height: 6px; background: var(--rule2); }
+.kur-stab-tecka--hotovo { background: var(--ink); }
+.kur-stab-tecka--ted { background: var(--red); }
+
+.kur-stab-udalosti { border: 1px solid var(--rule2); padding: 2px 14px 6px; background: var(--paper2); }
+.kur-stab-udalosti .kur-stab-h4 { border: 0; margin: 10px 0 6px; padding: 0; }
+.kur-stab-udalosti ul { margin: 0; padding-left: 18px; }
+.kur-stab-udalosti li { margin-bottom: 6px; font-size: 14px; }
+
+/* dlaždice */
+.kur-stab-dlazdice { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 0 0 14px; }
+.kur-stab-dl { background: var(--paper); padding: 10px 12px; min-width: 0; }
+.kur-stab-dl dt { font-size: 12px; line-height: 1.3; color: var(--ink-mut); margin-bottom: 4px; }
+.kur-stab-dl dd { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.kur-stab-dl dd strong { font-family: var(--serif); font-size: 21px; line-height: 1.15; font-weight: 600; }
+.kur-stab-dl dd span { font-size: 12px; line-height: 1.35; color: var(--ink-mut); }
+.kur-stab-meter { display: block; height: 6px; background: var(--rule); }
+.kur-stab-meter-pln { display: block; height: 100%; background: var(--ink); }
+.kur-stab-meter--pozor { background: var(--warn); }
+.kur-stab-meter--zle { background: var(--bad); }
+
+/* grafy */
+.kur-stab-grafy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+.kur-stab-graf { margin: 0; min-width: 0; }
+.kur-stab-graf figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-mut); margin-bottom: 2px; }
+.kur-stab-graf figcaption strong { color: var(--ink); font-weight: 600; }
+.kur-stab-graf-svg { display: block; width: 100%; height: 130px; }
+.kur-stab-graf-zaklad { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.kur-stab-graf-mriz { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.kur-stab-graf-sloupec { fill: var(--ink-mut); }
+.kur-stab-graf-sloupec--ted { fill: var(--ink); }
+.kur-stab-graf-plocha { fill: var(--rule); }
+.kur-stab-graf-cara { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.kur-stab-graf-kapacita { fill: none; stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; }
+.kur-stab-graf-osa { font-family: var(--sans); font-size: 10px; fill: var(--ink-mut); }
+.kur-stab-graf-osa--ted { fill: var(--red); font-weight: 700; }
+.kur-stab-graf-pozn { grid-column: 1 / -1; font-size: 12px !important; color: var(--ink-mut) !important; margin: 0 !important; }
+
+/* brífinky */
+.kur-stab-hlava { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 28px 0 10px; padding-top: 10px; border-top: 2px solid var(--ink); }
+.kur-stab-hlava .kur-stab-h4 { border: 0; margin: 0; padding: 0; }
+.kur-stab-zvuk { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.kur-stab-karty { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.kur-stab-karta { border: 1px solid var(--rule2); background: var(--paper); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.kur-stab-karta--novy { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--red); }
+.kur-stab-karta-hlava { display: flex; gap: 10px; align-items: center; }
+.kur-stab-karta-hlava > div { flex: 1; min-width: 0; line-height: 1.3; }
+.kur-stab-avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font-family: var(--serif); font-size: 14px; font-weight: 600; }
+.kur-stab-jmeno { font-size: 15px; }
+.kur-stab-role { display: block; font-size: 12px; color: var(--ink-mut); }
+.kur-stab-stitek { font-size: 11px; letter-spacing: .03em; text-transform: uppercase; color: var(--red); white-space: nowrap; }
+.kur-stab .kur-stab-rec { font-family: var(--serif); font-size: 16px; line-height: 1.5; margin: 0; flex: 1; }
+.kur-stab .kur-stab-data { font-size: 12px; line-height: 1.4; color: var(--ink-mut); margin: 0; padding-top: 6px; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.kur-stab .kur-stab-rada { font-size: 13px; line-height: 1.4; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.kur-stab-rada-typ { color: var(--ink-mut); }
+.kur-stab-rada-co { font-weight: 600; }
+.kur-stab-male { font-size: 13px; padding: 5px 10px; min-height: 32px; border: 1px solid var(--rule2); border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; margin-left: auto; }
+.kur-stab-male:hover:not(:disabled) { border-color: var(--ink); background: var(--paper2); }
+.kur-stab-male:disabled { color: var(--good); border-color: var(--good); cursor: default; }
+.kur-stab-prehrat { margin-left: 0; }
+
+/* opatření */
+.kur-stab-skupina { border: 1px solid var(--rule2); margin: 0 0 8px; background: var(--paper); }
+.kur-stab-skupina > summary { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 14px; cursor: pointer; list-style-position: inside; align-items: baseline; }
+.kur-stab-skupina > summary:hover { background: var(--paper2); }
+.kur-stab-skupina-nazev { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+.kur-stab-skupina-kdo { grid-column: 1; font-size: 12px; color: var(--ink-mut); }
+.kur-stab-skupina-pocet { grid-column: 2; grid-row: 1; font-size: 12px; color: var(--ink-mut); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kur-stab .kur-stab-skupina-popis, .kur-stab .kur-stab-stav-ns { font-size: 13px; color: var(--ink-mut); margin: 0 14px 10px; }
+.kur-stab .kur-stab-stav-ns { color: var(--ink); }
+.kur-stab-prepinac { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; margin: 0 14px 12px; min-height: 32px; cursor: pointer; }
+.kur-stab-seznam { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); overflow: hidden; }
+.kur-stab-op { background: var(--paper); padding: 10px 14px 10px; min-width: 0; border-top: 1px solid var(--rule); box-shadow: -1px 0 0 var(--rule); }
+.kur-stab-op--zap { background: var(--paper2); box-shadow: inset 3px 0 0 var(--ink), -1px 0 0 var(--rule); }
+.kur-stab-op-tl { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; padding: 2px 0; border: 0; background: none; color: var(--ink); cursor: pointer; min-height: 44px; }
+.kur-stab-op-tl:disabled { cursor: default; opacity: .6; }
+.kur-stab-op-znak { flex: none; width: 34px; height: 20px; margin-top: 2px; border: 1px solid var(--ink); border-radius: 10px; position: relative; background: var(--paper); }
+.kur-stab-op-znak::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink-mut); }
+.kur-stab-op-tl[aria-pressed="true"] .kur-stab-op-znak { background: var(--ink); }
+.kur-stab-op-tl[aria-pressed="true"] .kur-stab-op-znak::after { left: 16px; background: var(--paper); }
+.kur-stab-op-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kur-stab-op-nazev { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.kur-stab-op-ucinek { font-size: 13px; line-height: 1.4; color: var(--ink-mut); }
+.kur-stab .kur-stab-op-meta { font-size: 12px; margin: 6px 0 0 44px; display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--ink-mut); }
+.kur-stab-op-ceny { font-variant-numeric: tabular-nums; }
+.kur-stab-op-stav { color: var(--ink); font-weight: 600; }
+.kur-stab .kur-stab-op-popis { display: none; }
+.kur-stab-pravo { margin: 4px 0 0 44px; font-size: 12px; }
+.kur-stab-pravo summary { cursor: pointer; color: var(--ink-mut); min-height: 24px; }
+.kur-stab .kur-stab-pravo p, .kur-stab .kur-stab-pravo li { font-size: 12px; line-height: 1.45; margin: 4px 0; }
+.kur-stab-pravo ul { margin: 0; padding-left: 16px; }
+
+/* lišta */
+.kur-stab-lista { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 16px -20px 0; padding: 10px 20px; background: var(--paper); border-top: 2px solid var(--ink); }
+.kur-stab .kur-stab-lista-text { margin: 0; font-size: 13px; }
+.kur-stab-konec-hry { text-align: right; margin: 10px 0 0 !important; }
+.kur-stab-odkaz { border: 0; background: none; color: var(--ink-mut); text-decoration: underline; cursor: pointer; font-size: 13px; padding: 6px 0; }
+.kur-stab-vedlejsi { font-size: 15px; padding: 9px 16px; min-height: 40px; border: 1px solid var(--rule2); border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.kur-stab-vedlejsi:hover { border-color: var(--ink); background: var(--paper2); }
+
+/* vyhodnocení */
+.kur-stab-znamky { list-style: none; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.kur-stab-znamka { background: var(--paper); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.kur-stab-znamka-osa { font-size: 12px; color: var(--ink-mut); }
+.kur-stab-znamka-body { letter-spacing: 2px; font-size: 13px; }
+.kur-stab-znamka strong { font-family: var(--serif); font-size: 16px; line-height: 1.3; font-weight: 600; }
+.kur-stab-znamka--0 .kur-stab-znamka-body { color: var(--bad); }
+.kur-stab-znamka--1 .kur-stab-znamka-body { color: var(--warn); }
+.kur-stab-znamka--3 .kur-stab-znamka-body { color: var(--good); }
+.kur-stab-tab-obal { overflow-x: auto; margin: 0 0 8px; }
+.kur-stab-tab { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.kur-stab-tab caption { text-align: left; font-size: 12px; color: var(--ink-mut); padding-bottom: 4px; }
+.kur-stab-tab th, .kur-stab-tab td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: bottom; }
+.kur-stab-tab th:first-child { text-align: left; }
+.kur-stab-tab thead th { font-weight: 600; font-size: 12px; color: var(--ink-mut); border-bottom: 1px solid var(--ink); }
+.kur-stab-tab tbody th { font-weight: 400; }
+.kur-stab-tab-moje th, .kur-stab-tab-moje td { font-weight: 700; background: var(--paper2); }
+.kur-stab-pravda { padding-left: 20px; margin: 0 0 12px; }
+.kur-stab-pravda li { margin-bottom: 6px; }
+.kur-stab-zdroje { font-size: 12px !important; color: var(--ink-mut); }
+.kur-stab-tlacitka { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px !important; }
+
+/* blok na samostatné stránce (dokud hru nevkládá src/kurz-lab.js) */
+.kur-stab-blok { margin: 24px 0 8px; padding: 18px 20px 0; border: 1px solid var(--rule2); border-top: 3px solid var(--ink); background: var(--paper); }
+.kur-stranka--stab { max-width: 1040px; }
+
+@media (max-width: 720px) {
+  .kur-stab-dlazdice, .kur-stab-znamky { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kur-stab-grafy { grid-template-columns: minmax(0, 1fr); }
+  .kur-stab-graf-svg { height: 110px; }
+  .kur-stab-blok { padding: 14px 14px 0; margin-left: -8px; margin-right: -8px; }
+  .kur-stab-lista { margin: 16px -14px 0; padding: 8px 14px; }
+  /* vpravo dole má web tlačítko „nahoru“, lišta mu nechává místo */
+  .kur-stab-lista .kur-tlacitko { width: calc(100% - 56px); }
+  .kur-stab-seznam, .kur-stab-karty { grid-template-columns: minmax(0, 1fr); }
+  .kur-stab-skupina-kdo { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kur-stab-op-znak::after { transition: left .12s ease; }
+}
+@media print {
+  .kur-stab-lista { position: static; }
+}
