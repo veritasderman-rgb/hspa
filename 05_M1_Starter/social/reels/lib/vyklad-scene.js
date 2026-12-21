@@ -448,6 +448,14 @@ export function validate(script) {
         else if (b.parts.reduce((a, p) => a + num(p.value), 0) > num(b.total.value) * 1.001) err(`${where}: části dávají víc než celek`);
       }
       if (b.type === 'sloupce' && b.bars?.some(x => x.inner && num(x.inner.value) > num(x.value))) err(`${where}: vnitřní část sloupce je větší než sloupec`);
+      // číslo, které řídí geometrii grafu, musí být totéž číslo jako jeho popisek (ten hlídají citace)
+      const geom = b.type === 'sloupce' ? (b.bars || []).flatMap(x => [x, x.inner].filter(Boolean))
+        : b.type === 'rozpad' ? [b.total, ...(b.parts || [])].filter(Boolean) : [];
+      for (const g of geom) {
+        const shown = String(g.text ?? '').match(NUM)?.[0];
+        if (!shown) err(`${where}: „${g.label}“ nemá v \`text\` číslo, které graf kreslí`);
+        else if (Math.abs(num(normNum(shown)) - num(g.value)) > 1e-9) err(`${where}: „${g.label}“ kreslí ${g.value}, ale popisek říká ${shown}`);
+      }
       if (b.type === 'tok') (b.edges || []).forEach(e => { if (!b.nodes?.some(n => n.id === e.from) || !b.nodes?.some(n => n.id === e.to)) err(`${where}: hrana ${e.from}→${e.to} míří na neznámý uzel`); });
     }
     if (b.voice) {
