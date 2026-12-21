@@ -36,6 +36,7 @@ Každý beat kromě `outro` má:
 - `line` komentář, jak se ukáže v titulcích (číslice, zkratky), 1–4 věty;
 - `spoken` tentýž komentář pro hlas: čísla slovy, zkratky rozepsané, stejný počet vět jako `line`;
 - `source` krátký pramen scény („zákon č. 592/1992 Sb.“, „Ministerstvo zdravotnictví“), když ho scéna má;
+- `tts` (volitelné) text pro hlas s režií ElevenLabs v4: stejná slova jako `spoken`, navíc tagy v hranatých závorkách (`[pause]`, `[seriously]`, `[calmly]`…) a jedno dvě slova VELKÝMI písmeny; když chybí, mluví se `spoken`;
 - `dur` délku v sekundách (před hlasem odhad: slova ÷ 2,3 + 1,5; `--fit-voice` ji přepíše).
 
 Prvky se objevují postupně během řeči. Prvek smí nést `"s": 2` = objev se se začátkem
@@ -61,3 +62,10 @@ druhé věty titulků.
 - Graf nesmí klamat: sloupce jen stejné jednotky a období, rozpad jen skutečné části celku.
   Co se nedá poctivě nakreslit na jednu osu, patří do `karty` nebo `tabulka`.
 - Žádná jména osob. Poslední beat je `outro`.
+
+## Hlas
+
+Celé video se namlouvá jednou nahrávkou (odstavec = beat, mezi odstavci `[pause]`), aby tón držel pohromadě.
+Na beaty se dělí podle časů slov z ElevenLabs; když je služba nevrátí, podle pauz tak, aby tempo řeči
+vyšlo ve všech beatech stejně (ověřeno na 68 nahrávkách s časy slov). Mezi scénami není žádný přechodový zvuk.
+Video smí mít nejvýš 110 s.

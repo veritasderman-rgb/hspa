@@ -560,3 +560,9 @@ do gitu; graf, který na jednu osu dává různé jednotky, roky nebo základy (
 podprocesy po 150 snímcích; preview nasazení větví `claude/**` je vypnuté, nahrávání do Blob
 tedy jde až po merge do main.
 
+
+## 2026-12-21 · Videa kurzu: všech osm modulů, opravy textu po revizi
+
+- Text kurzu prošel revizí po modulech proti primárním zdrojům: 110 oprav (chybné paragrafy a data, nedoložená tvrzení vypuštěna, doplněné odkazy a roky, dvě kvízové položky). Dvě navržené opravy o pohotovosti jsme zamítli, vycházely ze znění zákona před novelou č. 290/2025 Sb.
+- 112 videí (16:9, hlas vydavatele, ElevenLabs v4 s režijními tagy). Přechodový „švih“ mezi scénami byl odstraněn na pokyn vydavatele (zněl jako odfrknutí); nevracet.
+- Videa citují věty kurzu doslova, proto se oprava textu a scénáře mění vždy v jednom PR.
