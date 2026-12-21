@@ -9,7 +9,7 @@
 export const DNI_HRY = 8;
 export const CENA = Object.freeze({ rozhovor: 2, seznam: 2, telefon: 1, test: 1, karantena: 1, izolace: 1 });
 /** Vlastnosti smyšlené nemoci (dny). */
-export const NEMOC = Object.freeze({ inkubaceOd: 2, inkubaceDo: 4, nakazlivaPred: 1, nakazlivaPo: 5, testOd: 2, testDo: 8, karantena: 5 });
+export const NEMOC = Object.freeze({ inkubaceOd: 2, inkubaceDo: 4, nakazlivaPred: 1, nakazlivaPo: 5, testOd: 2, testDo: 7, karantena: 5 });
 /** Body za jednotlivé části, dohromady 100. */
 export const VAHY = Object.freeze({ prenosy: 40, dohledani: 20, udalost: 15, zdroj: 10, primerenost: 15 });
 /** Podíl odvratitelných nákaz, od kterého je za zastavené přenosy plný počet. */
@@ -302,7 +302,8 @@ const jePripad = c => c.potvrzen !== null || c.priznaky !== null;
 export function jeNemocny(c) {
   if (c.potvrzen !== null) return true;
   if (c.priznaky === null) return false;
-  return !c.testy.some(t => t.vysledek === false && t.den >= c.priznaky);
+  // negativní test podezření vyvrátí, jen když byl odebraný v době, kdy by nákazu ukázal
+  return !c.testy.some(t => t.vysledek === false && t.den >= c.priznaky && t.den <= c.priznaky + NEMOC.nakazlivaPo);
 }
 /** Je opatření v platnosti? */
 export const vOpatreni = (h, id) => { const o = zaznam(h, id).opatreni; return o && h.den <= o.do ? o.typ : null; };

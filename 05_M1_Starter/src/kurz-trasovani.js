@@ -141,7 +141,7 @@ function krivkaSvg(pripad, dny, vrstvy, popis, sirka = 520) {
 /** Strom přenosů jako vnořený seznam: čte se i čtečkou, větve kreslí CSS. */
 function stromHtml(data, h, u, hloubka = 0) {
   const o = data.obyvatele.find(q => q.id === u.id), stav = h.vi.lide[u.id];
-  const vedeli = stav && (stav.potvrzen !== null || J.jeNemocny(stav)), op = stav?.historie.length;
+  const op = stav?.historie.length, vedeli = stav && (stav.potvrzen !== null || J.jeNemocny(stav) || op || h.vi.zdroj === u.id);
   const kde = hloubka === 0 ? 'nákazu přinesl odjinud' : `${J.datum(h.pripad, u.den)} · ${data.mista.find(m => m.id === u.misto)?.typ.match(/dum|bytovka/) ? 'doma' : e(data.mista.find(m => m.id === u.misto)?.kde || u.misto)}`;
   return `<li><span class="ktr-uzel${u.naAkci ? ' ktr-uzel--akce' : ''}${vedeli ? '' : ' ktr-uzel--skryty'}">${ikona(op ? stav.historie.at(-1).typ : vedeli ? 'nemocny' : 'kontakt', op ? 'pod opatřením' : vedeli ? 'víte o něm' : 'nevíte o něm')}<b>${e(o.jmeno)}</b> <small>${kde.replace('přinesl', 'přinesl/a')}${vedeli ? '' : ' · neodhalen/a'}</small></span>${u.deti.length ? `<ul>${u.deti.map(d => stromHtml(data, h, d, hloubka + 1)).join('')}</ul>` : ''}</li>`;
 }
@@ -287,7 +287,7 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
     const tahy = nem ? ['rozhovor', 'izolace', ...(c.potvrzen === null ? ['test'] : [])] : ['telefon', 'test', 'karantena', ...(c.priznaky !== null ? ['rozhovor'] : [])];
     const fakta = [`<li>${e(proc(id))}</li>`];
     if (op) fakta.push(`<li>${op === 'izolace' ? 'Izolace' : 'Karanténa'} do ${e(dne(c.opatreni.do))}</li>`);
-    for (const t of c.testy) fakta.push(`<li>Test z ${e(dne(t.den))}: ${t.vysledek === null ? 'výsledek zítra ráno' : t.vysledek ? '<b>pozitivní</b>' : 'negativní. Den po nákaze by ji test ještě neukázal.'}</li>`);
+    for (const t of c.testy) fakta.push(`<li>Test z ${e(dne(t.den))}: ${t.vysledek === null ? 'výsledek zítra ráno' : t.vysledek ? '<b>pozitivní</b>' : 'negativní. Den po nákaze by ji test ještě neukázal, dlouho po nemoci už taky ne.'}</li>`);
     let okna = '';
     if (c.rozhovor !== null) {
       const w = J.okna(c), mo = Object.values(h.vi.setkani).filter(s => s.znami.includes(id));
@@ -376,7 +376,7 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
       <p>Každý den máte jen omezený počet hodin týmu. Hraje se ${J.DNI_HRY} dní.</p>
       <fieldset class="ktr-urovne"><legend>Obtížnost</legend>${data.urovne.map(u => `<label><input type="radio" name="ktr-uroven" value="${u.id}"${u.id === uroven ? ' checked' : ''}><span><b>${e(u.nazev)}</b><small>${e(u.popis)}${pamet.nejlepsi?.[u.id] ? ` Zatím nejvíc ${pamet.nejlepsi[u.id]} bodů.` : ''}</small></span></label>`).join('')}</fieldset>
       <div class="ktr-tahy">${ma ? '<button type="button" class="ktr-tah ktr-tah--hlavni" data-pokracuj>Pokračovat v rozehrané hře</button>' : ''}<button type="button" class="ktr-tah${ma ? '' : ' ktr-tah--hlavni'}" data-zacni>${ma ? 'Nový případ' : 'Přijmout případ'}</button></div>
-      <details class="ktr-legenda"><summary>Jak se nemoc v téhle hře chová</summary><ul><li>Od nákazy k příznakům uplynou 2 až 4 dny.</li><li>Člověk nakažuje od dne před příznaky do pátého dne po nich.</li><li>Lékař nemocného ohlásí den nebo dva po začátku příznaků. Část lidí nemoc přechází a k lékaři nejde.</li><li>Test nákazu ukáže nejdřív druhý den po ní, výsledek je ráno.</li><li>Dva obyvatelé mají jen obyčejnou rýmu.</li></ul></details></div>`;
+      <details class="ktr-legenda"><summary>Jak se nemoc v téhle hře chová</summary><ul><li>Od nákazy k příznakům uplynou 2 až 4 dny.</li><li>Člověk nakažuje od dne před příznaky do pátého dne po nich.</li><li>Lékař nemocného ohlásí den nebo dva po začátku příznaků. Část lidí nemoc přechází a k lékaři nejde.</li><li>Test nákazu ukáže nejdřív druhý den po ní a nejpozději týden po příznacích, výsledek je ráno.</li><li>Dva obyvatelé mají jen obyčejnou rýmu.</li></ul></details></div>`;
     aktualizujSvet();
   }
 
