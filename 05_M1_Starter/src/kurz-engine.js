@@ -330,10 +330,13 @@ export function nactiKroky(storage) {
   } catch { return {}; }
 }
 
-/** Nový stav po otevření kroku (nemění vstup). */
+/**
+ * Nový stav po otevření kroku (nemění vstup). Přehled modulu uloženou pozici
+ * nepřepisuje, jinak by návrat na vstupní stránku modulu smazal „Pokračovat“.
+ */
 export function zapisKrok(stav, modulId, krokId) {
   const s = stav[modulId] || { krok: '', videne: [] };
-  return { ...stav, [modulId]: { krok: krokId, videne: s.videne.includes(krokId) ? s.videne : [...s.videne, krokId] } };
+  return { ...stav, [modulId]: { krok: krokId === 'prehled' && s.krok ? s.krok : krokId, videne: s.videne.includes(krokId) ? s.videne : [...s.videne, krokId] } };
 }
 
 /**

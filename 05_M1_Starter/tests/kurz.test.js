@@ -206,6 +206,10 @@ test('kroky modulu: přehled, lekce s videi, souvislosti a kvíz', async () => {
   stav = zapisKrok(stav, 'penize', 'l2');
   stav = zapisKrok(stav, 'penize', 'l1');
   assert.deepEqual(stav.penize, { krok: 'l1', videne: ['l1', 'l2'] });
+  // Přehled pozici nepřepíše: „Pokračovat“ vydrží i po návratu na vstupní stránku modulu.
+  stav = zapisKrok(stav, 'penize', 'prehled');
+  assert.deepEqual(stav.penize, { krok: 'l1', videne: ['l1', 'l2', 'prehled'] });
+  assert.equal(zapisKrok({}, 'uhrady', 'prehled').uhrady.krok, 'prehled');
   const uloziste = { getItem: k => (k === KLIC_KROKY ? JSON.stringify(stav) : null) };
   assert.deepEqual(nactiKroky(uloziste), stav);
   assert.deepEqual(nactiKroky({ getItem: () => '{rozbité' }), {});
