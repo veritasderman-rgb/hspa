@@ -422,3 +422,38 @@ test('mapa kurzu: každý modul právě jednou, hrany jen mezi sousedy a s popis
   assert.ok(validujMapuKurzu({ ...MAPA_KURZU, hrany: [['penize', 'stret-zajmu', 'daleko']] }, kurz.moduly).some(c => c.includes('sousedními')));
   assert.ok(validujMapuKurzu(MAPA_KURZU, [...kurz.moduly, { id: 'novy-modul' }]).some(c => c.includes('novy-modul')));
 });
+
+/* ---------- Výzvy „Vyzkoušejte si“ ---------- */
+
+test('data/kurz-nastroje.json: cíle existují, nejsou pod heslem a výzvy mají jednotný tvar', async () => {
+  const { validujNastroje, jePodHeslem, nastrojeLekce } = await import('../src/kurz-engine.js');
+  const nastroje = cti('data/kurz-nastroje.json');
+  const stranky = new Set(fs.readdirSync(ROOT).filter(f => f.endsWith('.html')));
+  assert.deepEqual(validujNastroje(nastroje, kurz, { stranky, indikatory: ref.indikatory }), []);
+  // Stejná pravidla jako middleware.js: srovnávač pojišťoven je pod heslem, atlas pojištěnců ne.
+  const middleware = fs.readFileSync(path.join(ROOT, 'middleware.js'), 'utf8');
+  for (const cesta of ['/pojistovny.html', '/pojistovny-:path*', '/pojistovna.html']) assert.ok(middleware.includes(`'${cesta}'`), `middleware chrání ${cesta}`);
+  for (const h of ['pojistovny.html', 'pojistovny-penize.html', 'pojistovna.html?zp=111', 'pojistovny-prispevky.html#x']) assert.ok(jePodHeslem(h), h);
+  for (const h of ['pojistenci.html', 'kraje.html', 'poplatky.html']) assert.ok(!jePodHeslem(h), h);
+  const spatne = { moduly: { penize: [
+    { lekce: 1, href: 'pojistovny-penize.html', nazev: 'Srovnávač', vyzva: 'Otevřete srovnávač pojišťoven a porovnejte dvě pojišťovny mezi sebou.', druh: 'data' },
+    { lekce: 99, href: 'kraje.html', nazev: 'Kraje', vyzva: 'Vyberte kraj a porovnejte ho s průměrem celé republiky v tabulce.', druh: 'mapa' },
+    { lekce: 2, href: 'neexistuje.html', nazev: 'Nic', vyzva: 'Otevřete stránku, která v repozitáři vůbec není, a zkuste ji najít.', druh: 'data' },
+    { lekce: 2, href: 'https://example.com/', nazev: 'Cizí web', vyzva: 'Otevřete cizí web a přečtěte si na něm něco úplně jiného než kurz.', druh: 'data' },
+    { lekce: 3, href: 'indicator.html?id=neni_takovy', nazev: 'Indikátor', vyzva: 'Rozbalte kartu (details.oz-inf[data-diag="A69"]) a přečtěte poznámku pod ní.', druh: 'data' },
+  ] } };
+  const chyby = validujNastroje(spatne, kurz, { stranky, indikatory: ref.indikatory }).join('\n');
+  for (const cast of ['pod heslem', 'lekce mimo rozsah', 'v repu není', 'vnější odkaz', 'indikátor neni_takovy', 'technický selektor']) assert.ok(chyby.includes(cast), cast);
+  assert.ok(nastrojeLekce(nastroje, 'penize', 3).length >= 1);
+  assert.deepEqual(nastrojeLekce(nastroje, 'penize', 99), []);
+});
+
+test('blok Vyzkoušejte si: odkaz v nové záložce, adresa v textu je odkaz, text je escapovaný', async () => {
+  const { vyzkousejteHtml } = await import('../src/kurz-engine.js');
+  assert.equal(vyzkousejteHtml([]), '');
+  const html = vyzkousejteHtml([{ lekce: 1, href: 'kraje.html', nazev: 'Krajský <pohled>', druh: 'mapa', vyzva: 'Vyberte kraj. Pak otevřete indicator.html?id=nadeje_doziti_total a porovnejte.', proc: 'Ověříte si rozdíly.' }], new Map([['nadeje_doziti_total', 'Naděje dožití']]));
+  assert.ok(html.includes('Vyzkoušejte si') && html.includes('Krajský &lt;pohled&gt;'));
+  assert.ok(html.includes('<a href="indicator.html?id=nadeje_doziti_total" target="_blank" rel="noopener">indikátor „Naděje dožití“</a>'));
+  assert.equal((html.match(/target="_blank" rel="noopener"/g) || []).length, 3);
+  assert.ok(vyzkousejteHtml([{ lekce: 1, href: 'https://www.nedovarenytapir.cz/#/prirucka', nazev: 'Tapír', druh: 'dokument', vyzva: 'Přečtěte si příručku.' }]).includes('na webu Nedovařený tapír'));
+});

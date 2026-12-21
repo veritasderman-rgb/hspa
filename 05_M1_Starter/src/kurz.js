@@ -17,6 +17,7 @@ import {
   krokyModulu, platnyKrok, nactiKroky, zapisKrok, prehravacHtml, KLIC_KROKY,
   jeHotovo, ocistiJmeno, EMAIL_RE, nactiUcastnika, nactiCertifikaty, slucCertifikaty, teloPostupu,
   KLIC_EMAIL, KLIC_UCASTNIK, KLIC_CERTIFIKATY, cislovkyModulu, MAPA_KURZU,
+  nastrojeLekce, vyzkousejteHtml,
 } from './kurz-engine.js';
 
 const $ = id => document.getElementById(id);
@@ -252,6 +253,7 @@ function wireBrana(kde, poOdemceni) {
 let VIDEA = null;
 let MAPY = null;
 let GRAFIKY = null;
+let NASTROJE = null;
 // Přepnutí kroku v právě zobrazeném modulu (nastaví renderModul).
 let prepniKrok = null;
 let modulKroku = null;
@@ -485,6 +487,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
         ${prehravacHtml(k.videa)}
         ${k.videa.length ? `<h3 class="kur-cteni-nadpis">${obrazky.size ? 'Výklad se zdroji a obrázky' : 'Totéž k přečtení, se zdroji'}</h3>` : ''}
         <div class="kur-oddil">${(o.odstavce || []).map((p, j) => `<p>${t(p)}</p>${(obrazky.get(j) || []).map(grafikaHtml).join('')}`).join('')}</div>
+        ${vyzkousejteHtml(nastrojeLekce(NASTROJE, m.id, k.lekce), nazvy.indikatory)}
         ${mapa ? `<div class="kur-kde" data-mapa-pro="${k.id}"><h3 class="kur-cteni-nadpis">Kde jsme na mapě modulu</h3>${mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní vás přenesou jinam.' }, { zvyraznit: k.lekce, napoveda: 'Klikněte na prvek a přejděte do lekce, kde se probírá.' })}</div>` : ''}`;
     }
     if (k.typ === 'praxe') {
@@ -781,6 +784,7 @@ async function zobraz() {
     if (!VIDEA) { try { VIDEA = await nactiJson('data/kurz-videa.json'); } catch { VIDEA = { videa: [] }; } }
     if (!MAPY) { try { MAPY = await nactiJson('data/kurz-mapy.json'); } catch { MAPY = { moduly: {} }; } }
     if (!GRAFIKY) { try { GRAFIKY = await nactiJson('data/kurz-grafiky.json'); } catch { GRAFIKY = { moduly: {} }; } }
+    if (!NASTROJE) { try { NASTROJE = await nactiJson('data/kurz-nastroje.json'); } catch { NASTROJE = { moduly: {} }; } }
     renderModul(DATA, index, postup, odemceno, NAZVY);
   }
   window.scrollTo(0, 0);

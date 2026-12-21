@@ -726,3 +726,92 @@ export function validujGrafiky(obrazky, modul) {
   for (const [l, n] of Object.entries(naLekci)) if (n > 3) err(`lekce ${l}: víc než 3 obrázky`);
   return chyby;
 }
+
+/* ---------- Výzvy „Vyzkoušejte si“ pod textem lekce (data/kurz-nastroje.json) ---------- */
+
+export const DRUHY_NASTROJU = { kalkulacka: 'Kalkulačka', mapa: 'Mapa', model: 'Model', vyhledavac: 'Vyhledávač', data: 'Data', dokument: 'Dokument', hra: 'Hra' };
+/** Jediný cíl mimo web: výuková aplikace Nedovařený tapír (adresy za #/). */
+export const TAPIR_URL = 'https://www.nedovarenytapir.cz/#/';
+/** Stránky pod heslem (middleware.js): srovnávač pojišťoven. Do výzev nepatří. */
+export const jePodHeslem = href => /^pojistovn(y|a)([-.?#]|$)/.test(String(href || ''));
+
+const ODKAZ_STRANKY = /\b([a-z0-9][a-z0-9_-]*\.html(?:[?#][A-Za-z0-9_=&%.-]+)?)/g;
+const jeTapir = href => typeof href === 'string' && href.startsWith(TAPIR_URL) && /^[a-z0-9/?=_-]+$/i.test(href.slice(TAPIR_URL.length));
+const idIndikatoru = href => /^indicator\.html\?id=([a-z0-9_]+)/.exec(href)?.[1] || /^indikator-([a-z0-9_]+)\.html/.exec(href)?.[1] || null;
+
+/** Výzvy jedné lekce (lekce = pořadí od 1). */
+export function nastrojeLekce(nastroje, modulId, lekce) {
+  return (nastroje?.moduly?.[modulId] || []).filter(n => n.lekce === lekce);
+}
+
+/**
+ * Blok „Vyzkoušejte si“. Adresa stránky webu napsaná ve výzvě se stane odkazem;
+ * `nazvyIndikatoru` (Map id → název) dá odkazu na indikátor lidské jméno.
+ * Stránky se otevírají v nové záložce, aby čtenář nepřišel o místo v lekci.
+ */
+export function vyzkousejteHtml(seznam, nazvyIndikatoru = null) {
+  if (!seznam?.length) return '';
+  const odkazVTextu = (cele, href) => {
+    if (jePodHeslem(href)) return cele;
+    const id = idIndikatoru(href);
+    const text = id ? `indikátor ${nazvyIndikatoru?.get?.(id) ? `„${nazvyIndikatoru.get(id)}“` : id}` : href;
+    return `<a href="${href}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
+  };
+  const polozka = n => `
+      <li class="kur-zkus-polozka">
+        <p class="kur-zkus-hlava"><span class="kur-zkus-druh">${escapeHtml(DRUHY_NASTROJU[n.druh] || 'Nástroj')}</span> <a class="kur-zkus-nazev" href="${escapeHtml(n.href)}" target="_blank" rel="noopener">${escapeHtml(n.nazev)}</a></p>
+        <p class="kur-zkus-vyzva">${escapeHtml(n.vyzva).replace(ODKAZ_STRANKY, odkazVTextu)}</p>
+        ${n.proc ? `<p class="kur-zkus-proc">${escapeHtml(n.proc)}</p>` : ''}
+        <p class="kur-zkus-akce"><a class="kur-tlacitko kur-tlacitko--odkaz" href="${escapeHtml(n.href)}" target="_blank" rel="noopener">Otevřít${jeTapir(n.href) ? ' na webu Nedovařený tapír' : ''} <span aria-hidden="true">↗</span><span class="kur-sr"> (nová záložka)</span></a></p>
+      </li>`;
+  return `
+    <section class="kur-zkus" aria-label="Vyzkoušejte si">
+      <h3 class="kur-zkus-nadpis">Vyzkoušejte si</h3>
+      <ul class="kur-zkus-seznam">${seznam.map(polozka).join('')}</ul>
+    </section>`;
+}
+
+/**
+ * Kontrola výzev. Vrací pole chyb (prázdné = v pořádku).
+ * ref.stranky = Set souborů *.html v kořeni webu, ref.indikatory = Set id indikátorů (obojí volitelné).
+ */
+export function validujNastroje(nastroje, kurz, ref = {}) {
+  const chyby = [];
+  const moduly = new Map((kurz?.moduly || []).map(m => [m.id, m]));
+  if (!nastroje?.moduly || typeof nastroje.moduly !== 'object') return ['výzvy nemají pole moduly'];
+  const overStranku = (href, kde) => {
+    if (jePodHeslem(href)) { chyby.push(`${kde}: stránka ${href} je pod heslem`); return; }
+    const soubor = href.split(/[?#]/)[0];
+    if (!/^[a-z0-9][a-z0-9_-]*\.html$/.test(soubor)) { chyby.push(`${kde}: ${href} není stránka webu`); return; }
+    if (ref.stranky && !ref.stranky.has(soubor)) chyby.push(`${kde}: stránka ${soubor} v repu není`);
+    const id = idIndikatoru(href);
+    if (id && ref.indikatory && !ref.indikatory.has(id)) chyby.push(`${kde}: indikátor ${id} neexistuje`);
+    if (soubor === 'indicator.html' && !id) chyby.push(`${kde}: indicator.html bez ?id=`);
+  };
+  for (const [mid, seznam] of Object.entries(nastroje.moduly)) {
+    const m = moduly.get(mid);
+    if (!m) { chyby.push(`${mid}: modul v kurzu není`); continue; }
+    if (!Array.isArray(seznam) || !seznam.length) { chyby.push(`${mid}: prázdný seznam výzev`); continue; }
+    const naLekci = {};
+    seznam.forEach((n, i) => {
+      const kde = `${mid} výzva ${i + 1}`;
+      if (!Number.isInteger(n?.lekce) || n.lekce < 1 || n.lekce > m.lekce.length) { chyby.push(`${kde}: lekce mimo rozsah 1..${m.lekce.length}`); return; }
+      naLekci[n.lekce] = (naLekci[n.lekce] || 0) + 1;
+      if (typeof n.href !== 'string') chyby.push(`${kde}: chybí href`);
+      else if (/^https?:/.test(n.href)) { if (!jeTapir(n.href)) chyby.push(`${kde}: vnější odkaz smí vést jen na ${TAPIR_URL}`); }
+      else overStranku(n.href, kde);
+      if (!jeText(n.nazev, 90) || n.nazev.length < 3) chyby.push(`${kde}: název 3 až 90 znaků`);
+      if (!jeText(n.vyzva, 420) || n.vyzva.length < 40) chyby.push(`${kde}: výzva 40 až 420 znaků`);
+      else {
+        if (!/^\p{Lu}/u.test(n.vyzva)) chyby.push(`${kde}: výzva začíná velkým písmenem`);
+        if (/[#.][a-z]+[A-Z][A-Za-z]*|\[data-|details\./.test(n.vyzva.replace(ODKAZ_STRANKY, ''))) chyby.push(`${kde}: výzva obsahuje technický selektor`);
+        for (const [, href] of n.vyzva.matchAll(ODKAZ_STRANKY)) overStranku(href, `${kde} (odkaz v textu)`);
+      }
+      if (n.proc !== undefined && !jeText(n.proc, 160)) chyby.push(`${kde}: proc nejvýš 160 znaků`);
+      if (!DRUHY_NASTROJU[n.druh]) chyby.push(`${kde}: neznámý druh ${n.druh}`);
+      if (/(MUDr\.|prof\.|doc\.|Ing\.)\s+[A-ZÁ-Ž]/.test(JSON.stringify(n))) chyby.push(`${kde}: možné jméno osoby`);
+    });
+    for (const [l, pocet] of Object.entries(naLekci)) if (pocet > 2) chyby.push(`${mid}: lekce ${l} má víc než 2 výzvy`);
+  }
+  return chyby;
+}

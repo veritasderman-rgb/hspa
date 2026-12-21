@@ -1,0 +1,495 @@
+{
+ "popis": "Výzvy „Vyzkoušejte si“ pod textem lekcí kurzu: interaktivní a datové stránky webu, kde si čtenář látku lekce ověří sám. Klíč = id modulu; lekce = pořadí od 1. Cíl musí být veřejná stránka webu (ne pod heslem) nebo Nedovařený tapír; hlídá validujNastroje v src/kurz-engine.js. Adresa stránky webu napsaná ve výzvě (indicator.html?id=…) se vykreslí jako odkaz.",
+ "moduly": {
+  "penize": [
+   {
+    "lekce": 3,
+    "href": "pojistenci.html",
+    "nazev": "Atlas pojištěnců",
+    "vyzva": "U tržních podílů vyberte svůj kraj a sledujte v grafu, jak se za sledované roky měnil podíl jednotlivých pojišťoven.",
+    "proc": "Ověříte si, že postavení pojišťoven se liší podle kraje a v čase se posouvá.",
+    "druh": "data"
+   },
+   {
+    "lekce": 4,
+    "href": "financovani.html",
+    "nazev": "Financování zdravotnictví",
+    "vyzva": "Projděte diagram toku peněz a potom v časové řadě výdajů najeďte na sloupce a porovnejte, jak rostly jednotlivé segmenty.",
+    "proc": "Uvidíte, kam jde největší díl peněz; stránka pracuje se starším odhadem, než jsou čísla v lekci.",
+    "druh": "data"
+   },
+   {
+    "lekce": 5,
+    "href": "poplatky.html#kontrola",
+    "nazev": "Poplatky u lékaře",
+    "vyzva": "Vyberte situaci z ordinace, odpovězte na otázky kontroly a zjistěte, zda po vás lékař smí platbu chtít.",
+    "proc": "Ověříte si na konkrétním případu, kde končí povolený poplatek a začíná neoprávněná platba.",
+    "druh": "vyhledavac"
+   }
+  ],
+  "uhrady": [
+   {
+    "lekce": 1,
+    "href": "jak-se-rozhoduje.html",
+    "nazev": "Jak se rozhoduje",
+    "vyzva": "Najděte koleje pro zdravotní výkony a pro úhrady péče a porovnejte, kdo v nich navrhuje, kdo rozhoduje a kde se výsledek vyhlašuje.",
+    "proc": "Uvidíte, jak na sebe navazují seznam výkonů, dohodovací řízení a úhradová vyhláška.",
+    "druh": "model"
+   },
+   {
+    "lekce": 2,
+    "href": "dohodovaci-rizeni.html",
+    "nazev": "Dohodovací řízení — datová podpora",
+    "vyzva": "Vyberte dimenzi, otevřete některou datovou sadu a zjistěte, z jakých údajů mohou strany u vyjednávacího stolu vycházet.",
+    "proc": "Poznáte, o jaká data se opírá jednání v jednotlivých segmentech péče.",
+    "druh": "data"
+   },
+   {
+    "lekce": 3,
+    "href": "vyhlaska.html",
+    "nazev": "Úhradová vyhláška: hra",
+    "vyzva": "Zkuste si roli ministra: nastavte posuvníky růstu jednotlivým segmentům a sledujte, kolik dohod uzavřete a kdo bude protestovat.",
+    "proc": "Zažijete, proč se vyhláška u různých poskytovatelů liší; jde o modelovou hru, ne o predikci.",
+    "druh": "hra"
+   },
+   {
+    "lekce": 5,
+    "href": "reditel.html",
+    "nazev": "Rok ředitele nemocnice: hra",
+    "vyzva": "Veďte modelovou nemocnici: rozhodněte o platech, přesčasech a odděleních a sledujte dopad na hospodaření, personál i pacienty.",
+    "proc": "Vyzkoušíte si, jak úhrady a jejich limity tlačí na chování poskytovatele.",
+    "druh": "hra"
+   }
+  ],
+  "leky-technologie": [
+   {
+    "lekce": 1,
+    "href": "jak-se-rozhoduje.html",
+    "nazev": "Jak se rozhoduje",
+    "vyzva": "Najděte kolej pro ceny a úhrady léků, projděte, kdo v ní navrhuje a rozhoduje, a porovnejte ji s kolejí zdravotních výkonů.",
+    "proc": "Upevníte si, že o ceně a úhradě léku se rozhoduje jinou cestou než o výkonech.",
+    "druh": "model"
+   },
+   {
+    "lekce": 5,
+    "href": "indicator.html?id=vypadky_leciv_aktivni",
+    "nazev": "Aktivní výpadky léčiv",
+    "vyzva": "Projděte graf vývoje aktivních výpadků léčiv po letech a v metodice pod ním zjistěte, co přesně se do nich počítá.",
+    "proc": "Zasadíte aktuální počet výpadků do delší řady a ověříte, co číslo měří.",
+    "druh": "data"
+   }
+  ],
+  "kdo-rozhoduje": [
+   {
+    "lekce": 1,
+    "href": "jak-se-rozhoduje.html",
+    "nazev": "Jak se rozhoduje",
+    "vyzva": "Projděte koleje rozhodování a najděte, ve kterých má poslední slovo ministerstvo a ve kterých rozhoduje někdo jiný.",
+    "proc": "Ověříte si, kde ministerstvo samo píše pravidla a kde pravomoc leží jinde.",
+    "druh": "model"
+   },
+   {
+    "lekce": 5,
+    "href": "pracovni-skupiny.html",
+    "nazev": "Pracovní skupiny MZ",
+    "vyzva": "V síti skupin přepněte sílu vazeb a potom si projděte, kolik orgánů spojují lidé, kteří sedí ve více skupinách najednou.",
+    "proc": "Na vlastní oči uvidíte překryvy, přes které se mezi orgány šíří informace.",
+    "druh": "mapa"
+   }
+  ],
+  "sit-dostupnost": [
+   {
+    "lekce": 3,
+    "href": "indicator.html?id=cekaci_doba_kycel",
+    "nazev": "Čekací doba na kyčelní kloub",
+    "vyzva": "Prohlédněte si graf vývoje čekací doby na náhradu kyčle a v metodice zjistěte, odkud údaj pochází a co měří.",
+    "proc": "Uvidíte, jak se čekání vyvíjelo vůči limitu z nařízení a jak opatrně číslo číst.",
+    "druh": "data"
+   },
+   {
+    "lekce": 4,
+    "href": "pohotovosti.html",
+    "nazev": "Nejbližší pohotovost",
+    "vyzva": "Zadejte svou obec, vyberte druh pohotovosti a zjistěte, která nejbližší má právě otevřeno a jak je to k ní daleko.",
+    "proc": "Ověříte si, jak síť pohotovostí po reformě vypadá z místa, kde žijete.",
+    "druh": "vyhledavac"
+   },
+   {
+    "lekce": 5,
+    "href": "kraje.html",
+    "nazev": "Krajský pohled",
+    "vyzva": "V nabídce ukazatelů vyberte lékaře nebo zdravotní sestry na obyvatele a najděte svůj kraj na mapě a v žebříčku.",
+    "proc": "Poznáte, co národní průměr o kapacitách zakrývá.",
+    "druh": "mapa"
+   }
+  ],
+  "primarni-pece-prevence": [
+   {
+    "lekce": 4,
+    "href": "simulator.html",
+    "nazev": "Simulátor pák",
+    "vyzva": "Zapněte výkonovou bonifikaci praktiků a adresné zvaní na screening a sledujte, na které ukazatele a jakým směrem působí.",
+    "proc": "Porovnáte, co od bonusů a zvaní k prevenci čeká evidence a kde dává jen směr.",
+    "druh": "model"
+   },
+   {
+    "lekce": 5,
+    "href": "kraje.html",
+    "nazev": "Krajský pohled",
+    "vyzva": "V nabídce ukazatelů vyberte pokrytí preventivní prohlídkou u praktika a najděte svůj kraj v žebříčku.",
+    "proc": "Ověříte si krajské rozdíly v prohlídkách; mapa může mít jiný rok a výpočet než lekce.",
+    "druh": "mapa"
+   }
+  ],
+  "mereni-vykonu": [
+   {
+    "lekce": 1,
+    "href": "stav.html",
+    "nazev": "Stav českého zdravotnictví",
+    "vyzva": "V přehledu indikátorů přepínejte filtr oblasti mezi výsledky, výstupy, procesy a strukturami a porovnejte, co v nich najdete.",
+    "proc": "Upevníte si, na jakou otázku odpovídá každá ze čtyř oblastí rámce.",
+    "druh": "data"
+   },
+   {
+    "lekce": 2,
+    "href": "kviz.html",
+    "nazev": "Kvíz o českém zdravotnictví",
+    "vyzva": "Tipněte v kvízu, kde je Česko nad a kde pod průměrem OECD, a po každé odpovědi si prohlédněte skutečné hodnoty.",
+    "proc": "Otestujete si, zda vás nesvádí některá z obou zkratek o české péči.",
+    "druh": "hra"
+   },
+   {
+    "lekce": 3,
+    "href": "kvalita-pece.html#cqCatalogH",
+    "nazev": "Kvalita péče",
+    "vyzva": "V katalogu ukazatelů rozbalte cestu onkologického pacienta a přečtěte si, co jednotlivá měření znamenají pro pacienta.",
+    "proc": "Uvidíte, co data o organizaci onkologické péče sledují a jak je vykládat.",
+    "druh": "data"
+   },
+   {
+    "lekce": 4,
+    "href": "indicator.html?id=nadeje_doziti_total",
+    "nazev": "Naděje dožití při narození",
+    "vyzva": "Projděte graf trendu, porovnejte hodnotu s benchmarkem a v metodice najděte, který směr se považuje za příznivý.",
+    "proc": "Vyzkoušíte si tři otázky na jednom indikátoru: srovnání, vývoj a směr.",
+    "druh": "data"
+   }
+  ],
+  "jak-vznika-zmena": [
+   {
+    "lekce": 2,
+    "href": "legislativa.html",
+    "nazev": "Legislativní radar",
+    "vyzva": "Vyhledejte v radaru předpis, který vás zajímá, a přepínáním fází zjistěte, které návrhy jsou právě v připomínkách.",
+    "proc": "Uvidíte, v jaké fázi se dá na připravovaný předpis ještě reagovat.",
+    "druh": "vyhledavac"
+   },
+   {
+    "lekce": 3,
+    "href": "legislativa.html",
+    "nazev": "Legislativní radar",
+    "vyzva": "Sjeďte k oddílu o změnách, které se do zákona dostaly až ve Sněmovně, a otevřete u některého tisku odkaz na sněmovní dokument.",
+    "proc": "Ověříte si v citaci, jak vypadá pozměňovací návrh mimo předmět původního zákona.",
+    "druh": "dokument"
+   },
+   {
+    "lekce": 5,
+    "href": "model-systemu.html",
+    "nazev": "Model systému",
+    "vyzva": "Vyberte v mapě páku, stiskněte „Zatlačit na páku“ a sledujte, co všechno po směru vazeb ovlivňuje.",
+    "proc": "Promyslíte si, na co navazuje změna, kterou chcete prosadit, a koho se dotkne.",
+    "druh": "model"
+   }
+  ],
+  "verejne-zdravi": [
+   {
+    "lekce": 2,
+    "href": "ochrana-zdravi.html#infekce",
+    "nazev": "Ochrana veřejného zdraví",
+    "vyzva": "V oddílu o hlídaných infekcích rozbalte některou nemoc a prohlédněte si, jak se počet hlášených případů vyvíjel.",
+    "proc": "Uvidíte, k čemu slouží hlášení, které začíná v ordinaci.",
+    "druh": "data"
+   },
+   {
+    "lekce": 3,
+    "href": "ochrana-zdravi.html#koupaci-vody",
+    "nazev": "Ochrana veřejného zdraví",
+    "vyzva": "Přepněte graf koupacích vod z počtů hodnocení na podíly a porovnejte poslední sezonu s předchozími.",
+    "proc": "Zasadíte jednu sezonu zákazů koupání do delší řady.",
+    "druh": "data"
+   }
+  ],
+  "prevence-mimo-ordinaci": [
+   {
+    "lekce": 1,
+    "href": "simulator.html",
+    "nazev": "Simulátor pák",
+    "vyzva": "Posuňte páku tabákové daně a sledujte, jak se změní modelový odhad kouření mladých a z jakého zdroje efekt vychází.",
+    "proc": "Vyzkoušíte si nástroj z primordiálního patra, které drží ten, kdo určuje pravidla.",
+    "druh": "model"
+   },
+   {
+    "lekce": 2,
+    "href": "ochrana-zdravi.html#prace",
+    "nazev": "Ochrana veřejného zdraví",
+    "vyzva": "V oddílu o škodlivé práci zjistěte, jakým rizikům jsou lidé vystaveni nejčastěji a ve kterých odvětvích.",
+    "proc": "Doplníte si k pravidlům o kategoriích práce obraz, koho se rizika skutečně týkají.",
+    "druh": "data"
+   },
+   {
+    "lekce": 4,
+    "href": "kraje.html",
+    "nazev": "Krajský pohled",
+    "vyzva": "V nabídce ukazatelů vyberte denní kouření a potom spotřebu alkoholu a porovnejte, jak si v obou stojí váš kraj.",
+    "proc": "Poznáte, že celostátní údaje o tabáku a alkoholu skrývají krajské rozdíly.",
+    "druh": "mapa"
+   }
+  ],
+  "determinanty-zdravi": [
+   {
+    "lekce": 1,
+    "href": "indicator.html?id=mortalita_preventabilni",
+    "nazev": "Indikátor: Preventovatelná mortalita",
+    "vyzva": "Najděte hodnotu za Česko a za EU a v oddílu o metodice zjistěte, která úmrtí se počítají jako preventabilní. Pak otevřete indicator.html?id=mortalita_lecitelna a porovnejte, u kterého z obou ukazatelů je odstup od EU větší.",
+    "druh": "data"
+   },
+   {
+    "lekce": 2,
+    "href": "kraje.html#id=nadeje_doziti_muzi",
+    "nazev": "Krajský pohled",
+    "vyzva": "Klikněte v žebříčku na Ústecký a potom na Středočeský kraj a otevřete rozpad po okresech. Který okres je v každém z nich nejníž a nejvýš a jaké období data pokrývají?",
+    "druh": "mapa"
+   },
+   {
+    "lekce": 3,
+    "href": "indicator.html?id=predcasna_umrti_pm25",
+    "nazev": "Indikátor: Předčasná úmrtí přisouditelná znečištění ovzduší (PM2.5)",
+    "vyzva": "V grafu vývoje v čase najděte roky 2021 a 2023 a porovnejte Česko s průměrem EU. V oddílu o metodice zjistěte, kdo odhad počítá a co do něj vstupuje.",
+    "druh": "data"
+   },
+   {
+    "lekce": 4,
+    "href": "indicator.html?id=zdravotni_gramotnost_omezena",
+    "nazev": "Indikátor: Omezená zdravotní gramotnost dospělých",
+    "vyzva": "Zjistěte, ze kterého šetření a roku hodnota pochází a s čím se srovnává. Pak otevřete indicator.html?id=unmet_need_medical a rozmyslete, proč mohou být obě čísla pravdivá zároveň.",
+    "druh": "data"
+   },
+   {
+    "lekce": 5,
+    "href": "zdravi-2035.html",
+    "nazev": "Plní se Zdraví 2035?",
+    "vyzva": "V tabulce rámcových indikátorů najděte řádek o dlouhodobém omezení aktivit podle příjmových kvintilů. Spočítejte si absolutní a relativní rozdíl ve výchozím roce a v cíli pro rok 2035.",
+    "druh": "data"
+   },
+   {
+    "lekce": 6,
+    "href": "model-systemu.html",
+    "nazev": "Model systému",
+    "vyzva": "Najděte v grafu uzly Sociální determinanty a Nerovnosti ve zdraví a projděte hrany, které do nich vedou a které z nich vycházejí. Které z těchto pák drží ministerstvo zdravotnictví a které někdo jiný?",
+    "druh": "model"
+   }
+  ],
+  "epidemiologie-cisla": [
+   {
+    "lekce": 1,
+    "href": "indicator.html?id=demence_prevalence_lecena",
+    "nazev": "Indikátor: Léčená prevalence demence (65+)",
+    "vyzva": "V oddílu Metodika a definice najděte, kdo je v čitateli a kdo ve jmenovateli. Pak otevřete indicator.html?id=mortalita_inhosp_ami a rozhodněte, zda ukazatel měří úmrtnost, nebo smrtnost.",
+    "druh": "data"
+   },
+   {
+    "lekce": 2,
+    "href": "kraje.html",
+    "nazev": "Krajský pohled",
+    "vyzva": "V nabídce ukazatelů vyberte Mortalita KVN (standardizovaná) a potom Hospitalizace na 100 000 obyvatel. U kterého z nich může pořadí krajů vysvětlit věk obyvatel?",
+    "druh": "mapa"
+   },
+   {
+    "lekce": 3,
+    "href": "ochrana-zdravi.html#souvislosti",
+    "nazev": "Ochrana veřejného zdraví",
+    "vyzva": "Přečtěte si verdikt nad tabulkou a klikněte na dvojici s nejvyšším koeficientem. Kolik bodů graf drží a co mají kraje na jeho okraji společného kromě obou ukazatelů?",
+    "druh": "data"
+   },
+   {
+    "lekce": 4,
+    "href": "kolonoskopie.html#sec-followup",
+    "nazev": "Kolorektální screening: kolonoskopie",
+    "vyzva": "Najděte poslední rok a spočítejte, kolik lidí s pozitivním testem nemá v datech kolonoskopii. V oddílu o čekací době zjistěte, jak dlouho čekali ti, kdo došli.",
+    "druh": "data"
+   },
+   {
+    "lekce": 5,
+    "href": "indicator.html?id=nadumrtnost",
+    "nazev": "Indikátor: Nadúmrtnost (excess mortality)",
+    "vyzva": "V grafu Vývoj v čase najděte rok s nejvyšší hodnotou a v oddílu Metodika a definice zjistěte, proti kterým rokům se počítá. Pak porovnejte indicator.html?id=mortalita_lecitelna a indicator.html?id=mortalita_preventabilni: kde je odstup od EU větší?",
+    "druh": "data"
+   }
+  ],
+  "epidemiologie-nakazy": [
+   {
+    "lekce": 1,
+    "href": "ochrana-zdravi.html#infekce",
+    "nazev": "Ochrana veřejného zdraví",
+    "vyzva": "Rozbalte kartu „Lymeská borelióza a jiné spirochetové infekce“ a přečtěte poznámku o novém kanálu hlášení. Přibylo v roce 2025 nemocných? Pak otevřete kartu „Dávivý kašel“ a porovnejte roky 2023, 2024 a 2025.",
+    "druh": "data"
+   },
+   {
+    "lekce": 2,
+    "href": "ochrana-zdravi.html#respirace",
+    "nazev": "Ochrana veřejného zdraví",
+    "vyzva": "Přepněte tlačítkem ARI / ILI a u obou řad přečtěte větu nad grafem. V grafu vrcholů najděte sezonu s nejvyšším a nejnižším vrcholem a tu nejnižší vysvětlete.",
+    "druh": "data"
+   },
+   {
+    "lekce": 3,
+    "href": "ochrana-zdravi.html#infekce",
+    "nazev": "Ochrana veřejného zdraví",
+    "vyzva": "V kartě „Akutní hepatitida A“ najděte v měsíční řadě, kdy vlna začala a kdy vrcholila, a v krajském rozpadu, kde je soustředěná. Potom v oddílu Kraje vedle sebe seřaďte tabulku podle hepatitidy A.",
+    "druh": "data"
+   },
+   {
+    "lekce": 4,
+    "href": "kraje.html",
+    "nazev": "Krajský pohled",
+    "vyzva": "V nabídce indikátorů vyberte „Proočkovanost MMR (děti, druhá dávka)“ a najděte kraj s nejnižší hodnotou. Pak otevřete indicator.html?id=vakcinace_mmr_deti a v oddílu o metodice zjistěte, která dávka se počítá tam. Proč se obě čísla liší?",
+    "druh": "mapa"
+   },
+   {
+    "lekce": 4,
+    "href": "https://www.nedovarenytapir.cz/#/prirucka",
+    "nazev": "Nedovařený tapír: Příručka epidemiologa",
+    "vyzva": "Přečtěte si v Příručce epidemiologa kapitoly „Jak se šíří virus“ a „Epidemiologické modely“: rozvádějí reprodukční číslo a práh kolektivní imunity.",
+    "druh": "dokument"
+   },
+   {
+    "lekce": 5,
+    "href": "ochrana-zdravi.html#chybi",
+    "nazev": "Ochrana veřejného zdraví",
+    "vyzva": "Vyberte jednu z pěti položek v seznamu a zjistěte, kdo data drží a v jaké podobě je zveřejňuje. Pak v oddílu Co se děje otevřete poslední číslo bulletinu ministerstva a najděte, co se v něm píše o Česku.",
+    "druh": "data"
+   },
+   {
+    "lekce": 5,
+    "href": "https://www.nedovarenytapir.cz/#/hra/krizovy-stab",
+    "nazev": "Nedovařený tapír: Krizový štáb",
+    "vyzva": "Zahrajte scénář sezonní chřipky a sledujte, s jakým zpožděním se rozhodnutí projeví v číslech a jak se mění efektivní reprodukční číslo. Hra je zjednodušený výukový model, ne popis českých pravomocí.",
+    "druh": "hra"
+   }
+  ],
+  "kvalita-bezpeci": [
+   {
+    "lekce": 1,
+    "href": "hspa-prehled.html",
+    "nazev": "Přehled indikátorů HSPA",
+    "vyzva": "V přehledu indikátorů najděte domény Kvalita péče a Bezpečnost péče a u tří ukazatelů určete, zda měří strukturu, proces, nebo výsledek.",
+    "druh": "data"
+   },
+   {
+    "lekce": 2,
+    "href": "indikator-mortalita_inhosp_ami.html",
+    "nazev": "Indikátor: Nemocniční úmrtnost po akutním infarktu myokardu",
+    "vyzva": "Otevřete nemocniční úmrtnost po infarktu, přečtěte si metodickou kartu a rozmyslete, co by muselo být zveřejněno, aby šlo číslo spravedlivě porovnat mezi nemocnicemi.",
+    "druh": "data"
+   },
+   {
+    "lekce": 3,
+    "href": "indikator-bezpecnost_padu_nemocnice.html",
+    "nazev": "Indikátor: Hlášené pády pacientů v nemocnicích akutní péče (na 1 000 hospitalizovaných)",
+    "vyzva": "Podívejte se na řadu hlášených pádů od roku 2018 a zkuste vysvětlit, proč mírný růst nemusí znamenat horší péči.",
+    "druh": "data"
+   },
+   {
+    "lekce": 4,
+    "href": "poplatky.html#kontrola",
+    "nazev": "Poplatky u lékaře",
+    "vyzva": "Vyberte situaci z ordinace a projděte kontrolu poplatku. Ověříte si, jak se právo na informaci o ceně a zákaz platby za hrazenou péči uplatňují v praxi.",
+    "druh": "vyhledavac"
+   },
+   {
+    "lekce": 5,
+    "href": "poplatky.html#stiznost",
+    "nazev": "Poplatky u lékaře",
+    "vyzva": "Projděte průvodce stížností a v generátoru si sestavte cvičnou stížnost. Sledujte, které lhůty a kterého adresáta vám nabídne.",
+    "druh": "vyhledavac"
+   },
+   {
+    "lekce": 6,
+    "href": "kauzy.html#zamena-novorozencu-trebic-2007",
+    "nazev": "Kauzovník",
+    "vyzva": "Otevřete kartu kauzy a na časové ose spočítejte, kolik institucí se případem zabývalo a která z nich rodinám přiznala náhradu.",
+    "druh": "vyhledavac"
+   }
+  ],
+  "inovace": [
+   {
+    "lekce": 1,
+    "href": "indicator.html?id=jednodenni_chirurgie_triselna_kyla",
+    "nazev": "Indikátor: Podíl operací tříselné kýly provedených jako jednodenní případ",
+    "vyzva": "V grafu vývoje najděte rok, kdy byl podíl jednodenních operací nejvyšší, a porovnejte ho s rokem 2024. Úhrada pro jednodenní provedení platí od roku 2025: co byste v datech za rok 2025 museli vidět, abyste řekli, že zabrala?",
+    "druh": "data"
+   },
+   {
+    "lekce": 2,
+    "href": "pracovni-skupina.html?id=4",
+    "nazev": "Pracovní skupina k seznamu zdravotních výkonů",
+    "vyzva": "Otevřete detail Pracovní skupiny k seznamu zdravotních výkonů a najděte v přehledu jednání návrh, který neprošel. Chybělo mu hodnocení přínosu, dopad do rozpočtu, nebo stanovisko odborné společnosti?",
+    "druh": "data"
+   },
+   {
+    "lekce": 3,
+    "href": "jak-se-rozhoduje.html#rozKoleje",
+    "nazev": "Jak se rozhoduje",
+    "vyzva": "Stránka má pět kolejí: výkony, léky, prostředky, programy a úhrady. Vyberte si novinku ze svého oboru a určete, kterými kolejemi musí projít. Kolik jich je a kdo na které rozhoduje?",
+    "druh": "model"
+   },
+   {
+    "lekce": 4,
+    "href": "indicator.html?id=cdz_pacienti_osetreni",
+    "nazev": "Indikátor: Pacienti ošetření v centrech duševního zdraví (unikátní pacienti za rok)",
+    "vyzva": "V grafu vývoje najděte, kdy růst počtu pacientů center duševního zdraví zpomalil. Co se v té době stalo s počtem center a s jejich financováním?",
+    "druh": "data"
+   },
+   {
+    "lekce": 5,
+    "href": "kraje.html",
+    "nazev": "Krajský pohled",
+    "vyzva": "Než začnete hledat vzor v zahraničí: vyberte ukazatel, u kterého se kraje liší nejvíc, a najděte nejlepší kraj. Víte, čím se liší od vašeho? Položte mu stejných šest otázek jako zahraničnímu vzoru.",
+    "druh": "mapa"
+   },
+   {
+    "lekce": 6,
+    "href": "indicator.html?id=naklady_centrove_leky_total",
+    "nazev": "Indikátor: Úhrady za centrové léky",
+    "vyzva": "Podívejte se, jak rychle rostou úhrady za centrové léky. Evropské hodnocení se od roku 2025 týká nových onkologických léků: která část rozhodnutí o jejich úhradě zůstává i potom v Česku?",
+    "druh": "data"
+   }
+  ],
+  "stret-zajmu": [
+   {
+    "lekce": 2,
+    "href": "kauzy.html?q=farmakokorupce",
+    "nazev": "Kauzovník",
+    "vyzva": "Otevřete nalezenou kauzu, projděte její časovou osu a zjistěte, jaký procesní stav a jaké zdroje u ní Kauzovník uvádí.",
+    "proc": "Uvidíte, čím se trestní věc o platbách za předpisy liší od porušení pravidel reklamy.",
+    "druh": "vyhledavac"
+   },
+   {
+    "lekce": 4,
+    "href": "pracovni-osoby.html",
+    "nazev": "Kdo je kdo v poradních orgánech",
+    "vyzva": "U dvojrolí zaškrtněte jen orgány s úhradovým či regulačním dosahem a porovnejte, jak se seznam změní.",
+    "proc": "Ověříte si, jak často se místo v orgánu potkává s angažmá ve firmě, aniž to samo dokládá pochybení.",
+    "druh": "data"
+   },
+   {
+    "lekce": 5,
+    "href": "pracovni-skupiny.html",
+    "nazev": "Pracovní skupiny MZ",
+    "vyzva": "Vyhledejte v tabulce skupinu, otevřete její detail a zjistěte, zda její statut střet zájmů upravuje.",
+    "proc": "Vyzkoušíte si první krok ověření: bez pravidla nelze tvrdit jeho porušení.",
+    "druh": "vyhledavac"
+   }
+  ]
+ }
+}
