@@ -38,6 +38,12 @@ export function escapeHtml(s) {
  */
 const ZNACKA_LEKCE = /\{\{([a-z0-9-]+)(?:#(\d+))?\|([^{}|]+)\}\}/g;
 
+/**
+ * Dva indexy zdrojů těsně za sebou („[29][30]“) se spojí do jedné skupiny „29, 30“,
+ * jinak by se slily v číslo 2930. Indexy oddělené textem zůstávají každý zvlášť.
+ */
+export const SOUSEDNI_ZDROJE = /<\/sup>\s*<sup class="kur-refs">/g;
+
 /** Text bez značek odkazů na lekce (zůstane jen viditelný text). Pro citace, počty slov a hledání. */
 export function bezZnacek(text) {
   return String(text ?? '').replace(ZNACKA_LEKCE, '$3');
@@ -64,7 +70,7 @@ export function textSOdkazy(text, modulId, zdrojeIds, cilLekce = null) {
     const odkazy = cisla.map(c =>
       `<a href="#${escapeHtml(modulId)}-zdroj-${c}" class="kur-ref" aria-label="Zdroj ${c}">${c}</a>`);
     return `<sup class="kur-refs">${odkazy.join(', ')}</sup>`;
-  }).replace(ZNACKA_LEKCE, (cele, modul, lekce, viditelny) => {
+  }).replace(SOUSEDNI_ZDROJE, ', ').replace(ZNACKA_LEKCE, (cele, modul, lekce, viditelny) => {
     const cil = typeof cilLekce === 'function' ? cilLekce(modul, lekce ? Number(lekce) : null) : null;
     if (!cil?.href) return viditelny;
     return `<a class="kur-odkaz-lekce" href="${escapeHtml(cil.href)}"${cil.krok ? ` data-krok="${escapeHtml(cil.krok)}"` : ''}>${viditelny}</a>`;
@@ -86,6 +92,16 @@ export function cilOdkazuLekce(moduly, odemceno, zModulu = null) {
     if (lekce === null || !jeOdemceno(i, odemceno)) return { href: zaklad };
     return id === zModulu ? { href: `${zaklad}&k=l${lekce}`, krok: `l${lekce}` } : { href: `${zaklad}&k=l${lekce}` };
   };
+}
+
+/**
+ * Režim vyskakovacích oken na stránce kurzu. Kdo kurz odemkl (e-mailem, tedy už newsletter
+ * odebírá, nebo dárkem) a kdo má otevřený modul, úvod nebo závěr, čte nebo hraje: časované
+ * okno s nabídkou newsletteru by mu překrylo lekci, laboratoř nebo hru. 'manual' = bez časovače.
+ */
+export function rezimPopupuKurzu(search, odemceno) {
+  const p = new URLSearchParams(search || '');
+  return odemceno || p.has('m') || p.has('s') ? 'manual' : 'auto';
 }
 
 /** Je modul na pozici `index` (0 = první) pro čtenáře přístupný? */

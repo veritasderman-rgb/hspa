@@ -525,3 +525,57 @@ test('data/kurz-ramec.json: úvod a závěr jen z vět a čísel kurzu, cesty m�
   if (man.upoutavka) assert.ok(videoRamce(man), 'upoutávka má https adresu a název');
   for (const id of Object.keys(man.hacky || {})) assert.ok(kurz.moduly.some(m => m.id === id) && videoRamce(man, id), `háček ${id}`);
 });
+
+/* ---------- iterace 1: odkazy na zdroje, staré názvy modulů, popup ---------- */
+
+test('textSOdkazy: čárku mezi odkazy na zdroje dostanou jen indexy těsně za sebou', async () => {
+  const { textSOdkazy: t } = await import('../src/kurz-engine.js');
+  // Dva indexy oddělené textem: žádná čárka navíc před druhým (dřív ji přidávalo CSS každému dalšímu indexu v odstavci).
+  const dva = t('První věta [1]. Druhá věta [2].', 'x', [1, 2]);
+  assert.equal(dva, 'První věta <sup class="kur-refs"><a href="#x-zdroj-1" class="kur-ref" aria-label="Zdroj 1">1</a></sup>. Druhá věta <sup class="kur-refs"><a href="#x-zdroj-2" class="kur-ref" aria-label="Zdroj 2">2</a></sup>.');
+  // Indexy těsně za sebou se spojí do jedné skupiny „29, 30“ a neslijí se v 2930.
+  const vedle = t('Číslo [29][30] a [1] [2].', 'x', [1, 2, 29, 30]);
+  assert.equal((vedle.match(/<sup /g) || []).length, 2);
+  assert.match(vedle, /zdroj-29[^<]*>29<\/a>, <a href="#x-zdroj-30"/);
+  assert.match(vedle, /zdroj-1[^<]*>1<\/a>, <a href="#x-zdroj-2"/);
+  const css = fs.readFileSync(path.join(ROOT, 'src/kurz.css'), 'utf8');
+  assert.doesNotMatch(css, /\.kur-refs\s*\+\s*\.kur-refs/, 'sourozenecký selektor nevidí text mezi indexy; čárku skládá textSOdkazy');
+});
+
+test('texty kurzu, laboratoří a her nejmenují moduly postaru', () => {
+  const stare = [/Veřejné zdraví a prostředí/, /Veřejné zdraví a prevence/];
+  const soubory = ['data/kurz.json', 'data/kurz-laboratore.json', 'data/kurz-ramec.json', 'data/kurz-mapy.json', 'data/kurz-grafiky.json', 'data/kurz-nastroje.json',
+    'data/kurz-mesto.json', 'data/kurz-stab.json', 'data/kurz-stab-brifinky.json', 'data/kurz-trasovani.json', 'data/kurz-videa.json',
+    'src/kurz.js', 'src/kurz-engine.js', 'src/kurz-trasovani.js', 'src/kurz-lab-ohnisko.js', 'src/kurz-lab-sireni.js', 'src/kurz-stab.js', 'kurz.html', 'kurz-laborator.html', 'kurz-trasovani.html'];
+  for (const s of soubory) {
+    const text = fs.readFileSync(path.join(ROOT, s), 'utf8');
+    for (const re of stare) assert.doesNotMatch(text, re, `${s}: starý název modulu`);
+  }
+  // Kde text říká „modul <Název>“ značkou odkazu, musí název odpovídat skutečnému modulu.
+  const kurz = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/kurz.json'), 'utf8'));
+  const nazvy = new Map(kurz.moduly.map(m => [m.id, m.nazev]));
+  for (const m of kurz.moduly) for (const l of m.lekce) for (const o of l.odstavce) {
+    for (const [, id, , viditelny] of o.matchAll(/\{\{([a-z0-9-]+)(?:#(\d+))?\|([^}]+)\}\}/g)) {
+      const mm = viditelny.match(/^modulu? (.+)$/);
+      if (mm) assert.equal(mm[1], nazvy.get(id), `${m.id}: odkaz „${viditelny}“ vede do modulu ${id}`);
+    }
+  }
+});
+
+test('rezimPopupuKurzu: kdo kurz odemkl nebo čte modul, časované okno newsletteru nedostane', async () => {
+  const { rezimPopupuKurzu } = await import('../src/kurz-engine.js');
+  assert.equal(rezimPopupuKurzu('', false), 'auto');
+  assert.equal(rezimPopupuKurzu('', true), 'manual');
+  assert.equal(rezimPopupuKurzu('?m=penize', false), 'manual');
+  assert.equal(rezimPopupuKurzu('?m=penize&k=l2', false), 'manual');
+  assert.equal(rezimPopupuKurzu('?s=uvod', false), 'manual');
+  const js = fs.readFileSync(path.join(ROOT, 'src/kurz.js'), 'utf8');
+  assert.match(js, /popups: rezimPopupuKurzu\(/);
+  assert.match(js, /ulozOdemceno\(\);\s*markNewsletterSubscribed\(\);/, 'odemčení e-mailem = čtenář už odebírá, popup se mu nemá nabízet');
+});
+
+test('úvodní stránka kurzu neslibuje kauzu v každém modulu, když ji některý nemá', () => {
+  const kurz = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/kurz.json'), 'utf8'));
+  const js = fs.readFileSync(path.join(ROOT, 'src/kurz.js'), 'utf8');
+  if (kurz.moduly.some(m => !m.pripad)) assert.doesNotMatch(js, /Každý modul:[^<]*, jedna kauza jako příklad/);
+});

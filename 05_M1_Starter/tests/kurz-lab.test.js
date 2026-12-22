@@ -380,3 +380,12 @@ test('laboratoř ohniska: po výběru jídla se živá oblast plní až z překr
   assert.ok(!/kresli\(\{[^)]*ohlas:[^)]*data-podily/.test(vetev), 'text srovnání se nepředává do kresli() jako argument (vyhodnotil by se před překreslením)');
   assert.ok(/hlaseni\.textContent = telo\.querySelector\('\[data-podily\]'\)/.test(vetev));
 });
+
+test('sOdkazy: dva zdroje těsně za sebou se spojí čárkou, oddělené textem zůstanou bez ní', () => {
+  const vedle = sOdkazy('Tyfem [1][3].', 'kurz-lab-ohnisko', [1, 2, 3]);
+  assert.equal((vedle.match(/<sup /g) || []).length, 1);
+  assert.match(vedle, />1<\/a>, <a class="kur-ref" href="#kurz-lab-ohnisko-zdroj-3"/);
+  const zvlast = sOdkazy('Domě [2]. Soper [3].', 'kurz-lab-ohnisko', [1, 2, 3]);
+  assert.equal((zvlast.match(/<sup /g) || []).length, 2);
+  assert.doesNotMatch(zvlast, /<\/a>, /);
+});
