@@ -2240,3 +2240,32 @@ Extrakty pro `data/indicators.json` jsou v `data/ochrana-zdravi-extrakty.json` (
 Na stránce přepisu se z dat kreslí: řada čísel (`kpi`, rozpočítá se při dojetí na obrazovku), pruhy z prvního číselného sloupce tabulky a křivka „jak se údaj měnil od bulletinu k bulletinu“ (`sestavRady`: stejné první slovo nadpisu strany a stejný popisek prvního čísla aspoň ve třech číslech po sobě). Grafy ministerstva se nepřebírají.
 
 `data/zpravy-mzd.json` (rejstřík pro okénko „Co se děje“): `zdroj` (kategorie na mzd.gov.cz) a `cisla[]` od nejnovějšího, každé s `slug`, `tydny`, `obdobi`, `vydano`, `stran`, `temata`, `hlavni` (odstavec pod „Hlavní téma“ z druhé strany, zkrácený na celé věty), `prepis` (soubor stránky), `pdf_url`, `clanek_url`, `rozbory[]` (naše publikované články, které na PDF nebo článek MZd odkazují). Krátkou zprávu za ČR se automaticky nevytahuje: sloupce v PDF se prolínají.
+
+---
+
+## 28. Kurz — učební prvky v `data/kurz.json` (kurátorované)
+
+Pole navíc k výkladu, kvízu a zdrojům modulu. Všechna jsou volitelná: modul bez nich se zobrazí
+jako dřív. Vykresluje `src/kurz-uceni.js`, pravidla hlídá `chybyUceni` (součást `validujKurz`).
+
+| Pole | Tvar | Kde se ukáže |
+|---|---|---|
+| `lekce[].otazka` | jedna otázka do 160 znaků | pod nadpisem lekce a v osnově na přehledu modulu |
+| `lekce[].shrnuti` | 2 až 3 věty | „Odnášíte si“ na konci lekce |
+| `lekce[].kontrola` | 1 až 3 × `{ otazka, moznosti[3], spravna, vysvetleni[3], opora }` | „Zkuste si to“ za textem |
+| `kviz[].vysvetleni` | řetězec, nebo pole (jeden text ke každé možnosti) | pod otázkou po vyhodnocení |
+| `kviz[].lekce`, `kviz[].opora` | číslo lekce; doslovná věta z ní | odkaz „Vraťte se do lekce N“; `opora` se neukazuje |
+| `cile[]` | řetězec, nebo `{ text, lekce: [..] }` | cíle modulu s odkazem na lekce |
+| `priklad` | `{ titul, lekce, zadani, kroky: [{ text, vypocet? }], zaver, smyslena }` | v dané lekci, po krocích |
+
+- `opora` je řetězec (nebo pole řetězců) a stojí **doslova** v textu lekce, i s odkazy `[n]`; značka `{{…}}` se bere jako svůj viditelný text.
+- `otazka` a `shrnuti` nesmějí přinést číslo, které v lekci není. Totéž platí pro zadání příkladu, když `smyslena` není `true`.
+- `spravna` i `spravne` se počítají od nuly a pořadí možností je dané daty, web je nemíchá.
+- **Index `kviz[].spravne` se u existující otázky nemění.** Certifikát server ověřuje proti odpovědím uloženým v prohlížeči; po přesunu správné možnosti by dřív složený modul neuznal.
+- Modul, který má všechno (`maNovyTvar`), hlídá `chybyRozlozeni`: správná možnost smí být jediná nejdelší nejvýš u 45 % otázek a její pozice jsou vyvážené.
+- Průběžná kontrola se nikam neukládá, do postupu ani certifikátu se nepočítá.
+
+Čas modulu se počítá (`casModulu`: délka videí z `kurz-videa.json`, text 200 slov za minutu). Pole `minut` v modulech ani v `kurz-ramec.json` není.
+
+Obrázky (`kurz-grafiky.json`): `rozpad` smí mít `zbytek`, popisek části celku bez vlastní hodnoty (výchozí „ostatní“).
+U `stupne` ve variantě `schody` je první stupeň nejnižší a kreslí se dole.

@@ -667,7 +667,8 @@ function renderModul(data, index, postup, odemceno, nazvy) {
   if (LAB) koren.querySelectorAll('[data-lab]').forEach(b => LAB.wireLab(b, b.dataset.lab, { storage: storage() }));
 
   // Odkaz na zdroj nejdřív rozbalí seznam zdrojů, teprve pak na něj prohlížeč skočí.
-  koren.querySelectorAll('.kur-ref').forEach(a => a.addEventListener('click', () => { $('kurZdroje').open = true; }));
+  // Posluchač je na celém modulu, protože odkazy přibývají i ve vysvětleních kvízu a kontroly.
+  koren.querySelector('.kur-modul').addEventListener('click', (ev) => { if (ev.target.closest('.kur-ref')) $('kurZdroje').open = true; });
 
   const ukazKrok = (id, { posun = true } = {}) => {
     const krokId = platnyKrok(kroky, id);
