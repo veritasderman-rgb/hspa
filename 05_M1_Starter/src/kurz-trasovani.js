@@ -148,6 +148,16 @@ function stromHtml(data, h, u, hloubka = 0) {
 
 // ---------- hra ----------
 
+/**
+ * Hlídač poslední volby světa (3D město, nebo mapa). Každá volba si vezme nový žeton;
+ * práce, která mezitím čekala (dynamický import scény, stavba města), se po doběhnutí
+ * zeptá `plati(žeton)` a když už hráč zvolil něco jiného, výsledek zahodí.
+ */
+export function strazVolby() {
+  let posledni = 0;
+  return { novy: () => ++posledni, plati: z => z === posledni };
+}
+
 export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nactiScenu = () => import('./kurz-trasovani-scena.js') } = {}) {
   const koren = prvek?.matches?.('[data-ktr]') ? prvek : prvek?.querySelector?.('[data-ktr]');
   if (!koren || koren.dataset.zapojeno) return null;
@@ -172,7 +182,9 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
     if (!h || h.konec || zamceno) return;
     vyber = { typ: 'misto', id }; ukaz(true);
   };
+  const volba = strazVolby();
   const doMapy = (duvod) => {
+    volba.novy(); // rozdělané načítání 3D města tím přestává platit
     svet?.zrus();
     koren.dataset.svet = 'mapa'; if (duvod) koren.dataset.duvod = duvod;
     $('[data-platno]').hidden = true; $('[data-stitky]').hidden = true; $('[data-ovladani]').hidden = true; $('[data-nacitani]').hidden = true;
@@ -181,6 +193,8 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
   };
   const prepinac = () => { const t = $('[data-prepni]'); t.hidden = !jdeWebgl(); t.textContent = koren.dataset.svet === 'mapa' ? '3D město' : 'Mapa'; };
   const do3d = async () => {
+    const zeton = volba.novy();
+    const aktualni = () => !zruseno && volba.plati(zeton);
     svet?.zrus(); svet = null;
     koren.dataset.svet = 'nacita';
     // ztracený kontext už plátno znovu nedá, proto vždy čerstvé
@@ -188,11 +202,16 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
     $('[data-stitky]').hidden = false; $('[data-nacitani]').hidden = false;
     try {
       const m = await nactiScenu();
-      if (zruseno) return;
-      svet = await m.spustScenu(scenaEl, data, { pohyb: !klidne, naMisto, naChybu: () => doMapy('chyba'), naPomale: drz3d ? null : () => setTimeout(() => { if (koren.dataset.svet !== '3d' || zamceno) return; oznam('3D město je na tomhle zařízení pomalé, přepnuto na mapu. Zpátky se dostanete tlačítkem v rohu.'); doMapy('pomale'); if (h && !h.konec) ukaz(); }, 0) });
+      // Hráč mezitím přepnul zpět na mapu (nebo odešel): dokončený import nesmí novější volbu přebít.
+      if (!aktualni()) return;
+      const scena = await m.spustScenu(scenaEl, data, { pohyb: !klidne, naMisto, naChybu: () => { if (aktualni()) doMapy('chyba'); }, naPomale: drz3d ? null : () => setTimeout(() => { if (!aktualni() || koren.dataset.svet !== '3d' || zamceno) return; oznam('3D město je na tomhle zařízení pomalé, přepnuto na mapu. Zpátky se dostanete tlačítkem v rohu.'); doMapy('pomale'); if (h && !h.konec) ukaz(); }, 0) });
+      // Stejná kontrola po stavbě města: zastaralou scénu uvolnit a nic nepřepisovat.
+      if (!aktualni()) { scena?.zrus?.(); return; }
+      svet = scena;
       koren.dataset.svet = '3d'; delete koren.dataset.duvod; $('[data-nacitani]').hidden = true; $('[data-ovladani]').hidden = false;
       prepinac(); aktualizujSvet();
     } catch (err) {
+      if (!aktualni()) return;
       console.warn('[trasovani] 3D město se nenačetlo, zůstává mapa:', err?.message || err);
       doMapy('chyba');
     }

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as J from '../src/kurz-trasovani-jadro.js';
 import { mistoV, cestaMezi, bodNaCeste, mapaSvg, IKONY } from '../src/kurz-trasovani-mapa.js';
-import { trasovaniHtml, pohledSceny, stavCloveka, kdeJe, odpovedTelefon, sklon, POZNAMKA, LEKCE } from '../src/kurz-trasovani.js';
+import { trasovaniHtml, pohledSceny, stavCloveka, kdeJe, odpovedTelefon, sklon, POZNAMKA, LEKCE, strazVolby } from '../src/kurz-trasovani.js';
 import { TYPY_STAVEB } from '../src/kurz-trasovani-stavebnice.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -207,4 +207,48 @@ test('trasování: z kurzu na hru vedou odkazy z lekce o ohnisku a z města, kó
   for (const f of ['src/kurz-trasovani.js', 'src/kurz-trasovani-jadro.js', 'src/kurz-trasovani-stranka.js', 'src/kurz-stab.js', 'src/kurz-stab-jadro.js']) {
     assert.doesNotMatch(cti(f), /KLIC_POSTUP|kurz-postup|kurz-certifikat|document\.cookie|sessionStorage/, `${f} sahá na postup kurzu, certifikát nebo cookies`);
   }
+});
+
+test('trasování: dokončené načtení 3D města nepřebije novější volbu mapy', async () => {
+  // Hlídač: platí jen poslední žeton.
+  const v = strazVolby();
+  const a = v.novy();
+  assert.ok(v.plati(a));
+  const b = v.novy();
+  assert.ok(!v.plati(a) && v.plati(b));
+  // Průběh z nálezu: 3D se načítá, hráč přepne na mapu, import doběhne až potom.
+  const stav = { svet: null, rezim: 'mapa', uvolneno: 0 };
+  const volba = strazVolby();
+  let dokonci;
+  const nactiScenu = () => new Promise((r) => { dokonci = r; });
+  const do3d = async () => {
+    const z = volba.novy(); stav.rezim = 'nacita';
+    const m = await nactiScenu();
+    if (!volba.plati(z)) return;
+    const scena = await m.spustScenu();
+    if (!volba.plati(z)) { scena.zrus(); return; }
+    stav.svet = scena; stav.rezim = '3d';
+  };
+  const doMapy = () => { volba.novy(); stav.svet = 'mapa'; stav.rezim = 'mapa'; };
+  const beh = do3d();
+  doMapy();
+  dokonci({ spustScenu: async () => ({ zrus: () => { stav.uvolneno++; } }) });
+  await beh;
+  assert.deepEqual(stav, { svet: 'mapa', rezim: 'mapa', uvolneno: 0 });
+  // Přepnutí až během stavby města: scéna vznikla, musí se uvolnit.
+  let postav;
+  const beh2 = do3d();
+  dokonci({ spustScenu: () => new Promise((r) => { postav = r; }) });
+  await new Promise(r => setTimeout(r, 0));
+  doMapy();
+  postav({ zrus: () => { stav.uvolneno++; } });
+  await beh2;
+  assert.deepEqual(stav, { svet: 'mapa', rezim: 'mapa', uvolneno: 1 });
+  // A totéž drží skutečný kód: žeton v doMapy, kontrola po importu i po stavbě, uvolnění zastaralé scény.
+  const kod = cti('src/kurz-trasovani.js');
+  const mapa = kod.slice(kod.indexOf('const doMapy ='), kod.indexOf('const prepinac ='));
+  const tri = kod.slice(kod.indexOf('const do3d ='), kod.indexOf('const aktualizujSvet ='));
+  assert.match(mapa, /volba\.novy\(\)/);
+  assert.match(tri, /const zeton = volba\.novy\(\)/);
+  assert.match(tri, /await nactiScenu\(\);[\s\S]*?if \(!aktualni\(\)\) return;[\s\S]*?await m\.spustScenu[\s\S]*?if \(!aktualni\(\)\) \{ scena\?\.zrus\?\.\(\); return; \}[\s\S]*?svet = scena;/);
 });
