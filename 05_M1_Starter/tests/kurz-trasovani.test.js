@@ -165,10 +165,46 @@ test('trasování: v datech a textech nejsou postavy z předlohy a hra nesahá v
   assert.doesNotMatch(vse, /document\.cookie|https?:\/\/(?!skorezdravotnictvi|www\.w3)/);
 });
 
-test('trasování: odkazy závěru vedou na správné lekce (moduly, které už v kurzu jsou)', () => {
+test('trasování: odkazy závěru vedou na existující lekce kurzu', () => {
   const kurz = JSON.parse(cti('data/kurz.json'));
   for (const l of Object.values(LEKCE)) {
     const m = kurz.moduly.find(x => x.id === l.modul);
-    if (m) assert.equal(m.lekce[l.lekce - 1]?.nadpis, l.nadpis, `${l.modul} lekce ${l.lekce}`);
+    assert.ok(m, `modul ${l.modul} v kurzu není`);
+    assert.equal(m.lekce[l.lekce - 1]?.nadpis, l.nadpis, `${l.modul} lekce ${l.lekce}`);
+  }
+});
+
+test('trasování: z kurzu na hru vedou odkazy z lekce o ohnisku a z města, kód se načítá jen na stránce hry', async () => {
+  const { LABORATORE, labyLekce } = await import('../src/kurz-lab-engine.js');
+  const { labHtml } = await import('../src/kurz-lab.js');
+  const { mestoHtml, validujMesto } = await import('../src/kurz-mesto.js');
+  const kurz = JSON.parse(cti('data/kurz.json'));
+  const lab = LABORATORE['kurz-trasovani'];
+  assert.equal(lab.stranka, 'kurz-trasovani.html');
+  assert.ok(fs.existsSync(path.join(ROOT, lab.stranka)));
+  assert.equal(kurz.moduly.find(m => m.id === lab.modul).lekce[lab.lekce - 1].nadpis, LEKCE.ohnisko.nadpis, 'blok je u lekce o ohnisku');
+  assert.ok(labyLekce(lab.modul, lab.lekce).includes('kurz-trasovani'));
+  assert.match(labHtml('kurz-trasovani'), /href="kurz-trasovani\.html"[^>]*rel="noopener"/);
+  assert.match(labHtml('kurz-trasovani'), /Na certifikát nemá vliv/);
+  // město modulu 9
+  const mesto = JSON.parse(cti('data/kurz-mesto.json'));
+  assert.equal(mesto.modul, 'verejne-zdravi');
+  assert.equal(mesto.hra.href, 'kurz-trasovani.html');
+  assert.deepEqual(validujMesto(mesto, kurz.moduly.find(m => m.id === mesto.modul), kurz.moduly), []);
+  assert.match(mestoHtml(mesto), /class="kur-mesto-hra"[\s\S]*href="kurz-trasovani\.html"/);
+  assert.doesNotMatch(mestoHtml({ ...mesto, hra: undefined }), /kur-mesto-hra/);
+  assert.match(validujMesto({ ...mesto, hra: { nazev: 'x', popis: 'Dost dlouhý popis hry pro kontrolu.', href: 'https://example.org/x.html' } }, kurz.moduly.find(m => m.id === mesto.modul), kurz.moduly).join('\n'), /místní stránka/);
+  // stránka hry je noindex a mimo sitemapu; kurz hru ani three.js staticky nenačítá
+  assert.match(cti('kurz-trasovani.html'), /<meta name="robots" content="noindex/);
+  const { SITEMAP_EXCLUDED, STATIC_PAGES } = await import('../scripts/generate-sitemap.js');
+  assert.equal(SITEMAP_EXCLUDED['/kurz-trasovani.html']?.typ, 'noindex');
+  assert.ok(!STATIC_PAGES.some(p => p.loc === '/kurz-trasovani.html'));
+  for (const f of ['kurz.html', 'kurz-laborator.html', 'src/kurz.js', 'src/kurz-lab.js', 'src/kurz-lab-engine.js', 'src/kurz-laborator.js', 'src/kurz-stab-registrace.js']) {
+    const s = cti(f).replace(/import\(\s*['"][^'"]+['"]\s*\)/g, '');
+    assert.doesNotMatch(s, /kurz-trasovani[a-z-]*\.(js|css)|vendor\/three|kurz-mesto-scena\.js/, `${f} nesmí hru ani three.js načítat staticky`);
+  }
+  // hra nesahá na postup kurzu ani na certifikát
+  for (const f of ['src/kurz-trasovani.js', 'src/kurz-trasovani-jadro.js', 'src/kurz-trasovani-stranka.js', 'src/kurz-stab.js', 'src/kurz-stab-jadro.js']) {
+    assert.doesNotMatch(cti(f), /KLIC_POSTUP|kurz-postup|kurz-certifikat|document\.cookie|sessionStorage/, `${f} sahá na postup kurzu, certifikát nebo cookies`);
   }
 });

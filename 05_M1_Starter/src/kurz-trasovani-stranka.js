@@ -1,5 +1,8 @@
-// Samostatná stránka hry Trasování (kurz-trasovani.html). Dočasný vstup, dokud hra není
-// zapojená v lekci: stránka je noindex a není v navigaci ani v sitemapě.
+// Samostatná stránka hry Trasování (kurz-trasovani.html): 3D město potřebuje šířku, proto hra
+// neběží v lekci. Vede na ni blok „Laboratoř“ v lekci 3 modulu Jak stát hlídá nákazy
+// (LABORATORE v src/kurz-lab-engine.js) a odkaz pod městem modulu Ochrana veřejného zdraví
+// (data/kurz-mesto.json, pole hra). Stránka je noindex a není v navigaci ani v sitemapě.
+// Kód hry i three.js se načítají jen tady; úvodní stránka kurzu je nestahuje.
 import './analytics.js';
 import { renderModuleNav, renderMastheadDate, renderFooter } from './page-shared.js';
 import { trasovaniHtml, wireTrasovani } from './kurz-trasovani.js';

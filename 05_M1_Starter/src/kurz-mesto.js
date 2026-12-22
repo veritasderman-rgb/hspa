@@ -40,6 +40,16 @@ export function validujTvarMesta(mesto) {
   if ((mesto.titul || '').length > 70) err('titul je delší než 70 znaků');
   if ((mesto.popis || '').length > 200) err('popis je delší než 200 znaků');
   if (mesto.zastupna !== undefined && typeof mesto.zastupna !== 'boolean') err('zastupna má být true nebo false');
+  if (mesto.hra !== undefined) {
+    // Odkaz pod městem na hru, která se v něm odehrává: jen místní stránka, žádná vnější adresa.
+    const h = mesto.hra;
+    if (!h || typeof h !== 'object') err('hra má být objekt');
+    else {
+      if (typeof h.nazev !== 'string' || !h.nazev.trim() || h.nazev.length > 40) err('hra: název 1 až 40 znaků');
+      if (typeof h.popis !== 'string' || h.popis.length < 20 || h.popis.length > 160) err('hra: popis 20 až 160 znaků');
+      if (typeof h.href !== 'string' || !/^[a-z0-9-]+\.html$/.test(h.href)) err('hra: href má být místní stránka (jmeno.html)');
+    }
+  }
   const budovy = Array.isArray(mesto.budovy) ? mesto.budovy : [];
   if (budovy.length < 6 || budovy.length > 14) err(`budov má být 6 až 14, je ${budovy.length}`);
   const videna = new Set();
@@ -168,7 +178,8 @@ export function mestoHtml(mesto, { napoveda = 'Vyberte budovu ve městě nebo v 
       <div class="kur-mesto-detail kur-mapa-detail" data-detail aria-live="polite"><p class="kur-mapa-napoveda">${escapeHtml(napoveda)}</p></div>
       <ol class="kur-mesto-seznam" data-seznam aria-label="Budovy ve městě">
         ${budovy.map((b, i) => `<li><button type="button" class="kur-mesto-budova" data-budova="${escapeHtml(b.id)}" aria-pressed="false"><span class="kur-mesto-cislo" aria-hidden="true">${i + 1}</span><span class="kur-mesto-nazev">${escapeHtml(b.nazev)}</span>${b.znacka ? `<span class="kur-mesto-znacka">${escapeHtml(b.znacka)}</span>` : ''}</button></li>`).join('\n        ')}
-      </ol>
+      </ol>${mesto.hra ? `
+      <p class="kur-mesto-hra"><span>${escapeHtml(mesto.hra.popis)}</span> <a href="${escapeHtml(mesto.hra.href)}" target="_blank" rel="noopener">${escapeHtml(mesto.hra.nazev)}<span class="kur-sr"> (hra, nová záložka)</span> →</a> <small>Nepovinné, na certifikát nemá vliv.</small></p>` : ''}
     </figure>`;
 }
 

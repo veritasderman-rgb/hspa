@@ -14,6 +14,7 @@ function init() {
   renderFooter();
   const obsah = document.getElementById('kurLabObsah');
   const id = new URLSearchParams(location.search).get('lab');
+  if (id && LABORATORE[id]?.stranka) { location.replace(LABORATORE[id].stranka); return; }
   if (id && LABORATORE[id]) {
     document.title = `${LABORATORE[id].nazev} · Kurz · HSPA Monitor`;
     obsah.innerHTML = `
@@ -30,7 +31,7 @@ function init() {
     <h1 class="kur-h1">Laboratoře kurzu</h1>
     <p class="kur-perex">Místa, kde si věci z modulu o nákazách vyzkoušíte vlastní rukou. Jsou nepovinné, postup se ukládá jen ve vašem prohlížeči a na certifikát nemají vliv.</p>
     <ul class="kur-lab-rozcestnik">
-      ${Object.entries(LABORATORE).map(([k, l]) => `<li><a href="kurz-laborator.html?lab=${escapeHtml(k)}"><strong>${escapeHtml(l.nazev)}</strong><span>${escapeHtml(l.popis)} Asi ${l.minut} minut.</span></a></li>`).join('')}
+      ${Object.entries(LABORATORE).map(([k, l]) => `<li><a href="${l.stranka ? escapeHtml(l.stranka) : `kurz-laborator.html?lab=${escapeHtml(k)}`}"><strong>${escapeHtml(l.nazev)}</strong><span>${escapeHtml(l.popis)} Asi ${l.minut} minut.</span></a></li>`).join('')}
     </ul>`;
 }
 
