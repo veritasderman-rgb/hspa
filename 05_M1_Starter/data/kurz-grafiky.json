@@ -545,15 +545,18 @@
      "steps": [
       {
        "label": "Smlouva",
-       "tag": "vrstva 1"
+       "tag": "vrstva 1",
+       "sub": "kdo komu a za jakých podmínek"
       },
       {
        "label": "Seznam výkonů",
-       "tag": "vrstva 2"
+       "tag": "vrstva 2",
+       "sub": "co se dá vykázat a za kolik bodů"
       },
       {
        "label": "Úhradová vyhláška",
-       "tag": "vrstva 3"
+       "tag": "vrstva 3",
+       "sub": "cena, když není jiná dohoda"
       }
      ]
     },
@@ -562,7 +565,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "osa",
     "titulek": "Dvě lhůty, které rozhodují o vyhlášce",
     "data": {
@@ -583,7 +586,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 4,
+    "po_odstavci": 5,
     "typ": "rozpad",
     "titulek": "Lůžková péče je největší díl nákladů pojišťoven",
     "data": {
@@ -736,7 +739,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "sloupce",
     "titulek": "Očekávaný růst úhrad nemocnic v roce 2027",
     "data": {
@@ -769,9 +772,9 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 3,
+    "po_odstavci": 6,
     "typ": "sloupce",
-    "titulek": "Centrální sazba se vzdaluje té technické",
+    "titulek": "Kolik procent technické sazby tvoří centrální",
     "data": {
      "bars": [
       {
@@ -823,47 +826,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 1,
-    "typ": "organigram",
-    "titulek": "Z čeho se skládá platba praktickému lékaři",
-    "data": {
-     "nodes": [
-      {
-       "id": "p",
-       "label": "Praktický lékař",
-       "sub": "kombinovaná platba",
-       "level": 0
-      },
-      {
-       "id": "k",
-       "label": "Kapitace",
-       "sub": "2027 základ 78 Kč měsíčně",
-       "parent": "p",
-       "level": 1,
-       "hi": true
-      },
-      {
-       "id": "v",
-       "label": "Vybrané výkony",
-       "sub": "platí se zvlášť",
-       "parent": "p",
-       "level": 1
-      },
-      {
-       "id": "e",
-       "label": "Epizoda péče",
-       "sub": "90 Kč v roce 2027",
-       "parent": "p",
-       "level": 1
-      }
-     ]
-    },
-    "zdroj": "vyhláška č. 205/2026 Sb.",
-    "ze_scenare": "vlastni"
-   },
-   {
-    "lekce": 4,
-    "po_odstavci": 3,
+    "po_odstavci": 5,
     "typ": "sloupce",
     "titulek": "Stejná hypertenze, tři různé úhrady",
     "data": {
@@ -888,6 +851,49 @@
     },
     "zdroj": "newsletter Občan v síti",
     "ze_scenare": "vlastni"
+   },
+   {
+    "lekce": 4,
+    "po_odstavci": 6,
+    "typ": "tabulka",
+    "titulek": "Čtyři způsoby placení vedle sebe",
+    "data": {
+     "mobil": "karty",
+     "head": [
+      "Způsob",
+      "Za co se platí",
+      "Příklad",
+      "Kdy je platba vyšší"
+     ],
+     "rows": [
+      [
+       "Výkon",
+       "za každý vykázaný výkon: body krát hodnota bodu",
+       "200 bodů × 1,12 Kč = 224 Kč",
+       "víc vykázaných výkonů"
+      ],
+      [
+       "Kapitace",
+       "měsíčně za každého registrovaného, i když nepřijde",
+       "praktik, základ 78 Kč v roce 2027",
+       "víc registrovaných; rozhoduje i jejich věk"
+      ],
+      [
+       "Paušál",
+       "za období, bez ohledu na počet výkonů",
+       "gynekolog, měsíčně za registrovanou pojištěnku",
+       "výkon navíc ji nezvýší"
+      ],
+      [
+       "CZ-DRG",
+       "jednou částkou za celý případ v nemocnici: váha krát sazba",
+       "hypertenze bez komplikací 20 550 Kč",
+       "nákladnější skupina má vyšší váhu"
+      ]
+     ],
+     "note": "Skoro každou z plateb navíc omezují limity."
+    },
+    "zdroj": "odůvodnění vyhlášky 2027; newsletter Občan v síti"
    },
    {
     "lekce": 5,
@@ -918,7 +924,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "tok",
     "titulek": "Endoprotézy kyčle a kolena v roce 2027",
     "data": {
@@ -962,7 +968,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "tabulka",
     "titulek": "Jaké chování vyhláška odměňuje",
     "data": {
@@ -1027,7 +1033,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 1,
+    "po_odstavci": 3,
     "typ": "tok",
     "titulek": "Kdo je účastníkem řízení o ceně a úhradě",
     "data": {
@@ -1079,31 +1085,43 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 2,
-    "typ": "sloupce",
-    "titulek": "Zákonné lhůty u SÚKL ve dnech",
+    "po_odstavci": 6,
+    "typ": "cesta",
+    "titulek": "Život léku od registrace po úhradu a zákonné lhůty",
     "data": {
-     "bars": [
+     "svisle": true,
+     "stops": [
       {
-       "label": "Podobný přípravek",
-       "value": 30,
-       "text": "30 dnů",
+       "label": "Registrace",
+       "sub": "Lék je kvalitní, bezpečný a účinný a smí se prodávat.",
+       "znacka": "do tří let na trh, jinak propadne"
+      },
+      {
+       "label": "Začátek řízení o ceně a úhradě",
+       "sub": "Na žádost, nebo ho SÚKL otevře sám."
+      },
+      {
+       "label": "Řízení u SÚKL",
+       "sub": "Delší lhůta platí, když se cena a úhrada řeší společně. Skutečnou délku zákon neříká.",
+       "znacka": "75 dnů, společně 165 dnů",
        "hi": true
       },
       {
-       "label": "Obecná lhůta řízení",
-       "value": 75,
-       "text": "75 dnů"
+       "label": "Maximální cena a úhrada",
+       "sub": "Kolik smí lék stát a kolik z toho zaplatí pojišťovna."
       },
       {
-       "label": "Cena a úhrada společně",
-       "value": 165,
-       "text": "165 dnů"
+       "label": "Pacient v lékárně",
+       "sub": "Doplatí, co z ceny po odečtení úhrady zbude."
+      },
+      {
+       "label": "Hloubková revize",
+       "sub": "SÚKL znovu zkontroluje, zda výše úhrady pořád odpovídá."
       }
-     ]
+     ],
+     "note": "Rychlá cesta pro podobný přípravek, například další generikum: SÚKL rozhoduje do 30 dnů."
     },
-    "zdroj": "zákon č. 48/1997 Sb.",
-    "ze_scenare": "kurz-leky-technologie-l1-b#2"
+    "zdroj": "zákony č. 48/1997 a 378/2007 Sb."
    },
    {
     "lekce": 2,
@@ -1134,7 +1152,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "cesta",
     "titulek": "Dočasná úhrada: rychlejší vstup s pojistkami",
     "data": {
@@ -1161,7 +1179,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 3,
+    "po_odstavci": 4,
     "typ": "tok",
     "titulek": "Výjimečná úhrada podle § 16 je pro jednoho člověka",
     "data": {
@@ -1229,7 +1247,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 1,
+    "po_odstavci": 3,
     "typ": "tabulka",
     "titulek": "Výslovný práh za QALY má jen málo zemí",
     "data": {
@@ -1290,7 +1308,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "organigram",
     "titulek": "Dvě výjimky u nekategorizovaných prostředků",
     "data": {
@@ -1346,7 +1364,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "organigram",
     "titulek": "Tři nástroje ministerstva proti nedostatku",
     "data": {
@@ -1384,7 +1402,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 3,
+    "po_odstavci": 6,
     "typ": "cesta",
     "titulek": "Jak pracoviště získá status centra",
     "data": {
@@ -1592,7 +1610,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "tabulka",
     "titulek": "Kdo vybírá správní radu: VZP a ostatní",
     "data": {
@@ -1669,39 +1687,50 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 3,
+    "po_odstavci": 4,
     "typ": "tabulka",
-    "titulek": "Pravomoci jsou rozdělené, síť jako celek nemá nikdo",
+    "titulek": "Kdo rozhodne o ordinaci, záchrance a nemocnici",
     "data": {
+     "mobil": "karty",
      "head": [
-      "Kdo",
-      "Co dělá"
+      "O čem se rozhoduje",
+      "Kdo rozhodne",
+      "Co k tomu vědět"
      ],
      "rows": [
       [
-       "Ministerstvo",
-       "řídí státní organizace"
+       "Nová ordinace smí začít",
+       "krajský úřad",
+       "výjimkou jsou zařízení obrany, spravedlnosti a vnitra"
       ],
       [
-       "Kraj a krajský úřad",
-       "plán záchranky, registrace"
+       "Ordinace dostane smlouvu",
+       "zdravotní pojišťovna",
+       "poskytovatele registruje krajský úřad"
       ],
       [
-       "Pojišťovna",
-       "uzavírá smlouvy"
+       "Kde budou stát základny záchranky",
+       "kraj plánem pokrytí",
+       "ministerstvo k plánu vydává stanovisko"
       ],
       [
-       "Obec",
-       "vlastní zařízení"
+       "Zřízení a zrušení obecního zařízení",
+       "zastupitelstvo obce",
+       "pro většinu obcí jen teoretická pravomoc"
       ],
       [
-       "Celostátní síť",
-       "citované zákony ji nesvěřují"
+       "Státní organizace",
+       "ministerstvo",
+       "přímo je řídí"
+      ],
+      [
+       "Síť v celé zemi jako celek",
+       "nikdo sám",
+       "citované zákony to jednomu orgánu nesvěřují"
       ]
      ]
     },
-    "zdroj": "zákony citované v modulu",
-    "ze_scenare": "kurz-kdo-rozhoduje-l3-b#4"
+    "zdroj": "zákony citované v modulu"
    },
    {
     "lekce": 4,
@@ -1731,7 +1760,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 3,
+    "po_odstavci": 4,
     "typ": "cesta",
     "titulek": "Cesta pacientské organizace ke slovu v řízení",
     "data": {
@@ -1800,7 +1829,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "tok",
     "titulek": "Dva hlasy proti návrh zastaví",
     "data": {
@@ -1844,7 +1873,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 3,
+    "po_odstavci": 5,
     "typ": "rozpad",
     "titulek": "Střet zájmů zmiňuje jen pět z 57 orgánů",
     "data": {
@@ -1912,7 +1941,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "cislo",
     "titulek": "Záchranka: do kdy má být místo události dosažitelné",
     "data": {
@@ -1927,7 +1956,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "tabulka",
     "titulek": "Pojišťovna, kraj a stát: každý má v ruce něco jiného",
     "data": {
@@ -1997,7 +2026,7 @@
      "steps": [
       {
        "label": "60 minut",
-       "sub": "interna, chirurgie, porodnictví, ARO"
+       "sub": "interna, chirurgie, porodnictví, intenzivní péče"
       },
       {
        "label": "75 minut",
@@ -2018,7 +2047,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "sloupce",
     "titulek": "Nejzazší lhůty plánovaných výkonů se liší od 52 do 2 týdnů",
     "data": {
@@ -2035,12 +2064,12 @@
        "text": "30 týdnů"
       },
       {
-       "label": "Denzitometrie",
+       "label": "Měření hustoty kostí",
        "value": 16,
        "text": "16 týdnů"
       },
       {
-       "label": "Echokardiografie",
+       "label": "Ultrazvuk srdce",
        "value": 10,
        "text": "10 týdnů"
       },
@@ -2072,7 +2101,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "cesta",
     "titulek": "Pokuta pojišťovně není automatická",
     "data": {
@@ -2099,7 +2128,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 1,
+    "po_odstavci": 4,
     "typ": "stupne",
     "titulek": "Čím kratší dojezdový limit, tím podrobnější území ve zprávě",
     "data": {
@@ -2124,7 +2153,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 2,
+    "po_odstavci": 6,
     "typ": "sloupce",
     "titulek": "Náhrada kyčle: průměr z dat je nad limitem nařízení",
     "data": {
@@ -2149,7 +2178,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 0,
+    "po_odstavci": 2,
     "typ": "cesta",
     "titulek": "Status centra se uděluje na výzvu a po pěti letech končí",
     "data": {
@@ -2179,7 +2208,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "tabulka",
     "titulek": "Minimální rozsah pohotovosti od roku 2026",
     "data": {
@@ -2207,7 +2236,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 3,
+    "po_odstavci": 6,
     "typ": "rozpad",
     "titulek": "Zubní pohotovost: souhlasila jen část oslovených",
     "data": {
@@ -2232,7 +2261,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "sloupce",
     "titulek": "Na kolenní endoprotézu se v krajích čeká velmi různě",
     "data": {
@@ -2268,33 +2297,83 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 1,
-    "typ": "cesta",
-    "titulek": "Když pojišťovna péči nezajistí, lze žádat o léčbu v zahraničí",
+    "po_odstavci": 4,
+    "typ": "tok",
+    "titulek": "Neseženu lékaře: kudy se dát",
     "data": {
-     "stops": [
+     "nodes": [
       {
-       "label": "Žádost pojištěnce"
+       "id": "n",
+       "label": "Neseženu lékaře nebo výkon",
+       "col": 0,
+       "row": 1
       },
       {
-       "label": "Poskytovatel nezajištěn",
-       "sub": "obor nebo služba podle nařízení"
+       "id": "s",
+       "label": "Stížnost",
+       "sub": "když péče není podle zákona",
+       "col": 1,
+       "row": 0
       },
       {
-       "label": "Povolení do zahraničí",
-       "sub": "§ 14e odst. 2"
+       "id": "p",
+       "label": "Vlastní pojišťovna",
+       "sub": "první adresa, požádejte ji o zajištění",
+       "col": 1,
+       "row": 1,
+       "hi": true
       },
       {
-       "label": "Péče",
-       "sub": "nejméně po nezbytnou dobu"
+       "id": "j",
+       "label": "Jiná volba",
+       "sub": "jiný smluvní poskytovatel nebo pojišťovna",
+       "col": 1,
+       "row": 2
+      },
+      {
+       "id": "z",
+       "label": "Péče u nás",
+       "sub": "pojišťovna poskytovatele zajistila",
+       "col": 2,
+       "row": 0
+      },
+      {
+       "id": "e",
+       "label": "Povolení k péči v zahraničí",
+       "sub": "pojišťovna ho musí vydat, § 14e odst. 2",
+       "col": 2,
+       "row": 1
       }
      ],
-     "token": {
-      "label": "žádost"
-     }
+     "edges": [
+      {
+       "from": "n",
+       "to": "p",
+       "label": "nejdřív"
+      },
+      {
+       "from": "n",
+       "to": "s",
+       "dash": true
+      },
+      {
+       "from": "n",
+       "to": "j",
+       "dash": true
+      },
+      {
+       "from": "p",
+       "to": "z",
+       "label": "zajistí"
+      },
+      {
+       "from": "p",
+       "to": "e",
+       "label": "nezajistí"
+      }
+     ]
     },
-    "zdroj": "zákon č. 48/1997 Sb.",
-    "ze_scenare": "kurz-sit-dostupnost-l5-c#2"
+    "zdroj": "zákon č. 48/1997 Sb."
    }
   ],
   "primarni-pece-prevence": [
@@ -2385,7 +2464,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "stupne",
     "titulek": "Sazba kapitace 2027 roste s tím, co ordinace splní",
     "data": {
@@ -2414,35 +2493,30 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "sloupce",
-    "titulek": "Kapitaci násobí věkový index pojištěnce",
+    "titulek": "Dvě ordinace: stejně pacientů, jiný věk, jiná kapitace",
     "data": {
      "bars": [
       {
-       "label": "30 let",
-       "value": 1,
-       "text": "1,00"
+       "label": "Tisíc třicátníků, index 1,00",
+       "value": 78,
+       "text": "78 tisíc Kč měsíčně"
       },
       {
-       "label": "85 až 89 let",
-       "value": 3.8,
-       "text": "3,80"
-      },
-      {
-       "label": "Dítě do čtyř let",
-       "value": 4.57,
-       "text": "4,57",
+       "label": "Tisíc dětí do čtyř let, index 4,57",
+       "value": 356,
+       "text": "zhruba 356 tisíc Kč měsíčně",
        "hi": true
       }
-     ]
+     ],
+     "note": "Smyšlené ordinace, skutečná sazba 78 Kč a indexy pro rok 2027. Člověk ve věku 85 až 89 let má index 3,80."
     },
-    "zdroj": "vyhláška č. 205/2026 Sb.",
-    "ze_scenare": "kurz-primarni-pece-prevence-l2-a#3"
+    "zdroj": "vyhláška č. 205/2026 Sb.; ordinace jsou smyšlené"
    },
    {
     "lekce": 2,
-    "po_odstavci": 3,
+    "po_odstavci": 6,
     "typ": "sloupce",
     "titulek": "Bonusy k sazbě v roce 2026: nejvíc vážila kvalita",
     "data": {
@@ -2519,7 +2593,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "tabulka",
     "titulek": "Kompetence přibývají po částech a různě rychle",
     "data": {
@@ -2623,7 +2697,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "sloupce",
     "titulek": "Kolorektální screening v Česku zaostává za EU",
     "data": {
@@ -2670,7 +2744,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "tabulka",
     "titulek": "Očkování: chřipka hluboko pod EU, HPV nad ní",
     "data": {
@@ -2702,7 +2776,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "sloupce",
     "titulek": "Praha a Ústecký kraj: rozdíl v naději dožití",
     "data": {
@@ -2866,7 +2940,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "sloupce",
     "titulek": "Léčitelná úmrtnost je nad průměrem OECD",
     "data": {
@@ -2902,7 +2976,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 3,
+    "po_odstavci": 5,
     "typ": "tabulka",
     "titulek": "Peníze a péče: Česko proti průměru OECD",
     "data": {
@@ -2999,7 +3073,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "karty",
     "titulek": "INDIKO začal dvěma pohledy na onkologickou péči",
     "data": {
@@ -3020,7 +3094,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 3,
+    "po_odstavci": 5,
     "typ": "tabulka",
     "titulek": "Dokumentace není v jedné státní databázi",
     "data": {
@@ -3034,7 +3108,7 @@
        "zdravotnická dokumentace"
       ],
       [
-       "Centrální služby NCEZ",
+       "Centrální služby státu",
        "registr oprávnění, žurnál, dočasné úložiště"
       ],
       [
@@ -3049,37 +3123,44 @@
    {
     "lekce": 4,
     "po_odstavci": 1,
-    "typ": "sloupce",
-    "titulek": "Naděje dožití roste, ale zůstává pod průměrem EU",
+    "typ": "karty",
+    "titulek": "Anatomie jednoho čísla: naděje dožití při narození",
     "data": {
-     "bars": [
+     "cards": [
       {
-       "label": "2022",
-       "value": 79,
-       "text": "79,0 roku"
-      },
-      {
-       "label": "2023",
-       "value": 79.8,
-       "text": "79,8 roku"
-      },
-      {
-       "label": "2024",
-       "value": 80.1,
-       "text": "80,1 roku",
+       "title": "Hodnota",
+       "value": "80,1 roku",
+       "text": "Samotná vypadá slušně.",
        "hi": true
       },
       {
-       "label": "Benchmark EU 2024",
-       "value": 81.5,
-       "text": "81,5 roku",
-       "mute": true
+       "title": "Rok",
+       "value": "2024",
+       "text": "Ke kterému roku číslo patří."
+      },
+      {
+       "title": "Trend: kam se vyvíjí",
+       "value": "79,0 → 79,8 → 80,1",
+       "text": "Roky 2022, 2023 a 2024: hodnota roste."
+      },
+      {
+       "title": "Benchmark: s čím se srovnává",
+       "value": "81,5 roku",
+       "text": "EU za rok 2024. Chybí zhruba 1,4 roku."
+      },
+      {
+       "title": "Směr: kudy je dobře",
+       "value": "vyšší je lépe",
+       "text": "U jiných indikátorů nemusí být směr zřejmý."
+      },
+      {
+       "title": "Původ čísla",
+       "value": "Eurostat",
+       "text": "Údaj, na který se zapomíná."
       }
-     ],
-     "note": "Vyšší je lépe."
+     ]
     },
-    "zdroj": "Eurostat",
-    "ze_scenare": "kurz-mereni-vykonu-l4-a#2"
+    "zdroj": "Eurostat"
    },
    {
     "lekce": 4,
@@ -3115,7 +3196,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 4,
+    "po_odstavci": 5,
     "typ": "sloupce",
     "titulek": "Skok v řadě je důvod otevřít metodickou kartu",
     "data": {
@@ -3145,7 +3226,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "sloupce",
     "titulek": "Po standardizaci má Česko vyšší úmrtnost na diabetes než EU",
     "data": {
@@ -3170,7 +3251,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "vypocet",
     "titulek": "U malých čísel rozhoduje jediný případ",
     "data": {
@@ -3193,7 +3274,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "sloupce",
     "titulek": "Skok úmrtí na diabetes se časově kryje s novým listem",
     "data": {
@@ -3255,7 +3336,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "tabulka",
     "titulek": "Zákon potřeboval 326 dní, úhradová vyhláška 47",
     "data": {
@@ -3287,7 +3368,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 3,
+    "po_odstavci": 6,
     "typ": "sloupce",
     "titulek": "Lhůty pro připomínky se podle druhu předpisu liší",
     "data": {
@@ -3321,36 +3402,50 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 1,
+    "po_odstavci": 4,
     "typ": "cesta",
-    "titulek": "Od plánu vlády k připomínkovému řízení",
+    "titulek": "Cesta vládního návrhu zákona a místo, kde se můžete ozvat",
     "data": {
+     "svisle": true,
      "stops": [
       {
-       "label": "Plán prací vlády"
+       "label": "Plán prací vlády",
+       "sub": "Které zákony má které ministerstvo připravit."
       },
       {
-       "label": "Věcný záměr",
-       "sub": "jen u některých zákonů"
-      },
-      {
-       "label": "Paragrafované znění"
+       "label": "Ministerstvo píše návrh",
+       "sub": "U některých zákonů nejdřív věcný záměr. Tuhle fázi zvenčí ověřit nejde."
       },
       {
        "label": "Připomínky",
-       "sub": "meziresortní řízení, VeKLEP"
+       "sub": "Text je ve VeKLEP. Pište sami ve lhůtě, nebo přes povinné připomínkové místo.",
+       "znacka": "Tady se můžete ozvat",
+       "hi": true
+      },
+      {
+       "label": "Vypořádání připomínek",
+       "sub": "Ministerstvo jim vyhoví, nebo se snaží s autorem dohodnout."
+      },
+      {
+       "label": "Vláda",
+       "sub": "Předtím návrh projedná Legislativní rada vlády."
+      },
+      {
+       "label": "Sněmovna",
+       "sub": "Návrh dostane číslo sněmovního tisku, historie je na psp.cz."
+      },
+      {
+       "label": "Sbírka zákonů",
+       "sub": "Tady najdete hotový zákon."
       }
      ],
-     "token": {
-      "label": "návrh"
-     }
+     "note": "Co se děje ve Sněmovně, v Senátu a u prezidenta, ukazuje další lekce."
     },
-    "zdroj": "Legislativní pravidla vlády",
-    "ze_scenare": "kurz-jak-vznika-zmena-l2-a#1"
+    "zdroj": "Legislativní pravidla vlády; VeKLEP"
    },
    {
     "lekce": 2,
-    "po_odstavci": 2,
+    "po_odstavci": 7,
     "typ": "tabulka",
     "titulek": "Kdo návrh dostane a kdo se může jen ozvat",
     "data": {
@@ -3378,7 +3473,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 3,
+    "po_odstavci": 9,
     "typ": "rozpad",
     "titulek": "Většinu rozpracovaných předpisů zvenčí nebylo vidět",
     "data": {
@@ -3403,7 +3498,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 1,
+    "po_odstavci": 3,
     "typ": "cesta",
     "titulek": "Tři čtení: kde se dá návrh ještě měnit",
     "data": {
@@ -3430,7 +3525,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 2,
+    "po_odstavci": 6,
     "typ": "rozpad",
     "titulek": "Sedm z osmi návrhů mimo předmět mířilo do jednoho zákona",
     "data": {
@@ -3459,7 +3554,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 3,
+    "po_odstavci": 8,
     "typ": "cesta",
     "titulek": "Senát a prezident zákon zpomalí, Sněmovnu neobejdou",
     "data": {
@@ -3529,7 +3624,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "osa",
     "titulek": "Regulační poplatky před Ústavním soudem",
     "data": {
@@ -3554,7 +3649,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 2,
+    "po_odstavci": 5,
     "typ": "karty",
     "titulek": "U úhradových vyhlášek soud zasahuje zdrženlivě",
     "data": {
@@ -3608,7 +3703,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "tabulka",
     "titulek": "Sporný balík se rozpadl, shodnutá novela prošla",
     "data": {
@@ -3640,7 +3735,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 3,
+    "po_odstavci": 5,
     "typ": "sloupce",
     "titulek": "Dohod o úhradách pro rok 2027 výrazně přibylo",
     "data": {
@@ -3668,7 +3763,7 @@
   "verejne-zdravi": [
    {
     "lekce": 1,
-    "po_odstavci": 2,
+    "po_odstavci": 5,
     "typ": "karty",
     "titulek": "Co smí krajská hygienická stanice sama nařídit",
     "data": {
@@ -3697,43 +3792,45 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 3,
-    "typ": "organigram",
-    "titulek": "Ministerstvo a hygiena nařizují, ústavy měří a radí",
+    "po_odstavci": 7,
+    "typ": "tabulka",
+    "titulek": "Kdo smí co nařídit a kde to platí",
     "data": {
-     "nodes": [
-      {
-       "id": "mz",
-       "label": "Ministerstvo zdravotnictví",
-       "sub": "řídí, nařizuje celostátně"
-      },
-      {
-       "id": "khs",
-       "label": "Krajské hygienické stanice",
-       "sub": "nařizují a dozorují",
-       "parent": "mz",
-       "hi": true
-      },
-      {
-       "id": "zu",
-       "label": "Zdravotní ústavy",
-       "sub": "vyšetřují a měří",
-       "parent": "mz"
-      },
-      {
-       "id": "szu",
-       "label": "Státní zdravotní ústav",
-       "sub": "radí a dává metodiku",
-       "parent": "mz"
-      }
-     ]
+     "mobil": "karty",
+     "head": [
+      "Kdo",
+      "Kde to platí",
+      "Co smí"
+     ],
+     "rows": [
+      [
+       "Krajská hygienická stanice",
+       "na svém území",
+       "zavřít školu, zakázat hromadnou akci, zastavit provoz se závadou"
+      ],
+      [
+       "Ministerstvo zdravotnictví",
+       "ve více krajích nebo v celé zemi",
+       "nařídit mimořádné opatření, rozhodnout o odvolání proti stanici"
+      ],
+      [
+       "Zdravotní ústavy",
+       "nenařizují nic",
+       "vyšetřují a měří pro potřeby dozoru"
+      ],
+      [
+       "Státní zdravotní ústav",
+       "nenařizuje nic",
+       "radí a připravuje odborné podklady"
+      ]
+     ],
+     "note": "Co smí nařídit lékař jednomu pacientovi, vysvětluje další lekce."
     },
-    "zdroj": "zákon č. 258/2000 Sb.",
-    "ze_scenare": "vlastni"
+    "zdroj": "zákon č. 258/2000 Sb."
    },
    {
     "lekce": 1,
-    "po_odstavci": 4,
+    "po_odstavci": 8,
     "typ": "tok",
     "titulek": "Návrh novely: tři druhy institucí by nahradil jeden úřad",
     "data": {
@@ -3788,7 +3885,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "cesta",
     "titulek": "Cesta hlášení infekce z ordinace na hygienu",
     "data": {
@@ -3815,7 +3912,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 1,
+    "po_odstavci": 3,
     "typ": "cesta",
     "titulek": "Jak se pacient brání proti opatření, které nařídil lékař",
     "data": {
@@ -3843,7 +3940,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 2,
+    "po_odstavci": 6,
     "typ": "sloupce",
     "titulek": "Kolik hrozí za chybějící povinné očkování dítěte",
     "data": {
@@ -3872,7 +3969,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "rozpad",
     "titulek": "Kdo dodal údaje o kvalitě pitné vody za rok 2024",
     "data": {
@@ -3900,7 +3997,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "cislo",
     "titulek": "Kolik lidí žije v nočním hluku 55 decibelů a víc",
     "data": {
@@ -3917,7 +4014,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 3,
+    "po_odstavci": 6,
     "typ": "karty",
     "titulek": "Dozor nad tábory v létě 2026",
     "data": {
@@ -3951,7 +4048,7 @@
   "prevence-mimo-ordinaci": [
    {
     "lekce": 1,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "stupne",
     "titulek": "Čtyři patra prevence: od podmínek rizika po následky nemoci",
     "data": {
@@ -3981,7 +4078,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "karty",
     "titulek": "Kdo má v ruce který nástroj prevence",
     "data": {
@@ -4010,7 +4107,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 1,
+    "po_odstavci": 3,
     "typ": "stupne",
     "titulek": "Čtyři kategorie práce a kdo o zařazení rozhoduje",
     "data": {
@@ -4040,7 +4137,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 2,
+    "po_odstavci": 5,
     "typ": "tabulka",
     "titulek": "Čím rizikovější práce, tím častější prohlídky",
     "data": {
@@ -4077,7 +4174,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 3,
+    "po_odstavci": 8,
     "typ": "osa",
     "titulek": "Jak se v poslední době měnila pravidla pracovních prohlídek",
     "data": {
@@ -4101,7 +4198,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 1,
+    "po_odstavci": 4,
     "typ": "osa",
     "titulek": "Nová pravidla pro školní jídelny nabíhají postupně",
     "data": {
@@ -4130,7 +4227,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 3,
+    "po_odstavci": 7,
     "typ": "stupne",
     "titulek": "Nutri-Score: semafor na obalu od A po E",
     "data": {
@@ -4164,7 +4261,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 1,
+    "po_odstavci": 4,
     "typ": "sloupce",
     "titulek": "Denně kouřících dospělých v Česku ubylo",
     "data": {
@@ -4216,14 +4313,15 @@
        "label": "Obecné podmínky",
        "sub": "socioekonomické, kulturní a environmentální"
       }
-     ]
+     ],
+     "note": "Čtěte shora od člověka: čím níž, tím širší okolí. Pořadí neříká, která vrstva váží víc."
     },
     "zdroj": "model Dahlgrena a Whiteheadové",
     "ze_scenare": "vlastni"
    },
    {
     "lekce": 1,
-    "po_odstavci": 3,
+    "po_odstavci": 4,
     "typ": "sloupce",
     "titulek": "Kolik předčasných úmrtí v USA jde na vrub péče a kolik chování: rozpětí odhadů",
     "data": {
@@ -4259,7 +4357,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 4,
+    "po_odstavci": 6,
     "typ": "sloupce",
     "titulek": "Odvratitelná úmrtí do 75 let na 100 000 obyvatel, Česko a EU v roce 2023",
     "data": {
@@ -4358,14 +4456,14 @@
        "text": "83,8 roku"
       }
      ],
-     "note": "Rozdíl je 5,5 roku u mužů a 4,3 roku u žen. Do pětiletí spadá pandemický rok 2021."
+     "note": "Rozdíl je 5,5 roku u mužů (z nezaokrouhlených hodnot 78,52 a 73,06) a 4,3 roku u žen. Do pětiletí spadá pandemický rok 2021."
     },
     "zdroj": "Český statistický úřad, úmrtnostní tabulky",
     "ze_scenare": "vlastni"
    },
    {
     "lekce": 2,
-    "po_odstavci": 5,
+    "po_odstavci": 6,
     "typ": "sloupce",
     "titulek": "Dlouhodobé omezení kvůli zdraví podle příjmu domácnosti, rok 2025",
     "data": {
@@ -4479,7 +4577,7 @@
        "text": "110"
       }
      ],
-     "note": "Absolutní rozdíl v počtu úmrtí na 100 000 osoboroků, muži ve věku 40 až 79 let, data za roky 1990 až 2015. Nejvíc přispívala rakovina plic."
+     "note": "Absolutní rozdíl v počtu úmrtí na 100 000 osoboroků, muži ve věku 40 až 79 let, data za roky 1990 až 2015. Nejvíc přispívala rakovina plic. Osoborok je jeden člověk sledovaný jeden rok."
     },
     "zdroj": "studie 18 evropských zemí",
     "ze_scenare": "vlastni"
@@ -4688,7 +4786,7 @@
    },
    {
     "lekce": 6,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "sloupce",
     "titulek": "Finsko po 35 letech: pokles koronární úmrtnosti mužů středního věku",
     "data": {
@@ -4712,7 +4810,7 @@
    },
    {
     "lekce": 6,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "sloupce",
     "titulek": "Skotsko: 32 měsíců s minimální cenou alkoholu",
     "data": {
@@ -4737,7 +4835,7 @@
    },
    {
     "lekce": 6,
-    "po_odstavci": 3,
+    "po_odstavci": 4,
     "typ": "tabulka",
     "titulek": "Dva zahraniční příklady: nástroj mimo zdravotnictví, výsledek v úmrtích",
     "data": {
@@ -4918,7 +5016,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 3,
+    "po_odstavci": 4,
     "typ": "sloupce",
     "titulek": "Meningokokové infekce v Česku: nárůst o polovinu, rozdíl osmi lidí",
     "data": {
@@ -5344,7 +5442,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 4,
+    "po_odstavci": 5,
     "typ": "sloupce",
     "titulek": "Lymeská borelióza: skok v hlášeních udělal hlavně nový kanál",
     "data": {
@@ -5374,7 +5472,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "sloupce",
     "titulek": "ARI ve 49. týdnu 2026 proti obvyklému pásmu téhož týdne",
     "data": {
@@ -5398,14 +5496,14 @@
        "mute": true
       }
      ],
-     "note": "Případy na 100 tisíc obyvatel; pásmo je 10. až 90. percentil ukončených sezon. ILI ve stejném týdnu: 55 případů, těsně nad horní hranicí pásma 54."
+     "note": "Případy na 100 tisíc obyvatel. Pásmo vynechá nejnižší a nejvyšší desetinu hodnot z minulých sezon. ILI ve stejném týdnu: 55 případů, těsně nad horní hranicí pásma 54."
     },
     "zdroj": "geoportál ministerstva, výpočet webu",
     "ze_scenare": "vlastni"
    },
    {
     "lekce": 2,
-    "po_odstavci": 3,
+    "po_odstavci": 4,
     "typ": "sloupce",
     "titulek": "Hlášené ARI na 100 tisíc podle věku v témže týdnu",
     "data": {
@@ -5429,9 +5527,9 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 4,
+    "po_odstavci": 5,
     "typ": "osa",
-    "titulek": "25 sezon jako měřítko: nejvyšší a nejnižší vrchol ARI a letošek",
+    "titulek": "Vrcholy ARI jako měřítko: nejvyšší, nejnižší a jeden letošní týden",
     "data": {
      "points": [
       {
@@ -5522,7 +5620,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 3,
+    "po_odstavci": 4,
     "typ": "osa",
     "titulek": "Hepatitida A: lhůty, které se počítají od kontaktu s nemocným",
     "data": {
@@ -5570,7 +5668,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "sloupce",
     "titulek": "Spalničky: práh kolektivní imunity a skutečná proočkovanost",
     "data": {
@@ -5601,7 +5699,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 3,
+    "po_odstavci": 4,
     "typ": "cesta",
     "titulek": "Mezi nákazou a číslem v tabulce leží několik zpoždění",
     "data": {
@@ -5723,7 +5821,7 @@
   "kvalita-bezpeci": [
    {
     "lekce": 1,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "tabulka",
     "titulek": "Tři strany, ze kterých se dá kvalita posuzovat",
     "data": {
@@ -5755,7 +5853,7 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 4,
+    "po_odstavci": 5,
     "typ": "karty",
     "titulek": "Tři slova, která se pletou",
     "data": {
@@ -5779,7 +5877,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 4,
+    "po_odstavci": 5,
     "typ": "tabulka",
     "titulek": "Povinné minimum a dobrovolný certifikát vedle sebe",
     "data": {
@@ -5811,7 +5909,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 5,
+    "po_odstavci": 6,
     "typ": "stupne",
     "titulek": "Tři vrstvy českého rámce kvality",
     "data": {
@@ -5837,12 +5935,12 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 6,
+    "po_odstavci": 7,
     "typ": "cislo",
     "titulek": "Pooperační sepse: první výsledky zveřejněné po nemocnicích",
     "data": {
      "value": "0,84 %",
-     "label": "národní referenční hodnota za rok 2024",
+     "label": "národní referenční hodnota za rok 2024, asi osm případů na tisíc sledovaných hospitalizací",
      "items": [
       "2,75 milionu hospitalizací",
       "roky 2020 až 2024",
@@ -6199,7 +6297,44 @@
    },
    {
     "lekce": 6,
-    "po_odstavci": 5,
+    "po_odstavci": 4,
+    "typ": "tabulka",
+    "titulek": "Co se stalo a kam se obrátit",
+    "data": {
+     "mobil": "karty",
+     "head": [
+      "Co se stalo",
+      "Kam nejdřív",
+      "Co dál"
+     ],
+     "rows": [
+      [
+       "Nemocnice porušila vaše práva",
+       "stížnost nemocnici",
+       "krajský úřad"
+      ],
+      [
+       "Pochybil konkrétní lékař ve svém povolání",
+       "komora",
+       "může uložit důtku, pokutu nebo vyloučení"
+      ],
+      [
+       "Úřad stížnost protahuje",
+       "veřejný ochránce práv",
+       "prověřuje úřad, ne lékaře ani nemocnici"
+      ],
+      [
+       "Chcete odškodnění",
+       "dohoda s nemocnicí",
+       "soud"
+      ]
+     ]
+    },
+    "zdroj": "zákon o zdravotních službách a další zákony citované v lekci"
+   },
+   {
+    "lekce": 6,
+    "po_odstavci": 6,
     "typ": "tabulka",
     "titulek": "Dvě zahraniční zkušenosti a co z nich plyne pro Česko",
     "data": {
@@ -6290,64 +6425,85 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 2,
-    "typ": "cesta",
-    "titulek": "Čtyři brány, kterými prochází každá novinka",
-    "data": {
-     "stops": [
-      {
-       "label": "Smí se používat?",
-       "sub": "registrace léku, soulad prostředku s nařízením, oprávnění poskytovatele"
-      },
-      {
-       "label": "Kdo ji zaplatí?"
-      },
-      {
-       "label": "Kdo ji umí a smí dělat a kde?"
-      },
-      {
-       "label": "Používá se opravdu?",
-       "hi": true
-      }
-     ],
-     "token": {
-      "label": "novinka; každou bránu drží někdo jiný"
-     }
-    },
-    "zdroj": "výklad lekce",
-    "ze_scenare": "vlastni"
-   },
-   {
-    "lekce": 2,
-    "po_odstavci": 1,
+    "po_odstavci": 4,
     "typ": "tabulka",
-    "titulek": "Nový výkon: kdo smí návrh podat a kdo o něm hlasuje",
+    "titulek": "Čtyři brány: kdo je drží a jak dopadla operace kýly",
     "data": {
      "head": [
-      "Role",
-      "Kdo"
+      "Brána",
+      "Kdo ji drží",
+      "Kýla domů týž den"
      ],
      "rows": [
       [
-       "Návrh podává",
-       "ministerstvo, pojišťovna, profesní sdružení poskytovatelů, odborná společnost"
+       "První: smí se používat?",
+       "SÚKL či Unie u léků, pravidla Unie u prostředků, kraj u oprávnění",
+       "ano, metoda není nová"
       ],
       [
-       "Návrh nepodává",
-       "jednotlivá nemocnice ani výrobce"
+       "Druhá: kdo ji zaplatí?",
+       "ministerstvo vyhláškou, pojišťovna smlouvou",
+       "zvláštní úhrada od roku 2025"
       ],
       [
-       "Hlasuje pět členů",
-       "ministerstvo, VZP, Svaz zdravotních pojišťoven, lékařská společnost, ÚZIS"
+       "Třetí: kdo ji umí a kde?",
+       "poskytovatel: lidé a vybavení",
+       "záleží na nemocnici"
+      ],
+      [
+       "Čtvrtá: používá se?",
+       "hlavně lékaři a vedení nemocnic",
+       "v roce 2024 jen 1,4 % operací"
       ]
      ]
     },
-    "zdroj": "zákon o veřejném zdravotním pojištění, statut pracovní skupiny",
+    "zdroj": "výklad lekce, Eurostat, úhradová vyhláška",
     "ze_scenare": "vlastni"
    },
    {
     "lekce": 2,
     "po_odstavci": 2,
+    "typ": "cesta",
+    "titulek": "Cesta jednoho návrhu zdravotního výkonu a její lhůty",
+    "data": {
+     "svisle": true,
+     "stops": [
+      {
+       "label": "Podání návrhu",
+       "sub": "Ministerstvo, pojišťovna, profesní sdružení nebo odborná společnost. Nemocnice ani výrobce ne."
+      },
+      {
+       "label": "Přílohy",
+       "sub": "Registrační list a analýza dopadu na tři roky. Nad 10 milionů Kč v některém roce i rozšířené hodnocení."
+      },
+      {
+       "label": "Zveřejnění a připomínky",
+       "sub": "Členové pracovní skupiny mají na připomínky 14 dní.",
+       "znacka": "nejméně 14 dní před jednáním"
+      },
+      {
+       "label": "Jednání a hlasování",
+       "sub": "Pět hlasů: ministerstvo, VZP, Svaz zdravotních pojišťoven, lékařská společnost, ÚZIS.",
+       "znacka": "nejméně pětkrát ročně",
+       "hi": true
+      },
+      {
+       "label": "Zveřejnění závěrů",
+       "sub": "Kladné stanovisko ještě nezakládá nárok na zařazení.",
+       "znacka": "do 30 dnů"
+      },
+      {
+       "label": "Novela vyhlášky",
+       "sub": "Výkon do seznamu zapíše ministerstvo."
+      }
+     ],
+     "note": "Dobu od podání návrhu po první uhrazený výkon nikdo nezveřejňuje."
+    },
+    "zdroj": "zákon o veřejném zdravotním pojištění, pravidla ministerstva, statut pracovní skupiny"
+   },
+   {
+    "lekce": 2,
+    "po_odstavci": 3,
     "typ": "cesta",
     "titulek": "Pět kroků od zahraniční praxe k české úhradě",
     "data": {
@@ -6382,7 +6538,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 4,
+    "po_odstavci": 5,
     "typ": "osa",
     "titulek": "Doložený případ: časný záchyt rakoviny plic",
     "data": {
@@ -6403,7 +6559,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 0,
+    "po_odstavci": 2,
     "typ": "rozpad",
     "titulek": "Kdo sedí v poradním sboru pro vstup inovací",
     "data": {
@@ -6447,7 +6603,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 1,
+    "po_odstavci": 4,
     "typ": "stupne",
     "titulek": "Čtyři kategorie, do kterých sbor návrh zařadí",
     "data": {
@@ -6476,7 +6632,7 @@
    },
    {
     "lekce": 3,
-    "po_odstavci": 2,
+    "po_odstavci": 5,
     "typ": "osa",
     "titulek": "Podzim 2026: tři nové nástroje krok za krokem",
     "data": {
@@ -6597,7 +6753,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "tabulka",
     "titulek": "Tři způsoby, jak se přenos ze zahraničí pokazí",
     "data": {
@@ -6629,7 +6785,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 3,
+    "po_odstavci": 5,
     "typ": "stupne",
     "titulek": "Co se ze zahraničí přenáší nejlépe a co nejhůř",
     "data": {
@@ -6655,7 +6811,7 @@
    },
    {
     "lekce": 5,
-    "po_odstavci": 4,
+    "po_odstavci": 6,
     "typ": "karty",
     "titulek": "Šest otázek, než zahraniční vzor použijete jako argument",
     "data": {
@@ -6693,7 +6849,7 @@
    },
    {
     "lekce": 6,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "osa",
     "titulek": "Společné klinické hodnocení léků nabíhá ve třech vlnách",
     "data": {
@@ -6718,7 +6874,7 @@
    },
    {
     "lekce": 6,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "sloupce",
     "titulek": "Stav společného hodnocení k 23. listopadu 2026",
     "data": {
@@ -6747,7 +6903,7 @@
    },
    {
     "lekce": 6,
-    "po_odstavci": 3,
+    "po_odstavci": 5,
     "typ": "tabulka",
     "titulek": "Co se hodnotí společně v EU a co zůstává české",
     "data": {
@@ -6781,7 +6937,7 @@
   "stret-zajmu": [
    {
     "lekce": 1,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "tok",
     "titulek": "Střet zájmů: vedlejší zájem může převážit nad hlavním",
     "data": {
@@ -6826,41 +6982,39 @@
    },
    {
     "lekce": 1,
-    "po_odstavci": 2,
+    "po_odstavci": 4,
     "typ": "stupne",
-    "titulek": "Pět stupňů: čím výš, tím víc dokladů je potřeba",
+    "titulek": "Lékařka z úvodu v pěti stupních: čím výš, tím víc dokladů",
     "data": {
      "variant": "schody",
      "steps": [
       {
        "label": "Vazba",
-       "sub": "doložená vnější role"
+       "sub": "Dostala honorář za přednášku od výrobce léku."
       },
       {
        "label": "Relevantní vazba",
-       "sub": "týká se tématu rozhodování"
+       "sub": "Komise, ve které sedí, řeší stejnou oblast léčby."
       },
       {
        "label": "Potenciální střet",
-       "sub": "rozhoduje se o dotčeném subjektu"
+       "sub": "Na programu je lék toho výrobce."
       },
       {
        "label": "Doložený projev",
-       "sub": "podle zápisu se podílel"
+       "sub": "Podle zápisu se na projednání jmenovitě podílela."
       },
       {
        "label": "Porušení pravidla",
-       "sub": "pravidlo existuje a nebylo dodrženo",
-       "hi": true
+       "sub": "Jen kdyby statut komise žádal vazbu oznámit a ona ji neoznámila."
       }
      ]
     },
-    "zdroj": "pracovní škála tohoto webu",
-    "ze_scenare": "vlastni"
+    "zdroj": "pracovní škála tohoto webu; příběh je smyšlený"
    },
    {
     "lekce": 2,
-    "po_odstavci": 1,
+    "po_odstavci": 2,
     "typ": "cislo",
     "titulek": "Kde podle výkladu ústavu končí nepatrný dar",
     "data": {
@@ -6876,7 +7030,7 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 2,
+    "po_odstavci": 3,
     "typ": "tabulka",
     "titulek": "Co firma smí odborníkovi poskytnout a za jakých podmínek",
     "data": {
@@ -6913,9 +7067,9 @@
    },
    {
     "lekce": 2,
-    "po_odstavci": 3,
+    "po_odstavci": 5,
     "typ": "sloupce",
-    "titulek": "Horní hranice pokut za zakázané výhody",
+    "titulek": "Horní hranice pokut za zakázané výhody: hrozí oběma stranám",
     "data": {
      "bars": [
       {
@@ -7060,7 +7214,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 0,
+    "po_odstavci": 1,
     "typ": "karty",
     "titulek": "Pojistky ve správním řízení o lécích",
     "data": {
@@ -7080,7 +7234,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 2,
+    "po_odstavci": 5,
     "typ": "rozpad",
     "titulek": "Střet zájmů zmiňuje jen málo dostupných statutů",
     "data": {
@@ -7097,7 +7251,7 @@
        "hi": true
       }
      ],
-     "note": "Orgány, jejichž statut nebo jednací řád je na portálu.",
+     "note": "Orgány, jejichž statut nebo jednací řád je na portálu, stav k 22. srpnu 2026.",
      "zbytek": "nezmiňují ho"
     },
     "zdroj": "portál poradních orgánů MZ",
@@ -7105,7 +7259,7 @@
    },
    {
     "lekce": 4,
-    "po_odstavci": 4,
+    "po_odstavci": 9,
     "typ": "tabulka",
     "titulek": "Co zjistily přehledy studií o vlivu peněz",
     "data": {
@@ -7120,11 +7274,11 @@
       ],
       [
        "Metaanalýza šesti studií",
-       "poměr šancí 2,52"
+       "poměr šancí 2,52 (1 = žádný rozdíl)"
       ],
       [
        "Doporučené postupy, 2020",
-       "riziko 1,26, samo neprůkazné"
+       "riziko 1,26, samo statisticky neprůkazné"
       ],
       [
        "Cochrane, placené studie",
