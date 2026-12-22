@@ -51,7 +51,7 @@ function rozpad(d) {
     }).join('')}${zbytek > 0 ? '<span class="kur-graf-dil kur-graf-dil--zbytek"></span>' : ''}</div>
     <ol class="kur-graf-legenda">${parts.map((p, i) => `
       <li class="kur-graf-legenda-radek${p.hi ? ' kur-graf-legenda-radek--hi' : ''}"><span class="kur-graf-ctverec ${tridy[i]}" aria-hidden="true">${i + 1}</span><span class="kur-graf-legenda-popis">${e(p.label)}</span><strong class="kur-graf-legenda-hodnota">${e(p.text ?? '')}</strong></li>`).join('')}${zbytek > 0 ? `
-      <li class="kur-graf-legenda-radek kur-graf-legenda-radek--zbytek"><span class="kur-graf-ctverec kur-graf-dil--zbytek" aria-hidden="true"></span><span class="kur-graf-legenda-popis">ostatní, bez údaje v textu</span></li>` : ''}
+      <li class="kur-graf-legenda-radek kur-graf-legenda-radek--zbytek"><span class="kur-graf-ctverec kur-graf-dil--zbytek" aria-hidden="true"></span><span class="kur-graf-legenda-popis">${e(d.zbytek || 'ostatní')}</span></li>` : ''}
     </ol>${poznamka(d)}`;
 }
 
@@ -147,7 +147,9 @@ function stupne(d) {
       <li class="${trida('kur-graf-skala-radek', s)}"><span class="kur-graf-skala-znak${semafor ? ` kur-graf-skala-pole--s${i}` : ''}">${znak(s, i)}</span><span class="kur-graf-stupen-text"><span class="kur-graf-stupen-nazev">${e(s.label)}</span>${s.sub ? `<span class="kur-graf-stupen-pod">${e(s.sub)}</span>` : ''}${semafor ? `<span class="kur-graf-stupen-pod kur-graf-skala-barva">barva pole: ${SEMAFOR[i]}</span>` : ''}</span></li>`).join('')}
     </ol>`;
   }
-  return `<ol class="kur-graf-stupne kur-graf-stupne--${variant}" style="--n:${n}">${steps.map((s, i) => `
+  // Schody rostou zdola nahoru: první (nejnižší) stupeň leží dole, stejně jako ve videu.
+  // V HTML zůstává pořadí od nejnižšího, otočí ho jen CSS (column-reverse).
+  return `${variant === 'schody' ? '<p class="kur-graf-smer">Čtěte zdola nahoru <span aria-hidden="true">↑</span></p>' : ''}<ol class="kur-graf-stupne kur-graf-stupne--${variant}" style="--n:${n}">${steps.map((s, i) => `
       <li class="${trida('kur-graf-stupen', s)}" style="--i:${i}">${s.tag ? `<span class="kur-graf-stupen-znak">${e(s.tag)}</span>` : ''}<span class="kur-graf-stupen-text"><span class="kur-graf-stupen-nazev">${e(s.label)}</span>${s.sub ? `<span class="kur-graf-stupen-pod">${e(s.sub)}</span>` : ''}</span></li>`).join('')}
     </ol>`;
 }

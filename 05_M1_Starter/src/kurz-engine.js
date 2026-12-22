@@ -263,10 +263,176 @@ export function teloPostupu({ ucastnik, modulId, postup, moduly, souhlas = true,
   return { email: ucastnik.email, jmeno: ucastnik.jmeno, modul: modulId, odpovedi, souhlas, web, dalsi };
 }
 
-/** Odhad délky čtení lekce v minutách (220 slov za minutu, aspoň 1). */
+/* ---------- Čas: videa z manifestu, čtení ze skutečné délky textu ---------- */
+
+/** Rychlost čtení pro odhad času (slov za minutu). */
+export const SLOV_ZA_MINUTU = 200;
+const pocetSlov = t => bezZnacek(t).split(/\s+/).filter(Boolean).length;
+
+/** Počet slov výkladu modulu (jen odstavce lekcí, bez značek odkazů). */
 export function slovLekce(modul) {
-  const text = bezZnacek((modul.lekce || []).flatMap(o => o.odstavce || []).join(' '));
-  return text.split(/\s+/).filter(Boolean).length;
+  return pocetSlov((modul.lekce || []).flatMap(o => o.odstavce || []).join(' '));
+}
+
+const secti = videa => videa.reduce((n, v) => n + (Number(v.delka_s) || 0), 0) / 60;
+
+/** Čas modulu v minutách (nezaokrouhleno): { video, cteni }. Bez manifestu videí je video 0. */
+export function casModulu(modul, manifest) {
+  const videa = (modul.lekce || []).flatMap((_, i) => videaLekce(manifest, modul.id, i + 1));
+  return { video: secti(videa), cteni: slovLekce(modul) / SLOV_ZA_MINUTU };
+}
+
+/** Čas celého kurzu v minutách. */
+export function casKurzu(moduly, manifest) {
+  return (moduly || []).map(m => casModulu(m, manifest)).reduce((a, b) => ({ video: a.video + b.video, cteni: a.cteni + b.cteni }), { video: 0, cteni: 0 });
+}
+
+const celych = n => Math.max(1, Math.round(n));
+const minutSlovy = n => `${n} ${n === 1 ? 'minutu' : n < 5 ? 'minuty' : 'minut'}`;
+
+/** Krátký údaj na kartu a do osnovy: ['video 15 min', 'nebo text 9 min']. */
+export function casKratce({ video, cteni }) {
+  if (!video) return [`text ${celych(cteni)} min`];
+  return [`video ${celych(video)} min`, `nebo text ${celych(cteni)} min`];
+}
+
+/** Věta o čase modulu: video a text jsou dvě cesty ke stejné látce, ne dvě povinnosti. */
+export function casVetou({ video, cteni }) {
+  if (!video) return `Čtení zabere asi ${minutSlovy(celych(cteni))}, kvíz je navíc.`;
+  return `Stačí video (asi ${minutSlovy(celych(video))}), nebo text (asi ${minutSlovy(celych(cteni))}). Obojí zabere asi ${minutSlovy(celych(video + cteni))}, kvíz je navíc.`;
+}
+
+/** Hodiny zaokrouhlené na půlhodiny: „4 hodiny“, „2,5 hodiny“, „6 hodin“. */
+export function hodinSlovy(minut) {
+  const h = Math.max(0.5, Math.round(minut / 30) / 2);
+  const cislo = String(h).replace('.', ',');
+  return `${cislo} ${h === 1 ? 'hodina' : !Number.isInteger(h) || h < 5 ? 'hodiny' : 'hodin'}`;
+}
+
+/** Délka čtení stránky úvodu nebo závěru v minutách. */
+export function minutRamce(stranka) {
+  const texty = [stranka?.perex, ...(stranka?.jak_cist || []), ...(stranka?.casti || []).flatMap(c => [c.nadpis, c.uvod, ...(c.polozky || []).flatMap(p => [p.nazev, p.text])])];
+  return celych(pocetSlov(texty.filter(Boolean).join(' ')) / SLOV_ZA_MINUTU);
+}
+
+/* ---------- Učební prvky: otázka lekce, shrnutí, průběžná kontrola, cíle, řešený příklad ---------- */
+// Tvar polí a pravidla: docs/data-model.md § 28. HTML a obsluha: src/kurz-uceni.js.
+// Všechna pole jsou volitelná; modul bez nich se zobrazí jako dřív.
+
+/** Cíl modulu jednotně: { text, lekce: [čísla] } (řetězec = bez vazby na lekci). */
+export function cilModulu(c) {
+  return typeof c === 'string' ? { text: c, lekce: [] } : { text: String(c?.text ?? ''), lekce: Array.isArray(c?.lekce) ? c.lekce : [] };
+}
+
+/** Vysvětlení k možnosti `i`: pole má jedno na možnost, řetězec platí pro celou otázku. */
+export function vysvetleniMoznosti(q, i) {
+  return Array.isArray(q?.vysvetleni) ? q.vysvetleni[i] ?? '' : String(q?.vysvetleni ?? '');
+}
+
+/** Má modul úplný nový tvar (každá lekce otázku, shrnutí a kontrolu, každá otázka kvízu vysvětlení ke všem možnostem a lekci)? */
+export function maNovyTvar(m) {
+  return (m.lekce || []).length > 0
+    && m.lekce.every(l => l.otazka && l.shrnuti?.length && l.kontrola?.length)
+    && (m.kviz || []).every(q => Array.isArray(q.vysvetleni) && Number.isInteger(q.lekce));
+}
+
+/** Kontrola učebních prvků jednoho modulu. Vrací pole chyb (bez předpony modulu). */
+export function chybyUceni(m) {
+  const chyby = [];
+  const lekce = m.lekce || [];
+  const jeLekce = n => Number.isInteger(n) && n >= 1 && n <= lekce.length;
+  const text = n => bezZnacek((lekce[n - 1]?.odstavce || []).join('\n'));
+  const cizi = (co, n) => { const t = text(n); const v = new Set([...cislaV(t), ...cislovkyV(t)]); return [...new Set(cislaV(bezZnacek(co).replace(/\[\d+(?:\s*,\s*\d+)*\]/g, '')))].filter(c => !v.has(c)); };
+  const opora = (o, n, kde) => {
+    const vse = Array.isArray(o) ? o : [o];
+    if (!vse.length || !vse.every(x => typeof x === 'string' && x.length >= 15)) { chyby.push(`${kde}: opora má být doslovná věta z lekce (aspoň 15 znaků)`); return; }
+    for (const x of vse) if (!text(n).includes(x)) chyby.push(`${kde}: opora není doslova v textu lekce ${n}: „${x.slice(0, 60)}“`);
+  };
+  const ruzne = a => new Set(a.map(x => String(x).trim().toLowerCase())).size === a.length;
+
+  for (const [i, c] of (m.cile || []).entries()) {
+    const kde = `cíl ${i + 1}`;
+    if (typeof c === 'string') { if (!c.trim()) chyby.push(`${kde}: prázdný`); continue; }
+    if (!c || !jeText(c.text, 260)) chyby.push(`${kde}: chybí text (nejvýš 260 znaků)`);
+    if (!Array.isArray(c?.lekce) || !c.lekce.length || !c.lekce.every(jeLekce) || !ruzne(c.lekce)) chyby.push(`${kde}: lekce má být seznam existujících lekcí`);
+  }
+
+  lekce.forEach((l, i) => {
+    const n = i + 1;
+    if (l.otazka !== undefined) {
+      if (!jeText(l.otazka, 160) || !/\?$/.test(l.otazka)) chyby.push(`lekce ${n}: otazka je jedna otázka do 160 znaků zakončená otazníkem`);
+      else if (/\{\{|\[\d/.test(l.otazka)) chyby.push(`lekce ${n}: otazka nesmí mít odkazy ani zdroje`);
+      else for (const c of cizi(l.otazka, n)) chyby.push(`lekce ${n}: číslo ${c} z otázky není v textu lekce`);
+    }
+    if (l.shrnuti !== undefined) {
+      if (!rozsah(l.shrnuti, 2, 3) || !l.shrnuti.every(x => jeText(x, 220) && x.length >= 15)) chyby.push(`lekce ${n}: shrnuti jsou 2 až 3 věty po 15 až 220 znacích`);
+      else for (const c of cizi(l.shrnuti.join(' '), n)) chyby.push(`lekce ${n}: číslo ${c} ze shrnutí není v textu lekce`);
+    }
+    if (l.kontrola !== undefined) {
+      if (!rozsah(l.kontrola, 1, 3)) { chyby.push(`lekce ${n}: kontrola má 1 až 3 otázky`); return; }
+      l.kontrola.forEach((k, ki) => {
+        const kde = `lekce ${n}, kontrola ${ki + 1}`;
+        if (!jeText(k?.otazka, 400)) chyby.push(`${kde}: chybí otazka (nejvýš 400 znaků)`);
+        if (!rozsah(k?.moznosti, 3, 3) || !k.moznosti.every(x => jeText(x, 200)) || !ruzne(k.moznosti)) chyby.push(`${kde}: 3 různé možnosti do 200 znaků`);
+        if (!Number.isInteger(k?.spravna) || k.spravna < 0 || k.spravna > 2) chyby.push(`${kde}: spravna je 0, 1 nebo 2`);
+        if (!rozsah(k?.vysvetleni, 3, 3) || !k.vysvetleni.every(x => jeText(x, 400) && x.length >= 10)) chyby.push(`${kde}: 3 vysvětlení (ke každé možnosti jedno, 10 až 400 znaků)`);
+        opora(k?.opora, n, kde);
+      });
+    }
+  });
+
+  (m.kviz || []).forEach((q, i) => {
+    const kde = `otázka ${i + 1}`;
+    if (q.lekce !== undefined && !jeLekce(q.lekce)) chyby.push(`${kde}: lekce ${q.lekce} neexistuje`);
+    if (Array.isArray(q.vysvetleni) && (q.vysvetleni.length !== (q.moznosti || []).length || !q.vysvetleni.every(x => jeText(x, 500) && x.length >= 10))) chyby.push(`${kde}: vysvetleni jako pole má jeden text ke každé možnosti`);
+    if (Array.isArray(q.moznosti) && !ruzne(q.moznosti)) chyby.push(`${kde}: možnosti se opakují`);
+    if (q.opora !== undefined) { if (jeLekce(q.lekce)) opora(q.opora, q.lekce, kde); else chyby.push(`${kde}: opora potřebuje i lekci`); }
+  });
+
+  const p = m.priklad;
+  if (p !== undefined) {
+    if (!p || typeof p !== 'object' || Array.isArray(p)) return [...chyby, 'priklad má být objekt'];
+    if (!jeText(p.titul, 90)) chyby.push('priklad: titul 1 až 90 znaků');
+    if (!jeText(p.zadani, 600)) chyby.push('priklad: zadani 1 až 600 znaků');
+    if (!jeText(p.zaver, 400)) chyby.push('priklad: zaver 1 až 400 znaků');
+    if (!rozsah(p.kroky, 2, 6) || !p.kroky.every(k => jeText(k?.text, 400) && volText(k?.vypocet, 120))) chyby.push('priklad: 2 až 6 kroků { text, vypocet? }');
+    if (typeof p.smyslena !== 'boolean') chyby.push('priklad: smyslena má být true nebo false');
+    if (!jeLekce(p.lekce)) chyby.push('priklad: lekce neexistuje');
+    // Skutečná čísla musí být z lekce; vypočtené mezivýsledky patří do kroků a závěru.
+    else if (p.smyslena === false && p.zadani) for (const c of cizi(p.zadani, p.lekce)) chyby.push(`priklad: číslo ${c} ze zadání není v lekci ${p.lekce}; smyšlené číslo označte smyslena: true`);
+  }
+  return chyby;
+}
+
+/** Podíl, který nesmí překročit otázky, kde je správná možnost jediná nejdelší. */
+export const PODIL_NEJDELSI = 0.45;
+
+/** Kde leží správné odpovědi a jak často je správná možnost jediná nejdelší (kvíz i průběžné kontroly). */
+export function rozlozeniOdpovedi(moduly) {
+  const r = { kviz: [0, 0, 0, 0], kontrola: [0, 0, 0], celkem: 0, nejdelsi: 0 };
+  const pridej = (druh, moznosti, spravna) => {
+    r[druh][spravna]++;
+    r.celkem++;
+    if (moznosti.every((x, i) => i === spravna || x.length < moznosti[spravna].length)) r.nejdelsi++;
+  };
+  for (const m of moduly || []) {
+    for (const q of m.kviz || []) pridej('kviz', q.moznosti, q.spravne);
+    for (const l of m.lekce || []) for (const k of l.kontrola || []) pridej('kontrola', k.moznosti, k.spravna);
+  }
+  return r;
+}
+
+/** Dá se správná odpověď uhodnout bez čtení? Vrací pole chyb (prázdné = v pořádku). */
+export function chybyRozlozeni(moduly) {
+  const r = rozlozeniOdpovedi(moduly);
+  const chyby = [];
+  if (r.celkem && r.nejdelsi / r.celkem > PODIL_NEJDELSI) chyby.push(`správná možnost je jediná nejdelší u ${r.nejdelsi} z ${r.celkem} otázek (nejvýš ${Math.round(PODIL_NEJDELSI * 100)} %)`);
+  for (const druh of ['kviz', 'kontrola']) {
+    const n = r[druh].reduce((a, b) => a + b, 0);
+    if (n < 5) continue;
+    r[druh].forEach((x, i) => { if (Math.abs(x / n - 1 / r[druh].length) > 0.21) chyby.push(`${druh}: správná je na ${i + 1}. místě u ${x} z ${n} otázek, pozice nejsou vyvážené`); });
+  }
+  return chyby;
 }
 
 /**
@@ -301,7 +467,8 @@ export function validujKurz(data, ref = {}) {
     // Každý odkaz [n] v textu musí mířit na existující zdroj.
     const texty = [
       ...(m.lekce || []).flatMap(o => o.odstavce || []),
-      ...(m.kviz || []).map(q => q.vysvetleni || ''),
+      ...(m.kviz || []).flatMap(q => q.vysvetleni || ''),
+      ...(m.lekce || []).flatMap(o => [...(Array.isArray(o.shrnuti) ? o.shrnuti : []), ...(Array.isArray(o.kontrola) ? o.kontrola : []).flatMap(k => k?.vysvetleni || [])]),
       m.pripad?.text || '', m.pripad?.lekce || '',
       ...(m.omyly || []).map(o => o.realita || ''),
     ];
@@ -337,6 +504,7 @@ export function validujKurz(data, ref = {}) {
       }
       if (!q.vysvetleni) chyby.push(`${kde}: otázka ${qi + 1} nemá vysvětlení`);
     });
+    for (const c of chybyUceni(m)) chyby.push(`${kde}: ${c}`);
 
     for (const skupina of ['management', 'urady', 'novinari']) {
       if (!Array.isArray(m.v_praxi?.[skupina]) || m.v_praxi[skupina].length === 0) {
@@ -388,16 +556,9 @@ export function videoHtml(v) {
 
 export const KLIC_KROKY = 'hspa-kurz-kroky';
 
-/** Minuty videa a čtení jako krátký popisek: „3 videa · 4 min“. */
+/** Čas lekce do osnovy: „video 4 min nebo text 1 min“. */
 export function popisLekce(videa, slov) {
-  const casti = [];
-  if (videa.length) {
-    const min = Math.max(1, Math.round(videa.reduce((s, v) => s + (Number(v.delka_s) || 0), 0) / 60));
-    const n = videa.length;
-    casti.push(`${n} ${n === 1 ? 'video' : n < 5 ? 'videa' : 'videí'} · ${min} min`);
-  }
-  if (slov) casti.push(`čtení ${Math.max(1, Math.round(slov / 200))} min`);
-  return casti.join(' · ');
+  return videa.length || slov ? casKratce({ video: secti(videa), cteni: slov / SLOV_ZA_MINUTU }).join(' ') : '';
 }
 
 /**
@@ -408,8 +569,8 @@ export function krokyModulu(modul, manifest) {
   const kroky = [{ id: 'prehled', typ: 'prehled', nazev: 'Přehled modulu', popis: '' }];
   (modul.lekce || []).forEach((l, i) => {
     const videa = videaLekce(manifest, modul.id, i + 1);
-    const slov = bezZnacek((l.odstavce || []).join(' ')).split(/\s+/).filter(Boolean).length;
-    kroky.push({ id: `l${i + 1}`, typ: 'lekce', lekce: i + 1, nazev: l.nadpis, popis: popisLekce(videa, slov), videa });
+    const slov = pocetSlov((l.odstavce || []).join(' '));
+    kroky.push({ id: `l${i + 1}`, typ: 'lekce', lekce: i + 1, nazev: l.nadpis, popis: popisLekce(videa, slov), otazka: l.otazka || '', videa });
   });
   const casti = [];
   if ((modul.omyly || []).length) casti.push('omyly');
@@ -642,6 +803,7 @@ const TVAR_OBRAZKU = {
     });
     if (t && jeCislo(t.value) && soucet > t.value * 1.0005) ch.push('rozpad: části se sčítají nad celek');
     if (!volText(d.note, 400)) ch.push('rozpad: note má být text');
+    if (!volText(d.zbytek, 80)) ch.push('rozpad: zbytek (popisek nepojmenované části) má být krátký text');
     return ch;
   },
   tok(d) {
@@ -934,7 +1096,6 @@ export function validujRamec(ramec, kurz) {
     if (!s || typeof s !== 'object') { err('chybí'); continue; }
     if (!jeText(s.titul, 70)) err('titul 1 až 70 znaků');
     if (!jeText(s.perex, 400)) err('perex 1 až 400 znaků');
-    if (!Number.isInteger(s.minut) || s.minut < 1) err('minut má být celé kladné číslo');
     if (!rozsah(s.casti, 1, 8)) { err('1 až 8 částí'); continue; }
     s.casti.forEach((c, ci) => {
       if (!jeText(c?.nadpis, 90)) err(`část ${ci + 1}: chybí nadpis`);
