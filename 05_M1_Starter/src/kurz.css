@@ -78,8 +78,10 @@
 .kur-praxe-sloupec li { font-size: 16px !important; margin-bottom: 8px; }
 
 .kur-kviz form { display: grid; gap: 16px; margin-top: 24px; }
-.kur-otazka { border: 1px solid var(--rule); padding: 14px 16px; margin: 0; }
-.kur-otazka legend { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); padding: 0 4px; }
+.kur-otazka { min-width: 0; border: 1px solid var(--rule); padding: 14px 16px; margin: 0; }
+/* Otázka na víc řádků by jako běžná legend ležela přes rámeček; plovoucí legend patří dovnitř. */
+.kur-otazka legend { float: left; width: 100%; margin: 0 0 8px; padding: 0; font-family: var(--serif); font-size: 18px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.kur-otazka legend + * { clear: both; }
 .kur-moznost { display: flex; gap: 10px; align-items: flex-start; font-family: var(--sans); font-size: 15px; line-height: 1.45; color: var(--ink); padding: 6px 0; cursor: pointer; }
 .kur-moznost input { margin-top: 3px; }
 .kur-vysvetleni { font-family: var(--sans) !important; font-size: 14px !important; padding: 10px 12px; margin: 8px 0 0; border-left: 3px solid var(--rule2); background: var(--paper2); }
@@ -623,7 +625,35 @@ details.kur-zdroje > summary { font-family: var(--sans); font-size: 14px; color:
 :root[data-theme="dark"] .kur-zdroje li:target a,
 :root[data-theme="dark"] .kur-vysvetleni a { color: #e8694f; }
 
+/* Slovníček na úvodu kurzu (uvod.slovnicek v data/kurz-ramec.json) */
+.kur-slovnicek { margin: 16px 0 0; border-top: 1px solid var(--rule2); }
+.kur-slovnicek-pojem { display: grid; grid-template-columns: 190px 1fr; gap: 2px 16px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.kur-slovnicek dt { font-family: var(--sans); font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--ink); }
+.kur-slovnicek dd { margin: 0; line-height: 1.5; }
+.kur-slovnicek-kde { font-family: var(--sans); font-size: 13.5px; color: var(--ink-mut); }
+
+/* Přehrávač na telefonu: jeden řádek „Pustit video“, okno až po klepnutí. Na počítači je okno vidět hned. */
+.kur-prehravac-spustit, .kur-cist { display: none; }
+.kur-cteni-nadpis:focus { outline: none; }
+
 @media (max-width: 560px) {
+  .kur-slovnicek-pojem { grid-template-columns: 1fr; }
+  .kur-prehravac:not(.kur-prehravac--otevreny) > :not(.kur-prehravac-spustit) { display: none; }
+  .kur-prehravac:not(.kur-prehravac--otevreny) .kur-prehravac-spustit { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; width: 100%; padding: 0; text-align: left; background: var(--paper2); border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; cursor: pointer; font-family: var(--sans); font-size: 14px; line-height: 1.4; color: var(--ink); }
+  .kur-prehravac-spustit:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .kur-prehravac-nahled { position: relative; display: block; aspect-ratio: 16 / 9; background: #16110b; }
+  .kur-prehravac-nahled img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kur-prehravac-nahled::after { content: ''; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%); border-radius: 50%; background: #16110b; box-shadow: 0 0 0 1.5px #fff; }
+  .kur-prehravac-nahled::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; }
+  .kur-prehravac-spustit-text strong { display: block; font-size: 16px; }
+  .kur-stranka .kur-cist { display: block; margin: 0; }
+  .kur-cist .kur-odkaz-tlacitko { min-height: 44px; font-size: 15px; }
+  .kur-krok .kur-cteni-nadpis { margin-top: 10px; scroll-margin-top: -32px; }
+  .kur-krok .kur-h1--krok { margin-bottom: 14px; }
+  .kur-krok .kur-lekce-otazka { margin: 0 0 16px; }
+  details.kur-kde { border-top: 1px solid var(--rule2); border-bottom: 1px solid var(--rule2); }
+  details.kur-kde > summary { min-height: 44px; padding: 11px 0; font-size: 15px; font-weight: 600; box-sizing: border-box; }
+  details.kur-kde > .kur-mapa { margin: 4px 0 14px; }
   .kur-stranka .kur-lekce-otazka { font-size: 18.5px; }
   .kur-shrnuti, .kur-priklad { padding-left: 16px; padding-right: 16px; }
   .kur-obsah-popis { white-space: normal; }

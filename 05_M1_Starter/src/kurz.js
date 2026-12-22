@@ -25,6 +25,8 @@ import {
 } from './kurz-engine.js';
 
 const $ = id => document.getElementById(id);
+// Stejná hranice jako telefonní styly v kurz.css.
+const jeTelefon = () => window.matchMedia('(max-width: 560px)').matches;
 const velke = s => s.charAt(0).toUpperCase() + s.slice(1);
 const SKUPINY = [
   ['management', 'Management zařízení'],
@@ -463,7 +465,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
         ${SKUPINY.map(([klic, nazev]) => `
           <div class="kur-praxe-sloupec">
             <h4 class="kur-h3">${nazev}</h4>
-            <ul>${(m.v_praxi?.[klic] || []).map(v => `<li>${escapeHtml(v)}</li>`).join('')}</ul>
+            <ul>${(m.v_praxi?.[klic] || []).map(v => `<li>${t(v)}</li>`).join('')}</ul>
           </div>`).join('')}
       </div>
     </section>`;
@@ -557,6 +559,14 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     : null;
   const ulozeny = platnyKrok(kroky, stavKroku.krok);
   const pokracovat = ulozeny !== 'prehled' ? kroky.find(k => k.id === ulozeny) : null;
+  // Mapa pod lekcí se opakuje, na telefonu je proto sbalená.
+  const mapaLekce = (k) => {
+    if (!mapa) return '';
+    const html = mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní vás přenesou jinam.' }, { zvyraznit: k.lekce, napoveda: 'Klikněte na prvek a přejděte do lekce, kde se probírá.' });
+    return jeTelefon()
+      ? `<details class="kur-kde" data-mapa-pro="${k.id}"><summary>Kde jsme na mapě modulu</summary>${html}</details>`
+      : `<div class="kur-kde" data-mapa-pro="${k.id}"><h3 class="kur-cteni-nadpis">Kde jsme na mapě modulu</h3>${html}</div>`;
+  };
   const obsahKroku = (k, i) => {
     if (k.typ === 'prehled') {
       const hacek = videoRamce(VIDEA, m.id);
@@ -587,14 +597,15 @@ function renderModul(data, index, postup, odemceno, nazvy) {
         <h2 class="kur-h1 kur-h1--krok" tabindex="-1">${escapeHtml(o.nadpis)}</h2>
         ${otazkaLekceHtml(o)}
         ${prehravacHtml(k.videa)}
-        ${k.videa.length ? `<h3 class="kur-cteni-nadpis">${obrazky.size ? 'Výklad se zdroji a obrázky' : 'Totéž k přečtení, se zdroji'}</h3>` : ''}
+        ${k.videa.length ? `<p class="kur-cist"><button type="button" class="kur-odkaz-tlacitko" data-cist>Raději číst <span aria-hidden="true">↓</span></button></p>
+        <h3 class="kur-cteni-nadpis" data-vyklad tabindex="-1">${obrazky.size ? 'Výklad se zdroji a obrázky' : 'Totéž k přečtení, se zdroji'}</h3>` : ''}
         <div class="kur-oddil" data-gloss-scope>${(o.odstavce || []).map((p, j) => `<p>${t(p)}</p>${(obrazky.get(j) || []).map(grafikaHtml).join('')}`).join('')}</div>
         ${prikladHtml(m, k.lekce, t)}
         ${kontrolaHtml(m, k.lekce)}
         ${shrnutiHtml(o, t)}
         ${LAB ? LAB.labyLekce(m.id, k.lekce).map(LAB.labHtml).join('') : ''}
         ${vyzkousejteHtml(nastrojeLekce(NASTROJE, m.id, k.lekce), nazvy.indikatory)}
-        ${mapa ? `<div class="kur-kde" data-mapa-pro="${k.id}"><h3 class="kur-cteni-nadpis">Kde jsme na mapě modulu</h3>${mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní vás přenesou jinam.' }, { zvyraznit: k.lekce, napoveda: 'Klikněte na prvek a přejděte do lekce, kde se probírá.' })}</div>` : ''}`;
+        ${mapaLekce(k)}`;
     }
     if (k.typ === 'praxe') {
       return `
@@ -641,6 +652,11 @@ function renderModul(data, index, postup, odemceno, nazvy) {
       });
       if (hrat) video.play().catch(() => { /* přehrání spustí čtenář */ });
     };
+    box.querySelector('[data-spustit]').addEventListener('click', () => {
+      box.classList.add('kur-prehravac--otevreny');
+      video.focus({ preventScroll: true });
+      video.play().catch(() => { /* přehrání spustí čtenář */ });
+    });
     box.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', () => nastav(Number(b.dataset.video), true)));
     video.addEventListener('ended', () => {
       box.querySelector(`[data-video="${aktualni}"]`)?.classList.add('kur-playlist-polozka--videno');
@@ -648,6 +664,13 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     });
   });
 
+  koren.querySelectorAll('[data-cist]').forEach(b => b.addEventListener('click', () => {
+    const krok = b.closest('.kur-krok');
+    krok.querySelectorAll('video').forEach(v => v.pause());
+    const vyklad = krok.querySelector('[data-vyklad]');
+    vyklad.focus({ preventScroll: true });
+    vyklad.scrollIntoView({ block: 'start' });
+  }));
   if (mapa) koren.querySelectorAll('[data-mapa-pro] [data-mapa]').forEach(f => wireMapa(f, mapa));
   wireGrafiky(koren);
   wireKontrola(koren, m, t);

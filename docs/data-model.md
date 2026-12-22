@@ -2267,5 +2267,9 @@ jako dřív. Vykresluje `src/kurz-uceni.js`, pravidla hlídá `chybyUceni` (sou�
 
 Čas modulu se počítá (`casModulu`: délka videí z `kurz-videa.json`, text 200 slov za minutu). Pole `minut` v modulech ani v `kurz-ramec.json` není.
 
+Rady `v_praxi.<skupina>[]` smějí nést odkaz na lekci `{{modul#lekce|text}}`; cíl hlídá `validujKurz`.
+
+`kurz-ramec.json`, `uvod.slovnicek`: `{ nadpis, uvod, pojmy: [{ pojem, vyznam, opory }] }`, 5 až 8 pojmů. Opora je `{ modul, lekce, citace }` nebo `{ glosar: klíč hesla, citace }`, citace vždy doslova (`validujRamec(ramec, kurz, { glosar })`). Cest podle role smí být 2 až 10; že cesta obsahuje lekce, o které se opírají rady pro tutéž roli, hlídá test.
+
 Obrázky (`kurz-grafiky.json`): `rozpad` smí mít `zbytek`, popisek části celku bez vlastní hodnoty (výchozí „ostatní“).
 U `stupne` ve variantě `schody` je první stupeň nejnižší a kreslí se dole.

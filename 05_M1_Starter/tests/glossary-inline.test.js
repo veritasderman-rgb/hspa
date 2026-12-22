@@ -121,3 +121,15 @@ test('expandGlossaryAliases: věta začínající pojmem se najde a heslo se po�
   const druhy = findFirstOccurrences('Hrubou incidenci nelze srovnávat.', terms, used);
   assert.equal(druhy.length, 0, 'druhý tvar téhož hesla se už neobaluje');
 });
+
+test('hranice slova zná českou diakritiku: skloněný tvar se označí celý, cizí slovo ne', async () => {
+  const { wordBoundaryRegex } = await import('../src/glossary-inline.js');
+  const najdi = (klic, text) => wordBoundaryRegex(klic).exec(text)?.[0] ?? null;
+  assert.equal(najdi('kolorekt', 'screening kolorektálního karcinomu'), 'kolorektálního');
+  assert.equal(najdi('smrtnost', 'vyšší smrtností'), 'smrtností');
+  assert.equal(najdi('screening', 'dvou screeningů.'), 'screeningů');
+  assert.equal(najdi('screening', 'dvě screeningové linky'), null);
+  assert.equal(najdi('IC', 'péčIC a IC.'), 'IC');
+  assert.equal('péčIC a IC.'.search(wordBoundaryRegex('IC')), 8);
+  assert.equal(najdi('NIS', 'NIS2'), null);
+});

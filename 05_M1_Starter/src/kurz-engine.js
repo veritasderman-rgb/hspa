@@ -311,7 +311,7 @@ export function hodinSlovy(minut) {
 
 /** Délka čtení stránky úvodu nebo závěru v minutách. */
 export function minutRamce(stranka) {
-  const texty = [stranka?.perex, ...(stranka?.jak_cist || []), ...(stranka?.casti || []).flatMap(c => [c.nadpis, c.uvod, ...(c.polozky || []).flatMap(p => [p.nazev, p.text])])];
+  const texty = [stranka?.perex, ...(stranka?.jak_cist || []), ...(stranka?.slovnicek?.pojmy || []).flatMap(p => [p.pojem, p.vyznam]), ...(stranka?.casti || []).flatMap(c => [c.nadpis, c.uvod, ...(c.polozky || []).flatMap(p => [p.nazev, p.text])])];
   return celych(pocetSlov(texty.filter(Boolean).join(' ')) / SLOV_ZA_MINUTU);
 }
 
@@ -471,6 +471,7 @@ export function validujKurz(data, ref = {}) {
       ...(m.lekce || []).flatMap(o => [...(Array.isArray(o.shrnuti) ? o.shrnuti : []), ...(Array.isArray(o.kontrola) ? o.kontrola : []).flatMap(k => k?.vysvetleni || [])]),
       m.pripad?.text || '', m.pripad?.lekce || '',
       ...(m.omyly || []).map(o => o.realita || ''),
+      ...Object.values(m.v_praxi || {}).flat(),
     ];
     for (const t of texty) {
       for (const [, obsah] of String(t).matchAll(/\[(\d+(?:\s*,\s*\d+)*)\]/g)) {
@@ -626,7 +627,14 @@ export function prehravacHtml(videa) {
           <span class="kur-playlist-delka">${delkaVidea(x.delka_s)}</span>
         </button></li>`).join('')}
       </ol>` : '';
+  // Telefon: místo okna přehrávače jeden řádek, okno se rozbalí klepnutím (styl v kurz.css, obsluha v kurz.js).
+  const minut = Math.max(1, Math.round(videa.reduce((n, x) => n + (Number(x.delka_s) || 0), 0) / 60));
+  const pocet = videa.length === 1 ? '' : `${videa.length} ${videa.length < 5 ? 'videa' : 'videí'} · `;
   return `<div class="kur-prehravac" data-prehravac>
+      <button type="button" class="kur-prehravac-spustit" data-spustit>
+        <span class="kur-prehravac-nahled" aria-hidden="true">${v.poster ? `<img src="${escapeHtml(v.poster)}" alt="" loading="lazy" decoding="async">` : ''}</span>
+        <span class="kur-prehravac-spustit-text"><strong>Pustit video</strong> <span>${pocet}asi ${minut} min</span></span>
+      </button>
       <video controls preload="none" playsinline${v.poster ? ` poster="${escapeHtml(v.poster)}"` : ''} src="${escapeHtml(v.url)}"></video>
       <p class="kur-prehravac-titul" data-titul aria-live="polite"><strong>${escapeHtml(v.nazev)}</strong> · ${delkaVidea(v.delka_s)}</p>
       ${seznam}
@@ -1085,17 +1093,53 @@ export const STRANKY_RAMCE = ['uvod', 'zaver'];
  * Každá položka úvodu a závěru má aspoň jednu oporu { modul, lekce, citace }, citace je doslova
  * v textu lekce a každé číslo z názvu a textu položky stojí v některé z jejích citací:
  * rámec nesmí přinést číslo ani tvrzení, které v kurzu není.
+ * Pojem slovníčku (uvod.slovnicek) se smí opřít i o glosář: opora { glosar: klíč hesla, citace }.
+ * Doslovnost citací z glosáře se hlídá jen s předanými hesly (`ref.glosar`, pole z data/glossary.json).
  */
-export function validujRamec(ramec, kurz) {
+export function validujRamec(ramec, kurz, ref = {}) {
   const chyby = [];
   const moduly = new Map((kurz?.moduly || []).map(m => [m.id, m]));
   const textLekce = (m, l) => bezZnacek((m.lekce?.[l - 1]?.odstavce || []).join('\n'));
+  const hesla = ref.glosar ? new Map(ref.glosar.map(g => [g.key, g])) : null;
+  // Opory jedné položky: citace musí stát doslova v lekci (nebo v hesle) a nést všechna čísla textu.
+  const overOpory = (opory, text, kde, err, { glosar = false } = {}) => {
+    const vCitacich = new Set();
+    for (const op of opory) {
+      if (typeof op?.citace !== 'string' || op.citace.length < 15) { err(`${kde}: citace aspoň 15 znaků`); continue; }
+      if (glosar && op.glosar !== undefined) {
+        const h = hesla?.get(op.glosar);
+        if (hesla && !h) err(`${kde}: heslo „${op.glosar}“ v glosáři není`);
+        else if (h && !`${h.full || ''}\n${h.short_def || ''}`.includes(op.citace)) err(`${kde}: citace není doslova v hesle „${op.glosar}“: „${op.citace.slice(0, 50)}…“`);
+        else cislaV(op.citace).forEach(c => vCitacich.add(c));
+        continue;
+      }
+      const m = moduly.get(op.modul);
+      if (!m) { err(`${kde}: opora v neznámém modulu ${op.modul}`); continue; }
+      if (!Number.isInteger(op.lekce) || op.lekce < 1 || op.lekce > m.lekce.length) { err(`${kde}: lekce ${op.lekce} modulu ${m.id} neexistuje`); continue; }
+      if (!textLekce(m, op.lekce).includes(op.citace)) err(`${kde}: citace není doslova v lekci ${op.lekce} modulu ${m.id}: „${op.citace.slice(0, 50)}…“`);
+      else cislaV(op.citace).forEach(c => vCitacich.add(c));
+    }
+    for (const c of new Set(cislaV(text))) if (!vCitacich.has(c)) err(`${kde}: číslo ${c} není v žádné citaci`);
+    if (/(MUDr\.|prof\.|doc\.|Ing\.)\s+[A-ZÁ-Ž]/.test(text)) err(`${kde}: možné jméno osoby`);
+  };
   for (const klic of STRANKY_RAMCE) {
     const s = ramec?.[klic];
     const err = t => chyby.push(`${klic}: ${t}`);
     if (!s || typeof s !== 'object') { err('chybí'); continue; }
     if (!jeText(s.titul, 70)) err('titul 1 až 70 znaků');
     if (!jeText(s.perex, 400)) err('perex 1 až 400 znaků');
+    if (s.slovnicek !== undefined) {
+      const sl = s.slovnicek;
+      if (!jeText(sl?.nadpis, 90) || !volText(sl?.uvod, 300)) err('slovníček: nadpis do 90 a úvod do 300 znaků');
+      if (!rozsah(sl?.pojmy, 5, 8)) err('slovníček: 5 až 8 pojmů');
+      else sl.pojmy.forEach((p, i) => {
+        const kde = `slovníček, pojem ${i + 1}`;
+        if (!jeText(p?.pojem, 40)) err(`${kde}: pojem 1 až 40 znaků`);
+        if (!jeText(p?.vyznam, 240) || p.vyznam.length < 20) err(`${kde}: význam 20 až 240 znaků`);
+        if (!rozsah(p?.opory, 1, 4)) err(`${kde}: 1 až 4 opory v lekcích nebo v glosáři`);
+        else overOpory(p.opory, `${p.pojem || ''} ${p.vyznam || ''}`, kde, err, { glosar: true });
+      });
+    }
     if (!rozsah(s.casti, 1, 8)) { err('1 až 8 částí'); continue; }
     s.casti.forEach((c, ci) => {
       if (!jeText(c?.nadpis, 90)) err(`část ${ci + 1}: chybí nadpis`);
@@ -1106,23 +1150,13 @@ export function validujRamec(ramec, kurz) {
         if (!jeText(po?.nazev, 80)) err(`${kde}: název 1 až 80 znaků`);
         if (!jeText(po?.text, 320) || po.text.length < 20) err(`${kde}: text 20 až 320 znaků`);
         if (!rozsah(po?.opory, 1, 4)) { err(`${kde}: 1 až 4 opory v textu lekcí`); return; }
-        const vCitacich = new Set();
-        for (const op of po.opory) {
-          const m = moduly.get(op?.modul);
-          if (!m) { err(`${kde}: opora v neznámém modulu ${op?.modul}`); continue; }
-          if (!Number.isInteger(op.lekce) || op.lekce < 1 || op.lekce > m.lekce.length) { err(`${kde}: lekce ${op.lekce} modulu ${m.id} neexistuje`); continue; }
-          if (typeof op.citace !== 'string' || op.citace.length < 15) err(`${kde}: citace aspoň 15 znaků`);
-          else if (!textLekce(m, op.lekce).includes(op.citace)) err(`${kde}: citace není doslova v lekci ${op.lekce} modulu ${m.id}: „${op.citace.slice(0, 50)}…“`);
-          else cislaV(op.citace).forEach(c => vCitacich.add(c));
-        }
-        for (const c of new Set(cislaV(`${po.nazev || ''} ${po.text || ''}`))) if (!vCitacich.has(c)) err(`${kde}: číslo ${c} není v žádné citaci`);
-        if (/(MUDr\.|prof\.|doc\.|Ing\.)\s+[A-ZÁ-Ž]/.test(`${po.nazev} ${po.text}`)) err(`${kde}: možné jméno osoby`);
+        overOpory(po.opory, `${po.nazev || ''} ${po.text || ''}`, kde, err);
       });
     });
     if (s.jak_cist !== undefined && (!rozsah(s.jak_cist, 1, 6) || !s.jak_cist.every(x => jeText(x, 240) && !/\d/.test(x)))) err('jak_cist: 1 až 6 krátkých vět bez čísel');
   }
   const cesty = Array.isArray(ramec?.cesty) ? ramec.cesty : [];
-  if (cesty.length < 2 || cesty.length > 8) chyby.push(`cesty: 2 až 8 rolí, je ${cesty.length}`);
+  if (cesty.length < 2 || cesty.length > 10) chyby.push(`cesty: 2 až 10 rolí, je ${cesty.length}`);
   const idCest = new Set();
   for (const c of cesty) {
     const err = t => chyby.push(`cesta ${c?.id}: ${t}`);
@@ -1170,6 +1204,29 @@ export function ramecHtml(stranka, moduly, cilLekce) {
     }
     return cile.length ? `<p class="kur-ramec-opory"><span class="kur-sr">Vykládá se v: </span>${cile.join(' · ')}</p>` : '';
   };
+  const odkazyGlosar = opory => [...new Set((opory || []).map(o => o.glosar).filter(Boolean))];
+  const kotvaHesla = k => k.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); // shodu s glosářem hlídá test
+  const slovnicek = stranka.slovnicek?.pojmy?.length ? `
+      <section class="kur-ramec-cast" aria-labelledby="kurRamecSlovnicek">
+        <h2 class="kur-h2" id="kurRamecSlovnicek">${escapeHtml(stranka.slovnicek.nadpis)}</h2>
+        ${stranka.slovnicek.uvod ? `<p class="kur-ramec-uvod">${escapeHtml(stranka.slovnicek.uvod)}</p>` : ''}
+        <dl class="kur-slovnicek">${stranka.slovnicek.pojmy.map((p) => {
+          const cile = [
+            ...[...new Map((p.opory || []).filter(o => podleId.has(o.modul)).map(o => [`${o.modul}#${o.lekce}`, o])).values()].map((o) => {
+              const cil = cilLekce?.(o.modul, o.lekce);
+              const text = `modul ${podleId.get(o.modul).cislo}, lekce ${o.lekce}`;
+              return cil?.href ? `<a href="${escapeHtml(cil.href)}">${text}</a>` : text;
+            }),
+            ...odkazyGlosar(p.opory).map(k => `<a href="glosar.html#${kotvaHesla(k)}">glosář: ${escapeHtml(k)}</a>`),
+          ];
+          return `
+          <div class="kur-slovnicek-pojem">
+            <dt>${escapeHtml(p.pojem)}</dt>
+            <dd>${escapeHtml(p.vyznam)} <span class="kur-slovnicek-kde">(${cile.join(', ')})</span></dd>
+          </div>`;
+        }).join('')}
+        </dl>
+      </section>` : '';
   const cast = (c, i) => `
       <section class="kur-ramec-cast" aria-labelledby="kurRamec-${i}">
         <h2 class="kur-h2" id="kurRamec-${i}">${escapeHtml(c.nadpis)}</h2>
@@ -1182,7 +1239,7 @@ export function ramecHtml(stranka, moduly, cilLekce) {
           </li>`).join('')}
         </ol>
       </section>`;
-  return `${(stranka.casti || []).map(cast).join('')}${stranka.jak_cist?.length ? `
+  return `${slovnicek}${(stranka.casti || []).map(cast).join('')}${stranka.jak_cist?.length ? `
       <section class="kur-ramec-cast" aria-labelledby="kurRamecCist">
         <h2 class="kur-h2" id="kurRamecCist">Jak kurz číst</h2>
         <ul class="kur-ramec-cist">${stranka.jak_cist.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>

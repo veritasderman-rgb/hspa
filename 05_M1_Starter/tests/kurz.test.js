@@ -502,7 +502,8 @@ test('značka odkazu na lekci: odkaz, zamčený cíl, neznámý cíl a čistý t
 test('data/kurz-ramec.json: úvod a závěr jen z vět a čísel kurzu, cesty míří na existující moduly', async () => {
   const { validujRamec, ramecHtml, cestyHtml, cilOdkazuLekce, videoRamce } = await import('../src/kurz-engine.js');
   const ramec = cti('data/kurz-ramec.json');
-  assert.deepEqual(validujRamec(ramec, kurz), []);
+  const glosar = cti('data/glossary.json').terms;
+  assert.deepEqual(validujRamec(ramec, kurz, { glosar }), []);
   // Nové číslo nebo věta, která v lekci není, neprojde.
   const spatny = JSON.parse(JSON.stringify(ramec));
   spatny.uvod.casti[0].polozky[0].text += ' Platí to pro 123 456 lidí.';
@@ -708,6 +709,56 @@ test('čas modulu se počítá z délky videí a textu, pevné minuty v datech n
   for (const s of ['uvod', 'zaver']) assert.ok(minutRamce(ramec[s]) >= 2 && ramec[s].minut === undefined);
   for (const x of kurz.moduly) assert.equal(x.minut, undefined, `${x.id}: minuty se počítají, do dat nepatří`);
   for (const f of ['src/kurz.js', 'kurz.html', 'jak-funguje.html']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'), /čtvrthodin/i, f);
+});
+
+test('slovníček na úvodu: každý pojem má oporu v lekci nebo v glosáři a odkaz na ni', async () => {
+  const { validujRamec, ramecHtml, cilOdkazuLekce } = await import('../src/kurz-engine.js');
+  const ramec = cti('data/kurz-ramec.json');
+  const glosar = cti('data/glossary.json').terms;
+  const html = ramecHtml(ramec.uvod, kurz.moduly, cilOdkazuLekce(kurz.moduly, true));
+  assert.equal((html.match(/class="kur-slovnicek-pojem"/g) || []).length, ramec.uvod.slovnicek.pojmy.length);
+  assert.ok(html.indexOf('kur-slovnicek') < html.indexOf('kurRamec-0'), 'slovníček stojí před hráči');
+  const kotvy = new Set(glosar.map(g => g.anchor));
+  const odkazy = [...html.matchAll(/glosar\.html#([a-z0-9-]+)/g)].map(x => x[1]);
+  assert.ok(odkazy.length && odkazy.every(k => kotvy.has(k)), odkazy.join(', '));
+  const spatny = JSON.parse(JSON.stringify(ramec));
+  spatny.uvod.slovnicek.pojmy.find(p => p.opory[0].glosar).opory[0].citace = 'Tahle věta v glosáři není.';
+  spatny.uvod.slovnicek.pojmy[0].vyznam += ' Je jich 12.';
+  const chyby = validujRamec(spatny, kurz, { glosar }).join('\n');
+  assert.match(chyby, /citace není doslova v hesle/);
+  assert.match(chyby, /slovníček, pojem 1: číslo 12 není v žádné citaci/);
+});
+
+test('cesty podle role vedou i do lekcí, ze kterých čerpají rady pro tutéž roli', () => {
+  // Lekce, o které se opírá „Co s tím v praxi“ pro skupinu dané role (kontrola čtením 22. 12. 2026).
+  const nutne = {
+    reditel: { penize: [4], 'kdo-rozhoduje': [1, 3, 4, 5], 'leky-technologie': [5], 'jak-vznika-zmena': [1, 2], 'stret-zajmu': [2, 3, 5] },
+    kraj: { penize: [2, 3, 4], uhrady: [2, 3, 5], 'primarni-pece-prevence': [1, 3, 4], 'jak-vznika-zmena': [2, 3, 5], 'stret-zajmu': [2, 3, 4, 5], 'kvalita-bezpeci': [5] },
+    novinar: { uhrady: [2, 3, 5], penize: [3, 5] },
+    obec: { 'kdo-rozhoduje': [1, 2, 3, 5], penize: [2, 3, 4], 'mereni-vykonu': [4, 5], 'stret-zajmu': [2, 3, 4, 5] },
+    'obec-nemocnice': { 'kdo-rozhoduje': [1, 2, 3, 5], penize: [2, 3, 4], uhrady: [2, 3, 5], 'mereni-vykonu': [4, 5], 'stret-zajmu': [2, 3, 4, 5], 'kvalita-bezpeci': [3, 5] },
+    pacienti: { 'sit-dostupnost': [2, 3], 'kdo-rozhoduje': [2, 5], 'jak-vznika-zmena': [1, 2, 3], 'mereni-vykonu': [3, 4, 5], penize: [3, 5] },
+  };
+  const { cesty } = cti('data/kurz-ramec.json');
+  for (const [id, moduly] of Object.entries(nutne)) {
+    const c = cesty.find(x => x.id === id);
+    for (const [modul, lekce] of Object.entries(moduly)) {
+      const k = c?.poradi.find(x => x.modul === modul);
+      assert.ok(k, `${id}: chybí modul ${modul}`);
+      if (k.lekce) for (const l of lekce) assert.ok(k.lekce.includes(l), `${id}: v modulu ${modul} chybí lekce ${l}`);
+    }
+  }
+});
+
+test('část pro praxi: odkaz na lekci se hlídá a vykreslí', async () => {
+  const { validujKurz, textSOdkazy, cilOdkazuLekce } = await import('../src/kurz-engine.js');
+  const k = JSON.parse(JSON.stringify(kurz));
+  k.moduly[0].v_praxi.urady[0] = 'Projděte {{uhrady#3|lekci o vyhlášce}}.';
+  assert.deepEqual(validujKurz(k), []);
+  assert.ok(textSOdkazy(k.moduly[0].v_praxi.urady[0], 'penize', [], cilOdkazuLekce(k.moduly, true)).includes('href="kurz.html?m=uhrady&amp;k=l3"'));
+  k.moduly[0].v_praxi.urady[0] = 'Projděte {{uhrady#9|lekci o vyhlášce}}.';
+  assert.match(validujKurz(k).join('\n'), /odkaz na lekci 9/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/kurz.js'), 'utf8'), /v_praxi\?\.\[klic\][^\n]*t\(v\)/);
 });
 
 test('cesta pro studenta je první a prochází celý kurz', () => {

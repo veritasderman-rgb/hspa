@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-22 — Kurz: kratší cesta k textu na telefonu, slovníček, cesty podle rad pro praxi
+
+- **PR**: `claude/kurz-uceni`
+- **Co**: Na telefonu (do 560 px) je přehrávač lekce jeden řádek „Pustit video“ s odkazem „Raději číst“ a opakovaná mapa pod lekcí je sbalená; na počítači beze změny. Úvod kurzu má slovníček osmi slov. Cesty podle role obsahují lekce, ze kterých čerpá „Co s tím v praxi“ pro tutéž roli, novinář má modul o úhradách a obec se dělí na obec s nemocnicí a bez ní. Inline glosář zná českou hranici slova: skloněný tvar („kolorektálního“) se označí celý, ne jeho půlka.
+- **Proč**: Průchod kurzem očima lidí z praxe: text začínal až na konci první obrazovky a cesty míjely lekce, na které odkazovaly vlastní rady.
+- **Důsledek**: Nevracet na telefon rozbalený přehrávač nad text. Hranici slova v `wordBoundaryRegex` nevracet na `\w` (české písmeno by zase dělilo slovo).
+
 ## 2026-12-22 — Kurz: učební prvky lekcí, čas podle skutečnosti, schody zdola nahoru
 
 - **PR**: `claude/kurz-uceni`
