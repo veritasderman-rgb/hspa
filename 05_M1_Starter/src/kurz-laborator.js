@@ -1,6 +1,6 @@
 // Samostatná stránka laboratoří kurzu (kurz-laborator.html?lab=<id>).
-// Dočasný vstup, dokud laboratoře nejsou zapojené přímo v lekcích: stránka je
-// noindex a není v navigaci ani v sitemapě. Bez parametru ukáže rozcestník.
+// Laboratoře jsou zapojené v lekcích; tahle stránka je druhý vstup (odkaz ze závěru hry,
+// sdílení): noindex, není v navigaci ani v sitemapě. Bez parametru ukáže rozcestník.
 
 import './analytics.js';
 import { renderModuleNav, renderMastheadDate, renderFooter } from './page-shared.js';
@@ -22,15 +22,16 @@ function init() {
       ${labHtml(id)}`;
     // Název už nese nadpis stránky, v bloku zůstává jen pro čtečky.
     obsah.querySelector('.kur-lab').classList.add('kur-lab--sama');
-    wireLab(obsah, id, { hned: true });
+    // Hra na vlastní stránce (LABORATORE[id].stranka) tu má jen blok s odkazem.
+    if (!LABORATORE[id].stranka) wireLab(obsah, id, { hned: true });
     return;
   }
   obsah.innerHTML = `
     <p class="kur-kicker"><a href="kurz.html">Kurz: Jak funguje české zdravotnictví</a></p>
     <h1 class="kur-h1">Laboratoře kurzu</h1>
-    <p class="kur-perex">Dvě místa, kde si věci z modulu o nákazách vyzkoušíte vlastní rukou. Jsou nepovinné, postup se ukládá jen ve vašem prohlížeči a na certifikát nemají vliv.</p>
+    <p class="kur-perex">Místa, kde si věci z modulu o nákazách vyzkoušíte vlastní rukou. Jsou nepovinné, postup se ukládá jen ve vašem prohlížeči a na certifikát nemají vliv.</p>
     <ul class="kur-lab-rozcestnik">
-      ${Object.entries(LABORATORE).map(([k, l]) => `<li><a href="kurz-laborator.html?lab=${escapeHtml(k)}"><strong>${escapeHtml(l.nazev)}</strong><span>${escapeHtml(l.popis)} Asi ${l.minut} minut.</span></a></li>`).join('')}
+      ${Object.entries(LABORATORE).map(([k, l]) => `<li><a href="${l.stranka ? escapeHtml(l.stranka) : `kurz-laborator.html?lab=${escapeHtml(k)}`}"><strong>${escapeHtml(l.nazev)}</strong><span>${escapeHtml(l.popis)} Asi ${l.minut} minut.</span></a></li>`).join('')}
     </ul>`;
 }
 

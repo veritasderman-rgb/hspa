@@ -179,12 +179,18 @@ test('laboratoře nejmenují nikoho navíc a čísla případu sedí napříč d
 
 test('seznam LABORATORE, blok lekce a stránka laboratoří', () => {
   assert.deepEqual(Object.keys(data.laboratore).sort(), Object.keys(LABORATORE).sort());
-  assert.deepEqual(labyLekce('epidemiologie-nakazy', 3), ['kurz-lab-ohnisko']);
+  assert.deepEqual(labyLekce('epidemiologie-nakazy', 3), ['kurz-lab-ohnisko', 'kurz-trasovani']);
+  assert.deepEqual(labyLekce('epidemiologie-nakazy', 5), ['krizovy-stab']);
   assert.deepEqual(labyLekce('epidemiologie-nakazy', 4), ['kurz-lab-sireni']);
   assert.deepEqual(labyLekce('penize', 1), []);
   for (const id of Object.keys(LABORATORE)) {
     const html = labHtml(id);
-    assert.ok(html.includes(`data-lab="${id}"`) && html.includes('data-lab-start') && html.includes('data-lab-plocha'));
+    assert.ok(html.includes(`data-lab="${id}"`));
+    // Laboratoř v lekci má tlačítko a plochu; hra na samostatné stránce jen odkaz na existující stránku.
+    if (LABORATORE[id].stranka) {
+      assert.ok(html.includes(`href="${LABORATORE[id].stranka}"`) && !html.includes('data-lab-start'));
+      assert.ok(fs.existsSync(path.join(ROOT, LABORATORE[id].stranka)), `${LABORATORE[id].stranka} neexistuje`);
+    } else assert.ok(html.includes('data-lab-start') && html.includes('data-lab-plocha'));
     assert.ok(/Na certifikát nemá vliv/.test(html));
   }
   assert.equal(labHtml('neznama'), '');

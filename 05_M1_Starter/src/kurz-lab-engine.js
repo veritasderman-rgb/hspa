@@ -5,14 +5,23 @@
 
 import { escapeHtml } from './kurz-engine.js';
 import { simuluj, efektivniR, prahImunity } from './kurz-lab-seir.js';
+import { STAB } from './kurz-stab-registrace.js';
 
 /** localStorage: { [id laboratoře]: stav }. Postup v laboratoři nepodmiňuje certifikát. */
 export const KLIC_LAB = 'hspa-kurz-laboratore';
 
-/** Co o laboratoři potřebuje lekce dřív, než se načtou data (blok „Laboratoř“). */
+/**
+ * Co o laboratoři potřebuje lekce dřív, než se načtou data (blok „Laboratoř“).
+ * `vlastniData` = laboratoř má data a testy jinde (v data/kurz-laboratore.json jen prázdný záznam),
+ * `stranka` = neběží v lekci, blok na ni jen odkáže.
+ */
 export const LABORATORE = Object.freeze({
   'kurz-lab-sireni': { modul: 'epidemiologie-nakazy', lekce: 4, nazev: 'Laboratoř šíření', popis: 'Tři posuvníky a jedna křivka: reprodukční číslo, podíl imunních a opatření. Tři krátké úlohy s okamžitou odpovědí.', minut: 5 },
   'kurz-lab-ohnisko': { modul: 'epidemiologie-nakazy', lekce: 3, nazev: 'Laboratoř ohniska', popis: 'Záhada z Oyster Bay, léto 1906: šest nemocných v jednom domě. Projdete kroky vyšetřování ohniska s dokumenty, křivkou a tabulkou, kdo co jedl.', minut: 15 },
+  // Hra Trasování v městečku běží na samostatné stránce (3D město potřebuje šířku): blok v lekci je jen odkaz.
+  'kurz-trasovani': { modul: 'epidemiologie-nakazy', lekce: 3, nazev: 'Trasování v městečku', popis: 'Hra na samostatné stránce: v městečku z modulu Ochrana veřejného zdraví vyšetříte ohnisko smyšlené nemoci. Ptáte se nemocných, hledáte společnou událost a rozhodujete, koho poslat do karantény.', minut: 20, stranka: 'kurz-trasovani.html', vlastniData: true },
+  // Hra Krizový štáb: vlastní data a testy (příznak vlastniData), viz src/kurz-stab-registrace.js.
+  [STAB.id]: Object.freeze({ ...STAB.meta }),
 });
 
 /** Id laboratoří, které patří k dané lekci modulu (lekce se čísluje od jedné). */
@@ -243,7 +252,11 @@ export function validujLaboratore(data) {
   for (const [id, l] of Object.entries(lab)) {
     const kde = t => ch.push(`${id}: ${t}`);
     if (!LABORATORE[id]) kde('není v seznamu LABORATORE (src/kurz-lab-engine.js)');
-    else {
+    else if (LABORATORE[id].vlastniData) {
+      // Laboratoř s vlastními daty a vlastní validací (Krizový štáb): tady jen prázdný záznam.
+      if (!l || typeof l !== 'object' || Array.isArray(l) || Object.keys(l).length) kde('laboratoř s vlastními daty má mít prázdný záznam {}');
+      continue;
+    } else {
       if (LABORATORE[id].nazev !== l.nazev) kde('název se liší od LABORATORE');
       if (LABORATORE[id].minut !== l.minut) kde('délka se liší od LABORATORE');
       if (LABORATORE[id].modul !== l.modul || LABORATORE[id].lekce !== l.lekce) kde('modul nebo lekce se liší od LABORATORE');

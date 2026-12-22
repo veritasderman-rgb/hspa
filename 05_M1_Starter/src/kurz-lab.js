@@ -12,10 +12,12 @@
 
 import { escapeHtml } from './kurz-engine.js';
 import { LABORATORE } from './kurz-lab-engine.js';
+import { STAB } from './kurz-stab-registrace.js';
 
 const MODULY = {
   'kurz-lab-sireni': () => import('./kurz-lab-sireni.js'),
   'kurz-lab-ohnisko': () => import('./kurz-lab-ohnisko.js'),
+  [STAB.id]: STAB.nacti,
 };
 
 let data = null;
@@ -43,6 +45,16 @@ export function labHtml(id) {
   const l = LABORATORE[id];
   if (!l) return '';
   const i = escapeHtml(id);
+  if (l.stranka) {
+    return `
+    <section class="kur-lab" data-lab="${i}" aria-labelledby="${i}-nadpis">
+      <p class="kur-lab-stitek">Laboratoř · asi ${l.minut} minut · nepovinná</p>
+      <h3 class="kur-lab-nadpis" id="${i}-nadpis">${escapeHtml(l.nazev)}</h3>
+      <p class="kur-lab-popis">${escapeHtml(l.popis)}</p>
+      <p class="kur-lab-start"><a class="kur-tlacitko kur-tlacitko--odkaz" href="${escapeHtml(l.stranka)}" target="_blank" rel="noopener">Otevřít hru<span class="kur-sr"> ${escapeHtml(l.nazev)} (nová záložka)</span> →</a>
+        <span class="kur-lab-pozn">Otevře se v nové záložce, potřebuje širší obrazovku. Postup se ukládá jen ve vašem prohlížeči. Na certifikát nemá vliv.</span></p>
+    </section>`;
+  }
   return `
     <section class="kur-lab" data-lab="${i}" aria-labelledby="${i}-nadpis">
       <p class="kur-lab-stitek">Laboratoř · asi ${l.minut} minut · nepovinná</p>
@@ -80,10 +92,12 @@ export function wireLab(prvek, id, { hned = false, storage } = {}) {
       blok.querySelector('[data-lab-uvod]').hidden = true;
       const plocha = blok.querySelector('[data-lab-plocha]');
       plocha.hidden = false;
-      m.spust(plocha, lab, { id, storage });
+      await m.spust(plocha, lab, { id, storage });
       if (!hned) blok.querySelector('.kur-lab-nadpis').focus({ preventScroll: true });
     } catch (e) {
       console.error(e);
+      blok.querySelector('[data-lab-uvod]').hidden = false;
+      blok.querySelector('[data-lab-plocha]').hidden = true;
       tlacitko.disabled = false;
       tlacitko.textContent = 'Otevřít laboratoř';
       chyba.textContent = 'Laboratoř se nepodařilo načíst. Zkuste to znovu.';
