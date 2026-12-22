@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "aktualizovano": "2026-12-22",
+  "poznamka": "Laboratoře kurzu Jak funguje české zdravotnictví. Postup v laboratoři se ukládá jen v prohlížeči a nepodmiňuje certifikát. Strukturu hlídá validujLaboratore v src/kurz-lab-engine.js (tests/kurz-lab.test.js). Hry Krizový štáb (data/kurz-stab.json, data/kurz-stab-brifinky.json, tests/kurz-stab.test.js) a Trasování v městečku (data/kurz-trasovani.json, tests/kurz-trasovani.test.js, samostatná stránka kurz-trasovani.html) mají data jinde, tady jen prázdný záznam.",
+  "laboratore": {
+    "kurz-lab-sireni": {
+      "nazev": "Laboratoř šíření",
+      "podtitul": "Reprodukční číslo, imunita a opatření na jedné křivce",
+      "minut": 5,
+      "modul": "epidemiologie-nakazy",
+      "lekce": 4,
+      "upozorneni": "Model je ilustrace, ne předpověď. Počítá smyšlenou nákazu v populaci 100 tisíc lidí, kteří se potkávají náhodně, a předpokládá, že imunita chrání úplně a trvale. Skutečná populace taková není. Křivka ukazuje, jak spolu veličiny souvisejí, ne co se stane.",
+      "model": {
+        "populace": 100000,
+        "nakazlivi0": 10,
+        "latence": 2,
+        "nakazlivost": 3,
+        "dny": 365,
+        "krokuZaDen": 4,
+        "popis": "Smyšlená nákaza: člověk je dva dny nakažený bez nakažlivosti a tři dny nakažlivý, jedna generace nákazy tedy trvá pět dní jako v ilustrativním výpočtu lekce. Na začátku je nakažlivých deset lidí ze 100 tisíc. Hodnoty nepatří žádné skutečné nemoci."
+      },
+      "posuvniky": {
+        "r0": { "nazev": "Základní reprodukční číslo R0", "popis": "Kolik lidí v průměru nakazí jeden nemocný tam, kde nikdo není chráněn.", "min": 0.5, "max": 18, "krok": 0.1, "vychozi": 2.5 },
+        "imunni": { "nazev": "Podíl imunních na začátku", "popis": "Lidé chránění očkováním nebo prodělanou nemocí.", "min": 0, "max": 99, "krok": 0.5, "vychozi": 0, "jednotka": "%" },
+        "od": { "nazev": "Opatření začne v den", "popis": "Kolikátý den od začátku se přenos sníží.", "min": 0, "max": 120, "krok": 1, "vychozi": 30 },
+        "sila": { "nazev": "Síla opatření", "popis": "O kolik procent opatření sníží přenos. Nula znamená žádné opatření.", "min": 0, "max": 90, "krok": 1, "vychozi": 0, "jednotka": "%" }
+      },
+      "ulohy": [
+        {
+          "id": "prah",
+          "nazev": "Najděte práh kolektivní imunity pro spalničky",
+          "zadani": "ECDC uvádí u spalniček odhady R0 mezi 12 a 18. Nastavte nejdřív R0 = 12 a posouvejte podíl imunních, dokud případů nepřestane přibývat. Hledejte nejnižší podíl, při kterém se to stane. Potom totéž zkuste pro R0 = 18.",
+          "nastaveni": { "r0": 12, "imunni": 80, "od": 0, "sila": 0 },
+          "zamceno": ["od", "sila"],
+          "cil": { "typ": "prah", "hodnoty": [12, 18], "tolerance": 0.01 },
+          "hotovo": "Práh vyšel zhruba 92 % pro R0 = 12 a 94 % pro R0 = 18. Je to jedna minus jedna lomeno R0, stejný vzorec jako v lekci. Platí pro jednoduchý model s náhodným mísením lidí."
+        },
+        {
+          "id": "zpozdeni",
+          "nazev": "O kolik se posune vrchol, když opatření přijde o týden později",
+          "zadani": "Nákaza má R0 = 2,5 a nikdo není imunní. Opatření sníží přenos o 65 %, takže R klesne pod jednu. Podívejte se na vrchol při opatření od 20. dne. Pak posuňte začátek na 27. den a porovnejte obě křivky.",
+          "nastaveni": { "r0": 2.5, "imunni": 0, "od": 20, "sila": 65 },
+          "zamceno": ["r0", "imunni", "sila"],
+          "cil": { "typ": "zpozdeni", "zaklad": 20, "pozdeji": 27 },
+          "hotovo": "Dokud případů přibývá násobně, každý den zpoždění znamená násobně víc nakažených ve chvíli, kdy opatření začne působit. Vrchol navíc přichází až několik dní po zavedení opatření, protože lidé nakažení před ním teprve onemocní."
+        },
+        {
+          "id": "sila",
+          "nazev": "Jak silné opatření stačí, když je polovina lidí imunní",
+          "zadani": "Nákaza má R0 = 3 a polovina lidí je imunní. Efektivní reprodukční číslo je proto 1,5 a případů přibývá. Opatření platí od prvního dne. Najděte nejslabší opatření, při kterém případů přestane přibývat.",
+          "nastaveni": { "r0": 3, "imunni": 50, "od": 0, "sila": 0 },
+          "zamceno": ["r0", "imunni", "od"],
+          "cil": { "typ": "sila", "tolerance": 0.02 },
+          "hotovo": "Stačí snížit přenos zhruba o třetinu. Efektivní reprodukční číslo v modelu je R0 krát podíl vnímavých krát to, co z přenosu nechá opatření: 3 × 0,5 × 0,67 je přibližně jedna. Imunita a opatření se násobí, takže čím víc je chráněných, tím slabší opatření stačí."
+        }
+      ],
+      "zdroje": [
+        { "id": 1, "titul": "ECDC: Factsheet about measles", "url": "https://www.ecdc.europa.eu/en/measles/facts" },
+        { "id": 2, "titul": "Fine P, Eames K, Heymann DL: „Herd immunity“: a rough guide. Clinical Infectious Diseases 2011;52(7):911–916. doi:10.1093/cid/cir007", "url": "https://academic.oup.com/cid/article/52/7/911/299077" },
+        { "id": 3, "titul": "Výpočetní jádro: výuková aplikace Nedovařený tapír téhož vydavatele (model SEIR, denní krok); shodu hlídají testy webu", "url": "https://www.nedovarenytapir.cz/" }
+      ]
+    },
+    "kurz-lab-ohnisko": {
+      "nazev": "Laboratoř ohniska",
+      "podtitul": "Záhada z Oyster Bay: šest nemocných v jednom domě, léto 1906",
+      "minut": 15,
+      "modul": "epidemiologie-nakazy",
+      "lekce": 3,
+      "upozorneni": "Případ je skutečný. Data, počty a nálezy pocházejí ze zprávy vyšetřovatele George Sopera z roku 1907, z jeho pozdějšího textu a z recenzovaného přehledu. Dvě věci jsou cvičné a jsou tak označené: tabulka, kdo co jedl, a dny, kdy onemocněli čtyři prostřední nemocní. Prameny je neuvádějí.",
+      "kroky": [
+        {
+          "id": "potvrdit",
+          "nazev": "Je to ohnisko?",
+          "krok_lekce": "Potvrdit, že jde o víc případů než obvykle, a ověřit diagnózu",
+          "dokumenty": [
+            {
+              "id": "hlaseni",
+              "nazev": "Hlášení z letního domu",
+              "odstavce": [
+                "V létě 1906 si newyorský bankéř pronajal dům v Oyster Bay na ostrově Long Island. V domácnosti žilo jedenáct lidí. Mezi 27. srpnem a 3. zářím jich šest onemocnělo břišním tyfem [1][3].",
+                "Dva nemocní skončili v nemocnici. V obci přitom nikdo další neonemocněl a horečka zůstala v jednom domě [2]. Příčinu měl najít sanitární inženýr George Soper [3]."
+              ]
+            },
+            {
+              "id": "tyfus",
+              "nazev": "Co je břišní tyfus",
+              "odstavce": [
+                "Původcem je bakterie Salmonella Typhi. Jediným hostitelem je člověk. Příznaky se objeví za jeden až dva týdny po nákaze a bez léčby umírá asi desetina nemocných [4].",
+                "V roce 1906 nebylo čím léčit. Antibiotika proti tyfu byla k dispozici až od roku 1948 [3]."
+              ]
+            }
+          ],
+          "prvky": [],
+          "otazky": [
+            {
+              "id": "o-ohnisko",
+              "opora": "hlaseni",
+              "text": "Šest nemocných. Stačí to, aby šlo o ohnisko?",
+              "moznosti": [
+                { "text": "Ano. Na jednu domácnost a jeden týden je to víc, než se dá čekat, a v okolí nikdo další neonemocněl.", "spravne": true, "vysvetleni": "Rozhoduje srovnání s tím, co je v daném místě a čase obvyklé. Stejně lekce popisuje epidemii: jako nárůst nad úroveň, která se běžně očekává." },
+                { "text": "Ne. O ohnisku se mluví až u desítek případů.", "spravne": false, "vysvetleni": "Žádný pevný počet neexistuje. Šest případů závažné nemoci v jednom domě během osmi dnů je víc než obvykle, a to stačí." },
+                { "text": "Nedá se říct, dokud není znám zdroj.", "spravne": false, "vysvetleni": "Je to naopak. Nejdřív se potvrdí, že případů je víc než obvykle, a zdroj se hledá až potom." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "definice",
+          "nazev": "Koho počítat",
+          "krok_lekce": "Stanovit pracovní definici případu a hledat další nemocné",
+          "dokumenty": [
+            {
+              "id": "domacnost",
+              "nazev": "Kdo v domě onemocněl",
+              "odstavce": [
+                "Soper uvádí šest nemocných z jedenácti: dceru nájemce, která onemocněla jako první, dvě služebné, manželku nájemce, druhou dceru a zahradníka [1]. Zdravých zůstalo pět lidí včetně kuchařky.",
+                "Pracovní definice případu říká, koho do ohniska počítat: s jakou nemocí, kde a kdy. Bez ní se nedá spočítat ani to, kolik nemocných vlastně je [5]."
+              ]
+            }
+          ],
+          "prvky": [],
+          "otazky": [
+            {
+              "id": "o-definice",
+              "opora": "domacnost",
+              "text": "Která pracovní definice případu se pro tohle šetření hodí?",
+              "moznosti": [
+                { "text": "Kdokoli z Oyster Bay, kdo měl v létě 1906 horečku.", "spravne": false, "vysvetleni": "Příliš široká. Zahrnula by běžné horečky z celé obce a skutečný zdroj by se v nich ztratil." },
+                { "text": "Člověk, který v domě bydlel, pracoval nebo ho navštívil, lékař u něj určil břišní tyfus a první příznaky měl od poloviny srpna do poloviny září 1906.", "spravne": true, "vysvetleni": "Definice má tři části: osobu, místo a čas. Je dost široká, aby zachytila i návštěvy a dodavatele, a dost úzká, aby do ní nepadaly jiné nemoci." },
+                { "text": "Jen ti, kdo kvůli tyfu leželi v nemocnici.", "spravne": false, "vysvetleni": "Příliš úzká. V nemocnici skončili dva ze šesti, čtyři nemocní by z šetření vypadli." }
+              ]
+            },
+            {
+              "id": "o-hledani",
+              "opora": "domacnost",
+              "text": "Definice je hotová. Co s ní udělat jako první?",
+              "moznosti": [
+                { "text": "Systematicky hledat další nemocné: mezi návštěvami, dodavateli a sousedy.", "spravne": true, "vysvetleni": "Lekce to řadí hned za definici případu. Soper tak zjistil, že mimo dům nikdo neonemocněl, a to samo zúžilo hledání na to, co se dělo uvnitř." },
+                { "text": "Nic. Šest případů k šetření stačí.", "spravne": false, "vysvetleni": "Bez hledání dalších nemocných není jasné, jestli se ohnisko týká jen domu, nebo celé obce. Od toho se odvíjí, kde hledat zdroj." },
+                { "text": "Uzavřít dům a všechny v něm izolovat.", "spravne": false, "vysvetleni": "Opatření bez znalosti zdroje a cesty přenosu míří naslepo. Nejdřív je potřeba vědět, kolik nemocných je a kde." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "popis",
+          "nazev": "Čas, místo, osoby",
+          "krok_lekce": "Popsat případy podle času, místa a osob",
+          "dokumenty": [
+            {
+              "id": "cas",
+              "nazev": "Kdy lidé onemocněli",
+              "odstavce": [
+                "První nemocná dostala příznaky 27. srpna, poslední nemocný 3. září [1]. Nová kuchařka nastoupila 4. srpna, asi tři týdny před prvním případem [1].",
+                "Místo je jedno: všichni nemocní bydleli nebo pracovali v jednom domě. Onemocněli členové rodiny, služebné i zahradník, tedy rodina i personál."
+              ]
+            }
+          ],
+          "prvky": ["krivka"],
+          "otazky": [
+            {
+              "id": "o-tvar",
+              "opora": "cas",
+              "text": "Všech šest případů se vešlo do osmi dnů. Na co takový tvar křivky ukazuje?",
+              "moznosti": [
+                { "text": "Na jeden společný zdroj, kterému byli lidé vystaveni krátce.", "spravne": true, "vysvetleni": "Lekce říká, že při jednorázové expozici se všechny případy vejdou do jedné inkubační doby. Osm dnů se do jednoho až dvou týdnů vejde." },
+                { "text": "Na postupný přenos z člověka na člověka.", "spravne": false, "vysvetleni": "Při přenosu mezi lidmi by případy přibývaly ve vlnách s odstupem inkubační doby, tedy po jednom až dvou týdnech, a ohnisko by trvalo déle." },
+                { "text": "Na nic. Šest případů je na křivku málo.", "spravne": false, "vysvetleni": "Malý počet snižuje jistotu, ale tvar je i tak vodítko, ze kterého vzniká hypotéza. Ověřuje se až v dalším kroku." }
+              ]
+            },
+            {
+              "id": "o-okno",
+              "opora": "cas",
+              "text": "Příznaky tyfu přicházejí za jeden až dva týdny po nákaze. Kdy hledat společnou expozici?",
+              "moznosti": [
+                { "text": "Jeden až dva týdny před prvními příznaky, tedy zhruba mezi 13. a 20. srpnem.", "spravne": true, "vysvetleni": "Od data prvních příznaků se odečte inkubační doba. Soper došel ke stejnému závěru: k nákaze podle něj došlo nejpozději 20. srpna [1]." },
+                { "text": "V den, kdy onemocněl první člověk, tedy 27. srpna.", "spravne": false, "vysvetleni": "Mezi nákazou a příznaky leží inkubační doba. V den prvních příznaků už je nákaza týden až dva stará." },
+                { "text": "V polovině července, kdy rodina jedla škeble.", "spravne": false, "vysvetleni": "Šest týdnů je mnohem víc než inkubační doba jeden až dva týdny. Právě proto Soper škeble vyloučil [1]." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hypoteza",
+          "nazev": "Co mohlo být zdrojem",
+          "krok_lekce": "Vyslovit hypotézu o zdroji a cestě přenosu",
+          "dokumenty": [
+            {
+              "id": "podezreni",
+              "nazev": "Soperův seznam podezřelých",
+              "odstavce": [
+                "Soper prošel jeden možný zdroj po druhém a u každého si zapsal, co pro něj a proti němu mluví [1]. Rozhodněte u každého, jestli ho vyloučit, nebo prověřit dál."
+              ]
+            }
+          ],
+          "prvky": ["vylouceni"],
+          "otazky": [
+            {
+              "id": "o-nosic",
+              "opora": "podezreni",
+              "text": "Kuchařka je zdravá a tvrdí, že tyfus nikdy neměla. Může být přesto zdrojem?",
+              "moznosti": [
+                { "text": "Ano, pokud bakterie vylučuje bez příznaků. Je to hypotéza a potvrdit ji musí laboratoř.", "spravne": true, "vysvetleni": "Člověk může bakterii tyfu dlouho nosit ve střevě a přenášet ji na druhé [4]. Lekce popisuje podobnou věc u hepatitidy A, kde je nemocný nejvíc nakažlivý ještě před příznaky." },
+                { "text": "Ne. Kdo není nemocný, nikoho nenakazí.", "spravne": false, "vysvetleni": "To si v roce 1906 myslela většina lidí. Bakterii tyfu ale může člověk dlouho nosit ve střevě a přenášet ji bez příznaků [4]." },
+                { "text": "Ano a je to jisté, protože přišla do domu jako poslední.", "spravne": false, "vysvetleni": "Časová shoda je důvod pro hypotézu, ne důkaz. Hypotéza se ověřuje srovnáním nemocných a zdravých a laboratorním nálezem." }
+              ]
+            }
+          ],
+          "vylouceni": [
+            { "id": "voda", "nazev": "Voda ze studny", "dukaz": "Vzorky vody rozebrali chemici a vyšly čisté. Barvivo nalité do záchodů a žump se ve studni neobjevilo [1].", "verdikt": "vyloucit", "vysvetleni": "Rozbory i zkouška barvivem mluví proti vodě. Soper usoudil, že studna znečištěná nebyla." },
+            { "id": "mleko", "nazev": "Mléko", "dukaz": "Stejné mléko odebírala většina obce a nikdo jiný neonemocněl [1].", "verdikt": "vyloucit", "vysvetleni": "Kdyby bylo zdrojem mléko, onemocněli by i lidé v jiných domech." },
+            { "id": "skeble", "nazev": "Škeble", "dukaz": "Rodina je kupovala od místní prodavačky a část lovišť byla znečištěná. Naposledy je ale jedla 15. července, šest týdnů před prvním případem [1].", "verdikt": "vyloucit", "vysvetleni": "Šest týdnů je na tyfus příliš dlouho. Škeble navíc jedli i jiní lidé v obci a horečka zůstala v jednom domě [2]." },
+            { "id": "syrove", "nazev": "Syrové ovoce a zelenina", "dukaz": "Nemocní nejedli nic syrového, co by nejedli i lidé, kteří zůstali zdraví [1].", "verdikt": "vyloucit", "vysvetleni": "Jídlo, které jedli stejně nemocní i zdraví, obě skupiny neodlišuje." },
+            { "id": "kucharka", "nazev": "Změna v domácnosti", "dukaz": "Dne 4. srpna nastoupila nová kuchařka. První případ přišel asi o tři týdny později [1].", "verdikt": "proverit", "vysvetleni": "Jediná změna v domě, která časově sedí. Zatím je to jen stopa, Soper se po ní vydal." }
+          ]
+        },
+        {
+          "id": "overeni",
+          "nazev": "Ověření",
+          "krok_lekce": "Ověřit hypotézu epidemiologicky a porovnat s laboratoří",
+          "dokumenty": [
+            {
+              "id": "dezert",
+              "nazev": "Dezert",
+              "odstavce": [
+                "Soper zjistil, že kuchařka připravila zmrzlinu s nakrájenými čerstvými broskvemi. Usoudil, že se bakterie z jejích rukou dostaly právě do ní [2].",
+                "Jak se taková domněnka ověřuje, ukazuje tabulka níže. U každého jídla se porovná podíl nemocných mezi těmi, kdo ho jedli, a těmi, kdo ho nejedli."
+              ]
+            },
+            {
+              "id": "drive",
+              "nazev": "Kde kuchařka pracovala dřív",
+              "odstavce": [
+                "Soper dohledal, že kuchařka za zhruba deset let vařila v osmi rodinách. V sedmi z nich se objevil tyfus. Celkem napočítal 26 případů a jedno úmrtí [1]."
+              ]
+            },
+            {
+              "id": "laborator",
+              "nazev": "Laboratoř",
+              "odstavce": [
+                "Dne 19. března 1907 převzal kuchařku newyorský zdravotní úřad. V moči se bakterie nenašly. Ve stolici jich bylo velké množství: při denních vyšetřeních během dvou týdnů chyběly jen dvakrát. Krevní zkouška vyšla pozitivně. Žena přitom působila úplně zdravě [1].",
+                "Jmenovala se Mary Mallon. Soper ji popsal jako první známou zdravou nosičku tyfu ve Spojených státech [3]."
+              ]
+            }
+          ],
+          "prvky": ["tabulka", "domacnosti"],
+          "prvky_za": { "tabulka": "dezert", "domacnosti": "drive" },
+          "otazky": [
+            {
+              "id": "o-jidlo",
+              "opora": "dezert",
+              "text": "Projděte v tabulce jednotlivá jídla. Které nejlépe odděluje nemocné od zdravých?",
+              "moznosti": [
+                { "text": "Voda ze studny", "spravne": false, "vysvetleni": "Vodu pili všichni, takže není s kým srovnávat." },
+                { "text": "Mléko", "spravne": false, "vysvetleni": "Podíl nemocných je mezi těmi, kdo mléko pili, skoro stejný jako mezi ostatními." },
+                { "text": "Škeble", "spravne": false, "vysvetleni": "Rozdíl mezi oběma skupinami je jen pár procentních bodů." },
+                { "text": "Zmrzlina s broskvemi", "spravne": true, "vysvetleni": "Z těch, kdo ji jedli, onemocněla velká většina. Z těch, kdo ji nejedli, nikdo. Tak velký rozdíl u žádného jiného jídla není." }
+              ]
+            },
+            {
+              "id": "o-voda",
+              "opora": "dezert",
+              "text": "Vodu ze studny pilo všech jedenáct lidí. Co z toho pro vodu plyne?",
+              "moznosti": [
+                { "text": "Tabulka o vodě nic neřekne, protože chybí skupina, která ji nepila. Vodu vyloučily rozbory.", "spravne": true, "vysvetleni": "Srovnání potřebuje dvě skupiny. Kde ji nemá, musí rozhodnout jiný důkaz, tady rozbor vody a zkouška barvivem." },
+                { "text": "Voda je zdroj, protože ji pili všichni nemocní.", "spravne": false, "vysvetleni": "Pili ji i všichni zdraví. Co mají společné obě skupiny, to je nerozliší." },
+                { "text": "Voda je vyloučena, protože ji pili i zdraví.", "spravne": false, "vysvetleni": "Ne každý, kdo je nákaze vystaven, onemocní. I v tabulce jeden člověk zmrzlinu jedl a zůstal zdravý. Samotné zdravé pijáky vody tedy za důkaz brát nejde." }
+              ]
+            },
+            {
+              "id": "o-dukaz",
+              "opora": "laborator",
+              "text": "Co hypotézu o kuchařce potvrzuje nejsilněji?",
+              "moznosti": [
+                { "text": "Bakterie ve stolici zdravé ženy spolu se stejným vzorcem v sedmi domácnostech.", "spravne": true, "vysvetleni": "Lekce říká, že hypotéza se ověřuje epidemiologicky a porovnává s nálezy laboratoře. Tady se sešlo obojí." },
+                { "text": "To, že kuchařka odmítala spolupracovat.", "spravne": false, "vysvetleni": "Chování podezřelého o zdroji nákazy nevypovídá. Rozhodují data a laboratoř." },
+                { "text": "To, že z domu odešla tři týdny po začátku ohniska.", "spravne": false, "vysvetleni": "Odchod je nanejvýš důvod ptát se dál. Sám nic nedokazuje." }
+              ]
+            }
+          ],
+          "tabulka": {
+            "poznamka": "Cvičná tabulka. Kdo onemocněl, odpovídá Soperově zprávě [1]. Kdo co jedl, jsme pro cvičení doplnili sami tak, aby to neodporovalo tomu, co Soper popsal. Jeho zpráva takovou tabulku neobsahuje.",
+            "jidla": [
+              { "id": "voda", "nazev": "Voda ze studny" },
+              { "id": "mleko", "nazev": "Mléko" },
+              { "id": "skeble", "nazev": "Škeble (do 15. 7.)" },
+              { "id": "syrove", "nazev": "Syrové ovoce a zelenina" },
+              { "id": "zmrzlina", "nazev": "Zmrzlina s broskvemi" }
+            ],
+            "osoby": [
+              { "id": "dcera1", "role": "dcera nájemce, první případ", "nemocny": true, "dolozeno": true, "jedl": ["voda", "mleko", "skeble", "syrove", "zmrzlina"] },
+              { "id": "sluzebna1", "role": "služebná", "nemocny": true, "dolozeno": true, "jedl": ["voda", "mleko", "syrove", "zmrzlina"] },
+              { "id": "sluzebna2", "role": "druhá služebná", "nemocny": true, "dolozeno": true, "jedl": ["voda", "skeble", "zmrzlina"] },
+              { "id": "manzelka", "role": "manželka nájemce", "nemocny": true, "dolozeno": true, "jedl": ["voda", "mleko", "skeble", "syrove", "zmrzlina"] },
+              { "id": "dcera2", "role": "druhá dcera", "nemocny": true, "dolozeno": true, "jedl": ["voda", "mleko", "skeble", "zmrzlina"] },
+              { "id": "zahradnik", "role": "zahradník", "nemocny": true, "dolozeno": true, "jedl": ["voda", "mleko", "syrove", "zmrzlina"] },
+              { "id": "kucharka", "role": "kuchařka", "nemocny": false, "dolozeno": true, "jedl": ["voda", "syrove"] },
+              { "id": "dalsi1", "role": "další člen domácnosti", "nemocny": false, "dolozeno": false, "jedl": ["voda", "mleko", "skeble", "syrove", "zmrzlina"] },
+              { "id": "dalsi2", "role": "další člen domácnosti", "nemocny": false, "dolozeno": false, "jedl": ["voda", "mleko", "skeble", "syrove"] },
+              { "id": "dalsi3", "role": "další člen domácnosti", "nemocny": false, "dolozeno": false, "jedl": ["voda", "mleko"] },
+              { "id": "dalsi4", "role": "další člen domácnosti", "nemocny": false, "dolozeno": false, "jedl": ["voda", "mleko", "skeble", "syrove"] }
+            ]
+          },
+          "domacnosti": {
+            "poznamka": "Podle Soperovy zprávy z roku 1907 [1]. U domácností, kde zpráva neuvádí velikost, je jen počet nemocných.",
+            "radky": [
+              { "rok": "1900", "misto": "Mamaroneck, stát New York", "nemocni": "1, mladý muž na návštěvě" },
+              { "rok": "1901", "misto": "New York", "nemocni": "1, pradlena" },
+              { "rok": "1902", "misto": "Dark Harbor, stát Maine", "nemocni": "7 z 9 členů domácnosti a ošetřovatelka" },
+              { "rok": "1904", "misto": "Sands Point, Long Island", "nemocni": "4 z 11" },
+              { "rok": "1906", "misto": "Oyster Bay, Long Island", "nemocni": "6 z 11" },
+              { "rok": "1906", "misto": "Tuxedo Park, stát New York", "nemocni": "1, pradlena" },
+              { "rok": "1907", "misto": "New York", "nemocni": "2, jedna nemocná zemřela" }
+            ]
+          }
+        },
+        {
+          "id": "opatreni",
+          "nazev": "Opatření a jejich cena",
+          "krok_lekce": "Zavést opatření, dál sledovat a sdělit výsledky",
+          "dokumenty": [
+            {
+              "id": "osud",
+              "nazev": "Co se stalo potom",
+              "odstavce": [
+                "Úřad ženu izoloval v nemocnici na ostrově North Brother Island. V roce 1909 neuspěla se žalobou proti zdravotnímu úřadu. V roce 1910 ji propustili se slibem, že nebude pracovat jako kuchařka [2][3].",
+                "Slib nedodržela. V roce 1915 vypuklo ohnisko v newyorské porodnici Sloane, kde vařila pod jiným jménem: onemocnělo nejméně 25 lidí a dva zemřeli [2][3]. Zbytek života strávila v izolaci na ostrově, kde v listopadu 1938 zemřela. Dohromady to bylo 26 let [3].",
+                "Recenzovaný přehled k tomu dodává dvě věci. Nikdo se jí nepokusil vysvětlit, co znamená být nosičem. A do její smrti našly úřady v New Yorku přes 400 dalších zdravých nosičů, z nichž žádného takto nuceně neizolovaly [3]."
+              ]
+            }
+          ],
+          "prvky": [],
+          "otazky": [
+            {
+              "id": "o-volba",
+              "opora": "osud",
+              "bez_hodnoceni": true,
+              "text": "Je březen 1907 a laboratoř nosičství potvrdila. Které opatření byste zvolili? Tahle otázka nemá jednu správnou odpověď.",
+              "moznosti": [
+                { "text": "Trvalá izolace.", "vysvetleni": "Nejjistější ochrana ostatních a zároveň nejtvrdší zásah do života člověka, který nic nespáchal a je zdravý. Tak to nakonec dopadlo." },
+                { "text": "Zákaz práce s jídlem a pravidelné kontroly.", "vysvetleni": "Mírnější cesta. Stojí na spolupráci a na tom, že člověk má z čeho žít. Úřad ji v roce 1910 zkusil a selhala." },
+                { "text": "Vysvětlení, co nosičství znamená, a nácvik hygieny rukou.", "vysvetleni": "Nejmenší zásah. Podle přehledu se o vysvětlení nikdo nepokusil [3]. Samo by riziko neodstranilo, bez něj ale nefungovala ani mírnější opatření." }
+              ]
+            },
+            {
+              "id": "o-kdy",
+              "opora": "osud",
+              "text": "Kdy se podle lekce při šetření ohniska zavádějí opatření?",
+              "moznosti": [
+                { "text": "Jakmile je znám zdroj a cesta přenosu, i když šetření ještě běží.", "spravne": true, "vysvetleni": "Lekce uvádí, že pořadí kroků je pomyslné, kroky běží souběžně a opatření se zavádějí, jakmile je zdroj a cesta přenosu známa." },
+                { "text": "Až po závěrečné zprávě.", "spravne": false, "vysvetleni": "Čekáním na zprávu by přibývali nemocní. Opatření přicházejí hned, jak je jasné, co přerušit." },
+                { "text": "Hned první den a plošně, bez ohledu na zdroj.", "spravne": false, "vysvetleni": "Opatření má přerušit konkrétní článek řetězce: zdroj, cestu přenosu, nebo vnímavého člověka. Bez znalosti zdroje se míří naslepo." }
+              ]
+            }
+          ]
+        }
+      ],
+      "krivka": {
+        "poznamka": "Plné sloupce jsou doložené dny prvního a posledního případu [1]. Čárkované sloupce jsou cvičné: prameny neuvádějí, kdy přesně onemocněli čtyři prostřední nemocní, víme jen, že to bylo mezi 27. srpnem a 3. zářím.",
+        "od": "1906-08-01",
+        "do": "1906-09-07",
+        "pripady": [
+          { "den": "1906-08-27", "pocet": 1, "dolozeno": true },
+          { "den": "1906-08-29", "pocet": 1, "dolozeno": false },
+          { "den": "1906-08-30", "pocet": 1, "dolozeno": false },
+          { "den": "1906-08-31", "pocet": 1, "dolozeno": false },
+          { "den": "1906-09-01", "pocet": 1, "dolozeno": false },
+          { "den": "1906-09-03", "pocet": 1, "dolozeno": true }
+        ],
+        "udalosti": [
+          { "den": "1906-08-04", "popis": "nastoupila nová kuchařka" },
+          { "den": "1906-08-20", "popis": "nejpozdější den nákazy podle Sopera" }
+        ],
+        "okno": { "od": "1906-08-13", "do": "1906-08-20", "popis": "jeden až dva týdny před prvním případem", "po_otazce": "o-okno" }
+      },
+      "shrnuti": {
+        "nadpis": "Co z toho platí dnes",
+        "body": [
+          "Postup se nezměnil: potvrdit ohnisko, stanovit definici případu, popsat případy podle času, místa a osob, vyslovit hypotézu, ověřit ji a zasáhnout. Lekce k tomu dodává, že pořadí je pomyslné a kroky běží souběžně.",
+          "Hlavním nástrojem zůstává křivka podle data prvních příznaků. Veřejná česká data jsou řazena podle data hlášení, takže skutečnou epidemickou křivku má jen hygienická služba.",
+          "Nakazit může i člověk bez příznaků. Lekce to uvádí u hepatitidy A: nemocný je nejvíc nakažlivý ve druhé polovině inkubační doby a malé děti často příznaky nemají.",
+          "Srovnání nemocných a zdravých ukáže, kde hledat. Při jedenácti lidech je to vodítko, ne důkaz. Potvrzení dává laboratoř, v Česku pro potřeby šetření pracují národní referenční laboratoře.",
+          "Každé opatření něco stojí toho, na koho dopadá. Kdo smí dnes v Česku nařídit izolaci, karanténu a mimořádná opatření, popisuje modul Veřejné zdraví a prostředí."
+        ],
+        "cvicne": "Co bylo v laboratoři cvičné: tabulka, kdo co jedl, a dny čtyř prostředních případů na křivce. Všechno ostatní má zdroj v seznamu níže."
+      },
+      "zdroje": [
+        { "id": 1, "titul": "Soper GA: The work of a chronic typhoid germ distributor. JAMA, 15. června 1907. doi:10.1001/jama.1907.25220500025002d (volně na Zenodo)", "url": "https://zenodo.org/records/1423366", "typ": "primarni" },
+        { "id": 2, "titul": "Soper GA: Typhoid Mary. The Military Surgeon 1919;45(1) (přetisk)", "url": "https://sites.lsa.umich.edu/rbender/syllabus/george-soper-on-mary-mallon/", "typ": "primarni" },
+        { "id": 3, "titul": "Marineli F, Tsoucalas G, Karamanou M, Androutsos G: Mary Mallon (1869–1938) and the history of typhoid fever. Annals of Gastroenterology 2013;26(2):132–134. PMID 24714738", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3959940/", "typ": "sekundarni" },
+        { "id": 4, "titul": "ECDC: Typhoid and paratyphoid fever, základní údaje", "url": "https://www.ecdc.europa.eu/en/typhoid-and-paratyphoid-fever/facts", "typ": "primarni" },
+        { "id": 5, "titul": "CDC: Principles of Epidemiology in Public Health Practice, 3. vydání, lekce 6, oddíl 2: Steps of an Outbreak Investigation", "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson6/section2.html", "typ": "sekundarni" }
+      ]
+    },
+    "krizovy-stab": {},
+    "kurz-trasovani": {}
+  }
+}

@@ -8,7 +8,7 @@ import { escapeHtml } from './kurz-engine.js';
 
 /**
  * mapa: { titul, popis, radky: [{ stitek?, uzly: [id] }], hrany: [{ z, do, popis? }],
- *         uzly: { id: { nazev, hodnota?, znacka?, skupina?, popis, cil?: { href, krok?, text } } } }
+ *         uzly: { id: { nazev, hodnota?, znacka?, skupina?, popis, cil?: { href, krok?, text }, souvisi?: [{ href, text }] } } }
  * volby.zvyraznit = skupina (např. číslo lekce), jejíž uzly se zvýrazní jako „tady jste“.
  */
 export function mapaHtml(mapa, { zvyraznit = null, napoveda = 'Klikněte na kterýkoli prvek obrázku.' } = {}) {
@@ -40,9 +40,12 @@ function detailHtml(u) {
   const cil = u.cil
     ? `<p class="kur-mapa-cil"><a class="kur-tlacitko kur-tlacitko--odkaz" href="${escapeHtml(u.cil.href)}"${u.cil.krok ? ` data-krok="${escapeHtml(u.cil.krok)}"` : ''}>${escapeHtml(u.cil.text)} →</a></p>`
     : '';
+  const souvisi = (u.souvisi || []).length
+    ? `<p class="kur-mapa-souvisi">Souvisí také: ${u.souvisi.map(x => `<a href="${escapeHtml(x.href)}">${escapeHtml(x.text)}</a>`).join(', ')}</p>`
+    : '';
   return `${u.kicker ? `<p class="kur-mapa-kicker">${escapeHtml(u.kicker)}</p>` : ''}
     <p class="kur-mapa-detail-nazev">${escapeHtml(u.nazev)}${u.hodnota ? ` <span>· ${escapeHtml(u.hodnota)}</span>` : ''}</p>
-    <p class="kur-mapa-detail-popis">${escapeHtml(u.popis || '')}</p>${cil}`;
+    <p class="kur-mapa-detail-popis">${escapeHtml(u.popis || '')}</p>${souvisi}${cil}`;
 }
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -82,6 +85,23 @@ function kresliHrany(figura, mapa) {
       x2 = b.cx - posun * (b.r - b.l);
       if (a.cy < b.cy) { y1 = a.b + 2; y2 = b.t - 3; } else { y1 = a.t - 2; y2 = b.b + 3; }
     }
+    // Štítek řádku stojí nad uzly a šipku by zakryl: šipka, která by přes něj vedla,
+    // končí nad ním a popisek dostane vedle sebe.
+    let zkracena = false;
+    if (!stejnyRadek) {
+      const dolni = a.cy < b.cy ? h.do : h.z;
+      const st = figura.querySelector(`[data-uzel="${CSS.escape(dolni)}"]`)?.closest('.kur-mapa-radek')?.querySelector('.kur-mapa-stitek');
+      if (st) {
+        const r = st.getBoundingClientRect();
+        const S = { l: r.left - p.left - 4, r: r.right - p.left + 4, t: r.top - p.top, b: r.bottom - p.top };
+        const xV = y => x1 + (x2 - x1) * ((y - y1) / (y2 - y1 || 1));
+        const xs = xV((S.t + S.b) / 2);
+        if (xs > S.l && xs < S.r) {
+          if (a.cy < b.cy) { const y = S.t - 4; x2 = xV(y); y2 = y; } else { const y = S.t - 4; x1 = xV(y); y1 = y; }
+          zkracena = true;
+        }
+      }
+    }
     const cara = document.createElementNS(NS, 'line');
     cara.setAttribute('x1', x1); cara.setAttribute('y1', y1); cara.setAttribute('x2', x2); cara.setAttribute('y2', y2);
     cara.setAttribute('class', 'kur-mapa-cara');
@@ -89,11 +109,11 @@ function kresliHrany(figura, mapa) {
     cara.dataset.z = h.z; cara.dataset.do = h.do;
     svg.appendChild(cara);
     const delka = Math.hypot(x2 - x1, y2 - y1);
-    if (h.popis && delka > (stejnyRadek ? 70 : 26)) {
+    if (h.popis && (zkracena ? delka > 8 : delka > (stejnyRadek ? 70 : 26))) {
       const text = document.createElementNS(NS, 'text');
-      text.setAttribute('x', stejnyRadek ? (x1 + x2) / 2 : x1 + (x2 - x1) * kde);
-      text.setAttribute('y', stejnyRadek ? y1 - 6 : y1 + (y2 - y1) * kde + 4);
-      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('x', zkracena ? Math.max(x1, x2) + 7 : stejnyRadek ? (x1 + x2) / 2 : x1 + (x2 - x1) * kde);
+      text.setAttribute('y', zkracena ? (y1 + y2) / 2 + 4 : stejnyRadek ? y1 - 6 : y1 + (y2 - y1) * kde + 4);
+      text.setAttribute('text-anchor', zkracena ? 'start' : 'middle');
       text.setAttribute('class', 'kur-mapa-popisek');
       text.textContent = h.popis;
       svg.appendChild(text);

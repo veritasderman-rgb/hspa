@@ -1,0 +1,988 @@
+{
+ "popis": "Úvod „Mapa systému na jedné stránce“, závěr „Co si odnést“ a cesty kurzem podle role (kurz.html?s=uvod, ?s=zaver, výběr role na úvodní stránce). Nejsou to moduly: nemají kvíz ani certifikát a počet modulů nemění. Každá položka úvodu a závěru se opírá o doslovnou větu z lekce (opory: modul, lekce, citace) a každé číslo v jejím textu stojí v některé z citací; hlídá validujRamec v src/kurz-engine.js. Cesty jsou jen doporučené pořadí, odemykání ani certifikát se podle nich neřídí.",
+ "uvod": {
+  "titul": "Mapa systému na jedné stránce",
+  "perex": "Než začnete prvním modulem: kdo ve zdravotnictví hraje, co mezi hráči teče, jaké druhy pravidel existují a kdy se během roku rozhoduje. Všechno jsou věty a čísla z lekcí kurzu, u každé je odkaz na místo, kde se věc vykládá celá.",
+  "minut": 8,
+  "casti": [
+   {
+    "nadpis": "Šest hráčů",
+    "uvod": "Systém netvoří jeden úřad. Tvoří ho šest skupin, které mají každá jinou roli a jiné nástroje.",
+    "polozky": [
+     {
+      "nazev": "Pojištěnci a plátci pojistného",
+      "text": "Pojistné platí tři skupiny plátců: zaměstnanci se zaměstnavateli, osoby samostatně výdělečně činné a stát.",
+      "opory": [
+       {
+        "modul": "penize",
+        "lekce": 1,
+        "citace": "Platí ho tři skupiny plátců a každá k tomu přistupuje jinak."
+       },
+       {
+        "modul": "penize",
+        "lekce": 1,
+        "citace": "Pojistné odvádí zaměstnavatel, a to svou část i část zaměstnance, kterou srazí ze mzdy"
+       },
+       {
+        "modul": "penize",
+        "lekce": 1,
+        "citace": "Osoba samostatně výdělečně činná (OSVČ) platí z poloviny daňového základu."
+       },
+       {
+        "modul": "penize",
+        "lekce": 1,
+        "citace": "Třetí plátce je stát."
+       }
+      ]
+     },
+     {
+      "nazev": "Poskytovatelé",
+      "text": "Ordinace, nemocnice a další poskytovatelé dostávají od pojišťovny zaplaceno podle smlouvy, seznamu výkonů a úhradové vyhlášky.",
+      "opory": [
+       {
+        "modul": "uhrady",
+        "lekce": 1,
+        "citace": "Platí podle smlouvy, kterou s ním uzavřela, podle seznamu výkonů a podle úhradové vyhlášky."
+       }
+      ]
+     },
+     {
+      "nazev": "Zdravotní pojišťovny",
+      "text": "V Česku působí sedm zdravotních pojišťoven. Zákon jim ukládá zajistit pojištěncům hrazené služby včetně místní a časové dostupnosti.",
+      "opory": [
+       {
+        "modul": "penize",
+        "lekce": 3,
+        "citace": "V Česku působí sedm zdravotních pojišťoven."
+       },
+       {
+        "modul": "sit-dostupnost",
+        "lekce": 1,
+        "citace": "je zdravotní pojišťovna povinna zajistit hrazené služby svým pojištěncům „včetně jejich místní a časové dostupnosti“"
+       }
+      ]
+     },
+     {
+      "nazev": "Stát",
+      "text": "Ministerstvo zdravotnictví píše pravidla a zároveň samo zřizuje nemocnice.",
+      "opory": [
+       {
+        "modul": "kdo-rozhoduje",
+        "lekce": 1,
+        "citace": "ministerstvo není jen autor pravidel, je také zřizovatelem nemocnic"
+       }
+      ]
+     },
+     {
+      "nazev": "Kraje a obce",
+      "text": "Kraj vydává plán záchranné služby a jeho úřad registruje poskytovatele, obec rozhoduje o vlastních zdravotnických zařízeních.",
+      "opory": [
+       {
+        "modul": "kdo-rozhoduje",
+        "lekce": 3,
+        "citace": "kraj vydává plán záchranné služby a jeho úřad registruje poskytovatele, pojišťovna uzavírá smlouvy a obec rozhoduje o vlastních zdravotnických zařízeních"
+       }
+      ]
+     },
+     {
+      "nazev": "Komory, odborné společnosti a pacientské organizace",
+      "text": "Odborné společnosti nemají vlastní rozhodovací pravomoc, ale ministr je jmenuje do poradních orgánů. Pacientské organizace mají v zákoně vlastní ustanovení.",
+      "opory": [
+       {
+        "modul": "kdo-rozhoduje",
+        "lekce": 4,
+        "citace": "Odborné společnosti nemají v zákonech o systému vlastní rozhodovací pravomoc, ale ministr je jmenuje do poradních orgánů jako zástupce oborů"
+       },
+       {
+        "modul": "kdo-rozhoduje",
+        "lekce": 4,
+        "citace": "Pacientské organizace mají v zákoně o zdravotních službách vlastní ustanovení"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nadpis": "Tři toky: peníze, pravidla, data",
+    "uvod": "Mezi hráči se pohybují tři věci. Kdo sleduje jen jednu z nich, vidí třetinu obrazu.",
+    "polozky": [
+     {
+      "nazev": "Peníze",
+      "text": "Vybrané pojistné a platby státu se scházejí na jednom účtu a odtud se každý měsíc rozdělují mezi pojišťovny.",
+      "opory": [
+       {
+        "modul": "penize",
+        "lekce": 3,
+        "citace": "Vybrané pojistné a platby státu se shromažďují na zvláštním účtu, který spravuje VZP. Peníze se z něj každý měsíc rozdělují podle počtu pojištěnců a jejich rizikovosti."
+       }
+      ]
+     },
+     {
+      "nazev": "Pravidla",
+      "text": "Pořadí předpisů určuje Ústava: zákony schvaluje Parlament, nařízení a vyhlášky se musí opírat o zákon.",
+      "opory": [
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Pořadí předpisů určuje Ústava. Zákony schvaluje Parlament."
+       },
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "každé nařízení a každá vyhláška musí ukazovat prstem na paragraf zákona, který jim dal pravomoc"
+       }
+      ]
+     },
+     {
+      "nazev": "Data",
+      "text": "Spolehlivá čísla vznikají tam, kde se data vykazují pojišťovnám a do registrů. Co se nikam nepošle, ve statistice není.",
+      "opory": [
+       {
+        "modul": "mereni-vykonu",
+        "lekce": 3,
+        "citace": "Spolehlivá čísla z klinické praxe vznikají tam, kde se data vykazují pojišťovnám a do registrů. Co lékař zapíše do vlastního systému a nikam nepošle, v žádné statistice neuvidíte."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nadpis": "Čtyři druhy pravidel",
+    "uvod": "Liší se tím, kdo je vydává a jak rychle se dají změnit.",
+    "polozky": [
+     {
+      "nazev": "Zákon",
+      "text": "Musí projít vládou, Sněmovnou, Senátem a prezidentem.",
+      "opory": [
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Zákon musí projít vládou, Sněmovnou, Senátem a prezidentem."
+       }
+      ]
+     },
+     {
+      "nazev": "Nařízení vlády",
+      "text": "Vláda ho smí vydat jen k provedení zákona a v jeho mezích. Nařízení vlády 307/2012 Sb. stanoví dojezdové doby a lhůty, například dojezd k praktickému lékaři nejvýše 35 minut.",
+      "opory": [
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Vláda smí vydávat nařízení jen „k provedení zákona a v jeho mezích“"
+       },
+       {
+        "modul": "sit-dostupnost",
+        "lekce": 1,
+        "citace": "Vláda nařízením stanoví dojezdové doby a lhůty"
+       },
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Nařízení vlády 307/2012 Sb. stanoví, že pojišťovna musí zajistit dojezd k praktickému lékaři nejvýše 35 minut"
+       }
+      ]
+     },
+     {
+      "nazev": "Vyhláška ministerstva",
+      "text": "Ministerstvo ji smí vydat jen tam, kde ho k tomu zákon zmocňuje. Projde jen resortem a vládními komisemi, proto je rychlá. Úhradové vyhlášky vycházejí každý rok.",
+      "opory": [
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Ministerstva a jiné správní úřady mohou vydávat vyhlášky jen na základě zákona, v jeho mezích a jen tehdy, když je k tomu zákon zmocňuje"
+       },
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Vyhláška projde jen resortem a vládními komisemi."
+       },
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Rozdíl je především v rychlosti."
+       },
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Úhradové vyhlášky vydává ministerstvo podle § 17 odst. 5 téhož zákona a každý rok z nich vychází, kolik dostane nemocnice, praktik nebo laboratoř"
+       }
+      ]
+     },
+     {
+      "nazev": "Smlouva s pojišťovnou",
+      "text": "Úhradová vyhláška se použije jen tehdy, když se poskytovatel a pojišťovna nedohodnou jinak. Je to záložní režim, ne pevný strop.",
+      "opory": [
+       {
+        "modul": "uhrady",
+        "lekce": 1,
+        "citace": "Vyhláška se použije jen tehdy, když se poskytovatel a pojišťovna za podmínky dodržení zdravotně pojistného plánu nedohodnou o úhradě jinak"
+       },
+       {
+        "modul": "uhrady",
+        "lekce": 1,
+        "citace": "Vyhláška je tedy záložní režim, ne pevný strop."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nadpis": "Rok ve zdravotnictví",
+    "uvod": "Termíny, které se v kurzu vracejí. Úhrady na další rok se chystají od ledna do října.",
+    "polozky": [
+     {
+      "nazev": "Leden až červen: dohodovací řízení",
+      "text": "Pojišťovny a sdružení poskytovatelů jednají o úhradách na další rok. Pro rok 2027 běželo řízení od 29. ledna do 18. června 2026.",
+      "opory": [
+       {
+        "modul": "uhrady",
+        "lekce": 1,
+        "citace": "se na následující rok dohodnou v dohodovacím řízení zástupců pojišťoven a profesních sdružení poskytovatelů"
+       },
+       {
+        "modul": "uhrady",
+        "lekce": 2,
+        "citace": "Pro rok 2027 běželo od 29. ledna do 18. června 2026"
+       }
+      ]
+     },
+     {
+      "nazev": "30. června a 31. října",
+      "text": "Když se strany nedohodnou do 30. června, stanoví parametry úhrady ministerstvo samo vyhláškou do 31. října.",
+      "opory": [
+       {
+        "modul": "uhrady",
+        "lekce": 1,
+        "citace": "Pokud se strany nedohodnou do 30. června, nebo pokud dohoda odporuje právním předpisům či veřejnému zájmu, stanoví parametry úhrady samo vyhláškou do 31. října"
+       }
+      ]
+     },
+     {
+      "nazev": "Září: návrh vyhlášky v připomínkách",
+      "text": "Úhradová vyhláška pro rok 2027 vstoupila do registru 9. září 2026 a připomínky se přijímaly do 23. září.",
+      "opory": [
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Úhradová vyhláška pro rok 2027 vstoupila do registru VeKLEP 9. září 2026, připomínky se přijímaly do 23. září a ministerstvo ohlásilo podpis 26. října."
+       }
+      ]
+     },
+     {
+      "nazev": "30. listopadu: zprávy o síti",
+      "text": "Každá pojišťovna musí do 30. listopadu zveřejnit zprávu o síti smluvních poskytovatelů.",
+      "opory": [
+       {
+        "modul": "sit-dostupnost",
+        "lekce": 3,
+        "citace": "musí každá pojišťovna nejpozději do 30. listopadu každého roku zveřejnit na svém webu zprávu o síti smluvních poskytovatelů"
+       }
+      ]
+     },
+     {
+      "nazev": "1. ledna: nová vyhláška platí",
+      "text": "Úhradová vyhláška platí jeden kalendářní rok, ta pro rok 2027 od 1. ledna do 31. prosince 2027.",
+      "opory": [
+       {
+        "modul": "primarni-pece-prevence",
+        "lekce": 4,
+        "citace": "Úhradová vyhláška platí jeden rok"
+       },
+       {
+        "modul": "uhrady",
+        "lekce": 3,
+        "citace": "platí od 1. ledna do 31. prosince 2027"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nadpis": "Pět čísel pro orientaci",
+    "uvod": "Všechna najdete v lekcích i se zdrojem.",
+    "polozky": [
+     {
+      "nazev": "13,5 %",
+      "text": "Tolik z vyměřovacího základu činí pojistné na veřejné zdravotní pojištění.",
+      "opory": [
+       {
+        "modul": "penize",
+        "lekce": 1,
+        "citace": "Veřejné zdravotní pojištění stojí na pojistném, které se počítá jako 13,5 % z vyměřovacího základu"
+       }
+      ]
+     },
+     {
+      "nazev": "605 miliard korun",
+      "text": "Odhad příjmů veřejného zdravotního pojištění pro rok 2027.",
+      "opory": [
+       {
+        "modul": "uhrady",
+        "lekce": 1,
+        "citace": "Příjmy veřejného zdravotního pojištění se pro rok 2027 odhadují na 605 miliard korun"
+       }
+      ]
+     },
+     {
+      "nazev": "57,2 %",
+      "text": "Podíl pojištěnců u Všeobecné zdravotní pojišťovny v říjnu 2026.",
+      "opory": [
+       {
+        "modul": "penize",
+        "lekce": 3,
+        "citace": "Podle počtu pojištěných v říjnu 2026, který vychází z měsíčních výsledků přerozdělování zveřejněných ministerstvem, jde o Všeobecnou zdravotní pojišťovnu (VZP) s 6,20 mil. pojištěnců, tedy 57,2 %."
+       }
+      ]
+     },
+     {
+      "nazev": "56 %",
+      "text": "Podíl lůžkové péče na nákladech na zdravotní služby v roce 2024.",
+      "opory": [
+       {
+        "modul": "uhrady",
+        "lekce": 1,
+        "citace": "Největší díl bere lůžková péče, v roce 2024 to bylo 283,3 miliardy z 504,6 miliardy korun nákladů na zdravotní služby, tedy asi 56 %"
+       }
+      ]
+     },
+     {
+      "nazev": "79,9 roku",
+      "text": "Naděje dožití v Česku podle OECD, o 1,2 roku méně než průměr OECD.",
+      "opory": [
+       {
+        "modul": "mereni-vykonu",
+        "lekce": 2,
+        "citace": "Pro Česko publikace uvádí naději dožití 79,9 roku, tedy o 1,2 roku méně než průměr OECD"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "jak_cist": [
+   "Čísla v hranatých závorkách vedou na zdroj v seznamu na konci modulu. Co zdroj nemá, v textu není.",
+   "Každý modul má časté omyly, část „Co s tím v praxi“ a kvíz o pěti otázkách, většina i případ z Kauzovníku.",
+   "Pod lekcí najdete výzvu „Vyzkoušejte si“: stránku webu, kde si látku ověříte na datech. Podtržené pojmy vysvětluje glosář.",
+   "Čísla mají datum. Úhrady a rozpočty se mění každý rok, proto u čísla vždy čtěte i rok, ke kterému patří."
+  ]
+ },
+ "zaver": {
+  "titul": "Co si odnést",
+  "perex": "Tři věci, které si z jednotlivých modulů sami nesložíte: jeden případ provedený celým kurzem, napětí, která žádná reforma neodstraní, a otázky, které se vyplatí položit u každé zprávy o zdravotnictví. Všechno jsou věty a čísla z lekcí.",
+  "minut": 12,
+  "casti": [
+   {
+    "nadpis": "Jeden případ napříč kurzem: náhrada kyčelního kloubu",
+    "uvod": "Jedna operace, čtyři moduly. Na každé otázce je vidět jiná část systému.",
+    "polozky": [
+     {
+      "nazev": "Kolik smí čekání trvat",
+      "text": "Nařízení vlády stanoví pro náhradu kyčelního kloubu lhůtu 52 týdnů.",
+      "opory": [
+       {
+        "modul": "sit-dostupnost",
+        "lekce": 2,
+        "citace": "Náhrada kyčelního i kolenního kloubu 52 týdnů"
+       }
+      ]
+     },
+     {
+      "nazev": "Jak dlouho se čeká doopravdy",
+      "text": "Průměr, který nemocnice hlásily za rok 2024, byl 65 týdnů, tedy nad limitem 52 týdnů.",
+      "opory": [
+       {
+        "modul": "sit-dostupnost",
+        "lekce": 3,
+        "citace": "Průměr hlášený nemocnicemi pro náhradu kyčle byl podle dat ÚZIS za rok 2024 65 týdnů, tedy nad limitem 52 týdnů."
+       }
+      ]
+     },
+     {
+      "nazev": "Kdo za dostupnost odpovídá",
+      "text": "Zákon ukládá povinnost zajistit hrazené služby včetně časové dostupnosti zdravotní pojišťovně. První adresou pacienta je proto vlastní pojišťovna.",
+      "opory": [
+       {
+        "modul": "sit-dostupnost",
+        "lekce": 1,
+        "citace": "je zdravotní pojišťovna povinna zajistit hrazené služby svým pojištěncům „včetně jejich místní a časové dostupnosti“"
+       },
+       {
+        "modul": "sit-dostupnost",
+        "lekce": 5,
+        "citace": "První adresou při nedostupnosti je vlastní pojišťovna, protože zákon ukládá povinnost jí."
+       }
+      ]
+     },
+     {
+      "nazev": "Kolik za operaci nemocnice dostane",
+      "text": "Úhradu endoprotéz kyčle a kolena nechává vyhláška pro rok 2027 na dohodě pojišťovny a poskytovatele. Bez dohody platí minimální základní úhrada 87,5 % standardní úhrady.",
+      "opory": [
+       {
+        "modul": "uhrady",
+        "lekce": 5,
+        "citace": "Úhradu totálních endoprotéz kyčle a kolena ponechává na dohodě pojišťovny a poskytovatele. Pro případ, že se strany nedohodnou do konce března 2027, platí minimální základní úhrada ve výši 87,5 % standardní úhrady"
+       }
+      ]
+     },
+     {
+      "nazev": "Odkud číslo je a jak ho číst",
+      "text": "U každého čísla se ptejte na jeho původ. Čekací doba je průměr, který hlásí samy nemocnice.",
+      "opory": [
+       {
+        "modul": "mereni-vykonu",
+        "lekce": 4,
+        "citace": "Čtvrtý údaj, na který se zapomíná, je původ čísla."
+       },
+       {
+        "modul": "sit-dostupnost",
+        "lekce": 3,
+        "citace": "Průměr hlášený nemocnicemi pro náhradu kyčle"
+       }
+      ]
+     },
+     {
+      "nazev": "Kdo může lhůtu změnit",
+      "text": "Lhůta je v nařízení vlády. Jeho změna nepotřebuje souhlas Parlamentu, musí se ale držet zmocnění v zákoně.",
+      "opory": [
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Nařízení vlády 307/2012 Sb. stanoví, že pojišťovna musí zajistit dojezd k praktickému lékaři nejvýše 35 minut a čekání na endoprotézu kyčle nejvýše 52 týdnů."
+       },
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Změna nařízení nebo vyhlášky tedy nepotřebuje souhlas Parlamentu. Má ale hranici ve zmocnění."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nadpis": "Pět napětí, která žádná reforma neodstraní",
+    "uvod": "Nejsou to chyby k opravě. Jsou to volby, které se dělají znovu každý rok.",
+    "polozky": [
+     {
+      "nazev": "Vyrovnaný rozpočet proti tenčícím se rezervám",
+      "text": "Vyhláška pro rok 2027 je postavená jako finančně vyrovnaná, a přitom rezervy pojišťoven klesají: z 43,2 miliardy korun na konci roku 2025 na očekávaných 33,2 miliardy na konci roku 2026.",
+      "opory": [
+       {
+        "modul": "uhrady",
+        "lekce": 3,
+        "citace": "platí od 1. ledna do 31. prosince 2027"
+       },
+       {
+        "modul": "uhrady",
+        "lekce": 3,
+        "citace": "Ministerstvo ji koncipuje jako finančně vyrovnanou"
+       },
+       {
+        "modul": "uhrady",
+        "lekce": 2,
+        "citace": "Pojišťovny měly k 31. prosinci 2025 na fondech 43,2 miliardy korun, na konci roku 2026 se čeká 33,2 miliardy"
+       }
+      ]
+     },
+     {
+      "nazev": "Centralizace proti dostupnosti v regionu",
+      "text": "Úhrady podporují zároveň regionální pracoviště, centralizaci vysoce specializované péče i decentralizaci jednoduchých výkonů.",
+      "opory": [
+       {
+        "modul": "uhrady",
+        "lekce": 5,
+        "citace": "Uvádí finanční podporu regionálních pracovišť, centralizaci vysoce specializované péče, decentralizaci jednoduchých výkonů a podporu individuální smluvní politiky pojišťoven"
+       }
+      ]
+     },
+     {
+      "nazev": "Rychlost změny proti kontrole",
+      "text": "Čím rychleji předpis vznikne, tím méně lidí ho stihne přečíst.",
+      "opory": [
+       {
+        "modul": "jak-vznika-zmena",
+        "lekce": 1,
+        "citace": "Čím rychleji předpis vznikne, tím méně lidí ho stihne přečíst."
+       }
+      ]
+     },
+     {
+      "nazev": "Odbornost proti nezávislosti",
+      "text": "Odbornost s sebou nese vazby. Pravidla proto nemíří na to, zda vazba existuje, ale na to, zda je přiznaná.",
+      "opory": [
+       {
+        "modul": "stret-zajmu",
+        "lekce": 1,
+        "citace": "Odbornost s sebou vazby nese."
+       },
+       {
+        "modul": "stret-zajmu",
+        "lekce": 1,
+        "citace": "Míří na to, zda je přiznaná a zda s ní pacient, zaměstnavatel nebo poradní orgán může počítat."
+       }
+      ]
+     },
+     {
+      "nazev": "Roční úhrady proti dlouhodobým přínosům",
+      "text": "Náklady prevence jsou okamžité, přínosy přicházejí po letech a roční vyhláška pro ně nemá paměť.",
+      "opory": [
+       {
+        "modul": "primarni-pece-prevence",
+        "lekce": 4,
+        "citace": "Náklady prevence jsou okamžité, přínosy přicházejí po letech a roční vyhláška pro ně nemá paměť."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nadpis": "Sedm otázek ke každé zprávě o zdravotnictví",
+    "uvod": "Hodí se u tiskové zprávy, grafu i výroku v rozpravě.",
+    "polozky": [
+     {
+      "nazev": "Kdo o věci rozhoduje?",
+      "text": "Pravomoci jsou rozdělené podle toho, kdo co zřizuje a kdo co platí. O celostátní síti jako celku nerozhoduje jeden orgán.",
+      "opory": [
+       {
+        "modul": "kdo-rozhoduje",
+        "lekce": 3,
+        "citace": "pravomoci jsou rozdělené podle toho, kdo co zřizuje a kdo co platí"
+       },
+       {
+        "modul": "kdo-rozhoduje",
+        "lekce": 3,
+        "citace": "Žádný ze zákonů citovaných v tomto modulu nesvěřuje jednomu orgánu rozhodování o celostátní síti poskytovatelů jako celku."
+       }
+      ]
+     },
+     {
+      "nazev": "Je to plán, nebo skutečnost?",
+      "text": "Ohlášený růst úhrad je modelace ministerstva, ne záruka pro konkrétní nemocnici.",
+      "opory": [
+       {
+        "modul": "uhrady",
+        "lekce": 3,
+        "citace": "Jde o modelaci ministerstva, ne o záruku pro konkrétní nemocnici."
+       }
+      ]
+     },
+     {
+      "nazev": "Za jaký rok a z jakého zdroje?",
+      "text": "Dvě čísla se stejným názvem mohou pocházet z různých zdrojů a let a obě být správně.",
+      "opory": [
+       {
+        "modul": "mereni-vykonu",
+        "lekce": 5,
+        "citace": "dvě čísla se stejným názvem, ale z různých zdrojů"
+       },
+       {
+        "modul": "mereni-vykonu",
+        "lekce": 5,
+        "citace": "Rozdíl nemusí být chyba, může plynout z roku, z věkové skupiny nebo z použitého seznamu příčin úmrtí."
+       }
+      ]
+     },
+     {
+      "nazev": "Co je ve jmenovateli?",
+      "text": "Úmrtnost vztahuje zemřelé k celé populaci, smrtnost k těm, kdo nemoc mají.",
+      "opory": [
+       {
+        "modul": "epidemiologie-cisla",
+        "lekce": 1,
+        "citace": "Úmrtnost vztahuje zemřelé k celé populaci, smrtnost k těm, kdo nemoc mají"
+       }
+      ]
+     },
+     {
+      "nazev": "Je číslo standardizované?",
+      "text": "Hrubá míra úmrtnosti ve městě s mladými obyvateli a ve městě se seniory se nedá porovnat.",
+      "opory": [
+       {
+        "modul": "mereni-vykonu",
+        "lekce": 5,
+        "citace": "První chyba je srovnání bez standardizace. Hrubá míra úmrtnosti ve městě s mladými obyvateli a ve městě se seniory se nedá porovnat."
+       }
+      ]
+     },
+     {
+      "nazev": "Z kolika případů číslo je?",
+      "text": "Žebříček z několika desítek případů ukazuje spíš náhodu než kvalitu.",
+      "opory": [
+       {
+        "modul": "mereni-vykonu",
+        "lekce": 5,
+        "citace": "Žebříček nemocnic nebo krajů z několika desítek případů ukazuje spíš náhodu než kvalitu."
+       }
+      ]
+     },
+     {
+      "nazev": "Kdo má na věci zájem a je to přiznané?",
+      "text": "Střet zájmů popisuje situaci, ne úmysl ani výsledek. Existuje bez ohledu na to, jestli byl člověk skutečně ovlivněn.",
+      "opory": [
+       {
+        "modul": "stret-zajmu",
+        "lekce": 1,
+        "citace": "Střet zájmů existuje bez ohledu na to, jestli byl konkrétní člověk skutečně ovlivněn"
+       },
+       {
+        "modul": "stret-zajmu",
+        "lekce": 1,
+        "citace": "Popisuje situaci, ne úmysl ani výsledek."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "cesty": [
+  {
+   "id": "reditel",
+   "nazev": "Vedení nemocnice nebo ambulancí",
+   "poradi": [
+    {
+     "modul": "uhrady"
+    },
+    {
+     "modul": "penize",
+     "lekce": [
+      3,
+      4
+     ]
+    },
+    {
+     "modul": "sit-dostupnost"
+    },
+    {
+     "modul": "kdo-rozhoduje",
+     "lekce": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "modul": "mereni-vykonu"
+    },
+    {
+     "modul": "kvalita-bezpeci"
+    },
+    {
+     "modul": "leky-technologie",
+     "lekce": [
+      2,
+      5
+     ]
+    },
+    {
+     "modul": "stret-zajmu",
+     "lekce": [
+      2,
+      5
+     ]
+    },
+    {
+     "modul": "jak-vznika-zmena",
+     "lekce": [
+      1,
+      2
+     ]
+    },
+    {
+     "modul": "inovace"
+    }
+   ],
+   "odlozit": [
+    "primarni-pece-prevence",
+    "determinanty-zdravi"
+   ],
+   "poznamka": "Z modulů Ochrana veřejného zdraví a Prevence mimo ordinaci stačí lekce o povinnostech poskytovatele a zaměstnavatele. Primární péči odložte, pokud neprovozujete ordinace praktiků."
+  },
+  {
+   "id": "kraj",
+   "nazev": "Úřad nebo zastupitelstvo kraje",
+   "poradi": [
+    {
+     "modul": "kdo-rozhoduje"
+    },
+    {
+     "modul": "sit-dostupnost"
+    },
+    {
+     "modul": "penize",
+     "lekce": [
+      3,
+      4
+     ]
+    },
+    {
+     "modul": "uhrady",
+     "lekce": [
+      1,
+      5
+     ]
+    },
+    {
+     "modul": "mereni-vykonu"
+    },
+    {
+     "modul": "verejne-zdravi"
+    },
+    {
+     "modul": "prevence-mimo-ordinaci"
+    },
+    {
+     "modul": "determinanty-zdravi"
+    },
+    {
+     "modul": "primarni-pece-prevence",
+     "lekce": [
+      1,
+      5
+     ]
+    },
+    {
+     "modul": "jak-vznika-zmena",
+     "lekce": [
+      1,
+      2
+     ]
+    },
+    {
+     "modul": "stret-zajmu",
+     "lekce": [
+      4,
+      5
+     ]
+    }
+   ],
+   "odlozit": [
+    "leky-technologie"
+   ],
+   "poznamka": "Z modulu o lécích stačí lekce o výpadcích a centrové léčbě."
+  },
+  {
+   "id": "ministerstvo",
+   "nazev": "Ministerstvo, Sněmovna, asistent poslance",
+   "poradi": [
+    {
+     "modul": "kdo-rozhoduje"
+    },
+    {
+     "modul": "jak-vznika-zmena"
+    },
+    {
+     "modul": "uhrady"
+    },
+    {
+     "modul": "penize"
+    },
+    {
+     "modul": "leky-technologie"
+    },
+    {
+     "modul": "mereni-vykonu"
+    },
+    {
+     "modul": "stret-zajmu"
+    },
+    {
+     "modul": "sit-dostupnost"
+    },
+    {
+     "modul": "verejne-zdravi"
+    },
+    {
+     "modul": "prevence-mimo-ordinaci"
+    },
+    {
+     "modul": "primarni-pece-prevence"
+    },
+    {
+     "modul": "inovace"
+    }
+   ],
+   "odlozit": [],
+   "poznamka": "Nic nepřeskakujte. Pořadí jde od pravidel k obsahu."
+  },
+  {
+   "id": "novinar",
+   "nazev": "Novinář nebo analytik",
+   "poradi": [
+    {
+     "modul": "mereni-vykonu"
+    },
+    {
+     "modul": "kdo-rozhoduje"
+    },
+    {
+     "modul": "penize"
+    },
+    {
+     "modul": "jak-vznika-zmena"
+    },
+    {
+     "modul": "stret-zajmu"
+    },
+    {
+     "modul": "epidemiologie-cisla"
+    },
+    {
+     "modul": "epidemiologie-nakazy"
+    }
+   ],
+   "odlozit": [],
+   "poznamka": "Další moduly berte podle tématu, na kterém pracujete. U nich stačí lekce, omyly a část pro novináře."
+  },
+  {
+   "id": "obec",
+   "nazev": "Starosta, radní, zastupitel obce",
+   "poradi": [
+    {
+     "modul": "sit-dostupnost"
+    },
+    {
+     "modul": "kdo-rozhoduje",
+     "lekce": [
+      3,
+      5
+     ]
+    },
+    {
+     "modul": "primarni-pece-prevence"
+    },
+    {
+     "modul": "verejne-zdravi"
+    },
+    {
+     "modul": "prevence-mimo-ordinaci"
+    },
+    {
+     "modul": "determinanty-zdravi"
+    },
+    {
+     "modul": "penize",
+     "lekce": [
+      1,
+      3
+     ]
+    },
+    {
+     "modul": "mereni-vykonu",
+     "lekce": [
+      4,
+      5
+     ]
+    },
+    {
+     "modul": "stret-zajmu",
+     "lekce": [
+      5
+     ]
+    }
+   ],
+   "odlozit": [
+    "leky-technologie"
+   ],
+   "poznamka": "Z modulu o úhradách stačí lekce o individuálních smlouvách, z modulu o změně lekce o zákonu, nařízení a vyhlášce."
+  },
+  {
+   "id": "pacienti",
+   "nazev": "Pacientská organizace",
+   "poradi": [
+    {
+     "modul": "leky-technologie"
+    },
+    {
+     "modul": "sit-dostupnost",
+     "lekce": [
+      3,
+      5
+     ]
+    },
+    {
+     "modul": "kdo-rozhoduje",
+     "lekce": [
+      4,
+      5
+     ]
+    },
+    {
+     "modul": "kvalita-bezpeci"
+    },
+    {
+     "modul": "jak-vznika-zmena",
+     "lekce": [
+      2,
+      4
+     ]
+    },
+    {
+     "modul": "stret-zajmu"
+    },
+    {
+     "modul": "mereni-vykonu",
+     "lekce": [
+      3,
+      4
+     ]
+    },
+    {
+     "modul": "penize",
+     "lekce": [
+      5
+     ]
+    },
+    {
+     "modul": "inovace"
+    }
+   ],
+   "odlozit": [
+    "primarni-pece-prevence",
+    "verejne-zdravi"
+   ],
+   "poznamka": "Z modulu o úhradách stačí první lekce o smlouvě, seznamu výkonů a vyhlášce."
+  },
+  {
+   "id": "pojistovna",
+   "nazev": "Zdravotní pojišťovna",
+   "poradi": [
+    {
+     "modul": "penize"
+    },
+    {
+     "modul": "uhrady"
+    },
+    {
+     "modul": "sit-dostupnost"
+    },
+    {
+     "modul": "leky-technologie"
+    },
+    {
+     "modul": "primarni-pece-prevence"
+    },
+    {
+     "modul": "mereni-vykonu"
+    },
+    {
+     "modul": "kvalita-bezpeci"
+    },
+    {
+     "modul": "inovace"
+    },
+    {
+     "modul": "stret-zajmu"
+    },
+    {
+     "modul": "kdo-rozhoduje",
+     "lekce": [
+      2,
+      5
+     ]
+    }
+   ],
+   "odlozit": [],
+   "poznamka": "Pořadí jde od peněz přes smlouvy a síť k měření a novým metodám."
+  }
+ ]
+}

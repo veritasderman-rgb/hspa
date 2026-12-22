@@ -31,12 +31,32 @@ export function escapeHtml(s) {
 }
 
 /**
+ * Značka odkazu na jinou lekci nebo modul v textu kurzu:
+ *   {{id-modulu#3|lekce o dohodovacím řízení}}  → odkaz na 3. lekci modulu
+ *   {{id-modulu|modul Jak se platí za péči}}    → odkaz na přehled modulu
+ * Čtenář vidí jen text za svislítkem.
+ */
+const ZNACKA_LEKCE = /\{\{([a-z0-9-]+)(?:#(\d+))?\|([^{}|]+)\}\}/g;
+
+/** Text bez značek odkazů na lekce (zůstane jen viditelný text). Pro citace, počty slov a hledání. */
+export function bezZnacek(text) {
+  return String(text ?? '').replace(ZNACKA_LEKCE, '$3');
+}
+
+/** Všechny značky odkazů v textu: [{ modul, lekce (číslo nebo null), text }]. */
+export function znackyLekci(text) {
+  return [...String(text ?? '').matchAll(ZNACKA_LEKCE)].map(([, modul, lekce, t]) => ({ modul, lekce: lekce ? Number(lekce) : null, text: t }));
+}
+
+/**
  * Text odstavce → bezpečné HTML. Odkazy na zdroje „[1]“ nebo „[1, 3]“ se
  * změní na horní index s kotvou na zdroj v seznamu daného modulu.
  * Čísla, která v seznamu zdrojů nejsou, zůstanou jako prostý text, aby
  * nevznikl odkaz do prázdna.
+ * Značka {{modul#lekce|text}} se změní na odkaz, který vrátí `cilLekce(modul, lekce)`
+ * ({ href, krok? } nebo null); bez něj nebo bez cíle zůstane jen text.
  */
-export function textSOdkazy(text, modulId, zdrojeIds) {
+export function textSOdkazy(text, modulId, zdrojeIds, cilLekce = null) {
   const platne = new Set((zdrojeIds || []).map(Number));
   return escapeHtml(text).replace(/\[(\d+(?:\s*[,–-]\s*\d+)*)\]/g, (cele, obsah) => {
     const cisla = obsah.split(/\s*,\s*/).map(c => c.trim());
@@ -44,7 +64,28 @@ export function textSOdkazy(text, modulId, zdrojeIds) {
     const odkazy = cisla.map(c =>
       `<a href="#${escapeHtml(modulId)}-zdroj-${c}" class="kur-ref" aria-label="Zdroj ${c}">${c}</a>`);
     return `<sup class="kur-refs">${odkazy.join(', ')}</sup>`;
+  }).replace(ZNACKA_LEKCE, (cele, modul, lekce, viditelny) => {
+    const cil = typeof cilLekce === 'function' ? cilLekce(modul, lekce ? Number(lekce) : null) : null;
+    if (!cil?.href) return viditelny;
+    return `<a class="kur-odkaz-lekce" href="${escapeHtml(cil.href)}"${cil.krok ? ` data-krok="${escapeHtml(cil.krok)}"` : ''}>${viditelny}</a>`;
   });
+}
+
+/**
+ * Cíl odkazu na lekci pro textSOdkazy: adresa lekce (krok l<n>) nebo přehledu modulu.
+ * Zamčený cílový modul vede vždy na svůj přehled; odkaz uvnitř téhož modulu nese `krok`,
+ * aby se přepnul bez načtení. Neznámý modul nebo lekce mimo rozsah = null (zůstane text).
+ */
+export function cilOdkazuLekce(moduly, odemceno, zModulu = null) {
+  return (id, lekce) => {
+    const i = (moduly || []).findIndex(m => m.id === id);
+    if (i < 0) return null;
+    const m = moduly[i];
+    if (lekce !== null && (!Number.isInteger(lekce) || lekce < 1 || lekce > (m.lekce || []).length)) return null;
+    const zaklad = `kurz.html?m=${encodeURIComponent(id)}`;
+    if (lekce === null || !jeOdemceno(i, odemceno)) return { href: zaklad };
+    return id === zModulu ? { href: `${zaklad}&k=l${lekce}`, krok: `l${lekce}` } : { href: `${zaklad}&k=l${lekce}` };
+  };
 }
 
 /** Je modul na pozici `index` (0 = první) pro čtenáře přístupný? */
@@ -96,6 +137,34 @@ export function pocetHotovych(postup, moduly) {
 export function jeHotovo(postup, modul) {
   const p = postup?.[modul.id];
   return !!p && typeof p.kviz === 'number' && p.kviz >= Math.ceil((modul.kviz?.length || 5) * 0.8);
+}
+
+/* ---------- Číslovky pro počet modulů ---------- */
+
+// Stejná tabulka a funkce je i v api/_kurz.js (API a prohlížeč kód nesdílejí); shodu hlídá tests/kurz.test.js.
+const ZAKLADNI = ['jeden', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset', 'jedenáct', 'dvanáct', 'třináct', 'čtrnáct', 'patnáct', 'šestnáct', 'sedmnáct', 'osmnáct', 'devatenáct', 'dvacet'];
+const DRUHY_PAD = ['jednoho', 'dvou', 'tří', 'čtyř', 'pěti', 'šesti', 'sedmi', 'osmi', 'devíti', 'deseti', 'jedenácti', 'dvanácti', 'třinácti', 'čtrnácti', 'patnácti', 'šestnácti', 'sedmnácti', 'osmnácti', 'devatenácti', 'dvaceti'];
+const RADOVE = ['první', 'druhý', 'třetí', 'čtvrtý', 'pátý', 'šestý', 'sedmý', 'osmý', 'devátý', 'desátý', 'jedenáctý', 'dvanáctý', 'třináctý', 'čtrnáctý', 'patnáctý', 'šestnáctý', 'sedmnáctý', 'osmnáctý', 'devatenáctý', 'dvacátý'];
+
+/**
+ * Tvary pro počet modulů 1 až 20:
+ *   moduly  „osm modulů“          vsechny „všech osm modulů“    vsech „všech osmi modulů“
+ *   po      „po osmém modulu“     kviz    „osmého modulu“ (kvíz osmého modulu)
+ */
+export function cislovkyModulu(n) {
+  if (!Number.isInteger(n) || n < 1 || n > 20) throw new RangeError(`počet modulů mimo 1 až 20: ${n}`);
+  const i = n - 1;
+  const malo = n >= 2 && n <= 4;
+  const moduly = `${ZAKLADNI[i]} ${n === 1 ? 'modul' : malo ? 'moduly' : 'modulů'}`;
+  const radova = RADOVE[i];
+  const konci = radova.endsWith('í');
+  return {
+    moduly,
+    vsechny: n === 1 ? moduly : `${malo ? 'všechny' : 'všech'} ${moduly}`,
+    vsech: n === 1 ? 'jednoho modulu' : `všech ${DRUHY_PAD[i]} modulů`,
+    po: `po ${konci ? `${radova}m` : `${radova.slice(0, -1)}ém`} modulu`,
+    kviz: `${konci ? `${radova}ho` : `${radova.slice(0, -1)}ého`} modulu`,
+  };
 }
 
 /* ---- Certifikát (api/kurz-postup.js) ---- */
@@ -164,7 +233,7 @@ export function teloPostupu({ ucastnik, modulId, postup, moduly, souhlas = true,
 
 /** Odhad délky čtení lekce v minutách (220 slov za minutu, aspoň 1). */
 export function slovLekce(modul) {
-  const text = (modul.lekce || []).flatMap(o => o.odstavce || []).join(' ');
+  const text = bezZnacek((modul.lekce || []).flatMap(o => o.odstavce || []).join(' '));
   return text.split(/\s+/).filter(Boolean).length;
 }
 
@@ -210,6 +279,15 @@ export function validujKurz(data, ref = {}) {
           if (!zdrojIds.has(Number(c))) chyby.push(`${kde}: odkaz [${c}] nemá zdroj`);
         }
       }
+    }
+    // Každá značka {{modul#lekce|text}} musí mířit na existující modul a lekci.
+    for (const t of texty) {
+      for (const z of znackyLekci(t)) {
+        const cil = moduly.find(x => x.id === z.modul);
+        if (!cil) chyby.push(`${kde}: odkaz na neznámý modul „${z.modul}“`);
+        else if (z.lekce !== null && (z.lekce < 1 || z.lekce > (cil.lekce || []).length)) chyby.push(`${kde}: odkaz na lekci ${z.lekce} modulu „${z.modul}“, která neexistuje`);
+      }
+      if (/\{\{|\}\}/.test(bezZnacek(t))) chyby.push(`${kde}: poškozená značka odkazu na lekci`);
     }
     for (const k of m.klicova_cisla || []) {
       if (!zdrojIds.has(k.zdroj)) chyby.push(`${kde}: klíčové číslo „${k.hodnota}“ bez zdroje`);
@@ -298,7 +376,7 @@ export function krokyModulu(modul, manifest) {
   const kroky = [{ id: 'prehled', typ: 'prehled', nazev: 'Přehled modulu', popis: '' }];
   (modul.lekce || []).forEach((l, i) => {
     const videa = videaLekce(manifest, modul.id, i + 1);
-    const slov = (l.odstavce || []).join(' ').split(/\s+/).filter(Boolean).length;
+    const slov = bezZnacek((l.odstavce || []).join(' ')).split(/\s+/).filter(Boolean).length;
     kroky.push({ id: `l${i + 1}`, typ: 'lekce', lekce: i + 1, nazev: l.nadpis, popis: popisLekce(videa, slov), videa });
   });
   const casti = [];
@@ -393,7 +471,7 @@ export function validujMapu(mapa, modul) {
   for (const id of ids) if (vRadcich.filter(x => x === id).length !== 1) err(`uzel ${id} má být v řádcích právě jednou`);
   for (const id of vRadcich) if (!uzly[id]) err(`řádky odkazují na neznámý uzel ${id}`);
   const lekce = modul.lekce || [];
-  const text = i => (lekce[i - 1]?.odstavce || []).join('\n');
+  const text = i => bezZnacek((lekce[i - 1]?.odstavce || []).join('\n'));
   const pokryte = new Set();
   for (const [id, u] of Object.entries(uzly)) {
     if (!/^[a-z0-9-]+$/.test(id)) err(`uzel ${id}: id jen malá písmena, číslice a pomlčky`);
@@ -424,4 +502,521 @@ export function validujMapu(mapa, modul) {
     }
   }
   return chyby;
+}
+
+/* ---------- Mapa kurzu (úvodní stránka) ---------- */
+
+// Mapa celého kurzu na úvodní stránce: všechny moduly jako jeden obrázek.
+// Uzly, které v datech nejsou, se vynechají i s hranami a prázdnými řádky.
+// Řádek má nejvýš tři uzly (na šířce 390 px by čtvrtý nebyl čitelný) a hrana vede
+// jen mezi sousedními řádky nebo sousedy v řádku; třetí prvek hrany je popisek.
+// Vazby přes víc řádků (šipka by vedla přes cizí uzly) jsou v `souvisi`
+// a ukážou se jako odkaz v detailu uzlu.
+export const MAPA_KURZU = {
+  radky: [
+    { stitek: 'Kdo a za co', uzly: ['penize', 'uhrady', 'kdo-rozhoduje'] },
+    { stitek: 'Péče', uzly: ['leky-technologie', 'sit-dostupnost', 'primarni-pece-prevence'] },
+    { stitek: 'Zdraví populace', uzly: ['verejne-zdravi', 'prevence-mimo-ordinaci', 'determinanty-zdravi'] },
+    { stitek: 'Čísla a měření', uzly: ['epidemiologie-nakazy', 'epidemiologie-cisla', 'mereni-vykonu'] },
+    { stitek: 'Kvalita a změna', uzly: ['kvalita-bezpeci', 'jak-vznika-zmena'] },
+    { stitek: 'Nové metody a zájmy', uzly: ['inovace', 'stret-zajmu'] },
+  ],
+  hrany: [
+    ['penize', 'uhrady', 'co se rozděluje'],
+    ['kdo-rozhoduje', 'uhrady', 'kdo o nich jedná'],
+    ['uhrady', 'leky-technologie', 'úhrada léků'],
+    ['uhrady', 'sit-dostupnost', 'úhrady tvoří síť'],
+    ['kdo-rozhoduje', 'sit-dostupnost', 'kdo za síť odpovídá'],
+    ['sit-dostupnost', 'primarni-pece-prevence', 'první kontakt'],
+    ['primarni-pece-prevence', 'prevence-mimo-ordinaci', 'patra prevence'],
+    ['primarni-pece-prevence', 'determinanty-zdravi', 'co ordinace nezmění'],
+    ['verejne-zdravi', 'prevence-mimo-ordinaci', 'hygiena dozírá'],
+    ['prevence-mimo-ordinaci', 'determinanty-zdravi', 'koho rizika zasahují'],
+    ['verejne-zdravi', 'epidemiologie-nakazy', 'hlášení a karanténa'],
+    ['determinanty-zdravi', 'epidemiologie-cisla', 'poměr a rozdíl'],
+    ['determinanty-zdravi', 'mereni-vykonu', 'odvratitelná úmrtí'],
+    ['epidemiologie-nakazy', 'epidemiologie-cisla', 'jak ta čísla číst'],
+    ['mereni-vykonu', 'epidemiologie-cisla', 'stejné míry podrobně'],
+    ['epidemiologie-cisla', 'kvalita-bezpeci', 'počet a jmenovatel'],
+    ['mereni-vykonu', 'jak-vznika-zmena', 'z dat k rozhodnutí'],
+    ['kvalita-bezpeci', 'inovace', 'pilot a jeho měření'],
+    ['jak-vznika-zmena', 'stret-zajmu', 'kdo do změny mluví'],
+    ['stret-zajmu', 'inovace', 'výrobce a odborník'],
+  ],
+  souvisi: [
+    ['kdo-rozhoduje', 'stret-zajmu'],
+    ['leky-technologie', 'inovace'],
+  ],
+};
+/** Kontrola rozvržení mapy kurzu proti modulům. Vrací pole chyb (prázdné = v pořádku). */
+export function validujMapuKurzu(mapa, moduly) {
+  const chyby = [];
+  const ids = new Set((moduly || []).map(m => m.id));
+  const vRadcich = (mapa?.radky || []).flatMap(r => r.uzly || []);
+  for (const id of ids) if (vRadcich.filter(x => x === id).length !== 1) chyby.push(`modul ${id} má být v mapě kurzu právě jednou`);
+  for (const id of vRadcich) if (!ids.has(id)) chyby.push(`mapa kurzu odkazuje na neznámý modul ${id}`);
+  (mapa?.radky || []).forEach((r, i) => {
+    if (!r.stitek || r.stitek.length > 28) chyby.push(`řádek ${i + 1}: štítek 1 až 28 znaků`);
+    if (!Array.isArray(r.uzly) || r.uzly.length < 1 || r.uzly.length > 3) chyby.push(`řádek ${i + 1}: 1 až 3 moduly`);
+  });
+  const radek = id => (mapa?.radky || []).findIndex(r => (r.uzly || []).includes(id));
+  for (const [z, d, popis] of mapa?.hrany || []) {
+    if (!ids.has(z) || !ids.has(d) || z === d) { chyby.push(`hrana ${z} → ${d}: neznámý nebo stejný modul`); continue; }
+    if (popis !== undefined && (typeof popis !== 'string' || !popis.trim() || popis.length > 22)) chyby.push(`hrana ${z} → ${d}: popisek 1 až 22 znaků`);
+    const rozdil = Math.abs(radek(z) - radek(d));
+    if (rozdil > 1) chyby.push(`hrana ${z} → ${d}: jen mezi sousedními řádky`);
+    if (rozdil === 0) { const u = mapa.radky[radek(z)].uzly; if (Math.abs(u.indexOf(z) - u.indexOf(d)) !== 1) chyby.push(`hrana ${z} → ${d}: v řádku jen mezi sousedy`); }
+  }
+  for (const [a, b] of mapa?.souvisi || []) if (!ids.has(a) || !ids.has(b) || a === b) chyby.push(`souvisi ${a} ↔ ${b}: neznámý nebo stejný modul`);
+  return chyby;
+}
+
+/* ---------- Obrázky v textu lekcí (data/kurz-grafiky.json, src/kurz-grafika.js) ---------- */
+
+export const TYPY_OBRAZKU = ['sloupce', 'rozpad', 'tok', 'osa', 'vypocet', 'karty', 'tabulka', 'cislo', 'organigram', 'cesta', 'stupne'];
+
+const jeText = (v, max = 400) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
+const jeCislo = v => typeof v === 'number' && Number.isFinite(v);
+const volText = (v, max = 400) => v === undefined || v === null || jeText(v, max);
+const rozsah = (a, min, max) => Array.isArray(a) && a.length >= min && a.length <= max;
+
+// Tvar pole `data` podle typu. Vrací pole chyb (bez předpony).
+const TVAR_OBRAZKU = {
+  sloupce(d) {
+    const ch = [];
+    if (!rozsah(d.bars, 1, 8)) return ['sloupce: 1 až 8 sloupců (bars)'];
+    d.bars.forEach((b, i) => {
+      if (!jeText(b?.label, 80)) ch.push(`sloupce: sloupec ${i + 1} nemá popisek (label)`);
+      if (!jeCislo(b?.value) || b.value < 0) ch.push(`sloupce: sloupec ${i + 1} nemá nezápornou číselnou hodnotu (value)`);
+      if (!jeText(b?.text, 60)) ch.push(`sloupce: sloupec ${i + 1} nemá text hodnoty (text)`);
+      if (b?.inner !== undefined) {
+        if (!jeText(b.inner?.label, 80) || !jeCislo(b.inner?.value) || !jeText(b.inner?.text, 60)) ch.push(`sloupce: sloupec ${i + 1} má neúplný vnořený pruh (inner: label, value, text)`);
+        else if (jeCislo(b.value) && b.inner.value > b.value) ch.push(`sloupce: sloupec ${i + 1} má vnořený pruh větší než celek`);
+      }
+    });
+    if (!volText(d.note, 400)) ch.push('sloupce: note má být text');
+    return ch;
+  },
+  rozpad(d) {
+    const ch = [];
+    const t = d.total;
+    if (!t || !jeText(t.label, 80) || !jeText(t.text, 60) || !jeCislo(t.value) || t.value <= 0) ch.push('rozpad: total potřebuje label, text a kladné value');
+    if (!rozsah(d.parts, 1, 6)) return [...ch, 'rozpad: 1 až 6 částí (parts)'];
+    let soucet = 0;
+    d.parts.forEach((p, i) => {
+      if (!jeText(p?.label, 80) || !jeText(p?.text, 60) || !jeCislo(p?.value) || p.value < 0) ch.push(`rozpad: část ${i + 1} potřebuje label, text a nezáporné value`);
+      else soucet += p.value;
+    });
+    if (t && jeCislo(t.value) && soucet > t.value * 1.0005) ch.push('rozpad: části se sčítají nad celek');
+    if (!volText(d.note, 400)) ch.push('rozpad: note má být text');
+    return ch;
+  },
+  tok(d) {
+    const ch = [];
+    if (!rozsah(d.nodes, 2, 9)) return ['tok: 2 až 9 uzlů (nodes)'];
+    const ids = new Set();
+    const mista = new Set();
+    d.nodes.forEach((n, i) => {
+      if (!jeText(String(n?.id ?? ''), 40) || ids.has(n.id)) ch.push(`tok: uzel ${i + 1} nemá jedinečné id`);
+      ids.add(n?.id);
+      if (!jeText(n?.label, 60)) ch.push(`tok: uzel ${i + 1} nemá popisek (label)`);
+      if (!volText(n?.sub, 80)) ch.push(`tok: uzel ${i + 1} má špatné sub`);
+      if (!Number.isInteger(n?.col) || n.col < 0 || n.col > 3 || !Number.isInteger(n?.row) || n.row < 0 || n.row > 2) ch.push(`tok: uzel ${i + 1} má být v mřížce col 0–3 × row 0–2`);
+      else { const k = `${n.col}:${n.row}`; if (mista.has(k)) ch.push(`tok: dva uzly na stejném místě (${k})`); mista.add(k); }
+    });
+    if (!Array.isArray(d.edges) || !d.edges.length) ch.push('tok: chybí šipky (edges)');
+    for (const h of d.edges || []) {
+      if (!ids.has(h?.from) || !ids.has(h?.to) || h.from === h.to) ch.push(`tok: šipka ${h?.from} → ${h?.to} vede z neznámého nebo do stejného uzlu`);
+      if (!volText(h?.label, 30)) ch.push(`tok: popisek šipky ${h?.from} → ${h?.to} nejvýš 30 znaků`);
+    }
+    return ch;
+  },
+  organigram(d) {
+    const ch = [];
+    if (!rozsah(d.nodes, 2, 9)) return ['organigram: 2 až 9 uzlů (nodes)'];
+    const podle = new Map();
+    d.nodes.forEach((n, i) => {
+      if (!jeText(String(n?.id ?? ''), 40) || podle.has(n.id)) ch.push(`organigram: uzel ${i + 1} nemá jedinečné id`);
+      podle.set(n?.id, n);
+      if (!jeText(n?.label, 60)) ch.push(`organigram: uzel ${i + 1} nemá popisek (label)`);
+      if (!volText(n?.sub, 80)) ch.push(`organigram: uzel ${i + 1} má špatné sub`);
+      if (n?.level !== undefined && (!Number.isInteger(n.level) || n.level < 0 || n.level > 3)) ch.push(`organigram: uzel ${i + 1} má level mimo 0–3`);
+    });
+    const naUrovni = {};
+    for (const n of d.nodes) {
+      if (n?.parent !== undefined && !podle.has(n.parent)) { ch.push(`organigram: uzel ${n.id} má neznámého rodiče ${n.parent}`); continue; }
+      let h = 0; let x = n; const videno = new Set();
+      while (x && x.parent !== undefined && !Number.isInteger(x.level)) {
+        if (videno.has(x.id)) { ch.push(`organigram: uzel ${n.id} je v kruhu`); h = 0; break; }
+        videno.add(x.id); x = podle.get(x.parent); h++;
+      }
+      if (x && Number.isInteger(x.level)) h += x.level;
+      if (h > 3) ch.push(`organigram: uzel ${n.id} je hlouběji než 4 úrovně`);
+      naUrovni[h] = (naUrovni[h] || 0) + 1;
+    }
+    for (const [u, n] of Object.entries(naUrovni)) if (n > 4) ch.push(`organigram: úroveň ${Number(u) + 1} má víc než 4 uzly`);
+    if (!d.nodes.some(n => n?.parent !== undefined) && !(d.edges || []).length) ch.push('organigram: uzly nejsou ničím spojené (parent nebo edges)');
+    for (const h of d.edges || []) {
+      if (!podle.has(h?.from) || !podle.has(h?.to) || h.from === h.to) ch.push(`organigram: vazba ${h?.from} → ${h?.to} vede z neznámého nebo do stejného uzlu`);
+      if (!volText(h?.label, 30)) ch.push(`organigram: popisek vazby ${h?.from} → ${h?.to} nejvýš 30 znaků`);
+    }
+    return ch;
+  },
+  cesta(d) {
+    const ch = [];
+    if (!rozsah(d.stops, 3, 5)) return ['cesta: 3 až 5 stanovišť (stops)'];
+    d.stops.forEach((s, i) => { if (!jeText(s?.label, 60) || !volText(s?.sub, 120)) ch.push(`cesta: stanoviště ${i + 1} potřebuje label (a sub jako text)`); });
+    if (d.token !== undefined && !jeText(d.token?.label, 40)) ch.push('cesta: token potřebuje label');
+    return ch;
+  },
+  osa(d) {
+    const ch = [];
+    if (!rozsah(d.points, 2, 5)) return ['osa: 2 až 5 bodů (points)'];
+    d.points.forEach((p, i) => { if (!jeText(p?.date, 40) || !jeText(p?.label, 120)) ch.push(`osa: bod ${i + 1} potřebuje date a label`); });
+    return ch;
+  },
+  stupne(d) {
+    const ch = [];
+    if (!['schody', 'pyramida', 'skala'].includes(d.variant)) ch.push('stupne: variant má být schody, pyramida nebo skala');
+    if (!rozsah(d.steps, 3, 5)) return [...ch, 'stupne: 3 až 5 stupňů (steps)'];
+    // Barevný semafor (značení potravin A až E) je jediná povolená barevná rampa a jen u škály o pěti stupních.
+    if (d.ramp !== undefined && (d.ramp !== 'semafor' || d.variant !== 'skala' || d.steps.length !== 5)) ch.push('stupne: ramp smí být jen "semafor" u varianty skala s pěti stupni');
+    d.steps.forEach((s, i) => { if (!jeText(s?.label, 80) || !volText(s?.sub, 160) || !volText(s?.tag, 12)) ch.push(`stupne: stupeň ${i + 1} potřebuje label (sub a tag jako text)`); });
+    return ch;
+  },
+  vypocet(d) {
+    const ch = [];
+    if (!rozsah(d.lines, 2, 4)) return ['vypocet: 2 až 4 řádky (lines)'];
+    d.lines.forEach((l, i) => { if (!jeText(l?.text, 120) || !volText(l?.note, 120)) ch.push(`vypocet: řádek ${i + 1} potřebuje text (a note jako text)`); });
+    if (d.lines[d.lines.length - 1]?.result !== true) ch.push('vypocet: poslední řádek má mít result: true');
+    return ch;
+  },
+  karty(d) {
+    const ch = [];
+    if (!rozsah(d.cards, 2, 6)) return ['karty: 2 až 6 karet (cards)'];
+    d.cards.forEach((c, i) => {
+      if (!volText(c?.title, 80) || !volText(c?.value, 40) || !volText(c?.text, 240)) ch.push(`karty: karta ${i + 1} má špatný text`);
+      if (!c || (!c.title && !c.value && !c.text)) ch.push(`karty: karta ${i + 1} je prázdná`);
+    });
+    if (!volText(d.note, 400)) ch.push('karty: note má být text');
+    return ch;
+  },
+  tabulka(d) {
+    const ch = [];
+    if (!rozsah(d.rows, 1, 6)) return ['tabulka: 1 až 6 řádků (rows)'];
+    const sloupcu = Array.isArray(d.rows[0]) ? d.rows[0].length : 0;
+    if (sloupcu < 2 || sloupcu > 4) ch.push('tabulka: 2 až 4 sloupce');
+    d.rows.forEach((r, i) => {
+      if (!Array.isArray(r) || r.length !== sloupcu) ch.push(`tabulka: řádek ${i + 1} má jiný počet buněk`);
+      else if (!r.every(b => typeof b === 'string' && b.length <= 80)) ch.push(`tabulka: řádek ${i + 1} má mít krátké textové buňky`);
+    });
+    // Roh nad sloupcem s názvy řádků smí zůstat prázdný.
+    if (d.head !== undefined && (!Array.isArray(d.head) || d.head.length !== sloupcu || !d.head.every((h, i) => typeof h === 'string' && h.length <= 40 && (i === 0 || h.trim())))) ch.push('tabulka: head má mít stejný počet textových buněk jako řádky');
+    return ch;
+  },
+  cislo(d) {
+    const ch = [];
+    if (!jeText(d.value, 24)) ch.push('cislo: chybí value (nejvýš 24 znaků)');
+    if (!jeText(d.label, 200)) ch.push('cislo: chybí label');
+    if (d.items !== undefined && (!rozsah(d.items, 0, 4) || !d.items.every(x => jeText(x, 80)))) ch.push('cislo: items nejvýš 4 krátké štítky');
+    return ch;
+  },
+};
+
+const normCisla = s => String(s).replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').replace(/\u00a0/g, ' ');
+const cislaV = s => normCisla(s).match(/\d+(?:[,.]\d+)?/g) || [];
+
+/** Chyby jednoho obrázku proti textu jeho lekce (bez předpony). */
+export function chybyObrazku(o, modul) {
+  const chyby = [];
+  if (!o || typeof o !== 'object') return ['obrázek není objekt'];
+  const l = (modul.lekce || [])[o.lekce - 1];
+  if (!Number.isInteger(o.lekce) || !l) return ['lekce neexistuje'];
+  const odstavce = l.odstavce || [];
+  if (!TYPY_OBRAZKU.includes(o.typ)) chyby.push(`neznámý typ ${o.typ}`);
+  if (!Number.isInteger(o.po_odstavci) || o.po_odstavci < 0 || o.po_odstavci >= odstavce.length) chyby.push(`po_odstavci mimo rozsah 0..${odstavce.length - 1}`);
+  if (typeof o.titulek !== 'string' || o.titulek.length < 8 || o.titulek.length > 90) chyby.push('titulek 8 až 90 znaků');
+  if (typeof o.zdroj !== 'string' || !o.zdroj.trim()) chyby.push('chybí zdroj');
+  if (!o.data || typeof o.data !== 'object' || Array.isArray(o.data)) { chyby.push('chybí data'); return chyby; }
+  if (TVAR_OBRAZKU[o.typ]) chyby.push(...TVAR_OBRAZKU[o.typ](o.data));
+  // Každé číslo v titulku a v datech musí stát v textu téže lekce
+  // (value, col, row, s a level jsou jen pro kreslení).
+  const vTextu = new Set(cislaV(bezZnacek(odstavce.join('\n'))));
+  const texty = [];
+  const projdi = v => {
+    if (typeof v === 'string') texty.push(v);
+    else if (Array.isArray(v)) v.forEach(projdi);
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!['value', 'col', 'row', 's', 'level'].includes(k)) projdi(x);
+  };
+  projdi(o.data);
+  if (typeof o.titulek === 'string') texty.push(o.titulek);
+  for (const c of new Set(texty.flatMap(cislaV))) if (!vTextu.has(c)) chyby.push(`číslo ${c} není v textu lekce ${o.lekce}`);
+  if (/(MUDr\.|prof\.|doc\.)\s+[A-ZÁ-Ž]/.test(JSON.stringify(o))) chyby.push('možné jméno osoby');
+  return chyby;
+}
+
+/**
+ * Kontrola obrázků jednoho modulu. Vrací pole chyb (prázdné = v pořádku).
+ * obrazky: [{ lekce, po_odstavci, typ, titulek, data, zdroj, ze_scenare? }]
+ */
+export function validujGrafiky(obrazky, modul) {
+  const chyby = [];
+  if (!Array.isArray(obrazky)) return [`${modul?.id || '?'}: obrázky nejsou pole`];
+  const err = s => chyby.push(`${modul.id}: ${s}`);
+  const naLekci = {};
+  const naMiste = {};
+  obrazky.forEach((o, i) => {
+    for (const c of chybyObrazku(o, modul)) err(`obrázek ${i + 1} (lekce ${o?.lekce}): ${c}`);
+    if (!o || !Number.isInteger(o.lekce)) return;
+    naLekci[o.lekce] = (naLekci[o.lekce] || 0) + 1;
+    const k = `${o.lekce}:${o.po_odstavci}`;
+    naMiste[k] = (naMiste[k] || 0) + 1;
+  });
+  for (const [k, n] of Object.entries(naMiste)) if (n > 1) err(`dva obrázky za stejným odstavcem (${k})`);
+  for (const [l, n] of Object.entries(naLekci)) if (n > 3) err(`lekce ${l}: víc než 3 obrázky`);
+  return chyby;
+}
+
+/* ---------- Výzvy „Vyzkoušejte si“ pod textem lekce (data/kurz-nastroje.json) ---------- */
+
+export const DRUHY_NASTROJU = { kalkulacka: 'Kalkulačka', mapa: 'Mapa', model: 'Model', vyhledavac: 'Vyhledávač', data: 'Data', dokument: 'Dokument', hra: 'Hra' };
+/** Jediný cíl mimo web: výuková aplikace Nedovařený tapír (adresy za #/). */
+export const TAPIR_URL = 'https://www.nedovarenytapir.cz/#/';
+/** Stránky pod heslem (middleware.js): srovnávač pojišťoven. Do výzev nepatří. */
+export const jePodHeslem = href => /^pojistovn(y|a)([-.?#]|$)/.test(String(href || ''));
+
+const ODKAZ_STRANKY = /\b([a-z0-9][a-z0-9_-]*\.html(?:[?#][A-Za-z0-9_=&%.-]+)?)/g;
+const jeTapir = href => typeof href === 'string' && href.startsWith(TAPIR_URL) && /^[a-z0-9/?=_-]+$/i.test(href.slice(TAPIR_URL.length));
+const idIndikatoru = href => /^indicator\.html\?id=([a-z0-9_]+)/.exec(href)?.[1] || /^indikator-([a-z0-9_]+)\.html/.exec(href)?.[1] || null;
+
+/** Výzvy jedné lekce (lekce = pořadí od 1). */
+export function nastrojeLekce(nastroje, modulId, lekce) {
+  return (nastroje?.moduly?.[modulId] || []).filter(n => n.lekce === lekce);
+}
+
+/**
+ * Blok „Vyzkoušejte si“. Adresa stránky webu napsaná ve výzvě se stane odkazem;
+ * `nazvyIndikatoru` (Map id → název) dá odkazu na indikátor lidské jméno.
+ * Stránky se otevírají v nové záložce, aby čtenář nepřišel o místo v lekci.
+ */
+export function vyzkousejteHtml(seznam, nazvyIndikatoru = null) {
+  if (!seznam?.length) return '';
+  const odkazVTextu = (cele, href) => {
+    if (jePodHeslem(href)) return cele;
+    const id = idIndikatoru(href);
+    const text = id ? `indikátor ${nazvyIndikatoru?.get?.(id) ? `„${nazvyIndikatoru.get(id)}“` : id}` : href;
+    return `<a href="${href}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
+  };
+  const polozka = n => `
+      <li class="kur-zkus-polozka">
+        <p class="kur-zkus-hlava"><span class="kur-zkus-druh">${escapeHtml(DRUHY_NASTROJU[n.druh] || 'Nástroj')}</span> <a class="kur-zkus-nazev" href="${escapeHtml(n.href)}" target="_blank" rel="noopener">${escapeHtml(n.nazev)}</a></p>
+        <p class="kur-zkus-vyzva">${escapeHtml(n.vyzva).replace(ODKAZ_STRANKY, odkazVTextu)}</p>
+        ${n.proc ? `<p class="kur-zkus-proc">${escapeHtml(n.proc)}</p>` : ''}
+        <p class="kur-zkus-akce"><a class="kur-tlacitko kur-tlacitko--odkaz" href="${escapeHtml(n.href)}" target="_blank" rel="noopener">Otevřít${jeTapir(n.href) ? ' na webu Nedovařený tapír' : ''} <span aria-hidden="true">↗</span><span class="kur-sr"> (nová záložka)</span></a></p>
+      </li>`;
+  return `
+    <section class="kur-zkus" aria-label="Vyzkoušejte si">
+      <h3 class="kur-zkus-nadpis">Vyzkoušejte si</h3>
+      <ul class="kur-zkus-seznam">${seznam.map(polozka).join('')}</ul>
+    </section>`;
+}
+
+/**
+ * Kontrola výzev. Vrací pole chyb (prázdné = v pořádku).
+ * ref.stranky = Set souborů *.html v kořeni webu, ref.indikatory = Set id indikátorů (obojí volitelné).
+ */
+export function validujNastroje(nastroje, kurz, ref = {}) {
+  const chyby = [];
+  const moduly = new Map((kurz?.moduly || []).map(m => [m.id, m]));
+  if (!nastroje?.moduly || typeof nastroje.moduly !== 'object') return ['výzvy nemají pole moduly'];
+  const overStranku = (href, kde) => {
+    if (jePodHeslem(href)) { chyby.push(`${kde}: stránka ${href} je pod heslem`); return; }
+    const soubor = href.split(/[?#]/)[0];
+    if (!/^[a-z0-9][a-z0-9_-]*\.html$/.test(soubor)) { chyby.push(`${kde}: ${href} není stránka webu`); return; }
+    if (ref.stranky && !ref.stranky.has(soubor)) chyby.push(`${kde}: stránka ${soubor} v repu není`);
+    const id = idIndikatoru(href);
+    if (id && ref.indikatory && !ref.indikatory.has(id)) chyby.push(`${kde}: indikátor ${id} neexistuje`);
+    if (soubor === 'indicator.html' && !id) chyby.push(`${kde}: indicator.html bez ?id=`);
+  };
+  for (const [mid, seznam] of Object.entries(nastroje.moduly)) {
+    const m = moduly.get(mid);
+    if (!m) { chyby.push(`${mid}: modul v kurzu není`); continue; }
+    if (!Array.isArray(seznam) || !seznam.length) { chyby.push(`${mid}: prázdný seznam výzev`); continue; }
+    const naLekci = {};
+    seznam.forEach((n, i) => {
+      const kde = `${mid} výzva ${i + 1}`;
+      if (!Number.isInteger(n?.lekce) || n.lekce < 1 || n.lekce > m.lekce.length) { chyby.push(`${kde}: lekce mimo rozsah 1..${m.lekce.length}`); return; }
+      naLekci[n.lekce] = (naLekci[n.lekce] || 0) + 1;
+      if (typeof n.href !== 'string') chyby.push(`${kde}: chybí href`);
+      else if (/^https?:/.test(n.href)) { if (!jeTapir(n.href)) chyby.push(`${kde}: vnější odkaz smí vést jen na ${TAPIR_URL}`); }
+      else overStranku(n.href, kde);
+      if (!jeText(n.nazev, 90) || n.nazev.length < 3) chyby.push(`${kde}: název 3 až 90 znaků`);
+      if (!jeText(n.vyzva, 420) || n.vyzva.length < 40) chyby.push(`${kde}: výzva 40 až 420 znaků`);
+      else {
+        if (!/^\p{Lu}/u.test(n.vyzva)) chyby.push(`${kde}: výzva začíná velkým písmenem`);
+        if (/[#.][a-z]+[A-Z][A-Za-z]*|\[data-|details\./.test(n.vyzva.replace(ODKAZ_STRANKY, ''))) chyby.push(`${kde}: výzva obsahuje technický selektor`);
+        for (const [, href] of n.vyzva.matchAll(ODKAZ_STRANKY)) overStranku(href, `${kde} (odkaz v textu)`);
+      }
+      if (n.proc !== undefined && !jeText(n.proc, 160)) chyby.push(`${kde}: proc nejvýš 160 znaků`);
+      if (!DRUHY_NASTROJU[n.druh]) chyby.push(`${kde}: neznámý druh ${n.druh}`);
+      if (/(MUDr\.|prof\.|doc\.|Ing\.)\s+[A-ZÁ-Ž]/.test(JSON.stringify(n))) chyby.push(`${kde}: možné jméno osoby`);
+    });
+    for (const [l, pocet] of Object.entries(naLekci)) if (pocet > 2) chyby.push(`${mid}: lekce ${l} má víc než 2 výzvy`);
+  }
+  return chyby;
+}
+
+/* ---------- Úvod, závěr a cesty kurzem (data/kurz-ramec.json) ---------- */
+
+export const KLIC_CESTA = 'hspa-kurz-cesta';
+/** Stránky rámce: kurz.html?s=uvod a kurz.html?s=zaver. Nejsou to moduly. */
+export const STRANKY_RAMCE = ['uvod', 'zaver'];
+
+/**
+ * Kontrola úvodu, závěru a cest. Vrací pole chyb (prázdné = v pořádku).
+ * Každá položka úvodu a závěru má aspoň jednu oporu { modul, lekce, citace }, citace je doslova
+ * v textu lekce a každé číslo z názvu a textu položky stojí v některé z jejích citací:
+ * rámec nesmí přinést číslo ani tvrzení, které v kurzu není.
+ */
+export function validujRamec(ramec, kurz) {
+  const chyby = [];
+  const moduly = new Map((kurz?.moduly || []).map(m => [m.id, m]));
+  const textLekce = (m, l) => bezZnacek((m.lekce?.[l - 1]?.odstavce || []).join('\n'));
+  for (const klic of STRANKY_RAMCE) {
+    const s = ramec?.[klic];
+    const err = t => chyby.push(`${klic}: ${t}`);
+    if (!s || typeof s !== 'object') { err('chybí'); continue; }
+    if (!jeText(s.titul, 70)) err('titul 1 až 70 znaků');
+    if (!jeText(s.perex, 400)) err('perex 1 až 400 znaků');
+    if (!Number.isInteger(s.minut) || s.minut < 1) err('minut má být celé kladné číslo');
+    if (!rozsah(s.casti, 1, 8)) { err('1 až 8 částí'); continue; }
+    s.casti.forEach((c, ci) => {
+      if (!jeText(c?.nadpis, 90)) err(`část ${ci + 1}: chybí nadpis`);
+      if (!volText(c?.uvod, 300)) err(`část ${ci + 1}: úvod nejvýš 300 znaků`);
+      if (!rozsah(c?.polozky, 1, 10)) { err(`část ${ci + 1}: 1 až 10 položek`); return; }
+      c.polozky.forEach((po, pi) => {
+        const kde = `část ${ci + 1}, položka ${pi + 1}`;
+        if (!jeText(po?.nazev, 80)) err(`${kde}: název 1 až 80 znaků`);
+        if (!jeText(po?.text, 320) || po.text.length < 20) err(`${kde}: text 20 až 320 znaků`);
+        if (!rozsah(po?.opory, 1, 4)) { err(`${kde}: 1 až 4 opory v textu lekcí`); return; }
+        const vCitacich = new Set();
+        for (const op of po.opory) {
+          const m = moduly.get(op?.modul);
+          if (!m) { err(`${kde}: opora v neznámém modulu ${op?.modul}`); continue; }
+          if (!Number.isInteger(op.lekce) || op.lekce < 1 || op.lekce > m.lekce.length) { err(`${kde}: lekce ${op.lekce} modulu ${m.id} neexistuje`); continue; }
+          if (typeof op.citace !== 'string' || op.citace.length < 15) err(`${kde}: citace aspoň 15 znaků`);
+          else if (!textLekce(m, op.lekce).includes(op.citace)) err(`${kde}: citace není doslova v lekci ${op.lekce} modulu ${m.id}: „${op.citace.slice(0, 50)}…“`);
+          else cislaV(op.citace).forEach(c => vCitacich.add(c));
+        }
+        for (const c of new Set(cislaV(`${po.nazev || ''} ${po.text || ''}`))) if (!vCitacich.has(c)) err(`${kde}: číslo ${c} není v žádné citaci`);
+        if (/(MUDr\.|prof\.|doc\.|Ing\.)\s+[A-ZÁ-Ž]/.test(`${po.nazev} ${po.text}`)) err(`${kde}: možné jméno osoby`);
+      });
+    });
+    if (s.jak_cist !== undefined && (!rozsah(s.jak_cist, 1, 6) || !s.jak_cist.every(x => jeText(x, 240) && !/\d/.test(x)))) err('jak_cist: 1 až 6 krátkých vět bez čísel');
+  }
+  const cesty = Array.isArray(ramec?.cesty) ? ramec.cesty : [];
+  if (cesty.length < 2 || cesty.length > 8) chyby.push(`cesty: 2 až 8 rolí, je ${cesty.length}`);
+  const idCest = new Set();
+  for (const c of cesty) {
+    const err = t => chyby.push(`cesta ${c?.id}: ${t}`);
+    if (typeof c?.id !== 'string' || !/^[a-z0-9-]+$/.test(c.id) || idCest.has(c.id)) { err('id má být jedinečné, malými písmeny'); continue; }
+    idCest.add(c.id);
+    if (!jeText(c.nazev, 60)) err('název 1 až 60 znaků');
+    if (!volText(c.poznamka, 240)) err('poznámka nejvýš 240 znaků');
+    if (!rozsah(c.poradi, 3, 20)) { err('pořadí má mít 3 až 20 modulů'); continue; }
+    const videne = new Set();
+    for (const k of c.poradi) {
+      const m = moduly.get(k?.modul);
+      if (!m) { err(`neznámý modul ${k?.modul}`); continue; }
+      if (videne.has(m.id)) err(`modul ${m.id} je v pořadí dvakrát`);
+      videne.add(m.id);
+      if (k.lekce !== undefined && (!rozsah(k.lekce, 1, m.lekce.length - 1) || !k.lekce.every(l => Number.isInteger(l) && l >= 1 && l <= m.lekce.length) || new Set(k.lekce).size !== k.lekce.length)) err(`modul ${m.id}: lekce mají být různá čísla v rozsahu modulu a ne všechny`);
+    }
+    for (const id of c.odlozit || []) {
+      if (!moduly.has(id)) err(`odlozit: neznámý modul ${id}`);
+      else if (videne.has(id)) err(`modul ${id} je v pořadí i mezi odloženými`);
+    }
+  }
+  return chyby;
+}
+
+const lekceSlovy = l => (l.length === 1 ? `jen lekce ${l[0]}` : `jen lekce ${l.slice(0, -1).join(', ')} a ${l[l.length - 1]}`);
+
+/**
+ * Stránka úvodu nebo závěru (HTML). `cilLekce` je funkce z cilOdkazuLekce: u zamčeného modulu
+ * vede odkaz na jeho přehled. Opory se ukazují jako odkazy „Modul 2, lekce 5“.
+ */
+export function ramecHtml(stranka, moduly, cilLekce) {
+  if (!stranka) return '';
+  const podleId = new Map((moduly || []).map(m => [m.id, m]));
+  const odkazy = (opory) => {
+    const videne = new Set();
+    const cile = [];
+    for (const op of opory || []) {
+      const k = `${op.modul}#${op.lekce}`;
+      const m = podleId.get(op.modul);
+      if (!m || videne.has(k)) continue;
+      videne.add(k);
+      const cil = cilLekce?.(op.modul, op.lekce);
+      const text = `Modul ${m.cislo}, lekce ${op.lekce}: ${m.lekce[op.lekce - 1]?.nadpis || m.nazev}`;
+      cile.push(cil?.href ? `<a href="${escapeHtml(cil.href)}">${escapeHtml(text)}</a>` : escapeHtml(text));
+    }
+    return cile.length ? `<p class="kur-ramec-opory"><span class="kur-sr">Vykládá se v: </span>${cile.join(' · ')}</p>` : '';
+  };
+  const cast = (c, i) => `
+      <section class="kur-ramec-cast" aria-labelledby="kurRamec-${i}">
+        <h2 class="kur-h2" id="kurRamec-${i}">${escapeHtml(c.nadpis)}</h2>
+        ${c.uvod ? `<p class="kur-ramec-uvod">${escapeHtml(c.uvod)}</p>` : ''}
+        <ol class="kur-ramec-polozky">${(c.polozky || []).map(po => `
+          <li class="kur-ramec-polozka">
+            <h3 class="kur-ramec-nazev">${escapeHtml(po.nazev)}</h3>
+            <p class="kur-ramec-text">${escapeHtml(po.text)}</p>
+            ${odkazy(po.opory)}
+          </li>`).join('')}
+        </ol>
+      </section>`;
+  return `${(stranka.casti || []).map(cast).join('')}${stranka.jak_cist?.length ? `
+      <section class="kur-ramec-cast" aria-labelledby="kurRamecCist">
+        <h2 class="kur-h2" id="kurRamecCist">Jak kurz číst</h2>
+        <ul class="kur-ramec-cist">${stranka.jak_cist.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+      </section>` : ''}`;
+}
+
+/**
+ * Výběr role a doporučené pořadí modulů na úvodní stránce. Jen doporučení:
+ * odemykání ani certifikát se neřídí cestou. `vybrana` = id cesty nebo null.
+ */
+export function cestyHtml(cesty, vybrana, moduly, postup = {}) {
+  if (!cesty?.length) return '';
+  const podleId = new Map((moduly || []).map(m => [m.id, m]));
+  const c = cesty.find(x => x.id === vybrana) || null;
+  const tlacitka = cesty.map(x => `<button type="button" class="kur-cesta-role" data-cesta="${escapeHtml(x.id)}" aria-pressed="${x.id === c?.id}">${escapeHtml(x.nazev)}</button>`).join('');
+  let vysledek = '<p class="kur-cesty-napoveda">Vyberte, co je vám nejblíž. Ukážeme, kterými moduly začít a co může počkat. Certifikát za celý kurz dál vyžaduje všechny moduly.</p>';
+  if (c) {
+    const kroky = c.poradi.map((k) => {
+      const m = podleId.get(k.modul);
+      if (!m) return '';
+      const hotovo = jeHotovo(postup, m);
+      return `<li class="kur-cesta-krok${hotovo ? ' kur-cesta-krok--hotovo' : ''}"><a href="kurz.html?m=${encodeURIComponent(m.id)}"><span class="kur-cesta-modul">Modul ${m.cislo}</span> ${escapeHtml(m.nazev)}</a>${k.lekce ? ` <span class="kur-cesta-jen">${lekceSlovy(k.lekce)}</span>` : ''}${hotovo ? ' <span class="kur-cesta-hotovo">hotovo</span>' : ''}</li>`;
+    }).join('');
+    const odlozit = (c.odlozit || []).map(id => podleId.get(id)).filter(Boolean).map(m => `${m.cislo}. ${escapeHtml(m.nazev)}`);
+    vysledek = `
+      <h3 class="kur-cesta-nadpis">Doporučené pořadí: ${escapeHtml(c.nazev)}</h3>
+      <ol class="kur-cesta-kroky">${kroky}</ol>
+      ${odlozit.length ? `<p class="kur-cesta-pozn"><strong>Může počkat:</strong> ${odlozit.join(', ')}.</p>` : ''}
+      ${c.poznamka ? `<p class="kur-cesta-pozn">${escapeHtml(c.poznamka)}</p>` : ''}
+      <p class="kur-cesta-pozn"><button type="button" class="kur-odkaz-tlacitko" data-cesta="">Zrušit výběr</button></p>`;
+  }
+  return `
+    <section class="kur-cesty" aria-labelledby="kurCestyNadpis" data-cesty>
+      <h2 class="kur-h2" id="kurCestyNadpis">Kdo jste? Cesta kurzem podle role</h2>
+      <div class="kur-cesty-role" role="group" aria-label="Vyberte svou roli">${tlacitka}</div>
+      <div class="kur-cesty-vysledek" aria-live="polite">${vysledek}</div>
+    </section>`;
+}
+
+/** Upoutávka kurzu a krátká úvodní videa modulů z data/kurz-videa.json (pole `upoutavka`, `hacky[<id modulu>]`). */
+export function videoRamce(manifest, modulId = null) {
+  const v = modulId ? manifest?.hacky?.[modulId] : manifest?.upoutavka;
+  return v && typeof v === 'object' && /^https:\/\//.test(v.url || '') && typeof v.nazev === 'string' && v.nazev.trim() ? v : null;
 }

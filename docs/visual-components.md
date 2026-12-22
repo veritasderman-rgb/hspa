@@ -1247,3 +1247,21 @@ Stejný flag respektují `finance-tile-fill`, `gap-progress-fill`, `av-bar-row-f
 
 ---
 *Verze 2.0 · květen 2026*
+
+---
+
+## Kurz: obrázky v textu lekcí a barevná výjimka „semafor“
+
+Obrázky lekcí kurzu (`data/kurz-grafiky.json`, kreslí `src/kurz-grafika.js`, styly `.kur-graf*` v `src/kurz.css`)
+používají jen tokeny webu: inkoust, papír, odstíny `--graf-*` a červenou pro zvýraznění (`hi`).
+
+**Jediná výjimka** je typ `stupne` ve variantě `skala` s `ramp: "semafor"`: pět polí v barvách značení potravin
+A až E (`#038141`, `#85bb2f`, `#fecb02`, `#ee8100`, `#e63e11`), stejných ve světlém i tmavém režimu a stejných
+jako ve videu (`SEMAFOR` v `social/reels/lib/vyklad-scene.js`). Důvod: bez skutečných barev by škála značení
+zkreslovala. Pravidla:
+
+- `ramp` smí být jen `"semafor"`, jen u `variant: "skala"` a jen s pěti stupni (`validujGrafiky`).
+- Barvu nikdy nenese jen barva: pod škálou je seznam, kde má každý stupeň písmeno, popisek a řádek
+  „barva pole: tmavě zelená / světle zelená / žlutá / oranžová / tmavě oranžová“ (`SEMAFOR` v `src/kurz-grafika.js`).
+- Písmo na poli je bílé na tmavě zelené a tmavě oranžové, inkoustové na ostatních.
+- Jinde v kurzu ani na webu se tyto barvy nepoužívají.

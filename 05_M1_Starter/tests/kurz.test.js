@@ -11,9 +11,9 @@ import {
   textSOdkazy, jeOdemceno, platnyDarek, DARKOVE_KODY, videaLekce, videoHtml, delkaVidea, vyhodnotKviz, nactiPostup, zapisPostup, pocetHotovych,
   validujKurz, VOLNE_MODULY, KLIC_POSTUP,
   jeHotovo, ocistiJmeno, nactiUcastnika, nactiCertifikaty, slucCertifikaty, modulyBezOdpovedi, teloPostupu,
-  KLIC_UCASTNIK, KLIC_CERTIFIKATY, KLIC_EMAIL,
+  KLIC_UCASTNIK, KLIC_CERTIFIKATY, KLIC_EMAIL, cislovkyModulu,
 } from '../src/kurz-engine.js';
-import { ocistiJmeno as ocistiJmenoServer } from '../api/_kurz.js';
+import { ocistiJmeno as ocistiJmenoServer, cislovkyModulu as cislovkyServer } from '../api/_kurz.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cti = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -25,13 +25,36 @@ const ref = {
   kauzy: new Set(cti('data/kauzy.json').kauzy.map(k => k.id)),
   indikatory: new Set(cti('data/indicators.json').indicators.map(i => i.id)),
   clanky: new Set(seznam(cti('data/articles.json'), 'articles')
-    .filter(a => a.published === true || a.published === 'True')
+    // Stejně jako isArticleVisible (src/page-shared.js): skrytý je jen článek s published === false.
+    .filter(a => a.published !== false && a.published !== 'False')
     .map(a => String(a.slug).replace(/\.html$/, ''))),
 };
 
-test('kurz má osm modulů a data projdou validací', () => {
-  assert.equal(kurz.moduly.length, 8);
+test('kurz má aspoň osm modulů a data projdou validací', () => {
+  assert.ok(kurz.moduly.length >= 8, 'moduly prvního vydání z kurzu nemizí');
   assert.deepEqual(validujKurz(kurz, ref), []);
+});
+
+test('číslovky pro počet modulů: tvary pro 1 až 20, stejné v prohlížeči i na serveru', () => {
+  assert.deepEqual(cislovkyModulu(8), { moduly: 'osm modulů', vsechny: 'všech osm modulů', vsech: 'všech osmi modulů', po: 'po osmém modulu', kviz: 'osmého modulu' });
+  assert.deepEqual(cislovkyModulu(10), { moduly: 'deset modulů', vsechny: 'všech deset modulů', vsech: 'všech deseti modulů', po: 'po desátém modulu', kviz: 'desátého modulu' });
+  assert.deepEqual(cislovkyModulu(3), { moduly: 'tři moduly', vsechny: 'všechny tři moduly', vsech: 'všech tří modulů', po: 'po třetím modulu', kviz: 'třetího modulu' });
+  assert.equal(cislovkyModulu(1).vsechny, 'jeden modul');
+  assert.equal(cislovkyModulu(1).po, 'po prvním modulu');
+  assert.equal(cislovkyModulu(9).vsech, 'všech devíti modulů');
+  assert.equal(cislovkyModulu(12).kviz, 'dvanáctého modulu');
+  assert.equal(cislovkyModulu(20).po, 'po dvacátém modulu');
+  for (let n = 1; n <= 20; n++) {
+    assert.deepEqual(cislovkyServer(n), cislovkyModulu(n), String(n));
+    assert.doesNotMatch(JSON.stringify(cislovkyModulu(n)), /undefined/);
+  }
+  for (const n of [0, 21, 2.5]) assert.throws(() => cislovkyModulu(n), RangeError);
+});
+
+test('počet modulů není v textech kurzu napevno', () => {
+  for (const f of ['src/kurz.js', 'kurz.html', 'api/kurz-postup.js', 'api/kurz-pripominky.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'), /\b(osm|osmi|osmého|osmém)\s+modul/i, f);
+  }
 });
 
 test('kurz má datum aktualizace', () => {
@@ -196,7 +219,12 @@ test('kroky modulu: přehled, lekce s videi, souvislosti a kvíz', async () => {
     assert.equal(kroky[0].id, 'prehled');
     assert.equal(kroky.at(-1).id, 'kviz');
     assert.equal(new Set(kroky.map(k => k.id)).size, kroky.length);
-    for (const k of kroky.filter(x => x.typ === 'lekce')) assert.ok(k.videa.length >= 1 && /min/.test(k.popis), `${m.id} ${k.id}`);
+    // Moduly prvního vydání mají video u každé lekce; novější modul smí být zatím bez videí,
+    // pak ale nesmí mít videa jen u některých lekcí a popis lekce říká aspoň délku čtení.
+    const sVideem = kroky.filter(x => x.typ === 'lekce' && x.videa.length).length;
+    if (m.cislo <= 8) assert.equal(sVideem, m.lekce.length, `${m.id}: video u každé lekce`);
+    else assert.ok(sVideem === 0 || sVideem === m.lekce.length, `${m.id}: videa buď u všech lekcí, nebo u žádné`);
+    for (const k of kroky.filter(x => x.typ === 'lekce')) assert.ok(/min/.test(k.popis), `${m.id} ${k.id}`);
   }
   const kroky = krokyModulu(kurz.moduly[0], null);
   assert.equal(platnyKrok(kroky, 'l2'), 'l2');
@@ -269,4 +297,231 @@ test('mapa: HTML má tlačítko na každý uzel, zvýrazní lekci a escapuje tex
   assert.equal((html.match(/data-uzel="/g) || []).length, 2);
   assert.equal((html.match(/kur-mapa-uzel--tady/g) || []).length, 1);
   assert.ok(html.includes('A &lt;b&gt;') && html.includes('T &lt;i&gt;') && !html.includes('<b>'));
+});
+
+/* ---------- Obrázky v textu lekcí ---------- */
+
+// Jeden platný vzorek od každého typu (bez čísel, aby prošel proti kterékoli lekci).
+const VZORKY_OBRAZKU = {
+  sloupce: { bars: [{ label: 'První <b>', value: 3, text: 'tři', hi: true, inner: { label: 'uvnitř', value: 1, text: 'jedna' } }, { label: 'Druhý', value: 2, text: 'dva', mute: true }], note: 'Poznámka' },
+  rozpad: { total: { label: 'Celek', text: 'vše', value: 10 }, parts: [{ label: 'Část <i>', value: 4, text: 'čtyři', hi: true }, { label: 'Jiná', value: 2, text: 'dvě' }] },
+  tok: { nodes: [{ id: 'a', label: 'A <b>', sub: 'pod', col: 0, row: 0 }, { id: 'b', label: 'B', col: 1, row: 0, hi: true }], edges: [{ from: 'a', to: 'b', label: 'platí' }] },
+  organigram: { nodes: [{ id: 'r', label: 'Kořen <b>' }, { id: 'd', label: 'Dítě', parent: 'r', icon: 'urad', s: 2 }, { id: 'v', label: 'Vnouče', parent: 'd' }], edges: [{ from: 'v', to: 'r', label: 'radí' }] },
+  cesta: { token: { label: 'hlášení' }, stops: [{ label: 'Lékař <b>', sub: 'hlásí' }, { label: 'Hygiena', hi: true }, { label: 'Laboratoř' }] },
+  osa: { points: [{ date: 'jaro', label: 'Začátek <b>' }, { date: 'léto', label: 'Konec', hi: true }] },
+  stupne: { variant: 'skala', steps: [{ tag: 'A', label: 'Nejlepší <b>' }, { tag: 'B', label: 'Střed', hi: true }, { tag: 'C', label: 'Nejhorší', sub: 'pod' }] },
+  vypocet: { lines: [{ text: 'a × b <c>', note: 'pozn.' }, { text: '= výsledek', result: true }] },
+  karty: { cards: [{ title: 'Karta <b>', value: 'hodně', text: 'text' }, { text: 'jen text', hi: true }] },
+  tabulka: { head: ['', 'Sloupec <b>'], rows: [['Řádek', 'buňka <i>'], ['Druhý', 'jiná']] },
+  cislo: { value: 'mnoho <b>', label: 'popis čísla', items: ['štítek'] },
+};
+const obrazekVzorek = typ => ({ lekce: 1, po_odstavci: 0, typ, titulek: `Zkušební obrázek <${typ}>`, zdroj: 'Zdroj & spol.', data: JSON.parse(JSON.stringify(VZORKY_OBRAZKU[typ])) });
+
+test('data/kurz-grafiky.json: obrázky všech modulů projdou kontrolou proti textu lekcí', async () => {
+  const { validujGrafiky, TYPY_OBRAZKU } = await import('../src/kurz-engine.js');
+  const kurz = cti('data/kurz.json');
+  const grafiky = cti('data/kurz-grafiky.json');
+  const idModulu = kurz.moduly.map(m => m.id);
+  for (const id of Object.keys(grafiky.moduly)) assert.ok(idModulu.includes(id), `neznámý modul ${id}`);
+  const videne = new Set();
+  for (const m of kurz.moduly) {
+    const obrazky = grafiky.moduly[m.id] || [];
+    assert.deepEqual(validujGrafiky(obrazky, m), [], m.id);
+    obrazky.forEach(o => videne.add(o.typ));
+  }
+  assert.ok(Object.values(grafiky.moduly).flat().length >= 20, 'obrázků je podezřele málo');
+  for (const t of videne) assert.ok(TYPY_OBRAZKU.includes(t));
+});
+
+test('validujGrafiky: chytí číslo mimo text, neznámý typ, špatný odstavec, špatný tvar dat a dva obrázky na jednom místě', async () => {
+  const { validujGrafiky, TYPY_OBRAZKU } = await import('../src/kurz-engine.js');
+  const m = cti('data/kurz.json').moduly[0];
+  for (const typ of TYPY_OBRAZKU) assert.deepEqual(validujGrafiky([obrazekVzorek(typ)], m), [], typ);
+  let o = obrazekVzorek('sloupce'); o.data.bars[0].text = '987654 Kč';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('číslo 987654 není v textu lekce 1')));
+  o = obrazekVzorek('sloupce'); o.titulek = 'Titulek s číslem 987654';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('číslo 987654')));
+  o = obrazekVzorek('sloupce'); o.data.bars[0].value = 987654;
+  assert.deepEqual(validujGrafiky([o], m), [], 'value je jen délka pruhu, nekontroluje se proti textu');
+  o = obrazekVzorek('sloupce'); o.typ = 'kolac';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('neznámý typ kolac')));
+  o = obrazekVzorek('osa'); o.po_odstavci = m.lekce[0].odstavce.length;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('po_odstavci mimo rozsah')));
+  o = obrazekVzorek('osa'); o.lekce = 99;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('lekce neexistuje')));
+  o = obrazekVzorek('osa'); o.titulek = 'Krátký';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('titulek 8 až 90')));
+  o = obrazekVzorek('osa'); delete o.zdroj;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('chybí zdroj')));
+  o = obrazekVzorek('sloupce'); delete o.data.bars[1].value;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('číselnou hodnotu')));
+  o = obrazekVzorek('rozpad'); o.data.parts[0].value = 9;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('nad celek')));
+  o = obrazekVzorek('tok'); o.data.edges.push({ from: 'a', to: 'zzz' });
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('neznámého')));
+  o = obrazekVzorek('organigram'); o.data.nodes[1].parent = 'nikdo';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('neznámého rodiče')));
+  o = obrazekVzorek('cesta'); o.data.stops.length = 2;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('3 až 5 stanovišť')));
+  o = obrazekVzorek('stupne'); o.data.variant = 'kopec';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('variant')));
+  o = obrazekVzorek('vypocet'); delete o.data.lines[1].result;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('result: true')));
+  o = obrazekVzorek('tabulka'); o.data.rows[1].push('navíc');
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('jiný počet buněk')));
+  o = obrazekVzorek('cislo'); delete o.data.value;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('chybí value')));
+  o = obrazekVzorek('karty'); o.data.cards[0].text = 'MUDr. Novák to řekl';
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('jméno osoby')));
+  assert.ok(validujGrafiky([obrazekVzorek('osa'), obrazekVzorek('karty')], m).some(c => c.includes('dva obrázky za stejným odstavcem')));
+  const ctyri = ['osa', 'karty', 'cislo', 'cesta'].map((t, i) => ({ ...obrazekVzorek(t), po_odstavci: i }));
+  if (m.lekce[0].odstavce.length >= 4) assert.ok(validujGrafiky(ctyri, m).some(c => c.includes('víc než 3 obrázky')));
+});
+
+test('grafikaHtml: figure s titulkem a zdrojem pro každý typ, text escapovaný, údaje i jako text', async () => {
+  const { grafikaHtml, grafikyLekce, TYPY_GRAFIKY, urovneOrganigramu } = await import('../src/kurz-grafika.js');
+  const { TYPY_OBRAZKU } = await import('../src/kurz-engine.js');
+  assert.deepEqual([...TYPY_GRAFIKY].sort(), [...TYPY_OBRAZKU].sort());
+  for (const typ of TYPY_OBRAZKU) {
+    const html = grafikaHtml(obrazekVzorek(typ));
+    assert.ok(html.startsWith(`<figure class="kur-graf kur-graf--${typ}"`), typ);
+    assert.equal((html.match(/<figcaption/g) || []).length, 1, typ);
+    assert.ok(html.includes(`Zkušební obrázek &lt;${typ}&gt;`) && html.includes('Zdroj: Zdroj &amp; spol.'), typ);
+    assert.ok(!/<(b|i|c)>/.test(html), `${typ}: neescapovaný text z dat`);
+    assert.ok(!html.includes('<canvas') && !html.includes('<script'), typ);
+    assert.ok(!html.includes('undefined') && !html.includes('NaN'), typ);
+  }
+  const sl = grafikaHtml(obrazekVzorek('sloupce'));
+  assert.ok(sl.includes('width:100%') && sl.includes('width:66.67%') && sl.includes('width:33.33%'), 'délky pruhů podle value');
+  assert.ok(sl.includes('kur-graf-sloupec--hi') && sl.includes('kur-graf-sloupec--mute') && sl.includes('z toho uvnitř'));
+  const ro = grafikaHtml(obrazekVzorek('rozpad'));
+  assert.ok(ro.includes('width:40%') && ro.includes('kur-graf-dil--zbytek') && ro.includes('bez údaje v textu'));
+  const tab = grafikaHtml(obrazekVzorek('tabulka'));
+  assert.ok(tab.includes('<th scope="col">') && tab.includes('<th scope="row">') && tab.includes('<caption'));
+  const org = grafikaHtml(obrazekVzorek('organigram'));
+  assert.equal((org.match(/data-guzel="/g) || []).length, 3);
+  assert.equal((org.match(/class="kur-graf-radek/g) || []).length, 3, 'tři úrovně = tři řádky');
+  assert.ok(org.includes('Vnouče → Kořen &lt;b&gt; (radí)'), 'vazby i jako text pro čtečky');
+  assert.ok(!org.includes('urad'), 'piktogram icon se na webu nekreslí');
+  assert.deepEqual([...urovneOrganigramu(VZORKY_OBRAZKU.organigram.nodes).values()], [0, 1, 2]);
+  const tk = grafikaHtml(obrazekVzorek('tok'));
+  assert.ok(tk.includes('A &lt;b&gt; → B (platí)') && tk.includes('aria-hidden="true"'));
+  assert.ok(grafikaHtml(obrazekVzorek('stupne')).includes('kur-graf-skala-pole--hi'));
+  assert.equal(grafikaHtml({ typ: 'kolac', titulek: 'x', data: {} }), '');
+  assert.equal(grafikaHtml({ typ: 'sloupce', titulek: 'x' }), '');
+  assert.equal(grafikaHtml(null), '');
+  const podle = grafikyLekce([{ lekce: 1, po_odstavci: 2 }, { lekce: 2, po_odstavci: 0 }, { lekce: 1, po_odstavci: 0 }], 1);
+  assert.deepEqual([...podle.keys()].sort(), [0, 2]);
+  assert.equal(grafikyLekce(undefined, 1).size, 0);
+});
+
+test('mapa kurzu: každý modul právě jednou, hrany jen mezi sousedy a s popiskem', async () => {
+  const { MAPA_KURZU, validujMapuKurzu } = await import('../src/kurz-engine.js');
+  assert.deepEqual(validujMapuKurzu(MAPA_KURZU, kurz.moduly), []);
+  assert.ok(MAPA_KURZU.hrany.every(h => h.length === 3), 'každá hrana má popisek');
+  assert.ok(validujMapuKurzu({ ...MAPA_KURZU, hrany: [['penize', 'stret-zajmu', 'daleko']] }, kurz.moduly).some(c => c.includes('sousedními')));
+  assert.ok(validujMapuKurzu(MAPA_KURZU, [...kurz.moduly, { id: 'novy-modul' }]).some(c => c.includes('novy-modul')));
+});
+
+/* ---------- Výzvy „Vyzkoušejte si“ ---------- */
+
+test('data/kurz-nastroje.json: cíle existují, nejsou pod heslem a výzvy mají jednotný tvar', async () => {
+  const { validujNastroje, jePodHeslem, nastrojeLekce } = await import('../src/kurz-engine.js');
+  const nastroje = cti('data/kurz-nastroje.json');
+  const stranky = new Set(fs.readdirSync(ROOT).filter(f => f.endsWith('.html')));
+  assert.deepEqual(validujNastroje(nastroje, kurz, { stranky, indikatory: ref.indikatory }), []);
+  // Stejná pravidla jako middleware.js: srovnávač pojišťoven je pod heslem, atlas pojištěnců ne.
+  const middleware = fs.readFileSync(path.join(ROOT, 'middleware.js'), 'utf8');
+  for (const cesta of ['/pojistovny.html', '/pojistovny-:path*', '/pojistovna.html']) assert.ok(middleware.includes(`'${cesta}'`), `middleware chrání ${cesta}`);
+  for (const h of ['pojistovny.html', 'pojistovny-penize.html', 'pojistovna.html?zp=111', 'pojistovny-prispevky.html#x']) assert.ok(jePodHeslem(h), h);
+  for (const h of ['pojistenci.html', 'kraje.html', 'poplatky.html']) assert.ok(!jePodHeslem(h), h);
+  const spatne = { moduly: { penize: [
+    { lekce: 1, href: 'pojistovny-penize.html', nazev: 'Srovnávač', vyzva: 'Otevřete srovnávač pojišťoven a porovnejte dvě pojišťovny mezi sebou.', druh: 'data' },
+    { lekce: 99, href: 'kraje.html', nazev: 'Kraje', vyzva: 'Vyberte kraj a porovnejte ho s průměrem celé republiky v tabulce.', druh: 'mapa' },
+    { lekce: 2, href: 'neexistuje.html', nazev: 'Nic', vyzva: 'Otevřete stránku, která v repozitáři vůbec není, a zkuste ji najít.', druh: 'data' },
+    { lekce: 2, href: 'https://example.com/', nazev: 'Cizí web', vyzva: 'Otevřete cizí web a přečtěte si na něm něco úplně jiného než kurz.', druh: 'data' },
+    { lekce: 3, href: 'indicator.html?id=neni_takovy', nazev: 'Indikátor', vyzva: 'Rozbalte kartu (details.oz-inf[data-diag="A69"]) a přečtěte poznámku pod ní.', druh: 'data' },
+  ] } };
+  const chyby = validujNastroje(spatne, kurz, { stranky, indikatory: ref.indikatory }).join('\n');
+  for (const cast of ['pod heslem', 'lekce mimo rozsah', 'v repu není', 'vnější odkaz', 'indikátor neni_takovy', 'technický selektor']) assert.ok(chyby.includes(cast), cast);
+  assert.ok(nastrojeLekce(nastroje, 'penize', 3).length >= 1);
+  assert.deepEqual(nastrojeLekce(nastroje, 'penize', 99), []);
+});
+
+test('blok Vyzkoušejte si: odkaz v nové záložce, adresa v textu je odkaz, text je escapovaný', async () => {
+  const { vyzkousejteHtml } = await import('../src/kurz-engine.js');
+  assert.equal(vyzkousejteHtml([]), '');
+  const html = vyzkousejteHtml([{ lekce: 1, href: 'kraje.html', nazev: 'Krajský <pohled>', druh: 'mapa', vyzva: 'Vyberte kraj. Pak otevřete indicator.html?id=nadeje_doziti_total a porovnejte.', proc: 'Ověříte si rozdíly.' }], new Map([['nadeje_doziti_total', 'Naděje dožití']]));
+  assert.ok(html.includes('Vyzkoušejte si') && html.includes('Krajský &lt;pohled&gt;'));
+  assert.ok(html.includes('<a href="indicator.html?id=nadeje_doziti_total" target="_blank" rel="noopener">indikátor „Naděje dožití“</a>'));
+  assert.equal((html.match(/target="_blank" rel="noopener"/g) || []).length, 3);
+  assert.ok(vyzkousejteHtml([{ lekce: 1, href: 'https://www.nedovarenytapir.cz/#/prirucka', nazev: 'Tapír', druh: 'dokument', vyzva: 'Přečtěte si příručku.' }]).includes('na webu Nedovařený tapír'));
+});
+
+/* ---------- Odkazy mezi lekcemi (značka {{modul#lekce|text}}) ---------- */
+
+test('značka odkazu na lekci: odkaz, zamčený cíl, neznámý cíl a čistý text pro citace', async () => {
+  const { bezZnacek, znackyLekci, cilOdkazuLekce } = await import('../src/kurz-engine.js');
+  const veta = 'Viz {{uhrady#2|lekce o dohodovacím řízení}} a {{penize|modul Kudy tečou peníze}} [1].';
+  assert.equal(bezZnacek(veta), 'Viz lekce o dohodovacím řízení a modul Kudy tečou peníze [1].');
+  assert.deepEqual(znackyLekci(veta), [{ modul: 'uhrady', lekce: 2, text: 'lekce o dohodovacím řízení' }, { modul: 'penize', lekce: null, text: 'modul Kudy tečou peníze' }]);
+  // Bez cíle zůstane jen text, odkaz na zdroj funguje dál.
+  assert.equal(textSOdkazy(veta, 'x', [1]), 'Viz lekce o dohodovacím řízení a modul Kudy tečou peníze <sup class="kur-refs"><a href="#x-zdroj-1" class="kur-ref" aria-label="Zdroj 1">1</a></sup>.');
+  const odemceny = textSOdkazy(veta, 'kdo-rozhoduje', [1], cilOdkazuLekce(kurz.moduly, true, 'kdo-rozhoduje'));
+  assert.ok(odemceny.includes('<a class="kur-odkaz-lekce" href="kurz.html?m=uhrady&amp;k=l2">lekce o dohodovacím řízení</a>'));
+  assert.ok(odemceny.includes('<a class="kur-odkaz-lekce" href="kurz.html?m=penize">modul Kudy tečou peníze</a>'));
+  // Zamčený cílový modul vede na přehled; první modul je volný vždy.
+  const zamceny = cilOdkazuLekce(kurz.moduly, false, 'penize');
+  assert.deepEqual(zamceny('uhrady', 2), { href: 'kurz.html?m=uhrady' });
+  assert.deepEqual(zamceny('penize', 3), { href: 'kurz.html?m=penize&k=l3', krok: 'l3' });
+  assert.equal(zamceny('neni', 1), null);
+  assert.equal(zamceny('uhrady', 99), null);
+  assert.equal(textSOdkazy('{{neni#1|text <b>}}', 'x', [], zamceny), 'text &lt;b&gt;');
+  // Validace hlídá cíl značky.
+  const spatny = JSON.parse(JSON.stringify(kurz));
+  spatny.moduly[0].lekce[0].odstavce[0] += ' {{uhrady#99|lekce, která není}} {{neni|modul, který není}} {{rozbita';
+  const chyby = validujKurz(spatny, ref).join('\n');
+  for (const cast of ['lekci 99 modulu „uhrady“', 'neznámý modul „neni“', 'poškozená značka']) assert.ok(chyby.includes(cast), cast);
+  // V kurzu značky jsou a všechny míří na existující lekci (hlídá i první test souboru).
+  const vsechny = kurz.moduly.flatMap(m => m.lekce.flatMap(l => l.odstavce.flatMap(znackyLekci)));
+  assert.ok(vsechny.length >= 50, `značek v kurzu: ${vsechny.length}`);
+  // Kde text jmenuje jiný modul, vede do něj z téhož odstavce aspoň jedna značka.
+  for (const m of kurz.moduly) for (const l of m.lekce) for (const o of l.odstavce) {
+    const cile = new Set(znackyLekci(o).map(z => z.modul));
+    for (const x of kurz.moduly) if (bezZnacek(o).includes(`modul ${x.nazev}`)) assert.ok(cile.has(x.id), `${m.id}: „modul ${x.nazev}“ bez značky`);
+  }
+});
+
+/* ---------- Úvod, závěr a cesty kurzem ---------- */
+
+test('data/kurz-ramec.json: úvod a závěr jen z vět a čísel kurzu, cesty míří na existující moduly', async () => {
+  const { validujRamec, ramecHtml, cestyHtml, cilOdkazuLekce, videoRamce } = await import('../src/kurz-engine.js');
+  const ramec = cti('data/kurz-ramec.json');
+  assert.deepEqual(validujRamec(ramec, kurz), []);
+  // Nové číslo nebo věta, která v lekci není, neprojde.
+  const spatny = JSON.parse(JSON.stringify(ramec));
+  spatny.uvod.casti[0].polozky[0].text += ' Platí to pro 123 456 lidí.';
+  spatny.zaver.casti[0].polozky[0].opory[0].citace = 'Tahle věta v žádné lekci kurzu napsaná není.';
+  spatny.cesty[0].poradi.push({ modul: 'neni-takovy' });
+  const chyby = validujRamec(spatny, kurz).join('\n');
+  for (const cast of ['číslo 123456 není v žádné citaci', 'citace není doslova', 'neznámý modul neni-takovy']) assert.ok(chyby.includes(cast), cast);
+  // Stránka: každá položka má odkaz na lekci; zamčený modul vede na přehled.
+  const html = ramecHtml(ramec.uvod, kurz.moduly, cilOdkazuLekce(kurz.moduly, false));
+  assert.ok(html.includes('href="kurz.html?m=penize&amp;k=l1"'), 'volný modul vede na lekci');
+  assert.ok(html.includes('href="kurz.html?m=uhrady"') && !html.includes('m=uhrady&amp;k='), 'zamčený modul vede na přehled');
+  assert.ok(html.includes('Jak kurz číst'));
+  // Cesty: bez výběru jen tlačítka, s výběrem pořadí s odkazy; neznámá cesta = bez výběru.
+  const bez = cestyHtml(ramec.cesty, null, kurz.moduly);
+  assert.equal((bez.match(/data-cesta="[a-z]/g) || []).length, ramec.cesty.length);
+  assert.ok(!bez.includes('kur-cesta-kroky'));
+  const s = cestyHtml(ramec.cesty, ramec.cesty[0].id, kurz.moduly, { [ramec.cesty[0].poradi[0].modul]: { kviz: 5 } });
+  assert.ok(s.includes('kur-cesta-kroky') && s.includes('aria-pressed="true"') && s.includes('hotovo') && s.includes('jen lekce'));
+  assert.ok(!cestyHtml(ramec.cesty, 'nesmysl', kurz.moduly).includes('kur-cesta-kroky'));
+  // Místa pro upoutávku a háčky se ukážou jen se záznamem v manifestu videí.
+  assert.equal(videoRamce({ videa: [] }), null);
+  assert.equal(videoRamce({ hacky: { penize: { url: 'http://x', nazev: 'a' } } }, 'penize'), null);
+  assert.ok(videoRamce({ upoutavka: { url: 'https://x/y.mp4', nazev: 'Upoutávka' } }));
+  const man = cti('data/kurz-videa.json');
+  if (man.upoutavka) assert.ok(videoRamce(man), 'upoutávka má https adresu a název');
+  for (const id of Object.keys(man.hacky || {})) assert.ok(kurz.moduly.some(m => m.id === id) && videoRamce(man, id), `háček ${id}`);
 });

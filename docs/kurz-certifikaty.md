@@ -1,7 +1,7 @@
 # Certifikáty, e-maily o postupu a připomínky kurzu
 
 Kurz „Jak funguje české zdravotnictví“ (`05_M1_Starter/kurz.html`) vydává po každém složeném kvízu
-průběžné osvědčení a po osmém modulu certifikát o absolvování. Obojí je PDF na A4 na šířku. Kdo kurz
+průběžné osvědčení a po posledním modulu certifikát o absolvování. Počet modulů (N) není nikde napevno, bere se z `data/kurz.json`. Obojí je PDF na A4 na šířku. Kdo kurz
 začal a nedokončil, dostane nejvýš tři připomínky. Databáze k tomu není potřeba: stav účastníka drží
 Brevo, certifikát se vyrábí z podepsaného odkazu.
 
@@ -13,8 +13,8 @@ Brevo, certifikát se vyrábí z podepsaného odkazu.
    složených modulů, které si pamatuje (`dalsi`). Server kvízy vyhodnotí znovu podle `data/kurz.json`.
 3. Server načte kontakt z Breva, sloučí hotové moduly (jen přidává), uloží atributy `KURZ_*`
    a kontakt přidá do seznamu „Kurz – účastníci“. Je-li některý modul nový, pošle e-mail:
-   - 1–7 hotových: „Modul N hotov: máte X z 8“ s odkazem na průběžné osvědčení a na další modul,
-   - 8 hotových poprvé: „Kurz dokončen: váš certifikát“ s odkazem na certifikát o absolvování.
+   - ne všechny hotové: „Modul M hotov: máte X z N“ s odkazem na průběžné osvědčení a na další modul,
+   - všechny hotové (poprvé, nebo znovu po přidání modulů): „Kurz dokončen: váš certifikát“ s odkazem na certifikát o absolvování.
    Opakovaný kvíz už hotového modulu e-mail nepošle.
 4. Odpověď vrací odkazy na certifikáty jen k modulům doloženým v tomto požadavku (ne podle stavu
    v Brevu), aby API neprozradilo, jestli adresa v kurzu už je. Prohlížeč si jméno a e-mail
@@ -23,7 +23,7 @@ Brevo, certifikát se vyrábí z podepsaného odkazu.
 5. `GET /api/kurz-certifikat?t=…` vyrobí PDF jen z tokenu (žádná síť, žádný zápis), odkaz tedy
    platí napořád a funguje i při výpadku Breva.
 6. Vercel Cron volá denně v 7:41 UTC `GET /api/kurz-pripominky`. Běh projde seznam kurzu a připomene
-   se těm, kdo mají hotovo 1–7 modulů, nevypnuli připomínky, nejsou v Brevu na černé listině
+   se těm, kdo mají hotový aspoň jeden modul, ne všechny, kurz nikdy nedokončili, nevypnuli připomínky, nejsou v Brevu na černé listině
    a od poslední aktivity nebo připomínky uplynulo 7 dní (1. připomínka), 14 dní (2.) a 28 dní (3.).
    Po třetí už nic. Nejvýš 200 e-mailů za běh, zbytek přijde na řadu další den.
    `?nanecisto=1` jen spočítá. Odpověď obsahuje jen počty.
@@ -39,7 +39,7 @@ Brevo vrátí 400 a nic se neděje).
 | Atribut | Typ | Význam |
 |---|---|---|
 | `KURZ_JMENO` | text | jméno na certifikát (poslední zadané) |
-| `KURZ_HOTOVO` | number | počet hotových modulů 0–8 |
+| `KURZ_HOTOVO` | number | počet hotových modulů 0–N |
 | `KURZ_MODULY` | text | id hotových modulů oddělená čárkou, v pořadí kurzu |
 | `KURZ_ZAHAJEN` | date | den prvního hotového modulu |
 | `KURZ_AKTIVITA` | date | den posledního nově hotového modulu |
@@ -58,7 +58,7 @@ Brevo → Contacts → Segments → Create a segment, podmínky (vše „AND“)
 
 - Lists: is member of „Kurz – účastníci“,
 - Contact attributes: `KURZ_HOTOVO` greater than 0,
-- Contact attributes: `KURZ_DOKONCEN` is empty (nebo `KURZ_HOTOVO` less than 8).
+- Contact attributes: `KURZ_DOKONCEN` is empty (podmínka přes `KURZ_HOTOVO` by po přidání modulů zahrnula i dřívější absolventy).
 
 Pro „začal a vypnul připomínky“ přidejte `KURZ_STOP` is true. Segment „dokončil“ = `KURZ_DOKONCEN` is not empty.
 
@@ -90,10 +90,20 @@ podmnožinu plného Interu `pdf-lib` vysází s chybějícími glyfy) jsou v `ap
 Jméno, které písmo neumí (např. čínské znaky), API odmítne; latinka s diakritikou i cyrilice projdou.
 Dlouhé jméno se zmenší na jeden řádek. Číslo certifikátu = prvních 10 znaků podpisu tokenu.
 
-Finální certifikát: dvojitý rámeček, značka HSPA Kompas, jméno, e-mail, časová osa osmi modulů,
-datum dokončení, „Josef Pavlovic, vydavatel“, pečeť 8/8. Průběžné osvědčení: jednoduchý rámeček,
-modul jako hlavní text, stupnice osmi dílků se šipkou u složeného modulu, počet hotových a zbývajících,
-ciferník postupu.
+Finální certifikát: dvojitý rámeček, značka HSPA Kompas, jméno, e-mail, časová osa modulů,
+datum dokončení, „Josef Pavlovic, vydavatel“, pečeť N/N. Průběžné osvědčení: jednoduchý rámeček,
+modul jako hlavní text, stupnice modulů se šipkou u složeného modulu, počet hotových a zbývajících,
+ciferník postupu rozdělený na N dílů.
+
+Políčka modulů jsou v jedné řadě, dokud se všechny názvy vejdou nejvýš na tři řádky, jinak ve dvou
+řadách (`rozvrzeniModulu`). Ve dvou řadách průběžné osvědčení nevypisuje řádek „Zbývá: …“.
+
+## Když do kurzu přibudou moduly
+
+Nové moduly se přidávají **jen na konec** `data/kurz.json`. Finální certifikát vydaný dřív (aspoň pro
+prvních 8 modulů, `MODULU_PRVNIHO_VYDANI`) dál platí a ukazuje rozsah, v jakém byl kurz dokončen.
+Absolvent nedostává připomínky (má `KURZ_DOKONCEN`); když složí i nové moduly, přijde mu nový
+certifikát s novým datem a `KURZ_DOKONCEN` se přepíše.
 
 ## Soukromí
 

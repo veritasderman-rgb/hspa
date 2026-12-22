@@ -9,7 +9,7 @@
 // a GET by připomínky vypnul za čtenáře.
 //
 // Denní běh projde seznam kurzu v Brevu a připomene se těm, kdo mají hotovo
-// 1–7 modulů, připomínky nevypnuli, nejsou na černé listině Breva a od
+// aspoň jeden modul, ale ne všechny, a kurz nikdy nedokončili, připomínky nevypnuli, nejsou na černé listině Breva a od
 // poslední aktivity nebo připomínky uplynulo 7, 14, resp. 28 dní (nejvýš tři
 // připomínky). Po odeslání se zvýší KURZ_PRIPOMINEK a nastaví KURZ_PRIPOMINKA,
 // takže druhé spuštění téhož dne nic nepošle. Proto běh nevyžaduje tajemství;

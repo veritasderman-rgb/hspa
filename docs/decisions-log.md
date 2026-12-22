@@ -6,6 +6,30 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-22 — Kurz: obě hry zapojené do kurzu (Krizový štáb v lekci, Trasování odkazem)
+
+- **PR**: `claude/kurz-hry` (nad `claude/kurz-16-modulu`), třída C (nová stránka `kurz-trasovani.html`)
+- **Co**: Krizový štáb je blok „Laboratoř“ u lekce 5 modulu Jak stát hlídá nákazy (`LABORATORE['krizovy-stab']`, druhý vstup `kurz-laborator.html?lab=krizovy-stab`); dočasná stránka `kurz-stab.html` zanikla. Trasování v městečku zůstává na vlastní stránce a vede na ně blok u lekce 3 téhož modulu a odkaz pod městem modulu Ochrana veřejného zdraví (`hra` v `data/kurz-mesto.json`). Osm vět poradců pro ekonomiku je přepsaných věcně (dřív stavěly ztráty firem vedle přetížených nemocnic nebo o provozech mluvily slovy „pohřbíte“, „nepřežijí“).
+- **Proč**: Zadání vydavatele z 22. 12. 2026: hry zapojit, zvuk brífinků nezapojovat (nahrávky nikdo neslyšel), projít věty ekonomiky kvůli citlivosti k úmrtím.
+- **Důsledek**: **Nevracet a nepřidávat:**
+  - `hlas.zaklad` v `data/kurz-stab-brifinky.json` zůstává `null`, dokud nahrávky neposlechne vydavatel (hlídá test). Manifest `data/kurz-stab-hlas.json` nese u každé věty namluvený text; kdo přepíše větu v bance, přesune její záznam do `vyrazeno` (test jinak spadne) a přehrávač starou nahrávku nepustí. Šest takto vyřazených vět je před zapnutím zvuku potřeba namluvit znovu.
+  - Hra s vlastními daty má v `data/kurz-laboratore.json` jen prázdný záznam a v `LABORATORE` příznak `vlastniData`; hra na vlastní stránce má `stranka` a blok v lekci je pouhý odkaz. Kód her ani three.js nesmí staticky importovat `kurz.html`, `src/kurz.js`, `src/kurz-lab.js`, `src/kurz-lab-engine.js` ani `src/kurz-stab-registrace.js` (testy).
+  - Hry nepodmiňují certifikát a nesahají na postup kurzu (testy). Věty poradců nestavějí úmrtí a přetížení nemocnic naroveň ztrátám firem.
+
+## 2026-12-22 — Kurz: hra Trasování v městečku (laboratoř, 3D město)
+
+- **PR**: `claude/kurz-hry` (původně větev `claude/kurz-trasovani`), třída C (nová stránka webu)
+- **Co**: Hra `kurz-trasovani.html` (noindex, mimo navigaci a sitemapu): hráč jako epidemiolog hygienické stanice šetří ohnisko smyšlené nemoci ve smyšleném Vymyšlově. 41 obyvatel, 33 míst, osm dní, jeden rozpočet v hodinách týmu, zpětné a dopředné okno z rozhovoru, společná událost, křivka a strom přenosů. Pravidla `src/kurz-trasovani-jadro.js` (čisté funkce, přehratelné ze seedu a tahů), rozhraní `src/kurz-trasovani.js`, 3D `src/kurz-trasovani-scena.js` + `-stavebnice.js`, 2D náhrada `-mapa.js`, data `data/kurz-trasovani.json`.
+- **Proč**: Rozhodnutí vydavatele z 21. 12. 2026: trasování z projektu Tapír („Ósacká horečka“) přestěhovat do městečka z modulu 9, aby bylo součástí webu kurzu. Předloha měla tři různé rozpočty a nejlepší dosažitelný výsledek kolem 40 %.
+- **Důsledek**: Postavy, místa a značky ze seriálu, které používá Tapír, se nesmějí vrátit (hlídá test). Hráči se nabízejí jen případy, ve kterých vzorový řešitel získá aspoň 90 bodů a čte přitom jen to, co hráč; po změně obyvatel, rozvrhu nebo pravidel spustit `node scripts/build-trasovani-pripady.mjs`. Budovy modulu 9 stojí ve hře na stejných místech jako v `data/kurz-mesto.json` (hlídá test), klikací město modulu 9 se nezměnilo. Hra nepodmiňuje certifikát, nic neposílá, stav je jen v localStorage. Karanténa jde nařídit jen u člověka se známým stykem; je to výklad lekce o pravomocích, neuvolňovat.
+
+## 2026-12-22 — Kurz: hra Krizový štáb jako laboratoř modulu o nákazách
+
+- **PR**: `claude/kurz-hry` (původně větev `claude/kurz-krizovy-stab`)
+- **Co**: Hra na 12 kol po 14 dnech přímo ve webu kurzu (blok „Laboratoř“ přes `src/kurz-stab-registrace.js`; dočasná stránka `kurz-stab.html` zanikla při zapojení, viz záznam výše). Jádro `src/kurz-stab-jadro.js` je převod deterministického SEIR z výukové aplikace vydavatele (Tapír) do ES modulu bez závislostí; shodu hlídají fixtury `tests/fixtures/kurz-stab-tapir.json`. Všechna herní pravidla (důvěra, lůžka, kdo smí co nařídit, vláda a Sněmovna u nouzového stavu, zákon, soud, události) jsou čisté funkce a náhoda se losuje jen ze seedu při založení hry. Poradci: `src/kurz-stab-brifinky.js` + `data/kurz-stab-brifinky.json` (5 rolí × 2 osoby, 580 vět). Rozhraní `src/kurz-stab.js` + `src/kurz-stab.css`, data `data/kurz-stab.json`, testy `tests/kurz-stab.test.js`.
+- **Proč**: Rozhodnutí vydavatele z 21. 12. 2026: hru z Tapíra nepsat znovu, ale převzít jádro, zkrátit na 12 kol, brífinky každé kolo jiné a namluvené, poradci se mají střídat, hra je součást webu a certifikát nepodmiňuje. Posudek Tapíra (vyvážení: 1,17 mil. mrtvých při rozumné hře, z toho čtvrt milionu dětí; pravidla v netestovaném skladu rozhraní; „podpis prezidenta“ u krizového opatření; jména poradců s tituly).
+- **Důsledek**: (1) Vyvážení je test, ne dojem: tři vzorové strategie musí u každého scénáře ležet v mezích `kalibrace.meze` a nadměrná úmrtí z přetížení se rozdělují podle smrtnosti hospitalizovaných ve věkové skupině, nikdy plošně. Po změně parametrů spustit `node --test tests/kurz-stab.test.js`. (2) Každé opatření s právním aktem má v datech `pravo.zdroje` s citací a zněním ze zakonyprolidi.cz; úroveň `kdo` (bez/khs/mz/vlada/zakon) musí sedět na zdroj (test). Nevracet „premiér přebírá štáb“, „podpis prezidenta“ ani smyšlené orgány; co je výklad redakce (roušky pod § 69 odst. 1 písm. j), zákaz návštěv), je tak v datech označeno. (3) Hráč je hlavní hygienik; štáb poradců je přiznaná herní zkratka. (4) Jména poradců jsou mluvící a bez titulů, věty bez číslic (čísla nese datový řádek), aby šla banka namluvit předem; ve hře se žádná věta nezopakuje (test). Novou větu přidávat přes zdroj banky, ne ručně do JSON s duplicitou. (5) Zvuk je volitelný, nikdy se nespouští sám a soubory nejsou v repu (Vercel Blob, manifest `data/kurz-stab-hlas.json`, adresa v `hlas.zaklad`). (6) Žebříček ani podmínění certifikátu se nezavádí.
+
 ## 2026-12-21 — Kauzovník: farmakokorupce bez jména osoby a názvů firem
 
 - **PR**: `claude/kauzovnik-bez-jmena`
@@ -13,12 +37,33 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 - **Proč**: Rozhodnutí vydavatele: pokud jméno není nutné, neuvádět ho. Po zahlazení se na pachatele hledí, jako by nebyl odsouzen (§ 106 trestního zákoníku). U firem jsme odsouzení právnické osoby nezjistili (rozsudek 9 To 83/2021 se týká jen fyzických osob, kopie rejstříku trestů právnických osob na Hlídači státu je bez záznamu).
 - **Důsledek**: **Nevracet** jméno, funkci, která osobu prozradí, ani názvy firem. Obecně: u zahlazeného odsouzení se jméno neuvádí. Titulky zdrojů, které osobu jmenují nebo prozrazují, se nahrazují neutrálním popisem „<médium>: zpráva o … (<datum>)“ (rozhodnutí vydavatele z 22. 12. 2026). URL zůstávají beze změny, protože je změnit nelze.
 
+## 2026-12-22 — Kurz: 16 modulů, odkazy mezi lekcemi, výzvy, laboratoře, město, úvod a závěr
+
+- **PR**: `claude/kurz-16-modulu`
+- **Co**: Kurz má 16 modulů. Moduly 1 až 8 si drží id, pořadí i čísla; nové jsou 9 Ochrana veřejného zdraví, 10 Prevence mimo ordinaci (vznikly rozdělením jednoho textu), 11 Co ovlivňuje zdraví, 12 Jak číst čísla o nemocech, 13 Jak stát hlídá nákazy, 14 Kvalita, bezpečí a práva pacienta, 15 Inovace, 16 Střet zájmů a nezávislost. Přibylo: klikací odkazy mezi lekcemi (značka `{{id-modulu#lekce|text}}`), pojmy z glosáře v textu lekcí, výzvy „Vyzkoušejte si“ (`data/kurz-nastroje.json`), laboratoře ohniska a šíření v modulu 13, 3D město na přehledu modulu 9, mapa kurzu s popisky šipek, úvod „Mapa systému na jedné stránce“ a závěr „Co si odnést“ (`data/kurz-ramec.json`), cesty kurzem podle role, místa pro upoutávku a krátká videa modulů.
+- **Proč**: Rozhodnutí vydavatele z noci 21. na 22. 12. 2026: rozšíření kurzu, rozdělení modulu 9, úvod a závěr, mapa kurzu, cesty podle role a barevné Nutri-Score přijaty.
+- **Důsledek**: **Nevracet a nepřidávat:**
+  - Nové moduly jen **na konec** `data/kurz.json`; moduly prvního vydání (1 až 8, `MODULU_PRVNIHO_VYDANI`) se nepřečíslovávají ani nedělí, jinak přestanou platit vydané certifikáty.
+  - Úvod a závěr **nejsou moduly**: nemají kvíz ani certifikát a nesmějí přinést číslo ani tvrzení, které není v lekci (každá položka má oporu s doslovnou citací, `validujRamec`). Cesty podle role jsou jen doporučení; odemykání ani certifikát se podle nich neřídí.
+  - Citace map, obrázků, města, rámce a scénářů videí se porovnávají s textem **bez značek** odkazů (`bezZnacek`); kdo přidá nového čtenáře textu lekcí, musí značky odstranit stejně.
+  - Výzvy „Vyzkoušejte si“ nesmějí vést na stránky pod heslem (`pojistovn*`, hlídá `jePodHeslem` a test proti `middleware.js`); vnější cíl je jen Nedovařený tapír. Laboratoře ani výzvy nepodmiňují certifikát.
+  - **Barva v obrázcích kurzu**: jedinou výjimkou z pravidla „inkoust a tokeny, červená jen pro zvýraznění“ je škála `stupne/skala` s `ramp: "semafor"` (skutečné barvy značení potravin A až E, stejně jako ve videu). Barvu vždy říká i text pod škálou. Jinou rampu validace odmítne.
+  - Úvodní stránka kurzu nesmí staticky importovat laboratoře, město ani three.js (dynamický import až u modulu, který je potřebuje).
+  - Dvě videa (jak-vznika-zmena L4-b, mereni-vykonu L3-d) říkají starší znění opravených vět; scénáře jsou opravené a nesou pole `pretocit`, nové namluvení čeká na vydavatele (`docs/kurz-nejistoty.md`).
+
 ## 2026-12-21 — Kauzovník: opravy 13 kauz podle primárních zdrojů z kurzu
 
 - **PR**: `claude/kauzovnik-opravy-z-kurzu`
 - **Co**: Kauzy, které kurz používá jako případ modulu nebo na ně odkazuje (moduly 1 až 10, celkem 24 kauz), byly porovnány s textem kurzu a s primárními zdroji. Opraveno nebo doplněno 13 kauz v `data/kauzy.json`; záznam změn je mimo repo (`kauzy-zmeny.json` u podkladů kurzu).
 - **Proč**: Při psaní kurzu vyšly najevo rozpory (metanol, regulační poplatky, úhradové vyhlášky) a vydavatel chtěl, aby Kauzovník seděl s kurzem i se zdroji.
 - **Důsledek**: **Nevracet:** „prodej lihovin zakázala vláda“ (šlo o mimořádná opatření Ministerstva zdravotnictví podle § 80 odst. 1 písm. g) a § 95 zákona č. 258/2000 Sb.; úřední bilance 47 zemřelých a 132 hospitalizovaných); „poplatky zavedly vláda a ministerstvo“ a „poplatek za lůžko 100 Kč od roku 2012“ (zákon č. 261/2007 Sb.; 100 Kč od 1. 12. 2011 novelou č. 298/2011 Sb.; ostatní poplatky zrušil zákon č. 256/2014 Sb. od 1. 1. 2015); „10 mld. Kč podle ministerstva“ (číslo ČT24, 5 mld. výběr, zbytek úspory); „úhradová vyhláška se vydává, pokud se strany nedohodnou“ (vydává se vždy, § 17 odst. 5); „odklad zrušení vyhlášky 2013 kvůli destabilizaci zdravotnictví“ (body 87–88 nálezu Pl. ÚS 19/13); „nový zákon o léčivech 2024“ (novela č. 456/2023 Sb.); „kontrola NKÚ za roky 2019–2022“ (kontrolované období 2018–2022, KA 22/20); „asi 90 urgentních příjmů“ (VZP: 96 a 82 dětských oddělení). U farmakokorupce je doložen pravomocný výsledek šesti lékařů (MS Praha 9 To 83/2021), jména se neuvádějí, rozsudek je anonymizovaný. Otevřený bod z revize explainerů o kauze `regulacni-poplatky-2008` je tím uzavřen.
+
+## 2026-12-21 — Kurz: obrázky přímo v textu lekcí (grafy, schémata, organigramy, osy)
+
+- **PR**: `claude/kurz-moduly-9-10`
+- **Co**: Mezi odstavci lekcí stojí obrázky z `data/kurz-grafiky.json` (klíč = modul; `lekce`, `po_odstavci`, `typ`, `titulek`, `data`, `zdroj`). Jedenáct typů: `sloupce`, `rozpad`, `tok`, `organigram`, `cesta`, `osa`, `stupne` (schody, pyramida, škála), `vypocet`, `karty`, `tabulka`, `cislo`. Kreslí je čistá funkce `grafikaHtml` v `src/kurz-grafika.js` (HTML a inline SVG, žádná knihovna ani canvas); `wireGrafiky` v prohlížeči dokreslí spojnice schémat a jednou nechá vyrůst pruhy (ne při `prefers-reduced-motion`). Styl `.kur-graf*` v `src/kurz.css`, jen tokeny webu. Nadpis nad textem lekce s obrázky zní „Výklad se zdroji a obrázky“.
+- **Proč**: Vydavatel: lekce byly video a pod ním dlouhý text; chtěl obraz, který nese argument, „jak by to chtěla Florence Nightingalová“.
+- **Důsledek**: Každé číslo v titulku a datech obrázku musí stát v textu TÉŽE lekce a `data` musí mít tvar svého typu (`validujGrafiky` v `src/kurz-engine.js`, tests/kurz.test.js); po úpravě textu lekce se obrázky kontrolují stejně jako mapy a scénáře videí. Obrázek, který neprojde, se z dat vyřadí, neopravuje se potichu. Údaje jsou vždy i jako text (seznam, tabulka, skrytý výčet vazeb), kresba je `aria-hidden`; nepřidávat typ, který by nesl údaj jen barvou nebo jen v SVG. `tok` se na stránce kreslí shora dolů (sloupec z videa = řádek), aby se vešel na mobil. Piktogramy `icon` a typ `vyjev` z videí se na webu nekreslí. Soubor chybí nebo modul v něm není = lekce se vykreslí bez obrázků.
 
 ## 2026-12-21 — Kurz po krocích a klikací mapy (UX modulů)
 
@@ -166,6 +211,7 @@ Postgres 18, databáze `dotazniky`), větve `main` (produkce) a `test` (Preview/
 migrace `api/migrations/0001_dotaznik.sql` a `0002_agregace.sql` spuštěny na obou větvích a
 ověřeny. `DATABASE_URL` ve Vercelu nastavuje vydavatel ručně (konektor nemá oprávnění).
 Podrobnosti: `05_M1_Starter/api/migrations/README.md`.
+
 ## 2026-11-02 — Srovnávač pojišťoven: P0.1 (validace, Neon, ochrana podkladů, brána semaforu)
 
 - **PR**: balíček P0.1 z `05_M1_Starter/PLAN-SROVNAVAC-POJISTOVEN.md`, třída C (merguje vydavatel)
@@ -594,3 +640,32 @@ tedy jde až po merge do main.
 - Text kurzu prošel revizí po modulech proti primárním zdrojům: 110 oprav (chybné paragrafy a data, nedoložená tvrzení vypuštěna, doplněné odkazy a roky, dvě kvízové položky). Dvě navržené opravy o pohotovosti jsme zamítli, vycházely ze znění zákona před novelou č. 290/2025 Sb.
 - 112 videí (16:9, hlas vydavatele, ElevenLabs v4 s režijními tagy). Přechodový „švih“ mezi scénami byl odstraněn na pokyn vydavatele (zněl jako odfrknutí); nevracet.
 - Videa citují věty kurzu doslova, proto se oprava textu a scénáře mění vždy v jednom PR.
+
+
+## 2026-12-22 — Laboratoře kurzu: převzaté jádro z Tapíra, rozhraní ve stylu webu
+
+**Co:** kurz má dvě laboratoře jako líně načítané ES moduly (`src/kurz-lab.js` exportuje
+`labHtml(id)` a `wireLab(prvek, id)`). Laboratoř šíření počítá holý SEIR/SEIRV
+(`src/kurz-lab-seir.js`), přeložený z `simulation-core` výukové aplikace vydavatele
+(Nedovařený tapír); shodu s původním jádrem hlídá test nad uloženými výstupy
+(`tests/fixtures/kurz-lab-tapir.json`). Laboratoř ohniska je Záhada z Oyster Bay přepsaná
+do kroků vyšetřování ohniska tak, jak je jmenuje lekce. Data `data/kurz-laboratore.json`,
+dočasný vstup `kurz-laborator.html?lab=<id>` (noindex, mimo navigaci a sitemapu).
+
+**Proč:** vydavatel nechtěl hry jako odkaz mimo web. React, Tailwind, Recharts ani Supabase
+se nepřenášejí, web zůstává bez frameworku a bez nových závislostí.
+
+**Co se proti Tapírovi změnilo:** z případu zmizela smyšlená jména členů domácnosti, vymyšlené
+novinové články s citáty a počty u starších domácností, které neseděly se Soperovou zprávou
+z roku 1907 (původní hra uváděla 7, 11 a 9 nemocných tam, kde zpráva uvádí 1, 1 a 7 z 9).
+Otázky stojí u dokumentu téhož kroku a další blok se ukáže až po rozhodnutí. Tabulka „kdo co
+jedl“ a dny čtyř prostředních případů jsou označené jako cvičné, protože je prameny neuvádějí.
+
+**Nevracet:** laboratoř jako podmínku certifikátu nebo zápis do postupu kurzu (vlastní klíč
+`hspa-kurz-laboratore`); jména žijících osob a firem; hodnoty R0 jiných nemocí než spalniček
+12 až 18 podle ECDC, dokud je nemá text lekce; větu, která by model vydávala za předpověď;
+vlastní barvy v `src/kurz-lab.css` (jen tokeny).
+
+**Otevřené:** modul `epidemiologie-nakazy` v této větvi v `data/kurz.json` ještě není, blok
+„Laboratoř“ proto v lekcích zapojený není. Tři řádky do `src/kurz.js` jsou popsané v hlavičce
+`src/kurz-lab.js`.

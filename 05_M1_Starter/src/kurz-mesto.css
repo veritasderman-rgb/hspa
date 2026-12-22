@@ -1,0 +1,61 @@
+/* Klikací 3D město na přehledu modulu kurzu (src/kurz-mesto.js, src/kurz-mesto-scena.js).
+   Navazuje na .kur-mapa: stejný rám, hlavička a panel detailu (.kur-mapa-detail). */
+.kur-mesto { margin: 28px 0; border: 1px solid var(--rule2); background: var(--paper); }
+.kur-mesto-hlava { padding: 12px 16px; border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: 14px; line-height: 1.45; color: var(--ink-mut); }
+.kur-mesto-hlava strong { display: block; font-family: var(--serif); font-size: 19px; color: var(--ink); }
+
+.kur-mesto-scena { position: relative; aspect-ratio: 3 / 2; max-height: 640px; width: 100%; overflow: hidden; background: var(--paper2); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.kur-mesto-scena[hidden] { display: none; }
+.kur-mesto-scena--tah { cursor: grabbing; }
+.kur-mesto-scena--ukazuje { cursor: pointer; }
+.kur-mesto-platno { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s ease; }
+.kur-mesto[data-stav="bezi"] .kur-mesto-platno { opacity: 1; }
+.kur-mesto-stitky { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.kur-mesto[data-stav="bezi"] .kur-mesto-stitky { opacity: 1; }
+.kur-mesto-stav { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-family: var(--sans) !important; font-size: 14px !important; color: var(--ink-mut) !important; }
+.kur-mesto[data-stav="bezi"] .kur-mesto-stav { display: none; }
+
+.kur-mesto-stitek { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px 2px 2px; margin: 0 0 9px; border: 1px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; pointer-events: auto; will-change: transform; }
+.kur-mesto-stitek::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 8px; background: var(--ink); }
+.kur-mesto-stitek-cislo { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kur-mesto-stitek--cislo { padding: 2px; }
+.kur-mesto-stitek--cislo .kur-mesto-stitek-nazev { display: none; }
+.kur-mesto-stitek--nad { box-shadow: 0 2px 0 var(--ink); }
+.kur-mesto-stitek--vybrany { border-color: var(--red); box-shadow: 0 2px 0 var(--red); z-index: 2; }
+.kur-mesto-stitek--vybrany::after { background: var(--red); }
+.kur-mesto-stitek--vybrany .kur-mesto-stitek-cislo { background: var(--red); color: #fff; }
+
+.kur-mesto-ovladani { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+.kur-mesto[data-stav]:not([data-stav="bezi"]) .kur-mesto-ovladani, .kur-mesto[data-stav]:not([data-stav="bezi"]) .kur-mesto-rada { display: none; }
+.kur-mesto-otoc { width: 40px; height: 40px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 2px; }
+.kur-mesto-otoc:hover { box-shadow: 0 2px 0 var(--ink); transform: translateY(-1px); }
+.kur-mesto-otoc:focus-visible, .kur-mesto-budova:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.kur-mesto-rada { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 3px 9px; border-radius: 12px; background: var(--paper); border: 1px solid var(--rule2); font-family: var(--sans) !important; font-size: 12px !important; line-height: 1.4 !important; color: var(--ink-mut) !important; transition: opacity .4s ease; }
+.kur-mesto-scena--pouzito .kur-mesto-rada { opacity: 0; }
+
+.kur-mesto-seznam { list-style: none; margin: 0; padding: 12px 16px 14px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; }
+.kur-mesto-seznam li { margin: 0; padding: 0; font-size: inherit; }
+.kur-mesto-hra { margin: 0; padding: 10px 16px 12px; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--ink); }
+.kur-mesto-hra a { font-weight: 600; white-space: nowrap; }
+.kur-mesto-hra small { display: block; font-size: 12.5px; color: var(--ink-mut); }
+.kur-mesto-budova { width: 100%; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; padding: 7px 10px 7px 7px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 5px; color: var(--ink); font-family: var(--sans); text-align: left; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+.kur-mesto-budova:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--ink); }
+.kur-mesto-budova[aria-pressed="true"] { border-color: var(--red); box-shadow: 0 3px 0 var(--red); transform: translateY(-2px); }
+.kur-mesto-cislo { grid-row: span 2; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kur-mesto-budova[aria-pressed="true"] .kur-mesto-cislo { background: var(--red); color: #fff; }
+.kur-mesto-nazev { font-size: 13.5px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.kur-mesto-znacka { grid-column: 2; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-mut); font-weight: 600; }
+.kur-mesto-dozor { font-family: var(--sans) !important; font-size: 14px !important; line-height: 1.45 !important; margin: 0 0 10px; }
+.kur-mesto-dozor span { display: inline-block; margin-right: 6px; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-mut); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .kur-mesto-scena { aspect-ratio: 6 / 5; }
+  .kur-mesto-seznam { grid-template-columns: 1fr 1fr; padding: 10px; gap: 6px; }
+  .kur-mesto-budova { padding: 6px 7px 6px 6px; column-gap: 6px; min-height: 44px; }
+  .kur-mesto-nazev { font-size: 12.5px; }
+  .kur-mesto-stitek { font-size: 11.5px; }
+  .kur-mesto-otoc { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .kur-mesto-budova, .kur-mesto-platno, .kur-mesto-stitky, .kur-mesto-rada { transition: none; } }
+@media print { .kur-mesto-scena, .kur-mesto-detail { display: none !important; } }
+.kur-mesto:not([data-stav]) .kur-mesto-detail, .kur-mesto[data-stav="bez3d"] .kur-mesto-detail { border-top: 0; }
