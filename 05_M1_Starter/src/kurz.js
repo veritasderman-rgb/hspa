@@ -598,7 +598,8 @@ function renderModul(data, index, postup, odemceno, nazvy) {
         ${otazkaLekceHtml(o)}
         ${prehravacHtml(k.videa)}
         ${k.videa.length ? `<p class="kur-cist"><button type="button" class="kur-odkaz-tlacitko" data-cist>Raději číst <span aria-hidden="true">↓</span></button></p>
-        <h3 class="kur-cteni-nadpis" data-vyklad tabindex="-1">${obrazky.size ? 'Výklad se zdroji a obrázky' : 'Totéž k přečtení, se zdroji'}</h3>` : ''}
+        <h3 class="kur-cteni-nadpis" data-vyklad tabindex="-1">${obrazky.size ? 'Výklad se zdroji a obrázky' : 'Totéž k přečtení, se zdroji'}</h3>
+        <p class="kur-dve-cesty">Hlavní myšlenku dá video i výklad. Výklad jde víc do hloubky a vycházejí z něj otázky pod lekcí.</p>` : ''}
         <div class="kur-oddil" data-gloss-scope>${(o.odstavce || []).map((p, j) => `<p>${t(p)}</p>${(obrazky.get(j) || []).map(grafikaHtml).join('')}`).join('')}</div>
         ${prikladHtml(m, k.lekce, t)}
         ${kontrolaHtml(m, k.lekce)}
