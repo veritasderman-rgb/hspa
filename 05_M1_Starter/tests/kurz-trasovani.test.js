@@ -252,3 +252,13 @@ test('trasování: dokončené načtení 3D města nepřebije novější volbu m
   assert.match(tri, /const zeton = volba\.novy\(\)/);
   assert.match(tri, /await nactiScenu\(\);[\s\S]*?if \(!aktualni\(\)\) return;[\s\S]*?await m\.spustScenu[\s\S]*?if \(!aktualni\(\)\) \{ scena\?\.zrus\?\.\(\); return; \}[\s\S]*?svet = scena;/);
 });
+
+test('rozhraní: slovesa se skloňují podle jména, lomené tvary v textech hry nejsou', async () => {
+  const { jeZena } = await import('../src/kurz-trasovani.js');
+  // Pravidlo stojí na tom, že ženská příjmení ve Vymyšlově končí na -á a mužská ne.
+  const zeny = ['Alena', 'Anežka', 'Ivana', 'Klára', 'Žofie', 'Dana', 'Libuše', 'Simona', 'Eva', 'Matylda', 'Hana', 'Lenka', 'Johana', 'Růžena', 'Marie', 'Jarmila', 'Tereza', 'Jitka', 'Bára', 'Nikola', 'Renata', 'Magda'];
+  for (const o of data.obyvatele) assert.equal(jeZena(o.jmeno), zeny.includes(o.jmeno.split(' ')[0]), o.jmeno);
+  const zdroj = fs.readFileSync(path.join(ROOT, 'src/kurz-trasovani.js'), 'utf8');
+  assert.doesNotMatch(zdroj, /[a-zěé]l\/a\b|[a-z]n\/a\b/, 'lomený tvar (nakazil/a, neodhalen/a)');
+  assert.doesNotMatch(zdroj, /první dva případy/, 'počet prvních hlášení se liší podle případu a obtížnosti');
+});

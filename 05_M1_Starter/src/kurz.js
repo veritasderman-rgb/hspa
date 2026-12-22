@@ -9,12 +9,13 @@
 import './analytics.js';
 import { renderModuleNav, renderMastheadDate, renderFooter, renderErrorState } from './page-shared.js';
 import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newsletter-signup.js';
+import { markNewsletterSubscribed } from './newsletter-popup.js';
 import { mapaHtml, wireMapa } from './kurz-mapa.js';
 import { grafikaHtml, grafikyLekce, wireGrafiky } from './kurz-grafika.js';
 import {
   escapeHtml, textSOdkazy, jeOdemceno, vyhodnotKviz, nactiPostup, zapisPostup,
   pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek, delkaVidea,
-  krokyModulu, platnyKrok, nactiKroky, zapisKrok, prehravacHtml, KLIC_KROKY,
+  krokyModulu, platnyKrok, rezimPopupuKurzu, nactiKroky, zapisKrok, prehravacHtml, KLIC_KROKY,
   jeHotovo, ocistiJmeno, EMAIL_RE, nactiUcastnika, nactiCertifikaty, slucCertifikaty, teloPostupu,
   KLIC_EMAIL, KLIC_UCASTNIK, KLIC_CERTIFIKATY, cislovkyModulu, MAPA_KURZU,
   nastrojeLekce, vyzkousejteHtml, cilOdkazuLekce,
@@ -154,7 +155,7 @@ function renderUvod(data, postup, odemceno) {
       <h1 id="kurNadpis" class="kur-h1">Jak funguje české zdravotnictví</h1>
       <p class="kur-perex">Kurz pro lidi, kteří se zdravotnictvím pracují zvenku i zevnitř: vedení nemocnic a ambulancí, úředníky krajů a obcí, zastupitele, asistenty poslanců, novináře a neziskovky. Učebnice popisuje, jak má systém fungovat. Tady jde o to, jak funguje doopravdy: kudy jdou peníze, kdo co rozhoduje a kde jsou slabá místa. Každé číslo má odkaz na primární zdroj.</p>
       <ul class="kur-fakta">
-        <li>Každý modul: výklad, klíčová čísla, častý omyl, jedna kauza jako příklad, co si vzít do praxe a kvíz o pěti otázkách.</li>
+        <li>Každý modul: výklad, klíčová čísla, časté omyly, většinou i jedna kauza jako příklad, co si vzít do praxe a kvíz o pěti otázkách.</li>
         <li>${VOLNE_MODULY === 1 ? 'První modul je volně' : `Prvních ${VOLNE_MODULY} modulů je volně`}. Ostatní odemknete e-mailem, na který vám pak bude chodit newsletter Skóre zdravotnictví. Odhlásit se dá jedním klikem.</li>
         <li>Po každém složeném kvízu si můžete nechat poslat průběžné osvědčení a ${cislovkyModulu(moduly.length).po} certifikát o absolvování k vytištění.</li>
         <li>Postup si pamatuje váš prohlížeč. Na server ho pošleme, jen když si po kvízu řeknete o certifikát (<a href="#kurSoukromi">co o vás ukládáme</a>).</li>
@@ -300,6 +301,7 @@ function wireBrana(kde, poOdemceni) {
       return;
     }
     ulozOdemceno();
+    markNewsletterSubscribed();
     uloz(KLIC_EMAIL, adresa);
     stav.classList.add('kur-chyba--ok');
     stav.textContent = `Kurz je odemčený. ${vysledek.message}`;
@@ -914,7 +916,7 @@ async function zobraz() {
 }
 
 async function init() {
-  renderModuleNav('explainers');
+  renderModuleNav('explainers', { popups: rezimPopupuKurzu(location.search, jeOdemcenoUlozeno() || platnyDarek(new URLSearchParams(location.search).get('darek'))) });
   renderMastheadDate();
   renderFooter();
   try {

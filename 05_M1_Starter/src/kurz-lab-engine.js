@@ -3,7 +3,7 @@
 // šíření, stav rozehrané Laboratoře ohniska, uložení do localStorage a validace dat.
 // Rozhraní: src/kurz-lab.js (vstup), src/kurz-lab-sireni.js, src/kurz-lab-ohnisko.js.
 
-import { escapeHtml } from './kurz-engine.js';
+import { escapeHtml, SOUSEDNI_ZDROJE } from './kurz-engine.js';
 import { simuluj, efektivniR, prahImunity } from './kurz-lab-seir.js';
 import { STAB } from './kurz-stab-registrace.js';
 
@@ -42,7 +42,7 @@ export function sOdkazy(text, labId, zdrojeIds) {
   const zname = zdrojeIds instanceof Set ? zdrojeIds : new Set(zdrojeIds || []);
   return escapeHtml(text).replace(/\[(\d+)\]/g, (cele, n) => (zname.has(Number(n))
     ? `<sup class="kur-refs"><a class="kur-ref" href="#${escapeHtml(labId)}-zdroj-${n}" aria-label="Zdroj ${n}">${n}</a></sup>`
-    : cele));
+    : cele)).replace(SOUSEDNI_ZDROJE, ', ');
 }
 
 /* ---------- uložení ---------- */

@@ -50,6 +50,14 @@ function writeState(patch) {
  * znamená generickou variantu. Generická nikdy podruhé (ani po herní);
  * herní jen pokud už v této návštěvě herní byla.
  */
+/**
+ * Čtenář se přihlásil jinde na webu (např. odemčením kurzu e-mailem):
+ * popup s nabídkou newsletteru se mu už nemá ukazovat.
+ */
+export function markNewsletterSubscribed() {
+  writeState({ subscribed: true });
+}
+
 export function sessionBlocks(session = {}, variant = 'generic') {
   const shown = session && session.shown === true ? 'generic' : session?.shown;
   if (!shown) return false;

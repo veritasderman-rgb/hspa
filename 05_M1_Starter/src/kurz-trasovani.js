@@ -18,6 +18,8 @@ export const LEKCE = Object.freeze({
 const odkazLekce = (k, predpona = 'Lekce ') => `<a href="kurz.html?m=${LEKCE[k].modul}&amp;k=l${LEKCE[k].lekce}">${predpona}${e(LEKCE[k].nadpis)} →</a>`;
 export const POZNAMKA = 'Zjednodušený model. Nemoc, město i jeho obyvatelé jsou smyšlení, čísla neodpovídají žádné skutečné nákaze.';
 
+/** Ženské jméno podle příjmení zakončeného na -á (Hoblíková, Křídová). */
+export const jeZena = jmeno => /á$/.test(String(jmeno || '').trim());
 /** 1 den, 2 dny, 5 dní */
 export const sklon = (n, [a, b, c]) => `${n} ${n === 1 ? a : n >= 2 && n <= 4 ? b : c}`;
 /** Datum končí tečkou; na konci věty nesmí být dvě. */
@@ -143,7 +145,7 @@ function stromHtml(data, h, u, hloubka = 0) {
   const o = data.obyvatele.find(q => q.id === u.id), stav = h.vi.lide[u.id];
   const op = stav?.historie.length, vedeli = stav && (stav.potvrzen !== null || J.jeNemocny(stav) || op || h.vi.zdroj === u.id);
   const kde = hloubka === 0 ? 'nákazu přinesl odjinud' : `${J.datum(h.pripad, u.den)} · ${data.mista.find(m => m.id === u.misto)?.typ.match(/dum|bytovka/) ? 'doma' : e(data.mista.find(m => m.id === u.misto)?.kde || u.misto)}`;
-  return `<li><span class="ktr-uzel${u.naAkci ? ' ktr-uzel--akce' : ''}${vedeli ? '' : ' ktr-uzel--skryty'}">${ikona(op ? stav.historie.at(-1).typ : vedeli ? 'nemocny' : 'kontakt', op ? 'pod opatřením' : vedeli ? 'víte o něm' : 'nevíte o něm')}<b>${e(o.jmeno)}</b> <small>${kde.replace('přinesl', 'přinesl/a')}${vedeli ? '' : ' · neodhalen/a'}</small></span>${u.deti.length ? `<ul>${u.deti.map(d => stromHtml(data, h, d, hloubka + 1)).join('')}</ul>` : ''}</li>`;
+  return `<li><span class="ktr-uzel${u.naAkci ? ' ktr-uzel--akce' : ''}${vedeli ? '' : ' ktr-uzel--skryty'}">${ikona(op ? stav.historie.at(-1).typ : vedeli ? 'nemocny' : 'kontakt', op ? 'pod opatřením' : vedeli ? 'víte o něm' : 'nevíte o něm')}<b>${e(o.jmeno)}</b> <small>${kde.replace('přinesl', jeZena(o.jmeno) ? 'přinesla' : 'přinesl')}${vedeli ? '' : ` · ${jeZena(o.jmeno) ? 'neodhalena' : 'neodhalen'}`}</small></span>${u.deti.length ? `<ul>${u.deti.map(d => stromHtml(data, h, d, hloubka + 1)).join('')}</ul>` : ''}</li>`;
 }
 
 // ---------- hra ----------
@@ -173,6 +175,8 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
 
   let h = null, vyber = null, zalozka = 'lide', rada = null, uroven = pamet.uroven || 'lehka', svet = null, zamceno = false, zprava = null, zruseno = false, ptaSe = false;
   const jmeno = id => data.obyvatele.find(o => o.id === id)?.jmeno || id;
+  // Ženská příjmení ve Vymyšlově končí na -á (hlídá test), podle toho se skloňuje sloveso.
+  const a = id => (jeZena(jmeno(id)) ? 'a' : '');
   const misto = id => data.mista.find(m => m.id === id);
   const dne = d => J.datum(h.pripad, d);
 
@@ -264,7 +268,7 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
 
   const ranoHtml = () => {
     const z = h.vi.zpravy; if (!z.length) return '<div class="ktr-rano"><h3>Ráno</h3><p>Dnes žádné nové hlášení ani výsledky.</p></div>';
-    const t = { hlaseni: 'Lékař hlásí nemocného', pozitivni: 'Test pozitivní', negativni: 'Test negativní', dohled: 'Onemocněl/a v karanténě, přechází do izolace', konec: 'Opatření skončilo' };
+    const t = { hlaseni: 'Lékař hlásí nemocného', pozitivni: 'Test pozitivní', negativni: 'Test negativní', dohled: 'Nemoc propukla v karanténě, přechod do izolace', konec: 'Opatření skončilo' };
     return `<div class="ktr-rano"><h3>Ráno na stanici</h3><ul>${z.map(x => `<li>${ikona({ hlaseni: 'nemocny', pozitivni: 'nemocny', negativni: 'zdravy', dohled: 'izolace', konec: 'kontakt' }[x.typ])}<span>${t[x.typ]}: <button type="button" class="ktr-jmeno" data-clovek="${x.id}">${e(jmeno(x.id))}</button></span></li>`).join('')}</ul></div>`;
   };
 
@@ -311,9 +315,9 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
     if (c.rozhovor !== null) {
       const w = J.okna(c), mo = Object.values(h.vi.setkani).filter(s => s.znami.includes(id));
       const zp = sloucene(mo.filter(s => smerSetkani(c, s) === 'zpet')), dop = sloucene(mo.filter(s => smerSetkani(c, s) === 'dopredu'));
-      const li = pole => pole.map(({ s, dny }) => setkaniLi(s, c).replace(`${e(dne(s.den))}`, dny.length > 1 ? `${e(dne(dny[0]))} až ${e(dne(s.den))}` : e(dne(s.den)))).join('') || '<li><p>Nic, co by si vybavil/a.</p></li>';
-      okna = `<div class="ktr-okna"><section class="ktr-okno ktr-okno--zpet"><h4>◀ Zpět: kde se nakazil/a</h4><p>${e(dne(w.zpetOd))} až ${e(dne(w.zpetDo))}, tedy 4 až 2 dny před příznaky</p><ul>${li(zp)}</ul></section>
-        <section class="ktr-okno ktr-okno--dopredu"><h4>▶ Dopředu: koho nakazil/a</h4><p>od ${e(dne(w.dopreduOd))}, den před příznaky</p><ul>${li(dop)}</ul></section></div>`;
+      const li = pole => pole.map(({ s, dny }) => setkaniLi(s, c).replace(`${e(dne(s.den))}`, dny.length > 1 ? `${e(dne(dny[0]))} až ${e(dne(s.den))}` : e(dne(s.den)))).join('') || `<li><p>Nic, co by si vybavil${a(id)}.</p></li>`;
+      okna = `<div class="ktr-okna"><section class="ktr-okno ktr-okno--zpet"><h4>◀ Zpět: kde se nakazil${a(id)}</h4><p>${e(dne(w.zpetOd))} až ${e(dne(w.zpetDo))}, tedy 4 až 2 dny před příznaky</p><ul>${li(zp)}</ul></section>
+        <section class="ktr-okno ktr-okno--dopredu"><h4>▶ Dopředu: koho nakazil${a(id)}</h4><p>od ${e(dne(w.dopreduOd))}, den před příznaky</p><ul>${li(dop)}</ul></section></div>`;
     } else if (nem) okna = '<p class="ktr-tip">Rozhovor rozdělí jeho pohyb na dvě okna: kde se mohl nakazit a koho mohl nakazit.</p>';
     return `${hlava}${rec ? `<blockquote class="ktr-rec">„${e(rec)}“</blockquote>` : ''}<ul class="ktr-fakta">${fakta.join('')}</ul><div class="ktr-tahy">${tahy.map((t, i) => tlacitko({ typ: t, id }, { hlavni: i === 0 })).join('')}</div>${okna}`;
   };
@@ -388,7 +392,7 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
     const ma = pamet.hra && !pamet.hra.konec;
     panel.innerHTML = `<div class="ktr-uvod"><p class="ktr-stitek-hry">Laboratoř kurzu · asi 20 minut · nepovinná</p>
       <h2 tabindex="-1" data-nadpis>Ohnisko ve Vymyšlově</h2>
-      <p>Jste epidemiolog krajské hygienické stanice. Lékaři ohlásili první dva případy nemoci, kterou si pro tuhle hru vymýšlíme: <b>vymyšlovské horečky</b>. Ve městě žije ${data.obyvatele.length} lidí a nákaza už pár dní chodí mezi nimi.</p>
+      <p>Jste epidemiolog krajské hygienické stanice. Lékaři ohlásili první případy nemoci, kterou si pro tuhle hru vymýšlíme: <b>vymyšlovské horečky</b>. Ve městě žije ${data.obyvatele.length} lidí a nákaza už pár dní chodí mezi nimi.</p>
       <ol><li><b>Ptejte se nemocných.</b> Rozhovor ukáže zpětně, kde se mohli nakazit, a dopředu, koho mohli nakazit sami.</li>
       <li><b>Najděte společnou událost.</b> Její seznam účastníků odkryje lidi, o kterých lékaři ještě nevědí.</li>
       <li><b>Rozhodujte.</b> Nemocný patří do izolace, jeho kontakt do karantény. Bez důvodu nařídit nejde nic.</li></ol>
@@ -423,7 +427,7 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
     else if (tah.typ === 'izolace') oznam(`${kdo}: izolace do ${dne(c.opatreni.do)}.`);
     else if (tah.typ === 'karantena') oznam(`${kdo}: karanténa do ${dne(c.opatreni.do)}. Tým bude sledovat příznaky.`);
     else if (tah.typ === 'udalost') oznam(tah.klic ? `Označeno: začalo to na akci ${h.vi.setkani[tah.klic].nazev}.` : 'Označení události je zrušené.');
-    else if (tah.typ === 'zdroj') oznam(tah.id ? `Označeno: nákazu přinesl/a ${kdo}.` : 'Označení zdroje je zrušené.');
+    else if (tah.typ === 'zdroj') oznam(tah.id ? `Označeno: nákazu přinesl${a(tah.id)} ${kdo}.` : 'Označení zdroje je zrušené.');
     ulozHru(); ukaz(novy);
   };
 
@@ -463,7 +467,7 @@ export function wireTrasovani(prvek, { data = null, storage, drz3d = false, nact
       ['prenosy', 'Zastavené přenosy', `Bez zásahu by se nakazilo ${f.bezZasahu} lidí, u vás ${f.nakazenych}. Když jste přišli, bylo nakažených už ${f.naZacatku}.`],
       ['dohledani', 'Dohledaní nakažení', 'Kolik z nakažených našel váš tým dřív, než je stihl ohlásit lékař, nebo k nim aspoň přišel s opatřením.'],
       ['udalost', 'Společná událost', b.udalost ? `Správně: ${ud.nazev}, ${dne(0)}. Nakazilo se na ní ${lidi(naAkci)}.` : `Začalo to jinde: ${ud.nazev}, ${dne(0)}. Nakazilo se na ní ${lidi(naAkci)}.`],
-      ['zdroj', 'Kdo nákazu přinesl', b.zdroj ? `Správně: ${jmeno(h.pripad.zdroj)}. Nemoc si vyzvedl/a na cestě mimo město a přešel/a ji.` : `Byl/a to ${jmeno(h.pripad.zdroj)}. Nemoc přechodil/a, proto lékař nic nehlásil.`],
+      ['zdroj', 'Kdo nákazu přinesl', b.zdroj ? `Správně: ${jmeno(h.pripad.zdroj)}. Nemoc si ${jeZena(jmeno(h.pripad.zdroj)) ? 'vyzvedla na cestě mimo město a přešla' : 'vyzvedl na cestě mimo město a přešel'} ji.` : `${jeZena(jmeno(h.pripad.zdroj)) ? 'Byla' : 'Byl'} to ${jmeno(h.pripad.zdroj)}. Nemoc přechodil${a(h.pripad.zdroj)}, proto lékař nic nehlásil.`],
       ['primerenost', 'Přiměřenost opatření', f.opatreni ? `${prim} z ${f.opatreni} opatření se týkalo lidí, kteří byli nakažení nebo se s nakažlivým opravdu potkali.` : 'Nenařídili jste žádné opatření.'],
     ];
     const kr = J.krivka(data, h);

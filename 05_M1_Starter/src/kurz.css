@@ -58,8 +58,8 @@
 .kur-cislo-popis { font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--ink-mut); margin-top: 6px; }
 
 .kur-refs { font-family: var(--sans); font-size: 11px; line-height: 0; margin-left: 1px; }
-/* Dva odkazy na zdroje těsně za sebou ([29][30]) se nesmějí slít v jedno číslo. */
-.kur-refs + .kur-refs::before { content: ', '; }
+/* Dva odkazy na zdroje těsně za sebou ([29][30]) spojuje do jedné skupiny textSOdkazy; v CSS to nejde,
+   sourozenecký selektor nevidí text mezi dvěma indexy a čárku by dostal každý další odkaz v odstavci. */
 .kur-ref { text-decoration: none; }
 
 .kur-omyly dl { margin: 0; }
@@ -213,6 +213,7 @@ details.kur-zdroje > summary { font-family: var(--sans); font-size: 14px; color:
 .kur-playlist-polozka { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: baseline; width: 100%; text-align: left; padding: 9px 12px; background: var(--paper); border: 0; cursor: pointer; font-family: var(--sans); font-size: 14px; line-height: 1.35; color: var(--ink); }
 .kur-playlist-polozka:hover, .kur-playlist-polozka:focus-visible { background: var(--paper2); }
 .kur-playlist-polozka:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.kur-prehravac video:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .kur-playlist-polozka[aria-current="true"] { background: var(--paper2); font-weight: 700; box-shadow: inset 3px 0 0 var(--red); }
 .kur-playlist-cislo { color: var(--red); font-family: var(--serif); font-size: 16px; }
 .kur-playlist-polozka--videno .kur-playlist-cislo::after { content: ' ✓'; color: var(--good); font-family: var(--sans); font-size: 12px; }
@@ -544,3 +545,12 @@ details.kur-zdroje > summary { font-family: var(--sans); font-size: 14px; color:
   .kur-graf [data-rust] { transform: none !important; }
   .kur-graf, .kur-graf * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Tmavý režim: červená --red má na podkladu --paper2 kontrast 4,2 až 4,4 : 1, pod hranicí 4,5 pro běžný text.
+   Malé červené texty kurzu na tomto podkladu proto dostávají světlejší odstín (5,0 : 1 a víc). */
+:root[data-theme="dark"] .kur-zkus a:not(.kur-tlacitko),
+:root[data-theme="dark"] .kur-omyl-stitek:not(.kur-omyl-stitek--realita),
+:root[data-theme="dark"] .kur-pripad a:not(.kur-tlacitko),
+:root[data-theme="dark"] .kur-pripad .kur-ref,
+:root[data-theme="dark"] .kur-omyl .kur-ref,
+:root[data-theme="dark"] .kur-graf-stupen:not(.kur-graf-stupen--hi) .kur-graf-stupen-znak { color: #e8694f; }
