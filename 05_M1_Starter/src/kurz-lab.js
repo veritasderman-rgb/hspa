@@ -12,10 +12,12 @@
 
 import { escapeHtml } from './kurz-engine.js';
 import { LABORATORE } from './kurz-lab-engine.js';
+import { STAB } from './kurz-stab-registrace.js';
 
 const MODULY = {
   'kurz-lab-sireni': () => import('./kurz-lab-sireni.js'),
   'kurz-lab-ohnisko': () => import('./kurz-lab-ohnisko.js'),
+  [STAB.id]: STAB.nacti,
 };
 
 let data = null;
@@ -80,10 +82,12 @@ export function wireLab(prvek, id, { hned = false, storage } = {}) {
       blok.querySelector('[data-lab-uvod]').hidden = true;
       const plocha = blok.querySelector('[data-lab-plocha]');
       plocha.hidden = false;
-      m.spust(plocha, lab, { id, storage });
+      await m.spust(plocha, lab, { id, storage });
       if (!hned) blok.querySelector('.kur-lab-nadpis').focus({ preventScroll: true });
     } catch (e) {
       console.error(e);
+      blok.querySelector('[data-lab-uvod]').hidden = false;
+      blok.querySelector('[data-lab-plocha]').hidden = true;
       tlacitko.disabled = false;
       tlacitko.textContent = 'Otevřít laboratoř';
       chyba.textContent = 'Laboratoř se nepodařilo načíst. Zkuste to znovu.';

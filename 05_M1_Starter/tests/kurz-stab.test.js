@@ -515,14 +515,46 @@ test('brífinky: doporučení je čistá funkce stavu a brifinky nemění vstup'
 
 test('brífinky: manifest zvuku odkazuje jen na existující věty a zvuk je ve výchozím stavu vypnutý', () => {
   const hlas = nacti('../data/kurz-stab-hlas.json');
-  const ids = new Set(vsechnyVety(brif).map(v => v.id));
+  const texty = new Map(vsechnyVety(brif).map(v => [v.id, v.text]));
+  const ids = new Set(texty.keys());
   for (const [id, z] of Object.entries(hlas.vety)) {
     assert.ok(ids.has(id), `manifest zná neexistující větu ${id}`);
+    // Nahrávka říká přesně ten text, který hra ukazuje. Po přepsání věty v bance
+    // se její záznam přesune do `vyrazeno` (a věta se namluví znovu), jinak by zněl starý text.
+    assert.equal(z.text, texty.get(id), `${id}: text věty se liší od namluveného, přesuňte záznam do vyrazeno`);
     assert.match(z.soubor, /^[a-z0-9_-]+\.mp3$/);
     assert.ok(z.delka > 0.5 && z.delka < 12);
   }
-  assert.equal(brif.hlas.zaklad, null, 'adresa zvuku se doplní až po nahrání souborů');
+  for (const [id, z] of Object.entries(hlas.vyrazeno || {})) {
+    assert.ok(!hlas.vety[id], `${id}: vyřazená věta nesmí zůstat mezi přehrávanými`);
+    assert.ok(ids.has(id) && z.namluveno && z.namluveno !== texty.get(id) && z.duvod, `${id}: vyřazení má říct, co bylo namluveno a proč neplatí`);
+  }
+  assert.equal(brif.hlas.zaklad, null, 'zvuk zůstává vypnutý, dokud nahrávky neposlechne vydavatel');
   for (const o of brif.osoby) assert.ok(brif.hlas.hlasy[o.id]?.voice_id, `${o.id}: chybí zvolený hlas`);
   assert.equal(new Set(Object.values(brif.hlas.hlasy).map(h => h.voice_id)).size, brif.osoby.length, 'každý poradce má jiný hlas');
   assert.ok(!Object.values(brif.hlas.hlasy).some(h => h.voice_id === '3HGyMAGE3hJLkGVcCeFP'), 'hlas vydavatele se nepoužívá');
+});
+
+test('Krizový štáb je zapsaný mezi laboratořemi kurzu a kód se načítá až po kliknutí', async () => {
+  const fs2 = await import('node:fs');
+  const { LABORATORE, labyLekce, validujLaboratore } = await import('../src/kurz-lab-engine.js');
+  const { STAB } = await import('../src/kurz-stab-registrace.js');
+  const kurz = nacti('../data/kurz.json');
+  const cti = f => fs2.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const lab = LABORATORE[STAB.id];
+  assert.ok(lab && lab.vlastniData, 'hra je v seznamu LABORATORE');
+  const modul = kurz.moduly.find(m => m.id === lab.modul);
+  assert.ok(modul && modul.lekce[lab.lekce - 1], 'hra patří k existující lekci');
+  assert.ok(labyLekce(lab.modul, lab.lekce).includes(STAB.id));
+  const data = nacti('../data/kurz-laboratore.json');
+  assert.deepEqual(data.laboratore[STAB.id], {}, 'v datech laboratoří má hra jen prázdný záznam');
+  assert.deepEqual(validujLaboratore(data), []);
+  assert.match(validujLaboratore({ laboratore: { ...data.laboratore, [STAB.id]: { nazev: 'x' } } }).join('\n'), /prázdný záznam/);
+  // Registrace nic staticky neimportuje a hru nenačítá úvodní stránka kurzu ani blok lekce před kliknutím.
+  assert.ok(!/^\s*import\s/m.test(cti('src/kurz-stab-registrace.js')), 'registrace bez statických importů');
+  for (const f of ['src/kurz.js', 'src/kurz-lab.js', 'src/kurz-lab-engine.js', 'src/kurz-laborator.js', 'kurz.html', 'kurz-laborator.html']) {
+    const s = cti(f);
+    assert.ok(!/from\s+['"]\.\/kurz-stab(-jadro|-brifinky)?\.js['"]/.test(s) && !/kurz-stab(-jadro|-brifinky)?\.(js|css)["']/.test(s.replace(/import\(['"][^'"]+['"]\)/g, '')), `${f} nesmí hru načítat staticky`);
+  }
+  assert.ok(!fs2.existsSync(new URL('../kurz-stab.html', import.meta.url)), 'samostatná stránka hry už není, vstup je kurz-laborator.html?lab=krizovy-stab');
 });

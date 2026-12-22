@@ -199,7 +199,7 @@ function brifinkyHtml(hra) {
             <div class="kur-stab-karta-hlava">
               <span class="kur-stab-avatar" aria-hidden="true">${e(k.jmeno.split(' ').map(s => s[0]).join(''))}</span>
               <div><strong class="kur-stab-jmeno">${e(k.jmeno)}</strong>${k.novy ? ' <span class="kur-stab-stitek">nově ve štábu</span>' : ''}<span class="kur-stab-role">${e(k.roleNazev)}</span></div>
-              ${zvuk && hra.zvuk && k.vety.some(v => hlasManifest.vety[v.id]) ? `<button type="button" class="kur-stab-male kur-stab-prehrat" data-stab-prehrat="${e(k.role)}" aria-label="Přehrát brífink: ${e(k.jmeno)}">Přehrát</button>` : ''}
+              ${zvuk && hra.zvuk && k.vety.some(zvukVety) ? `<button type="button" class="kur-stab-male kur-stab-prehrat" data-stab-prehrat="${e(k.role)}" aria-label="Přehrát brífink: ${e(k.jmeno)}">Přehrát</button>` : ''}
             </div>
             <p class="kur-stab-rec">${k.vety.map(v => e(v.text)).join(' ')}</p>
             <p class="kur-stab-data">${e(k.data)}</p>
@@ -416,6 +416,11 @@ function konecHtml(hra) {
 function hlasDostupny() {
   return !!(brif.hlas && brif.hlas.zaklad && hlasManifest && Object.keys(hlasManifest.vety || {}).length);
 }
+/** Nahrávka věty, jen když byl namluven přesně ten text, který hra ukazuje (po přepsání věty stará nahrávka mlčí). */
+function zvukVety(v) {
+  const z = hlasManifest?.vety?.[v.id];
+  return z && z.text === v.text ? z : null;
+}
 let prehravac = null;
 function zastavZvuk() {
   if (prehravac) { prehravac.pause(); prehravac = null; }
@@ -425,7 +430,7 @@ function prehraj(karta, tlacitko) {
   const bylo = tlacitko.dataset.hraje;
   zastavZvuk();
   if (bylo) return;
-  const soubory = karta.vety.map(v => hlasManifest.vety[v.id]?.soubor).filter(Boolean);
+  const soubory = karta.vety.map(v => zvukVety(v)?.soubor).filter(Boolean);
   if (!soubory.length) return;
   tlacitko.dataset.hraje = '1';
   tlacitko.textContent = 'Zastavit';
