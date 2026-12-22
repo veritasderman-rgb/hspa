@@ -56,7 +56,7 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
   - Výzvy „Vyzkoušejte si“ nesmějí vést na stránky pod heslem (`pojistovn*`, hlídá `jePodHeslem` a test proti `middleware.js`); vnější cíl je jen Nedovařený tapír. Laboratoře ani výzvy nepodmiňují certifikát.
   - **Barva v obrázcích kurzu**: jedinou výjimkou z pravidla „inkoust a tokeny, červená jen pro zvýraznění“ je škála `stupne/skala` s `ramp: "semafor"` (skutečné barvy značení potravin A až E, stejně jako ve videu). Barvu vždy říká i text pod škálou. Jinou rampu validace odmítne.
   - Úvodní stránka kurzu nesmí staticky importovat laboratoře, město ani three.js (dynamický import až u modulu, který je potřebuje).
-  - Dvě videa (jak-vznika-zmena L4-b, mereni-vykonu L3-d) říkají starší znění opravených vět; scénáře jsou opravené a nesou pole `pretocit`, nové namluvení čeká na vydavatele (`docs/kurz-nejistoty.md`).
+  - Videa, která říkala starší znění opravených vět (jak-vznika-zmena L4-b, mereni-vykonu L3-d, epidemiologie-cisla L5-b) nebo starý název modulu (determinanty-zdravi L3-a a L5-b), jsou od 22. 12. 2026 přetočená (`docs/kurz-nejistoty.md`). Při další opravě mluvené věty se přetáčí celé video jednou nahrávkou, ne jen věta.
 
 ## 2026-12-21 — Kauzovník: opravy 13 kauz podle primárních zdrojů z kurzu
 

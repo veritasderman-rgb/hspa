@@ -254,13 +254,14 @@ Oba moduly vznikly 22. 12. 2026 rozdělením jednoho textu; otevřené body auto
 - Při revizi 21. 12. 2026 se kapitola Institute of Medicine na ncbi.nlm.nih.gov a metodika na kdp.uzis.cz nenačetly přímo (ochrana proti robotům, nedostupný server), obsah byl ověřen z uložené kopie. Stránka zakonyprolidi.cz se přes nástroj pro čtení webu nenačetla, zákony byly staženy přímo.
 - Modul jména osob ani firem neobsahuje. Jmenují je ale odkazované materiály: článek webu [3] uvádí firmy sponzorující odborné společnosti, dokument ČLK [9] prezidenta komory, zprávy ČT24 [27] až [29] obžalované, obhájce a obě firmy, a název kauzy v Kauzovníku obsahuje názvy obou firem.
 
-## Videa, která po opravách textu čekají na nové namluvení (22. 12. 2026)
+## Videa přetočená po opravách textu (22. 12. 2026)
 
-Text lekcí byl opraven podle primárních zdrojů, namluvená videa říkají starší znění. Scénáře jsou opravené a nesou pole `pretocit`; nové namluvení je placená generace hlasu a rozhoduje o ní vydavatel.
+Text lekcí byl opraven podle primárních zdrojů a pět videí říkalo starší znění. Vydavatel přetočení odsouhlasil; videa jsou nově namluvená celá, každé jednou nahrávkou, a vyrenderovaná. Žádný scénář už nenese pole `pretocit`.
 
-- `kurz-jak-vznika-zmena-l4-b`: video říká „od ledna 2012 přibyly platby za nadstandardní péči“. Správně: zákonnou úpravu plateb za nadstandardní péči zavedla novela č. 298/2011 Sb. s účinností od 1. prosince 2011 (zdroj 28 modulu).
-- `kurz-mereni-vykonu-l3-d`: video říká „v letech 2019 až 2022“. Správně: kontrolovaným obdobím NKÚ byly roky 2018 až 2022 (zdroj 18 modulu).
-- `kurz-epidemiologie-cisla-l5-b` (doplněno 22. 12. 2026, druhé kolo iterací): video říká „Za rok 2025 je to tři a půl procenta“ a ukazuje kartu „rok 2025: 3,5 %“. Správně: průměr dvanácti měsíců roku 2025 je podle Eurostatu (stav dat k 16. 12. 2026) 2,0 % (zdroj 17 modulu). Přepis videa v `data/kurz-videa.json` zůstává podle namluveného znění.
+- `kurz-jak-vznika-zmena-l4-b`: zákonnou úpravu plateb za nadstandardní péči zavedla novela č. 298/2011 Sb. s účinností od 1. prosince 2011 (zdroj 28 modulu), dřív video říkalo „od ledna 2012“.
+- `kurz-mereni-vykonu-l3-d`: kontrolovaným obdobím NKÚ byly roky 2018 až 2022 (zdroj 18 modulu), dřív video říkalo „v letech 2019 až 2022“.
+- `kurz-epidemiologie-cisla-l5-b`: průměr dvanácti měsíců roku 2025 je podle Eurostatu (stav dat k 16. 12. 2026) 2,0 % (zdroj 17 modulu), dřív video říkalo 3,5 %. Když Eurostat data zpětně upraví, je třeba zkontrolovat i toto video.
+- `kurz-determinanty-zdravi-l3-a` a `kurz-determinanty-zdravi-l5-b`: videa odkazovala na modul pod názvem před rozdělením („Veřejné zdraví a prostředí“). Nově říkají „modul Prevence mimo ordinaci“, stejně jako text lekcí. Do té doby v kurzu zařazená nebyla.
 
 ## Rozpory v explainerech webu (data/explainers.json)
 
