@@ -1,6 +1,6 @@
 // Klikací mapa (schéma) pro kurz: řádky uzlů shora dolů, šipky mezi nimi,
-// po kliknutí na uzel krátké vysvětlení a odkaz na lekci nebo modul.
-// Uzly jsou tlačítka v HTML (čitelné i na mobilu), šipky dokresluje SVG
+// klepnutí na uzel otevře jeho lekci nebo modul v nové záložce, najetí myší nebo
+// fokus ukáže pod mapou krátké vysvětlení. Uzly jsou odkazy v HTML (čitelné i na mobilu), šipky dokresluje SVG
 // podle skutečné polohy uzlů (wireMapa, překreslí se při změně šířky).
 // Data map modulů: data/kurz-mapy.json, kontrola validujMapu v kurz-engine.js.
 
@@ -11,16 +11,22 @@ import { escapeHtml } from './kurz-engine.js';
  *         uzly: { id: { nazev, hodnota?, znacka?, skupina?, popis, cil?: { href, krok?, text }, souvisi?: [{ href, text }] } } }
  * volby.zvyraznit = skupina (např. číslo lekce), jejíž uzly se zvýrazní jako „tady jste“.
  */
-export function mapaHtml(mapa, { zvyraznit = null, napoveda = 'Klikněte na kterýkoli prvek obrázku.' } = {}) {
+export function mapaHtml(mapa, { zvyraznit = null, napoveda = 'Klepnutím na prvek otevřete lekci v nové záložce.' } = {}) {
   const uzel = (id) => {
     const u = mapa.uzly[id];
     if (!u) return '';
     const tady = zvyraznit !== null && u.skupina === zvyraznit;
-    return `<button type="button" class="kur-mapa-uzel${tady ? ' kur-mapa-uzel--tady' : ''}${u.hotovo ? ' kur-mapa-uzel--hotovo' : ''}" data-uzel="${escapeHtml(id)}" aria-pressed="false">
+    // Klepnutí na prvek otevře jeho lekci nebo modul rovnou v nové záložce. Prvky lekce, kterou
+    // čtenář právě čte, nikam nevedou: jsou to tlačítka a ukážou jen vysvětlení pod mapou.
+    const odkaz = u.cil && !tady;
+    const znacka = odkaz
+      ? `a href="${escapeHtml(u.cil.href)}" target="_blank" rel="noopener"`
+      : 'button type="button" aria-pressed="false"';
+    return `<${znacka} class="kur-mapa-uzel${tady ? ' kur-mapa-uzel--tady' : ''}${u.hotovo ? ' kur-mapa-uzel--hotovo' : ''}" data-uzel="${escapeHtml(id)}">
         ${u.znacka ? `<span class="kur-mapa-znacka">${escapeHtml(u.znacka)}${u.hotovo ? ' ✓' : ''}</span>` : ''}
         ${u.hodnota ? `<span class="kur-mapa-hodnota">${escapeHtml(u.hodnota)}</span>` : ''}
-        <span class="kur-mapa-nazev">${escapeHtml(u.nazev)}</span>
-      </button>`;
+        <span class="kur-mapa-nazev">${escapeHtml(u.nazev)}</span>${odkaz ? '<span class="kur-mapa-nove"> (otevře se v nové záložce)</span>' : ''}
+      </${odkaz ? 'a' : 'button'}>`;
   };
   return `<figure class="kur-mapa" data-mapa>
       <figcaption class="kur-mapa-hlava"><strong>${escapeHtml(mapa.titul)}</strong>${mapa.popis ? ` <span>${escapeHtml(mapa.popis)}</span>` : ''}</figcaption>
@@ -144,14 +150,22 @@ export function wireMapa(figura, mapa, { vyber = null } = {}) {
   const zvol = (id) => {
     const u = mapa.uzly[id];
     if (!u) return;
-    figura.querySelectorAll('[data-uzel]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.uzel === id)));
+    figura.querySelectorAll('[data-uzel]').forEach((b) => {
+      const vybrany = b.dataset.uzel === id;
+      b.classList.toggle('kur-mapa-uzel--vybrano', vybrany);
+      if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(vybrany));
+    });
     figura.querySelectorAll('.kur-mapa-cara').forEach(c => c.classList.toggle('kur-mapa-cara--aktivni', c.dataset.z === id || c.dataset.do === id));
     figura.dataset.vybrano = id;
     detail.innerHTML = detailHtml(u);
   };
   figura.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-uzel]');
-    if (b) zvol(b.dataset.uzel);
+    if (b) zvol(b.dataset.uzel); // odkaz se zároveň otevře v nové záložce, vysvětlení tu zůstane
+  });
+  figura.querySelectorAll('[data-uzel]').forEach((b) => {
+    b.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') zvol(b.dataset.uzel); });
+    b.addEventListener('focus', () => zvol(b.dataset.uzel));
   });
   const prekresli = () => {
     kresliHrany(figura, mapa);

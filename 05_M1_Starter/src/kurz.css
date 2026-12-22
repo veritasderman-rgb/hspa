@@ -290,7 +290,9 @@ details.kur-zdroje > summary { font-family: var(--sans); font-size: 14px; color:
 .kur-mapa-uzel { position: relative; flex: 0 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 3px; align-items: flex-start; text-align: left; padding: 9px 11px 10px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 5px; cursor: pointer; color: var(--ink); font-family: var(--sans); transition: transform .12s ease, box-shadow .12s ease; }
 .kur-mapa-uzel:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--ink); }
 .kur-mapa-uzel:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-.kur-mapa-uzel[aria-pressed="true"] { border-color: var(--red); box-shadow: 0 3px 0 var(--red); transform: translateY(-2px); }
+a.kur-mapa-uzel, a.kur-mapa-uzel:hover { text-decoration: none; }
+.kur-mapa-nove { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kur-mapa-uzel--vybrano { border-color: var(--red); box-shadow: 0 3px 0 var(--red); transform: translateY(-2px); }
 .kur-mapa-uzel--tady { background: var(--ink); color: var(--paper); }
 .kur-mapa-uzel--tady .kur-mapa-znacka, .kur-mapa-uzel--tady .kur-mapa-hodnota { color: var(--paper); }
 .kur-mapa-znacka { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--red); font-weight: 600; }

@@ -179,7 +179,7 @@ function renderUvod(data, postup, odemceno) {
     </section>
     <div id="kurUpoutavka" class="kur-upoutavka-misto"></div>
     ${finalniBlokHtml(moduly, postup, certifikaty)}
-    ${mapaHtml(mapaK, { napoveda: 'Klikněte na modul. Šipky ukazují, co na co navazuje.' })}
+    ${mapaHtml(mapaK, { napoveda: 'Šipky ukazují, co na co navazuje.' })}
     <div id="kurCesty">${cestyHtml(RAMEC?.cesty, nactiText(KLIC_CESTA), moduly, postup)}</div>
     <h2 class="kur-h2">Moduly popořadě</h2>
     ${kartaRamce('uvod', 'Než začnete: hráči, toky, druhy pravidel a rok ve zdravotnictví')}
@@ -386,7 +386,7 @@ function mapaKurzu(moduly, postup, odemceno) {
   }
   const radky = MAPA_KURZU.radky.map(r => ({ ...r, uzly: r.uzly.filter(id => uzly[id]) })).filter(r => r.uzly.length);
   return {
-    titul: 'Mapa kurzu', popis: `${velke(cislovkyModulu(moduly.length).moduly)} jako jeden obrázek systému. Klikněte na modul a uvidíte, o čem je.`,
+    titul: 'Mapa kurzu', popis: `${velke(cislovkyModulu(moduly.length).moduly)} jako jeden obrázek systému. Klepnutím modul otevřete v nové záložce.`,
     radky, uzly, hrany: MAPA_KURZU.hrany.filter(([a, b]) => uzly[a] && uzly[b]).map(([z, d, popis]) => ({ z, do: d, popis })),
   };
 }
@@ -562,7 +562,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
   // Mapa pod lekcí se opakuje, na telefonu je proto sbalená.
   const mapaLekce = (k) => {
     if (!mapa) return '';
-    const html = mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní vás přenesou jinam.' }, { zvyraznit: k.lekce, napoveda: 'Klikněte na prvek a přejděte do lekce, kde se probírá.' });
+    const html = mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní otevřou svou lekci v nové záložce.' }, { zvyraznit: k.lekce, napoveda: 'Klepnutím na prvek otevřete lekci, kde se probírá.' });
     return jeTelefon()
       ? `<details class="kur-kde" data-mapa-pro="${k.id}"><summary>Kde jsme na mapě modulu</summary>${html}</details>`
       : `<div class="kur-kde" data-mapa-pro="${k.id}"><h3 class="kur-cteni-nadpis">Kde jsme na mapě modulu</h3>${html}</div>`;
@@ -581,7 +581,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
           ${pokracovat ? `<a class="kur-zpet" href="${odkazKroku(kroky[1])}" data-krok="${kroky[1].id}">Od začátku</a>` : ''}
         </p>
         ${mesto ? `<div data-mesto-pro="prehled">${MESTO_KOD.mestoHtml(mesto)}</div>` : ''}
-        ${mapa ? `<div data-mapa-pro="prehled">${mapaHtml(mapa, { napoveda: 'Klikněte na prvek obrázku: ukáže, co znamená a ve které lekci se probírá.' })}</div>` : ''}
+        ${mapa ? `<div data-mapa-pro="prehled">${mapaHtml(mapa, { napoveda: 'Klepnutím na prvek otevřete v nové záložce lekci, kde se probírá.' })}</div>` : ''}
         <h2 class="kur-h2">Co vás čeká</h2>
         <ol class="kur-obsah-modulu">${kroky.slice(1).map(x => `
           <li><a href="${odkazKroku(x)}" data-krok="${x.id}"><span class="kur-obsah-text"><span class="kur-obsah-nazev">${escapeHtml(x.nazev)}</span>${x.otazka ? `<span class="kur-obsah-otazka">${nezlom(escapeHtml(x.otazka))}</span>` : ''}</span>${x.popis ? `<span class="kur-obsah-popis">${escapeHtml(x.popis)}</span>` : ''}</a></li>`).join('')}
@@ -993,7 +993,7 @@ async function init() {
   // zdroje (#…) a odkazy mimo kurz jdou dál normálně.
   $('kurObsah').addEventListener('click', (ev) => {
     const a = ev.target.closest('a[href]');
-    if (!a || a.dataset.krok || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    if (!a || a.target === '_blank' || a.dataset.krok || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     const url = new URL(a.getAttribute('href'), location.href);
     if (url.origin !== location.origin || !/\/kurz(\.html)?$/.test(url.pathname) || url.hash) return;
     ev.preventDefault();

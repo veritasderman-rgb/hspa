@@ -287,7 +287,7 @@ test('validujMapu: chytí citaci mimo text, číslo bez opory a lekci bez uzlu',
   assert.ok(validujMapu(x, m).some(c => c.includes('neznámý nebo stejný uzel')));
 });
 
-test('mapa: HTML má tlačítko na každý uzel, zvýrazní lekci a escapuje text', async () => {
+test('mapa: HTML má prvek na každý uzel, zvýrazní lekci a escapuje text', async () => {
   const { mapaHtml } = await import('../src/kurz-mapa.js');
   const mapa = {
     titul: 'T <i>', popis: 'P', radky: [{ stitek: 'Řádek', uzly: ['a', 'b'] }], hrany: [{ z: 'a', do: 'b' }],
@@ -297,6 +297,16 @@ test('mapa: HTML má tlačítko na každý uzel, zvýrazní lekci a escapuje tex
   assert.equal((html.match(/data-uzel="/g) || []).length, 2);
   assert.equal((html.match(/kur-mapa-uzel--tady/g) || []).length, 1);
   assert.ok(html.includes('A &lt;b&gt;') && html.includes('T &lt;i&gt;') && !html.includes('<b>'));
+});
+
+test('mapa: klepnutí na prvek otevře jeho lekci v nové záložce, prvek čtené lekce zůstává tlačítkem', async () => {
+  const { mapaHtml } = await import('../src/kurz-mapa.js');
+  const cil = n => ({ href: `kurz.html?m=x&k=l${n}`, krok: `l${n}`, text: `Otevřít lekci ${n}` });
+  const mapa = { titul: 'T', radky: [{ uzly: ['a', 'b'] }], hrany: [], uzly: { a: { nazev: 'A', skupina: 1, popis: 'x', cil: cil(1) }, b: { nazev: 'B', skupina: 2, popis: 'y', cil: cil(2) } } };
+  const html = mapaHtml(mapa, { zvyraznit: 2 });
+  assert.match(html, /<a href="kurz\.html\?m=x&amp;k=l1" target="_blank" rel="noopener"[^>]*data-uzel="a"/);
+  assert.match(html, /<button type="button" aria-pressed="false"[^>]*data-uzel="b"/);
+  assert.equal((mapaHtml(mapa).match(/target="_blank"/g) || []).length, 2);
 });
 
 /* ---------- Obrázky v textu lekcí ---------- */
