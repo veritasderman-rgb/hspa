@@ -14,7 +14,6 @@ function init() {
   renderFooter();
   const obsah = document.getElementById('kurLabObsah');
   const id = new URLSearchParams(location.search).get('lab');
-  if (id && LABORATORE[id]?.stranka) { location.replace(LABORATORE[id].stranka); return; }
   if (id && LABORATORE[id]) {
     document.title = `${LABORATORE[id].nazev} · Kurz · HSPA Monitor`;
     obsah.innerHTML = `
@@ -23,7 +22,8 @@ function init() {
       ${labHtml(id)}`;
     // Název už nese nadpis stránky, v bloku zůstává jen pro čtečky.
     obsah.querySelector('.kur-lab').classList.add('kur-lab--sama');
-    wireLab(obsah, id, { hned: true });
+    // Hra na vlastní stránce (LABORATORE[id].stranka) tu má jen blok s odkazem.
+    if (!LABORATORE[id].stranka) wireLab(obsah, id, { hned: true });
     return;
   }
   obsah.innerHTML = `
