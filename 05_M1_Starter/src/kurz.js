@@ -538,7 +538,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
           ${cileHtml(m, n => odkazKroku({ id: `l${n}` }))}
         </section>
         <p class="kur-start">
-          <a class="kur-tlacitko kur-tlacitko--odkaz kur-tlacitko--velke" href="${odkazKroku(pokracovat || kroky[1])}" data-krok="${(pokracovat || kroky[1]).id}">${pokracovat ? `Pokračovat: ${escapeHtml(pokracovat.nazev)}` : 'Začít první lekcí'} →</a>
+          <a class="kur-tlacitko kur-tlacitko--odkaz kur-tlacitko--velke" href="${odkazKroku(pokracovat || kroky[1])}" data-krok="${(pokracovat || kroky[1]).id}">${pokracovat ? `Pokračovat: ${escapeHtml(pokracovat.nazev)}` : 'Začít první lekcí'}&nbsp;→</a>
           ${pokracovat ? `<a class="kur-zpet" href="${odkazKroku(kroky[1])}" data-krok="${kroky[1].id}">Od začátku</a>` : ''}
         </p>
         ${mesto ? `<div data-mesto-pro="prehled">${MESTO_KOD.mestoHtml(mesto)}</div>` : ''}
