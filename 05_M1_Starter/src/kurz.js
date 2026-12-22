@@ -162,6 +162,7 @@ function renderUvod(data, postup, odemceno) {
       </ul>
       ${hotovo ? pruhPostupuHtml(moduly, postup) : ''}
     </section>
+    <div id="kurUpoutavka" class="kur-upoutavka-misto"></div>
     ${finalniBlokHtml(moduly, postup, certifikaty)}
     ${mapaHtml(mapaK, { napoveda: 'Klikněte na modul. Šipky ukazují, co na co navazuje.' })}
     <div id="kurCesty">${cestyHtml(RAMEC?.cesty, nactiText(KLIC_CESTA), moduly, postup)}</div>
@@ -169,7 +170,6 @@ function renderUvod(data, postup, odemceno) {
     ${kartaRamce('uvod', 'Než začnete: hráči, toky, druhy pravidel a rok ve zdravotnictví')}
     <ol class="kur-karty" aria-label="Moduly kurzu">${karty}</ol>
     ${kartaRamce('zaver', 'Na závěr: jeden případ napříč kurzem, napětí systému a otázky ke každé zprávě')}
-    <div id="kurUpoutavka"></div>
     ${odemceno ? '' : branaHtml('uvod')}
     ${oKurzuHtml(data)}
     ${soukromiHtml()}`;
@@ -186,7 +186,9 @@ function renderUvod(data, postup, odemceno) {
   nactiVidea().then(() => {
     const v = videoRamce(VIDEA);
     const misto = $('kurUpoutavka');
-    if (v && misto) misto.innerHTML = `<section class="kur-upoutavka" aria-label="Upoutávka kurzu"><h2 class="kur-h2">Kurz ve dvou minutách</h2>${videoHtml(v)}</section>`;
+    if (!misto) return;
+    misto.classList.remove('kur-upoutavka-misto'); // rezervované místo, aby stránka po načtení neposkočila
+    if (v) misto.innerHTML = `<section class="kur-upoutavka" aria-label="Upoutávka kurzu"><h2 class="kur-h2">Kurz za minutu</h2>${videoHtml(v)}</section>`;
   });
   if (!odemceno) wireBrana('uvod', () => renderUvod(data, nactiPostup(storage()), true));
 }
