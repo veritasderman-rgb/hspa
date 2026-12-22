@@ -1,15 +1,15 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-22T07:05:22.072Z",
+  "generated_at": "2026-12-22T10:22:45.466Z",
   "_doc": "Souvislosti — build-time znalostní graf indikátorů. Generuje scripts/build-souvislosti.js z indicators + system-model + legislativa + articles + claims + barometr. NEEDITOVAT ručně (přepíše refresh pipeline). Mapa indicator_id → { model, legislativa[], articles[], claims[], barometr }.",
   "counts": {
     "indicators_total": 271,
-    "indicators_with_links": 264,
+    "indicators_with_links": 266,
     "sources": {
       "system_model_nodes": 24,
       "legislativa_items": 22,
       "legislativa_plan_items": 10,
-      "articles_visible": 431,
+      "articles_visible": 432,
       "claims": 2107,
       "barometr": true
     }
@@ -6961,6 +6961,13 @@
           "title": "Hepatitida A za rok vyskočila z 5,8 na 29,9 případu na 100 tisíc, salmonelóz ubývá. Patnáct ukazatelů ochrany veřejného zdraví v jedné tabulce",
           "date": "2026-12-20",
           "rubric": "populace"
+        },
+        {
+          "id": "nakazy-z-jidla-a-klistat",
+          "slug": "clanek-nakazy-z-jidla-a-klistat.html",
+          "title": "Salmonelóz je od roku 2018 poloviční, klíšťová encefalitida se drží na 6,5 případu na 100 000 a hlášená borelióza loni skočila na 11 384, hlavně kvůli novému způsobu hlášení",
+          "date": "2026-12-22",
+          "rubric": "populace"
         }
       ],
       "claims": [
@@ -6995,6 +7002,17 @@
           "value": 6.2,
           "unit": "na 100 000 obyvatel",
           "as_of": 2024,
+          "relation": "exact"
+        },
+        {
+          "id": "nakazy-z-jidla-a-klistat--02",
+          "article": "clanek-nakazy-z-jidla-a-klistat.html",
+          "article_slug": "clanek-nakazy-z-jidla-a-klistat.html",
+          "quote": "V roce 2025 to bylo 6,5, tedy 707 případů",
+          "metric": "incidence klíšťové encefalitidy",
+          "value": 6.5,
+          "unit": "na 100 000",
+          "as_of": 2025,
           "relation": "exact"
         }
       ],
@@ -31480,9 +31498,114 @@
           "title": "Hepatitida A za rok vyskočila z 5,8 na 29,9 případu na 100 tisíc, salmonelóz ubývá. Patnáct ukazatelů ochrany veřejného zdraví v jedné tabulce",
           "date": "2026-12-20",
           "rubric": "populace"
+        },
+        {
+          "id": "nakazy-z-jidla-a-klistat",
+          "slug": "clanek-nakazy-z-jidla-a-klistat.html",
+          "title": "Salmonelóz je od roku 2018 poloviční, klíšťová encefalitida se drží na 6,5 případu na 100 000 a hlášená borelióza loni skočila na 11 384, hlavně kvůli novému způsobu hlášení",
+          "date": "2026-12-22",
+          "rubric": "populace"
         }
       ],
-      "claims": [],
+      "claims": [
+        {
+          "id": "nakazy-z-jidla-a-klistat--01",
+          "article": "clanek-nakazy-z-jidla-a-klistat.html",
+          "article_slug": "clanek-nakazy-z-jidla-a-klistat.html",
+          "quote": "V roce 2025 jich bylo 5 729, tedy 52,6 na 100 000 obyvatel",
+          "metric": "salmonelózy případů, na 100 000",
+          "value": 52.6,
+          "unit": "na 100 000",
+          "as_of": 2025,
+          "relation": "exact"
+        }
+      ],
+      "barometr": {
+        "commitments": [],
+        "statements": []
+      }
+    },
+    "strevni_infekce_bakterialni_incidence": {
+      "id": "strevni_infekce_bakterialni_incidence",
+      "name": "Bakteriální střevní infekce (vč. kampylobakteriózy) na 100 tisíc obyvatel",
+      "model": null,
+      "legislativa": [],
+      "articles": [
+        {
+          "id": "nakazy-z-jidla-a-klistat",
+          "slug": "clanek-nakazy-z-jidla-a-klistat.html",
+          "title": "Salmonelóz je od roku 2018 poloviční, klíšťová encefalitida se drží na 6,5 případu na 100 000 a hlášená borelióza loni skočila na 11 384, hlavně kvůli novému způsobu hlášení",
+          "date": "2026-12-22",
+          "rubric": "populace"
+        }
+      ],
+      "claims": [
+        {
+          "id": "nakazy-z-jidla-a-klistat--04",
+          "article": "clanek-nakazy-z-jidla-a-klistat.html",
+          "article_slug": "clanek-nakazy-z-jidla-a-klistat.html",
+          "quote": "klesl počet případů z 31 936 v roce 2018 na 19 657 v roce 2025, tedy ze 300,5 na 180,5 na 100 000",
+          "metric": "bakteriální střevní infekce A04, na 100 000",
+          "value": 180.5,
+          "unit": "na 100 000",
+          "as_of": 2025,
+          "relation": "exact"
+        },
+        {
+          "id": "nakazy-z-jidla-a-klistat--06",
+          "article": "clanek-nakazy-z-jidla-a-klistat.html",
+          "article_slug": "clanek-nakazy-z-jidla-a-klistat.html",
+          "quote": "13 027 případů kampylobakteriózy (A04.5)",
+          "metric": "kampylobakterióza A04.5 v roce 2025 podle tabulky SZÚ",
+          "value": 13027,
+          "unit": "případů",
+          "as_of": 2025,
+          "relation": "related"
+        }
+      ],
+      "barometr": {
+        "commitments": [],
+        "statements": []
+      }
+    },
+    "lymeska_borelioza_incidence": {
+      "id": "lymeska_borelioza_incidence",
+      "name": "Lymeská borelióza na 100 tisíc obyvatel",
+      "model": null,
+      "legislativa": [],
+      "articles": [
+        {
+          "id": "nakazy-z-jidla-a-klistat",
+          "slug": "clanek-nakazy-z-jidla-a-klistat.html",
+          "title": "Salmonelóz je od roku 2018 poloviční, klíšťová encefalitida se drží na 6,5 případu na 100 000 a hlášená borelióza loni skočila na 11 384, hlavně kvůli novému způsobu hlášení",
+          "date": "2026-12-22",
+          "rubric": "populace"
+        }
+      ],
+      "claims": [
+        {
+          "id": "nakazy-z-jidla-a-klistat--03",
+          "article": "clanek-nakazy-z-jidla-a-klistat.html",
+          "article_slug": "clanek-nakazy-z-jidla-a-klistat.html",
+          "quote": "V roce 2025 je jich 11 384, tedy 104,5 na 100 000",
+          "metric": "hlášená borelióza A69, na 100 000",
+          "value": 104.5,
+          "unit": "na 100 000",
+          "as_of": 2025,
+          "relation": "exact"
+        },
+        {
+          "id": "nakazy-z-jidla-a-klistat--05",
+          "article": "clanek-nakazy-z-jidla-a-klistat.html",
+          "article_slug": "clanek-nakazy-z-jidla-a-klistat.html",
+          "quote": "Za první pololetí 2025 se hlásilo 1 313 případů proti 1 237 v prvním pololetí 2024",
+          "metric": "borelióza A69, leden až červen 2025 (součet měsíců ISIN)",
+          "value": 1313,
+          "unit": "případů",
+          "as_of": 2025,
+          "relation": "related"
+        }
+      ],
       "barometr": {
         "commitments": [],
         "statements": []
