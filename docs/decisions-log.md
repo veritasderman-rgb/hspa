@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-22 — Kurz: samostatné prostředí „Linky“
+
+- **PR**: `claude/kurz-linky`
+- **Co**: `kurz.html` má vlastní vzhled (třída `kur-linky` na `<body>`, `src/kurz-linky.css`, písmo Overpass z vlastního serveru): tenká inkoustová lišta místo hlavičky a menu webu, linka lekcí vlevo (na telefonu nahoře), video a výklad jako dvě tlačítka, kvíz po jedné otázce, na úvodu plán šesti linek místo dřívější mapy kurzu a seznamu karet. Vydavatel návrh schválil. Laboratoře a Trasování na vlastních adresách a zbytek webu se nemění.
+- **Proč**: Prostředí má být optimalizované na učení: bez rušení, vždy jasné, kde čtenář je a co je dál.
+- **Důsledek**: Nevracet do kurzu menu webu, datumový proužek, velkou patičku ani karty modulů. Červená v kurzu znamená jen „tady jste“ a chybnou odpověď, ostatní akcenty nese barva linky. Kvíz je dál jeden formulář: vyhodnocuje, ukládá a posílá se najednou. Menu chybí, `renderModuleNav` se ale volá dál (popupy, značka, JSON-LD). `MAPA_KURZU` zůstává zdrojem linek.
+
 ## 2026-12-22 — Kurz: kratší cesta k textu na telefonu, slovníček, cesty podle rad pro praxi
 
 - **PR**: `claude/kurz-uceni`

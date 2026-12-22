@@ -1250,6 +1250,18 @@ Stejný flag respektují `finance-tile-fill`, `gap-progress-fill`, `av-bar-row-f
 
 ---
 
+## Kurz: prostředí „Linky“
+
+Platí jen pro `kurz.html` (`<body class="kur-linky">`, `src/kurz-linky.css` po `src/kurz.css`, mapa linek na úvodu
+`src/kurz-linky-mapa.js` + `.css`). `kurz-laborator.html` a `kurz-trasovani.html` dál používají jen `kurz.css`.
+
+- **Písmo** Overpass (`--serif` i `--sans`), `ascent-override` ho srovnává na střed řádku.
+- **Plochy**: inkoust (`--inkoust`: lišta, linka modulu, kvíz) a papír; oddělený blok = `--paper2` s rohem 20 px, bez rámečku a stínu. Na inkoustu se tokeny `--ink` a `--paper` obrátí.
+- **Červená** (`--tady`, na inkoustu `--tady-inkoust`) jen „tady jste“ a chybná odpověď. Hlídá `tests/kurz-linky.test.js`.
+- **Barva linky** (`--linka` na `.kur-modul`, z `BARVY_LINEK`): číslo modulu, podtržení odkazů a zvýraznění v obrázcích přes `--akcent`; ten uvnitř kurzu nahrazuje i `--red`, takže starší komponenty se přebarví samy.
+- **Zastávky** `.kur-bod`: hotovo = fajfka (`.kur-je-hotovo`), tady = červený střed (`.kur-je-tady`), kvíz = čtverec. Do 980 px je linka v lepivé hlavičce `.kur-osnova--lista`.
+- **Kvíz**: jeden formulář, vidět je jedna otázka; skryté otázky zůstávají ve stránce, proto rozpracované odpovědi přežijí návrat do lekce.
+
 ## Kurz: obrázky v textu lekcí a barevná výjimka „semafor“
 
 Obrázky lekcí kurzu (`data/kurz-grafiky.json`, kreslí `src/kurz-grafika.js`, styly `.kur-graf*` v `src/kurz.css`)

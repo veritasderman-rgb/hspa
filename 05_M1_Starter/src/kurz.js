@@ -558,7 +558,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
         <h2 class="kur-h1 kur-h1--krok" tabindex="-1"><span class="kur-sr">Lekce ${k.lekce} z ${m.lekce.length}: </span>${nezlom(escapeHtml(o.nadpis))}</h2>
         ${otazkaLekceHtml(o)}
         ${k.videa.length ? `<div class="kur-dve-cesty" role="group" aria-label="Jak chcete lekci projít">
-          <button type="button" class="kur-cesta-video" data-pustit aria-expanded="false" aria-controls="${escapeHtml(m.id)}-${k.id}-video"><span class="kur-cesta-znak" aria-hidden="true"></span><span data-pustit-text>Pustit video</span>, ${minut(k.cas.video)} min</button>
+          <button type="button" class="kur-cesta-video" data-pustit aria-expanded="false" aria-controls="${escapeHtml(m.id)}-${k.id}-video"><span class="kur-cesta-znak" aria-hidden="true"></span><span data-pustit-text data-text="Pustit video, ${minut(k.cas.video)} min">Pustit video, ${minut(k.cas.video)} min</span></button>
           <button type="button" class="kur-cesta-text" data-cist>Číst výklad, ${minut(k.cas.cteni)} min</button>
         </div>
         <div id="${escapeHtml(m.id)}-${k.id}-video" data-video-lekce hidden>${prehravacHtml(k.videa)}</div>` : ''}
@@ -624,7 +624,8 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     const video = obal.querySelector('video');
     obal.hidden = !otevrit;
     krok.querySelector('[data-pustit]').setAttribute('aria-expanded', String(otevrit));
-    krok.querySelector('[data-pustit-text]').textContent = otevrit ? 'Zavřít video' : 'Pustit video';
+    const popis = krok.querySelector('[data-pustit-text]');
+    popis.textContent = otevrit ? 'Zavřít video' : popis.dataset.text;
     if (otevrit) {
       video.focus({ preventScroll: true });
       video.play().catch(() => { /* přehrání spustí čtenář */ });

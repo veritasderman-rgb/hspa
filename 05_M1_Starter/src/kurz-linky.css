@@ -5,6 +5,7 @@
    Mapa linek na úvodu má vlastní soubor kurz-linky-mapa.css. */
 
 /* Overpass (SIL OFL, assets/fonts/LICENSE-Overpass.txt). Rozsahy znaků jsou stejné jako u písem v styles.css.
+   Středová tečka (U+00B7) chybí schválně: v Overpassu ji kerning lepí na další slovo, bere se proto ze záložního písma.
    ascent/descent-override srovnává písmo na střed řádku, jinak sedí v tlačítkách a kroužcích vysoko. */
 @font-face {
   font-family: 'Overpass'; font-style: normal; font-weight: 100 900; font-display: swap;
@@ -16,7 +17,7 @@
   font-family: 'Overpass'; font-style: normal; font-weight: 100 900; font-display: swap;
   ascent-override: 93%; descent-override: 33%; line-gap-override: 0%;
   src: url('../assets/fonts/overpass-latin-wght-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  unicode-range: U+0000-00B6,U+00B8-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
 /* ---------- Tokeny ---------- */
@@ -54,7 +55,8 @@ html.kur-linky-koren { scroll-padding-top: 76px; scroll-behavior: auto; }
 /* ---------- Hlavička a patička ---------- */
 .kur-linky .skip-link { font-size: 16px; padding: 12px 18px; top: -60px; }
 .kur-linky .skip-link:focus { top: 0; }
-.kur-linky header.kur-hlava { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px 28px; height: var(--hlava); padding: 0 24px 0 32px; border: 0; background: var(--inkoust); color: var(--na-inkoustu); }
+.kur-linky header.kur-hlava { position: sticky; top: 0; z-index: 60; display: flex; flex-flow: row nowrap; align-items: center; justify-content: flex-start; gap: 12px 28px; height: var(--hlava); padding: 0 24px 0 32px; border: 0; background: var(--inkoust); color: var(--na-inkoustu); }
+.kur-linky .kur-hlava .brand { flex: none; width: auto; }
 .kur-linky .kur-hlava .brand-link { gap: 11px; min-height: 44px; align-items: center; }
 .kur-linky .kur-hlava .brand-compass svg { width: 30px; height: 30px; }
 .kur-linky .kur-hlava .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
@@ -77,14 +79,15 @@ html.kur-linky-koren { scroll-padding-top: 76px; scroll-behavior: auto; }
 /* ---------- Text ---------- */
 .kur-linky .kur-stranka { max-width: 1240px; padding: 40px 28px 72px; }
 .kur-linky .kur-stranka * { text-transform: none !important; }
-.kur-linky .kur-stranka p, .kur-linky .kur-stranka li, .kur-linky .kur-stranka dd { font-size: 19px; line-height: 1.58; }
+/* Krizový štáb má vlastní hustší sazbu, velikost běžného textu se na něj nepřenáší. */
+.kur-linky .kur-stranka :is(p, li, dd):where(:not(.kur-stab *)) { font-size: 19px; line-height: 1.58; }
 .kur-linky .kur-stranka a:not([class]):not(.kur-linky-mapa *) { color: var(--ink); text-decoration-color: var(--akcent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .kur-linky .kur-h1 { font-size: clamp(31px, 3.6vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -.017em; margin: 0 0 16px; text-wrap: balance; }
 .kur-linky .kur-h2 { font-size: 25px; line-height: 1.25; font-weight: 800; margin: 44px 0 14px; }
 .kur-linky .kur-h3 { font-size: 18px; line-height: 1.35; font-weight: 700; }
 .kur-linky .kur-kicker { font-size: 17px !important; line-height: 1.4; font-weight: 600; letter-spacing: 0; color: var(--ink-mut); margin: 0 0 8px; }
 .kur-linky .kur-stranka .kur-perex { font-size: 22px; line-height: 1.42; font-weight: 500; max-width: 720px; }
-.kur-linky :is(.kur-omyl-stitek, .kur-zkus-nadpis, .kur-zkus-druh, .kur-mapa-stitek, .kur-mapa-znacka, .kur-mapa-kicker, .kur-cesta-modul, .kur-lab-stitek, .kur-lab-kicker, .kur-lab-dok-nadpis, .kur-stab-kicker, .kur-stab-h4, .kur-stab-stitek, .kur-stab-scenar-stitek, .kur-graf-tabulka thead th) { letter-spacing: 0; }
+.kur-linky :is(.kur-omyl-stitek, .kur-zkus-nadpis, .kur-zkus-druh, .kur-mapa-stitek, .kur-mapa-znacka, .kur-mapa-kicker, .kur-cesta-modul, .kur-lab-stitek, .kur-lab-kicker, .kur-lab-dok-nadpis, .kur-lab-uloha-cislo, .kur-lab-cisla dt, .kur-stab-kicker, .kur-stab-h4, .kur-stab-stitek, .kur-stab-scenar-stitek, .kur-graf-tabulka thead th) { letter-spacing: 0; }
 .kur-linky .kur-ref { font-weight: 600; font-size: 12px; }
 .kur-linky .kur-stranka :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .kur-linky .kur-stranka :is(h1, h2, h3, p)[tabindex="-1"]:focus { outline: none; }
@@ -281,7 +284,7 @@ html.kur-linky-koren { scroll-padding-top: 76px; scroll-behavior: auto; }
 .kur-linky .kur-obsah-modulu a:hover .kur-obsah-nazev { text-decoration: underline; text-underline-offset: 4px; }
 .kur-linky :is(.kur-obsah-otazka, .kur-obsah-popis) { font-size: 16px; }
 .kur-linky .kur-obsah-popis { padding-top: 7px; }
-.kur-linky .kur-cisla { gap: 14px; background: none; border: 0; }
+.kur-linky .kur-cisla { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; background: none; border: 0; }
 .kur-linky .kur-cislo { background: var(--paper2); border-radius: 16px; padding: 18px 20px; }
 .kur-linky .kur-cislo-hodnota { font-size: 28px; font-weight: 800; }
 .kur-linky .kur-cislo-popis { font-size: 16px; }
@@ -500,7 +503,7 @@ html.kur-linky-koren { scroll-padding-top: 76px; scroll-behavior: auto; }
   .kur-linky header.kur-hlava { gap: 14px; }
   .kur-linky .kur-hlava .brand-title { font-size: 17px; }
   .kur-hlava-mapa { font-size: 16px; }
-  .kur-linky .kur-stranka p, .kur-linky .kur-stranka li, .kur-linky .kur-stranka dd, .kur-linky .kur-oddil > p { font-size: 18px; line-height: 1.55; }
+  .kur-linky .kur-stranka :is(p, li, dd):where(:not(.kur-stab *)), .kur-linky .kur-oddil > p { font-size: 18px; line-height: 1.55; }
   .kur-linky .kur-stranka .kur-perex { font-size: 20px; }
   .kur-linky .kur-krok { padding-top: 26px; }
   .kur-linky .kur-h1 { font-size: 31px; }
