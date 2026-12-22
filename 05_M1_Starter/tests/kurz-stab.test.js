@@ -356,6 +356,7 @@ test('data: každý scénář má všechny události popsané a každé opatřen
 
 import {
   novyStab, vymenyKola, brifinky, zapisRozhodnuti, doporuceni, vyhovel, kosRole, textVymeny, vsechnyVety, validujBrifinky, ZAVAZNOST,
+  pohnuloSe, BEZE_ZMENY,
 } from '../src/kurz-stab-brifinky.js';
 
 const brif = nacti('../data/kurz-stab-brifinky.json');
@@ -433,7 +434,17 @@ for (const sc of data.scenare) {
             assert.equal(karta.kos, kos);
             for (const v of karta.vety.filter(x => x.druh === 'stav')) assert.ok(v.id.startsWith(`${karta.osoba}/stav/${kos}/`), `${v.id} × koš ${kos}`);
             if (k.kolo === 1) assert.equal(karta.vety[0].druh, 'uvod');
-            else assert.ok(karta.vety.some(v => v.druh === 'stav' || v.druh === 'obecne'), `kolo ${k.kolo}, ${karta.osoba}: chybí věta o stavu`);
+            else assert.ok(karta.vety.some(v => v.druh === 'stav' || v.druh === 'obecne' || v.druh === 'pohyb'), `kolo ${k.kolo}, ${karta.osoba}: chybí věta o stavu`);
+            // Když se číslo v datovém řádku od minula pohnulo, nesmí zaznít „beze změny“ ani jiná věta, že se nic nezměnilo.
+            if (pohnuloSe(karta.role, k.stavPred)) {
+              for (const v of karta.vety.filter(x => x.druh === 'obecne')) {
+                assert.ok(!BEZE_ZMENY.test(v.text), `seed ${seed}, kolo ${k.kolo}, ${karta.osoba}: „${v.text}“ zaznělo, i když se číslo pohnulo (${karta.data})`);
+              }
+              assert.ok(!karta.vety.some(v => /beze změny/i.test(v.text) && v.druh !== 'doporuceni'), `seed ${seed}, kolo ${k.kolo}, ${karta.osoba}: „beze změny“ při změně hodnoty`);
+            }
+            for (const v of karta.vety.filter(x => x.druh === 'pohyb')) {
+              assert.ok(v.id.startsWith(`${karta.osoba}/pohyb/`));
+            }
             if (karta.novy) assert.equal(karta.vety[0].druh, 'nastup');
             // Doporučení dává smysl: přidat jde jen to, co neplatí, ubrat jen to, co platí.
             const d = karta.doporuceni;
@@ -511,6 +522,39 @@ test('brífinky: doporučení je čistá funkce stavu a brifinky nemění vstup'
   assert.deepEqual(a, b);
   assert.equal(JSON.stringify(stab), kopie);
   for (const o of brif.osoby) assert.deepEqual(doporuceni(o, stav, data), doporuceni(o, stav, data));
+});
+
+test('brífinky: věta „beze změny“ nezazní v kole, kdy se číslo poradce pohnulo', () => {
+  // Banka: každý poradce má věty pro pohyb uvnitř pásma a seznam obecných vět, které o změně nic netvrdí.
+  for (const o of brif.osoby) {
+    assert.ok(o.vety.pohyb.length >= 8, `${o.id}: věty pro pohyb`);
+    assert.ok(o.vety.obecne_vzdy.length >= 1);
+    o.vety.obecne.forEach((t, i) => assert.equal(BEZE_ZMENY.test(t), !o.vety.obecne_vzdy.includes(i), `${o.id}/obecne/${i}: „${t}“ musí být buď věta beze změny, nebo v obecne_vzdy`));
+    for (const t of o.vety.pohyb) assert.ok(!/beze změny/i.test(t), `${o.id}: věta o pohybu říká beze změny`);
+  }
+  // Nové věty nejsou namluvené: přehrávač je podle manifestu nenajde, a tedy nepustí cizí nahrávku.
+  const hlas = nacti('../data/kurz-stab-hlas.json');
+  assert.ok(!Object.keys(hlas.vety).some(id => id.includes('/pohyb/')), 'věty o pohybu nemají zvuk, dokud je vydavatel nenechá namluvit');
+  assert.equal(brif.hlas.zaklad, null);
+  // pohnuloSe měří to, co hráč vidí v datovém řádku.
+  const zaklad = { historie: [{ rust: 0, zmenaDuvery: 0, obsazenost: 0.3, luzka: 100, cenaEkonomika: 0.5, trasovaniStiha: 1, nasyceneTesty: 0 }, { rust: 0.004, zmenaDuvery: 0.04, obsazenost: 0.3, luzka: 100, cenaEkonomika: 0.5, trasovaniStiha: 1, nasyceneTesty: 0 }] };
+  for (const r of brif.role) assert.equal(pohnuloSe(r.id, zaklad), false, `${r.id}: nic se nepohnulo`);
+  const pohyb = { historie: [zaklad.historie[0], { rust: -0.12, zmenaDuvery: -9.3, obsazenost: 0.34, luzka: 113, cenaEkonomika: 0.62, trasovaniStiha: 0.91, nasyceneTesty: 2 }] };
+  for (const r of brif.role) assert.equal(pohnuloSe(r.id, pohyb), true, `${r.id}: číslo se pohnulo`);
+  assert.equal(pohnuloSe('komunikace', { historie: [] }), false);
+  // Hra: po vyčerpání koše a pohybu čísla přijde věta o pohybu, ne obecná věta beze změny.
+  let pohybu = 0, bezeZmeny = 0;
+  for (const sc of data.scenare) for (const [, hrac] of Object.entries(HRACI)) for (const seed of SEEDY) {
+    const { kola } = hraSeStabem(sc.id, seed, hrac);
+    for (const k of kola) for (const karta of k.karty) {
+      const hnulo = pohnuloSe(karta.role, k.stavPred);
+      for (const v of karta.vety) {
+        if (v.druh === 'pohyb') { pohybu++; assert.ok(hnulo, `${v.id}: věta o pohybu zazněla, i když se číslo nepohnulo`); }
+        if (v.druh === 'obecne' && BEZE_ZMENY.test(v.text)) { bezeZmeny++; assert.ok(!hnulo, `seed ${seed}, kolo ${k.kolo}: „${v.text}“ při pohybu čísla (${karta.data})`); }
+      }
+    }
+  }
+  assert.ok(pohybu > 0, 'věty o pohybu se ve hře opravdu používají');
 });
 
 test('brífinky: manifest zvuku odkazuje jen na existující věty a zvuk je ve výchozím stavu vypnutý', () => {

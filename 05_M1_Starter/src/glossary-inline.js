@@ -47,6 +47,31 @@ export function enhanceInlineGlossary(terms, root) {
 }
 
 /**
+ * Rozšíří hesla o skloněné tvary (pole `aliases`) a o variantu s velkým
+ * počátečním písmenem. Matcher hledá přesný tvar, takže bez toho by heslo
+ * „incidence“ nenašlo větu začínající „Incidence“ ani tvar „incidenci“.
+ * Alias nese `canonical` (klíč hesla): první výskyt se počítá na heslo, ne na tvar.
+ *
+ * @param {Array<{key:string, aliases?:string[]}>} terms
+ * @returns {Array<object>}
+ */
+export function expandGlossaryAliases(terms) {
+  const out = [];
+  for (const t of terms || []) {
+    if (!t || !t.key) continue;
+    const forms = new Set([t.key, ...(Array.isArray(t.aliases) ? t.aliases : [])]);
+    for (const f of [...forms]) {
+      if (f && /^[a-záčďéěíňóřšťúůýž]/.test(f)) forms.add(f[0].toUpperCase() + f.slice(1));
+    }
+    for (const f of forms) {
+      if (!f) continue;
+      out.push(f === t.key ? { ...t, display: t.key } : { ...t, key: f, canonical: t.key, display: t.key });
+    }
+  }
+  return out;
+}
+
+/**
  * Seřadí termíny tak, aby delší (např. "NIS2") byly před kratšími ("NIS").
  *
  * @param {Array<{key:string}>} terms

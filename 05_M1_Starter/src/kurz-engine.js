@@ -78,6 +78,22 @@ export function textSOdkazy(text, modulId, zdrojeIds, cilLekce = null) {
 }
 
 /**
+ * Nezlomitelné mezery v hotovém HTML: mezi skupinami číslic („1 477 271“) a mezi číslem
+ * a jednotkou („46,0 %“, „20 Kč“, „18,6 mld.“) a mezi dnem a měsícem („31. října“). Bez nich se číslo na úzké obrazovce zalomí
+ * uprostřed nebo zůstane jednotka sama na dalším řádku. Mění jen text mimo značky, data
+ * (a tedy citace map, obrázků a videí) zůstávají s obyčejnou mezerou.
+ */
+export function nezlom(html) {
+  return String(html ?? '').split(/(<[^>]*>)/).map((kus) => {
+    if (kus.startsWith('<')) return kus;
+    return kus
+      .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
+      .replace(/(\d) (?=(?:%|Kč|mld\.|mil\.|tis\.|procent[aůy]?(?![a-záčďéěíňóřšťúůýž])))/g, '$1\u00a0')
+      .replace(/(\d{1,2}\.) (?=(?:ledna|února|března|dubna|května|června|července|srpna|září|října|listopadu|prosince)(?![a-záčďéěíňóřšťúůýž]))/g, '$1\u00a0');
+  }).join('');
+}
+
+/**
  * Cíl odkazu na lekci pro textSOdkazy: adresa lekce (krok l<n>) nebo přehledu modulu.
  * Zamčený cílový modul vede vždy na svůj přehled; odkaz uvnitř téhož modulu nese `krok`,
  * aby se přepnul bez načtení. Neznámý modul nebo lekce mimo rozsah = null (zůstane text).
@@ -500,7 +516,8 @@ export function validujMapu(mapa, modul) {
     else if (!text(u.lekce).includes(u.citace)) err(`uzel ${id}: citace není doslova v textu lekce ${u.lekce}`);
     else if (u.hodnota) {
       const cisla = u.hodnota.match(/\d+(?:[,.]\d+)?/g) || [];
-      for (const c of cisla) if (!u.citace.includes(c)) err(`uzel ${id}: číslo ${c} z hodnoty není v citaci`);
+      // Číslo stojí v citaci číslicí, nebo jako číslovka do dvaceti slovem („je čtrnáct“ → 14).
+      for (const c of cisla) if (!u.citace.includes(c) && !cislovkyV(u.citace).includes(c)) err(`uzel ${id}: číslo ${c} z hodnoty není v citaci`);
     }
   }
   lekce.forEach((_, i) => { if (!pokryte.has(i + 1)) err(`lekce ${i + 1} nemá v mapě žádný uzel`); });
@@ -742,6 +759,18 @@ const TVAR_OBRAZKU = {
 const normCisla = s => String(s).replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').replace(/\u00a0/g, ' ');
 const cislaV = s => normCisla(s).match(/\d+(?:[,.]\d+)?/g) || [];
 
+// Číslovky do dvaceti zapsané slovem. Text lekce píše malá čísla slovy („v pěti případech“),
+// obrázek je vedle ostatních hodnot ukazuje číslicí. Obrázek smí použít číslici, když v textu
+// téže lekce stojí odpovídající číslovka; jiné číslo než to z textu se do obrázku nedostane.
+const CISLOVKY = [
+  [1, 'jeden|jedna|jedno|jednu|jednoho|jedné|jednom|jedním|jednou'], [2, 'dva|dvě|dvou|dvěma'], [3, 'tři|tří|třem|třech|třemi'],
+  [4, 'čtyři|čtyř|čtyřem|čtyřech|čtyřmi'], [5, 'pět|pěti'], [6, 'šest|šesti'], [7, 'sedm|sedmi'], [8, 'osm|osmi'], [9, 'devět|devíti'],
+  [10, 'deset|deseti'], [11, 'jedenáct|jedenácti'], [12, 'dvanáct|dvanácti'], [13, 'třináct|třinácti'], [14, 'čtrnáct|čtrnácti'],
+  [15, 'patnáct|patnácti'], [16, 'šestnáct|šestnácti'], [17, 'sedmnáct|sedmnácti'], [18, 'osmnáct|osmnácti'], [19, 'devatenáct|devatenácti'], [20, 'dvacet|dvaceti'],
+].map(([n, tvary]) => [String(n), new RegExp(`(?<![a-záčďéěíňóřšťúůýž])(?:${tvary})(?![a-záčďéěíňóřšťúůýž])`, 'i')]);
+/** Čísla, která text obsahuje jako číslovku slovem (jen 1 až 20). */
+export const cislovkyV = s => CISLOVKY.filter(([, re]) => re.test(String(s))).map(([n]) => n);
+
 /** Chyby jednoho obrázku proti textu jeho lekce (bez předpony). */
 export function chybyObrazku(o, modul) {
   const chyby = [];
@@ -755,9 +784,10 @@ export function chybyObrazku(o, modul) {
   if (typeof o.zdroj !== 'string' || !o.zdroj.trim()) chyby.push('chybí zdroj');
   if (!o.data || typeof o.data !== 'object' || Array.isArray(o.data)) { chyby.push('chybí data'); return chyby; }
   if (TVAR_OBRAZKU[o.typ]) chyby.push(...TVAR_OBRAZKU[o.typ](o.data));
-  // Každé číslo v titulku a v datech musí stát v textu téže lekce
+  // Každé číslo v titulku a v datech musí stát v textu téže lekce, číslicí nebo číslovkou do dvaceti
   // (value, col, row, s a level jsou jen pro kreslení).
-  const vTextu = new Set(cislaV(bezZnacek(odstavce.join('\n'))));
+  const textLekce = bezZnacek(odstavce.join('\n'));
+  const vTextu = new Set([...cislaV(textLekce), ...cislovkyV(textLekce)]);
   const texty = [];
   const projdi = v => {
     if (typeof v === 'string') texty.push(v);

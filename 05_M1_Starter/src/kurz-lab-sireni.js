@@ -75,7 +75,7 @@ export function spust(plocha, lab, { id, storage } = {}) {
   const uloha = () => lab.ulohy.find(u => u.id === stav.uloha) || null;
   const uloz = () => ulozStav(sklad, id, { uloha: stav.uloha, nastaveni: stav.nastaveni, splneno: stav.splneno, hotove: stav.hotove });
 
-  const hodnotaText = (k, v) => (k === 'r0' ? desetinne(v) : k === 'od' ? `${v}. den` : `${desetinne(v, k === 'imunni' ? 1 : 0)} %`);
+  const hodnotaText = (k, v) => (k === 'r0' ? desetinne(v) : k === 'od' ? `${v}. den` : `${desetinne(v, k === 'imunni' ? 1 : 0)}\u00a0%`);
 
   plocha.innerHTML = `
     <aside class="kur-lab-upozorneni"><strong>Než začnete:</strong> ${e(lab.upozorneni)}</aside>

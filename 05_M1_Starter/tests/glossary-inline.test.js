@@ -98,3 +98,26 @@ test('findFirstOccurrences: zachází s regex meta znaky v klíči', () => {
   const out = findFirstOccurrences('Zkratka C.S.S. patří sem.', sorted, used);
   assert.equal(out.length, 1);
 });
+
+// ===== Skloněné tvary a velké počáteční písmeno (kurz, vyhláška) =====
+
+test('expandGlossaryAliases: přidá aliasy a variantu s velkým písmenem, alias nese canonical', async () => {
+  const { expandGlossaryAliases } = await import('../src/glossary-inline.js');
+  const out = expandGlossaryAliases([{ key: 'incidence', short_def: 'x', aliases: ['incidenci'] }, { key: 'OECD', short_def: 'y' }]);
+  const klice = out.map(t => t.key);
+  assert.deepEqual(klice.sort(), ['Incidence', 'Incidenci', 'OECD', 'incidence', 'incidenci'].sort());
+  assert.equal(out.find(t => t.key === 'Incidenci').canonical, 'incidence');
+  assert.equal(out.find(t => t.key === 'incidence').canonical, undefined);
+  assert.equal(out.find(t => t.key === 'Incidence').short_def, 'x');
+});
+
+test('expandGlossaryAliases: věta začínající pojmem se najde a heslo se počítá jen jednou', async () => {
+  const { expandGlossaryAliases } = await import('../src/glossary-inline.js');
+  const terms = sortTermsByLengthDesc(expandGlossaryAliases([{ key: 'incidence', short_def: 'x', aliases: ['incidenci'] }]));
+  const used = new Set();
+  const prvni = findFirstOccurrences('Incidence počítá nové případy za období.', terms, used);
+  assert.equal(prvni.length, 1);
+  assert.equal(prvni[0].match, 'Incidence');
+  const druhy = findFirstOccurrences('Hrubou incidenci nelze srovnávat.', terms, used);
+  assert.equal(druhy.length, 0, 'druhý tvar téhož hesla se už neobaluje');
+});

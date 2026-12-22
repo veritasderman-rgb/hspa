@@ -5,7 +5,11 @@
 // kontrola validujGrafiky v kurz-engine.js, vzhled .kur-graf* v kurz.css.
 // Každý obrázek nese údaje i jako text (seznam, tabulka), kresba je aria-hidden.
 
-import { escapeHtml as e } from './kurz-engine.js';
+import { escapeHtml, nezlom } from './kurz-engine.js';
+
+// Text v obrázku: číslo se nesmí zalomit uprostřed ani před jednotkou („20 %“, „1 477 271“),
+// znak paragrafu nesmí zůstat na konci řádku bez čísla.
+const e = s => nezlom(escapeHtml(s)).replace(/§ (?=\d)/g, '§\u00a0');
 
 const cislo = v => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
 const pct = (v, max) => (max > 0 ? Math.max(0, Math.min(100, (cislo(v) / max) * 100)) : 0);

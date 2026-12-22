@@ -467,6 +467,117 @@ const DALSI = {
 };
 for (const o of osoby) o.vety.dalsi = DALSI[o.id];
 
+// Věty pro kolo, kdy se číslo v datovém řádku od minula pohnulo, ale stav zůstal ve stejném koši
+// a tři věty koše už zazněly. Neříkají směr ani velikost změny (ty ukazuje datový řádek) a netvrdí,
+// že se nic nezměnilo. Bez nich hra sahala po obecné větě „beze změny“ i ve chvíli, kdy důvěra
+// klesla o devět bodů.
+const POHYB = {
+  alma: [
+    'Počty se od minula pohnuly, obrázek jako celek zůstává stejný.',
+    'Číslo je jiné než minule, hodnotím ho ale stejně jako před čtrnácti dny.',
+    'Hlášení se posunulo, na mém hodnocení situace to nic nemění.',
+    'Vidíte jiné číslo než před čtrnácti dny, pořád ale ve stejném pásmu.',
+    'Posun v datech beru na vědomí, závěr z minula platí dál.',
+    'Čísla se hýbou, zatím ne tolik, abych situaci popsala jinak.',
+    'Proti minulému hlášení je tam rozdíl, přehled vám ukáže jaký.',
+    'Rozdíl proti minulu v přehledu vidíte, do jiné kategorie nás neposouvá.',
+  ],
+  kvido: [
+    'V terénu se počty pohnuly, povaha situace je ale stejná.',
+    'Ohniska hlásí jiná čísla než minule, obraz se tím nemění.',
+    'Pohyb v číslech vidím, pořád jsme ale ve stejné situaci.',
+    'Čísla z okresů se posunula, na mapě ohnisek to nic zásadního nemění.',
+    'Je to jiné číslo než minule a stejný příběh.',
+    'Rozdíl proti minulému hlášení je v přehledu, můj popis situace platí dál.',
+    'Hygiena hlásí posun v počtech, ne změnu situace.',
+    'Něco se pohnulo, ale ne tolik, abych musel přepisovat hlášení.',
+  ],
+  oto: [
+    'Obsazenost se od minula pohnula, režim nemocnic zůstává stejný.',
+    'Na lůžkách je jiné číslo než minule, pásmo se nezměnilo.',
+    'Počet obsazených lůžek se posunul, pořád platí, co jsem hlásil.',
+    'Lůžka se hýbou, nemocnice ale jedou ve stejném režimu jako minule.',
+    'Rozdíl proti minulu vidíte v přehledu, moje hodnocení lůžek se nemění.',
+    'Čísla z nemocnic jsou jiná než před čtrnácti dny, situace stejná.',
+    'Posun na lůžkách beru na vědomí, na stupni zátěže nic nemění.',
+    'Obsazenost není tam, kde byla minule, hodnotím ji ale stejně.',
+  ],
+  dora: [
+    'Na odděleních se čísla pohnula, služby ale drží ve stejném režimu.',
+    'Pacientů je jiný počet než minule, pro personál se tím nic nemění.',
+    'Čísla se posunula, zátěž lidí hodnotím stejně jako minule.',
+    'Rozdíl proti minulému hlášení tam je, směny ale stavíme stejně.',
+    'V nemocnicích se něco pohnulo, pořád jsme ve stejném pásmu.',
+    'Je to jiné číslo než před čtrnácti dny a stejná služba.',
+    'Posun vidíte v přehledu. Za personál platí, co jsem říkala.',
+    'Obsazenost se změnila, moje zpráva o lidech na odděleních ne.',
+  ],
+  ema: [
+    'Účet za poslední kolo je jiný než minule, řádově ale stejný.',
+    'Náklady se pohnuly, moje hodnocení zátěže zůstává.',
+    'Číslo v přehledu se změnilo, pásmo, ve kterém se pohybujeme, ne.',
+    'Ztráta výkonu se posunula, pořád platí můj odhad z minula.',
+    'Je tam rozdíl proti minulému kolu, na celkovém obrázku nic nemění.',
+    'Ekonomická čísla se hýbou, ne tolik, abych přepisovala odhad.',
+    'Náklady nejsou stejné jako minule, zátěž hodnotím stejně.',
+    'Posun v účtu vidíte sami, kategorie zůstává.',
+  ],
+  leo: [
+    'Firmy hlásí jiná čísla než minule, nálada je ale stejná.',
+    'Ztráty se pohnuly, pro podniky se tím situace nemění.',
+    'Číslo je jiné, stížnosti stejné jako před čtrnácti dny.',
+    'Posun v nákladech tam je, podnikatelé ho zatím neberou jako změnu.',
+    'Výkon se proti minulu posunul, pořád jsme ve stejném pásmu.',
+    'V přehledu vidíte rozdíl, od firem slyším totéž co minule.',
+    'Čísla se hýbou, na stavu byznysu to zatím nic nemění.',
+    'Účet firem je jiný než minule, moje hodnocení ne.',
+  ],
+  viki: [
+    'Důvěra se od minula pohnula, pásmo zůstává stejné.',
+    'Číslo důvěry je jiné než minule, nálada veřejnosti se tím nepřeklopila.',
+    'V průzkumech je posun, pořád ale platí, co jsem říkala.',
+    'Důvěra není tam, kde byla před čtrnácti dny, hodnotím ji ale stejně.',
+    'Posun v důvěře vidíte v přehledu, moje hodnocení se nemění.',
+    'Čísla z průzkumů se hýbou, obrázek jako celek ne.',
+    'Proti minulému hlášení je v důvěře rozdíl, o stupeň jinde ale nejsme.',
+    'Důvěra se změnila o kus, ne o stupeň.',
+  ],
+  max: [
+    'Podpora se od minula pohnula, politická situace je ale stejná.',
+    'Číslo důvěry je jiné, rozložení sil ve Sněmovně stejné.',
+    'V průzkumech je posun, vláda ho zatím nebere jako změnu.',
+    'Důvěra se hýbe, na postoji vlády ani opozice to nic nemění.',
+    'Rozdíl proti minulu vidíte v přehledu, politicky jsme tam, kde jsme byli.',
+    'Čísla se posunula, mandát hodnotím stejně jako minule.',
+    'Podpora není stejná jako před čtrnácti dny, pásmo ano.',
+    'Posun v důvěře eviduju, moje politické hodnocení trvá.',
+  ],
+  bruno: [
+    'Čísla z trasování se pohnula, režim zůstává stejný.',
+    'Kapacity jedou jinak než minule, pořád ale ve stejném pásmu.',
+    'Je tam posun proti minulému hlášení, logistika ho zvládá stejně.',
+    'Trasování hlásí jiné číslo než minule, moje hodnocení se nemění.',
+    'Rozdíl vidíte v přehledu, na provozu nic zásadního nemění.',
+    'Čísla se hýbou, stav logistiky hodnotím stejně.',
+    'Proti minulu je to jiné číslo a stejná situace.',
+    'Posun v kapacitách beru na vědomí, plán směn nechávám.',
+  ],
+  ria: [
+    'Čísla se od minula posunula, plán s tím počítal.',
+    'Kapacity vycházejí jinak než před čtrnácti dny, výhled zůstává.',
+    'Je tam rozdíl proti minulému hlášení, plán kvůli němu neměním.',
+    'Trasování a testy mají jiná čísla, pásmo je stejné.',
+    'Posun vidíte v přehledu, do plánu se vejde.',
+    'Čísla nejsou stejná jako minule, moje hodnocení ano.',
+    'Něco se pohnulo, zásoby a lidi kvůli tomu přesouvat nemusím.',
+    'Změnu v číslech eviduju, výhled na dva týdny platí.',
+  ],
+};
+// Které obecné věty (indexy v poli `obecne`) netvrdí, že se nic nezměnilo, a smějí zaznít i po pohybu čísla.
+// Pořadí obecných vět se nemění: id věty je vazba na namluvený soubor.
+const OBECNE_VZDY = { alma: [1, 2, 4, 7], kvido: [1, 4], oto: [7], dora: [5, 7], ema: [7], leo: [6], viki: [4], max: [3, 7], bruno: [5], ria: [7] };
+for (const o of osoby) { o.vety.pohyb = POHYB[o.id]; o.vety.obecne_vzdy = OBECNE_VZDY[o.id]; }
+
 const role = [
   { id: 'epi', nazev: 'Epidemiologie', kose: ['rust_rychly', 'rust', 'plato', 'pokles', 'klid'] },
   { id: 'nemocnice', nazev: 'Nemocnice', kose: ['volno', 'plni_se', 'napjato', 'na_hrane', 'pretizeno'] },
