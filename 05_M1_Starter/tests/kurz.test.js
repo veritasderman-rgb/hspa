@@ -523,6 +523,11 @@ test('data/kurz-ramec.json: úvod a závěr jen z vět a čísel kurzu, cesty m�
   assert.ok(videoRamce({ upoutavka: { url: 'https://x/y.mp4', nazev: 'Upoutávka' } }));
   const man = cti('data/kurz-videa.json');
   if (man.upoutavka) assert.ok(videoRamce(man), 'upoutávka má https adresu a název');
+  if (man.hacky) assert.deepEqual(Object.keys(man.hacky).sort(), kurz.moduly.map(m => m.id).sort(), 'háček má každý modul');
+  for (const v of [man.upoutavka, ...Object.values(man.hacky || {})].filter(Boolean)) {
+    assert.match(v.poznamka || '', /syntetický/, `${v.nazev}: přiznaný syntetický hlas`);
+    assert.ok(v.prepis?.[0] && videoHtml(v).includes('kur-video-poznamka'));
+  }
   for (const id of Object.keys(man.hacky || {})) assert.ok(kurz.moduly.some(m => m.id === id) && videoRamce(man, id), `háček ${id}`);
 });
 

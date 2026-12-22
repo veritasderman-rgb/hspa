@@ -363,7 +363,7 @@ export function videoHtml(v) {
   const prepis = (v.prepis || []).map(p => `<p>${escapeHtml(p)}</p>`).join('');
   return `<figure class="kur-video">
       <video controls preload="none" playsinline${v.poster ? ` poster="${escapeHtml(v.poster)}"` : ''} src="${escapeHtml(v.url)}"></video>
-      <figcaption><strong>${escapeHtml(v.nazev)}</strong> · ${delkaVidea(v.delka_s)}</figcaption>
+      <figcaption><strong>${escapeHtml(v.nazev)}</strong> · ${delkaVidea(v.delka_s)}${v.poznamka ? `<br><span class="kur-video-poznamka">${escapeHtml(v.poznamka)}</span>` : ''}</figcaption>
       ${prepis ? `<details class="kur-video-prepis"><summary>Přepis komentáře</summary>${prepis}</details>` : ''}
     </figure>`;
 }
