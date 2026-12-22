@@ -13,7 +13,7 @@ import { markNewsletterSubscribed } from './newsletter-popup.js';
 import { mapaHtml, wireMapa } from './kurz-mapa.js';
 import { grafikaHtml, grafikyLekce, wireGrafiky } from './kurz-grafika.js';
 import {
-  escapeHtml, textSOdkazy, jeOdemceno, vyhodnotKviz, nactiPostup, zapisPostup,
+  escapeHtml, textSOdkazy, nezlom, jeOdemceno, vyhodnotKviz, nactiPostup, zapisPostup,
   pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek, delkaVidea,
   krokyModulu, platnyKrok, rezimPopupuKurzu, nactiKroky, zapisKrok, prehravacHtml, KLIC_KROKY,
   jeHotovo, ocistiJmeno, EMAIL_RE, nactiUcastnika, nactiCertifikaty, slucCertifikaty, teloPostupu,
@@ -376,7 +376,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
   const zdrojIds = (m.zdroje || []).map(z => z.id);
   // Značky {{modul#lekce|text}} v textu jsou odkazy na lekce; zamčený modul vede na svůj přehled.
   const cilLekce = cilOdkazuLekce(data.moduly, odemceno, m.id);
-  const t = s => textSOdkazy(s, m.id, zdrojIds, cilLekce);
+  const t = s => nezlom(textSOdkazy(s, m.id, zdrojIds, cilLekce));
 
   const navigace = `
     <nav class="kur-strankovani" aria-label="Moduly kurzu">
@@ -412,8 +412,8 @@ function renderModul(data, index, postup, odemceno, nazvy) {
 
   const cisla = (m.klicova_cisla || []).map(k => `
     <div class="kur-cislo">
-      <div class="kur-cislo-hodnota">${escapeHtml(k.hodnota)}</div>
-      <div class="kur-cislo-popis">${escapeHtml(k.popis)} ${t(`[${k.zdroj}]`)}</div>
+      <div class="kur-cislo-hodnota">${nezlom(escapeHtml(k.hodnota))}</div>
+      <div class="kur-cislo-popis">${nezlom(escapeHtml(k.popis))} ${t(`[${k.zdroj}]`)}</div>
     </div>`).join('');
 
   const omyly = (m.omyly || []).length ? `
@@ -421,7 +421,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
       <h3 class="kur-h2" id="${escapeHtml(m.id)}-omyly">Časté omyly</h3>
       <dl>${m.omyly.map(o => `
         <dt><span class="kur-omyl-stitek">Omyl</span> ${escapeHtml(o.omyl)}</dt>
-        <dd><span class="kur-omyl-stitek kur-omyl-stitek--realita">Jak to je</span> ${t(o.realita)}${o.zdroj ? ` ${t(`[${o.zdroj}]`)}` : ''}</dd>`).join('')}
+        <dd><span class="kur-omyl-stitek kur-omyl-stitek--realita">Jak to je</span> ${t(o.realita)}${o.zdroj && !String(o.realita).includes(`[${o.zdroj}]`) ? ` ${t(`[${o.zdroj}]`)}` : ''}</dd>`).join('')}
       </dl>
     </section>` : '';
 
@@ -717,7 +717,7 @@ function wireKviz(m, postup, data) {
       const zdrojIds = (m.zdroje || []).map(z => z.id);
       box.hidden = false;
       box.className = `kur-vysvetleni ${d.ok ? 'kur-vysvetleni--ok' : 'kur-vysvetleni--chyba'}`;
-      box.innerHTML = `<strong>${d.ok ? 'Správně.' : `Správně je: ${escapeHtml(q.moznosti[q.spravne])}.`}</strong> ${textSOdkazy(q.vysvetleni, m.id, zdrojIds)}`;
+      box.innerHTML = `<strong>${d.ok ? 'Správně.' : `Správně je: ${escapeHtml(q.moznosti[q.spravne])}.`}</strong> ${nezlom(textSOdkazy(q.vysvetleni, m.id, zdrojIds))}`;
     });
     stav.classList.add('kur-chyba--ok');
     stav.textContent = `Správně ${vysledek.spravne} z ${vysledek.celkem}.${vysledek.spravne >= 4 ? ' Modul máte hotový.' : ' Zkuste se k výkladu vrátit a kvíz zopakovat.'}`;
@@ -906,7 +906,8 @@ async function zobraz() {
       try {
         const [kod, pojmy] = await Promise.all([import('./glossary-inline.js'), nactiJson('data/glossary.json')]);
         const terms = (Array.isArray(pojmy) ? pojmy : pojmy.terms || []).filter(x => x && x.key && x.short_def);
-        GLOSAR = { enhance: kod.enhanceInlineGlossary, terms };
+        // Skloněné tvary a velké počáteční písmeno: bez nich by se pojem ve větě nenašel.
+        GLOSAR = { enhance: kod.enhanceInlineGlossary, terms: kod.expandGlossaryAliases ? kod.expandGlossaryAliases(terms) : terms };
       } catch { GLOSAR = false; }
     }
     if (!NASTROJE) { try { NASTROJE = await nactiJson('data/kurz-nastroje.json'); } catch { NASTROJE = { moduly: {} }; } }
@@ -947,6 +948,15 @@ async function init() {
     history.pushState(null, '', `${url.pathname}${url.search}`);
     zobraz();
   });
+  // Telefon: plovoucí tlačítko „nahoru“ překrývalo pravý dolní roh grafu nebo karty ve hře po celou dobu čtení.
+  // V kurzu se proto při rolování dolů schová (třída na <body>, styl v kurz.css) a vrátí se při rolování zpět.
+  let minuleY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - minuleY) < 5) return;
+    document.body.classList.toggle('kur-roluje-dolu', y > minuleY);
+    minuleY = y;
+  }, { passive: true });
   window.addEventListener('popstate', () => {
     if (location.search === zobrazeno) return;
     const p = new URLSearchParams(location.search);

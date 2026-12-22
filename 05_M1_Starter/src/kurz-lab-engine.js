@@ -35,7 +35,8 @@ export const cele = v => cs.format(Math.round(v));
 /** Desetinné číslo s čárkou. */
 export const desetinne = (v, mist = 1) => v.toFixed(mist).replace('.', ',');
 /** Podíl 0–1 jako procenta. */
-export const procenta = (v, mist = 0) => `${desetinne(v * 100, mist)} %`;
+// Nezlomitelná mezera: „14,0 %“ se nesmí rozdělit na konci řádku.
+export const procenta = (v, mist = 0) => `${desetinne(v * 100, mist)}\u00a0%`;
 
 /** Text s odkazy na zdroje laboratoře: [n] → odkaz na položku seznamu zdrojů. */
 export function sOdkazy(text, labId, zdrojeIds) {

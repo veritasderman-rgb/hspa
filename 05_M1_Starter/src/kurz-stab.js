@@ -391,7 +391,7 @@ function konecHtml(hra) {
           </tbody>
         </table>
       </div>
-      <p class="kur-stab-pozn">Vzorové hry počítá stejný model se stejným načasováním událostí. „Všechno zapnuté“ má nejméně úmrtí během hry, jenže důvěra se zhroutí, opatření přestanou působit a nákaza se na konci rozjíždí.</p>
+      <p class="kur-stab-pozn">Vzorové hry počítá stejný model se stejným načasováním událostí. „Všechno zapnuté“ má nejméně úmrtí během hry, jenže důvěra se zhroutí, opatření přestanou působit a nákaza se na konci rozjíždí. Důvěra v tabulce je stav po dvanáctém kole; brífink posledního kola ukazoval hodnotu před ním, proto se čísla mohou lišit.</p>
       ${stav.historie.length ? grafHtml(stav, scenar) : ''}
       ${hra.stab.vymeny.length ? `<h4 class="kur-stab-h4">Změny ve štábu</h4><ul class="kur-stab-pravda">${hra.stab.vymeny.map(v => `<li>Kolo ${v.kolo}: ${e(textVymeny(v, brif).text)}</li>`).join('')}</ul>` : ''}
 

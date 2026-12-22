@@ -88,12 +88,14 @@ function kresliHrany(figura, mapa) {
     // Štítek řádku stojí nad uzly a šipku by zakryl: šipka, která by přes něj vedla,
     // končí nad ním a popisek dostane vedle sebe.
     let zkracena = false;
+    let stitekRadku = null; // obdélník štítku dolního řádku (pro popisek šipky)
     if (!stejnyRadek) {
       const dolni = a.cy < b.cy ? h.do : h.z;
       const st = figura.querySelector(`[data-uzel="${CSS.escape(dolni)}"]`)?.closest('.kur-mapa-radek')?.querySelector('.kur-mapa-stitek');
       if (st) {
         const r = st.getBoundingClientRect();
         const S = { l: r.left - p.left - 4, r: r.right - p.left + 4, t: r.top - p.top, b: r.bottom - p.top };
+        stitekRadku = S;
         const xV = y => x1 + (x2 - x1) * ((y - y1) / (y2 - y1 || 1));
         const xs = xV((S.t + S.b) / 2);
         if (xs > S.l && xs < S.r) {
@@ -117,6 +119,17 @@ function kresliHrany(figura, mapa) {
       text.setAttribute('class', 'kur-mapa-popisek');
       text.textContent = h.popis;
       svg.appendChild(text);
+      // Popisek šipky nesmí ležet přes štítek řádku („hlásí případ“ × „ŠETŘENÍ A EVIDENCE“):
+      // když se překrývají nebo skoro dotýkají, posune se nad štítek; kdyby tam nebylo místo, vedle něj.
+      if (stitekRadku && !zkracena && typeof text.getBBox === 'function') {
+        const bb = text.getBBox();
+        const S = stitekRadku;
+        if (bb.x < S.r && bb.x + bb.width > S.l && bb.y < S.b + 2 && bb.y + bb.height > S.t - 7) {
+          const nahore = S.t - 11;
+          if (nahore - bb.height > Math.min(y1, y2) + 4) text.setAttribute('y', nahore);
+          else { text.setAttribute('x', S.r + 6); text.setAttribute('text-anchor', 'start'); }
+        }
+      }
     }
   }
 }

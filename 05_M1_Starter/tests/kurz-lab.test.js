@@ -363,7 +363,7 @@ test('ohnisko: stav hry, odemykání kroků, skóre a uložení', () => {
 test('pomocné funkce: čísla česky a odkazy na zdroje', () => {
   assert.equal(cele(14790.2).replace(/\s/g, ' '), '14 790');
   assert.equal(desetinne(1.25, 2), '1,25');
-  assert.equal(procenta(6 / 7), '86 %');
+  assert.equal(procenta(6 / 7), '86\u00a0%', 'číslo a procento drží pohromadě (nezlomitelná mezera)');
   const html = sOdkazy('Zpráva <b> [1] a [9].', 'kurz-lab-ohnisko', [1, 2]);
   assert.ok(html.includes('href="#kurz-lab-ohnisko-zdroj-1"') && html.includes('&lt;b&gt;') && html.includes('[9]'));
 });

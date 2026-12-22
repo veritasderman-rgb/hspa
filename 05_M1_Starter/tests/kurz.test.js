@@ -579,3 +579,24 @@ test('úvodní stránka kurzu neslibuje kauzu v každém modulu, když ji někte
   const js = fs.readFileSync(path.join(ROOT, 'src/kurz.js'), 'utf8');
   if (kurz.moduly.some(m => !m.pripad)) assert.doesNotMatch(js, /Každý modul:[^<]*, jedna kauza jako příklad/);
 });
+
+test('nezlom: číslo se nezalomí uprostřed ani před jednotkou, značky a data zůstanou', async () => {
+  const { nezlom } = await import('../src/kurz-engine.js');
+  assert.equal(nezlom('šlo o 39 068 odběrů a 1 477 271 hodnot'), 'šlo o 39\u00a0068 odběrů a 1\u00a0477\u00a0271 hodnot');
+  assert.equal(nezlom('1,4 % proti 46,0 %'), '1,4\u00a0% proti 46,0\u00a0%');
+  assert.equal(nezlom('51 092 Kč a 18,6 mld. korun, 62 procent'), '51\u00a0092\u00a0Kč a 18,6\u00a0mld. korun, 62\u00a0procent');
+  assert.equal(nezlom('v roce 2024 a 2025'), 'v roce 2024 a 2025', 'roky vedle sebe se nespojují');
+  assert.equal(nezlom('bez dohody do 31. října a od 1. ledna 2027'), 'bez dohody do 31.\u00a0října a od 1.\u00a0ledna 2027', 'den a měsíc drží pohromadě');
+  assert.equal(nezlom('<a href="#m-zdroj-12" aria-label="Zdroj 12 345">12</a> 5 %'), '<a href="#m-zdroj-12" aria-label="Zdroj 12 345">12</a> 5\u00a0%', 'uvnitř značek se nic nemění');
+  assert.equal(nezlom('§ 16 a 3 procentní body'), '§ 16 a 3 procentní body', 'glosářové heslo „§ 16“ a slovo procentní zůstávají');
+});
+
+test('číslovka do dvaceti v textu lekce dovoluje číslici v obrázku a v mapě, jiné číslo ne', async () => {
+  const { cislovkyV, chybyObrazku } = await import('../src/kurz-engine.js');
+  assert.deepEqual(cislovkyV('v pěti případech a osm center, dvanácti krajům'), ['5', '8', '12']);
+  assert.deepEqual(cislovkyV('pětina, osmdesát, dvakrát, třída'), [], 'odvozená slova se nepočítají');
+  const modul = { lekce: [{ odstavce: ['Limit překročilo pět orgánů z 57.', 'Druhý odstavec.'] }] };
+  const obr = hodnota => ({ lekce: 1, po_odstavci: 0, typ: 'rozpad', titulek: 'Střet zájmů zmiňuje málo orgánů', zdroj: 'test', data: { total: { label: 'Orgány', text: '57', value: 57 }, parts: [{ label: 'Zmiňují', value: 5, text: hodnota }] } });
+  assert.ok(!chybyObrazku(obr('5'), modul).some(c => /číslo 5 /.test(c)), 'číslice 5 je kryta číslovkou „pět“');
+  assert.ok(chybyObrazku(obr('6'), modul).some(c => /číslo 6 /.test(c)), 'číslo, které v textu není, dál neprojde');
+});

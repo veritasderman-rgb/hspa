@@ -81,3 +81,38 @@ test('wrapAcronyms: neinjektuje <abbr> do atributů (nested replacement bug)', (
   assert.ok(attrMatch, 'musí mít data-def');
   assert.ok(!attrMatch[1].includes('<abbr'), 'data-def nesmí obsahovat <abbr>');
 });
+
+// ===== Pojmy pro moduly 9–16 kurzu (kolo 2 iterací) =====
+
+test('glossary.json: má pojmy, o které se opírají moduly kurzu o veřejném zdraví a epidemiologii', () => {
+  const klice = new Set(glossary.terms.map(t => t.key));
+  const povinne = ['incidence', 'prevalence', 'úmrtnost', 'smrtnost', 'věková standardizace', 'senzitivita', 'specificita',
+    'pozitivní prediktivní hodnota', 'surveillance', 'karanténa', 'izolace', 'krajská hygienická stanice',
+    'mimořádné opatření', 'střet zájmů', 'sociální determinanty zdraví', 'HTA'];
+  for (const k of povinne) assert.ok(klice.has(k), `v glosáři chybí heslo „${k}“`);
+});
+
+test('glossary.json: kotvy jsou unikátní a aliasy nekolidují s klíčem jiného hesla', () => {
+  const kotvy = glossary.terms.map(t => t.anchor);
+  assert.equal(new Set(kotvy).size, kotvy.length, 'duplicitní anchor');
+  const klice = new Map(glossary.terms.map(t => [t.key, t]));
+  for (const t of glossary.terms) for (const a of t.aliases || []) {
+    assert.ok(!klice.has(a) || klice.get(a) === t, `alias „${a}“ hesla „${t.key}“ je zároveň klíčem jiného hesla`);
+  }
+});
+
+test('kurz: v každé lekci modulů Ochrana veřejného zdraví, Jak číst čísla o nemocech a Jak stát hlídá nákazy se najde aspoň jeden pojem', async () => {
+  const { expandGlossaryAliases, sortTermsByLengthDesc, findFirstOccurrences } = await import('../src/glossary-inline.js');
+  const kurz = JSON.parse(readFileSync(join(__dirname, '../data/kurz.json'), 'utf8'));
+  const terms = sortTermsByLengthDesc(expandGlossaryAliases(glossary.terms));
+  for (const id of ['verejne-zdravi', 'epidemiologie-cisla', 'epidemiologie-nakazy']) {
+    const modul = kurz.moduly.find(m => m.id === id);
+    assert.ok(modul, `modul ${id} existuje`);
+    modul.lekce.forEach((l, i) => {
+      const used = new Set();
+      let pocet = 0;
+      for (const p of l.odstavce) pocet += findFirstOccurrences(p.replace(/\{\{[^|}]+\|([^}]+)\}\}/g, ' '), terms, used).length;
+      assert.ok(pocet > 0, `${id}, lekce ${i + 1}: žádný pojem z glosáře`);
+    });
+  }
+});

@@ -251,6 +251,25 @@ export function zapisRozhodnuti(stab, karty, rozhodnuti, stavPred, data) {
 const cislo = (n, des = 0) => n.toLocaleString('cs-CZ', { maximumFractionDigits: des, minimumFractionDigits: des });
 const procenta = (x, znamenko = false) => `${znamenko && x > 0 ? '+' : ''}${cislo(Math.round(x * 100))} %`.replace('-', '−');
 
+/**
+ * Pohnulo se od minulého kola číslo, které poradce ukazuje v datovém řádku?
+ * Měří se to, co hráč vidí (zaokrouhlení jako v datovyRadek), ne vnitřní stav modelu.
+ * Slouží jen k výběru věty: po pohybu nesmí zaznít obecná věta „beze změny“.
+ */
+export function pohnuloSe(roleId, stav) {
+  const h = posledni(stav);
+  if (!h) return false;
+  const p = stav.historie[stav.historie.length - 2] || null;
+  const pct = x => Math.round(x * 100);
+  if (roleId === 'epi') return pct(h.rust) !== 0;
+  if (roleId === 'komunikace') return Math.abs(h.zmenaDuvery) >= 0.05;
+  if (!p) return true;
+  if (roleId === 'nemocnice') return pct(h.obsazenost) !== pct(p.obsazenost) || Math.round(h.luzka) !== Math.round(p.luzka);
+  if (roleId === 'ekonomika') return pct(h.cenaEkonomika) !== pct(p.cenaEkonomika);
+  if (roleId === 'logistika') return pct(h.trasovaniStiha) !== pct(p.trasovaniStiha) || h.nasyceneTesty !== p.nasyceneTesty;
+  throw new Error(`Neznámá role: ${roleId}`);
+}
+
 /** Datový řádek ke kartě poradce. Čísla se neříkají nahlas, jen se ukazují. */
 export function datovyRadek(roleId, stav, scenar) {
   const h = posledni(stav);
@@ -291,8 +310,10 @@ export function brifinky(stab, stav, data, brif) {
     const osoba = osobaPodleId(brif, stab.sestava[r.id]);
     const rng = vytvorRng(stab.seed ^ hash(`${osoba.id}:${kolo}`));
     const vety = [];
-    const vezmi = (druh, cesta, kandidati) => {
-      const volne = kandidati.map((text, i) => ({ id: `${osoba.id}/${cesta}${kandidati.length > 1 ? `/${i}` : ''}`, text })).filter(v => !pouzite.has(v.id));
+    const vezmi = (druh, cesta, kandidati, jenIndexy = null) => {
+      const volne = kandidati.map((text, i) => ({ i, id: `${osoba.id}/${cesta}${kandidati.length > 1 ? `/${i}` : ''}`, text }))
+        .filter(v => !pouzite.has(v.id) && (!jenIndexy || jenIndexy.includes(v.i)))
+        .map(({ id, text }) => ({ id, text }));
       if (!volne.length) return false;
       const v = volne[Math.floor(rng.dalsi() * volne.length)];
       pouzite.add(v.id);
@@ -306,7 +327,12 @@ export function brifinky(stab, stav, data, brif) {
     if (kolo === 1) jedna('uvod', 'uvod', osoba.vety.uvod);
     else {
       if (stab.nastup[r.id] === kolo) jedna('nastup', 'nastup', osoba.vety.nastup);
-      if (!vezmi('stav', `stav/${kos}`, osoba.vety.stav[kos])) vezmi('obecne', 'obecne', osoba.vety.obecne);
+      if (!vezmi('stav', `stav/${kos}`, osoba.vety.stav[kos])) {
+        // Koš je vyčerpaný. Když se číslo v datovém řádku pohnulo, nesmí zaznít „beze změny“:
+        // nejdřív věta o pohybu uvnitř pásma, pak jen ty obecné věty, které o změně nic netvrdí.
+        if (pohnuloSe(r.id, stav)) vezmi('pohyb', 'pohyb', osoba.vety.pohyb || []) || vezmi('obecne', 'obecne', osoba.vety.obecne, osoba.vety.obecne_vzdy || []);
+        else vezmi('obecne', 'obecne', osoba.vety.obecne);
+      }
     }
     // 2. reakce: událost, hráčovo rozhodnutí, nebo spor s kolegou (nejvýš jedna)
     if (kolo > 1 && stab.nastup[r.id] !== kolo) {
@@ -328,6 +354,9 @@ export function brifinky(stab, stav, data, brif) {
   return { stab: { ...stab, pouzite: [...pouzite] }, karty };
 }
 
+/** Obecné věty, které tvrdí, že se od minula nic nezměnilo. Po pohybu čísla nesmějí zaznít. */
+export const BEZE_ZMENY = /beze změny|nezměnil|nepohnul|nic nového|stejn[ýáéí]|stejně jako|totéž|trvá|se nemění|platí ten|ten minulý platí|platí ta |tam, kde byl|nic, co by měnilo|co jsem říkala minule|bez nových poznatků|nemám důvod plán|nálada drží|jedou jako minule|služby drží|jak sloužili/i;
+
 /** Všechny věty banky s id (pro namluvení a pro testy). */
 export function vsechnyVety(brif) {
   const out = [];
@@ -337,6 +366,7 @@ export function vsechnyVety(brif) {
     pridej('nastup', [o.vety.nastup]);
     for (const [k, t] of Object.entries(o.vety.stav)) pridej(`stav/${k}`, t);
     pridej('obecne', o.vety.obecne);
+    pridej('pohyb', o.vety.pohyb || []);
     for (const [k, t] of Object.entries(o.vety.reakce)) pridej(`reakce/${k}`, t);
     pridej('spor', o.vety.spor);
     for (const [k, t] of Object.entries(o.vety.udalost)) pridej(`udalost/${k}`, [t]);
@@ -361,6 +391,11 @@ export function validujBrifinky(brif, data) {
       for (const k of Object.keys(o.vety.stav)) if (!(k in ZAVAZNOST[r.id])) chyby.push(`${o.id}: neznámý koš ${k}`);
       if ((o.vety.dalsi || []).length < 2) chyby.push(`${o.id}: chybí věty pro další stupeň`);
       if (o.vety.obecne.length < 8) chyby.push(`${o.id}: méně než 8 obecných vět`);
+      if ((o.vety.pohyb || []).length < 8) chyby.push(`${o.id}: méně než 8 vět pro pohyb čísla uvnitř pásma`);
+      const vzdy = o.vety.obecne_vzdy || [];
+      if (!vzdy.length || vzdy.some(i => !Number.isInteger(i) || i < 0 || i >= o.vety.obecne.length)) chyby.push(`${o.id}: obecne_vzdy musí být neprázdný seznam indexů obecných vět`);
+      for (const i of vzdy) if (BEZE_ZMENY.test(o.vety.obecne[i] || '')) chyby.push(`${o.id}: obecná věta ${i} tvrdí, že se nic nezměnilo, a nesmí být v obecne_vzdy`);
+      for (const t of o.vety.pohyb || []) if (/beze změny|nic nového|nezměnil[oa]? se nic|se nepohnul/i.test(t)) chyby.push(`${o.id}: věta o pohybu tvrdí, že se nic nezměnilo („${t}“)`);
       for (const k of ['poslechl', 'neposlechl', 'zprisnil', 'uvolnil']) if ((o.vety.reakce[k] || []).length < 2) chyby.push(`${o.id}: reakce ${k}`);
       for (const k of Object.values(UDALOSTI_VET)) if (!o.vety.udalost[k]) chyby.push(`${o.id}: chybí věta k události ${k}`);
       for (const id of Object.keys(o.vety.pridat)) if (!ids.has(id)) chyby.push(`${o.id}: doporučuje neznámé opatření ${id}`);
