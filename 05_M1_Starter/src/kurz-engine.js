@@ -859,8 +859,13 @@ const TVAR_OBRAZKU = {
   },
   cesta(d) {
     const ch = [];
-    if (!rozsah(d.stops, 3, 5)) return ['cesta: 3 až 5 stanovišť (stops)'];
-    d.stops.forEach((s, i) => { if (!jeText(s?.label, 60) || !volText(s?.sub, 120)) ch.push(`cesta: stanoviště ${i + 1} potřebuje label (a sub jako text)`); });
+    if (d.svisle !== undefined && d.svisle !== true) ch.push('cesta: svisle smí být jen true');
+    if (!rozsah(d.stops, 3, d.svisle ? 7 : 5)) return [...ch, `cesta: 3 až ${d.svisle ? 7 : 5} stanovišť (stops)`];
+    d.stops.forEach((s, i) => {
+      if (!jeText(s?.label, 60) || !volText(s?.sub, 120)) ch.push(`cesta: stanoviště ${i + 1} potřebuje label (a sub jako text)`);
+      if (s?.znacka !== undefined && (!d.svisle || !jeText(s.znacka, 40))) ch.push(`cesta: znacka u stanoviště ${i + 1} má být text do 40 znaků a jen u svislé cesty`);
+    });
+    if (!volText(d.note, 400)) ch.push('cesta: note má být text');
     if (d.token !== undefined && !jeText(d.token?.label, 40)) ch.push('cesta: token potřebuje label');
     return ch;
   },
@@ -907,6 +912,8 @@ const TVAR_OBRAZKU = {
     });
     // Roh nad sloupcem s názvy řádků smí zůstat prázdný.
     if (d.head !== undefined && (!Array.isArray(d.head) || d.head.length !== sloupcu || !d.head.every((h, i) => typeof h === 'string' && h.length <= 40 && (i === 0 || h.trim())))) ch.push('tabulka: head má mít stejný počet textových buněk jako řádky');
+    if (d.mobil !== undefined && (d.mobil !== 'karty' || !d.head)) ch.push('tabulka: mobil smí být jen "karty" a potřebuje head');
+    if (!volText(d.note, 400)) ch.push('tabulka: note má být text');
     return ch;
   },
   cislo(d) {

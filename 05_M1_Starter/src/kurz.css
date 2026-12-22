@@ -420,6 +420,13 @@ details.kur-zdroje > summary { font-family: var(--sans); font-size: 14px; color:
 .kur-graf-stan-pod { font-size: 12.5px; line-height: 1.35; color: var(--ink-mut); overflow-wrap: anywhere; hyphens: auto; }
 .kur-graf .kur-graf-stan--hi { background: var(--ink); color: var(--paper); }
 .kur-graf-stan--hi .kur-graf-stan-pod, .kur-graf-stan--hi .kur-graf-stan-cislo { color: var(--paper); }
+/* Dlouhá cesta pod sebou (svisle: true) a štítek stanoviště (znacka) */
+.kur-graf-cesta--svisle { flex-direction: column; gap: 20px; }
+.kur-graf .kur-graf-cesta--svisle .kur-graf-stan { display: grid; grid-template-columns: 24px 1fr auto; column-gap: 8px; row-gap: 2px; align-items: baseline; padding: 9px 12px 10px; }
+.kur-graf-cesta--svisle .kur-graf-stan-pod { grid-column: 2; }
+.kur-graf-cesta--svisle .kur-graf-stan-znacka { grid-column: 3; grid-row: 1 / span 2; align-self: center; max-width: 230px; margin-left: 10px; padding: 3px 9px 4px; border: 1.5px solid currentColor; border-radius: 3px; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; font-variant-numeric: tabular-nums; }
+.kur-graf-cesta--svisle .kur-graf-stan + .kur-graf-stan::before { left: 22px; top: -18px; width: 1.5px; height: 14px; }
+.kur-graf-cesta--svisle .kur-graf-stan + .kur-graf-stan::after { left: 19px; top: -11px; transform: rotate(135deg); }
 
 /* osa */
 .kur-graf-osa { display: flex; gap: 14px; }
@@ -486,6 +493,7 @@ details.kur-zdroje > summary { font-family: var(--sans); font-size: 14px; color:
 
 /* karty */
 .kur-graf-karty { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; padding: 0 1px 1px 0 !important; }
+@media (min-width: 641px) { .kur-graf-karty:has(> :nth-child(6)) { grid-template-columns: repeat(3, 1fr); } } /* šest karet 3 + 3, ne 4 + 2 */
 .kur-graf .kur-graf-karta { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px 13px; margin: 0 -1px -1px 0; background: var(--paper); border: 1px solid var(--rule2); }
 .kur-graf-karta-nazev { font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--ink); }
 .kur-graf-karta-hodnota { font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
@@ -499,6 +507,7 @@ details.kur-zdroje > summary { font-family: var(--sans); font-size: 14px; color:
 .kur-graf-tabulka thead th { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-mut); font-weight: 600; border-bottom: 1.5px solid var(--ink); }
 .kur-graf-tabulka tbody th { font-weight: 600; hyphens: manual; } /* záhlaví řádku se nedělí: úzký sloupec lámal „Nemo-cnice“ */
 .kur-graf-tabulka tbody tr:last-child th, .kur-graf-tabulka tbody tr:last-child td { border-bottom: 0; }
+.kur-graf-bunka-popis { display: none; }
 
 /* cislo */
 .kur-graf .kur-graf-cislo { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; margin: 0; }
@@ -545,6 +554,16 @@ details.kur-zdroje > summary { font-family: var(--sans); font-size: 14px; color:
   .kur-graf-vypocet-radek--vysledek .kur-graf-vypocet-text { font-size: 18px; }
   .kur-graf-tabulka { font-size: 13px; }
   .kur-graf-tabulka th, .kur-graf-tabulka td { padding-right: 8px; }
+  .kur-graf .kur-graf-cesta--svisle .kur-graf-stan { grid-template-columns: 20px 1fr; column-gap: 6px; }
+  .kur-graf-cesta--svisle .kur-graf-stan-znacka { grid-column: 2; grid-row: auto; justify-self: start; max-width: 100%; margin: 5px 0 0; text-align: left; }
+  /* Tabulka složená do karet (mobil: "karty") */
+  .kur-graf-tabulka--karty, .kur-graf-tabulka--karty tbody, .kur-graf-tabulka--karty tr, .kur-graf-tabulka--karty th, .kur-graf-tabulka--karty td { display: block; }
+  .kur-graf-tabulka--karty thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .kur-graf-tabulka--karty tbody { display: grid; gap: 10px; }
+  .kur-graf-tabulka--karty tbody tr { padding: 9px 12px 11px; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper2); }
+  .kur-graf-tabulka--karty tbody th { padding: 0; border: 0; font-size: 15px; }
+  .kur-graf-tabulka--karty tbody td { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 6px 0 0; border: 0; font-size: 13.5px; }
+  .kur-graf-bunka-popis { display: block; font-size: 12px; line-height: 1.55; color: var(--ink-mut); }
 }
 
 @media print {

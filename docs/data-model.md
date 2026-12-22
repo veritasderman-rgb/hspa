@@ -2267,5 +2267,5 @@ jako dřív. Vykresluje `src/kurz-uceni.js`, pravidla hlídá `chybyUceni` (sou�
 
 Čas modulu se počítá (`casModulu`: délka videí z `kurz-videa.json`, text 200 slov za minutu). Pole `minut` v modulech ani v `kurz-ramec.json` není.
 
-Obrázky (`kurz-grafiky.json`): `rozpad` smí mít `zbytek`, popisek části celku bez vlastní hodnoty (výchozí „ostatní“).
+Obrázky (`kurz-grafiky.json`): `rozpad` smí mít `zbytek`, popisek části celku bez vlastní hodnoty (výchozí „ostatní“). `cesta` smí mít `svisle: true` (až 7 stanovišť pod sebou, `znacka` = štítek stanoviště) a `note`. `tabulka` smí mít `mobil: "karty"` (na telefonu se řádky složí do karet) a `note`.
 U `stupne` ve variantě `schody` je první stupeň nejnižší a kreslí se dole.
