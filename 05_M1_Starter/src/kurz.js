@@ -423,7 +423,8 @@ function renderModul(data, index, postup, odemceno, nazvy) {
       </section>
       ${branaHtml('modul')}
       ${navigace}`;
-    wireBrana('modul', () => renderModul(data, index, nactiPostup(storage()), true, nazvy));
+    // Po odemčení se stránka sestaví celá znovu: široké rozvržení, začátek stránky a fokus na nadpis.
+    wireBrana('modul', async () => { await zobraz(); fokusNaNadpis(); });
     return;
   }
 
@@ -562,7 +563,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
   // Mapa pod lekcí se opakuje, na telefonu je proto sbalená.
   const mapaLekce = (k) => {
     if (!mapa) return '';
-    const html = mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní otevřou svou lekci v nové záložce.' }, { zvyraznit: k.lekce, napoveda: 'Klepnutím na prvek otevřete lekci, kde se probírá.' });
+    const html = mapaHtml({ ...mapa, popis: 'Zvýrazněné prvky patří k této lekci. Ostatní otevřou svou lekci v nové záložce.' }, { zvyraznit: k.lekce, napoveda: 'Klepnutím na prvek otevřete lekci, kde se probírá.' });
     return jeTelefon()
       ? `<details class="kur-kde" data-mapa-pro="${k.id}"><summary>Kde jsme na mapě modulu</summary>${html}</details>`
       : `<div class="kur-kde" data-mapa-pro="${k.id}"><h3 class="kur-cteni-nadpis">Kde jsme na mapě modulu</h3>${html}</div>`;
@@ -687,6 +688,8 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     });
     try { GLOSAR.enhance(GLOSAR.terms, el); } finally { vyjmute.forEach(([z, f]) => z.replaceWith(f)); }
   });
+  // Vysvětlivka se otevře i klepnutím a z klávesnice, nejen najetím myší.
+  if (GLOSAR?.popover) GLOSAR.popover(GLOSAR.terms, { scopeSelector: '.kur-oddil[data-gloss-scope]' });
   if (mesto) MESTO_KOD.wireMesto(koren.querySelector('[data-mesto-pro] [data-mesto]'), mesto);
   if (LAB) koren.querySelectorAll('[data-lab]').forEach(b => LAB.wireLab(b, b.dataset.lab, { storage: storage() }));
 
@@ -750,7 +753,12 @@ function wireKviz(m, postup, data, t) {
   const form = $('kurKviz');
   if (!form) return;
   const stav = $('kurKvizStav');
-  form.addEventListener('change', () => { stav.textContent = ''; });
+  form.addEventListener('change', (ev) => {
+    stav.textContent = '';
+    // Vysvětlení patřilo k předchozí volbě, u změněné otázky se schová do dalšího vyhodnocení.
+    const box = $(`kurVysvetleni-${String(ev.target.name || '').replace(/^q/, '')}`);
+    if (box) box.hidden = true;
+  });
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const odpovedi = m.kviz.map((_, qi) => {
@@ -905,6 +913,8 @@ async function odesliCertifikat(m, data, ucastnik, postup, { stav, tlacitko, web
   s.classList.add('kur-chyba--ok');
   s.textContent = `Certifikát jsme poslali na ${ucastnik.email}.${odpoved.certifikat_kurz ? ' Máte hotový celý kurz.' : ''}`;
   if (t && nactiUcastnika(storage())) { t.hidden = true; }
+  // Formulář zmizel i s tlačítkem, na kterém byl fokus.
+  if (document.activeElement === document.body) { s.setAttribute('tabindex', '-1'); s.focus({ preventScroll: true }); }
 }
 
 /* ---------- Start ---------- */
@@ -912,6 +922,14 @@ async function odesliCertifikat(m, data, ucastnik, postup, { stav, tlacitko, web
 let DATA = null;
 let NAZVY = null;
 let zobrazeno = null;
+
+/** Fokus na nadpis právě zobrazené části, bez dalšího posunu stránky. */
+function fokusNaNadpis() {
+  const h = [...$('kurObsah').querySelectorAll('h1, h2')].find(x => x.offsetParent !== null);
+  if (!h) return;
+  if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+  h.focus({ preventScroll: true });
+}
 
 async function zobraz() {
   zobrazeno = location.search;
@@ -956,10 +974,10 @@ async function zobraz() {
     }
     if (GLOSAR === null) {
       try {
-        const [kod, pojmy] = await Promise.all([import('./glossary-inline.js'), nactiJson('data/glossary.json')]);
+        const [kod, karta, pojmy] = await Promise.all([import('./glossary-inline.js'), import('./glossary-popover.js'), nactiJson('data/glossary.json')]);
         const terms = (Array.isArray(pojmy) ? pojmy : pojmy.terms || []).filter(x => x && x.key && x.short_def);
         // Skloněné tvary a velké počáteční písmeno: bez nich by se pojem ve větě nenašel.
-        GLOSAR = { enhance: kod.enhanceInlineGlossary, terms: kod.expandGlossaryAliases ? kod.expandGlossaryAliases(terms) : terms };
+        GLOSAR = { enhance: kod.enhanceInlineGlossary, popover: karta.initGlossaryPopover, terms: kod.expandGlossaryAliases ? kod.expandGlossaryAliases(terms) : terms };
       } catch { GLOSAR = false; }
     }
     if (!NASTROJE) { try { NASTROJE = await nactiJson('data/kurz-nastroje.json'); } catch { NASTROJE = { moduly: {} }; } }

@@ -1272,7 +1272,7 @@ export function cestyHtml(cesty, vybrana, moduly, postup = {}) {
     }).join('');
     const odlozit = (c.odlozit || []).map(id => podleId.get(id)).filter(Boolean).map(m => `${m.cislo}. ${escapeHtml(m.nazev)}`);
     vysledek = `
-      <h3 class="kur-cesta-nadpis">Doporučené pořadí: ${escapeHtml(c.nazev)}</h3>
+      <h3 class="kur-cesta-nadpis" tabindex="-1">Doporučené pořadí: ${escapeHtml(c.nazev)}</h3>
       <ol class="kur-cesta-kroky">${kroky}</ol>
       ${odlozit.length ? `<p class="kur-cesta-pozn"><strong>Může počkat:</strong> ${odlozit.join(', ')}.</p>` : ''}
       ${c.poznamka ? `<p class="kur-cesta-pozn">${escapeHtml(c.poznamka)}</p>` : ''}

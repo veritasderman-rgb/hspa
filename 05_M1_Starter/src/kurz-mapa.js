@@ -73,6 +73,7 @@ function kresliHrany(figura, mapa) {
     return { l: r.left - p.left, t: r.top - p.top, r: r.right - p.left, b: r.bottom - p.top, cx: r.left - p.left + r.width / 2, cy: r.top - p.top + r.height / 2 };
   };
   let poradiHrany = 0;
+  const popisky = []; // obdélníky už umístěných popisků
   for (const h of mapa.hrany || []) {
     // Popisky se střídavě posouvají po šipce, aby se u sbíhajících šipek nepřekryly.
     const kde = 0.3 + (poradiHrany++ % 2) * 0.28;
@@ -135,6 +136,21 @@ function kresliHrany(figura, mapa) {
           if (nahore - bb.height > Math.min(y1, y2) + 4) text.setAttribute('y', nahore);
           else { text.setAttribute('x', S.r + 6); text.setAttribute('text-anchor', 'start'); }
         }
+      }
+      // Dva popisky se nesmějí překrýt: druhý se posune po své šipce, a když nikde není místo, vynechá se.
+      if (typeof text.getBBox === 'function') {
+        const koliduje = () => { const q = text.getBBox(); return popisky.some(o => q.x < o.x + o.width + 3 && q.x + q.width + 3 > o.x && q.y < o.y + o.height + 1 && q.y + q.height + 1 > o.y); };
+        if (koliduje() && !stejnyRadek) {
+          text.setAttribute('text-anchor', 'middle');
+          for (const d of [0.5, 0.72, 0.22, 0.4, 0.64]) {
+            text.setAttribute('x', x1 + (x2 - x1) * d);
+            text.setAttribute('y', y1 + (y2 - y1) * d + 4);
+            const q = text.getBBox();
+            const pres = stitekRadku && q.x < stitekRadku.r && q.x + q.width > stitekRadku.l && q.y < stitekRadku.b && q.y + q.height > stitekRadku.t;
+            if (!koliduje() && !pres) break;
+          }
+        }
+        if (koliduje()) text.remove(); else popisky.push(text.getBBox());
       }
     }
   }
