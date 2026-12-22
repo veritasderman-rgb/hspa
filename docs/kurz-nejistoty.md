@@ -263,6 +263,17 @@ Text lekcí byl opraven podle primárních zdrojů a pět videí říkalo starš
 - `kurz-epidemiologie-cisla-l5-b`: průměr dvanácti měsíců roku 2025 je podle Eurostatu (stav dat k 16. 12. 2026) 2,0 % (zdroj 17 modulu), dřív video říkalo 3,5 %. Když Eurostat data zpětně upraví, je třeba zkontrolovat i toto video.
 - `kurz-determinanty-zdravi-l3-a` a `kurz-determinanty-zdravi-l5-b`: videa odkazovala na modul pod názvem před rozdělením („Veřejné zdraví a prostředí“). Nově říkají „modul Prevence mimo ordinaci“, stejně jako text lekcí. Do té doby v kurzu zařazená nebyla.
 
+### Druhá várka téhož dne: čtyři věcné chyby
+
+Kontrola modulů 1 až 8 proti zdrojům našla čtyři věty, které neseděly. Opravený je text lekcí i videa (hlas, titulky a obraz); vydavatel přetočení schválil.
+
+- `kurz-penize-l5-c` (modul 1, lekce 5): doplatky v lékárnách za rok 2025 jsou 16,9 mld. Kč, tedy 1 552 Kč na obyvatele. ÚZIS na stejné adrese vyměnil ročenku Lékárenská péče 2025 za opravené vydání z 22. října 2026; dřívější vydání uvádělo 19,7 mld. Kč a 1 803 Kč.
+- `kurz-leky-technologie-l5-b` (modul 3, lekce 5): hranice 20 dnů platí podle § 33a zákona č. 378/2007 Sb. pro součet všech přerušení za poslední dva roky, ne pro jedno přerušení.
+- `kurz-sit-dostupnost-l4-b` (modul 5, lekce 4): zákon č. 290/2025 Sb. je ze dne 2. července 2025 a ve Sbírce vyšel 12. srpna 2025. Dřívější „parlament přijal v polovině srpna“ pocházelo ze zprávy VZP.
+- `kurz-kvalita-bezpeci-l3-a` (modul 14, lekce 3): do povinné evidence patří i neočekávané zhoršení klinického stavu s trvalým poškozením nebo úmrtím (vyhláška č. 102/2012 Sb., příloha č. 1, ukazatel 1.2.1 písm. a).
+
+Bez přetáčení se upřesnila věta o poradních orgánech (modul 4, lekce 5: „zbylých 52 orgánů“, dopočet 57 − 5; video `kurz-kdo-rozhoduje-l5-d` dál říká „ostatní z nich“, což znamená totéž) a z rad pro novináře v modulu Jak vzniká změna zmizelo tvrzení o „jednom z nejčastějších signálů“, pro které nejsou data.
+
 ## Rozpory v explainerech webu (data/explainers.json)
 
 Autoři modulů při ověřování narazili na tvrzení v explainerech, která neodpovídají platnému znění předpisů nebo novějším primárním zdrojům. Do kurzu je nepřevzali. Explainery zůstaly beze změny a čekají na opravu (samostatný PR třídy B).

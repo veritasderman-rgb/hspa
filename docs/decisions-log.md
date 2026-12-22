@@ -49,7 +49,7 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
   - Výzvy „Vyzkoušejte si“ nesmějí vést na stránky pod heslem (`pojistovn*`, hlídá `jePodHeslem` a test proti `middleware.js`); vnější cíl je jen Nedovařený tapír. Laboratoře ani výzvy nepodmiňují certifikát.
   - **Barva v obrázcích kurzu**: jedinou výjimkou z pravidla „inkoust a tokeny, červená jen pro zvýraznění“ je škála `stupne/skala` s `ramp: "semafor"` (skutečné barvy značení potravin A až E, stejně jako ve videu). Barvu vždy říká i text pod škálou. Jinou rampu validace odmítne.
   - Úvodní stránka kurzu nesmí staticky importovat laboratoře, město ani three.js (dynamický import až u modulu, který je potřebuje).
-  - Videa, která říkala starší znění opravených vět (jak-vznika-zmena L4-b, mereni-vykonu L3-d, epidemiologie-cisla L5-b) nebo starý název modulu (determinanty-zdravi L3-a a L5-b), jsou od 22. 12. 2026 přetočená (`docs/kurz-nejistoty.md`). Při další opravě mluvené věty se přetáčí celé video jednou nahrávkou, ne jen věta.
+  - Videa, která říkala starší znění opravených vět (jak-vznika-zmena L4-b, mereni-vykonu L3-d, epidemiologie-cisla L5-b) nebo starý název modulu (determinanty-zdravi L3-a a L5-b), jsou od 22. 12. 2026 přetočená (`docs/kurz-nejistoty.md`). Týž den se kvůli věcným chybám přetočila i penize L5-c, leky-technologie L5-b, sit-dostupnost L4-b a kvalita-bezpeci L3-a: nevracet doplatky 19,7 mld. Kč / 1 803 Kč, „přerušení delší než 20 dnů“ ani přijetí zákona 290/2025 Sb. „v polovině srpna“. Při další opravě mluvené věty se přetáčí celé video jednou nahrávkou, ne jen věta.
 
 ## 2026-12-21 — Kauzovník: opravy 13 kauz podle primárních zdrojů z kurzu
 
