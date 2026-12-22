@@ -571,7 +571,7 @@ export function krokyModulu(modul, manifest) {
   (modul.lekce || []).forEach((l, i) => {
     const videa = videaLekce(manifest, modul.id, i + 1);
     const slov = pocetSlov((l.odstavce || []).join(' '));
-    kroky.push({ id: `l${i + 1}`, typ: 'lekce', lekce: i + 1, nazev: l.nadpis, popis: popisLekce(videa, slov), otazka: l.otazka || '', videa });
+    kroky.push({ id: `l${i + 1}`, typ: 'lekce', lekce: i + 1, nazev: l.nadpis, popis: popisLekce(videa, slov), cas: { video: secti(videa), cteni: slov / SLOV_ZA_MINUTU }, otazka: l.otazka || '', videa });
   });
   const casti = [];
   if ((modul.omyly || []).length) casti.push('omyly');
@@ -612,8 +612,24 @@ export function zapisKrok(stav, modulId, krokId) {
 }
 
 /**
+ * Kde čtenář skončil: { modul, krok, nazev }, nebo null, když ještě nezačal (nebo má hotovo všechno).
+ * Úložiště nemá časy, proto platí naposledy začatý nedokončený modul (pořadí klíčů = pořadí prvního otevření).
+ * Když žádný rozdělaný není, ale něco už hotové je, vrací první krok dalšího nehotového modulu.
+ */
+export function posledniMisto(moduly, kroky, postup, odemceno) {
+  const dostupne = (moduly || []).filter((m, i) => jeOdemceno(i, odemceno) && !jeHotovo(postup, m));
+  const misto = (m, krok) => ({ modul: m.id, krok, nazev: krokyModulu(m, null).find(k => k.id === krok)?.nazev || m.nazev });
+  for (const id of Object.keys(kroky || {}).reverse()) {
+    const m = dostupne.find(x => x.id === id);
+    const krok = kroky[id].krok;
+    if (m && krok !== 'prehled' && krokyModulu(m, null).some(k => k.id === krok)) return misto(m, krok);
+  }
+  return pocetHotovych(postup, moduly) && dostupne.length ? misto(dostupne[0], 'l1') : null;
+}
+
+/**
  * Jeden přehrávač na lekci se seznamem videí. Video se mění bez načtení
- * stránky (src/kurz.js), po dohrání naskočí další.
+ * stránky (src/kurz.js), po dohrání naskočí další. Rozbaluje ho tlačítko „Pustit video“.
  */
 export function prehravacHtml(videa) {
   if (!videa.length) return '';
@@ -627,14 +643,7 @@ export function prehravacHtml(videa) {
           <span class="kur-playlist-delka">${delkaVidea(x.delka_s)}</span>
         </button></li>`).join('')}
       </ol>` : '';
-  // Telefon: místo okna přehrávače jeden řádek, okno se rozbalí klepnutím (styl v kurz.css, obsluha v kurz.js).
-  const minut = Math.max(1, Math.round(videa.reduce((n, x) => n + (Number(x.delka_s) || 0), 0) / 60));
-  const pocet = videa.length === 1 ? '' : `${videa.length} ${videa.length < 5 ? 'videa' : 'videí'} · `;
   return `<div class="kur-prehravac" data-prehravac>
-      <button type="button" class="kur-prehravac-spustit" data-spustit>
-        <span class="kur-prehravac-nahled" aria-hidden="true">${v.poster ? `<img src="${escapeHtml(v.poster)}" alt="" loading="lazy" decoding="async">` : ''}</span>
-        <span class="kur-prehravac-spustit-text"><strong>Pustit video</strong> <span>${pocet}asi ${minut} min</span></span>
-      </button>
       <video controls preload="none" playsinline${v.poster ? ` poster="${escapeHtml(v.poster)}"` : ''} src="${escapeHtml(v.url)}"></video>
       <p class="kur-prehravac-titul" data-titul aria-live="polite"><strong>${escapeHtml(v.nazev)}</strong> · ${delkaVidea(v.delka_s)}</p>
       ${seznam}
