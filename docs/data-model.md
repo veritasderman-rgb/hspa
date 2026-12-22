@@ -2271,5 +2271,5 @@ Rady `v_praxi.<skupina>[]` smějí nést odkaz na lekci `{{modul#lekce|text}}`; 
 
 `kurz-ramec.json`, `uvod.slovnicek`: `{ nadpis, uvod, pojmy: [{ pojem, vyznam, opory }] }`, 5 až 8 pojmů. Opora je `{ modul, lekce, citace }` nebo `{ glosar: klíč hesla, citace }`, citace vždy doslova (`validujRamec(ramec, kurz, { glosar })`). Cest podle role smí být 2 až 10; že cesta obsahuje lekce, o které se opírají rady pro tutéž roli, hlídá test.
 
-Obrázky (`kurz-grafiky.json`): `rozpad` smí mít `zbytek`, popisek části celku bez vlastní hodnoty (výchozí „ostatní“).
+Obrázky (`kurz-grafiky.json`): `rozpad` smí mít `zbytek`, popisek části celku bez vlastní hodnoty (výchozí „ostatní“). `cesta` smí mít `svisle: true` (až 7 stanovišť pod sebou, `znacka` = štítek stanoviště) a `note`. `tabulka` smí mít `mobil: "karty"` (na telefonu se řádky složí do karet) a `note`.
 U `stupne` ve variantě `schody` je první stupeň nejnižší a kreslí se dole.

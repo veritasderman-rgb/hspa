@@ -115,11 +115,13 @@ function organigram(d) {
   return schema(radky.filter(r => r.length), [...strom, ...mimo], nodes, 'organigram');
 }
 
+// `svisle: true` = delší cesta (až 7 stanovišť) pod sebou i na počítači; `znacka` u stanoviště
+// je štítek vpravo (lhůta, „Tady se můžete ozvat“), `note` poznámka pod cestou.
 function cesta(d) {
   return `${d.token?.label ? `<p class="kur-graf-zeton"><span class="kur-graf-zeton-znak" aria-hidden="true"></span>Po cestě putuje: <strong>${e(d.token.label)}</strong></p>` : ''}
-    <ol class="kur-graf-cesta">${pole(d.stops).map((s, i) => `
-      <li class="${trida('kur-graf-stan', s)}"><span class="kur-graf-stan-cislo" aria-hidden="true">${i + 1}</span><span class="kur-graf-stan-nazev">${e(s.label)}</span>${s.sub ? `<span class="kur-graf-stan-pod">${e(s.sub)}</span>` : ''}</li>`).join('')}
-    </ol>`;
+    <ol class="kur-graf-cesta${d.svisle ? ' kur-graf-cesta--svisle' : ''}">${pole(d.stops).map((s, i) => `
+      <li class="${trida('kur-graf-stan', s)}"><span class="kur-graf-stan-cislo" aria-hidden="true">${i + 1}</span><span class="kur-graf-stan-nazev">${e(s.label)}</span>${s.sub ? `<span class="kur-graf-stan-pod">${e(s.sub)}</span>` : ''}${s.znacka ? `<span class="kur-graf-stan-znacka">${e(s.znacka)}</span>` : ''}</li>`).join('')}
+    </ol>${poznamka(d)}`;
 }
 
 function osa(d) {
@@ -166,13 +168,18 @@ function karty(d) {
     </ul>${poznamka(d)}`;
 }
 
+// `mobil: "karty"` = na telefonu se každý řádek složí do karty (název a pod ním popsané buňky),
+// protože čtyři sloupce textu se na 390 px nevejdou. Role drží význam tabulky i při display: block.
 function tabulka(d, titulek) {
   const head = pole(d.head);
-  return `<div class="kur-graf-tabulka-obal"><table class="kur-graf-tabulka">
+  const karty = d.mobil === 'karty' && head.length > 0;
+  const r = jmeno => (karty ? ` role="${jmeno}"` : '');
+  const popis = i => (karty && String(head[i] ?? '').trim() ? `<span class="kur-graf-bunka-popis" aria-hidden="true">${e(head[i])}</span>` : '');
+  return `<div class="kur-graf-tabulka-obal"><table class="kur-graf-tabulka${karty ? ' kur-graf-tabulka--karty' : ''}"${r('table')}>
       <caption class="kur-sr">${e(titulek)}</caption>
-      ${head.length ? `<thead><tr>${head.map(h => (String(h).trim() ? `<th scope="col">${e(h)}</th>` : '<td></td>')).join('')}</tr></thead>` : ''}
-      <tbody>${pole(d.rows).map(r => `<tr>${pole(r).map((b, i) => (i === 0 ? `<th scope="row">${e(b)}</th>` : `<td>${e(b)}</td>`)).join('')}</tr>`).join('')}</tbody>
-    </table></div>`;
+      ${head.length ? `<thead${r('rowgroup')}><tr${r('row')}>${head.map(h => (String(h).trim() ? `<th scope="col"${r('columnheader')}>${e(h)}</th>` : `<td${r('cell')}></td>`)).join('')}</tr></thead>` : ''}
+      <tbody${r('rowgroup')}>${pole(d.rows).map(radek => `<tr${r('row')}>${pole(radek).map((b, i) => (i === 0 ? `<th scope="row"${r('rowheader')}>${e(b)}</th>` : `<td${r('cell')}>${popis(i)}${e(b)}</td>`)).join('')}</tr>`).join('')}</tbody>
+    </table></div>${poznamka(d)}`;
 }
 
 function cisloTyp(d) {

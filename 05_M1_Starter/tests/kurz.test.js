@@ -378,6 +378,35 @@ test('validujGrafiky: chytí číslo mimo text, neznámý typ, špatný odstavec
   if (m.lekce[0].odstavce.length >= 4) assert.ok(validujGrafiky(ctyri, m).some(c => c.includes('víc než 3 obrázky')));
 });
 
+test('svislá cesta se štítky a tabulka složená na telefonu do karet: kontrola dat i vykreslení', async () => {
+  const { validujGrafiky } = await import('../src/kurz-engine.js');
+  const { grafikaHtml } = await import('../src/kurz-grafika.js');
+  const m = cti('data/kurz.json').moduly[0];
+  const stop = i => ({ label: `Krok ${'abcdefgh'[i]}`, sub: 'popis' });
+  let o = obrazekVzorek('cesta');
+  o.data = { stops: Array.from({ length: 7 }, (_, i) => stop(i)) };
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('3 až 5 stanovišť')), 'bez svisle nejvýš 5');
+  o.data.svisle = true; o.data.stops[2].znacka = 'Tady se <b>ozvěte</b>'; o.data.note = 'Poznámka';
+  assert.deepEqual(validujGrafiky([o], m), []);
+  const html = grafikaHtml(o);
+  assert.ok(html.includes('kur-graf-cesta--svisle') && html.includes('kur-graf-stan-znacka">Tady se &lt;b&gt;ozvěte') && html.includes('kur-graf-pozn'));
+  o.data.stops.push(stop(7));
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('3 až 7 stanovišť')));
+  o.data.stops.length = 3; delete o.data.svisle;
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('jen u svislé cesty')));
+  o = obrazekVzorek('cesta'); o.data = { svisle: true, stops: [stop(0), stop(1), { label: 'Konec', znacka: 'za 987654 dnů' }] };
+  assert.ok(validujGrafiky([o], m).some(c => c.includes('číslo 987654')), 'i číslo ve štítku musí být v textu');
+
+  const t = obrazekVzorek('tabulka');
+  t.data = { mobil: 'karty', head: ['Kdo', 'Co <smí>'], rows: [['Úřad', 'rozhodne']] };
+  assert.deepEqual(validujGrafiky([t], m), []);
+  const tab = grafikaHtml(t);
+  assert.ok(tab.includes('kur-graf-tabulka--karty') && tab.includes('role="table"') && tab.includes('role="rowheader"') && tab.includes('aria-hidden="true">Co &lt;smí&gt;</span>rozhodne'));
+  delete t.data.head;
+  assert.ok(validujGrafiky([t], m).some(c => c.includes('potřebuje head')));
+  assert.ok(!grafikaHtml(obrazekVzorek('tabulka')).includes('role='), 'běžná tabulka se nemění');
+});
+
 test('grafikaHtml: figure s titulkem a zdrojem pro každý typ, text escapovaný, údaje i jako text', async () => {
   const { grafikaHtml, grafikyLekce, TYPY_GRAFIKY, urovneOrganigramu } = await import('../src/kurz-grafika.js');
   const { TYPY_OBRAZKU } = await import('../src/kurz-engine.js');
