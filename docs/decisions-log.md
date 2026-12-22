@@ -6,6 +6,20 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-22 — Kurz: kratší cesta k textu na telefonu, slovníček, cesty podle rad pro praxi
+
+- **PR**: `claude/kurz-uceni`
+- **Co**: Na telefonu (do 560 px) je přehrávač lekce jeden řádek „Pustit video“ s odkazem „Raději číst“ a opakovaná mapa pod lekcí je sbalená; na počítači beze změny. Úvod kurzu má slovníček osmi slov. Cesty podle role obsahují lekce, ze kterých čerpá „Co s tím v praxi“ pro tutéž roli, novinář má modul o úhradách a obec se dělí na obec s nemocnicí a bez ní. Inline glosář zná českou hranici slova: skloněný tvar („kolorektálního“) se označí celý, ne jeho půlka.
+- **Proč**: Průchod kurzem očima lidí z praxe: text začínal až na konci první obrazovky a cesty míjely lekce, na které odkazovaly vlastní rady.
+- **Důsledek**: Nevracet na telefon rozbalený přehrávač nad text. Hranici slova v `wordBoundaryRegex` nevracet na `\w` (české písmeno by zase dělilo slovo).
+
+## 2026-12-22 — Kurz: učební prvky lekcí, čas podle skutečnosti, schody zdola nahoru
+
+- **PR**: `claude/kurz-uceni`
+- **Co**: Lekce mohou mít otázku na začátku, průběžnou kontrolu s vysvětlením ke každé volbě, shrnutí a řešený příklad po krocích; kvíz vysvětluje zvolenou i správnou možnost a vrací do lekce; cíle odkazují na lekce. Délka modulu se počítá z videí a textu a píše se jako „video, nebo text“. Schody v obrázcích mají nejnižší stupeň dole. Přibyla cesta „Student nebo úplný začátečník“.
+- **Proč**: Průchod kurzem očima studenta a srovnání se zahraničními kurzy: lekce neříkaly, co se v nich člověk dozví, kvíz zkoušel hlavně čísla a slib „po čtvrthodině“ platil jen pro jednu z cest.
+- **Důsledek**: Nevracet pole `minut` ani „po čtvrthodině“ (hlídá test). U existující otázky kvízu se nemění index správné možnosti, jinak přestanou platit uložené odpovědi pro certifikát. Průběžná kontrola certifikát nepodmiňuje.
+
 ## 2026-12-22 — Kurz: obě hry zapojené do kurzu (Krizový štáb v lekci, Trasování odkazem)
 
 - **PR**: `claude/kurz-hry` (nad `claude/kurz-16-modulu`), třída C (nová stránka `kurz-trasovani.html`)

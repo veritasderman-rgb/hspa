@@ -51,7 +51,7 @@ function rozpad(d) {
     }).join('')}${zbytek > 0 ? '<span class="kur-graf-dil kur-graf-dil--zbytek"></span>' : ''}</div>
     <ol class="kur-graf-legenda">${parts.map((p, i) => `
       <li class="kur-graf-legenda-radek${p.hi ? ' kur-graf-legenda-radek--hi' : ''}"><span class="kur-graf-ctverec ${tridy[i]}" aria-hidden="true">${i + 1}</span><span class="kur-graf-legenda-popis">${e(p.label)}</span><strong class="kur-graf-legenda-hodnota">${e(p.text ?? '')}</strong></li>`).join('')}${zbytek > 0 ? `
-      <li class="kur-graf-legenda-radek kur-graf-legenda-radek--zbytek"><span class="kur-graf-ctverec kur-graf-dil--zbytek" aria-hidden="true"></span><span class="kur-graf-legenda-popis">ostatní, bez údaje v textu</span></li>` : ''}
+      <li class="kur-graf-legenda-radek kur-graf-legenda-radek--zbytek"><span class="kur-graf-ctverec kur-graf-dil--zbytek" aria-hidden="true"></span><span class="kur-graf-legenda-popis">${e(d.zbytek || 'ostatní')}</span></li>` : ''}
     </ol>${poznamka(d)}`;
 }
 
@@ -115,11 +115,13 @@ function organigram(d) {
   return schema(radky.filter(r => r.length), [...strom, ...mimo], nodes, 'organigram');
 }
 
+// `svisle: true` = delší cesta (až 7 stanovišť) pod sebou i na počítači; `znacka` u stanoviště
+// je štítek vpravo (lhůta, „Tady se můžete ozvat“), `note` poznámka pod cestou.
 function cesta(d) {
   return `${d.token?.label ? `<p class="kur-graf-zeton"><span class="kur-graf-zeton-znak" aria-hidden="true"></span>Po cestě putuje: <strong>${e(d.token.label)}</strong></p>` : ''}
-    <ol class="kur-graf-cesta">${pole(d.stops).map((s, i) => `
-      <li class="${trida('kur-graf-stan', s)}"><span class="kur-graf-stan-cislo" aria-hidden="true">${i + 1}</span><span class="kur-graf-stan-nazev">${e(s.label)}</span>${s.sub ? `<span class="kur-graf-stan-pod">${e(s.sub)}</span>` : ''}</li>`).join('')}
-    </ol>`;
+    <ol class="kur-graf-cesta${d.svisle ? ' kur-graf-cesta--svisle' : ''}">${pole(d.stops).map((s, i) => `
+      <li class="${trida('kur-graf-stan', s)}"><span class="kur-graf-stan-cislo" aria-hidden="true">${i + 1}</span><span class="kur-graf-stan-nazev">${e(s.label)}</span>${s.sub ? `<span class="kur-graf-stan-pod">${e(s.sub)}</span>` : ''}${s.znacka ? `<span class="kur-graf-stan-znacka">${e(s.znacka)}</span>` : ''}</li>`).join('')}
+    </ol>${poznamka(d)}`;
 }
 
 function osa(d) {
@@ -147,7 +149,9 @@ function stupne(d) {
       <li class="${trida('kur-graf-skala-radek', s)}"><span class="kur-graf-skala-znak${semafor ? ` kur-graf-skala-pole--s${i}` : ''}">${znak(s, i)}</span><span class="kur-graf-stupen-text"><span class="kur-graf-stupen-nazev">${e(s.label)}</span>${s.sub ? `<span class="kur-graf-stupen-pod">${e(s.sub)}</span>` : ''}${semafor ? `<span class="kur-graf-stupen-pod kur-graf-skala-barva">barva pole: ${SEMAFOR[i]}</span>` : ''}</span></li>`).join('')}
     </ol>`;
   }
-  return `<ol class="kur-graf-stupne kur-graf-stupne--${variant}" style="--n:${n}">${steps.map((s, i) => `
+  // Schody rostou zdola nahoru: první (nejnižší) stupeň leží dole, stejně jako ve videu.
+  // V HTML zůstává pořadí od nejnižšího, otočí ho jen CSS (column-reverse).
+  return `${variant === 'schody' ? '<p class="kur-graf-smer">Čtěte zdola nahoru <span aria-hidden="true">↑</span></p>' : ''}<ol class="kur-graf-stupne kur-graf-stupne--${variant}" style="--n:${n}">${steps.map((s, i) => `
       <li class="${trida('kur-graf-stupen', s)}" style="--i:${i}">${s.tag ? `<span class="kur-graf-stupen-znak">${e(s.tag)}</span>` : ''}<span class="kur-graf-stupen-text"><span class="kur-graf-stupen-nazev">${e(s.label)}</span>${s.sub ? `<span class="kur-graf-stupen-pod">${e(s.sub)}</span>` : ''}</span></li>`).join('')}
     </ol>`;
 }
@@ -164,13 +168,18 @@ function karty(d) {
     </ul>${poznamka(d)}`;
 }
 
+// `mobil: "karty"` = na telefonu se každý řádek složí do karty (název a pod ním popsané buňky),
+// protože čtyři sloupce textu se na 390 px nevejdou. Role drží význam tabulky i při display: block.
 function tabulka(d, titulek) {
   const head = pole(d.head);
-  return `<div class="kur-graf-tabulka-obal"><table class="kur-graf-tabulka">
+  const karty = d.mobil === 'karty' && head.length > 0;
+  const r = jmeno => (karty ? ` role="${jmeno}"` : '');
+  const popis = i => (karty && String(head[i] ?? '').trim() ? `<span class="kur-graf-bunka-popis" aria-hidden="true">${e(head[i])}</span>` : '');
+  return `<div class="kur-graf-tabulka-obal"><table class="kur-graf-tabulka${karty ? ' kur-graf-tabulka--karty' : ''}"${r('table')}>
       <caption class="kur-sr">${e(titulek)}</caption>
-      ${head.length ? `<thead><tr>${head.map(h => (String(h).trim() ? `<th scope="col">${e(h)}</th>` : '<td></td>')).join('')}</tr></thead>` : ''}
-      <tbody>${pole(d.rows).map(r => `<tr>${pole(r).map((b, i) => (i === 0 ? `<th scope="row">${e(b)}</th>` : `<td>${e(b)}</td>`)).join('')}</tr>`).join('')}</tbody>
-    </table></div>`;
+      ${head.length ? `<thead${r('rowgroup')}><tr${r('row')}>${head.map(h => (String(h).trim() ? `<th scope="col"${r('columnheader')}>${e(h)}</th>` : `<td${r('cell')}></td>`)).join('')}</tr></thead>` : ''}
+      <tbody${r('rowgroup')}>${pole(d.rows).map(radek => `<tr${r('row')}>${pole(radek).map((b, i) => (i === 0 ? `<th scope="row"${r('rowheader')}>${e(b)}</th>` : `<td${r('cell')}>${popis(i)}${e(b)}</td>`)).join('')}</tr>`).join('')}</tbody>
+    </table></div>${poznamka(d)}`;
 }
 
 function cisloTyp(d) {

@@ -116,15 +116,16 @@ export function findFirstOccurrences(text, sortedTerms, used) {
 
 /**
  * Word-boundary regex pro daný klíč (case-sensitive).
- * Hranice: znak před/po nesmí být alphanumeric ani '-' (zachová "AI" v "AI-asistovaný"
- * jako match jen kdyby uživatel akceptoval — my chceme přesný match → '-' také hranice).
+ * Hranice: znak před/po nesmí být písmeno (i české), číslice, '_' ani '-'.
+ * Když slovo za klíčem pokračuje písmenem s diakritikou („kolorekt|álního“, „screening|ů“,
+ * „smrtnost|í“), patří do nálezu celé. Dřív hranice znala jen ASCII a označila půlku slova.
  *
  * @param {string} key
  * @returns {RegExp}
  */
 export function wordBoundaryRegex(key) {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?<![\\w\\-])${escaped}(?![\\w\\-])`);
+  return new RegExp(`(?<![\\p{L}\\p{N}_\\-])${escaped}(?:(?=[^\\x00-\\x7F])\\p{L}+)?(?![\\p{L}\\p{N}_\\-])`, 'u');
 }
 
 // =====================================================================

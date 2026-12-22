@@ -12,17 +12,21 @@ import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newslette
 import { markNewsletterSubscribed } from './newsletter-popup.js';
 import { mapaHtml, wireMapa } from './kurz-mapa.js';
 import { grafikaHtml, grafikyLekce, wireGrafiky } from './kurz-grafika.js';
+import { otazkaLekceHtml, kontrolaHtml, wireKontrola, shrnutiHtml, prikladHtml, wirePriklad, cileHtml, vysvetleniKvizuHtml } from './kurz-uceni.js';
 import {
   escapeHtml, textSOdkazy, nezlom, jeOdemceno, vyhodnotKviz, nactiPostup, zapisPostup,
-  pocetHotovych, slovLekce, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek, delkaVidea,
+  pocetHotovych, KLIC_ODEMCENO, KLIC_POSTUP, VOLNE_MODULY, platnyDarek, delkaVidea,
   krokyModulu, platnyKrok, rezimPopupuKurzu, nactiKroky, zapisKrok, prehravacHtml, KLIC_KROKY,
   jeHotovo, ocistiJmeno, EMAIL_RE, nactiUcastnika, nactiCertifikaty, slucCertifikaty, teloPostupu,
   KLIC_EMAIL, KLIC_UCASTNIK, KLIC_CERTIFIKATY, cislovkyModulu, MAPA_KURZU,
   nastrojeLekce, vyzkousejteHtml, cilOdkazuLekce,
+  casModulu, casKurzu, casKratce, casVetou, hodinSlovy, minutRamce,
   ramecHtml, cestyHtml, videoRamce, videoHtml, KLIC_CESTA, STRANKY_RAMCE,
 } from './kurz-engine.js';
 
 const $ = id => document.getElementById(id);
+// Stejná hranice jako telefonní styly v kurz.css.
+const jeTelefon = () => window.matchMedia('(max-width: 560px)').matches;
 const velke = s => s.charAt(0).toUpperCase() + s.slice(1);
 const SKUPINY = [
   ['management', 'Management zařízení'],
@@ -114,6 +118,16 @@ function finalniBlokHtml(moduly, postup, certifikaty) {
     </section>`;
 }
 
+const casDilky = cas => casKratce(cas).map(d => `<span class="kur-cas-dil">${d}</span>`).join(' ');
+
+/** Kolik času kurz zabere. Bez manifestu videí (než se načte) jen délka čtení. */
+function casKurzuVetou(moduly) {
+  const c = casKurzu(moduly, VIDEA);
+  return c.video
+    ? `Látku má každý modul dvakrát, jako video i jako text, a stačí jedno. Celý kurz jsou asi ${hodinSlovy(c.video)} videí, nebo ${hodinSlovy(c.cteni)} čtení. U každého modulu vidíte jeho čas.`
+    : `Látku má každý modul dvakrát, jako video i jako text, a stačí jedno. Čtení celého kurzu zabere asi ${hodinSlovy(c.cteni)}. U každého modulu vidíte jeho čas.`;
+}
+
 function renderUvod(data, postup, odemceno) {
   const moduly = data.moduly;
   const hotovo = pocetHotovych(postup, moduly);
@@ -123,7 +137,7 @@ function renderUvod(data, postup, odemceno) {
     const p = postup[m.id];
     const stav = p && typeof p.kviz === 'number'
       ? `Kvíz ${p.kviz} z ${m.kviz.length}`
-      : (otevreny ? `${m.minut || 15} minut` : 'Odemkne se e-mailem');
+      : (otevreny ? `<span data-cas-modul="${escapeHtml(m.id)}">${casDilky(casModulu(m, VIDEA))}</span>` : 'Odemkne se e-mailem');
     const cert = jeHotovo(postup, m) && certifikaty.moduly[m.id]
       ? `<a class="kur-karta-cert" href="${escapeHtml(certifikaty.moduly[m.id])}" target="_blank" rel="noopener">Průběžné osvědčení k modulu ${m.cislo} (PDF)</a>`
       : '';
@@ -135,7 +149,7 @@ function renderUvod(data, postup, odemceno) {
             <span class="kur-karta-nazev">${escapeHtml(m.nazev)}</span>
             <span class="kur-karta-podtitul">${escapeHtml(m.podtitul)}</span>
           </span>
-          <span class="kur-karta-stav">${escapeHtml(stav)}</span>
+          <span class="kur-karta-stav">${stav}</span>
         </a>
         ${cert}
       </li>`;
@@ -147,15 +161,16 @@ function renderUvod(data, postup, odemceno) {
       <p class="kur-karta-ramec"><a href="kurz.html?s=${klic}" class="kur-karta-odkaz">
         <span class="kur-karta-cislo" aria-hidden="true">${klic === 'uvod' ? '→' : '✓'}</span>
         <span class="kur-karta-text"><span class="kur-karta-nazev">${escapeHtml(RAMEC[klic].titul)}</span><span class="kur-karta-podtitul">${escapeHtml(stitek)}</span></span>
-        <span class="kur-karta-stav">${RAMEC[klic].minut} minut${klic === 'uvod' ? ' · volně' : ''}</span>
+        <span class="kur-karta-stav">text ${minutRamce(RAMEC[klic])} min${klic === 'uvod' ? ' · volně' : ''}</span>
       </a></p>` : '');
   $('kurObsah').innerHTML = `
     <section class="kur-uvod" aria-labelledby="kurNadpis">
-      <p class="kur-kicker">Kurz zdarma · ${moduly.length} modulů po čtvrthodině</p>
+      <p class="kur-kicker">Kurz zdarma · ${moduly.length} modulů, video i text</p>
       <h1 id="kurNadpis" class="kur-h1">Jak funguje české zdravotnictví</h1>
-      <p class="kur-perex">Kurz pro lidi, kteří se zdravotnictvím pracují zvenku i zevnitř: vedení nemocnic a ambulancí, úředníky krajů a obcí, zastupitele, asistenty poslanců, novináře a neziskovky. Učebnice popisuje, jak má systém fungovat. Tady jde o to, jak funguje doopravdy: kudy jdou peníze, kdo co rozhoduje a kde jsou slabá místa. Každé číslo má odkaz na primární zdroj.</p>
+      <p class="kur-perex">Kurz pro lidi, kteří se zdravotnictvím pracují zvenku i zevnitř: vedení nemocnic a ambulancí, úředníky krajů a obcí, zastupitele, asistenty poslanců, novináře a neziskovky. Začít může i ten, kdo zná jen svého praktika a kartičku pojišťovny. Učebnice popisuje, jak má systém fungovat. Tady jde o to, jak funguje doopravdy: kudy jdou peníze, kdo co rozhoduje a kde jsou slabá místa. Každé číslo má odkaz na primární zdroj.</p>
       <ul class="kur-fakta">
         <li>Každý modul: výklad, klíčová čísla, časté omyly, většinou i jedna kauza jako příklad, co si vzít do praxe a kvíz o pěti otázkách.</li>
+        <li data-cas-kurz>${casKurzuVetou(moduly)}</li>
         <li>${VOLNE_MODULY === 1 ? 'První modul je volně' : `Prvních ${VOLNE_MODULY} modulů je volně`}. Ostatní odemknete e-mailem, na který vám pak bude chodit newsletter Skóre zdravotnictví. Odhlásit se dá jedním klikem.</li>
         <li>Po každém složeném kvízu si můžete nechat poslat průběžné osvědčení a ${cislovkyModulu(moduly.length).po} certifikát o absolvování k vytištění.</li>
         <li>Postup si pamatuje váš prohlížeč. Na server ho pošleme, jen když si po kvízu řeknete o certifikát (<a href="#kurSoukromi">co o vás ukládáme</a>).</li>
@@ -164,7 +179,7 @@ function renderUvod(data, postup, odemceno) {
     </section>
     <div id="kurUpoutavka" class="kur-upoutavka-misto"></div>
     ${finalniBlokHtml(moduly, postup, certifikaty)}
-    ${mapaHtml(mapaK, { napoveda: 'Klikněte na modul. Šipky ukazují, co na co navazuje.' })}
+    ${mapaHtml(mapaK, { napoveda: 'Šipky ukazují, co na co navazuje.' })}
     <div id="kurCesty">${cestyHtml(RAMEC?.cesty, nactiText(KLIC_CESTA), moduly, postup)}</div>
     <h2 class="kur-h2">Moduly popořadě</h2>
     ${kartaRamce('uvod', 'Než začnete: hráči, toky, druhy pravidel a rok ve zdravotnictví')}
@@ -184,6 +199,12 @@ function renderUvod(data, postup, odemceno) {
   });
   // Upoutávka se ukáže jen tehdy, když ji manifest videí má; úvodní stránku její načtení nezdržuje.
   nactiVidea().then(() => {
+    // Časy videí se doplní, až se manifest načte; do té doby je na kartách délka čtení.
+    const koren = $('kurObsah');
+    const casKurz = koren.querySelector('[data-cas-kurz]');
+    if (casKurz) casKurz.textContent = casKurzuVetou(moduly);
+    koren.querySelectorAll('[data-cas-modul]').forEach((el) => { el.innerHTML = casDilky(casModulu(moduly.find(m => m.id === el.dataset.casModul), VIDEA)); });
+    Object.assign(mapaK.uzly, mapaKurzu(moduly, postup, odemceno).uzly);
     const v = videoRamce(VIDEA);
     const misto = $('kurUpoutavka');
     if (!misto) return;
@@ -232,7 +253,7 @@ function renderRamec(klic, data, odemceno) {
   const zamceno = klic === 'zaver' && !odemceno;
   const zahlavi = `
     <header class="kur-modul-hlava">
-      <p class="kur-kicker"><a href="kurz.html">Kurz</a> · ${klic === 'uvod' ? 'Než začnete' : 'Na závěr'} · asi ${s.minut} minut${klic === 'uvod' ? ' · volně' : ''}</p>
+      <p class="kur-kicker"><a href="kurz.html">Kurz</a> · ${klic === 'uvod' ? 'Než začnete' : 'Na závěr'} · čtení asi ${minutRamce(s)} minut${klic === 'uvod' ? ' · volně' : ''}</p>
       <h1 class="kur-h1">${escapeHtml(s.titul)}</h1>
       <p class="kur-perex">${escapeHtml(s.perex)}</p>
     </header>`;
@@ -353,7 +374,7 @@ function mapaKurzu(moduly, postup, odemceno) {
     const hotovo = jeHotovo(postup, m);
     uzly[m.id] = {
       nazev: m.nazev, popis: m.podtitul, znacka: `Modul ${m.cislo}`, hotovo,
-      kicker: `Modul ${m.cislo} · asi ${m.minut || 15} minut${otevreny ? '' : ' · odemkne se e-mailem'}`,
+      kicker: `Modul ${m.cislo} · ${casKratce(casModulu(m, VIDEA)).join(' ')}${otevreny ? '' : ' · odemkne se e-mailem'}`,
       cil: { href: `kurz.html?m=${encodeURIComponent(m.id)}`, text: hotovo ? 'Otevřít modul znovu' : 'Otevřít modul' },
     };
   });
@@ -365,7 +386,7 @@ function mapaKurzu(moduly, postup, odemceno) {
   }
   const radky = MAPA_KURZU.radky.map(r => ({ ...r, uzly: r.uzly.filter(id => uzly[id]) })).filter(r => r.uzly.length);
   return {
-    titul: 'Mapa kurzu', popis: `${velke(cislovkyModulu(moduly.length).moduly)} jako jeden obrázek systému. Klikněte na modul a uvidíte, o čem je.`,
+    titul: 'Mapa kurzu', popis: `${velke(cislovkyModulu(moduly.length).moduly)} jako jeden obrázek systému. Klepnutím modul otevřete v nové záložce.`,
     radky, uzly, hrany: MAPA_KURZU.hrany.filter(([a, b]) => uzly[a] && uzly[b]).map(([z, d, popis]) => ({ z, do: d, popis })),
   };
 }
@@ -388,16 +409,17 @@ function renderModul(data, index, postup, odemceno, nazvy) {
 
   const zahlavi = `
     <header class="kur-modul-hlava">
-      <p class="kur-kicker"><a href="kurz.html">Kurz</a> · Modul ${m.cislo} z ${data.moduly.length} · asi ${m.minut || Math.max(10, Math.round(slovLekce(m) / 200))} minut</p>
+      <p class="kur-kicker"><a href="kurz.html">Kurz</a> · Modul ${m.cislo} z ${data.moduly.length}</p>
       <h1 class="kur-h1">${escapeHtml(m.nazev)}</h1>
       <p class="kur-perex">${escapeHtml(m.podtitul)}</p>
+      <p class="kur-cas">${escapeHtml(casVetou(casModulu(m, VIDEA)))} Obě cesty probírají stejnou látku, text podrobněji a se zdroji. Kvíz vychází z textu.</p>
     </header>`;
 
   if (!jeOdemceno(index, odemceno)) {
     $('kurObsah').innerHTML = `${zahlavi}
       <section class="kur-cile" aria-label="Co se v modulu naučíte">
         <h2 class="kur-h3">Co se v modulu naučíte</h2>
-        <ul>${(m.cile || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
+        ${cileHtml(m)}
       </section>
       ${branaHtml('modul')}
       ${navigace}`;
@@ -443,7 +465,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
         ${SKUPINY.map(([klic, nazev]) => `
           <div class="kur-praxe-sloupec">
             <h4 class="kur-h3">${nazev}</h4>
-            <ul>${(m.v_praxi?.[klic] || []).map(v => `<li>${escapeHtml(v)}</li>`).join('')}</ul>
+            <ul>${(m.v_praxi?.[klic] || []).map(v => `<li>${t(v)}</li>`).join('')}</ul>
           </div>`).join('')}
       </div>
     </section>`;
@@ -462,7 +484,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
               <label class="kur-moznost">
                 <input type="radio" name="q${qi}" value="${oi}"> ${escapeHtml(mo)}
               </label>`).join('')}
-            <p class="kur-vysvetleni" id="kurVysvetleni-${qi}" hidden></p>
+            <div class="kur-vysvetleni" id="kurVysvetleni-${qi}" hidden></div>
           </fieldset>`).join('')}
         <button type="submit" class="kur-tlacitko">Vyhodnotit</button>
         <p class="kur-chyba" id="kurKvizStav" role="status" aria-live="polite"></p>
@@ -537,6 +559,14 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     : null;
   const ulozeny = platnyKrok(kroky, stavKroku.krok);
   const pokracovat = ulozeny !== 'prehled' ? kroky.find(k => k.id === ulozeny) : null;
+  // Mapa pod lekcí se opakuje, na telefonu je proto sbalená.
+  const mapaLekce = (k) => {
+    if (!mapa) return '';
+    const html = mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní otevřou svou lekci v nové záložce.' }, { zvyraznit: k.lekce, napoveda: 'Klepnutím na prvek otevřete lekci, kde se probírá.' });
+    return jeTelefon()
+      ? `<details class="kur-kde" data-mapa-pro="${k.id}"><summary>Kde jsme na mapě modulu</summary>${html}</details>`
+      : `<div class="kur-kde" data-mapa-pro="${k.id}"><h3 class="kur-cteni-nadpis">Kde jsme na mapě modulu</h3>${html}</div>`;
+  };
   const obsahKroku = (k, i) => {
     if (k.typ === 'prehled') {
       const hacek = videoRamce(VIDEA, m.id);
@@ -544,17 +574,17 @@ function renderModul(data, index, postup, odemceno, nazvy) {
         ${hacek ? videoHtml(hacek) : ''}
         <section class="kur-cile" aria-label="Co se v modulu naučíte">
           <h2 class="kur-h3">Co si z modulu odnesete</h2>
-          <ul>${(m.cile || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
+          ${cileHtml(m, n => odkazKroku({ id: `l${n}` }))}
         </section>
         <p class="kur-start">
           <a class="kur-tlacitko kur-tlacitko--odkaz kur-tlacitko--velke" href="${odkazKroku(pokracovat || kroky[1])}" data-krok="${(pokracovat || kroky[1]).id}">${pokracovat ? `Pokračovat: ${escapeHtml(pokracovat.nazev)}` : 'Začít první lekcí'} →</a>
           ${pokracovat ? `<a class="kur-zpet" href="${odkazKroku(kroky[1])}" data-krok="${kroky[1].id}">Od začátku</a>` : ''}
         </p>
         ${mesto ? `<div data-mesto-pro="prehled">${MESTO_KOD.mestoHtml(mesto)}</div>` : ''}
-        ${mapa ? `<div data-mapa-pro="prehled">${mapaHtml(mapa, { napoveda: 'Klikněte na prvek obrázku: ukáže, co znamená a ve které lekci se probírá.' })}</div>` : ''}
+        ${mapa ? `<div data-mapa-pro="prehled">${mapaHtml(mapa, { napoveda: 'Klepnutím na prvek otevřete v nové záložce lekci, kde se probírá.' })}</div>` : ''}
         <h2 class="kur-h2">Co vás čeká</h2>
         <ol class="kur-obsah-modulu">${kroky.slice(1).map(x => `
-          <li><a href="${odkazKroku(x)}" data-krok="${x.id}"><span class="kur-obsah-nazev">${escapeHtml(x.nazev)}</span>${x.popis ? `<span class="kur-obsah-popis">${escapeHtml(x.popis)}</span>` : ''}</a></li>`).join('')}
+          <li><a href="${odkazKroku(x)}" data-krok="${x.id}"><span class="kur-obsah-text"><span class="kur-obsah-nazev">${escapeHtml(x.nazev)}</span>${x.otazka ? `<span class="kur-obsah-otazka">${nezlom(escapeHtml(x.otazka))}</span>` : ''}</span>${x.popis ? `<span class="kur-obsah-popis">${escapeHtml(x.popis)}</span>` : ''}</a></li>`).join('')}
         </ol>
         ${cisla ? `<h2 class="kur-h2">Čtyři čísla, která v modulu potkáte</h2><div class="kur-cisla" aria-label="Klíčová čísla">${cisla}</div>` : ''}`;
     }
@@ -565,12 +595,18 @@ function renderModul(data, index, postup, odemceno, nazvy) {
       return `
         <p class="kur-kicker">Lekce ${k.lekce} z ${m.lekce.length}${k.popis ? ` · ${escapeHtml(k.popis)}` : ''}</p>
         <h2 class="kur-h1 kur-h1--krok" tabindex="-1">${escapeHtml(o.nadpis)}</h2>
+        ${otazkaLekceHtml(o)}
         ${prehravacHtml(k.videa)}
-        ${k.videa.length ? `<h3 class="kur-cteni-nadpis">${obrazky.size ? 'Výklad se zdroji a obrázky' : 'Totéž k přečtení, se zdroji'}</h3>` : ''}
+        ${k.videa.length ? `<p class="kur-cist"><button type="button" class="kur-odkaz-tlacitko" data-cist>Raději číst <span aria-hidden="true">↓</span></button></p>
+        <h3 class="kur-cteni-nadpis" data-vyklad tabindex="-1">${obrazky.size ? 'Výklad se zdroji a obrázky' : 'Totéž k přečtení, se zdroji'}</h3>
+        <p class="kur-dve-cesty">Hlavní myšlenku dá video i výklad. Výklad jde víc do hloubky a vycházejí z něj otázky pod lekcí.</p>` : ''}
         <div class="kur-oddil" data-gloss-scope>${(o.odstavce || []).map((p, j) => `<p>${t(p)}</p>${(obrazky.get(j) || []).map(grafikaHtml).join('')}`).join('')}</div>
+        ${prikladHtml(m, k.lekce, t)}
+        ${kontrolaHtml(m, k.lekce)}
+        ${shrnutiHtml(o, t)}
         ${LAB ? LAB.labyLekce(m.id, k.lekce).map(LAB.labHtml).join('') : ''}
         ${vyzkousejteHtml(nastrojeLekce(NASTROJE, m.id, k.lekce), nazvy.indikatory)}
-        ${mapa ? `<div class="kur-kde" data-mapa-pro="${k.id}"><h3 class="kur-cteni-nadpis">Kde jsme na mapě modulu</h3>${mapaHtml({ ...mapa, popis: 'Tmavé prvky patří k této lekci. Ostatní vás přenesou jinam.' }, { zvyraznit: k.lekce, napoveda: 'Klikněte na prvek a přejděte do lekce, kde se probírá.' })}</div>` : ''}`;
+        ${mapaLekce(k)}`;
     }
     if (k.typ === 'praxe') {
       return `
@@ -617,6 +653,11 @@ function renderModul(data, index, postup, odemceno, nazvy) {
       });
       if (hrat) video.play().catch(() => { /* přehrání spustí čtenář */ });
     };
+    box.querySelector('[data-spustit]').addEventListener('click', () => {
+      box.classList.add('kur-prehravac--otevreny');
+      video.focus({ preventScroll: true });
+      video.play().catch(() => { /* přehrání spustí čtenář */ });
+    });
     box.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', () => nastav(Number(b.dataset.video), true)));
     video.addEventListener('ended', () => {
       box.querySelector(`[data-video="${aktualni}"]`)?.classList.add('kur-playlist-polozka--videno');
@@ -624,8 +665,17 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     });
   });
 
+  koren.querySelectorAll('[data-cist]').forEach(b => b.addEventListener('click', () => {
+    const krok = b.closest('.kur-krok');
+    krok.querySelectorAll('video').forEach(v => v.pause());
+    const vyklad = krok.querySelector('[data-vyklad]');
+    vyklad.focus({ preventScroll: true });
+    vyklad.scrollIntoView({ block: 'start' });
+  }));
   if (mapa) koren.querySelectorAll('[data-mapa-pro] [data-mapa]').forEach(f => wireMapa(f, mapa));
   wireGrafiky(koren);
+  wireKontrola(koren, m, t);
+  wirePriklad(koren);
   // Pojmy z glosáře: první výskyt v každé lekci dostane vysvětlivku (src/glossary-inline.js).
   // Běží nad hotovým DOM, text v datech (citace map a obrázků) se nemění.
   // Obrázky mezi odstavci se na tu chvíli vyjmou, aby se pojmy neobalovaly v grafech a tabulkách.
@@ -641,7 +691,8 @@ function renderModul(data, index, postup, odemceno, nazvy) {
   if (LAB) koren.querySelectorAll('[data-lab]').forEach(b => LAB.wireLab(b, b.dataset.lab, { storage: storage() }));
 
   // Odkaz na zdroj nejdřív rozbalí seznam zdrojů, teprve pak na něj prohlížeč skočí.
-  koren.querySelectorAll('.kur-ref').forEach(a => a.addEventListener('click', () => { $('kurZdroje').open = true; }));
+  // Posluchač je na celém modulu, protože odkazy přibývají i ve vysvětleních kvízu a kontroly.
+  koren.querySelector('.kur-modul').addEventListener('click', (ev) => { if (ev.target.closest('.kur-ref')) $('kurZdroje').open = true; });
 
   const ukazKrok = (id, { posun = true } = {}) => {
     const krokId = platnyKrok(kroky, id);
@@ -689,13 +740,13 @@ function renderModul(data, index, postup, odemceno, nazvy) {
     prepniKrok(a.dataset.krok);
   });
 
-  wireKviz(m, postup, data);
+  wireKviz(m, postup, data, t);
   // Modul složený dřív (s odpověďmi): blok certifikátu je vidět hned, nic se neposílá samo.
   if (hotovyKviz && Array.isArray(postup[m.id]?.odpovedi)) renderCertifikat(m, data, { automaticky: false });
   ukazKrok(new URLSearchParams(location.search).get('k'), { posun: false });
 }
 
-function wireKviz(m, postup, data) {
+function wireKviz(m, postup, data, t) {
   const form = $('kurKviz');
   if (!form) return;
   const stav = $('kurKvizStav');
@@ -716,10 +767,9 @@ function wireKviz(m, postup, data) {
     vysledek.detail.forEach((d, qi) => {
       const q = m.kviz[qi];
       const box = $(`kurVysvetleni-${qi}`);
-      const zdrojIds = (m.zdroje || []).map(z => z.id);
       box.hidden = false;
       box.className = `kur-vysvetleni ${d.ok ? 'kur-vysvetleni--ok' : 'kur-vysvetleni--chyba'}`;
-      box.innerHTML = `<strong>${d.ok ? 'Správně.' : `Správně je: ${escapeHtml(q.moznosti[q.spravne])}.`}</strong> ${nezlom(textSOdkazy(q.vysvetleni, m.id, zdrojIds))}`;
+      box.innerHTML = vysvetleniKvizuHtml(m, q, d.zvoleno, t);
     });
     stav.classList.add('kur-chyba--ok');
     stav.textContent = `Správně ${vysledek.spravne} z ${vysledek.celkem}.${vysledek.spravne >= 4 ? ' Modul máte hotový.' : ' Zkuste se k výkladu vrátit a kvíz zopakovat.'}`;
@@ -943,7 +993,7 @@ async function init() {
   // zdroje (#…) a odkazy mimo kurz jdou dál normálně.
   $('kurObsah').addEventListener('click', (ev) => {
     const a = ev.target.closest('a[href]');
-    if (!a || a.dataset.krok || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    if (!a || a.target === '_blank' || a.dataset.krok || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     const url = new URL(a.getAttribute('href'), location.href);
     if (url.origin !== location.origin || !/\/kurz(\.html)?$/.test(url.pathname) || url.hash) return;
     ev.preventDefault();
