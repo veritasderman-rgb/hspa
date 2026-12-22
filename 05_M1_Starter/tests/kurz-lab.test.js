@@ -361,3 +361,16 @@ test('pomocné funkce: čísla česky a odkazy na zdroje', () => {
   const html = sOdkazy('Zpráva <b> [1] a [9].', 'kurz-lab-ohnisko', [1, 2]);
   assert.ok(html.includes('href="#kurz-lab-ohnisko-zdroj-1"') && html.includes('&lt;b&gt;') && html.includes('[9]'));
 });
+
+test('laboratoř ohniska: po výběru jídla se živá oblast plní až z překresleného srovnání', async () => {
+  const { readFileSync } = await import('node:fs');
+  const zdroj = readFileSync(new URL('../src/kurz-lab-ohnisko.js', import.meta.url), 'utf8');
+  const od = zdroj.indexOf('if (b.dataset.jidlo) {');
+  assert.ok(od > 0, 'větev výběru jídla existuje');
+  const vetev = zdroj.slice(od, zdroj.indexOf('return;', od));
+  const kresli = vetev.indexOf('kresli(');
+  const cteni = vetev.indexOf("querySelector('[data-podily]')");
+  assert.ok(kresli > 0 && cteni > kresli, 'srovnání se čte až po kresli()');
+  assert.ok(!/kresli\(\{[^)]*ohlas:[^)]*data-podily/.test(vetev), 'text srovnání se nepředává do kresli() jako argument (vyhodnotil by se před překreslením)');
+  assert.ok(/hlaseni\.textContent = telo\.querySelector\('\[data-podily\]'\)/.test(vetev));
+});

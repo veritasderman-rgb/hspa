@@ -265,7 +265,10 @@ export function spust(plocha, data, { id, storage } = {}) {
     if (b.dataset.jidlo) {
       stav = { ...stav, jidlo: b.dataset.jidlo };
       uloz();
-      kresli({ fokus: `[data-jidlo="${b.dataset.jidlo}"]`, ohlas: telo.querySelector('[data-podily]')?.textContent.replace(/\s+/g, ' ').trim() || '' });
+      // Nejdřív překreslit, teprve pak číst srovnání pro živou oblast: jinak by čtečka
+      // ohlásila úvodní pokyn nebo výsledky předchozího jídla.
+      kresli({ fokus: `[data-jidlo="${b.dataset.jidlo}"]` });
+      hlaseni.textContent = telo.querySelector('[data-podily]')?.textContent.replace(/\s+/g, ' ').trim() || '';
       return;
     }
     if (b.dataset.vylouceni) {
