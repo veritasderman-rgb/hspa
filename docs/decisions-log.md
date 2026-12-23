@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-23 — Měření: vlastní události i do Vercelu, oprava dočtení článku
+
+- **PR**: `claude/peaceful-ride-ftddsb`
+- **Co**: `trackEvent` je v `src/analytics-event.js` a posílá do GA4 i Vercelu. Nové události: `hledani`, `hledani_nic`, `dalsi_klik`, `nastroj_pouzit`, `nasli_jste` (otázka pod článkem). `article_read` funguje na adresách bez `.html`.
+- **Proč**: Vercel nedostával žádnou vlastní událost a dočtení se na živém webu nezapsalo nikdy, protože kód čekal adresu s `.html`.
+- **Důsledek**: Časté technické události (`JEN_GA4`) do Vercelu neposílat, účtuje se každá. Text hledání smí odejít jen u hledání bez výsledku a jen přes `ocistiDotaz`; u nástrojů se neposílá nic z toho, co čtenář vyplnil. Nová událost se vždy doplní do seznamu na `o-projektu.html`.
+
 ## 2026-12-22 — Kurz: samostatné prostředí „Linky“
 
 - **PR**: `claude/kurz-linky`

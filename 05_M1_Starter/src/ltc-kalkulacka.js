@@ -5,6 +5,7 @@
 // Stránka nic neposílá; nastavení se drží v URL hashi, aby šlo sdílet.
 
 import './analytics.js';
+import { trackNastroj } from './analytics-event.js';
 import { renderModuleNav, renderMastheadDate, renderFooter, renderRelatedTools, escapeHtml, renderErrorState } from './page-shared.js';
 import { paramsFromData, simulate, baseline, year2024, roundThousands } from './ltc-engine.js';
 
@@ -99,6 +100,7 @@ function renderSliders() {
   for (const sl of SLIDERS) {
     const el = document.getElementById(`ltc-${sl.id}`);
     el.addEventListener('input', () => {
+      trackNastroj('kalkulacka-pece', 'start');
       state.inputs[sl.key] = Number(el.value);
       el.setAttribute('aria-valuetext', sl.format(state.inputs[sl.key]));
       document.getElementById(`ltc-${sl.id}-out`).textContent = sl.format(state.inputs[sl.key]);
@@ -119,6 +121,7 @@ function renderPresets() {
     btn.addEventListener('click', () => {
       const sc = state.data.scenarios.find(x => x.id === btn.dataset.preset);
       if (!sc) return;
+      trackNastroj('kalkulacka-pece', 'start');
       state.inputs = { ...sc.inputs };
       syncSliders();
       writeHash();
