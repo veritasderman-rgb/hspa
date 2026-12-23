@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
-const SITE_BASE = 'https://hspa-cesko.cz';
+const SITE_BASE = 'https://www.skorezdravotnictvi.cz';
 
 function parseArgs(argv) {
   const out = {};

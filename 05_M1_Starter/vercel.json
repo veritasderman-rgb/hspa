@@ -241,6 +241,17 @@
           "value": "(?:pohotovost\\.app|pohotovost-app[a-z0-9-]*\\.vercel\\.app)"
         }
       ]
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?hspa-cesko\\.cz"
+        }
+      ],
+      "destination": "https://www.skorezdravotnictvi.cz/:path*",
+      "permanent": true
     }
   ],
   "headers": [

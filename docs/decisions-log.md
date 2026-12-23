@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-23 — Do Not Track vypíná veškeré měření, stará doména přesměruje na www
+
+- **PR**: `claude/peaceful-ride-ftddsb`
+- **Co**: Při zapnutém Do Not Track nebo Global Privacy Control se nenačte žádný měřicí skript (GA4 ani Vercel), na hlavním webu i na pohotovost.app. `hspa-cesko.cz` přesměrovává trvale na stejnou cestu na `www.skorezdravotnictvi.cz` (`vercel.json`).
+- **Proč**: Stránka O projektu to slibovala, ale vypínaly se jen vlastní události. Stará doména vracela celý web podruhé.
+- **Důsledek**: Naměřená návštěvnost od tohoto dne klesne o čtenáře s touto volbou (Brave, DuckDuckGo a další ji posílají samy); není to pokles zájmu. Měřicí skript nenačítat mimo podmínku `odmitaMereni()`.
+
 ## 2026-12-23 — Měření: vlastní události i do Vercelu, oprava dočtení článku
 
 - **PR**: `claude/peaceful-ride-ftddsb`
