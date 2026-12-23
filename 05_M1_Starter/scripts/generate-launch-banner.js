@@ -115,7 +115,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
 
   <!-- URL bottom right -->
   <g transform="translate(1136, 590)">
-    <text class="sans" text-anchor="end" font-size="14" font-weight="700" letter-spacing="0.04em" fill="${INK}">hspa-cesko.cz →</text>
+    <text class="sans" text-anchor="end" font-size="14" font-weight="700" letter-spacing="0.04em" fill="${INK}">skorezdravotnictvi.cz →</text>
   </g>
 </svg>`;
 
