@@ -180,7 +180,7 @@ test('ppo analýza: jednání nejnovější první, URL vedou na portál MZ', ()
         `${f}: jednání nejsou seřazena sestupně (${a.jednani[i - 1].datum} < ${a.jednani[i].datum})`);
     }
     for (const j of a.jednani) {
-      if (j.url) assert.ok(j.url.startsWith('https://ppo.mzcr.cz'), `${f}: podezřelé url ${j.url}`);
+      if (j.url) assert.ok(/^https:\/\/ppo\.(mzd\.gov|mzcr)\.cz/.test(j.url), `${f}: podezřelé url ${j.url}`);
       for (const k of ['temata', 'rozhodnuti', 'ukoly', 'stret_zajmu', 'citace'])
         assert.ok(Array.isArray(j[k]), `${f}: jednani.${k} není pole`);
     }
@@ -196,7 +196,7 @@ test('ppo zjisteni: teze s doklady na portálu a existujícími skupinami', () =
     for (const g of z.skupiny) assert.ok(gids.has(g), `zjištění odkazuje na neexistující skupinu ${g}`);
     assert.ok(z.doklady.length >= 1, `zjištění bez dokladu: ${z.teze.slice(0, 40)}`);
     for (const d of z.doklady)
-      assert.ok(d.url.startsWith('https://ppo.mzcr.cz'), `doklad mimo portál: ${d.url}`);
+      assert.ok(/^https:\/\/ppo\.(mzd\.gov|mzcr)\.cz/.test(d.url), `doklad mimo portál: ${d.url}`);
   }
 });
 

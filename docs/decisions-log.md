@@ -697,3 +697,17 @@ vlastní barvy v `src/kurz-lab.css` (jen tokeny).
 **Otevřené:** modul `epidemiologie-nakazy` v této větvi v `data/kurz.json` ještě není, blok
 „Laboratoř“ proto v lekcích zapojený není. Tři řádky do `src/kurz.js` jsou popsané v hlavičce
 `src/kurz-lab.js`.
+
+
+## 2026-12-23 · Pracovní skupiny MZ: nové zápisy z portálu a oprava odkazů
+
+- Na pokyn vydavatele doplněno 10 nových skupin a 68 jednání z ppo.mzd.gov.cz (stav k 23. 12. 2026).
+  Přístrojová komise (66) zůstává vynechaná.
+- Po stěhování portálu v září 2026 staré adresy ppo.mzcr.cz končí na úvodní stránce. V datech jsou
+  přepsané na nové podle shody názvu souboru. Kde soubor na portálu už není, zůstala stará adresa.
+- Skupina 86 má na portálu cizí zápisy (lékový sbor, screening aorty, seznam výkonů, stravování,
+  domácí péče). Do její analýzy se nepočítají, zápis o stravování patří skupině 205.
+- Pravidlo o střetu zájmů má nově 12 ze 71 statutů. Článek „Střet zájmů v poradních orgánech“ uvádí
+  stav z léta 2026 (5 z 57), text se neměnil.
+- Složení dříve existujících skupin se neaktualizovalo (na portálu se změnilo u 25 z nich).
+- `analyza-merge.js` nad celou složkou nespouštět: přepsal by ruční opravy ve starších souborech.
