@@ -5,7 +5,7 @@
 //
 //   DATABASE_URL=postgres://… node scripts/dotaznik-token.js \
 //       --sada rizikovi-pojistenci --kod 111 [--typ pojistovna] \
-//       [--platnost-dni 60] [--base https://hspa-cesko.cz/pojistovny-gramotnost.html]
+//       [--platnost-dni 60] [--base https://www.skorezdravotnictvi.cz/pojistovny-gramotnost.html]
 //
 // Výstup: URL ve tvaru pojistovny-gramotnost.html?dotaznik=<sada>&token=<token>.
 // Typy: pojistovna (výchozí; --kod musí být kód ZP), pacientska_organizace
