@@ -101,9 +101,10 @@ test('coi: data/ppo-coi.json projde validátorem a drží jmenovatele', () => {
 test('coi: orgány s pravidlem ve statutu sedí na doložený sweep', () => {
   const coi = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'ppo-coi.json'), 'utf8'));
   const sPravidlem = coi.skupiny.filter(s => s.ma_pravidlo_ve_statutu).map(s => s.g).sort((a, b) => a - b);
-  assert.deepEqual(sPravidlem, [16, 199, 205, 211, 230],
-    'pět orgánů s pravidlem dle článku clanek-stret-zajmu-poradni-organy-2026.html');
-  assert.equal(coi.souhrn.organu_se_statutem, 57, 'jmenovatel 57 statutů');
+  assert.deepEqual(sPravidlem, [4, 16, 20, 84, 121, 199, 205, 211, 230, 241, 247, 249],
+    'pět orgánů dle článku clanek-stret-zajmu-poradni-organy-2026.html + sedm ze statutů '
+    + 'zveřejněných do 23. 12. 2026 (4, 20, 84, 121, 241, 247, 249; pravidlo přečteno v každém z nich)');
+  assert.equal(coi.souhrn.organu_se_statutem, 71, 'jmenovatel 71 statutů');
   for (const s of coi.skupiny.filter(x => x.ma_pravidlo_ve_statutu)) {
     assert.ok(s.pravidlo_doklad?.url, `g${s.g}: pravidlo bez odkazu na dokument`);
   }

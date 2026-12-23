@@ -592,7 +592,7 @@ function main() {
 
   const dvojrole = {
     version: '1.0',
-    zdroj: 'ppo.mzcr.cz (členství) + hlidacstatu.cz / obchodní rejstřík (firemní angažmá)',
+    zdroj: 'ppo.mzd.gov.cz (členství) + hlidacstatu.cz / obchodní rejstřík (firemní angažmá)',
     overeno: externiReg?.overeno ?? null,
     pozn: 'Čistě faktický přehled: osoby s ověřeným profilem na Hlídači státu, jejich angažmá '
       + 've firmách a spolcích dle veřejných rejstříků a členství v orgánech MZ. Angažmá neurčuje '
@@ -613,7 +613,7 @@ function main() {
   const ukolyData = buildUkoly(analyzy, gids, registry);
   const ukoly = {
     version: '1.1',
-    zdroj: 'zápisy z jednání na ppo.mzcr.cz (analýza FÁZE 2 + sledování osudu FÁZE 6)',
+    zdroj: 'zápisy z jednání na ppo.mzd.gov.cz (analýza FÁZE 2 + sledování osudu FÁZE 6)',
     pozn: 'Úkoly zadané na jednáních dle zveřejněných zápisů (co, kdo, termín). Pole '
       + 't = termín převedený na ISO datum, pokud je formulace jednoznačná. Osud úkolu: '
       + 'stav splneno/pokracuje jen s DOSLOVNÝM dokladem z pozdějšího zápisu (sd = datum '

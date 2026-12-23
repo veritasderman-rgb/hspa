@@ -272,7 +272,7 @@ function renderAnalyza(a) {
           <ul class="ppo-a-list">${j.rozhodnuti.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>` : ''}
         ${j.ukoly.length ? `<p class="ppo-a-sub">Uložené úkoly</p>
           <ul class="ppo-a-list">${j.ukoly.map(u => `<li>${escapeHtml(u.co)}${u.kdo ? ` <i>(${escapeHtml(u.kdo)})</i>` : ''}${u.termin ? ` — ${escapeHtml(u.termin)}` : ''}</li>`).join('')}</ul>` : ''}
-        ${j.url ? `<p class="ppo-a-src"><a href="${escapeHtml(j.url)}" target="_blank" rel="noopener">Zdrojový zápis na ppo.mzcr.cz ↗</a></p>` : ''}
+        ${j.url ? `<p class="ppo-a-src"><a href="${escapeHtml(j.url)}" target="_blank" rel="noopener">Zdrojový zápis na portálu ministerstva ↗</a></p>` : ''}
       </details>`).join('')}</div>`);
   }
 
