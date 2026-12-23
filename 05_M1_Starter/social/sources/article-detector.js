@@ -23,7 +23,7 @@ const ARTICLES_JSON = resolve(ROOT, 'data/articles.json');
 const INDICATORS_JSON = resolve(ROOT, 'data/indicators.json');
 const STATE_PATH = resolve(__dirname, '../state/last-run.json');
 
-const SITE = 'https://skorezdravotnictvi.cz';
+const SITE = 'https://www.skorezdravotnictvi.cz';
 
 // --- Viditelnost článku (port z src/page-shared.js isArticleVisible) -------
 

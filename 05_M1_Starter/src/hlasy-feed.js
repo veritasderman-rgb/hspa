@@ -3,7 +3,7 @@
 // Kanál nese jen to, co je na stránce: titulek, odkaz na původní text, datum a zdroj;
 // u vystoupení ve Sněmovně doslovný úryvek ze stenoprotokolu.
 
-const WEB = 'https://skorezdravotnictvi.cz';
+const WEB = 'https://www.skorezdravotnictvi.cz';
 export const FEED_LIMIT = 50;
 
 export const xml = s => String(s ?? '').replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]))

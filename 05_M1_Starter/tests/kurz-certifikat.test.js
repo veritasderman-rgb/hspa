@@ -360,7 +360,7 @@ test('postup: první modul založí kontakt, pošle e-mail a vrátí odkaz na pr
   assert.equal(res.body.hotovo, true);
   assert.equal(res.body.pocet, 1);
   assert.equal(res.body.zbyva, n - 1);
-  assert.match(res.body.certifikat, /^https:\/\/skorezdravotnictvi\.cz\/api\/kurz-certifikat\?t=/);
+  assert.match(res.body.certifikat, /^https:\/\/www\.skorezdravotnictvi\.cz\/api\/kurz-certifikat\?t=/);
   assert.equal(res.body.certifikat_kurz, undefined);
   const k = b.kontakty['jana@example.cz'];
   assert.equal(k.attributes.KURZ_MODULY, 'penize');

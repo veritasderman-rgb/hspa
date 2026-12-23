@@ -95,7 +95,7 @@ async function init() {
   // SEO: každá rubrika je vlastní landing page s vlastní canonical URL
   // a popisem (dřív canonical ukazovala na clanky.html a rubriky se
   // neindexovaly — při 20–50 článcích na rubriku je vlastní vstup na místě).
-  const canonicalHref = `https://skorezdravotnictvi.cz/rubrika?id=${encodeURIComponent(rubric.id)}`;
+  const canonicalHref = `https://www.skorezdravotnictvi.cz/rubrika?id=${encodeURIComponent(rubric.id)}`;
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) {
     canonical = document.createElement('link');

@@ -143,7 +143,7 @@ function renderVysledek(stav) {
 
   const share = btn('Sdílet výsledek', async () => {
     const text = `Kvíz HSPA Monitoru: ${stav.spravne}/${stav.otazky.length} — „${v.title}". Otestujte se z českého zdravotnictví:`;
-    const url = 'https://skorezdravotnictvi.cz/kviz';
+    const url = 'https://www.skorezdravotnictvi.cz/kviz';
     try {
       if (navigator.share) await navigator.share({ text, url });
       else {

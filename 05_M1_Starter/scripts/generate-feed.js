@@ -17,11 +17,15 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 
-// Kanonická doména webu (jediné místo pro změnu). Web běží na hspa-cesko.cz
-// i skorezdravotnictvi.cz; kanonická (pro canonical/og:url/sitemap/feed) je
-// skorezdravotnictvi.cz — sjednoceno se SITE_URL v src/page-shared.js a se
-// sociálními účty (@SkoreZdravko).
-export const SITE_BASE = 'https://skorezdravotnictvi.cz';
+// Kanonická doména webu pro canonical/og:url/sitemap/feed. Je to www, protože
+// Vercel adresu bez www přesměrovává (308) na www; kanonický odkaz musí mířit
+// na adresu, která odpoví rovnou. Stejná je SITE_URL v src/page-shared.js
+// (shodu hlídá tests/canonical-jednoznacny.test.js).
+export const SITE_BASE = 'https://www.skorezdravotnictvi.cz';
+
+// Identifikátor položky v RSS zůstává na adrese bez www: čtečky podle něj
+// poznají článek, změna by odběratelům ukázala celý kanál znovu jako nový.
+const GUID_BASE = 'https://skorezdravotnictvi.cz';
 
 /**
  * Kanonická (clean) cesta — bez koncového `.html`. Vercel má `cleanUrls: true`,
@@ -62,7 +66,7 @@ export function buildRss(articles, { today, now = new Date() } = {}) {
       '    <item>',
       `      <title>${esc(a.title)}</title>`,
       `      <link>${esc(url)}</link>`,
-      `      <guid isPermaLink="true">${esc(url)}</guid>`,
+      `      <guid isPermaLink="true">${esc(`${GUID_BASE}/${a.slug}`)}</guid>`,
       `      <pubDate>${rfc822(a.date)}</pubDate>`,
       a.perex ? `      <description>${esc(a.perex)}</description>` : null,
       a.tag ? `      <category>${esc(a.tag)}</category>` : null,

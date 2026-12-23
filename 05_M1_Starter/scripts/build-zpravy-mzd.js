@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://skorezdravotnictvi.cz';
+const SITE = 'https://www.skorezdravotnictvi.cz';
 const IN_DIR = path.join(ROOT, 'data', 'zpravy-mzd');
 export const KATEGORIE_URL = 'https://mzd.gov.cz/category/ochrana-verejneho-zdravi/monitoring-hrozeb-pro-verejne-zdravi/';
 

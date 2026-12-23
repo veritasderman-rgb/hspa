@@ -26,7 +26,7 @@ function siteConfig() {
   return {
     name: cfg.name || 'Kde je pohotovost',
     url: cfg.url || '/',
-    operator: cfg.operator || { name: 'Zdravé Česko · HSPA Monitor', url: 'https://skorezdravotnictvi.cz', analysis_url: 'https://skorezdravotnictvi.cz/' },
+    operator: cfg.operator || { name: 'Zdravé Česko · HSPA Monitor', url: 'https://www.skorezdravotnictvi.cz', analysis_url: 'https://www.skorezdravotnictvi.cz/' },
     hspa_links: Array.isArray(cfg.hspa_links) ? cfg.hspa_links : [],
     data_stamp: cfg.data_stamp || null,
   };

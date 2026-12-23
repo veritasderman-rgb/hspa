@@ -29,7 +29,7 @@ import { okresSlug, feedbackIssueUrl } from '../src/pohotovosti-engine.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://skorezdravotnictvi.cz';
+const SITE = 'https://www.skorezdravotnictvi.cz';
 
 const DAY_LABELS = [
   ['mon', 'Pondělí'], ['tue', 'Úterý'], ['wed', 'Středa'], ['thu', 'Čtvrtek'],

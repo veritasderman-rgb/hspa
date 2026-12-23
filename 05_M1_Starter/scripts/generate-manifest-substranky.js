@@ -822,7 +822,7 @@ function renderPage(p) {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="/assets/brand/og-default.png">
-<link rel="canonical" href="https://hspa-cesko.cz/manifest/${fileName}">
+<link rel="canonical" href="https://www.skorezdravotnictvi.cz/manifest/${fileName.replace(/\.html$/, '')}">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/src/styles.css">
@@ -944,7 +944,7 @@ function renderIndex() {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="/assets/brand/og-default.png">
-<link rel="canonical" href="https://hspa-cesko.cz/manifest/index.html">
+<link rel="canonical" href="https://www.skorezdravotnictvi.cz/manifest">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/src/styles.css">
