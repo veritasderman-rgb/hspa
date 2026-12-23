@@ -39,6 +39,13 @@ for (const f of scripts) {
   });
 }
 
+test('vyklad: výjimka pro starší znění platí jen pro video, které je v evidenci', () => {
+  const { citace } = JSON.parse(fs.readFileSync(path.join(DIR, 'puvodni-citace.json'), 'utf8'));
+  const s = bezHlasu(JSON.parse(fs.readFileSync(path.join(DIR, `${citace[0].slug}.json`), 'utf8')));
+  assert.deepEqual(validate(s).errors, []);
+  assert.ok(validate({ ...s, slug: 'nove-video' }).errors.some(e => e.includes('citace není doslova')));
+});
+
 test('vyklad: evidence původních citací nemá zbytečné ani osiřelé záznamy', () => {
   const kurz = JSON.stringify(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'kurz.json'), 'utf8')));
   const { citace } = JSON.parse(fs.readFileSync(path.join(DIR, 'puvodni-citace.json'), 'utf8'));
@@ -60,7 +67,7 @@ test('vyklad: hodnota, která řídí délku sloupce, musí odpovídat popisku',
 
 const FAKTA = JSON.parse(fs.readFileSync(path.join(DIR, 'kurz-primarni-pece-prevence-l2-a.json'), 'utf8')).facts;
 const VETY = 'První věta. Druhá věta. Třetí věta.';
-const scenar = beat => ({ slug: 'x', style: 'vyklad', format: 'landscape', source_line: 'Zdroj', facts: FAKTA,
+const scenar = beat => ({ slug: 'kurz-primarni-pece-prevence-l2-a', style: 'vyklad', format: 'landscape', source_line: 'Zdroj', facts: FAKTA,
   beats: [{ dur: 8, title: 'Nadpis', line: VETY, ...beat }, { type: 'outro', dur: 4, punch: 'Konec.' }] });
 const chyby = beat => validate(scenar(beat)).errors;
 const ORG = () => ({ type: 'organigram', nodes: [
