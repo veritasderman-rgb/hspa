@@ -1,0 +1,80 @@
+name: Faktická kontrola kurzu a Kauzovníku
+
+# Jednorázová kontrola data/kurz.json a data/kauzy.json proti zdrojům
+# (05_M1_Starter/scripts/fakta-audit.mjs, Claude Agent SDK). Jen ruční spuštění.
+# Repozitář nemění: výsledek je artefakt „fakta-audit“ (zprava.md + JSON).
+# Repo je veřejné, artefakt si tedy může stáhnout každý přihlášený na GitHubu.
+#
+# Secrets: ANTHROPIC_API_KEY (sdílený s newsletter-weekly a social-generate).
+
+on:
+  workflow_dispatch:
+    inputs:
+      zkouska:
+        description: 'Zkouška: jen 20 částí, strop 15 USD'
+        type: boolean
+        default: true
+      strop:
+        description: 'Strop útraty v USD (platí pro ostrý běh)'
+        default: '120'
+      konec:
+        description: 'Kdy nejpozději skončit'
+        default: '2026-12-24T23:00:00+01:00'
+      navazat:
+        description: 'Číslo předchozího běhu z URL (runs/ČÍSLO), jehož hotové části se nemají platit znovu'
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: fakta-audit
+
+jobs:
+  kontrola:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Kill switch AI provozu
+        # GOVERNANCE.md § 5, stav se čte vždy z main (viz newsletter-weekly.yml).
+        working-directory: 05_M1_Starter
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          git show origin/main:05_M1_Starter/data/ai-provoz.json > "$RUNNER_TEMP/ai-provoz.json"
+          AI_PROVOZ_STATE="$RUNNER_TEMP/ai-provoz.json" node scripts/ai-provoz.js check
+
+      - name: Převzít hotové části z předchozího běhu
+        if: inputs.navazat != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEH: ${{ inputs.navazat }}
+        run: gh run download "$BEH" --name fakta-audit --dir "$RUNNER_TEMP/fakta-audit"
+
+      - name: Kontrola
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ZKOUSKA: ${{ inputs.zkouska }}
+          STROP: ${{ inputs.strop }}
+          KONEC: ${{ inputs.konec }}
+        run: |
+          # SDK mimo repo, aby se nedostalo do package.json webu.
+          npm install --prefix "$RUNNER_TEMP/sdk" --no-audit --no-fund @anthropic-ai/claude-agent-sdk@0.3.357
+          export FAKTA_AUDIT_SDK="$RUNNER_TEMP/sdk/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs"
+          if [ "$ZKOUSKA" = "true" ]; then set -- --zkouska; else set -- --strop "$STROP"; fi
+          node 05_M1_Starter/scripts/fakta-audit.mjs "$@" --konec "$KONEC" --slozka "$RUNNER_TEMP/fakta-audit"
+
+      - name: Uložit výsledek
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fakta-audit
+          path: ${{ runner.temp }}/fakta-audit
+          if-no-files-found: warn
+          retention-days: 30
