@@ -209,7 +209,7 @@ export function vekHtml(d, mapy, geo, oborId) {
       svg: mapaSvg(geo, o.uroven, h, { popis: `Mapa: ${o.nazev}, průměrný věk. Nejstarší ${s.slice(0, 3).map((x) => `${x.u} ${f(x.v, 1)}`).join(', ')}.`, popisky: o.uroven === 'kraj' ? [] : s.slice(0, 4).map((x) => x.u) }),
       zdroj: 'Zpráva o síti ZP MV ČR, stav k 1. 10. 2026; vlastní výpočet',
     }) + `<div>${zebricek('Nejstarší', s.slice(0, 6).map((x) => [x.u, f(x.v, 1), `hledá ${x.z} ze 7`]))}${zebricek('Nejmladší', s.slice(-4).reverse().map((x) => [x.u, f(x.v, 1), `hledá ${x.z} ze 7`]))}</div></div>`
-    + `<p class="zpc-cap">Území, kde průměr tvoří méně než ${mapy.vek.min_osob} lidí (${v.potlaceno}), neukazujeme: šlo by z nich poznat konkrétního člověka.</p>`
+    + `<p class="zpc-cap">Území, kde průměr tvoří méně než ${mapy.vek.min_osob} lidí (${v.potlaceno}), neukazujeme: šlo by z nich poznat konkrétního člověka.${v.pozn ? ` ${esc(v.pozn)}` : ''}</p>`
     + tabulka(`${o.nazev}: věk po územích · ${s.length}`, [UZ[o.uroven][0], 'Průměrný věk', 'Lidí', 'Pojišťoven hledá'], s.map((x) => [esc(x.u), f(x.v, 1), f(x.osob), f(x.z)]));
 }
 

@@ -43,6 +43,8 @@ test('mapy.json: odpovídá transformu, věk jen od pěti lidí, žádné osobn�
   const odp = cti('ingest/mapping/pojistovny_zpravy_siti_odpovedi.json');
   for (const k of ['odpovedi', 'ministerstvo', 'overeni', 'zadost']) assert.deepEqual(mapy[k], odp[k], k);
   for (const o of Object.values(mapy.vek.obory)) for (const [, n] of Object.values(o.uzemi)) assert.ok(n >= VEK_MIN_OSOB);
+  assert.match(mapy.vek.obory['603'].pozn, /i dětskou gynekologii/, 'T 2.4 = 603 + 604 dohromady');
+  assert.ok(mapy.vek.obory['604'].osob < mapy.vek.obory['603'].osob, 'dětská gynekologie má vlastní věk z T 2.5');
   assert.deepEqual(Object.keys(mapy.odpovedi).sort(), [...d.zp_s_daty].sort());
   assert.doesNotMatch(JSON.stringify(mapy), /Mgr\.|JUDr\.|Ing\.|narozen|@|bytem/, 'bez jmen úředníků a údajů žadatele');
 });

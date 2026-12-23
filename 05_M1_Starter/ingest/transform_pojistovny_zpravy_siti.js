@@ -372,16 +372,16 @@ export function sestav(srcDir, mapping, obce = JSON.parse(fs.readFileSync(OBCE_F
   }
   // průměrný věk nositelů výkonu (jen ZP MV ČR): vážený počtem pracovníků přes typy poskytovatelů a okresy kraje
   const vek = {};
-  for (const t of ['2.1', '2.2', '2.3', '2.4', '2.6', '2.7', '2.8', '2.9', '2.10']) {
-    const pevny = { 2.1: '001', 2.2: '002', 2.3: '014', 2.4: '603' }[t];
+  for (const t of ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9', '2.10']) {
+    const pevny = { 2.1: '001', 2.2: '002', 2.3: '014', 2.4: '603', 2.5: '604' }[t];
     for (const r of okna(t).radky) {
       const o = oborPodleKodu(pevny || kodZ(r['XLS_vybrane_odbornosti.pzs_odb_text']));
       const [osob, prumer] = [mira(r, 'Počet pracovníků'), mira(r, 'Průměrný věk')];
       if (!o || !osob || prumer == null) continue;
-      const nazev = o.uroven === 'orp' ? r['d_uj_zp_orp_obec.ORP'] : r['d_uj_zp_okres.Okres'];
+      const nazev = o.uroven === 'orp' || t === '2.5' ? r['d_uj_zp_orp_obec.ORP'] : r['d_uj_zp_okres.Okres'];
       if (!nazev || nazev === 'Nezařazeno') continue;
-      const zaklad = uzemi(nazev, o.uroven === 'orp' ? 'orp' : 'okres', `211 věk T ${t}`);
-      const u = o.uroven === 'kraj' ? krajOkresu(zaklad) : zaklad;
+      const zaklad = t === '2.5' ? null : uzemi(nazev, o.uroven === 'orp' ? 'orp' : 'okres', `211 věk T ${t}`);
+      const u = t === '2.5' ? KRAJE.find((x) => klic(x) === klic(r['d_uj_zp_okres.Kraj'] || '')) : o.uroven === 'kraj' ? krajOkresu(zaklad) : zaklad; // T 2.5 je po ORP, kraj nese řádek
       if (!u) continue;
       const x = ((vek[o.id] ||= {})[u] ||= [0, 0]);
       x[0] += Number(prumer) * osob; x[1] += osob;
@@ -392,6 +392,8 @@ export function sestav(srcDir, mapping, obce = JSON.parse(fs.readFileSync(OBCE_F
     const radky = Object.entries(m).filter(([, x]) => x[1] >= VEK_MIN_OSOB).map(([u, x]) => [u, [Math.round((x[0] / x[1]) * 10) / 10, x[1]]]);
     return [id, { cr: Math.round((soucet(vse, (x) => x[0]) / lidi) * 10) / 10, osob: lidi, potlaceno: vse.length - radky.length, uzemi: Object.fromEntries(radky) }];
   }));
+  // T 2.4 počítá 603 a 604 dohromady; lidi odečíst nejde (tentýž lékař může mít obě odbornosti), proto jen popisek
+  if (vekOut['603']) vekOut['603'].pozn = 'Věk zahrnuje i dětskou gynekologii, zpráva ho za samotnou gynekologii a porodnictví neuvádí.';
 
   // zájem o smlouvu: u všech oborů po okresech
   const okresOrp = orpDoOkresu(obce);

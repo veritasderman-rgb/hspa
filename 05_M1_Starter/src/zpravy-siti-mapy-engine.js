@@ -178,7 +178,7 @@ export function vek(d, mapy, oborId) {
   const ctvrt = Math.floor(s.length / 4);
   const prumer = (p) => p.reduce((a, x) => a + x.z, 0) / p.length;
   return {
-    obor: o, cr: m.cr, potlaceno: m.potlaceno, uzemi, rho: s.length >= 30 ? spearman(s.map((x) => x.v), s.map((x) => x.z)) : null,
+    obor: o, cr: m.cr, pozn: m.pozn || '', potlaceno: m.potlaceno, uzemi, rho: s.length >= 30 ? spearman(s.map((x) => x.v), s.map((x) => x.z)) : null,
     ctvrtiny: s.length >= 30 ? { nejstarsi: prumer(serazene.slice(0, ctvrt)), nejmladsi: prumer(serazene.slice(-ctvrt)), n: ctvrt } : null,
   };
 }
