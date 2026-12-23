@@ -22,6 +22,8 @@ export const KATEGORIE = {
 };
 
 export const STAV_KAUZY = {
+  'prověřování': 'Policie prověřuje, bez obvinění',
+  'odloženo': 'Policie věc odložila',
   'vyšetřování': 'Vyšetřování',
   'před_soudem': 'Před soudem',
   'nepravomocně_rozhodnuto': 'Nepravomocně rozhodnuto',
@@ -34,6 +36,7 @@ export const STAV_KAUZY = {
 
 export const STAV_AKTERA = {
   'prověřování': 'prověřování',
+  'věc_odložena': 'věc odložena bez obvinění',
   'obviněn': 'obviněn',
   'obžalován': 'obžalován',
   'nepravomocně_odsouzen': 'nepravomocně odsouzen',
@@ -54,14 +57,14 @@ export const STAVY_SE_JMENEM = new Set(['pravomocně_odsouzen', 'dohoda_o_vině_
 export function skupinaStavu(stav) {
   if (stav === 'pravomocně_uzavřeno') return 'uzavreno';
   if (stav === 'částečně_uzavřeno') return 'castecne';
-  if (stav === 'netrestní_uzavřeno' || stav === 'netrestní_trvá') return 'netrestni';
+  if (stav === 'netrestní_uzavřeno' || stav === 'netrestní_trvá' || stav === 'odloženo') return 'netrestni';
   return 'bezi';
 }
 
 /** Tón štítku stavu aktéra: vina / bez viny / běží / neutrální. */
 export function tonAktera(stav) {
   if (stav === 'pravomocně_odsouzen' || stav === 'dohoda_o_vině_schválena') return 'vina';
-  if (stav === 'zproštěn_pravomocně' || stav === 'zproštěn_nepravomocně' || stav === 'stíhání_zastaveno' || stav === 'podmíněně_zastaveno') return 'bezviny';
+  if (stav === 'zproštěn_pravomocně' || stav === 'zproštěn_nepravomocně' || stav === 'stíhání_zastaveno' || stav === 'podmíněně_zastaveno' || stav === 'věc_odložena') return 'bezviny';
   if (stav === 'netrestní_role' || stav === 'zemřel_před_rozhodnutím') return 'neutral';
   return 'bezi';
 }

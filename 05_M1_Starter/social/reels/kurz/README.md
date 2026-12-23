@@ -116,6 +116,8 @@ a kotva má ležet na horním okraji věci tak, aby svislice nad ní nic neprot�
 
 - Každé číslo v `title`, `line` a v datech scény musí stát v některé citaci ve `facts`;
   citace musí být doslova v `data/kurz.json`. Čísla zapsaná slovy ve `spoken` hlídá autor.
+- Když se text kurzu opraví až po natočení, patří původní citace do `puvodni-citace.json`. Je to seznam
+  videí k přetočení; po přetočení se záznam odstraní.
 - Graf nesmí klamat: sloupce jen stejné jednotky a období, rozpad jen skutečné části celku.
   Co se nedá poctivě nakreslit na jednu osu, patří do `karty` nebo `tabulka`.
 - Co se nevejde, je chyba, ne ořez: počty prvků, délky textů v uzlech, pod stanovišti, ve stupních

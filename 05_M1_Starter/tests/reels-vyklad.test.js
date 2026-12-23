@@ -39,6 +39,16 @@ for (const f of scripts) {
   });
 }
 
+test('vyklad: evidence původních citací nemá zbytečné ani osiřelé záznamy', () => {
+  const kurz = JSON.stringify(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'kurz.json'), 'utf8')));
+  const { citace } = JSON.parse(fs.readFileSync(path.join(DIR, 'puvodni-citace.json'), 'utf8'));
+  for (const { slug, quote } of citace) {
+    assert.ok(!kurz.includes(JSON.stringify(quote).slice(1, -1)), `${slug}: citace je v kurzu platná, záznam patří pryč`);
+    const s = JSON.parse(fs.readFileSync(path.join(DIR, `${slug}.json`), 'utf8'));
+    assert.ok(s.facts.some(f => f.quote === quote), `${slug}: scénář už citaci nepoužívá`);
+  }
+});
+
 test('vyklad: hodnota, která řídí délku sloupce, musí odpovídat popisku', () => {
   const s = bezHlasu(JSON.parse(fs.readFileSync(path.join(DIR, 'kurz-penize-l3-a.json'), 'utf8')));
   const b = s.beats.find(x => x.type === 'sloupce');
