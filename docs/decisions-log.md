@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-23 — Série článků „Kde pojišťovny hledají lékaře“ a použití skrytých listů VoZP
+
+- **PR**: `claude/zpravy-siti-mapy-106`, třída C (tvrzení o pojmenovaných institucích)
+- **Co**: šest konceptů `clanek-sit-pojistoven-*.html` (pravidla, praktici, věk, shoda, prázdná místa, VoZP a ČPZP) a série `kde-pojistovny-hledaji-lekare`. Grafy a mapy zapéká do HTML `scripts/build-grafy-zpravy-siti.mjs` mezi značky `<!-- graf:id -->`; po změně dat zpráv o síti ho spustit, hlídá test.
+- **Proč**: zadání vydavatele. Vydavatel 23. 12. 2026 rozhodl, že vnitřní analýzu ze skrytých listů souboru VoZP použít lze, pojišťovna ji poslala sama v odpovědi na žádost. **Tím končí zákaz z bodu (5) záznamu níže.** Přepis bez jmen je v `data/pojistovny-vozp-analyza-pobocek.json`.
+- **Důsledek**: (1) Díl 6 je zadržený přes `_review_note`, dokud v něm nebude vyjádření VoZP a ČPZP; značku DOPLNIT jinak nepustí test. (2) Články jsou veřejné, srovnávač pod heslem: **neodkazovat** z nich na `pojistovny-*`. (3) Každý díl přiznává, že vydavatel je členem Správní rady VZP ČR.
+
 ## 2026-12-23 — Mapy sítě pojišťoven a co se změnilo odpověďmi podle 106
 
 - **PR**: `claude/zpravy-siti-mapy-106`, třída C (nová stránka pod heslem, tvrzení o pojmenovaných institucích)

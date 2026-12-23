@@ -109,3 +109,20 @@ test('renderer: všechny sekce u všech oborů, mapa má plochu pro každé úze
   for (const k of d.zp_s_daty) for (const s of [{ nuly: k }, { kmen: k }]) assert.doesNotMatch(renderVse(d, mapy, geo, s)[s.nuly ? 'zpmNuly' : 'zpmKmen'](), /undefined|NaN/);
   assert.equal((volbaOboruHtml(d).match(/<option/g) || []).length, 48);
 });
+
+test('články série „Kde pojišťovny hledají lékaře“: zapečené grafy sedí na data a nevedou za heslo', async () => {
+  const { CLANKY, doplnGrafy, pulka } = await import('../scripts/build-grafy-zpravy-siti.mjs');
+  assert.equal(pulka('M10 10l3 1 3 1-6-2z'), 'M5 5l2 1 1 0-3-1z');
+  const registr = cti('data/articles.json').articles;
+  for (const c of CLANKY) {
+    const html = fs.readFileSync(path.join(ROOT, c), 'utf8');
+    assert.equal(doplnGrafy(html), html, `${c}: node scripts/build-grafy-zpravy-siti.mjs`);
+    assert.doesNotMatch(html, /href="(?:data\/)?pojistovn[ya][^"]*"/, `${c}: srovnávač je pod heslem`);
+    assert.doesNotMatch(html, /undefined|NaN|\[object/, c);
+    assert.match(html, /členem Správní rady VZP ČR/, `${c}: přiznaný střet zájmů vydavatele`);
+    const ids = new Set([...html.matchAll(/ id="(u[okr]\d+)"/g)].map((m) => m[1]));
+    for (const m of html.matchAll(/href="#(u[okr]\d+)"/g)) assert.ok(ids.has(m[1]), `${c}: chybí hranice ${m[1]}`);
+    // Vydat článek s nevyplněným místem nejde
+    if (/DOPLNIT/.test(html)) assert.ok(registr.find((a) => a.slug === c)._review_note, `${c}: DOPLNIT jen v zadrženém článku`);
+  }
+});
