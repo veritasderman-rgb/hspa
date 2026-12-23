@@ -68,13 +68,13 @@ const G = {
     + `<ul class="zpm-org-zp">${d.zp_s_daty.map((k) => `<li><h4>${esc(zk(k))}</h4><p class="zpm-org-pr">${esc(mapy.odpovedi[k].zajem_kratce)}</p><dl><div><dt>Zájem hlásí</dt><dd>${f(d.souhrn[k].podil_zajem)} % území</dd></div></dl></li>`).join('')}</ul></div>`,
   'odpovědi pojišťoven ze 14. až 21. 12. 2026 a ministerstva z 22. 12. 2026 na žádosti podle zákona č. 106/1999 Sb.; podíly ze zpráv o síti, výpočet HSPA Monitor.'),
   podily: () => fig('V jaké části země pojišťovna hledá nové poskytovatele', bary([...d.zp_s_daty].sort((a, b) => d.souhrn[b].podil_zajem - d.souhrn[a].podil_zajem).map((k) => [zk(k), d.souhrn[k].podil_zajem, `${f(d.souhrn[k].podil_zajem)} %`]), { max: 100 }), `${ZDROJ}. Podíl z dvojic obor × území, které pojišťovna vykazuje samostatně (nejvýš 48 ambulantních oborů po obvodech, okresech a krajích). Číslo neměří, komu péče chybí víc: každá pojišťovna používá vlastní pravidlo.`, { barvy: false }),
-  jde: () => fig('Co se ze zpráv dá a nedá vyčíst', tabulka([['Otázka'], ['Odpověď'], ['Proč']], [
-    ['Kde pojišťovna hledá', 'ano', 'po odpovědích má každá u svých oborů jasné ano, nebo ne'],
-    ['Kolika lidí se to týká', 'ano', 'každý má jednu pojišťovnu, pojištěnci se dají sečíst'],
-    ['Kde nemá smlouvu nikdo', 'ano', 'nula znamená totéž, ať se počítají firmy, nebo ordinace; ordinace s hlavním místem jinde se neukáže'],
-    ['Kolik je v okrese lékařů', 'ne', 'tentýž lékař je ve zprávě každé pojišťovny, se kterou má smlouvu'],
-    ['Která pojišťovna má horší síť', 'ne', 'podíl území se zájmem závisí na pravidle, které si zvolila'],
-    ['Jak dlouho se čeká', 'ne', 'zprávy popisují smlouvy, ne volné termíny'],
+  jde: () => fig('Co se ze zpráv dá a nedá vyčíst', tabulka([['Otázka'], ['Odpověď']], [
+    ['Kde pojišťovna hledá', 'Ano. Po odpovědích má každá u svých oborů jasné ano, nebo ne.'],
+    ['Kolika lidí se to týká', 'Ano. Každý má jednu pojišťovnu, pojištěnci se dají sečíst.'],
+    ['Kde nemá smlouvu nikdo', 'Ano. Nula znamená totéž, ať se počítají firmy, nebo ordinace; ordinace s hlavním místem jinde se neukáže.'],
+    ['Kolik je v okrese lékařů', 'Ne. Tentýž lékař je ve zprávě každé pojišťovny, se kterou má smlouvu.'],
+    ['Která pojišťovna má horší síť', 'Ne. Podíl území se zájmem závisí na pravidle, které si zvolila.'],
+    ['Jak dlouho se čeká', 'Ne. Zprávy popisují smlouvy, ne volné termíny.'],
   ]), 'zprávy o síti a odpovědi na žádosti; zhodnocení HSPA Monitor.', { barvy: false }),
 
   // 2. praktici
@@ -107,7 +107,7 @@ const G = {
 
   // 6. VoZP a ČPZP
   osa: () => fig('Od vnitřní analýzy k odpovědi na žádost', `<ol class="av-timeline">${[['3. 11. 2026', 'Vnitřní analýza VoZP', 'Srovnává návrhy sedmi poboček. Závěr: nejsou metodicky jednotné, nejdřív sjednotit kritéria.'], ['30. 11. 2026', 'Lhůta pro zveřejnění zprávy o síti', 'VoZP zveřejňuje území, kde má zájem o smlouvu.'], ['3. 12. 2026', 'Žádost podle zákona č. 106/1999 Sb.', 'Podle jakého pravidla území označujete?'], ['14. 12. 2026', 'Odpověď VoZP', 'Preference regionálních poboček, žádný předpis ani metodika. Přiložené XLSX obsahuje i listy s analýzou.']].map(([t, h, p]) => `<li class="av-timeline-item"><span class="av-timeline-date">${t}</span><h4 class="av-timeline-title">${h}</h4><p class="av-timeline-desc">${p}</p></li>`).join('')}</ol>`, 'soubor Preferované lokality a odpověď VoZP č. j. 2499268-2026; § 52a zákona č. 48/1997 Sb.', { barvy: false }),
-  pobocky: () => fig('Jakou část svých obvodů pobočky VoZP označily', tabulka([['Pobočka'], ['Obvodů', 1], ['Praktik', 1], ['Dětský lékař', 1], ['Gynekolog', 1], ['Zubař', 1]], vozp.pobocky.map((p) => [`č. ${p.kod}`, f(p.orp), ...['001', '002', '603', '014'].map((o) => (p[o] == null ? '—' : typeof p[o] === 'string' ? p[o] : `${f(p[o], p[o] % 1 ? 1 : 0)} %`))])), 'vnitřní analýza VoZP z 3. 11. 2026. Analýza uvádí u některých oborů jen rozpětí za víc poboček dohromady, tabulka ho přebírá.', { barvy: false }),
+  pobocky: () => fig('Jakou část svých obvodů pobočky VoZP označily', tabulka([['Pobočka'], ['Obvodů', 1], ['Praktik', 1], ['Dětský lékař', 1], ['Gynekolog', 1], ['Zubař', 1]], vozp.pobocky.map((p) => [`č. ${p.kod}`, f(p.orp), ...['001', '002', '603', '014'].map((o) => (p[o] == null ? '—' : typeof p[o] === 'string' ? p[o].replace(' %', '\u00a0%') : `${f(p[o], p[o] % 1 ? 1 : 0)} %`))])), 'vnitřní analýza VoZP z 3. 11. 2026. Analýza uvádí u některých oborů jen rozpětí za víc poboček dohromady, tabulka ho přebírá.', { barvy: false }),
   'pred-po': () => fig('V kolika obvodech VoZP hledá: podklad poboček a zveřejněný seznam', tabulka([['Obor'], ['Podklad poboček', 1], ['Zveřejněno', 1], ['Rozdíl', 1]], vozp.srovnani.filter((x) => x.uroven === 'orp').map((x) => [x.nazev, `${x.podklad} z 206`, `${x.zverejneno} z 206`, x.zverejneno - x.podklad ? znam(x.zverejneno - x.podklad) : '0'])), 'vnitřní analýza VoZP z 3. 11. 2026 a zveřejněný seznam; srovnání HSPA Monitor.', { barvy: false }),
   cpzp: () => { const c = E.souvislostSeSiti(d).find((x) => x.kod === '205'); return fig('ČPZP: hledá víc tam, kde má méně pracovišť na…', bary([['Vlastní pojištěnci', c.vlastni, f(c.vlastni, 2)], ['Všichni obyvatelé', c.obyvatele, f(c.obyvatele, 2), '', true]], { max: 1 }), `zpráva o síti ČPZP, stav k 1. 10. 2026; výpočet HSPA Monitor. Medián pořadových korelací za ${c.oboru} oborů, u kterých ČPZP území rozlišuje. 0 = žádná souvislost, vyšší číslo = těsnější.`, { barvy: false }); },
 };
