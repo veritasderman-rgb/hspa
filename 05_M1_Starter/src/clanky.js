@@ -258,6 +258,7 @@ async function loadAndRenderArticles() {
   // hledání; než doběhne, hledá se jen v metadatech (progressive enhancement).
   let hubFulltext = null;
   let hubFulltextStarted = false;
+  let odlozeneMereni = null; // hledání bez výsledku, které čeká na fulltext
   function ensureHubFulltext() {
     if (hubFulltextStarted) return;
     hubFulltextStarted = true;
@@ -267,6 +268,7 @@ async function loadAndRenderArticles() {
         if (!Array.isArray(d?.entries)) return;
         hubFulltext = new Map(d.entries.map(e => [e.slug, String(e.text ?? '').toLowerCase()]));
         if (searchQuery) render(); // přehodnoť aktuální dotaz i proti tělům článků
+        odlozeneMereni?.();
       })
       .catch(() => { /* bez fulltextu hledáme dál v metadatech */ });
   }
@@ -446,13 +448,16 @@ async function loadAndRenderArticles() {
       const vysledku = applyFilters().length;
       if (!searchQuery || searchQuery === zmereno) return;
       // Bez fulltextu nebo se zapnutou rubrikou prázdný výsledek nic neznamená.
-      if (vysledku === 0 && (!hubFulltext || activeRubric !== 'all')) return;
+      if (vysledku === 0 && activeRubric !== 'all') return;
+      if (vysledku === 0 && !hubFulltext) { odlozeneMereni = zmer; return; }
+      odlozeneMereni = null;
       zmereno = searchQuery;
       trackHledani({ misto: 'clanky', dotaz: searchQuery, vysledku });
     };
     searchInput.addEventListener('input', () => {
       clearTimeout(debounce);
       clearTimeout(mereni);
+      odlozeneMereni = null;
       mereni = setTimeout(zmer, 2000);
       debounce = setTimeout(() => {
         searchQuery = searchInput.value.trim();
