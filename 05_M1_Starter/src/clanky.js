@@ -7,6 +7,8 @@ import { enhanceInlineGlossary } from './glossary-inline.js';
 import { enhanceDolozka } from './dolozka-inline.js';
 import { enhanceArticleRelated } from './article-related.js';
 import { enhanceArticleShare } from './article-share.js';
+import { enhanceArticleFeedback } from './article-feedback.js';
+import { trackHledani } from './analytics-event.js';
 import { enhanceSeriesNav, loadSeriesRegistry } from './series-nav.js';
 
 renderModuleNav('articles');
@@ -20,6 +22,7 @@ loadAndRenderArticles();
 enhanceSeriesNav();  // číslovaná navigace série na dílech (idempotent, jinak no-op)
 enhanceArticleRelated(); // generuje "Příbuzné sekce" na clanek-*.html (idempotent)
 enhanceArticleShare();   // sdílecí pásek pod článkem (idempotent, na hubu no-op)
+enhanceArticleFeedback(); // „Našli jste, co jste hledali?" pod článkem
 injectGlosaBacklink();   // odkaz z článku na jeho glosu, jen když už glosa vyšla
 // Doložka: klikatelné doložky tvrzení (registr claims.json × datový kontrakt);
 // na hubu no-op (chybí .article-page), selhání fetch → tiše bez doložek.
@@ -436,8 +439,21 @@ async function loadAndRenderArticles() {
   const searchInput = document.getElementById('hubSearch');
   if (searchInput) {
     let debounce;
+    // Hledání se měří až po dvou vteřinách klidu a stejný dotaz jen jednou.
+    let mereni;
+    let zmereno = '';
+    const zmer = () => {
+      const vysledku = applyFilters().length;
+      if (!searchQuery || searchQuery === zmereno) return;
+      // Bez fulltextu nebo se zapnutou rubrikou prázdný výsledek nic neznamená.
+      if (vysledku === 0 && (!hubFulltext || activeRubric !== 'all')) return;
+      zmereno = searchQuery;
+      trackHledani({ misto: 'clanky', dotaz: searchQuery, vysledku });
+    };
     searchInput.addEventListener('input', () => {
       clearTimeout(debounce);
+      clearTimeout(mereni);
+      mereni = setTimeout(zmer, 2000);
       debounce = setTimeout(() => {
         searchQuery = searchInput.value.trim();
         if (searchQuery) ensureHubFulltext();

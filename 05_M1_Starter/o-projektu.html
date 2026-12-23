@@ -762,7 +762,7 @@
             Portál neuchovává <strong>žádné osobní údaje návštěvníků</strong> — žádná registrace, žádný profil, žádné sledování napříč weby. Jedinou výjimkou je e-mail těch, kdo se sami přihlásí k newsletteru (<a href="newsletter.html#osobni-udaje">jak s ním zacházíme</a>). Anonymizovaná návštěvnost se měří pomocí dvou nástrojů:
           </p>
           <ul>
-            <li><strong>Vercel Web Analytics</strong> — bezcookieové měření návštěvnosti (počty stránek, geografie). Žádný script třetí strany, žádné sdílení s reklamními sítěmi.</li>
+            <li><strong>Vercel Web Analytics</strong> — bezcookieové měření návštěvnosti (počty stránek, geografie) a událostí popsaných níže. Žádný script třetí strany, žádné sdílení s reklamními sítěmi.</li>
             <li><strong>Google Analytics 4</strong> s nastaveným <em>Consent Mode v2</em> — pouze <code>analytics_storage</code> je povoleno (legitimní zájem pro veřejný informační portál bez reklamy), všechny reklamní storage (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) jsou <strong>denied</strong>. IP adresy jsou anonymizovány na úrovni GA4.</li>
           </ul>
           <p>
@@ -778,6 +778,12 @@
             <li><strong>Skutečně přečtené články</strong> — scroll > 80 % AND pobyt na stránce > 30 s (<code>article_read</code>)</li>
             <li><strong>Sdílení článků</strong> — který kanál (LinkedIn / Twitter / Facebook / e-mail / kopie URL) (<code>share_click</code>)</li>
             <li><strong>Otevírání submenu</strong> v top navigaci (<code>nav_dropdown_open</code>)</li>
+            <li><strong>Kam z článku pokračujete</strong> a jestli přes související články, menu, nebo odkaz v textu (<code>dalsi_klik</code>)</li>
+            <li><strong>Hledání na webu</strong>: kolik výsledků přišlo a co jste otevřeli; hledaný text neposíláme (<code>hledani</code>)</li>
+            <li><strong>Hledání, které nic nenašlo</strong>: jen tady pošleme i hledaná slova, abychom věděli, co na webu chybí. Zkrátíme je na 40 znaků a vynecháme slova s číslicí nebo zavináčem. Jména a osobní údaje proto do hledání nepište (<code>hledani_nic</code>)</li>
+            <li><strong>Použití nástrojů</strong> (kontrola poplatku, kvíz, osobní kompas, kalkulačka péče, simulátor, kurz): jen že jste je použili nebo dokončili, ne co jste vyplnili (<code>nastroj_pouzit</code>)</li>
+            <li><strong>Odpověď ano / ne</strong> na otázku „Našli jste, co jste hledali?“ pod článkem (<code>nasli_jste</code>)</li>
+            <li><strong>Přihlášení k newsletteru</strong>: který formulář a ze které kampaně, bez e-mailu (<code>newsletter_signup</code>)</li>
           </ul>
           <p>
             Tyto údaje jsou výhradně agregovaná čísla typu „za týden se otevřel termín MDT 412×". Žádné identifikační údaje, žádné cookies třetích stran, žádný remarketing. Pokud nesouhlasíš s anonymizovaným měřením, můžeš v prohlížeči zapnout Do Not Track / Global Privacy Control — respektujeme.

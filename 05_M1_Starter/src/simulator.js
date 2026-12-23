@@ -6,6 +6,7 @@
 // Viz PLAN-SIMULATOR-PAK.md.
 
 import './analytics.js';
+import { trackNastroj } from './analytics-event.js';
 import { renderModuleNav, renderMastheadDate, escapeHtml, renderErrorState, renderRelatedTools } from './page-shared.js';
 import { simulateLever } from './levers-engine.js';
 
@@ -221,6 +222,7 @@ function wire() {
     if (!el) return;
     const lever = LEVERS.find(l => `lever-${l.id}` === el.id);
     if (!lever) return;
+    trackNastroj('simulator', 'start');
     updateOutput(lever);
     renderResults();
   });

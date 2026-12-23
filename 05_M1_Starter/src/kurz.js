@@ -7,6 +7,7 @@
 // nejde použít, kurz funguje dál, jen si nic nepamatuje.
 
 import './analytics.js';
+import { trackNastroj } from './analytics-event.js';
 import { renderModuleNav, renderErrorState, injectScrollToTop, themeToggleHtml, wireThemeToggle, KAFE_URL, KAFE_AMOUNT_LABEL } from './page-shared.js';
 import { initSiteSearch } from './search.js';
 import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newsletter-signup.js';
@@ -823,6 +824,7 @@ function wireKviz(m, postup, data, t) {
       box.innerHTML = vysvetleniKvizuHtml(m, q, d.zvoleno, t);
     });
     const hotovoNyni = vysledek.spravne >= 4;
+    trackNastroj('kurz', `kviz ${m.id}`);
     stav.classList.toggle('kur-chyba--ok', hotovoNyni);
     stav.textContent = `Správně ${vysledek.spravne} z ${vysledek.celkem}.${hotovoNyni ? ' Modul máte hotový.' : ' Zkuste se k výkladu vrátit a kvíz zopakovat.'}`;
     // Po vyhodnocení se ukáže první chyba, u kvízu bez chyby první otázka.

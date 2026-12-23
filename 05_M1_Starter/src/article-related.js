@@ -204,7 +204,7 @@ function buildCards(article, articlesData, themesData, strategiesData, indicator
     href: 'clanky.html',
     kicker: 'Všechny články',
     title: 'Hub článků',
-    desc: 'Vrať se do přehledu všech 65 publikovaných textů a procházej podle témat.'
+    desc: 'Vrať se do přehledu všech publikovaných textů a procházej podle témat.'
   });
 
   // Dedup podle href (zachovej první výskyt) + max 6 karet

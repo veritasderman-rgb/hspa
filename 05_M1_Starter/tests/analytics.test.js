@@ -191,3 +191,46 @@ test('trackEvent — filtruje null/undefined/prázdné parametry', async () => {
   assert.equal('undef' in params, false);
   restoreDom();
 });
+
+test('articleSlug — čistá adresa živého webu i lokální .html', async () => {
+  setupMockDom();
+  const { articleSlug } = (await import('../src/analytics.js?t=slug')).__test__;
+  assert.equal(articleSlug('/clanek-cerny-kasel-2024-epidemie'), 'cerny-kasel-2024-epidemie');
+  assert.equal(articleSlug('/clanek-cerny-kasel-2024-epidemie.html'), 'cerny-kasel-2024-epidemie');
+  assert.equal(articleSlug('/clanky'), null);
+  assert.equal(articleSlug('/'), null);
+  restoreDom();
+});
+
+test('article_read — na čisté adrese se dočtení opravdu odešle', async () => {
+  const ctx = setupMockDom();
+  globalThis.window.location.pathname = '/clanek-test';
+  globalThis.location = globalThis.window.location;
+  const scroll = [];
+  globalThis.window.addEventListener = (t, cb) => { if (t === 'scroll') scroll.push(cb); };
+  globalThis.window.scrollY = 1200; // stránka 2000, okno 800 → 100 %
+  const casovace = [];
+  globalThis.setTimeout = (cb, ms) => { casovace.push([cb, ms]); return 0; };
+  await import('../src/analytics.js?t=read');
+  scroll.forEach(cb => cb());
+  const read = () => ctx.gtagCalls.filter(c => c[1] === 'article_read');
+  assert.equal(read().length, 0, 'bez 30 s na stránce to není dočtení');
+  casovace.filter(([, ms]) => ms === 30_000).forEach(([cb]) => cb());
+  assert.equal(read().length, 1);
+  assert.equal(read()[0][2].article_slug, 'test');
+  delete globalThis.location;
+  restoreDom();
+});
+
+test('dalsiKlik — místo a cíl; kotva, cizí web a stejná stránka se nepočítají', async () => {
+  setupMockDom();
+  const { dalsiKlik } = (await import('../src/analytics.js?t=klik')).__test__;
+  const loc = { href: 'https://www.w.cz/clanek-a', host: 'www.w.cz', pathname: '/clanek-a' };
+  const link = (href, sel) => ({ href, closest: (s) => (s === sel ? {} : null) });
+  assert.deepEqual(dalsiKlik(link('https://www.w.cz/clanek-b.html', '.article-suggest-section'), loc),
+    { misto: 'souvisejici', cil: '/clanek-b', z: '/clanek-a' });
+  assert.equal(dalsiKlik(link('https://www.w.cz/kurz', null), loc).misto, 'jine');
+  assert.equal(dalsiKlik(link('https://www.w.cz/clanek-a#zdroje', null), loc), null);
+  assert.equal(dalsiKlik(link('https://oecd.org/', null), loc), null);
+  restoreDom();
+});

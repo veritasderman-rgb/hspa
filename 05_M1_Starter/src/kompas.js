@@ -5,6 +5,7 @@
 // Výpočet: src/kompas-engine.js (čistý, testovaný). Informace, NE lékařská rada.
 
 import './analytics.js';
+import { trackNastroj } from './analytics-event.js';
 import { renderModuleNav, renderMastheadDate, escapeHtml, renderErrorState, isArticleVisible, renderRelatedTools } from './page-shared.js';
 import { applicableChecks, regionStat } from './kompas-engine.js';
 
@@ -165,6 +166,7 @@ async function init() {
     const form = document.getElementById('kompasForm');
     if (form) {
       form.addEventListener('input', renderResults);
+      form.addEventListener('input', () => trackNastroj('kompas', 'start'), { once: true });
       form.addEventListener('change', renderResults);
       form.addEventListener('reset', () => setTimeout(renderResults, 0));
     }
