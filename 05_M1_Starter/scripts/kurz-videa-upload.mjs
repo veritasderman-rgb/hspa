@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Nahraje videa kurzu do Vercel Blob a zapíše jejich adresy do data/kurz-videa.json.
 //
-//   KURZ_KLIC=… node scripts/kurz-videa-upload.mjs <adresář s MP4 a PNG> [--base https://skorezdravotnictvi.cz]
+//   KURZ_KLIC=… node scripts/kurz-videa-upload.mjs <adresář s MP4 a PNG> [--base https://www.skorezdravotnictvi.cz]
 //
 // Pro každý scénář social/reels/kurz/kurz-<modul>-…json s hotovým <slug>.mp4 v adresáři
 // si od /api/kurz-videa-token vyžádá token na jeden soubor a nahraje MP4 a plakát
@@ -15,7 +15,7 @@ import { put } from '@vercel/blob/client';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = resolve(process.argv[2] || '.');
 const bi = process.argv.indexOf('--base');
-const base = bi > 0 ? process.argv[bi + 1] : 'https://skorezdravotnictvi.cz';
+const base = bi > 0 ? process.argv[bi + 1] : 'https://www.skorezdravotnictvi.cz';
 const klic = process.env.KURZ_KLIC;
 if (!klic) { console.error('chybí KURZ_KLIC'); process.exit(2); }
 const extra = process.env.KURZ_HLAVICKY ? JSON.parse(process.env.KURZ_HLAVICKY) : {};

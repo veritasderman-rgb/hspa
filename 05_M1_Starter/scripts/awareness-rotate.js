@@ -131,7 +131,7 @@ export function syncTydenOgImage(html, weeks, today) {
   const upcoming = ready.filter(w => day(w.start) > tday).sort((a, b) => day(a.start) - day(b.start))[0];
   const week = active || upcoming;
   const rel = (week && week.og_image) || 'assets/brand/og-default.png';
-  const url = `https://skorezdravotnictvi.cz/${rel.replace(/^\//, '')}`;
+  const url = `https://www.skorezdravotnictvi.cz/${rel.replace(/^\//, '')}`;
   const out = html.replace(
     /(<meta\s+(?:property="og:image"|name="twitter:image")\s+content=")[^"]*("[^>]*data-aw-og="1")/g,
     `$1${url}$2`,

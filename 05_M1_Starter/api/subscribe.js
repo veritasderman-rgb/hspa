@@ -23,7 +23,7 @@
 //   BREVO_DOI_TEMPLATE_ID  volitelné — když je nastavené, použije se double opt-in
 //                          (Brevo šablona potvrzovacího e-mailu) místo přímého zápisu
 //   BREVO_DOI_REDIRECT     volitelné — kam Brevo přesměruje po potvrzení DOI
-//                          (default https://skorezdravotnictvi.cz/?nl=potvrzeno)
+//                          (default https://www.skorezdravotnictvi.cz/?nl=potvrzeno)
 //
 // Bez BREVO_API_KEY vrací 503, aby formulář ukázal srozumitelnou chybu
 // místo tichého zahození adresy.
@@ -146,7 +146,7 @@ export default async function handler(req, res) {
           includeListIds: [listId],
           templateId: doiTemplateId,
           redirectionUrl: process.env.BREVO_DOI_REDIRECT
-            || 'https://skorezdravotnictvi.cz/?nl=potvrzeno',
+            || 'https://www.skorezdravotnictvi.cz/?nl=potvrzeno',
         }),
       });
     } else {

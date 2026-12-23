@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE_BASE, canonicalPath } from '../scripts/generate-feed.js';
+import { SITE_BASE, canonicalPath, buildRss } from '../scripts/generate-feed.js';
+import { SITE_URL } from '../src/page-shared.js';
 import { stripHandwrittenCanonical } from '../ingest/scripts/inject-article-seo.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -51,4 +52,21 @@ test('stripHandwrittenCanonical odstraní ruční tagy a injektované nechá', (
   assert.match(out, /rel="stylesheet"/);
   assert.match(out, /data-seo-injected="1"/);
   assert.equal(stripHandwrittenCanonical(out), out, 'idempotentní');
+});
+
+test('kanonická doména je všude stejná: www, na kterou Vercel přesměrovává', () => {
+  assert.equal(SITE_BASE, 'https://www.skorezdravotnictvi.cz');
+  assert.equal(SITE_URL, SITE_BASE);
+  const bezWww = /https:\/\/skorezdravotnictvi\.cz/;
+  for (const f of ['sitemap.xml', 'robots.txt', 'llms.txt']) {
+    assert.doesNotMatch(readFileSync(resolve(ROOT, f), 'utf8'), bezWww, f);
+  }
+  const chyby = readdirSync(ROOT).filter((f) => f.endsWith('.html') && bezWww.test(readFileSync(resolve(ROOT, f), 'utf8')));
+  assert.deepEqual(chyby, []);
+});
+
+test('RSS: odkaz míří na www, identifikátor položky zůstává původní', () => {
+  const xml = buildRss([{ slug: 'clanek-x.html', title: 'X', date: '2026-01-01' }], { today: '2026-01-02' });
+  assert.match(xml, /<link>https:\/\/www\.skorezdravotnictvi\.cz\/clanek-x\.html<\/link>/);
+  assert.match(xml, /<guid isPermaLink="true">https:\/\/skorezdravotnictvi\.cz\/clanek-x\.html<\/guid>/);
 });

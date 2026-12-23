@@ -313,7 +313,7 @@ function renderWeek(week, isActive, isPast) {
 // aby archivní landing pages byly samostatně odkazovatelné a indexovatelné.
 function updateCanonical(weekId) {
   if (!weekId) return;
-  const url = `https://skorezdravotnictvi.cz/tyden?id=${encodeURIComponent(weekId)}`;
+  const url = `https://www.skorezdravotnictvi.cz/tyden?id=${encodeURIComponent(weekId)}`;
   const canon = document.querySelector('link[rel="canonical"]');
   if (canon) canon.setAttribute('href', url);
   const og = document.querySelector('meta[property="og:url"]');

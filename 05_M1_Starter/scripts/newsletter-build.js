@@ -21,7 +21,7 @@
 //       "kicker": "Rubrika · 8. 7. 2026",
 //       "title": "…",
 //       "annotation": "…",             // 1–3 věty; povolené <strong>, <em>
-//       "url": "https://skorezdravotnictvi.cz/clanek-….html",
+//       "url": "https://www.skorezdravotnictvi.cz/clanek-….html",
 //       "badge": "Z archivu",          // volitelné — zelený proužek místo červeného
 //       "cta": "Prohlédnout radar →"   // volitelné — text odkazu (default „Číst článek →")
 //     }
@@ -57,7 +57,7 @@ for (const a of spec.articles) {
   for (const f of ['kicker', 'title', 'annotation', 'url']) {
     if (!a[f]) { console.error(`Spec: článek bez pole "${f}" (${a.title || a.url || '?'})`); process.exit(1); }
   }
-  if (!/^https:\/\/skorezdravotnictvi\.cz\//.test(a.url)) {
+  if (!/^https:\/\/(www\.)?skorezdravotnictvi\.cz\//.test(a.url)) {
     console.error(`Spec: url musí mířit na skorezdravotnictvi.cz — ${a.url}`);
     process.exit(1);
   }
@@ -181,7 +181,7 @@ ${rest.map((a, i) => listCard(a, i === rest.length - 1)).join('\n')}
 
       <tr><td class="nl-pad" style="padding:26px 34px 6px;">
         <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#1f1a14;">
-          <a href="https://skorezdravotnictvi.cz/clanky.html" style="display:inline-block;padding:13px 26px;${SANS}font-size:14px;font-weight:700;color:#fbf8f1;text-decoration:none;letter-spacing:.02em;">Všechny články na portálu →</a>
+          <a href="https://www.skorezdravotnictvi.cz/clanky.html" style="display:inline-block;padding:13px 26px;${SANS}font-size:14px;font-weight:700;color:#fbf8f1;text-decoration:none;letter-spacing:.02em;">Všechny články na portálu →</a>
         </td></tr></table>
       </td></tr>
 ${spec.promo ? promoBlock(spec.promo) : ''}
@@ -191,7 +191,7 @@ ${spec.promo ? promoBlock(spec.promo) : ''}
           <strong style="color:#1f1a14;">HSPA Monitor — Skóre zdravotnictví</strong> je nezávislý veřejný portál, který měří výkonnost českého zdravotnictví podle metodiky OECD. Sami data nesbíráme — skládáme to nejlepší, co existuje (ÚZIS, ČSÚ, Eurostat, OECD), a u každého čísla necháváme zdroj.
         </p>
         <p style="margin:0;${SANS}font-size:12px;line-height:1.6;color:#8a8072;">
-          Dostáváte tento dopis, protože jste přihlášeni k odběru novinek HSPA Monitoru. <a href="{{ unsubscribe }}" style="color:#8a8072;text-decoration:underline;">Odhlásit odběr</a> · <a href="https://skorezdravotnictvi.cz/" style="color:#8a8072;text-decoration:underline;">skorezdravotnictvi.cz</a>
+          Dostáváte tento dopis, protože jste přihlášeni k odběru novinek HSPA Monitoru. <a href="{{ unsubscribe }}" style="color:#8a8072;text-decoration:underline;">Odhlásit odběr</a> · <a href="https://www.skorezdravotnictvi.cz/" style="color:#8a8072;text-decoration:underline;">skorezdravotnictvi.cz</a>
         </p>
       </td></tr>
 

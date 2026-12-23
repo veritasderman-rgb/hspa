@@ -39,7 +39,7 @@ export default function handler(req, res) {
   const tag = d.tagyById.get(tagId);
   const osoba = d.osobyById.get(osobaId);
   if ((!tag || tag.druh === 'rutina') && !osoba?.jmeno) {
-    return res.status(404).send('Takový tag ani osoba v přehledu není. Rejstřík: https://skorezdravotnictvi.cz/hlasy-tema');
+    return res.status(404).send('Takový tag ani osoba v přehledu není. Rejstřík: https://www.skorezdravotnictvi.cz/hlasy-tema');
   }
   const klic = tag ? 'tag' : 'osoba';
   const id = tag ? tag.id : osoba.id;

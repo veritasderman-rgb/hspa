@@ -67,8 +67,8 @@ export function wireThemeToggle() {
   sync();
 }
 
-/** Kanonická doména webu (sjednoceno s handle sociálních sítí). */
-export const SITE_URL = 'https://skorezdravotnictvi.cz';
+/** Kanonická doména webu: www, na ni Vercel přesměrovává adresu bez www. Stejná jako SITE_BASE v scripts/generate-feed.js. */
+export const SITE_URL = 'https://www.skorezdravotnictvi.cz';
 
 /**
  * Oficiální profily projektu na sociálních sítích. Jediný zdroj pravdy —
