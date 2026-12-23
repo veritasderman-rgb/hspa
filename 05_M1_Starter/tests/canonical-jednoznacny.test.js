@@ -83,5 +83,10 @@ test('vercel.json · stará doména hspa-cesko.cz trvale přesměruje na stejnou
   const host = new RegExp(`^${r.has[0].value}$`);
   for (const h of ['hspa-cesko.cz', 'www.hspa-cesko.cz']) assert.ok(host.test(h), h);
   for (const h of ['www.skorezdravotnictvi.cz', 'skorezdravotnictvi.cz', 'pohotovost.app', 'hspa-seven.vercel.app']) assert.ok(!host.test(h), h);
+  // Vercel vzorem /:path* samotné „/“ nechytí (ověřeno na živém webu 23. 12. 2026).
+  const uvod = redirects.find(x => x.source === '/');
+  assert.equal(uvod?.destination, 'https://www.skorezdravotnictvi.cz/');
+  assert.equal(uvod.permanent, true);
+  assert.deepEqual(uvod.has, r.has);
   assert.equal(i, redirects.length - 1, 'poslední, aby pohotovosti šly ze staré domény rovnou na pohotovost.app');
 });
