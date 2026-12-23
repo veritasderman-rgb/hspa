@@ -18,6 +18,10 @@
 //  4. Parser, který řádku nerozumí, shodí běh. Kontrolní součty proti řádkům „Celkem“ a souhrnům
 //     ve zprávách jdou do bloku `kvalita`.
 //
+// Druhý výstup data/pojistovny-mapy-siti.json (stránka pojistovny-mapy-siti.html): loňský stav sítě po území
+// (VZP, OZP, RBP), průměrný věk nositelů výkonu po území (ZP MV ČR) a odpovědi pojišťoven a ministerstva
+// na žádosti podle zák. 106/1999 Sb. (ruční přepis v ingest/mapping/pojistovny_zpravy_siti_odpovedi.json).
+//
 // Spuštění: node ingest/transform_pojistovny_zpravy_siti.js [--rok 2026]
 
 import fs from 'node:fs';
@@ -28,14 +32,30 @@ import { KRAJE, klic, parseVzp, parseCpzp, parseCpzpZmeny, parseCpzpPojistenci, 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MAPPING_FILE = path.resolve(__dirname, 'mapping', 'pojistovny_zpravy_siti.json');
 const OUT_FILE = path.resolve(__dirname, '..', 'data', 'pojistovny-zpravy-siti.json');
+const OUT_MAPY = path.resolve(__dirname, '..', 'data', 'pojistovny-mapy-siti.json');
+const ODPOVEDI_FILE = path.resolve(__dirname, 'mapping', 'pojistovny_zpravy_siti_odpovedi.json');
+const OBCE_FILE = path.resolve(__dirname, '..', 'data', 'obce-uzemi.json');
 const UROVNE = ['orp', 'okres', 'kraj'];
+/** Průměrný věk se neuvádí tam, kde ho tvoří méně lidí: v malém území by ukazoval na konkrétního lékaře. */
+export const VEK_MIN_OSOB = 5;
 const DOJEZD = { 1: 35, 2: 45, 3: 60, 4: 90, 5: 120 };
 const r2 = (x) => (x == null ? null : Math.round(x * 100) / 100);
 const soucet = (pole, f) => pole.reduce((s, x) => s + (f(x) || 0), 0);
 const velke = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/**
+ * ORP → okres, do kterého spadá většina jeho obcí (jen Turnov leží ve více okresech). Vazba je z ČSÚ
+ * (data/obce-uzemi.json). Potřebuje ji zájem ZP MV ČR: pojišťovna ho uvádí po okresech a v odpovědi
+ * z 15. 12. 2026 píše, že platí pro všechna ORP okresu.
+ */
+export function orpDoOkresu(obce) {
+  const pocty = new Map();
+  for (const [, ok, orp] of obce.obce) { const m = pocty.get(obce.orp[orp]) || new Map(); m.set(obce.okres[ok], (m.get(obce.okres[ok]) || 0) + 1); pocty.set(obce.orp[orp], m); }
+  return new Map([...pocty].map(([orp, m]) => [klic(orp), [...m].sort((a, b) => b[1] - a[1])[0][0]]));
+}
+
 /** Sestaví dataset z adresáře se zdroji; čistá funkce nad soubory (testy ji volají přímo). */
-export function sestav(srcDir, mapping) {
+export function sestav(srcDir, mapping, obce = JSON.parse(fs.readFileSync(OBCE_FILE, 'utf8'))) {
   const cti = (...p) => fs.readFileSync(path.join(srcDir, ...p), 'utf8');
   const soubory = (zp) => fs.readdirSync(path.join(srcDir, zp)).sort();
   const chyby = [];
@@ -203,6 +223,11 @@ export function sestav(srcDir, mapping) {
       };
     }
   }
+  // CT a MR vede OZP uvnitř radiologie (odpověď na žádost podle zák. 106/1999 Sb. ze 17. 12. 2026), ne samostatně
+  if (data['810'] && data['809']?.['207'] && !data['810']['207']) {
+    zaznam('810', '207').viz = '809';
+    zaznam('809', '207').pozn.push('OZP: výkony CT a magnetické rezonance jsou v odbornosti 809 (odpověď pojišťovny ze 17. 12. 2026).');
+  }
   const oz = parseOzpZajem(cti('ozp', 'oblasti_zajmu.txt'));
   nerozpoznano('ozp', 'oblasti_zajmu.txt', oz.nerozpoznano);
   for (const r of oz.radky) {
@@ -345,7 +370,33 @@ export function sestav(srcDir, mapping) {
     kontrola('211', `${oborId} IČP: součet okresů = souhrn`, z.cr.pracoviste, soucet([...mapa.values()], (x) => x.p) + (mvOkresMimo.get(oborId) || 0));
     kontrola('211', `${oborId} úvazky: součet okresů = souhrn`, z.cr.uvazky, soucet([...mapa.values()], (x) => x.u) + (mvOkresMimoU.get(oborId) || 0), Math.max(0.5, mapa.size * 0.02));
   }
+  // průměrný věk nositelů výkonu (jen ZP MV ČR): vážený počtem pracovníků přes typy poskytovatelů a okresy kraje
+  const vek = {};
+  for (const t of ['2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9', '2.10']) {
+    const pevny = { 2.1: '001', 2.2: '002', 2.3: '014', 2.4: '603', 2.5: '604' }[t];
+    for (const r of okna(t).radky) {
+      const o = oborPodleKodu(pevny || kodZ(r['XLS_vybrane_odbornosti.pzs_odb_text']));
+      const [osob, prumer] = [mira(r, 'Počet pracovníků'), mira(r, 'Průměrný věk')];
+      if (!o || !osob || prumer == null) continue;
+      const nazev = o.uroven === 'orp' || t === '2.5' ? r['d_uj_zp_orp_obec.ORP'] : r['d_uj_zp_okres.Okres'];
+      if (!nazev || nazev === 'Nezařazeno') continue;
+      const zaklad = t === '2.5' ? null : uzemi(nazev, o.uroven === 'orp' ? 'orp' : 'okres', `211 věk T ${t}`);
+      const u = t === '2.5' ? KRAJE.find((x) => klic(x) === klic(r['d_uj_zp_okres.Kraj'] || '')) : o.uroven === 'kraj' ? krajOkresu(zaklad) : zaklad; // T 2.5 je po ORP, kraj nese řádek
+      if (!u) continue;
+      const x = ((vek[o.id] ||= {})[u] ||= [0, 0]);
+      x[0] += Number(prumer) * osob; x[1] += osob;
+    }
+  }
+  const vekOut = Object.fromEntries(Object.entries(vek).map(([id, m]) => {
+    const vse = Object.values(m); const lidi = soucet(vse, (x) => x[1]);
+    const radky = Object.entries(m).filter(([, x]) => x[1] >= VEK_MIN_OSOB).map(([u, x]) => [u, [Math.round((x[0] / x[1]) * 10) / 10, x[1]]]);
+    return [id, { cr: Math.round((soucet(vse, (x) => x[0]) / lidi) * 10) / 10, osob: lidi, potlaceno: vse.length - radky.length, uzemi: Object.fromEntries(radky) }];
+  }));
+  // T 2.4 počítá 603 a 604 dohromady; lidi odečíst nejde (tentýž lékař může mít obě odbornosti), proto jen popisek
+  if (vekOut['603']) vekOut['603'].pozn = 'Věk zahrnuje i dětskou gynekologii, zpráva ho za samotnou gynekologii a porodnictví neuvádí.';
+
   // zájem o smlouvu: u všech oborů po okresech
+  const okresOrp = orpDoOkresu(obce);
   const mvZajem = new Map(); // oborId → Set(okres)
   for (const t of ['3.1', '3.2', '3.3', '3.4']) {
     for (const r of pbi(t).radky) {
@@ -359,10 +410,19 @@ export function sestav(srcDir, mapping) {
   for (const o of obory) {
     const z = data[o.id]['211'];
     if (!z || z.viz) continue;
-    if (!o.kody.some((k) => mvRozsahZajmu.has(k))) { z.pozn.push('ZP MV ČR u tohoto oboru území se zájmem o smlouvu neuvádí.'); continue; }
+    // Obor, který ve výčtu regionů není, znamená „zájem nemáme“: pojišťovna to potvrdila v odpovědi z 15. 12. 2026.
+    if (!o.kody.some((k) => mvRozsahZajmu.has(k))) z.pozn.push('ZP MV ČR obor ve výčtu regionů nemá; podle odpovědi z 15. 12. 2026 zveřejnila jen obory, kde zájem má.');
     const okresy = new Set(mvZajem.get(o.id) || []);
     z.zajem_okresy = okresy.size;
-    if (o.uroven === 'orp') { z.zajem_uroven = 'okres'; continue; } // okresy nejdou převést na ORP
+    if (o.uroven === 'orp') { // zájem v okrese platí podle téže odpovědi pro všechna ORP, která pod něj spadají
+      z.zajem_uroven = 'okres';
+      for (const u of seznamUzemiNazvy('orp')) {
+        const ok = okresOrp.get(klic(u));
+        if (!ok || !kanon.okres.has(klic(ok))) { chyby.push(`211 zájem: ORP „${u}“ nemá okres`); continue; }
+        const x = z.uzemi.get(u); if (x) x.z = okresy.has(kanon.okres.get(klic(ok)));
+      }
+      continue;
+    }
     if (!z.uroven) z.uroven = o.uroven;
     if (o.uroven === 'okres') {
       for (const u of seznamUzemiNazvy('okres')) { const x = z.uzemi.get(u) || { p: 0, u: 0, poj: mvPojOkres.get(u) ?? null }; x.z = okresy.has(u); z.uzemi.set(u, x); }
@@ -373,7 +433,7 @@ export function sestav(srcDir, mapping) {
 
   // ---- 6. RBP -----------------------------------------------------------------------------------
   // Tabulky XLSX (převedené na CSV): území; kód území; odbornost; název; počet PZS; úvazky; změna počtu; změna úvazků.
-  // Jednotkou je POSKYTOVATEL, ne pracoviště. Území bez poskytovatele v tabulce chybí → nula.
+  // Sloupec se jmenuje „počet PZS“, podle odpovědi RBP z 21. 12. 2026 jde o ZAŘÍZENÍ (IČZ), ne pracoviště. Území bez poskytovatele v tabulce chybí → nula.
   const csvRadky = (f) => cti('rbp', f).trim().split('\n').slice(1).map((l) => l.split(';'));
   const zmenaCislo = (t) => (t ? Number(String(t).replace(/[^\d,.-]/g, '').replace(',', '.')) || 0 : 0);
   const rbpPoj = { kraj: new Map(), okres: new Map(), orp: new Map() };
@@ -392,7 +452,7 @@ export function sestav(srcDir, mapping) {
       const z = zaznam(o.id, '213');
       if (!z.uroven) {
         z.uroven = uroven;
-        z.cr = { pracoviste: 0, uvazky: 0, pojistenci: rbpPojCelkem, pracoviste_predtim: 0, uvazky_predtim: 0, uvazky_koho: 'nositelů výkonu', jednotka: 'poskytovatelé' };
+        z.cr = { pracoviste: 0, uvazky: 0, pojistenci: rbpPojCelkem, pracoviste_predtim: 0, uvazky_predtim: 0, uvazky_koho: 'nositelů výkonu', jednotka: 'zařízení' };
         for (const x of seznamUzemiNazvy(uroven)) z.uzemi.set(x, { p: 0, u: 0, poj: rbpPoj[uroven].get(x) || 0, z: null, p0: 0, u0: 0 });
       }
       const [pzs, uv, dp, du] = [Number(r[4]) || 0, Number(r[5]) || 0, zmenaCislo(r[6]), zmenaCislo(r[7])];
@@ -414,6 +474,14 @@ export function sestav(srcDir, mapping) {
     const u = o.uroven === 'kraj' ? uzemi(r[3], 'kraj', '213 zájem') : o.uroven === 'okres' ? uzemi(r[4], 'okres', '213 zájem') : uzemi(r[5], 'orp', '213 zájem');
     const v = u && z.uzemi.get(u);
     if (v) { v.z = true; if (o.uroven !== 'orp') v.z_cast = (v.z_cast || 0) + 1; }
+  }
+
+  // Obor bez filtru = RBP v něm zájem nemá (odpověď z 21. 12. 2026), ne „neuvádí“.
+  for (const o of obory) {
+    const z = data[o.id]['213'];
+    if (!z || z.viz || rbpFiltr.has(o.id)) continue;
+    for (const v of z.uzemi.values()) v.z = false;
+    z.pozn.push('RBP u oboru žádné území neuvádí; podle odpovědi z 21. 12. 2026 to znamená, že k 1. 10. 2026 zájem neměla.');
   }
 
   // ---- 7. VoZP ----------------------------------------------------------------------------------
@@ -601,7 +669,18 @@ export function sestav(srcDir, mapping) {
   kvalita.kontroly_ok = kvalita.kontroly.filter((k) => k.ok).length;
   kvalita.kontroly = kvalita.kontroly.filter((k) => !k.ok); // do datasetu jen neshody
 
+  // loňský stav sítě po území: jen pojišťovny, které ho ve zprávě uvádějí
+  const loni = {};
+  for (const o of outObory) {
+    for (const zp of o.uzemi_zp) {
+      const m = data[o.id][zp].uzemi;
+      if (![...m.values()].some((v) => v.p0 != null)) continue;
+      (loni[o.id] ||= {})[zp] = Object.fromEntries([...m].filter(([, v]) => v.p0 != null).map(([u, v]) => [u, [v.p0, r2(v.u0)]]));
+    }
+  }
+
   return {
+    mapy: { loni, vek: { zp: '211', min_osob: VEK_MIN_OSOB, obory: vekOut } },
     version: '1.0',
     rok: mapping.rok,
     stav_k: mapping.stav_k,
@@ -634,7 +713,12 @@ function main() {
   };
   // generated_at = den stažení zdrojů, aby opakovaný běh nad stejnými zdroji nedělal diff
   out.generated_at = [...Object.values(out.zdroje).map((z) => z.stazeno)].sort().pop();
+  const { mapy } = out;
+  delete out.mapy;
   fs.writeFileSync(OUT_FILE, `${JSON.stringify(out)}\n`);
+  const odpovedi = JSON.parse(fs.readFileSync(ODPOVEDI_FILE, 'utf8'));
+  delete odpovedi._doc;
+  fs.writeFileSync(OUT_MAPY, `${JSON.stringify({ version: '1.0', stav_k: out.stav_k, generated_at: odpovedi.stav_k, ...mapy, ...odpovedi })}\n`);
   const s = out.souhrn;
   console.log(`pojistovny-zpravy-siti.json: ${out.obory.length} oborů, kontroly ${out.kvalita.kontroly_ok}/${out.kvalita.kontroly_celkem}, nezařazeno ${out.kvalita.nezarazeno.length}`);
   for (const zp of out.zp_s_daty) console.log(`  ${zp}: ${s[zp].oboru} oborů, zájem v ${s[zp].uzemi_zajem} z ${s[zp].uzemi} území (${s[zp].podil_zajem} %)`);

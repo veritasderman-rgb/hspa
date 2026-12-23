@@ -86,6 +86,11 @@ export const ZP_STRANKY = [
     co: 'Kdo zprávu zveřejnil, náležitosti § 52a, území zájmu, shoda pojišťoven, síť po oborech a územích, změny za rok',
   },
   {
+    id: 'mapy-siti', skupina: 'pojistenci', href: 'pojistovny-mapy-siti.html', label: 'Mapy sítě', kicker: '§ 52a · odpovědi podle 106',
+    veta: 'Kde která pojišťovna hledá nové lékaře, kolika lidí se to týká a kde se pojišťovny opravdu shodují.',
+    co: 'Mapy po ORP, okresech a krajích, pravidla zájmu u sedmi pojišťoven, věk lékařů, změny za rok, odpovědi pojišťoven a ministerstva',
+  },
+  {
     id: 'metodika', skupina: 'redakce', href: 'pojistovny-metodika.html', label: 'Metodika a semafor', kicker: 'Derivát metodiky Barometru',
     veta: 'Šest oblastí, čtyři stavy a právo pojišťovny na odpověď; registr žádostí a ověření čísel.',
     co: 'Semafor 7 × 6, návrh dotazníků a vyhodnocení, stanoviska, žádosti, ověření proti VZ, plán',

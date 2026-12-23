@@ -47,7 +47,7 @@ export const ZP_DATASETY = {
 };
 
 /** Datasety, které stránka načítá mimo orchestrátor (src/pojistovny.js) vlastním modulem. */
-export const STARI_DOPLNEK = { instituce: ['sit'], aplikace: ['stiznosti', 'opendata'], prevence: ['fondPravidla', 'fondBilance'], prispevky: ['prispevky'], 'zpravy-siti': ['zpravySiti'] };
+export const STARI_DOPLNEK = { instituce: ['sit'], aplikace: ['stiznosti', 'opendata'], prevence: ['fondPravidla', 'fondBilance'], prispevky: ['prispevky'], 'zpravy-siti': ['zpravySiti'], 'mapy-siti': ['zpravySiti'] };
 
 /** Pojmenování veličin pro varování (klíč `velicina` v registru). */
 export const STARI_VELICINY = {
@@ -218,7 +218,7 @@ export const STARI_REGISTR = [
     vyber: (d) => (d?.stav_k ? { kDatu: `weby k ${datumCz(d.stav_k)}`, kratce: `příspěvky k ${datumCz(d.stav_k)}`, roky: [], stav: `částky platné v roce ${d.rok}, pojišťovny je během roku mění` } : null),
   },
   {
-    id: 'zpravySiti', dataset: 'zpravySiti', velicina: 'zpravySiti', stranky: ['zpravy-siti'],
+    id: 'zpravySiti', dataset: 'zpravySiti', velicina: 'zpravySiti', stranky: ['zpravy-siti', 'mapy-siti'],
     nazev: 'Zprávy o síti smluvních poskytovatelů (§ 52a zákona č. 48/1997 Sb.)', zdroj: 'Weby všech sedmi pojišťoven',
     vyber: (d) => (d?.stav_k ? { kDatu: `stav sítě k ${datumCz(d.stav_k)}`, kratce: `zprávy o síti k ${datumCz(d.stav_k)}`, roky: [], stav: `weby pojišťoven staženy ${datumCz(isoDen(d.generated_at))}` } : null),
   },

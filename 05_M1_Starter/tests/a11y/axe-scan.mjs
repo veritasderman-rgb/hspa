@@ -66,6 +66,7 @@ const PAGES = [
   'pojistovny-instituce.html',
   'pojistovny-prispevky.html',
   'pojistovny-zpravy-siti.html',
+  'pojistovny-mapy-siti.html',
   'pojistovna.html?zp=111',
   'indikator-nadeje_doziti_total.html',
   'indicator.html?id=nadeje_doziti_total',

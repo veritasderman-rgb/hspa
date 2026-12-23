@@ -264,7 +264,7 @@ export function oborHtml(d, oborId, filtr = 'vetsina', cisla = false) {
   const prazdne = `<tr><td colspan="${kody.length + 3}">V tomto oboru není území, ${esc(FILTRY_UZEMI[filtr])}.</td></tr>`;
   return `<p class="zpc-note"><b>${radky.length} z ${o.uzemi.length}</b> území (${esc(UROVEN[o.uroven])}), ${esc(FILTRY_UZEMI[filtr])}.</p>`
     + tbl(head, body || prazdne, `${o.nazev}: území`)
-    + `<p class="zpc-cap">${esc(o.nazev)}, dojezdová doba ${o.dojezd_min} minut. ● pojišťovna hlásí zájem o novou smlouvu (u VZP s potřebným počtem úvazků), ○ nehlásí, — zájem po území neuvádí.${cisla ? ' U RBP a ZPŠ jde o poskytovatele, ne pracoviště.' : ''}`
+    + `<p class="zpc-cap">${esc(o.nazev)}, dojezdová doba ${o.dojezd_min} minut. ● pojišťovna hlásí zájem o novou smlouvu (u VZP s potřebným počtem úvazků), ○ nehlásí, — zájem po území neuvádí.${cisla ? ' U ZPŠ jde o poskytovatele a u RBP o zařízení, ne pracoviště.' : ''}`
     + `${chybi.length ? ` Bez územních dat v tomto členění: ${esc(chybi.join(', '))}.` : ''}${pozn.length ? ` ${esc(pozn.join(' '))}` : ''}</p>`;
 }
 
@@ -316,7 +316,7 @@ export function zmenyHtml(d, kod) {
     + `<label class="zpc-sit-lbl">Pojišťovna <select class="zpc-sit-select" data-zps-zmeny>${volby}</select></label>`
     + `<div data-zps-zmeny-graf>${zmenyGrafHtml(d, vybrana)}</div>`
     + rozbal(`Všechny obory a pojišťovny v jedné tabulce · ${d.obory.length}`, tbl(head, body, 'Meziroční změna sítě po oborech')
-      + '<p class="zpc-cap">Změna mezi 1. 10. 2025 (OZP 30. 9. 2025) a 1. 10. 2026 za celou ČR. U RBP jde o poskytovatele, ne pracoviště.</p>');
+      + '<p class="zpc-cap">Změna mezi 1. 10. 2025 (OZP 30. 9. 2025) a 1. 10. 2026 za celou ČR. U RBP jde o zařízení (IČZ), ne pracoviště.</p>');
 }
 
 // ------------------------------------------------------------------ skládání a DOM

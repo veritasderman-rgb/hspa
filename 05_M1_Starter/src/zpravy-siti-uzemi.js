@@ -186,9 +186,9 @@ export function vysvetleniHtml(d) {
     + `<div data-zpsu-anat>${anatomieHtml(d)}</div>`
     + '<h4 class="zpsu-h4">Proč čísla pojišťoven nejdou jednoduše srovnat</h4>'
     + '<ol class="zpsu-proc">'
-    + '<li><b>Každá počítá něco jiného.</b> Pět pojišťoven počítá pracoviště, ZPŠ a RBP poskytovatele. Úvazky jsou někde jen lékařů, jinde všech zdravotníků.</li>'
-    + '<li><b>„Zájem“ nemá společnou definici.</b> VZP k němu uvádí, kolik úvazků jí v území chybí. Ostatní pojišťovny uvádějí jen seznam území.</li>'
-    + '<li><b>Nikdo to neřídí.</b> Zákon říká, co ve zprávě má být, ale ne v jakém tvaru a jednotkách. Společnou metodiku jsme nenašli.</li>'
+    + '<li><b>Každá počítá něco jiného.</b> Pět pojišťoven uvádí pracoviště, ZPŠ poskytovatele a RBP zařízení. Úvazky jsou někde jen lékařů, jinde všech zdravotníků.</li>'
+    + '<li><b>„Zájem“ nemá společnou definici.</b> VZP k němu uvádí, kolik úvazků jí v území chybí. Ostatní uvádějí jen seznam území a každá ho sestavila podle něčeho jiného.</li>'
+    + '<li><b>Nikdo to neřídí.</b> Zákon říká, co ve zprávě má být, ale ne v jakém tvaru a jednotkách. Ministerstvo 22. 12. 2026 potvrdilo, že metodiku nevydalo a teď ji nepřipravuje.</li>'
     + '</ol>';
 }
 
