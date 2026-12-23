@@ -234,3 +234,27 @@ test('dalsiKlik — místo a cíl; kotva, cizí web a stejná stránka se nepoč
   assert.equal(dalsiKlik(link('https://oecd.org/', null), loc), null);
   restoreDom();
 });
+
+test('Do Not Track a Global Privacy Control: nenačte se žádný měřicí skript', async () => {
+  const puvodni = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const nacti = async (nav, znacka) => {
+    setupMockDom({ hostname: 'www.skorezdravotnictvi.cz' });
+    const skripty = [];
+    globalThis.document.head.appendChild = (el) => skripty.push(el.src);
+    Object.defineProperty(globalThis, 'navigator', { value: nav, configurable: true });
+    await import(`../src/analytics.js?dnt=${znacka}${Date.now()}`);
+    return { skripty, va: globalThis.window.va };
+  };
+  try {
+    for (const [znacka, nav] of [['a', { doNotTrack: '1' }], ['b', { globalPrivacyControl: true }]]) {
+      const { skripty, va } = await nacti(nav, znacka);
+      assert.deepEqual(skripty, []);
+      assert.equal(va, undefined);
+    }
+    const { skripty } = await nacti({ doNotTrack: null }, 'c');
+    assert.equal(skripty.length, 2, 'bez odmítnutí se načte Vercel i GA4');
+  } finally {
+    if (puvodni) Object.defineProperty(globalThis, 'navigator', puvodni); else delete globalThis.navigator;
+    restoreDom();
+  }
+});

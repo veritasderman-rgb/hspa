@@ -12,7 +12,7 @@
 //   Implementováno přes delegated event listenery na document — funguje
 //   napříč všemi stránkami portálu bez nutnosti per-page wireupů.
 
-import { trackEvent } from './analytics-event.js';
+import { trackEvent, odmitaMereni } from './analytics-event.js';
 
 export { trackEvent };
 
@@ -399,9 +399,11 @@ function bindNavDropdownOpen() {
 }
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  const isLocal = isLocalEnv();
+  // Do Not Track / Global Privacy Control: nenačte se vůbec žádný měřicí skript
+  // (slibuje to o-projektu.html#soukromi-a-data).
+  const merit = !isLocalEnv() && !odmitaMereni();
 
-  if (!isLocal) {
+  if (merit) {
     // Fronta pro události odeslané dřív, než se skript Vercelu načte.
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     const s = document.createElement('script');
@@ -414,7 +416,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   // Reklamní storage zůstává denied (žádný remarketing, ads, personalizace);
   // analytics_storage je granted, protože GA4 měření návštěvnosti pro veřejný
   // informační portál bez ads je obvyklý legitimní zájem. Žádné PII se neukládá.
-  if (!isLocal) {
+  if (merit) {
     window.dataLayer = window.dataLayer || [];
     const gtag = function () { window.dataLayer.push(arguments); };
     window.gtag = window.gtag || gtag;

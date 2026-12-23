@@ -229,7 +229,9 @@ function analyticsModule(cfg) {
   s.defer = true; s.dataset.domain = ${JSON.stringify(domain)}; s.src = 'https://plausible.io/js/script.js';
   document.head.appendChild(s);`);
   return `// Samostatný web pohotovostí: bezcookieové měření podle data/pohotovosti-site.json → analytics.
-if (typeof document !== 'undefined' && !/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) {
+// Do Not Track / Global Privacy Control: neměříme nic, stejně jako hlavní web.
+const odmita = typeof navigator !== 'undefined' && (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true);
+if (typeof document !== 'undefined' && !odmita && !/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) {
 ${lines.join('\n')}
 }
 export {};

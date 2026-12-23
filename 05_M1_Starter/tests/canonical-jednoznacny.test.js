@@ -70,3 +70,18 @@ test('RSS: odkaz míří na www, identifikátor položky zůstává původní', 
   assert.match(xml, /<link>https:\/\/www\.skorezdravotnictvi\.cz\/clanek-x\.html<\/link>/);
   assert.match(xml, /<guid isPermaLink="true">https:\/\/skorezdravotnictvi\.cz\/clanek-x\.html<\/guid>/);
 });
+
+test('vercel.json · stará doména hspa-cesko.cz trvale přesměruje na stejnou cestu na www', () => {
+  const { redirects } = JSON.parse(readFileSync(resolve(ROOT, 'vercel.json'), 'utf8'));
+  const i = redirects.findIndex(r => r.source === '/:path*');
+  const r = redirects[i];
+  assert.equal(r.destination, 'https://www.skorezdravotnictvi.cz/:path*');
+  assert.equal(r.permanent, true);
+  // Pravidlo bez podmínky na hostitele by zacyklilo i hlavní web.
+  assert.equal(r.has.length, 1);
+  assert.equal(r.has[0].type, 'host');
+  const host = new RegExp(`^${r.has[0].value}$`);
+  for (const h of ['hspa-cesko.cz', 'www.hspa-cesko.cz']) assert.ok(host.test(h), h);
+  for (const h of ['www.skorezdravotnictvi.cz', 'skorezdravotnictvi.cz', 'pohotovost.app', 'hspa-seven.vercel.app']) assert.ok(!host.test(h), h);
+  assert.equal(i, redirects.length - 1, 'poslední, aby pohotovosti šly ze staré domény rovnou na pohotovost.app');
+});

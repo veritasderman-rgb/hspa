@@ -243,6 +243,8 @@ test('site · kořenový vercel.json nese pravidla distu pro hostitele pohotovos
   // s podmínkou na hostitele, jinak tam platí hlavičky HSPA (geolocation=()).
   const dist = JSON.parse(read('vercel.json'));
   const root = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'vercel.json'), 'utf8'));
+  // Stará doména HSPA má vlastní podmínku na hostitele a hlídá ji canonical-jednoznacny.test.js.
+  root.redirects = root.redirects.filter(r => !r.has?.some(c => c.type === 'host' && c.value.includes('hspa-cesko')));
   const hostValues = new Set([...root.redirects, ...root.headers]
     .flatMap(r => [...(r.has ?? []), ...(r.missing ?? [])]).filter(c => c.type === 'host').map(c => c.value));
   assert.equal(hostValues.size, 1, 'jedna sdílená podmínka na hostitele');
@@ -276,6 +278,7 @@ test('site · měření podle konfigurace: Vercel Web Analytics přes vlastní d
   if (cfg.analytics?.vercel_web_analytics === true) {
     assert.match(js, /\/_vercel\/insights\/script\.js/);
     assert.match(js, /localhost/, 'lokálně se neměří');
+    assert.match(js, /doNotTrack === '1' \|\| navigator\.globalPrivacyControl === true/, 'odmítnutí měření platí i tady');
   } else {
     assert.doesNotMatch(js, /_vercel\/insights/);
   }
