@@ -12,6 +12,8 @@
 // aby šlo vyhodnotit, kolik přihlášek přinesla která kampaň. Nejde o sledování:
 // hodnota je jen v sessionStorage této záložky a odejde jen s přihláškou.
 
+import { trackEvent } from './analytics-event.js';
+
 export const NEWSLETTER_ENDPOINT = '/api/subscribe';
 
 /**
@@ -100,11 +102,7 @@ export async function submitNewsletterSignup(email, source = 'web', { consent = 
     if (res.ok) {
       let detail = null;
       try { detail = await res.json(); } catch { /* tělo nemusí být JSON */ }
-      try {
-        if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-          window.gtag('event', 'newsletter_signup', { source: fullSource });
-        }
-      } catch { /* měření nesmí rozbít přihlášení */ }
+      trackEvent('newsletter_signup', { source: fullSource });
       return {
         ok: true,
         message: detail?.doi

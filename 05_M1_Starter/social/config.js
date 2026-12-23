@@ -12,7 +12,7 @@ export const STATE_PATH = resolve(__dirname, 'state/last-run.json');
 export const FONTS_DIR = resolve(__dirname, 'assets/fonts');
 
 // Kanonická doména pro odkazy v příspěvcích.
-export const SITE = 'https://skorezdravotnictvi.cz';
+export const SITE = 'https://www.skorezdravotnictvi.cz';
 
 export const NETWORKS = ['facebook', 'instagram', 'linkedin', 'x'];
 

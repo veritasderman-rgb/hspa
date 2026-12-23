@@ -39,7 +39,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');           // 05_M1_Starter/
-const SITE = 'https://skorezdravotnictvi.cz';
+const SITE = 'https://www.skorezdravotnictvi.cz';
 const LIST_ID = Number(process.env.BREVO_LIST_ID || 2);
 const MODEL = process.env.NEWSLETTER_CLAUDE_MODEL || 'claude-sonnet-4-6';
 const DRY = process.argv.includes('--dry-run');

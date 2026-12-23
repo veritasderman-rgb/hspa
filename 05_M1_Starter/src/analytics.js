@@ -1,13 +1,20 @@
 // Web analytics — injected via script tags (native browser ESM compatible).
 //   1) Vercel Web Analytics — bezcookieové měření návštěvnosti.
-//   2) Google Analytics 4 (GA4) — s Consent Mode v2, výchozí stav „denied".
+//   2) Google Analytics 4 (GA4) — Consent Mode v2: měření povolené, reklamní storage „denied".
 //   3) Custom eventy (Úroveň 1 z PLAN-GA4-ROZSIRENI.md):
 //      - indicator_click           — klik na indikátor (hub matrix, related card)
 //      - glossary_term_open        — klik na zvýrazněný odborný termín v textu
 //      - patient_story_expand      — rozkliknutí pacientského příběhu (kvalita-pece)
 //      - external_source_click     — klik na externí zdroj (PUK, ÚZIS, OECD…)
+//      - dalsi_klik                — kam čtenář z článku pokračuje a kterým místem stránky
+//   Události jdou do GA4 i do Vercelu (src/analytics-event.js; tam jsou i hledání,
+//   nástroje a newsletter).
 //   Implementováno přes delegated event listenery na document — funguje
 //   napříč všemi stránkami portálu bez nutnosti per-page wireupů.
+
+import { trackEvent } from './analytics-event.js';
+
+export { trackEvent };
 
 // GA4 Measurement ID — pro výměnu property stačí přepsat tuto konstantu.
 const GA_MEASUREMENT_ID = 'G-DVH1RPVTM4';
@@ -25,6 +32,12 @@ const TRACKED_EXTERNAL_SOURCES = [
   { hostMatch: 'sukl.cz',           source: 'sukl' },
   { hostMatch: 'szu.cz',            source: 'szu' },
   { hostMatch: 'mzcr.cz',           source: 'mzcr' },
+  { hostMatch: 'mzd.gov.cz',        source: 'mzcr' },
+  { hostMatch: 'csu.gov.cz',        source: 'csu' },
+  { hostMatch: 'czso.cz',           source: 'csu' },
+  { hostMatch: 'nzip.cz',           source: 'nzip' },
+  { hostMatch: 'psp.cz',            source: 'psp' },
+  { hostMatch: 'ecdc.europa.eu',    source: 'ecdc' },
   { hostMatch: 'who.int',           source: 'who' },
   { hostMatch: 'qualityindicators.ahrq.gov', source: 'ahrq' },
 ];
@@ -42,27 +55,6 @@ function isLocalEnv() {
 }
 
 /**
- * Bezpečný wrapper kolem gtag — žádný no-op pokud gtag není inicializován
- * (např. consent denied, ad-blocker, lokální dev).
- *
- * @param {string} name  — název eventu (snake_case, ≤ 40 chars, dle GA4 doc)
- * @param {object} [params]
- */
-export function trackEvent(name, params = {}) {
-  if (typeof window === 'undefined') return;
-  if (typeof window.gtag !== 'function') return;
-  try {
-    // Filtrujeme null/undefined parametry — GA4 je nemá rád
-    const clean = Object.fromEntries(
-      Object.entries(params).filter(([, v]) => v !== null && v !== undefined && v !== '')
-    );
-    window.gtag('event', name, clean);
-  } catch {
-    // Tichý fail — analytika nikdy nesmí lámat stránku
-  }
-}
-
-/**
  * Stáhne indicator_id z elementu — buď z data-indicator-id, nebo z href ?id=…
  * Funguje pro karty (.hub-cell), related-card, related-indicator atd.
  */
@@ -71,11 +63,38 @@ function extractIndicatorId(el) {
   if (el.dataset?.indicatorId) return el.dataset.indicatorId;
   const href = el.getAttribute?.('href') ?? '';
   if (!href) return null;
-  // Statická stránka indikator-{id}.html  nebo  interaktivní indicator.html?id={id}
-  const ms = href.match(/indikator-([a-zA-Z0-9_-]+)\.html/);
+  // Statická stránka indikator-{id}(.html)  nebo  interaktivní indicator.html?id={id}
+  const ms = href.match(/indikator-([a-zA-Z0-9_-]+)/);
   if (ms) return ms[1];
   const m = href.match(/[?&]id=([a-zA-Z0-9_-]+)/);
   return m ? m[1] : null;
+}
+
+// Slug článku z adresy. Živý web má čisté adresy bez .html (cleanUrls ve
+// vercel.json), lokální server s .html — platí obojí.
+function articleSlug(pathname) {
+  return String(pathname ?? '').match(/\/clanek-([a-z0-9-]+?)(?:\.html)?\/?$/i)?.[1] ?? null;
+}
+
+// Části stránky, ze kterých vede odkaz dál; platí první shoda.
+const MISTA_ODKAZU = [
+  ['.article-suggest-section', 'souvisejici'],
+  ['.related-section', 'pribuzne'],
+  ['.series-toc', 'serie'],
+  ['article.article-page', 'text'],
+  ['footer', 'paticka'],
+  ['header, nav', 'menu'],
+];
+
+/** Odkud a kam čtenář z článku pokračuje; null = není to přechod na jinou stránku webu. */
+function dalsiKlik(link, loc) {
+  let url;
+  try { url = new URL(link.href, loc.href); } catch { return null; }
+  if (url.host !== loc.host) return null;
+  const cista = (p) => p.replace(/\.html$/, '');
+  if (cista(url.pathname) === cista(loc.pathname)) return null;
+  const misto = MISTA_ODKAZU.find(([sel]) => link.closest(sel))?.[1] ?? 'jine';
+  return { misto, cil: cista(url.pathname), z: cista(loc.pathname) };
 }
 
 /**
@@ -141,6 +160,13 @@ function bindCustomEvents() {
       } catch {
         // Invalid URL — ignorujeme
       }
+    }
+
+    // 4) Další krok čtenáře článku — funguje provázanost webu?
+    if (articleSlug(location.pathname)) {
+      const link = target.closest('a[href]');
+      const krok = link ? dalsiKlik(link, location) : null;
+      if (krok) trackEvent('dalsi_klik', krok);
     }
   }, { passive: true });
 
@@ -259,12 +285,12 @@ function bindScrollDepth() {
 
 /**
  * Article read event — emit když scroll > 80 % AND dwell time > 30 s.
- * Jen na stránkách clanek-*.html.
+ * Jen na stránkách článků (adresa s .html i bez něj).
  */
 function bindArticleRead() {
   if (typeof location === 'undefined') return;
-  const isArticle = /\/clanek-[a-z0-9-]+\.html$/i.test(location.pathname);
-  if (!isArticle) return;
+  const slug = articleSlug(location.pathname);
+  if (!slug) return;
 
   let scrollOk = false;
   let dwellOk = false;
@@ -274,7 +300,6 @@ function bindArticleRead() {
   function maybeFire() {
     if (fired || !scrollOk || !dwellOk) return;
     fired = true;
-    const slug = location.pathname.match(/clanek-([a-z0-9-]+)\.html/i)?.[1] ?? 'unknown';
     // Z meta tagů zkusíme získat audit-status a topics
     const auditStatus = document.querySelector('meta[name="article:audit-status"]')?.content
       ?? document.body?.dataset?.auditStatus
@@ -377,6 +402,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   const isLocal = isLocalEnv();
 
   if (!isLocal) {
+    // Fronta pro události odeslané dřív, než se skript Vercelu načte.
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     const s = document.createElement('script');
     s.defer = true;
     s.src = '/_vercel/insights/script.js';
@@ -425,6 +452,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 // Export pro testy + možnost manuálního trackingu z jiných modulů
 export const __test__ = {
   extractIndicatorId,
+  articleSlug,
+  dalsiKlik,
   isLocalEnv,
   TRACKED_EXTERNAL_SOURCES,
   SCROLL_THRESHOLDS,

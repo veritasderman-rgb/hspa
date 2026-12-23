@@ -3,7 +3,7 @@
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
-export const WEB = 'https://skorezdravotnictvi.cz';
+export const WEB = 'https://www.skorezdravotnictvi.cz';
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const MAX_ODBERU = 20;          // tagů na jednu adresu
 export const MAX_POLOZEK = 15;         // položek v jednom e-mailu

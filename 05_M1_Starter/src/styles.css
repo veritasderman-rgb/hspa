@@ -626,6 +626,22 @@ footer.bottom .disclaimer {
 .article-share-native { color: var(--ink); border-color: var(--ink); }
 .article-share-toast { font-size: 12px; color: var(--ink-mut); margin-left: 2px; }
 
+.article-feedback {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px;
+  margin: 18px 0 4px; font-family: var(--sans); font-size: 15px; color: var(--ink);
+}
+.article-feedback-q { font-weight: 600; }
+.article-feedback-btns { display: inline-flex; gap: 8px; }
+.article-feedback-btn {
+  min-width: 64px; min-height: 44px; padding: 8px 18px;
+  border: 1px solid var(--ink); border-radius: 4px; background: var(--paper);
+  color: var(--ink); font: inherit; cursor: pointer;
+}
+.article-feedback-btn:hover { background: var(--ink); color: var(--paper); }
+.article-feedback-stav:focus { outline: none; }
+.article-feedback-stav a { color: inherit; text-decoration: underline; }
+@media print { .article-feedback { display: none; } }
+
 .score-explain {
   font-family: var(--sans); font-size: 13px; color: var(--ink-mut);
   margin: 4px 0 0; line-height: 1.5;

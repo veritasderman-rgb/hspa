@@ -4,6 +4,7 @@
 // Vše běží v prohlížeči, nic se neukládá ani neodesílá.
 
 import './analytics.js';
+import { trackNastroj } from './analytics-event.js';
 import { renderModuleNav, renderMastheadDate, renderRelatedTools } from './page-shared.js';
 import { buildQuestions, evaluateAnswer, scoreVerdict } from './kviz-engine.js';
 
@@ -86,6 +87,7 @@ function renderOtazka(stav) {
 }
 
 function odpoved(stav, q, answer, kliknute, druhe) {
+  trackNastroj('kviz', 'start');
   const vysledek = evaluateAnswer(q, answer);
   if (vysledek.correct) stav.spravne += 1;
 
@@ -134,6 +136,7 @@ function odpoved(stav, q, answer, kliknute, druhe) {
 }
 
 function renderVysledek(stav) {
+  trackNastroj('kviz', 'vysledek');
   const v = scoreVerdict(stav.spravne, stav.otazky.length);
   app.textContent = '';
   const karta = el('div', 'kv-card kv-result');
@@ -143,7 +146,7 @@ function renderVysledek(stav) {
 
   const share = btn('Sdílet výsledek', async () => {
     const text = `Kvíz HSPA Monitoru: ${stav.spravne}/${stav.otazky.length} — „${v.title}". Otestujte se z českého zdravotnictví:`;
-    const url = 'https://skorezdravotnictvi.cz/kviz';
+    const url = 'https://www.skorezdravotnictvi.cz/kviz';
     try {
       if (navigator.share) await navigator.share({ text, url });
       else {

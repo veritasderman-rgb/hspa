@@ -35,7 +35,7 @@ test('site · konfigurace nese doménu, název a odkaz zpět na provozovatele', 
   assert.match(cfg.host, /^[a-z0-9.-]+\.[a-z]+$/);
   assert.equal(cfg.url, `https://${cfg.host}`);
   assert.ok(cfg.name && cfg.short_name && cfg.tagline);
-  assert.match(cfg.operator.url, /^https:\/\/skorezdravotnictvi\.cz/);
+  assert.match(cfg.operator.url, /^https:\/\/www\.skorezdravotnictvi\.cz/);
   assert.ok(cfg.hspa_links.length >= 1 && cfg.hspa_links.every(l => /^https:\/\//.test(l.href)));
 });
 

@@ -814,7 +814,7 @@ test('sazba: titulní strana bez úřední desky a s jednou kauzou jen jednou, r
 test('stránka tagu: existuje, je v mapě webu a v navigaci', () => {
   const html = fs.readFileSync(path.join(ROOT, 'hlasy-tema.html'), 'utf8');
   assert.match(html, /id="nvTema"/);
-  assert.match(html, /rel="canonical" href="https:\/\/skorezdravotnictvi\.cz\/hlasy-tema"/);
+  assert.match(html, /rel="canonical" href="https:\/\/www\.skorezdravotnictvi\.cz\/hlasy-tema"/);
   assert.match(fs.readFileSync(path.join(ROOT, 'scripts', 'generate-sitemap.js'), 'utf8'), /hlasy-tema\.html/);
   assert.match(fs.readFileSync(path.join(ROOT, 'src', 'page-shared.js'), 'utf8'), /'hlasy-snemovna\.html', 'hlasy-tema\.html'/);
 });

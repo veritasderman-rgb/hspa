@@ -107,8 +107,8 @@ export function renderStranka(tydny) {
 <meta name="description" content="Kolik titulků o zdravotnictví za týden vyšlo, o kterých kauzách se psalo nejvíc a kolikrát členové Výboru pro zdravotnictví vystoupili na plénu. Počty z přehledu Zdravotnictví dnes, týden po týdnu.">
 <link rel="stylesheet" href="src/styles.min.css">
 <link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
-<link rel="canonical" href="https://skorezdravotnictvi.cz/hlasy-tyden">
-<meta property="og:url" content="https://skorezdravotnictvi.cz/hlasy-tyden">
+<link rel="canonical" href="https://www.skorezdravotnictvi.cz/hlasy-tyden">
+<meta property="og:url" content="https://www.skorezdravotnictvi.cz/hlasy-tyden">
 </head>
 <body>
 <a class="skip-link" href="#main">Přeskočit na hlavní obsah</a>

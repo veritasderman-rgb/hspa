@@ -17,7 +17,7 @@ import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { normalizeApiKey } from './subscribe.js';
 
-export const WEB = 'https://skorezdravotnictvi.cz';
+export const WEB = 'https://www.skorezdravotnictvi.cz';
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const PRAH = 4;                     // správných odpovědí z 5, aby byl modul hotový
 export const PRIPOMINKY_DNI = [7, 14, 28]; // odstup 1., 2. a 3. připomínky od poslední aktivity

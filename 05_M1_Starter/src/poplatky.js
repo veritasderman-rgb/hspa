@@ -6,6 +6,7 @@
 // vyplněný formulář žije jen v tomto okně.
 
 import './analytics.js';
+import { trackNastroj } from './analytics-event.js';
 import { renderModuleNav, renderMastheadDate, renderFooter, renderRelatedTools, escapeHtml, renderErrorState } from './page-shared.js';
 import { findSituation, walk, validateData, buildLetter, VERDICT_LABELS } from './poplatky-engine.js';
 
@@ -32,6 +33,7 @@ function selectSituation(id, { focus = false } = {}) {
   const sit = findSituation(state.data, id);
   if (!sit) return;
   state.sit = sit;
+  trackNastroj('poplatky', 'start');
   state.answers = [];
   document.querySelectorAll('#popPick .pop-pick').forEach((b) => {
     const on = b.dataset.sit === id;
@@ -89,6 +91,7 @@ function renderPanel(focus = false) {
       ${nav}`;
   } else {
     const v = step.verdict;
+    trackNastroj('poplatky', 'vysledek');
     const cta = v.typ === 'ne'
       ? `<p class="pop-verdict-cta"><a class="pop-btn" href="#generator" data-prefill="${escapeHtml(sit.id)}">Sestavit stížnost nebo podnět →</a></p>`
       : '';

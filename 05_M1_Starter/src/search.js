@@ -15,6 +15,7 @@
 // (token boundary + prefix match → vyšší skóre).
 
 import { normText, normWithMap } from './text-utils.js';
+import { trackHledani } from './analytics-event.js';
 
 const LS_RECENT = 'zdrave-cesko/search-recent';
 const MAX_RECENT = 8;
@@ -25,6 +26,7 @@ let _overlay = null;
 let _lastFocus = null;
 let _activeIdx = 0;
 let _currentResults = [];
+let _pocetVysledku = 0;       // výsledky posledního dotazu před oříznutím na sekce
 let _fulltext = null;         // Map<slug, text bez diakritiky, lowercase> — až po doběhnutí fetche
 let _fulltextStarted = false;
 
@@ -280,7 +282,8 @@ async function openOverlay() {
 }
 
 function closeOverlay() {
-  if (!_overlay) return;
+  if (!_overlay || _overlay.hidden) return;
+  zmerHledani(null);
   _overlay.hidden = true;
   document.body.classList.remove('site-search-open');
   // Návrat fokusu na prvek, který overlay otevřel (WCAG 2.4.3 Focus Order)
@@ -338,6 +341,7 @@ function renderResults(query) {
   }
 
   const all = searchIndex(query, _index ?? [], _fulltext);
+  _pocetVysledku = all.length;
   if (all.length === 0) {
     wrap.innerHTML = `
       <div class="site-search-empty">
@@ -413,9 +417,18 @@ function setActive(idx, scroll) {
   });
 }
 
+// Měří se až konec hledání (výběr, nebo zavření), ne každé písmeno.
+function zmerHledani(item) {
+  const dotaz = _overlay.querySelector('#siteSearchInput')?.value ?? '';
+  // Dokud se nenačte fulltext, prázdný výsledek nic neznamená.
+  if (_pocetVysledku === 0 && !_fulltext) return;
+  trackHledani({ misto: 'hledani', dotaz, vysledku: _pocetVysledku, vybrano: item?.url ?? 'nic' });
+}
+
 function openActive() {
   const item = _currentResults[_activeIdx];
   if (!item) return;
+  zmerHledani(item);
   saveRecent(item);
   window.location.href = item.url;
 }

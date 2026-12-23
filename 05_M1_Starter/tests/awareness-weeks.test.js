@@ -275,7 +275,7 @@ test('syncTydenOgImage: og:image sleduje aktivní/nadcházející ready týden (
   const html = `<meta property="og:image" content="https://skorezdravotnictvi.cz/stare.png" data-aw-og="1">
 <meta name="twitter:card" content="summary_large_image" data-aw-og="1">
 <meta name="twitter:image" content="https://skorezdravotnictvi.cz/stare.png" data-aw-og="1">
-<meta property="og:url" content="https://skorezdravotnictvi.cz/tyden" data-seo-injected="1">`;
+<meta property="og:url" content="https://www.skorezdravotnictvi.cz/tyden" data-seo-injected="1">`;
   const weeks = [
     { id: 'kojeni', status: 'ready', start: '2026-08-01', end: '2026-08-07', og_image: 'assets/tydny/kojeni-2026/klic-ctverec.png' },
     { id: 'dusevni', status: 'ready', start: '2026-10-05', end: '2026-10-11', og_image: 'assets/tydny/dusevni/og.png' },
@@ -283,10 +283,10 @@ test('syncTydenOgImage: og:image sleduje aktivní/nadcházející ready týden (
   // Aktivní týden vyhrává
   const active = syncTydenOgImage(html, weeks, '2026-08-03');
   assert.ok(active.changed);
-  assert.match(active.html, /og:image" content="https:\/\/skorezdravotnictvi\.cz\/assets\/tydny\/kojeni-2026\/klic-ctverec\.png"/);
-  assert.match(active.html, /twitter:image" content="https:\/\/skorezdravotnictvi\.cz\/assets\/tydny\/kojeni-2026\/klic-ctverec\.png"/);
+  assert.match(active.html, /og:image" content="https:\/\/www\.skorezdravotnictvi\.cz\/assets\/tydny\/kojeni-2026\/klic-ctverec\.png"/);
+  assert.match(active.html, /twitter:image" content="https:\/\/www\.skorezdravotnictvi\.cz\/assets\/tydny\/kojeni-2026\/klic-ctverec\.png"/);
   // og:url bez data-aw-og zůstává nedotčené
-  assert.match(active.html, /og:url" content="https:\/\/skorezdravotnictvi\.cz\/tyden"/);
+  assert.match(active.html, /og:url" content="https:\/\/www\.skorezdravotnictvi\.cz\/tyden"/);
   // Mimo aktivní okno platí nejbližší nadcházející
   const upcoming = syncTydenOgImage(html, weeks, '2026-09-01');
   assert.match(upcoming.html, /assets\/tydny\/dusevni\/og\.png/);

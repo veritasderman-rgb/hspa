@@ -36,7 +36,7 @@ test('okresy · stránka nese statický obsah, JSON-LD s hodinami a canonical', 
   const html = fs.readFileSync(path.resolve(ROOT, `pohotovost-${sample.slug}.html`), 'utf8');
 
   assert.match(html, /<meta name="robots" content="index, follow">/);
-  assert.ok(html.includes(`rel="canonical" href="https://skorezdravotnictvi.cz/pohotovost-${sample.slug}"`));
+  assert.ok(html.includes(`rel="canonical" href="https://www.skorezdravotnictvi.cz/pohotovost-${sample.slug}"`));
   assert.ok(html.includes(`okrese ${sample.okres}`), 'h1/lead musí jmenovat okres');
   // Obsah je v HTML staticky — crawler nespouští JS.
   assert.match(html, /class="pokr-hours"|pokr-hours-none/);
