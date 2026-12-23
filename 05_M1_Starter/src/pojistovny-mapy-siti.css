@@ -1,0 +1,90 @@
+/* Mapy sítě pojišťoven (pojistovny-mapy-siti.html) — namespace .zpm-*
+   Barvy map: sekvenční s0–s5 a rozbíhavá d-3…d3 (modrá = víc, okrová = míň). Nejde o dobré a špatné,
+   proto ne zelená a červená; červená patří jen střelce kompasu. */
+.zpc-mod--mapy {
+  --zpm-s0: var(--paper2); --zpm-s1: #d3deea; --zpm-s2: #a5bfda; --zpm-s3: #6f97c6; --zpm-s4: #3a6ead; --zpm-s5: #17437f;
+  --zpm-m1: #ecd9b0; --zpm-m2: #d0a55a; --zpm-m3: #966415; --zpm-na: #cfcabf; --zpm-hr: var(--paper); --zpm-kr: var(--ink-mut);
+}
+:root[data-theme="dark"] .zpc-mod--mapy {
+  --zpm-s1: #2c3b4d; --zpm-s2: #38597f; --zpm-s3: #4a7db4; --zpm-s4: #74a9e0; --zpm-s5: #b9d8fa;
+  --zpm-m1: #4a3d22; --zpm-m2: #8a6727; --zpm-m3: #dba74a; --zpm-na: #55524b;
+}
+.zpm-s0, .zpm-d0, .zpm-ne { fill: var(--zpm-s0); background: var(--zpm-s0); }
+.zpm-s1 { fill: var(--zpm-s1); background: var(--zpm-s1); }
+.zpm-s2, .zpm-d1 { fill: var(--zpm-s2); background: var(--zpm-s2); }
+.zpm-s3 { fill: var(--zpm-s3); background: var(--zpm-s3); }
+.zpm-s4, .zpm-d2, .zpm-ano, .zpm-h-a { fill: var(--zpm-s4); background: var(--zpm-s4); }
+.zpm-s5, .zpm-d3 { fill: var(--zpm-s5); background: var(--zpm-s5); }
+.zpm-d-1 { fill: var(--zpm-m1); background: var(--zpm-m1); }
+.zpm-d-2, .zpm-h-b { fill: var(--zpm-m2); background: var(--zpm-m2); }
+.zpm-d-3 { fill: var(--zpm-m3); background: var(--zpm-m3); }
+.zpm-na { fill: var(--zpm-na); background: var(--zpm-na); }
+.zpm-zp111 { fill: var(--zp-111); background: var(--zp-111); } .zpm-zp201 { fill: var(--zp-201); background: var(--zp-201); }
+.zpm-zp205 { fill: var(--zp-205); background: var(--zp-205); } .zpm-zp207 { fill: var(--zp-207); background: var(--zp-207); }
+.zpm-zp209 { fill: var(--zp-209); background: var(--zp-209); } .zpm-zp211 { fill: var(--zp-211); background: var(--zp-211); }
+.zpm-zp213 { fill: var(--zp-213); background: var(--zp-213); }
+
+.zpm-volba { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 0; margin: 24px 0 0; background: var(--paper); border-block: 1px solid var(--rule); font-family: var(--sans); font-size: 14px; }
+.zpm-volba label { font-weight: 600; }
+
+.zpm-fig { margin: 12px 0 18px; min-width: 0; }
+.zpm-fig figcaption b { display: block; font-family: var(--sans); font-size: 15px; line-height: 1.35; color: var(--ink); }
+.zpm-fig figcaption span { display: block; font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--ink-mut); max-width: 80ch; margin-top: 2px; }
+.zpm-src { font-family: var(--sans); font-size: 11.5px; color: var(--ink-mut); margin: 4px 0 0; }
+.zpm-mapa { display: block; width: 100%; height: auto; }
+.zpm-u { stroke: var(--zpm-hr); stroke-width: 1.6; stroke-linejoin: round; }
+.zpm-mapa:not(.zpm-mapa--mini) .zpm-u:hover { stroke: var(--ink); stroke-width: 4; }
+.zpm-kraje path { fill: none; stroke: var(--zpm-kr); stroke-width: 2.2; pointer-events: none; }
+.zpm-mapa--kraj .zpm-u { stroke: var(--zpm-kr); stroke-width: 2; }
+.zpm-mapa--mini .zpm-u { stroke-width: 2.5; } .zpm-mapa--mini .zpm-kraje path { stroke-width: 3.5; }
+.zpm-s0.zpm-u, .zpm-d0.zpm-u, .zpm-ne.zpm-u { stroke: var(--rule2); }
+.zpm-popisky text { font-family: var(--sans); font-size: 26px; font-weight: 600; fill: var(--ink); stroke: var(--paper); stroke-width: 6px; paint-order: stroke; text-anchor: middle; pointer-events: none; }
+.zpm-leg { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 6px; padding: 0; font-family: var(--sans); font-size: 12.5px; color: var(--ink); }
+.zpm-leg li { display: flex; align-items: center; gap: 6px; margin: 0; }
+.zpm-leg i { width: 16px; height: 12px; border: 1px solid var(--rule2); flex: none; }
+
+.zpm-dvoj { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 8px 28px; align-items: start; }
+.zpm-top { font-family: var(--sans); margin: 12px 0 14px; }
+.zpm-top h4, .zpm-h4 { font-family: var(--sans); font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+.zpm-top ol { list-style: none; margin: 0; padding: 0; }
+.zpm-top li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; margin: 0; border-top: 1px solid var(--rule); font-size: 13.5px; line-height: 1.3; }
+.zpm-top small { display: block; font-size: 11.5px; color: var(--ink-mut); }
+.zpm-top b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.zpm-verdikt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 20px 0 8px; font-family: var(--sans); }
+.zpm-v { border-top: 3px solid var(--ink); padding-top: 10px; }
+.zpm-v--cast { border-top-style: dashed; } .zpm-v--ne { border-top: 1px solid var(--ink-mut); }
+.zpm-v h4 { font-family: var(--serif); font-size: 19px; margin: 0 0 8px; }
+.zpm-v ul { margin: 0; padding: 0; list-style: none; } .zpm-v li { font-size: 13.5px; line-height: 1.5; margin: 0 0 10px; }
+
+.zpm-org { font-family: var(--sans); text-align: center; margin: 14px 0 10px; }
+.zpm-org-top, .zpm-org-mz { display: inline-block; max-width: 100%; border: 1px solid var(--ink); padding: 10px 18px; background: var(--paper); }
+.zpm-org-mz { border-style: dashed; border-color: var(--ink-mut); }
+.zpm-org b { display: block; font-size: 14.5px; } .zpm-org span { display: block; font-size: 12.5px; color: var(--ink-mut); line-height: 1.4; }
+.zpm-org-ln { width: 0; height: 22px; margin: 0 auto; border-left: 1.5px solid var(--ink); } .zpm-org-ln--ne { border-left: 1.5px dashed var(--ink-mut); }
+.zpm-org-zp { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 12px 0 0; border-top: 1.5px dashed var(--ink-mut); text-align: left; }
+.zpm-org-zp li { background: var(--paper2); padding: 10px; margin: 0; display: flex; flex-direction: column; }
+.zpm-org-zp h4 { font-size: 14px; margin: 0 0 4px; } .zpm-org-pr { font-size: 12.5px; line-height: 1.4; margin: 0 0 10px; flex: 1; }
+.zpm-org dl { margin: 0; } .zpm-org dl div { border-top: 1px solid var(--rule2); padding: 5px 0 0; margin-top: 5px; }
+.zpm-org dt { font-size: 11.5px; line-height: 1.3; color: var(--ink-mut); } .zpm-org dd { margin: 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.zpm-sedm { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 22px; margin: 8px 0 14px; padding: 0; font-family: var(--sans); }
+.zpm-sedm li { margin: 0; } .zpm-sedm b { display: block; font-size: 14px; } .zpm-sedm span { display: block; font-size: 12.5px; color: var(--ink-mut); margin-bottom: 4px; min-height: 2.6em; line-height: 1.3; }
+
+.zpm-hist { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin: 10px 0 6px; padding: 0; max-width: 720px; font-family: var(--sans); text-align: center; }
+.zpm-hist li { margin: 0; } .zpm-hist-s { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 150px; border-bottom: 1px solid var(--ink); }
+.zpm-hist-s i { width: 42%; height: max(var(--h), 1px); } .zpm-hist-a { background: var(--zpm-s4); } .zpm-hist-b { background: var(--zpm-m2); }
+.zpm-hist b { display: block; font-size: 14px; margin-top: 4px; } .zpm-hist small { font-size: 11.5px; line-height: 1.35; color: var(--ink-mut); font-variant-numeric: tabular-nums; }
+
+.zpm-rika td.zpc-txt { min-width: 260px; white-space: normal; } .zpm-rika th { white-space: normal; } .zpm-rika td small { display: block; text-align: right; color: var(--ink-mut); }
+.zpm-nikdo { font-family: var(--sans); font-size: 13.5px; line-height: 1.5; margin: 0 0 18px; padding: 0; list-style: none; max-width: 90ch; }
+.zpm-nikdo li { padding: 6px 0; margin: 0; border-top: 1px solid var(--rule); } .zpm-nikdo b { margin-right: 6px; }
+.zpm-mz { background: var(--paper2); padding: 16px 18px 6px; margin: 12px 0 16px; } .zpm-mz h4 { font-family: var(--serif); font-size: 18px; margin: 0 0 6px; }
+.zpm-odp { font-family: var(--sans); font-size: 13.5px; line-height: 1.5; margin: 0 0 8px; }
+.zpm-odp div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 16px; padding: 7px 0; border-top: 1px solid var(--rule); }
+.zpm-odp dt { font-weight: 600; } .zpm-odp dd { margin: 0; max-width: 80ch; } .zpm-odp q { color: var(--ink-mut); }
+
+@media (max-width: 1000px) { .zpm-org-zp { grid-template-columns: repeat(2, minmax(0, 1fr)); } .zpm-sedm { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .zpm-rika .zpc-txt { display: none; } .zpm-dvoj, .zpm-verdikt { grid-template-columns: minmax(0, 1fr); } .zpm-popisky text { font-size: 44px; stroke-width: 9px; } .zpm-hist { gap: 4px; } .zpm-hist-s { height: 110px; } .zpm-odp div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .zpm-org-zp { grid-template-columns: minmax(0, 1fr); } .zpm-sedm { gap: 14px 12px; } }
+@media print { .zpm-volba { position: static; } .zpm-u { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

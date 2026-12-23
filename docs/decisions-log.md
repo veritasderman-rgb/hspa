@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-23 — Mapy sítě pojišťoven a co se změnilo odpověďmi podle 106
+
+- **PR**: `claude/zpravy-siti-mapy-106`, třída C (nová stránka pod heslem, tvrzení o pojmenovaných institucích)
+- **Co**: (1) Nová stránka `pojistovny-mapy-siti.html` (mapy ORP, okresů a krajů; `src/zpravy-siti-mapy-engine.js` + `src/pojistovny-mapy-siti.js` + `.css`). (2) `data/cz-mapa-uzemi.json` = hranice ORP, okresů a krajů jako cesty SVG (`scripts/build-cz-mapa-uzemi.mjs`, ČÚZK, CC BY 4.0); použitelné i pro jiné mapy. (3) Transform zpráv o síti promítá odpovědi pojišťoven: prázdné obory RBP a ZP MV ČR = zájem 0, zájem ZP MV ČR v okrese platí pro jeho ORP, OZP má CT/MR v radiologii (`viz`), RBP počítá zařízení. (4) Druhý výstup `data/pojistovny-mapy-siti.json`: loňský stav po území, věk (ZP MV ČR), přepis odpovědí z `ingest/mapping/pojistovny_zpravy_siti_odpovedi.json`. (5) Návrh metodiky verze 2.
+- **Proč**: zadání vydavatele; odpovědi ze 14.–22. 12. 2026 vysvětlily, co čísla znamenají.
+- **Důsledek**: (1) „Neuvádí“ u RBP a ZP MV ČR **nevracet**, pojišťovny písemně potvrdily, že zájem nemají. (2) Sčítat se smějí jen pojištěnci. Poměr sítě a pojištěnců se počítá jen uvnitř jedné pojišťovny jako pořadí území, nikdy k jejich porovnání. (3) Shoda tří pojišťoven **není signál**, odpovídá náhodě; psát o shodě až od šesti hlasů. (4) Věk se neukazuje tam, kde ho tvoří méně než pět lidí. (5) Do repa nepatří dopisy (osobní údaje žadatele, jména úředníků). XLSX od VoZP má skryté listy s vnitřní analýzou poboček; nečetli jsme je do dat a bez rozhodnutí vydavatele se nepoužijí. (6) Odstavec o ČPZP před zveřejněním poslat pojišťovně k vyjádření.
+
 ## 2026-12-23 — Do Not Track vypíná veškeré měření, stará doména přesměruje na www
 
 - **PR**: `claude/peaceful-ride-ftddsb`

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapy sítě — Srovnávač pojišťoven, pracovní verze · HSPA Monitor</title>
+<meta name="description" content="Mapy sítě zdravotních pojišťoven po obvodech ORP, okresech a krajích: kde která pojišťovna hledá nové poskytovatele, kolika lidí se to týká, kde se pojišťovny shodují a co odpověděly na žádosti podle zákona č. 106/1999 Sb. Pracovní verze.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mapy sítě — Srovnávač zdravotních pojišťoven">
+<meta property="og:locale" content="cs_CZ">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="stylesheet" href="src/pojistovny-mapy-siti.css">
+<!--
+  audit:
+    status: draft
+    pristup: heslo (middleware.js, POJISTOVNY_HESLO, matcher /pojistovny-:path*) + noindex
+    trida: C (nová stránka, tvrzení o pojmenovaných institucích)
+    stranka: mapy-siti
+    zdroje: data/pojistovny-zpravy-siti.json, data/pojistovny-mapy-siti.json (ingest/transform_pojistovny_zpravy_siti.js; odpovědi na žádosti
+            podle zák. 106/1999 Sb. ingest/mapping/pojistovny_zpravy_siti_odpovedi.json), data/cz-mapa-uzemi.json (ČÚZK, CC BY 4.0)
+    hranice: zájem o smlouvu není míra nedostupnosti; pracoviště ani úvazky se mezi pojišťovnami nesčítají; čísla v textu počítá skript z dat
+    overit pred zverejnenim: přepis odpovědí proti dopisům; odstavec o ČPZP (značky proti vlastnímu popisu) dát pojišťovně k vyjádření
+-->
+</head>
+<body>
+<a class="skip-link" href="#content">Přeskočit na hlavní obsah</a>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Srovnávač pojišťoven</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+  <div id="zpShell" class="zpc-shell" data-aktivni="mapy-siti"></div>
+
+  <section class="zpc-mod zpc-mod--page zpc-mod--mapy" id="modul-mapy-siti" aria-labelledby="zpmHead">
+    <div class="zpc-mod-head"><h1 id="zpmHead">Mapy sítě</h1><span class="zpc-stav">§ 52a · stav k 1. 10. 2026</span></div>
+    <p class="zpc-lead">Sedm pojišťoven zveřejnilo, kde hledá nové lékaře. Bez vysvětlení se jejich zprávy srovnat nedaly. V prosinci pojišťovny i ministerstvo odpověděly, co jejich čísla znamenají, a z části dat teď jde udělat mapu.</p>
+
+    <div class="zpc-moje-wrap">
+      <p class="zpc-moje-lbl" id="zpMojeLbl">Moje pojišťovna: vyberte ji a zvýrazní se v tabulkách a grafech, i na ostatních stránkách srovnávače.</p>
+      <div id="zpMojeZp" class="zpc-moje" aria-describedby="zpMojeLbl"></div>
+    </div>
+
+    <h3 class="section-title zpc-h3" id="cist"><span>Jdou ta data číst?</span></h3>
+    <div id="zpmVerdikt"><p class="zpc-note" role="status">Načítám mapy…</p></div>
+
+    <h3 class="section-title zpc-h3" id="pravidla"><span>Kdo určil pravidla: sedm pojišťoven, sedm výkladů</span></h3>
+    <div id="zpmPravidla"></div>
+
+    <div class="zpm-volba" id="zpmVolba"></div>
+
+    <h3 class="section-title zpc-h3" id="lide"><span>Kolika lidí se to týká</span></h3>
+    <p class="zpc-note">Samotný počet pojišťoven klame: hlas VZP znamená miliony pojištěnců, hlas nejmenší pojišťovny v některých okresech pár desítek. Mapa proto ukazuje, kolik místních má pojišťovnu, která u nich nového poskytovatele hledá.</p>
+    <div id="zpmLide"></div>
+
+    <h3 class="section-title zpc-h3" id="sedm"><span>Tentýž obor očima sedmi pojišťoven</span></h3>
+    <div id="zpmSedm"></div>
+
+    <h3 class="section-title zpc-h3" id="shoda"><span>Kde se pojišťovny opravdu shodují</span></h3>
+    <div id="zpmNahoda"></div>
+
+    <h3 class="section-title zpc-h3" id="rika"><span>Odpovídají značky tomu, co pojišťovny napsaly?</span></h3>
+    <div id="zpmRika"></div>
+
+    <h3 class="section-title zpc-h3" id="potreba"><span>Kolik úvazků chybí</span></h3>
+    <div id="zpmPotreba"></div>
+
+    <h3 class="section-title zpc-h3" id="vek"><span>Kde lékaři stárnou</span></h3>
+    <div id="zpmVek"></div>
+
+    <h3 class="section-title zpc-h3" id="nuly"><span>Kde nemá smlouvu nikdo</span></h3>
+    <div id="zpmNuly"></div>
+
+    <h3 class="section-title zpc-h3" id="kmen"><span>Kdo kde pojišťuje</span></h3>
+    <div id="zpmKmen"></div>
+
+    <h3 class="section-title zpc-h3" id="zmeny"><span>Co se za rok změnilo</span></h3>
+    <div id="zpmZmeny"></div>
+
+    <h3 class="section-title zpc-h3" id="odpovedi"><span>Co odpověděly pojišťovny a ministerstvo</span></h3>
+    <div id="zpmOdpovedi"></div>
+
+    <div class="zpc-accs">
+      <details class="zpc-acc">
+        <summary>Jak mapy vznikly a co neříkají · 6</summary>
+        <div class="zpc-acc-body"><ul>
+          <li><b>Data.</b> Zprávy o síti sedmi pojišťoven převedené do jednoho tvaru, popis je na stránce <a href="pojistovny-zpravy-siti.html">Zprávy o síti</a>. Tabulky, které na žádost poslaly VoZP a ZP MV ČR, sedí na naše čtení ve všech územích.</li>
+          <li><b>Co doplnily odpovědi.</b> U osmi oborů RBP a pěti oborů ZP MV ČR jsme dřív psali „neuvádí“. Obě pojišťovny potvrdily, že v nich zájem nemají. ZP MV ČR dále uvedla, že zájem v okrese platí pro všechny obvody ORP v něm; tím jde zařadit i její praktiky a zubaře.</li>
+          <li><b>Sloučené obory.</b> ČPZP uvádí čtyři dvojice oborů dohromady a OZP zahrnuje CT a magnetickou rezonanci do radiologie. U druhého oboru z dvojice jejich mapu nekreslíme.</li>
+          <li><b>Podíl lidí.</b> Pojištěnci hledajících pojišťoven dělení všemi pojištěnci s bydlištěm v území. Lidé bez evidované adresy v Česku v mapách nejsou.</li>
+          <li><b>Náhoda.</b> U každého oboru bereme podíl území, který pojišťovna označila, a počítáme, kolik shod by vyšlo, kdyby značky rozmístila bez ohledu na ostatní.</li>
+          <li><b>Co mapy neříkají.</b> Jak dlouho se čeká, zda lékař bere nové pacienty a zda je péče dostupná. „Hledá“ je vyjádření pojišťovny o smlouvě, ne měření.</li>
+        </ul></div>
+      </details>
+    </div>
+  </section>
+
+  <div id="zpZdroje" class="zpc-zdroje-wrap"></div>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/pojistovny.js"></script>
+<script type="module" src="src/pojistovny-mapy-siti.js"></script>
+</body>
+</html>

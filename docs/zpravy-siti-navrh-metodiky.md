@@ -1,9 +1,24 @@
 # Návrh metodiky: zpráva o síti smluvních poskytovatelů podle § 52a zákona č. 48/1997 Sb.
 
-Pracovní návrh redakce HSPA Monitoru z 3. 12. 2026. Vychází z předpokladu, že ministerstvo ani
-pojišťovny zatím jednotnou metodiku nemají (ověřuje to žádost podle zákona č. 106/1999 Sb.,
-viz [`zpravy-siti-metodika-a-106.md`](zpravy-siti-metodika-a-106.md)). Není to právní stanovisko.
+Pracovní návrh redakce HSPA Monitoru, verze 2 z 23. 12. 2026 (první verze 3. 12. 2026). Že jednotná
+metodika neexistuje, už není předpoklad: ministerstvo 22. 12. 2026 odpovědělo, že žádný pokyn, výklad
+ani vzor nevydalo a teď ho nepřipravuje, a žádná ze sedmi pojišťoven se na společná pravidla neodvolala
+(viz [`zpravy-siti-metodika-a-106.md`](zpravy-siti-metodika-a-106.md)). Není to právní stanovisko.
 Kde návrh jde nad text zákona, je to označeno slovem **doporučení**.
+
+## Co se změnilo proti první verzi
+
+| Článek | Změna | Odkud |
+|---|---|---|
+| 3, 6 | poskytovatel = IČO, do území se zařazuje podle pracoviště (IČP); obě čísla vedle sebe | ministerstvo: zákon žádá poskytovatele, pro území se jako nejvhodnější jeví IČP |
+| 6 odst. 6 | zařízení (IČZ) počet poskytovatelů nenahrazuje a sloupec se musí jmenovat podle toho, co počítá | RBP: sloupec „počet PZS“ počítá zařízení |
+| 7 odst. 1, 3 a 5 | úvazky jen hlavních nositelů výkonu nestačí; zdrojem je smlouva; CT a MR se nevynechávají | VZP, OZP, ČPZP; ministerstvo: vycházet ze smluv a příloh |
+| 8 odst. 5 | zrušena výjimka pro první rok | VoZP, ZPŠ a ZP MV ČR změny vynechaly s odkazem na první zprávu |
+| 10 odst. 1 | prázdné pole není odpověď | RBP a ZP MV ČR až na dotaz uvedly, že u 8 a 5 oborů zájem nemají |
+| 10 odst. 4 | zveřejnit kritéria, váhy, prahy a to, čím se dělí | VZP bez vah, ČPZP bez hodnoty, RBP předpis odmítla vydat, OZP pravidlo neuvedla |
+| 10 odst. 7 | plošný zájem v oboru se označí zvlášť | ZPŠ označila všechna území u 7 oborů, VoZP u 3 |
+| 7 odst. 6 | doporučený průměrný věk, s ochranou malých území | ZP MV ČR ho jako jediná zveřejnila |
+| 12 odst. 3 | PDF se za strojově čitelný soubor nepočítá | VZP a VoZP ho tak označily |
 
 ## Proč metodika a čím se inspiruje
 
@@ -25,8 +40,9 @@ Z dokumentů ministerstva přebíráme tři věci:
 | Metodika sběru a vyplňování vstupních dat pro hlášení tuberkulózy (Věstník MZ 14/2020) | stavbu: úvod, druhy hlášení a lhůty, význam jednotlivých polí, kontakty, zkratky, právní předpisy, přílohy se vzory |
 | Metodické stanovisko MZ k platbám pacientů z 8. 10. 2026 | výklad na konkrétních případech („takto ano, takto ne“) |
 
-Právní povahu dokumentu neřešíme. Může to být metodický pokyn ministerstva, nebo dohoda pojišťoven;
-zda může ministerstvo pojišťovnám tvar zprávy závazně předepsat, jsme neověřovali.
+Právní povahu dokumentu neřešíme. Ministerstvo píše, že po vyhodnocení prvního roku s pojišťovnami
+zváží „metodické doporučení nebo jinou formu výkladového stanoviska“. Zda může tvar zprávy závazně
+předepsat, jsme neověřovali.
 
 ---
 
@@ -69,7 +85,8 @@ zda může ministerstvo pojišťovnám tvar zprávy závazně předepsat, jsme n
 | Rozhodný den | 1. říjen roku, ve kterém se zpráva zveřejňuje |
 | Sledované období | 1. říjen předchozího roku až 30. září |
 | Obor | obor nebo služba z přílohy nařízení vlády č. 307/2012 Sb., označený názvem z nařízení a kódy smluvních odborností, které do něj pojišťovna zahrnuje |
-| Smluvní poskytovatel | poskytovatel zdravotních služeb (IČO), který má k rozhodnému dni s pojišťovnou účinnou smlouvu o poskytování a úhradě hrazených služeb v daném oboru |
+| Smluvní poskytovatel | poskytovatel zdravotních služeb (IČO), který má k rozhodnému dni s pojišťovnou účinnou smlouvu o poskytování a úhradě hrazených služeb v daném oboru. Není to zařízení (IČZ) ani pracoviště (IČP); stejně pojem vykládá ministerstvo v odpovědi z 22. 12. 2026 |
+| Zařízení | zdravotnické zařízení poskytovatele (IČZ); ve zprávě se samostatně nevyžaduje |
 | Místo poskytování | adresa, na které poskytovatel v daném oboru péči poskytuje; u domácí péče sídlo pracoviště, ze kterého vyjíždí |
 | Pracoviště | smluvní pracoviště poskytovatele (IČP) v daném oboru |
 | Nositel výkonu | lékař, zubní lékař nebo nelékařský zdravotnický pracovník, který je podle seznamu zdravotních výkonů nositelem výkonu a je uveden ve smlouvě |
@@ -103,28 +120,37 @@ Takto ne: jeden řádek „Neurologie včetně dětské“.
 
 ## Čl. 6 Počet smluvních poskytovatelů
 
-1. Povinný údaj je **počet smluvních poskytovatelů** (jedinečných IČO) s místem poskytování v území.
-2. **Doporučení:** vedle toho uvádět počet pracovišť (IČP) a počet míst poskytování. Tři čísla
-   vedle sebe odstraní dnešní stav, kdy jedna pojišťovna hlásí poskytovatele a druhá pracoviště.
+1. Povinný údaj je **počet smluvních poskytovatelů** (jedinečných IČO), kteří mají v území aspoň jedno
+   smluvní pracoviště (IČP) v daném oboru. Území tedy určuje pracoviště, počítá se poskytovatel.
+2. **Doporučení, na kterém srovnatelnost stojí:** vedle toho vždy uvést počet pracovišť (IČP).
+   Pět ze sedmi zpráv za rok 2026 pracoviště uvádí a ministerstvo považuje IČP pro členění podle území
+   za nejvhodnější. Další možný sloupec je počet míst poskytování.
 3. Poskytovatel s místy poskytování ve více územích se započte v každém z nich jednou. V součtu
    za republiku se započte jednou; součet území proto může být vyšší než republikový údaj
    a zpráva to uvede.
 4. Poskytovatel se smlouvou ve více oborech se započte v každém oboru.
 5. Detašované pracoviště se počítá jako samostatné místo poskytování v území, kde leží.
+6. Sloupec se jmenuje podle jednotky, kterou počítá: poskytovatelé (IČO), zařízení (IČZ), pracoviště
+   (IČP). Počet zařízení počet poskytovatelů nenahrazuje. Kdo počítá jen pracoviště s hlavním místem
+   nebo hlavní odborností, uvede to u tabulky.
 
 ## Čl. 7 Úvazky
 
 1. Uvádí se součet úvazků **všech** nositelů výkonu podle § 52a odst. 2 písm. a): lékařů,
    zubních lékařů i nelékařských zdravotnických pracovníků. Zpráva jen s úvazky lékařů
-   zákonné minimum nesplňuje.
+   zákonné minimum nesplňuje. Totéž platí pro úvazky jen „hlavních nositelů výkonu“.
 2. **Doporučení:** úvazky rozdělit do dvou sloupců, lékaři a zubní lékaři / nelékařští
    zdravotničtí pracovníci.
-3. Zdrojem je platná smlouva k rozhodnému dni (personální příloha). Úvazek se počítá u pojišťovny,
+3. Zdrojem je smlouva platná k rozhodnému dni, konkrétně její příloha č. 2, ne vnitřní evidence
+   s jiným obsahem. Zpráva uvede, zda jde o sjednané, nebo přepočtené úvazky a jak se přepočet dělá. Úvazek se počítá u pojišťovny,
    která zprávu vydává; nedělí se mezi pojišťovny. Zpráva proto výslovně uvede, že úvazky různých
    pojišťoven nelze sčítat.
 4. Úvazek se přiřazuje k území pracoviště, na kterém je sjednán.
 5. Obory, kde se kapacita sjednává jinak než úvazkem nositele (například přístrojová vyšetření),
    se nevynechávají: uvede se úvazek nositelů výkonu ze smlouvy a **doporučeně** počet přístrojů.
+   Obava, že by úvazek zkresloval kapacitu, se řeší poznámkou, ne prázdným sloupcem.
+6. **Doporučení:** průměrný věk nositelů výkonu v oboru a území. Kde ho tvoří méně než pět lidí,
+   uvede se „méně než 5“ bez hodnoty, aby nešlo poznat konkrétního člověka.
 
 ## Čl. 8 Změny v síti
 
@@ -142,8 +168,9 @@ Takto ne: jeden řádek „Neurologie včetně dětské“.
 4. **Doporučení:** zvlášť uvést počet nově uzavřených a ukončených smluv a u ukončených důvod
    v členění ukončení činnosti poskytovatele / výpověď poskytovatele / výpověď pojišťovny /
    převod praxe na nástupce.
-5. V prvním roce, za který pojišťovna stav k 1. říjnu předchozího roku nemá, to zpráva výslovně
-   uvede; změny za období se uvedou z evidence smluv.
+5. Změny se uvádějí vždy, i v první zprávě pojišťovny. Kdo nemá loňský stav v členění podle metodiky,
+   sestaví změny z evidence smluv (data účinnosti smluv a dodatků). Že loni zpráva nevznikla, není
+   důvod změny vynechat: VZP, OZP a RBP je za rok 2026 uvedly nebo umožnily spočítat.
 
 ## Čl. 9 Pojištěnci
 
@@ -157,7 +184,8 @@ Takto ne: jeden řádek „Neurologie včetně dětské“.
 ## Čl. 10 Území se zájmem o uzavření smlouvy
 
 1. U každého oboru a každého území je uveden jeden ze tří stavů: **zájem ano**, **zájem ne**,
-   **nevyhodnoceno**. Území se nevynechává; chybějící řádek neznamená „ne“.
+   **nevyhodnoceno**. Území se nevynechává a obor také ne: prázdné pole nebo chybějící obor
+   neznamená „ne“ a čtenář nemá, jak to poznat.
 2. Zájem se uvádí ve stejném členění jako síť (§ 52a odst. 2 písm. d). Uvádět zájem po okresech
    u oboru, který se sleduje po ORP, nebo naopak po obcích, zákonné členění nenahrazuje.
    Podrobnější údaj (obec) je možný jako doplněk.
@@ -171,12 +199,21 @@ Takto ne: jeden řádek „Neurologie včetně dětské“.
    | C | časová dostupnost: čekací doby nad limitem nařízení vlády |
    | J | jiný důvod, popsaný slovně |
 
-4. Referenční hodnoty, podle kterých pojišťovna kódy K a V přiděluje, zveřejní spolu se zprávou.
-   Bez nich nejde vysvětlit, proč jedna pojišťovna hlásí zájem ve čtyřech pětinách území a jiná
-   v desetině.
+4. Spolu se zprávou pojišťovna zveřejní pravidlo, podle kterého zájem určuje, tak, aby výsledek šel
+   zopakovat:
+   a) seznam kritérií, jejich váhy a prahy,
+   b) referenční hodnotu pro každý obor a z čeho je spočítaná,
+   c) čím se síť dělí: vlastními pojištěnci, nebo všemi obyvateli území,
+   d) kdy a kým se výsledek upravuje ručně (podnět pobočky, stížnosti).
+   Slovní popis postupu bez čísel nestačí. Bez nich nejde vysvětlit, proč jedna pojišťovna hlásí zájem
+   ve čtyřech pětinách území a jiná v desetině. Pravidlo nepatří jen do vnitřního předpisu, protože
+   ten se na žádost nemusí podařit získat (RBP ho v prosinci 2026 odmítla vydat).
 5. **Doporučení:** uvést, jakou kapacitu pojišťovna v území hledá (úvazky), a zda jde o novou
    smlouvu, nebo o rozšíření stávající.
 6. Pokud pojišťovna v oboru zájem nemá nikde, uvede to výslovně u oboru.
+7. Označí-li pojišťovna v oboru všechna území, uvede „plošný zájem“ a důvod za celý obor, a pokud to
+   umí, vyznačí území, kde je potřeba největší. Mapa, na které je vybarvené všechno, neříká, kde péče
+   chybí.
 
 Takto ano: „ORP Kraslice, praktické lékařství: zájem ano, důvod V, hledáno 1,0 úvazku“.
 Takto ne: seznam obcí bez vazby na ORP; věta „pojišťovna síť průběžně vyhodnocuje“.
@@ -194,7 +231,9 @@ Takto ne: seznam obcí bez vazby na ORP; věta „pojišťovna síť průběžn�
 2. Zákon formu neurčuje; žádá jen zveřejnění na internetových stránkách pojišťovny. Odstavce
    3 až 5 jsou proto **doporučení**.
 3. Zpráva se zveřejňuje jako dokument ke stažení (PDF) a zároveň jako datové soubory
-   ve strojově čitelném formátu podle přílohy 1. Interaktivní report může zprávu doplnit,
+   ve strojově čitelném formátu podle přílohy 1 (CSV nebo XLSX). PDF ani PDF/A za takový soubor
+   nepovažujeme: podle § 3a zákona č. 106/1999 Sb. jde o formát, ze kterého program snadno získá
+   jednotlivé údaje. Pojišťovna, která tabulky v XLSX má, je zveřejní rovnou. Interaktivní report může zprávu doplnit,
    ne nahradit: nejde archivovat ani doložit, co v něm bylo k 30. listopadu.
 4. Zpráva má trvalou adresu. Zprávy z minulých let zůstávají dostupné.
 5. Oprava po zveřejnění se provede novou verzí s datem a popisem změny; původní verze zůstane
@@ -218,6 +257,9 @@ Pojišťovna před zveřejněním ověří:
 1. Metodika se poprvé použije pro zprávu se stavem k 1. říjnu 2027.
 2. Po prvním roce ministerstvo s pojišťovnami vyhodnotí, které doporučené údaje se osvědčily,
    a metodiku upraví.
+3. Ministerstvo v odpovědi z 22. 12. 2026 slíbilo zkušenosti z prvního roku vyhodnotit a sporné body
+   s pojišťovnami projednat. Termín neuvedlo. Aby pravidla stihla zprávu za rok 2027, měla by být
+   hotová před 1. říjnem 2027.
 
 ---
 
@@ -242,6 +284,7 @@ Doporučený formát (zákon strojově čitelnou podobu nežádá): CSV, kódov�
 | `uvazky_celkem` | úvazky všech nositelů výkonu | ano |
 | `uvazky_lekari` | z toho lékaři a zubní lékaři | doporučeno |
 | `uvazky_nlzp` | z toho nelékařští zdravotničtí pracovníci | doporučeno |
+| `vek_prumer`, `osob` | průměrný věk nositelů výkonu a počet osob; pod pět osob prázdné | doporučeno |
 
 **`zmeny.csv`** – změny za sledované období (čl. 8): klíč jako výše a sloupce
 `poskytovatele_predtim`, `poskytovatele_nyni`, `pribyli`, `ubyli`, `uvazky_predtim`, `uvazky_nyni`,
@@ -251,7 +294,7 @@ doporučeně `smlouvy_nove`, `smlouvy_ukoncene`, `ukoncene_duvod_*`.
 `pojistenci`, doporučeně `pojistenci_0_18`, `pojistenky_15_plus`.
 
 **`zajem.csv`** – území se zájmem (čl. 10): klíč jako u sítě a sloupce `zajem` (ano / ne /
-nevyhodnoceno), `duvod` (D, K, V, C, J), `duvod_popis`, doporučeně `hledane_uvazky`, `typ`
+nevyhodnoceno), `plosny` (ano / ne), `duvod` (D, K, V, C, J), `duvod_popis`, doporučeně `hledane_uvazky`, `typ`
 (nová smlouva / rozšíření).
 
 ## Příloha 2: Kontrolní seznam náležitostí
@@ -280,14 +323,19 @@ nevyhodnoceno), `duvod` (D, K, V, C, J), `duvod_popis`, doporučeně `hledane_uv
 | Pojištěnci jen u oborů, ne samostatně | čl. 9 |
 | Zájem v jiném členění než síť; u části oborů chybí | čl. 10 odst. 1, 2 a 6 |
 | Podíl území se zájmem od 9 % do 83 % při podobné síti | čl. 10 odst. 3 a 4 |
+| Tři hlasy pojišťoven ze sedmi se na jednom oboru a území sejdou stejně často, jako kdyby je rozmístila náhoda | čl. 10 odst. 4 |
+| Zájem ve všech územích oboru (ZPŠ 7 oborů, VoZP 3, OZP 1, ZP MV ČR 1) | čl. 10 odst. 7 |
+| Prázdné pole znamenalo „zájem nemáme“, ale zpráva to neříkala | čl. 10 odst. 1 a 6 |
 | Zpráva jen jako interaktivní report; dokumenty neoznačené jako zpráva | čl. 12 |
 | Součty území nesedí na řádek „Celkem“; poskytovatelé mimo území | čl. 5 odst. 5, čl. 13 |
 
 ## Otevřené otázky
 
-- Může ministerstvo metodiku vydat jako závaznou, nebo jen jako doporučení? Neověřeno.
+- Může ministerstvo metodiku vydat jako závaznou, nebo jen jako doporučení? Neověřeno; samo mluví
+  o doporučení nebo výkladovém stanovisku.
+- Ministerstvo teď vyhodnocuje, jestli zprávy za rok 2026 mají zákonné náležitosti. Výsledek zatím není.
 - Pokuta podle § 44 odst. 5 písm. g) míří na nezveřejnění zprávy. Zda dopadá i na zprávu
-  zveřejněnou neúplně, je věc výkladu.
+  zveřejněnou neúplně, je věc výkladu. Řízení ministerstvo v roce 2026 nezahájilo.
 - Název personální přílohy smlouvy a přesná definice nositele výkonu se mají ověřit proti
   rámcovým smlouvám a seznamu zdravotních výkonů.
 - Referenční hodnoty pro kód K (pojištěnci na úvazek) metodika záměrně neurčuje; společná

@@ -1,6 +1,7 @@
 # Zprávy o síti (§ 52a): co je srovnatelné, co ne, a návrh žádostí podle zákona č. 106/1999 Sb.
 
-Stav k 3. 12. 2026. Podklad pro vydavatele; žádosti jsou návrhy, nic nebylo odesláno.
+Stav k 23. 12. 2026. Žádosti odešly 3. 12. 2026 sedmi pojišťovnám a ministerstvu, odpovědělo všech osm
+(§ 9). Oddíly 1 až 6 popisují stav před odpověďmi; co se odpověďmi změnilo, je v § 9 a 10.
 Čísla pocházejí z `05_M1_Starter/data/pojistovny-zpravy-siti.json` (generuje
 `ingest/transform_pojistovny_zpravy_siti.js`), nejsou psaná ručně.
 
@@ -69,16 +70,16 @@ Návrh, jak by jednotná metodika mohla vypadat: [`zpravy-siti-navrh-metodiky.md
 
 | | VZP | VoZP | ČPZP | OZP | ZPŠ | ZP MV ČR | RBP |
 |---|---|---|---|---|---|---|---|
-| Jednotka sítě | pracoviště s hlavním místem | pracoviště (IČP) | zařízení i pracoviště | poskytovatelé i pracoviště | poskytovatelé | poskytovatelé, zařízení i pracoviště | poskytovatelé |
+| Jednotka sítě | pracoviště s hlavním místem | pracoviště (IČP) | zařízení i pracoviště | poskytovatelé i pracoviště | poskytovatelé | poskytovatelé, zařízení i pracoviště | zařízení (IČZ), sloupec se jmenuje počet PZS |
 | Úvazky | ano | ano | chybí u CT/MR | ano | ano | ano | ano |
 | Obory | 48 | 48 | 44 samostatně (část slučuje) | 47 | 48 | 48 | 48 |
 | Členění sítě | podle nařízení | podle nařízení | podle nařízení | podle nařízení | podle nařízení | podle nařízení | podle nařízení |
 | Změny za rok | ano | **ne** | ano | dva stavy vedle sebe, bez vyčíslení | **ne** | **ne** | ano |
 | Pojištěnci po území | u oboru, ne samostatně | ano | ano | ano | ano | ano | ano |
 | Zájem: členění | jako síť, navíc obce | jako síť | jako síť | jiné než síť (obce, okresy) | jako síť | jen okresy, i u oborů po ORP | až na ORP |
-| Zájem: chybí u oborů | 0 | 0 | 0 | 0 | 0 | 5 | 8 |
+| Zájem: chybí u oborů | 0 | 0 | 0 | 0 | 0 | 5 (= zájem nemá) | 8 (= zájem nemá) |
 | Zájem: kolik chybí | úvazky | ne | ne | ne | slovní hodnocení | ne | ne |
-| Podíl území se zájmem | 27 % | 38 % | 83 % | 9 % | 60 % | 14 % | 21 % |
+| Podíl území se zájmem | 27 % | 38 % | 83 % | 9 % | 60 % | 19 % | 20 % |
 | Forma | PDF | PDF | PDF | PDF, neoznačeno jako zpráva | XLSX | Power BI, bez souboru | XLSX a web |
 
 Poslední řádek s procenty je nejsilnější doklad, že „zájem“ neznamená u pojišťoven totéž: ČPZP
@@ -183,3 +184,44 @@ npm run data:pojistovny-zpravy-siti-registr    # registr ÚZIS, číselník IČZ
 
 Registr se stahuje do `ingest/cache/` a do repa jdou jen výstupy:
 `data/pojistovny-zpravy-siti-registr.json`, `data/pojistovny-zpravy-siti-mista-*.json`, `data/obce-uzemi.json`.
+
+## 9. Co přišlo (doplněno 23. 12. 2026)
+
+Strukturovaný přepis je v `05_M1_Starter/ingest/mapping/pojistovny_zpravy_siti_odpovedi.json`, na webu
+na stránce [`pojistovny-mapy-siti.html`](../05_M1_Starter/pojistovny-mapy-siti.html). Dopisy samotné v repu
+nejsou, obsahují osobní údaje žadatele.
+
+| Kdo | Datum | Č. j. | Výsledek | Co počítá | Podle čeho má území „zájem“ |
+|---|---|---|---|---|---|
+| VZP | 14. 12. | VZP-26-07871806-Z721 | poskytnuto | pracoviště (IČP) | vícekriteriální analýza, váhy a prahy nezveřejněné |
+| VoZP | 14. 12. | 2499268-2026 | poskytnuto, XLSX | pracoviště (IČP) | preference regionálních poboček, předpis nemá |
+| ČPZP | 17. 12. | CPZP/2938933/2026 | poskytnuto | zařízení i pracoviště | pracoviště na pojištěnce proti republikové hodnotě (neuvedla ji) a individuální posouzení |
+| OZP | 17. 12. | OZP-2026-03986321 | poskytnuto | poskytovatelé i pracoviště | pravidlo neuvedla |
+| ZPŠ | 14. 12. | 242023/26-G-0002, -0003 | část odmítnuta | přímo neodpověděla | více hledisek, předpis nemá |
+| ZP MV ČR | 15. 12. | ZPMV/1533843/2026 | poskytnuto, XLSX | poskytovatel (IČO), report má i IČZ a IČP | nařízení vlády, věk lékařů, požadavky pojištěnců |
+| RBP | 21. 12. | PO/26/687024/lv | část odmítnuta | zařízení (IČZ) | předpis má, vydat ho odmítla (§ 11 odst. 1 písm. a) |
+| Ministerstvo | 22. 12. | MZDR 33933/2026-3/MIN/KAN | poskytnuto | zákon žádá poskytovatele; pro území IČP | metodiku nevydalo a nepřipravuje |
+
+Co z toho plyne pro data:
+
+1. **RBP a ZP MV ČR: prázdné obory = zájem nemá.** Dataset má teď u všech sedmi pojišťoven ano, nebo ne ve
+   331 z 336 dvojic pojišťovna × obor. Zbylých pět jsou obory sloučené s jiným (ČPZP 4, OZP 1).
+2. **ZP MV ČR: zájem v okrese platí pro všechna jeho ORP.** Praktiky, zubaře a dětské lékaře tak jde ukázat po ORP.
+3. **OZP: CT a MR jsou v radiologii (809).** Není to chybějící obor, ale sloučený.
+4. **RBP počítá zařízení, ne poskytovatele.** Přejmenováno; do srovnání pracovišť nepatří.
+5. **Naše čtení je přesné.** XLSX od VoZP (pracoviště, úvazky, pojištěnci) a ZP MV ČR (pracoviště) sedí ve všech
+   2 826 dvojicích obor × území u každé z nich.
+
+## 10. Jde to teď interpretovat?
+
+| Otázka | Odpověď |
+|---|---|
+| Kde která pojišťovna hledá | ano, u všech oborů a území |
+| Kolika lidí se to týká | ano, pojištěnci se sčítat smějí |
+| Kde nemá smlouvu nikdo | ano, nula znamená totéž v každé jednotce |
+| Kde se pojišťovny shodují | jen od šesti hlasů; tři hlasy vycházejí stejně často jako při náhodném rozmístění |
+| Kdo má větší zájem | ne, každá si hranici určuje sama |
+| Kde péče chybí | ne, zprávy popisují smlouvy |
+| Počty pracovišť mezi pojišťovnami | s výhradou, u pěti z nich |
+| Úvazky mezi pojišťovnami | ne přímo; jiný okruh lidí a jiný zdroj |
+| Meziroční změny | uvnitř VZP, OZP a RBP; mezi sebou ne |
