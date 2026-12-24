@@ -42,7 +42,13 @@ for (const f of readdirSync(K).filter(x => /^kurz-.*\.json$/.test(x)).sort()) {
     delka_s: Math.round(s.beats.reduce((a, b) => a + b.dur, 0)), url, poster,
     prepis: s.beats.filter(b => b.line).map(b => b.line),
   };
+  // přetočené video leží na stejné adrese a prohlížeče ho drží rok v mezipaměti → zvýšit ?v=
   const i = manifest.videa.findIndex(v => v.slug === s.slug);
+  if (i >= 0) {
+    const v = Number((manifest.videa[i].url || '').match(/[?&]v=(\d+)/)?.[1] || 1) + 1;
+    zaznam.url += `?v=${v}`;
+    if (zaznam.poster) zaznam.poster += `?v=${v}`;
+  }
   if (i >= 0) manifest.videa[i] = zaznam; else manifest.videa.push(zaznam);
   console.log(`✓ ${s.slug} → ${url}`);
 }

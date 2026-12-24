@@ -12,22 +12,19 @@
   "fps": 30,
   "facts": [
     {
-      "quote": "Zdravotnickou dokumentaci přitom vede a uchovává poskytovatel, tedy praktik, nemocnice nebo laboratoř (§ 53 zákona č. 372/2011 Sb.) [9]."
+      "quote": "Zdravotnickou dokumentaci přitom vede a uchovává poskytovatel, tedy praktik, nemocnice nebo laboratoř (§ 53 zákona č. 372/2011 Sb.) [9]. Celá dokumentace v centrální databázi není. Stát ale centrálně vede i údaje o pacientech: v registrech NZIS, například o vykázaných hrazených službách nebo o nádorových onemocněních, a v systémech elektronického zdravotnictví, které slouží ke sdílení [8, 9]."
     },
     {
-      "quote": "Centrální služby Národního centra elektronického zdravotnictví zahrnují registr oprávnění, žurnál činností (kdo nahlížel do záznamu) a dočasné úložiště [7]."
+      "quote": "Centrální služby Národního centra elektronického zdravotnictví zahrnují registr oprávnění, žurnál činností (kdo nahlížel do záznamu) a dočasné úložiště [7]. Zákon č. 325/2021 Sb. o elektronizaci zdravotnictví k centrálním službám řadí i sdílený zdravotní záznam, tedy vybrané údaje o pacientovi (emergentní záznam a výsledky preventivních a screeningových vyšetření), a mobilní aplikaci EZKarta, přes kterou pacient na údaje o sobě nahlíží [8]."
     },
     {
-      "quote": "Zákon č. 325/2021 Sb. o elektronizaci zdravotnictví k centrálním službám řadí i sdílený zdravotní záznam, tedy vybrané údaje o pacientovi (emergentní záznam a výsledky preventivních a screeningových vyšetření), a mobilní aplikaci EZKarta, přes kterou pacient na údaje o sobě nahlíží [8]."
-    },
-    {
-      "quote": "Spolehlivá čísla z klinické praxe vznikají tam, kde se data vykazují pojišťovnám a do registrů. Co lékař zapíše do vlastního systému a nikam nepošle, v žádné statistice neuvidíte. Proto se kvalita péče měří hlavně z toho, co je povinné nebo hrazené."
+      "quote": "Čísla z klinické praxe vznikají hlavně tam, kde se data povinně vykazují: pojišťovnám, do registrů a ve statistických výkazech [9]. Co lékař zapíše do vlastního systému a nikam nepošle, v žádné statistice neuvidíte. Proto se kvalita péče měří hlavně z toho, co je povinné nebo hrazené."
     }
   ],
   "beats": [
     {
       "type": "tok",
-      "title": "Dokumentaci vede poskytovatel, ne jedna databáze",
+      "title": "Dokumentaci vede poskytovatel, údaje i stát",
       "nodes": [
         {
           "id": "p",
@@ -51,23 +48,30 @@
           "row": 2
         },
         {
+          "id": "r",
+          "label": "Registry NZIS",
+          "sub": "údaje o pacientech",
+          "col": 1,
+          "row": 0
+        },
+        {
           "id": "c",
           "label": "Centrální služby NCEZ",
           "sub": "registr oprávnění, žurnál činností, dočasné úložiště",
           "col": 1,
-          "row": 1,
+          "row": 2,
           "hi": true
         }
       ],
       "edges": [
         {
           "from": "p",
-          "to": "c",
+          "to": "r",
           "dash": true
         },
         {
           "from": "n",
-          "to": "c",
+          "to": "r",
           "dash": true
         },
         {
@@ -76,11 +80,11 @@
           "dash": true
         }
       ],
-      "line": "Často se předpokládá, že zdravotní data jsou v jedné státní databázi. Dokumentaci ale vede poskytovatel, tedy praktik, nemocnice nebo laboratoř. Centrální služby Národního centra elektronického zdravotnictví zahrnují registr oprávnění, žurnál činností a dočasné úložiště. Žurnál říká, kdo nahlížel do záznamu.",
-      "spoken": "Často se předpokládá, že zdravotní data jsou v jedné státní databázi. Dokumentaci ale vede poskytovatel, tedy praktik, nemocnice nebo laboratoř. Centrální služby Národního centra elektronického zdravotnictví zahrnují registr oprávnění, žurnál činností a dočasné úložiště. Žurnál říká, kdo nahlížel do záznamu.",
-      "tts": "Často se předpokládá, že zdravotní data jsou v jedné státní databázi. [short pause] Dokumentaci ale vede POSKYTOVATEL, tedy praktik, nemocnice nebo laboratoř. Centrální služby Národního centra elektronického zdravotnictví zahrnují registr oprávnění, žurnál činností a dočasné úložiště. Žurnál říká, kdo nahlížel do záznamu.",
-      "source": "NCEZ",
-      "dur": 23.8,
+      "line": "Často se předpokládá, že zdravotní data jsou v jedné státní databázi. Celá dokumentace tam není, vede ji praktik, nemocnice nebo laboratoř. Stát ale centrálně vede i údaje o pacientech, například v registrech. Centrální služby zahrnují registr oprávnění, žurnál činností a dočasné úložiště.",
+      "spoken": "Často se předpokládá, že zdravotní data jsou v jedné státní databázi. Celá dokumentace tam není, vede ji praktik, nemocnice nebo laboratoř. Stát ale centrálně vede i údaje o pacientech, například v registrech. Centrální služby zahrnují registr oprávnění, žurnál činností a dočasné úložiště.",
+      "tts": "Často se předpokládá, že zdravotní data jsou v jedné státní databázi. Celá dokumentace tam není, vede ji praktik, nemocnice nebo laboratoř. Stát ALE centrálně vede i údaje o pacientech, například v registrech. Centrální služby zahrnují registr oprávnění, žurnál činností a dočasné úložiště.",
+      "source": "zákon č. 372/2011 Sb.; NCEZ",
+      "dur": 21.6,
       "voice": "social/reels/kurz/voice/kurz-mereni-vykonu-l3-c/01.mp3"
     },
     {
@@ -96,7 +100,7 @@
       "spoken": "Zákon číslo tři sta dvacet pět z roku dva tisíce dvacet jedna o elektronizaci zdravotnictví řadí k centrálním službám sdílený zdravotní záznam. Jsou to vybrané údaje o pacientovi, tedy emergentní záznam a výsledky preventivních a screeningových vyšetření. K tomu patří mobilní aplikace é zet karta, přes kterou pacient na údaje o sobě nahlíží.",
       "tts": "[slowly] Zákon číslo tři sta dvacet pět z roku dva tisíce dvacet jedna o elektronizaci zdravotnictví řadí k centrálním službám sdílený zdravotní záznam. [calmly] Jsou to vybrané údaje o pacientovi, tedy emergentní záznam a výsledky preventivních a screeningových vyšetření. K tomu patří mobilní aplikace é zet karta, přes kterou pacient na údaje o sobě nahlíží.",
       "source": "zákon č. 325/2021 Sb.",
-      "dur": 24.8,
+      "dur": 25.1,
       "voice": "social/reels/kurz/voice/kurz-mereni-vykonu-l3-c/02.mp3"
     },
     {
@@ -108,22 +112,22 @@
           "text": "v žádné statistice to neuvidíte"
         },
         {
-          "title": "Vykázáno pojišťovnám a do registrů",
-          "text": "z toho vznikají spolehlivá čísla",
+          "title": "Povinně vykázáno",
+          "text": "pojišťovnám, do registrů a ve statistických výkazech",
           "hi": true
         }
       ],
       "note": "Kvalita péče se měří hlavně z toho, co je povinné nebo hrazené.",
-      "line": "Pro měření výkonu to má důsledek. Spolehlivá čísla vznikají tam, kde se data vykazují pojišťovnám a do registrů. Co lékař zapíše do vlastního systému a nikam nepošle, v žádné statistice neuvidíte. Kvalita péče se proto měří hlavně z toho, co je povinné nebo hrazené.",
-      "spoken": "Pro měření výkonu to má důsledek. Spolehlivá čísla vznikají tam, kde se data vykazují pojišťovnám a do registrů. Co lékař zapíše do vlastního systému a nikam nepošle, v žádné statistice neuvidíte. Kvalita péče se proto měří hlavně z toho, co je povinné nebo hrazené.",
-      "tts": "[pause] Pro měření výkonu to má důsledek. Spolehlivá čísla vznikají tam, kde se data vykazují pojišťovnám a do registrů. Co lékař zapíše do vlastního systému a nikam nepošle, v žádné statistice neuvidíte. [seriously] Kvalita péče se proto měří hlavně z toho, co je povinné nebo hrazené.",
-      "dur": 19.2,
+      "line": "Čísla z klinické praxe vznikají hlavně tam, kde se data povinně vykazují: pojišťovnám, do registrů a ve statistických výkazech. Co lékař zapíše do vlastního systému a nikam nepošle, v žádné statistice neuvidíte. Kvalita péče se proto měří hlavně z toho, co je povinné nebo hrazené.",
+      "spoken": "Čísla z klinické praxe vznikají hlavně tam, kde se data povinně vykazují: pojišťovnám, do registrů a ve statistických výkazech. Co lékař zapíše do vlastního systému a nikam nepošle, v žádné statistice neuvidíte. Kvalita péče se proto měří hlavně z toho, co je povinné nebo hrazené.",
+      "tts": "Čísla z klinické praxe vznikají hlavně tam, kde se data povinně vykazují: pojišťovnám, do registrů a ve statistických výkazech. Co lékař zapíše do vlastního systému a nikam nepošle, v žádné statistice neuvidíte. Kvalita péče se proto měří hlavně z toho, co je povinné nebo hrazené.",
+      "dur": 20,
       "voice": "social/reels/kurz/voice/kurz-mereni-vykonu-l3-c/03.mp3"
     },
     {
       "type": "outro",
       "dur": 6,
-      "punch": "Dokumentaci vede poskytovatel, a proto statistika vidí jen to, co se povinně vykazuje."
+      "punch": "Celá dokumentace zůstává u poskytovatele. Do statistik se dostane jen to, co se někam vykáže."
     }
   ]
 }
