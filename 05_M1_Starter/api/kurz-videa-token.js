@@ -13,7 +13,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { generateClientTokenFromReadWriteToken } from '@vercel/blob/client';
 
-const KLIC_SHA256 = '2acd7e5f207adaeeed7881227549f887643ca56fd4894b0c16399fe242d05a9c';
+const KLIC_SHA256 = '8f6949f8f5710a5525e68afa64bdbfc8f600599382884930468edd12c806c9cc';
 const POVOLENE = { mp4: 'video/mp4', png: 'image/png', vtt: 'text/vtt' };
 
 export function overKlic(klic) {
