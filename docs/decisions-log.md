@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-24 — Kauzovník: záznam farmakokorupce stažen, Bulovka bez rozpoznatelných obžalovaných
+
+- **PR**: `claude/kauzovnik-citlive-zaznamy`
+- **Co**: Záznam `farmakokorupce-ustecko` je z Kauzovníku pryč celý. Případ v modulu kurzu Střet zájmů zůstává jako obecný výklad bez odkazu na kauzu. U `bulovka-zakazky` je pryč popis obžalovaných, podle kterého šlo spojit nejmenovanou osobu s osobou jmenovanou v jiné větvi, i zdroj, jehož adresa ji prozrazovala.
+- **Proč**: Rozhodnutí vydavatele. U zahlazeného odsouzení se na člověka hledí, jako by odsouzen nebyl, a zdroje záznamu ho jmenují. U neskončeného řízení platí presumpce neviny.
+- **Důsledek**: **Nevracet.** Nerozepisovat funkce obžalovaných tam, kde stejná kauza jmenuje lidi z jiné větve.
+
 ## 2026-12-23 — Série článků „Kde pojišťovny hledají lékaře“ a použití skrytých listů VoZP
 
 - **PR**: `claude/zpravy-siti-mapy-106`, třída C (tvrzení o pojmenovaných institucích)
