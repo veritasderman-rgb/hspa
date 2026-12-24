@@ -802,6 +802,14 @@ function texts(o, skip = new Set(['voice', 'type', 'spoken', 'tts', 'id', 'from'
   return out;
 }
 
+// Už namluvená videa smějí citovat znění, které se v kurzu mezitím opravilo, ale jen když je u téhož videa
+// vedené v evidenci kurz/puvodni-citace.json (seznam videí k přetočení).
+let _puvodni = null;
+function puvodniCitace() {
+  if (!_puvodni) _puvodni = new Set(JSON.parse(readFileSync(resolve(ROOT, 'social', 'reels', 'kurz', 'puvodni-citace.json'), 'utf8')).citace.map(c => `${c.slug}\n${c.quote}`));
+  return _puvodni;
+}
+
 export function validate(script) {
   const errors = [], warnings = [], err = m => errors.push(m), warn = m => warnings.push(m);
   if (!/^[a-z0-9-]+$/.test(script.slug || '')) err('slug chybí nebo má neplatné znaky');
@@ -811,7 +819,7 @@ export function validate(script) {
   if (!beats.length) err('scénář nemá žádné beaty');
   if (!facts.length) err('chybí `facts` (doslovné citace z data/kurz.json)');
   const text = kurz();
-  facts.forEach((f, i) => { if (!f.quote || !text.includes(f.quote)) err(`fakt ${i + 1}: citace není doslova v data/kurz.json: „${String(f.quote).slice(0, 60)}…“`); });
+  facts.forEach((f, i) => { if (!f.quote || !(text.includes(f.quote) || puvodniCitace().has(`${script.slug}\n${f.quote}`))) err(`fakt ${i + 1}: citace není doslova v data/kurz.json: „${String(f.quote).slice(0, 60)}…“`); });
   const allowed = new Set(facts.flatMap(f => (f.quote.match(NUM) || []).map(normNum)));
   let total = 0;
   beats.forEach((b, i) => {
