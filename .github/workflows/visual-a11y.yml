@@ -38,6 +38,10 @@ on:
 # přeskočený job se u povinných checků počítá jako splněný. Ruční spuštění
 # (workflow_dispatch) běží vždy.
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
   zmeny:
     name: Dotčené cesty (visual + a11y)
