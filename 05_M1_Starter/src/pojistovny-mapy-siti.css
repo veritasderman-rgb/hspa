@@ -88,3 +88,18 @@
 @media (max-width: 760px) { .zpm-rika .zpc-txt { display: none; } .zpm-dvoj, .zpm-verdikt { grid-template-columns: minmax(0, 1fr); } .zpm-popisky text { font-size: 44px; stroke-width: 9px; } .zpm-hist { gap: 4px; } .zpm-hist-s { height: 110px; } .zpm-odp div { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .zpm-org-zp { grid-template-columns: minmax(0, 1fr); } .zpm-sedm { gap: 14px 12px; } }
 @media print { .zpm-volba { position: static; } .zpm-u { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+
+/* Tytéž mapy ve článcích (scripts/build-grafy-zpravy-siti.mjs): souřadnice jsou poloviční, hranice stojí jednou v <defs>. */
+.zpm-mapa--cl .zpm-u { stroke-width: 0.8; } .zpm-mapa--cl .zpm-kraje { stroke-width: 1.1; }
+.zpm-mapa--cl .zpm-kraje use { fill: none; stroke: var(--zpm-kr); pointer-events: none; }
+.zpm-mapa--cl .zpm-popisky text { font-size: 15px; stroke-width: 3.5px; }
+.zpm-mapa--cl:not(.zpm-mapa--mini) .zpm-u:hover { stroke: var(--ink); stroke-width: 2; }
+.zpm-mapa--cl.zpm-mapa--mini .zpm-u { stroke-width: 1.4; } .zpm-mapa--cl.zpm-mapa--mini .zpm-kraje { stroke-width: 2; }
+.zpm-hranice { position: absolute; width: 0; height: 0; overflow: hidden; }
+.article-body .zpm-org-zp { grid-template-columns: repeat(2, minmax(0, 1fr)); } .article-body .zpm-org-zp li { background: var(--paper); }
+.article-body .zpm-sedm { grid-template-columns: repeat(2, minmax(0, 1fr)); } .article-body .zpm-sedm span { min-height: 0; }
+.article-body .zpm-org-top, .article-body .zpm-org-mz { background: var(--paper); }
+@media (max-width: 760px) { .zpm-mapa--cl .zpm-popisky text { font-size: 24px; stroke-width: 5px; } }
+@media (max-width: 420px) { .article-body .zpm-org-zp { grid-template-columns: minmax(0, 1fr); } }
+.article-body .zpc-mod--mapy .zpm-popisky text { stroke: var(--paper2); }
+@media (max-width: 760px) { .article-body .av-data-table th[scope="row"] { white-space: normal; } }
