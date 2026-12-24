@@ -514,7 +514,7 @@ test('workflow pojistovny-vz.yml: ruční spuštění, roční cron 15. 6. 03:00
   assert.match(yml, /node ingest\/fetchers\/pojistovny-vz\.js/);
   assert.match(yml, /node scripts\/pojistovny-verify\.js/);
   assert.match(yml, /node ingest\/validate-pojistovny\.js/);
-  assert.match(yml, /peter-evans\/create-pull-request@v\d+/);
+  assert.match(yml, /peter-evans\/create-pull-request@(v\d+|[0-9a-f]{40} # v\d+)/);
   assert.match(yml, /branch: chore\/pojistovny-vz-\$\{\{ steps\.rok\.outputs\.rok \}\}/);
   assert.match(yml, /ai-provoz\.js check/, 'kill switch');
   assert.match(yml, /pull-requests: write/);
