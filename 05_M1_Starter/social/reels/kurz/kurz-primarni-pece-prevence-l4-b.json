@@ -12,40 +12,16 @@
   "fps": 30,
   "facts": [
     {
-      "quote": "Úhradová vyhláška platí jeden rok a hradí to, co ordinace vykáže: kapitaci, body za výkony, epizody"
+      "quote": "Úhradová vyhláška platí jeden rok. Praktikovi platí kapitaci za registrované pojištěnce a k tomu vykázané výkony a epizody. Prevence v ní vystupuje jako vykázaný výkon, tedy prohlídka za bod 1,35 koruny v roce 2026 (1,44 koruny v roce 2027), a jako malý bonus. Dvoukorunový příplatek za prohlídky je 2,6 procenta ze základní sazby 76 korun a všechny bonusy dohromady činily v roce 2026 nejvýše devět korun z 85 [9]. Data o prohlídkách přitom vycházejí z vykázaných výkonů, ne z toho, co lékař při prohlídce udělal [18]."
     },
     {
-      "quote": "Prevence v ní vystupuje jako vykázaný výkon, tedy prohlídka za bod 1,35 koruny v roce 2026 (1,44 koruny v roce 2027), a jako malý bonus"
-    },
-    {
-      "quote": "Dvoukorunový příplatek za prohlídky je 2,6 procenta ze základní sazby 76 korun"
-    },
-    {
-      "quote": "všechny bonusy dohromady činily v roce 2026 nejvýše devět korun z 85"
-    },
-    {
-      "quote": "Data o prohlídkách přitom vycházejí z vykázaných výkonů, ne z toho, co lékař při prohlídce udělal"
-    },
-    {
-      "quote": "Náklady prevence jsou okamžité, přínosy přicházejí po letech a roční vyhláška pro ně nemá paměť"
-    },
-    {
-      "quote": "Bonus za screening a očkování, který platil v roce 2026, pro rok 2027 z vyhlášky zmizel a přesunul se k pojišťovnám"
-    },
-    {
-      "quote": "Praktik tak nedostává stabilní signál, kterému by přizpůsobil organizaci ordinace"
-    },
-    {
-      "quote": "preventivní prohlídku mělo v dvouletém intervalu 57,5 procenta dospělých v roce 2025 proti 49,8 procenta v roce 2022"
-    },
-    {
-      "quote": "od 30. listopadu 2026 dostává 4 328 zařízení praktiků přehledy o účasti svých pacientů"
+      "quote": "Druhý problém je časový. Náklady prevence jsou okamžité, přínosy přicházejí po letech a roční vyhláška pro ně nemá paměť. Bonus za screening a očkování, který platil v roce 2026, pro rok 2027 z vyhlášky zmizel a přesunul se k pojišťovnám [3]. Praktik tak nedostává stabilní signál, kterému by přizpůsobil organizaci ordinace. Přesto prohlídek přibývá: preventivní prohlídku mělo v dvouletém intervalu 57,5 procenta dospělých v roce 2025 proti 49,8 procenta v roce 2022 a od 30. listopadu 2026 dostává 4 328 zařízení praktiků přehledy o účasti svých pacientů [19]."
     }
   ],
   "beats": [
     {
       "type": "tok",
-      "dur": 10.2,
+      "dur": 9.9,
       "title": "Jak funguje roční úhrada",
       "nodes": [
         {
@@ -57,17 +33,18 @@
         },
         {
           "id": "b",
-          "label": "Ordinace vykáže výkon",
+          "label": "Kapitace",
+          "sub": "za registrované",
           "col": 1,
-          "row": 0
+          "row": 0,
+          "hi": true
         },
         {
           "id": "c",
-          "label": "Pojišťovna hradí",
-          "sub": "kapitaci, body za výkony, epizody",
-          "col": 2,
-          "row": 0,
-          "hi": true
+          "label": "Výkony a epizody",
+          "sub": "co ordinace vykáže",
+          "col": 1,
+          "row": 1
         }
       ],
       "edges": [
@@ -76,19 +53,19 @@
           "to": "b"
         },
         {
-          "from": "b",
+          "from": "a",
           "to": "c"
         }
       ],
-      "line": "Úhradová vyhláška platí jeden rok a hradí, co ordinace vykáže. Prevence v ní vystupuje jako vykázaný výkon a jako malý bonus.",
-      "spoken": "Úhradová vyhláška platí jeden rok a hradí, co ordinace vykáže. Prevence v ní vystupuje jako vykázaný výkon a jako malý bonus.",
-      "tts": "Úhradová vyhláška platí jeden rok a hradí, co ordinace vykáže. [pause] Prevence v ní vystupuje jako vykázaný výkon a jako malý bonus.",
+      "line": "Úhradová vyhláška platí jeden rok. Praktikovi platí kapitaci, výkony a epizody. Prevence je v ní vykázaný výkon a malý bonus.",
+      "spoken": "Úhradová vyhláška platí jeden rok. Praktikovi platí kapitaci, výkony a epizody. Prevence je v ní vykázaný výkon a malý bonus.",
+      "tts": "Úhradová vyhláška platí jeden rok. Praktikovi platí kapitaci, výkony a epizody. Prevence je v ní vykázaný výkon a malý bonus.",
       "source": "vyhláška č. 432/2025 Sb.",
       "voice": "social/reels/kurz/voice/kurz-primarni-pece-prevence-l4-b/01.mp3"
     },
     {
       "type": "karty",
-      "dur": 10.9,
+      "dur": 11.2,
       "title": "Prohlídka a bonusy v roce 2026",
       "cards": [
         {
@@ -114,7 +91,7 @@
     },
     {
       "type": "vypocet",
-      "dur": 6.4,
+      "dur": 6.9,
       "title": "Jak malý je příplatek za prohlídky",
       "lines": [
         {
@@ -137,7 +114,7 @@
     },
     {
       "type": "karty",
-      "dur": 6.5,
+      "dur": 6.9,
       "title": "Co data o prohlídkách říkají a neříkají",
       "cards": [
         {
@@ -158,7 +135,7 @@
     },
     {
       "type": "karty",
-      "dur": 9.6,
+      "dur": 9.9,
       "title": "Druhý problém: čas",
       "cards": [
         {
@@ -183,7 +160,7 @@
     },
     {
       "type": "osa",
-      "dur": 13.9,
+      "dur": 14.3,
       "title": "Bonus se přesunul od vyhlášky k pojišťovnám",
       "points": [
         {
@@ -204,7 +181,7 @@
     },
     {
       "type": "sloupce",
-      "dur": 13,
+      "dur": 13.6,
       "title": "Přesto prohlídek přibývá",
       "bars": [
         {
@@ -229,7 +206,7 @@
     },
     {
       "type": "cislo",
-      "dur": 9.2,
+      "dur": 9.7,
       "title": "Přehledy o účasti pacientů pro praktiky",
       "value": "4 328",
       "label": "zařízení praktiků dostává přehledy o účasti pacientů od 30. listopadu 2026",

@@ -41,8 +41,11 @@ for (const f of scripts) {
 
 test('vyklad: výjimka pro starší znění platí jen pro video, které je v evidenci', () => {
   const { citace } = JSON.parse(fs.readFileSync(path.join(DIR, 'puvodni-citace.json'), 'utf8'));
-  const s = bezHlasu(JSON.parse(fs.readFileSync(path.join(DIR, `${citace[0].slug}.json`), 'utf8')));
+  // evidence bývá i prázdná (všechna videa přetočená): pak neplatná citace nesmí projít nikomu
+  const slug = citace[0]?.slug || 'kurz-penize-l1-a';
+  const s = bezHlasu(JSON.parse(fs.readFileSync(path.join(DIR, `${slug}.json`), 'utf8')));
   assert.deepEqual(validate(s).errors, []);
+  if (!citace.length) s.facts = [{ quote: 'Tahle věta v kurzu není.' }];
   assert.ok(validate({ ...s, slug: 'nove-video' }).errors.some(e => e.includes('citace není doslova')));
 });
 
