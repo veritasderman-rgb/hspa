@@ -14,6 +14,8 @@ import {
   escapeHtml, formatNumberCz, renderErrorState,
 } from './page-shared.js';
 
+import { zapojVazby } from './ochrana-zdravi-vazby.js';
+
 const esc = escapeHtml;
 const MINUS = '−';
 
@@ -1228,6 +1230,9 @@ async function init() {
     if (d.souvislosti) safe('ozSouvislosti', () => initSouvislosti(d));
     safe('ozChybi', () => { document.getElementById('ozChybi').innerHTML = chybiHtml(d.chybi || []); });
     safe('ozZdroje', () => { document.getElementById('ozZdroje').innerHTML = zdrojeHtml(d, names); });
+    // Pruhy „Kam dál“ a město jsou doplněk: chyba v nich nesmí shodit data stránky.
+    await zapojVazby({ indikatory: Object.fromEntries((indRes?.indicators || []).map(i => [i.id, i])) })
+      .catch(e => console.warn('ochrana-zdravi: propojení se nenačetlo', e));
     // Kotva v URL: sekce se vykreslují asynchronně, proto po vykreslení doskrolovat.
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   } catch (err) {

@@ -1,0 +1,31 @@
+{
+  "popis_souboru": "Propojení stránky ochrana-zdravi.html se zbytkem webu. sekce = co se ukáže pod každou sekcí v pruhu „Kam dál“ (lekce kurzu, indikátory, stránky); články se dohledají samy podle linked_indicators v data/articles.json. mesto = co ukazují budovy 3D města převzatého z data/kurz-mesto.json; {id_indikatoru} se nahradí aktuální hodnotou z data/indicators.json, takže tu žádné naměřené číslo není. Kontrola: validujVazby v src/ochrana-zdravi-vazby.js, tests/ochrana-zdravi-vazby.test.js.",
+  "sekce": {
+    "respirace": { "lekce": [["epidemiologie-nakazy", 2]], "indikatory": ["ari_sezonni_vrchol", "chripka_ili_sezonni_vrchol", "vakcinace_chripka_65"], "stranky": [["prevence.html", "Prevence: očkování a screeningy"]] },
+    "infekce": { "lekce": [["verejne-zdravi", 2], ["epidemiologie-nakazy", 3]], "indikatory": ["spalnicky", "hepatitida_a_incidence", "salmoneloza_incidence", "klistova_encefalitida", "lymeska_borelioza_incidence", "pertuse_incidence"], "stranky": [["kurz-trasovani.html", "Hra: trasování v městečku"]] },
+    "koupaci-vody": { "lekce": [["verejne-zdravi", 3]], "indikatory": ["koupaci_vody_zakazy", "koupaci_vody_nevhodna_podil"], "stranky": [] },
+    "hluk": { "lekce": [["verejne-zdravi", 3], ["determinanty-zdravi", 1]], "indikatory": ["hluk_noc_55db_podil", "hluk_noc_skoly_zz"], "stranky": [["kraje.html", "Krajský pohled"]] },
+    "prace": { "lekce": [["prevence-mimo-ordinaci", 2]], "indikatory": ["rizikova_prace_osoby", "nemoci_z_povolani_neinfekcni"], "stranky": [] },
+    "voda": { "lekce": [["verejne-zdravi", 3]], "indikatory": ["vodovod_podil_obyvatel", "cov_podil_obyvatel"], "stranky": [] },
+    "souvislosti": { "lekce": [["epidemiologie-cisla", 3]], "indikatory": ["pm25_expozice"], "stranky": [["model-systemu.html", "Model systému: páky a vazby"]] },
+    "chybi": { "lekce": [["epidemiologie-nakazy", 5]], "indikatory": [], "stranky": [["strategie.html", "Strategie, které s těmi daty počítají"]] },
+    "kdo-nas-chrani": { "lekce": [["verejne-zdravi", 1]], "indikatory": [], "stranky": [["legislativa.html", "Legislativa: co se chystá"]] }
+  },
+  "mesto": {
+    "titul": "Jedenáct míst, kde se vás hygiena týká",
+    "popis": "Vyberte budovu. Ukáže číslo, které se k ní váže, a pošle vás k datům na této stránce.",
+    "budovy": {
+      "vodarna": { "sekce": "voda", "popis": "Vodu z veřejného vodovodu má {vodovod_podil_obyvatel} % obyvatel, kanalizaci s čistírnou {cov_podil_obyvatel} %." },
+      "park": { "nazev": "Koupaliště a příroda", "sekce": "koupaci-vody", "popis": "V sezóně {koupaci_vody_zakazy:rok} zakázali hygienici koupání na {koupaci_vody_zakazy} místech." },
+      "domy": { "sekce": "hluk", "popis": "Nočnímu hluku 55 decibelů a víc je vystaveno {hluk_noc_55db_podil} % obyvatel (mapy z roku {hluk_noc_55db_podil:rok})." },
+      "skola": { "sekce": "hluk", "popis": "V nočním hluku nad hranicí stojí {hluk_noc_skoly_zz} školských a zdravotnických zařízení (mapy z roku {hluk_noc_skoly_zz:rok})." },
+      "tovarna": { "sekce": "prace", "popis": "V práci zařazené jako riziková je {rizikova_prace_osoby} lidí (rok {rizikova_prace_osoby:rok})." },
+      "praktik": { "sekce": "respirace", "popis": "Ordinace hlásí akutní respirační infekce každý týden. Poslední uzavřená sezóna vrcholila na {ari_sezonni_vrchol} nemocných na 100 000 obyvatel za týden." },
+      "detsky-lekar": { "sekce": "infekce", "popis": "Dávivý kašel: {pertuse_incidence} případu na 100 000 obyvatel (rok {pertuse_incidence:rok}). Pravidelná očkování dělá většinou dětský lékař." },
+      "obchod": { "sekce": "infekce", "popis": "Salmonelóza, nákaza z jídla: {salmoneloza_incidence} hlášeného případu na 100 000 obyvatel (rok {salmoneloza_incidence:rok})." },
+      "hospoda": { "sekce": "infekce", "popis": "Žloutenka typu A se šíří špinavýma rukama, vodou a jídlem: {hepatitida_a_incidence} případu na 100 000 obyvatel (rok {hepatitida_a_incidence:rok})." },
+      "hygiena": { "sekce": "kdo-nas-chrani", "popis": "Krajská hygienická stanice dozoruje, nařizuje a šetří ohniska. Kdo další za ochranou veřejného zdraví stojí, je v přehledu níž." },
+      "laborator": { "sekce": "chybi", "popis": "Laboratoře měří vodu, hluk i nákazy. Část výsledků stát má, ale nezveřejňuje. Které to jsou, ukazuje seznam níž." }
+    }
+  }
+}

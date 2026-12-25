@@ -258,7 +258,7 @@ function renderDetail(ind, card, regionDataset) {
   }
 
   loadRelated(ind.id);
-  loadSouvislosti(ind.id).then(() => loadVestnikRamec(ind.id));
+  loadSouvislosti(ind.id).then(() => loadVestnikRamec(ind.id)).then(() => loadHygiena(ind.id));
 }
 
 // ── Souvislosti — sdílená vrstva (data/souvislosti.json, build-time graf) ──
@@ -357,6 +357,25 @@ async function loadVestnikRamec(id) {
     body.insertAdjacentHTML('beforeend',
       `<div class="suv-group"><h4>Úřední rámec — Věstník MZ</h4><ul class="suv-list">${lis}</ul>
        <p class="suv-more"><a href="vestniky-mz.html">Archiv Věstníků MZ →</a></p></div>`);
+    section.hidden = false;
+  } catch { /* doplněk — selhání nesmí shodit detail */ }
+}
+
+/** Indikátory hygieny: odkaz na sekci stránky Ochrana veřejného zdraví (data/ochrana-zdravi-vazby.json). */
+async function loadHygiena(id) {
+  try {
+    const res = await fetch('data/ochrana-zdravi-vazby.json');
+    if (!res.ok) return;
+    const { sekce } = await res.json();
+    const kam = Object.entries(sekce).find(([, s]) => (s.indikatory || []).includes(id));
+    const section = document.getElementById('suvSection');
+    const body = document.getElementById('suvBody');
+    if (!kam || !section || !body) return;
+    const [m, l] = kam[1].lekce?.[0] || [];
+    body.insertAdjacentHTML('beforeend',
+      `<div class="suv-group"><h4>Ochrana veřejného zdraví</h4><ul class="suv-list">
+        <li><a href="ochrana-zdravi.html#${escapeHtml(kam[0])}">Vývoj, kraje a souvislosti na stránce o hygieně</a></li>
+        ${m ? `<li><a href="kurz.html?m=${encodeURIComponent(m)}&k=l${l}">Lekce kurzu, která to vysvětluje</a></li>` : ''}</ul></div>`);
     section.hidden = false;
   } catch { /* doplněk — selhání nesmí shodit detail */ }
 }
