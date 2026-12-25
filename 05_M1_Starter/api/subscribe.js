@@ -130,7 +130,9 @@ export default async function handler(req, res) {
   };
   // NEWSLETTER_SOURCE je textový atribut — v Brevu ho stačí jednou založit
   // (Contacts → Settings → Contact attributes), jinak ho Brevo tiše ignoruje.
-  const attributes = { NEWSLETTER_SOURCE: source };
+  // NEWSLETTER_SOURCE v účtu založený není (ověřeno 26. 12. 2026), proto jde zdroj i do
+  // existujícího textového atributu SOURCE; předpona odlišuje přihlášky z tohoto webu.
+  const attributes = { NEWSLETTER_SOURCE: source, SOURCE: `hspa:${source}` };
 
   try {
     let brevoRes;

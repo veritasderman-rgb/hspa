@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-26 — Newsletter: jedna nabídka na celém webu, přihláška v textu, titulek článku jako první
+
+- **PR**: `claude/iterace-ctenost-newsletter`, třída C
+- **Co**: (1) `src/newsletter-box.js` vkládá přihlášku asi do poloviny článku, na titulní stranu pod články dne a na poplatky pod kontrolu poplatku. (2) Texty nabídky jsou jen v `NABIDKA` (`src/newsletter-signup.js`). (3) Přihlášení kdekoli odemkne kurz a vypne další nabídky. (4) Popup čeká 25 s, v článku 60 s, a nevyskočí, když čtenář přihlášku už viděl. (5) Na mobilu se v článku nezobrazuje cover a byline AI autorky je jeden řádek pod titulkem. (6) Kontrola poplatku stojí na stránce poplatků před videi. (7) Do Brevo se posílá zdroj přihlášení v atributu `SOURCE` (`hspa:<zdroj>`).
+- **Proč**: 30 dní do 25. 12. 2026: 697 návštěvníků z Česka, 71 % odešlo po jedné stránce, seznam má 39 adres a přibývají asi dvě za měsíc. První obrazovka článku na mobilu ukazovala obrázek a představení autorky, titulek byl až pod nimi.
+- **Důsledek**: (1) Tvrzení „bez sledovacích pixelů“ **nevracet**, Brevo otevření i kliknutí počítá. (2) Texty nabídky neopisovat do dalších souborů. (3) Články neodkazují na stránky srovnávače, dokud je pod heslem.
+
 ## 2026-12-24 — Kauzovník: záznam farmakokorupce stažen, Bulovka bez rozpoznatelných obžalovaných
 
 - **PR**: `claude/kauzovnik-citlive-zaznamy`

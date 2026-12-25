@@ -8,6 +8,9 @@
 
 import './analytics.js';
 import { renderFooter, renderModuleNav, renderMastheadDate, isArticleVisible, escapeHtml, formatNumberCz } from './page-shared.js';
+import { newsletterBoxHtml, wireNewsletterBox } from './newsletter-box.js';
+import { jeOdberatel } from './newsletter-popup.js';
+import { NABIDKA } from './newsletter-signup.js';
 import { benchOf, okruhVerdikt } from './stav-okruhy.js';
 
 const DATA_PAGE = 'stav.html';
@@ -186,10 +189,19 @@ async function renderRubriky(visible) {
       <a class="home-rubric-chip" href="rubrika.html?id=${encodeURIComponent(r.id)}">${escapeHtml(r.label)}<span class="home-rubric-count">${counts[r.id] ?? 0}</span></a>`).join('');
 }
 
+/** Nabídka newsletteru hned pod články dne; odběratel ji nevidí. */
+function renderNewsletter() {
+  const host = document.getElementById('hnNewsletter');
+  if (!host || jeOdberatel()) return;
+  host.innerHTML = newsletterBoxHtml({ id: 'nlHome', titulek: NABIDKA.titulek });
+  wireNewsletterBox(host.querySelector('.nl-box'), 'home');
+}
+
 async function init() {
   renderModuleNav('home');
   renderMastheadDate();
   renderFooter();
+  renderNewsletter();
   const json = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
   const [art, debaty, hlasy, ind, okr] = await Promise.all([
     json('data/articles.json'), json('data/hlasy-debaty.json'), json('data/hlasy.json'),

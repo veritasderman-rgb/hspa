@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Newsletter: přehled týdne v pátek · HSPA Monitor</title>
-<meta name="description" content="Jednou týdně, zpravidla v pátek v 11:00: nové články, jeden indikátor s číslem, co se v datech pohnulo a co se chystá. Bez sledovacích pixelů, odhlášení jedním klikem. Přihlášení a archiv minulých čísel.">
+<meta name="description" content="Jednou týdně, zpravidla v pátek v 11:00: nové články, jeden indikátor s číslem, co se v datech pohnulo a co se chystá. Zdarma, odhlášení jedním klikem. Přihlášení a archiv minulých čísel.">
 <link rel="stylesheet" href="src/styles.min.css">
 <link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
   <link rel="canonical" href="https://www.skorezdravotnictvi.cz/newsletter" data-seo-injected="1">
@@ -62,14 +62,32 @@
 <main id="content">
   <div class="nlp-wrap">
 
-    <section class="ed-hero ed-hero-slim" aria-labelledby="nlpHeroHeadline">
+    <section class="ed-hero ed-hero-slim" id="prihlaseni" aria-labelledby="nlpHeroHeadline">
       <div class="ed-hero-content">
         <div class="ed-kicker">O projektu · Newsletter</div>
-        <h1 class="ed-hero-headline" id="nlpHeroHeadline">Jednou týdně to podstatné z českého zdravotnictví. Web sledovat nemusíte.</h1>
+        <h1 class="ed-hero-headline" id="nlpHeroHeadline">V pátek v 11 víte, co se ve zdravotnictví změnilo</h1>
         <p class="ed-hero-lead">
-          Na webu vychází nový článek každý den a sledujeme <span data-stat="totalIndicators">kolem 250</span> indikátorů. Newsletter je filtr: zpravidla v pátek v 11:00 vám pošle stručný přehled toho, co za týden stojí za pozornost, s čísly a odkazy na zdroje.
+          Tři nebo čtyři texty a jedno číslo týdne, přečtete za pět minut. K odběru hned dostanete celý kurz <a href="kurz.html">Jak funguje české zdravotnictví</a>, 16 modulů s videi. Zdarma, odhlášení jedním klikem.
         </p>
-        <p class="nlp-hero-cta"><a class="nlp-btn" href="#prihlaseni">Přihlásit se k odběru</a> <a class="nlp-link" href="#archiv">Podívat se na minulá čísla</a></p>
+              <!--
+        Stejná logika jako formulář v patičce (submitNewsletterSignup →
+        /api/subscribe → Brevo), jen s vlastními ID (patička používá
+        #newsletterForm) a source 'newsletter-page'. Wiruje src/newsletter-page.js.
+      -->
+      <div class="newsletter-form-slot">
+        <form class="newsletter-form" id="nlpForm">
+          <label for="nlpEmail" class="sr-only">E-mail</label>
+          <input type="email" id="nlpEmail" name="email" placeholder="vase@email.cz" autocomplete="email" required>
+          <button type="submit" class="newsletter-submit">Chci odebírat</button>
+          <div class="sr-only" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" value=""></label></div>
+        </form>
+        <label class="newsletter-consent">
+          <input type="checkbox" id="nlpConsent" required>
+          <span>Souhlasím se zasíláním newsletteru na tento e-mail. <a href="#osobni-udaje">Co s adresou děláme</a></span>
+        </label>
+        <p class="newsletter-status" id="nlpStatus" role="status" aria-live="polite"></p>
+      </div>
+        <p class="nlp-hero-cta"><a class="nlp-link" href="#archiv">Podívat se na minulá čísla</a></p>
       </div>
     </section>
 
@@ -106,34 +124,13 @@
       </ul>
       <p class="nlp-sub">Tři předměty z minulých čísel, ať vidíte styl:</p>
       <ul class="nlp-subjects">
-        <li>76 farmaceutů na 100 000 — méně než celé okolí</li>
+        <li>8 let zdraví, nebo 14,6? Eurostat mění otázku</li>
+        <li>Čtyři z pěti diabetiků prošli chřipku bez vakcíny</li>
         <li>Milion ošetření záchrankou, přežití zástavy zaostává</li>
-        <li>Šetření stížnosti trvá 270 dní místo zákonných 120</li>
       </ul>
     </section>
 
-    <section class="nlp-section nlp-signup" id="prihlaseni" aria-labelledby="nlpSignupH">
-      <div class="ed-kicker">Přihlášení k odběru</div>
-      <h2 class="nlp-h" id="nlpSignupH">Zadejte e-mail a v pátek máte přehled v schránce</h2>
-
-      <!--
-        Stejná logika jako formulář v patičce (submitNewsletterSignup →
-        /api/subscribe → Brevo), jen s vlastními ID (patička používá
-        #newsletterForm) a source 'newsletter-page'. Wiruje src/newsletter-page.js.
-      -->
-      <div class="newsletter-form-slot">
-        <form class="newsletter-form" id="nlpForm">
-          <label for="nlpEmail" class="sr-only">E-mail</label>
-          <input type="email" id="nlpEmail" name="email" placeholder="vase@email.cz" autocomplete="email" required>
-          <button type="submit" class="newsletter-submit">Přihlásit se</button>
-          <div class="sr-only" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" value=""></label></div>
-        </form>
-        <label class="newsletter-consent">
-          <input type="checkbox" id="nlpConsent" required>
-          <span>Souhlasím se zasíláním novinek a se zpracováním e-mailu výhradně pro tento účel (<a href="#osobni-udaje">jak s ním zacházíme</a>).</span>
-        </label>
-        <p class="newsletter-status" id="nlpStatus" role="status" aria-live="polite"></p>
-      </div>
+    <section class="nlp-section" aria-labelledby="osobni-udaje">
 
       <h3 class="nlp-h3" id="osobni-udaje">Jak to funguje s vašimi údaji</h3>
       <ul class="nlp-list nlp-list-compact">
@@ -143,7 +140,7 @@
         <li><strong>Kdo s tím pomáhá:</strong> rozesílku zajišťuje služba Brevo (Francie, EU) jako zpracovatel. Adresu nikomu dalšímu nedáváme ani neprodáváme.</li>
         <li><strong>Jak dlouho:</strong> do odhlášení. Odhlásit se můžete jedním klikem v patičce každého vydání; poté adresa zůstane jen na seznamu odhlášených, aby vám už nic nepřišlo.</li>
         <li><strong>Vaše práva:</strong> můžete chtít vědět, co o vás máme, údaje opravit nebo smazat. Stačí napsat na e-mail výše. Stížnost můžete podat u <a href="https://uoou.gov.cz" target="_blank" rel="noopener">Úřadu pro ochranu osobních údajů</a>.</li>
-        <li>Žádné sledovací pixely a žádné sdílení s reklamními sítěmi.</li>
+        <li><strong>Co měříme:</strong> Brevo nám ukáže, kdo číslo otevřel a na který odkaz klikl. Podle toho vybíráme témata. S reklamními sítěmi nic nesdílíme.</li>
       </ul>
     </section>
 

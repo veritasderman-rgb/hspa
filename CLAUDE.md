@@ -139,6 +139,7 @@ git push -u origin claude/<branch>
 │   ├── article-visuals.js      ← AV designsystem (timeline, bar, table, flow, counter)
 │   ├── article-toc.js          ← Table of Contents na stránkách clanek-*.html
 │   ├── article-share.js        ← Sdílecí pásek pod článkem (nativní share + intenty, bez cookies)
+│   ├── newsletter-box.js       ← Přihláška k newsletteru uvnitř článků, na titulní straně a na poplatcích (texty nabídky: NABIDKA v newsletter-signup.js)
 │   ├── glossary-inline.js      ← Inline rozbalovací definice termínů v textu
 │   ├── glosar.js               ← Stránka glosáře (vyhledávání, abeceda)
 │   ├── hspa-prehled.js         ← HSPA matrix renderer
