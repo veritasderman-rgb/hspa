@@ -349,7 +349,7 @@ test('mapping oecd_sdmx2: každý záznam má agency, dataflow, version a dims; 
   }
   assert.equal(m.cezarsky_rez_pct.scale, 0.1);
   assert.equal(m.farmaceuti_per_100k.scale, 100);
-  // vydaje_prevence_pct je záměrně neaktivované (viz `_blocked` v mappingu) — aktivace je redakční rozhodnutí.
-  assert.ok(m.vydaje_prevence_pct._blocked, 'vydaje_prevence_pct má zůstat blokované');
+  assert.equal(m.vydaje_prevence_pct.version, '1.1');
+  assert.equal(m.vydaje_prevence_pct._blocked, undefined);
   assert.equal(m.lekari_vzdelani_v_zahranici.round, 1);
 });
