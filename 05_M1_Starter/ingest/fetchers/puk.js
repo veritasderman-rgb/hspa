@@ -378,6 +378,25 @@ export function pickLatestStripLine(stripLines, variant = null) {
   return null;
 }
 
+/**
+ * Chirurgické stránky PUK (od podzimu 2026 Chart.js) nesou národní referenční hodnotu po letech
+ * v objektu refMap, u akutních výkonů v refMapA. Klíč "1" je celé sledované období, ne rok.
+ * Čte se jen pole std_mort z tohoto národního objektu, data jednotlivých nemocnic nikdy.
+ * @param {string|null} variant — '5' = akutní výkony, jinak plánované / bez rozlišení
+ */
+export function extractRefMapSeries(html, variant = null) {
+  const jmeno = variant === '5' && /\brefMapA\s*=/.test(html) ? 'refMapA' : 'refMap';
+  const m = new RegExp(`\\b${jmeno}\\s*=\\s*(\\{[^;]*\\})\\s*;`).exec(String(html));
+  if (!m) return [];
+  let mapa;
+  try { mapa = JSON.parse(m[1]); } catch { return []; }
+  return Object.entries(mapa)
+    .filter(([rok]) => /^20\d{2}$/.test(rok))
+    .map(([rok, v]) => ({ year: Number(rok), value: Number.parseFloat(String(v?.std_mort ?? '').replace(',', '.')) }))
+    .filter(x => Number.isFinite(x.value))
+    .sort((a, b) => a.year - b.year);
+}
+
 const REGION_PATTERNS = [
   { canonical: 'Praha', patterns: ['Hlavní město Praha', 'Praha'] },
   { canonical: 'Středočeský', patterns: ['Středočeský kraj', 'Středočeský'] },
@@ -762,6 +781,19 @@ export async function fetchPuk() {
         }
       }
 
+      // 0c) Chart.js stránky chirurgie: národní řada v refMap / refMapA
+      const refRada = extractRefMapSeries(html, ind.stripline_variant ?? null);
+      if (refRada.length > 0) {
+        const posledni = refRada[refRada.length - 1];
+        Object.assign(result, { value_national: posledni.value, unit: '%', year: posledni.year, trend: refRada, status: 'ok' });
+        logEntry.national_strategy = 'refmap';
+        logEntry.trend_count = refRada.length;
+        console.log(`  PUK ${ind.id}: ok (refMap ${posledni.value}%, year=${posledni.year}, trend=${refRada.length} let)`);
+        log.push(logEntry);
+        indicators.push(result);
+        continue;
+      }
+
       // 1) Nejdřív zkusíme CanvasJS inline data (PUK preferovaný vzor)
       const canvasResult = extractCanvasJsSeries(html, ind.series_name);
       if (canvasResult.value !== null) {
@@ -806,6 +838,8 @@ export async function fetchPuk() {
     log.push(logEntry);
     indicators.push(result);
   }
+  // „ok“ v logu = získaná hodnota, ne jen stažená stránka.
+  for (const l of log) l.value_ok = indicators.find(i => i.id === l.id)?.value_national != null;
 
   writeCache(CACHE_FILE, { fetched_at, indicators });
   appendScrapingLog('puk', log, fetched_at);
@@ -827,7 +861,7 @@ export function appendScrapingLog(source, runLog, fetched_at) {
     source,
     fetched_at,
     indicator_count: runLog.length,
-    ok_count: runLog.filter(l => l.attempts?.some(a => a.ok) && !l.parse_error).length,
+    ok_count: runLog.filter(l => (l.value_ok ?? l.attempts?.some(a => a.ok)) && !l.parse_error).length,
     items: runLog,
   });
   // Keep last 30 runs to bound file size
