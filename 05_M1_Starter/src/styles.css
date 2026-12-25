@@ -8179,6 +8179,8 @@ body.nl-popup-open .scroll-top-btn {
 .nl-box-h { margin: 0 0 8px !important; font: 700 22px/1.25 var(--serif) !important; color: var(--ink) !important; }
 .nl-box-text { margin: 0 0 14px !important; font: 15px/1.5 var(--sans) !important; color: var(--ink) !important; }
 .nl-box .newsletter-consent { font-size: 13px; }
+/* display: flex u formuláře by jinak přebilo atribut hidden po úspěšném přihlášení. */
+.nl-box [hidden] { display: none; }
 .nl-box .newsletter-status:empty { display: none; }
 .newsletter-status a, .nl-popup-status a { color: var(--ink); font-weight: 600; }
 @media (max-width: 600px) { .nl-box { padding: 18px 16px 14px; margin: 28px 0; } .nl-box-h { font-size: 20px !important; } }
