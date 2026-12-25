@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-25
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-25
+    creation_phase: zadani-vydavatele
+    form: article
+    primary_sources_count: 11
+    visual_elements_count: 2
+    notes: "Vanocni special na zadani vydavatele. CISLA: (1) adresar datanzis.uzis.gov.cz precten 25. 12. 2026: 215 souboru CSV mimo archiv, 210 s datem v roce 2026, 101 s datem od 1. 11. 2026; posledni SSS-04-01 zdravotnicka technika 18. 12. 2026 13:00. (2) prohlidky PPS-08-03: 5 111 230 / 8 886 675 = 57,5 % (2025), 46,7 % (2020), 49,5 % (2019). (3) kolorektum PPS-02-01: 32,5 % (2024), 36,1 % (2025), OECD 43 %. (4) mamografie PPS-01-01: 62,4 % (2025), OECD 56 %. (5) demence PPS-08-06: 9,6 % (2021), 20,9 % (2025), 377 049 lidi. (6) cekani na TOKS+ kolonoskopii PPS-02-07: 61,2 dne (2019), 84,2 dne (2024), prosty prumer ctvrtleti; soubor z 18. 3. 2026 konci 4. ctvrtletim 2024. (7) sluch PPS-06-01 97,5 %, PPS-06-02 26,1 % (2025). (8) HLY 65: 8,0 CR, 10,3 EU (2024, Eurostat). (9) CMP 9,92 % (2024) a 10,55 % (2025), AMI 4,66 % (2025), NR-05-01. (10) objednani online 19,62 % (2024), 31,27 % (2026), EU 43,86 %. (11) stare adresy data.mzcr.cz: ctyri screeningove soubory 404, NR-05-01 vraci kopii s Last-Modified 31. 10. 2025, overeno 25. 12. 2026. (12) PiVo 1 477 271 hodnot: SZU, zprava za rok 2024."
+    limits: "Datum souboru v adresari neznamena novy obsah, jen posledni nahrani; text to rika. Rust pokryti prohlidkami a delka cekani na kolonoskopii nejsou spojene pricinne. Absence lhuty v ceskem standardu prevzata z overeni fulltextem Vestniku 22/2025 v clanku o kolonoskopii (14. 9. 2026)."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Na prohlídky chodíme víc než dřív. Pod stromek prosíme termíny · HSPA Monitor</title>
+<meta name="description" content="Preventivní prohlídku u praktika má za poslední dva roky 57,5 % dospělých, před covidem to bylo 49,5 %. Kdo při ní ale dostane pozitivní test na rakovinu střeva, čekal podle posledních dat na kolonoskopii v průměru 84 dní. Vánoční bilance z otevřených dat a čtyři přání, u kterých je napsané i jméno adresáta.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Na prohlídky chodíme víc než dřív. Pod stromek prosíme termíny">
+<meta property="og:description" content="Preventivní prohlídku u praktika má za poslední dva roky 57,5 % dospělých, před covidem to bylo 49,5 %. Kdo při ní ale dostane pozitivní test na rakovinu střeva, čekal podle posledních dat na kolonoskopii v průměru 84 dní. Vánoční bilance z otevřených dat a čtyři přání, u kterých je napsané i jméno adresáta.">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="Prevence">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Na prohlídky chodíme víc než dřív. Pod stromek prosíme termíny",
+  "description": "Preventivní prohlídku u praktika má za poslední dva roky 57,5 % dospělých, před covidem to bylo 49,5 %. Kdo při ní ale dostane pozitivní test na rakovinu střeva, čekal podle posledních dat na kolonoskopii v průměru 84 dní. Vánoční bilance z otevřených dat a čtyři přání, u kterých je napsané i jméno adresáta.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "cs",
+  "articleSection": "Prevence",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://www.skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://www.skorezdravotnictvi.cz/clanek-vanocni-bilance-2026.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Přeskočit na hlavní obsah</a>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Prevence</span>
+        <span class="article-tag article-tag-muted">vánoční bilance · preventivní prohlídky · screening · otevřená data</span>
+      </div>
+      <h1 class="article-title">Na prohlídky chodíme víc než dřív. Pod stromek prosíme termíny</h1>
+      <p class="article-deck">
+        Preventivní prohlídku u praktika má za poslední dva roky 57,5 % dospělých, před covidem to bylo 49,5 %. Kdo při ní ale dostane pozitivní test na rakovinu střeva, čekal podle posledních dat na kolonoskopii v průměru 84 dní. Vánoční bilance z otevřených dat a čtyři přání, u kterých je napsané i jméno adresáta.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">26. prosince 2026</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">5 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        Poslední dárek přišel v pátek 18. prosince v jednu hodinu odpoledne. Ústav zdravotnických informací a statistiky (ÚZIS) nahrál na svůj server soubor o zdravotnické technice, 28 megabajtů tabulek o tom, kde v Česku stojí jaký přístroj. Mašli neměl a nikdo o něm nenapsal. V adresáři otevřených dat leží takových souborů 215, archiv nepočítáme, a 101 z nich nese datum z letošního listopadu nebo prosince. Vánoce jsou dobrá chvíle je rozbalit.
+      </p>
+
+      <h3>K praktikovi přišlo pět milionů dospělých</h3>
+      <p>
+        Začneme tím, co se povedlo. <a href="indicator.html?id=prohlidka_prakticky_lekar">Preventivní prohlídku u praktického lékaře</a> mělo za poslední dva roky 5 111 230 dospělých, tedy 57,5 %. Před covidem, v roce 2019, to bylo 49,5 %. Pandemie podíl srazila na 46,7 % a od té doby každý rok roste.
+      </p>
+      <p>
+        S prohlídkami přibývají i testy. <a href="indicator.html?id=screening_kolorektalni">Screening rakoviny tlustého střeva</a> loni pokryl 36,1 % lidí od 50 do 74 let. O rok dřív to bylo 32,5 % a za celou řadu od roku 2011 nikdy víc než 34,2 %. Průměr zemí OECD je 43 %, takže doháníme, a letos už se pozvánka týká i pětačtyřicátníků. <a href="indicator.html?id=screening_mamograficky">Mamograf</a> zachytil 62,4 % žen od 50 do 69 let, víc než v průměru OECD (56 %). A krátký <a href="indicator.html?id=zachyt_demence_65_80">test paměti</a> v ordinaci praktika podstoupilo 377 049 lidí mezi 65 a 80 lety, každý pátý. V roce 2021 to nebyl ani každý desátý.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avVbH">
+        <figcaption class="av-figure-h" id="avVbH">Dospělí s preventivní prohlídkou u praktika za poslední dva roky (%)</figcaption>
+        <ol class="av-bar-compare av-bar-compare-list" data-max="60">
+          <li class="av-bar-row" data-value="49.5" data-label="2019" data-display="49,5"></li>
+          <li class="av-bar-row" data-value="46.7" data-label="2020" data-display="46,7"></li>
+          <li class="av-bar-row" data-value="46.8" data-label="2021" data-display="46,8"></li>
+          <li class="av-bar-row" data-value="49.8" data-label="2022" data-display="49,8"></li>
+          <li class="av-bar-row" data-value="52.5" data-label="2023" data-display="52,5"></li>
+          <li class="av-bar-row" data-value="55.4" data-label="2024" data-display="55,4"></li>
+          <li class="av-bar-row av-bar-row-highlight" data-value="57.5" data-label="2025" data-display="57,5"></li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> ÚZIS, NZIS Open, sada PPS-08-03, obyvatelé od 18 let; výpočet HSPA Monitoru, staženo 25. 12. 2026.</p>
+      </figure>
+
+      <h3>Po pozitivním testu začíná fronta</h3>
+      <p>
+        Test na skryté krvácení ve stolici se dělá doma a zabere pár minut. Když vyjde pozitivně, má následovat kolonoskopie. <a href="indicator.html?id=cekaci_doba_toks_kolonoskopie">Čekalo se na ni</a> v roce 2024 v průměru 84 dní, v roce 2019 to bylo 61. Evropské doporučení mluví o 31 dnech od odeslání k vyšetření. České číslo běží už od testu, na den přesně se tedy srovnat nedají, a kolik lidí mezitím onemocnělo vážněji, z něj nepoznáte.
+      </p>
+      <p>
+        O roce 2025 nevíme nic. Soubor o čekání nahrál ÚZIS naposledy letos v březnu a končí posledním čtvrtletím roku 2024. Počet otestovaných lidí za loňský rok přitom veřejný je.
+      </p>
+      <p>
+        Podobně se systém loučí s dětmi. V porodnici má <a href="indicator.html?id=screening_sluchu_novorozenci">screening sluchu</a> 97,5 % novorozenců. Druhé vyšetření kolem pátých narozenin má v datech <a href="indicator.html?id=screening_sluchu_5let">26,1 % dětí</a>. Do porodnice přijde vyšetření za dítětem, v pěti letech si o něj musí rodič říct.
+      </p>
+
+      <h3>V pětašedesáti zbývá osm zdravých let</h3>
+      <p>
+        Člověk, kterému je v Česku pětašedesát, může čekat <a href="indicator.html?id=nadeje_doziti_zdravi_65">osm let bez zdravotního omezení</a>. Průměr Evropské unie je 10,3 roku. Číslo stojí na tom, jak lidé v průzkumu sami popisují svoje potíže, ale ten odstup zůstává velký.
+      </p>
+      <p>
+        Nemocnice si vedou různě. Po <a href="indicator.html?id=mortalita_inhosp_ami">infarktu</a> v nich loni zemřelo 4,66 % pacientů, výrazně pod průměrem OECD. Po <a href="indicator.html?id=mortalita_inhosp_cmp">mrtvici</a> 10,55 %, o rok dřív to bylo 9,92 %. Je to první zhoršení po čtyřech letech poklesu. Jeden rok ještě není trend, za rok se na stejné číslo podíváme znovu.
+      </p>
+
+      <h3>Stát se přestěhoval a novou adresu nechal ve dveřích</h3>
+      <p>
+        Otevřená data jsou v českém zdravotnictví lepší, než se o nich mluví. Jenže letos se stěhovala, z adresy data.mzcr.cz na datanzis.uzis.gov.cz. Čtyři soubory o screeningu dnes na staré adrese hlásí, že stránka neexistuje. To je ta lepší varianta. Soubor o hospitalizacích se odtamtud stáhne bez řečí, jen je to kopie z 31. října 2025. Na nové adrese leží verze z letošního 10. prosince.
+      </p>
+      <p>
+        Víme to, protože staré adresy měl v sobě i náš web. Při předvánoční kontrole jsme prošli všech 271 indikátorů a 27 z nich přepočítali. U některých jsme ukazovali loňské číslo, u kapavky dokonce chybnou řadu. Stalo se nám to, i když s těmi soubory pracujeme skoro denně. Studentovi nebo novináři, který si soubor stáhne jednou, se to stane taky a nedozví se to.
+      </p>
+      <p>
+        A jsou data, která se nepřestěhovala, protože veřejná nikdy nebyla. Za rok 2024 šlo do státního systému <a href="https://szu.gov.cz/wp-content/uploads/2025/08/voda_2024.pdf" target="_blank" rel="noopener">1 477 271 hodnot o pitné vodě</a>. Výsledky pro svoji obec v nich nenajdete, vychází celostátní souhrn v PDF.
+      </p>
+
+      <h3>Čtyři přání s adresátem</h3>
+      <figure class="av-figure av-figure-wide" aria-labelledby="avVpH">
+        <figcaption class="av-figure-h" id="avVpH">Co bychom rádi za rok škrtli</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead><tr><th scope="col">Přání</th><th scope="col">Komu</th><th scope="col">Jak poznáme, že se splnilo</th></tr></thead>
+            <tbody>
+              <tr class="av-row-highlight"><th scope="row">Lhůta na kolonoskopii po pozitivním testu</th><td>ministerstvo zdravotnictví a zdravotní pojišťovny</td><td>český standard screeningu dnes žádnou lhůtu neuvádí; stačí jedna věta a čtvrtletně zveřejněné čekání, včetně roku 2025</td></tr>
+              <tr><th scope="row">Přesměrování starých adres dat a seznam změn</th><td>ÚZIS a ministerstvo zdravotnictví</td><td>odkaz na data.mzcr.cz dovede na dnešní soubor</td></tr>
+              <tr><th scope="row">Pitná voda po obcích</th><td>ministerstvo zdravotnictví, správce systému</td><td>starosta si najde výsledky pro svůj vodovod</td></tr>
+              <tr><th scope="row">Termín přes internet</th><td>ordinace a nemocnice</td><td>letos se <a href="indicator.html?id=objednani_k_lekari_online">online objednalo</a> 31,3 % lidí, předloni 19,6 %; evropský průměr je 43,9 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> Věstník MZ 22/2025 (standard screeningu), adresáře ÚZIS, SZÚ, Eurostat (objednání k lékaři v posledních třech měsících, lidé 16–74 let).</p>
+      </figure>
+      <p>
+        Žádné z těch přání nepotřebuje novou nemocnici ani nový zákon o zdravotním pojištění. První se týká lidí, kteří udělali přesně to, co po nich chceme: došli si na prohlídku, vzali si test domů a odevzdali vzorek. Přijde jim výsledek. Měl by v něm být i termín.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=prohlidka_prakticky_lekar"><strong>Pokrytí preventivní prohlídkou u praktického lékaře</strong></a> — 57,5 % (2025, ÚZIS)</li>
+        <li><a href="indicator.html?id=screening_kolorektalni"><strong>Pokrytí kolorektálním screeningem (50–74)</strong></a> — 36,1 % (2025, ÚZIS)</li>
+        <li><a href="indicator.html?id=cekaci_doba_toks_kolonoskopie"><strong>Čekací doba na kolonoskopii po pozitivním testu</strong></a> — 84,2 dne (2024, ÚZIS)</li>
+        <li><a href="indicator.html?id=nadeje_doziti_zdravi_65"><strong>Naděje dožití ve zdraví v 65 letech</strong></a> — 8,0 roku (2024, Eurostat)</li>
+      </ul>
+      <p>Související: <a href="clanek-cekani-na-kolonoskopii.html">Pozitivní test, pak 84 dní čekání</a> · <a href="kolonoskopie.html">Kolonoskopie po okresech</a> · <a href="ochrana-zdravi.html">Ochrana veřejného zdraví v datech</a></p>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Primární zdroje dat</h5>
+        <ul class="article-sources-list">
+          <li><strong>ÚZIS ČR — adresář otevřených dat NZIS Open</strong>, počty a data souborů přečteny 25. 12. 2026. <a href="https://datanzis.uzis.gov.cz/" target="_blank" rel="noopener">datanzis.uzis.gov.cz ↗</a></li>
+          <li><strong>ÚZIS ČR — preventivní prohlídky, dvouleté pokrytí (PPS-08-03).</strong> <a href="https://datanzis.uzis.gov.cz/data/PPS-08-PREVENCE/PPS-08-03/Otevrena-data-PPS-08-03-preventivni-prohlidky-pokryti.csv" target="_blank" rel="noopener">CSV ↗</a></li>
+          <li><strong>ÚZIS ČR — screening kolorektálního karcinomu, pokrytí (PPS-02-01).</strong> <a href="https://datanzis.uzis.gov.cz/data/PPS-02-KRK/PPS-02-01/Otevrena-data-PPS-02-01-kolorektum-screening-pokryti-populace.csv" target="_blank" rel="noopener">CSV ↗</a></li>
+          <li><strong>ÚZIS ČR — čekací doba na kolonoskopii po pozitivním testu (PPS-02-07)</strong>, období 2019 až 2024, soubor z 18. 3. 2026; roční hodnota je prostý průměr čtyř čtvrtletí. <a href="https://datanzis.uzis.gov.cz/data/PPS-02-KRK/PPS-02-07/Otevrena-data-PPS-02-07-kolorektum-cekaci-doba.csv" target="_blank" rel="noopener">CSV ↗</a></li>
+          <li><strong>ÚZIS ČR — mamografický screening, pokrytí (PPS-01-01).</strong> <a href="https://datanzis.uzis.gov.cz/data/PPS-01-MAMO/PPS-01-01/Otevrena-data-PPS-01-01-mamografie-screening-pokryti-populace.csv" target="_blank" rel="noopener">CSV ↗</a></li>
+          <li><strong>ÚZIS ČR — screening demence u praktika (PPS-08-06) a screening sluchu (PPS-06-02).</strong> <a href="https://datanzis.uzis.gov.cz/data/PPS-08-PREVENCE/PPS-08-06/Otevrena-data-PPS-08-06-screening-demence-prakticky-lekar.csv" target="_blank" rel="noopener">demence ↗</a> · <a href="https://datanzis.uzis.gov.cz/data/PPS-06-SLUCH/PPS-06-02/Otevrena-data-PPS-06-02-sluch-screening-pokryti-populace.csv" target="_blank" rel="noopener">sluch ↗</a></li>
+          <li><strong>ÚZIS ČR — hospitalizační případy (NR-05-01)</strong>, úmrtnost po infarktu a mrtvici, výpočet HSPA Monitoru. <a href="https://datanzis.uzis.gov.cz/data/NR-05-NRHOSP/NR-05-01/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz" target="_blank" rel="noopener">CSV ↗</a></li>
+          <li><strong>Eurostat — léta prožitá ve zdraví v 65 letech a objednání k lékaři přes internet (isoc_ci_ac_i).</strong> <a href="https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_ac_i/default/table" target="_blank" rel="noopener">ec.europa.eu ↗</a></li>
+          <li><strong>Státní zdravotní ústav — Zpráva o kvalitě pitné vody v ČR za rok 2024.</strong> <a href="https://szu.gov.cz/wp-content/uploads/2025/08/voda_2024.pdf" target="_blank" rel="noopener">szu.gov.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Standardy</h5>
+        <ul class="article-sources-list">
+          <li><strong>Ministerstvo zdravotnictví — Program screeningu kolorektálního karcinomu, Věstník 22/2025.</strong> <a href="https://mzd.gov.cz/wp-content/uploads/2025/12/Vestnik-MZD_22-2025.pdf" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>Evropská komise — European guidelines for quality assurance in colorectal cancer screening and diagnosis (2010)</strong>, doporučení 3.16. <a href="https://op.europa.eu/en/publication-detail/-/publication/e1ef52d8-8786-4ac4-9f91-4da2261ee535" target="_blank" rel="noopener">op.europa.eu ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Datum souboru v adresáři říká, kdy byl nahrán, ne kolik v něm přibylo. Růst počtu prohlídek a délku čekání na kolonoskopii uvádíme vedle sebe, příčinnou souvislost z těchto dat vyvodit nejde.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
