@@ -14,25 +14,25 @@
       "source_url": "https://www.nzip.cz/data/1781-preventivni-prohlidky-prakticti-lekari-stomatologove-otevrena-data"
     },
     "prohlidka_prakticky_lekar": {
-      "nzip_id": 1781,
-      "slug": "preventivni-prohlidky-prakticti-lekari-stomatologove-otevrena-data",
-      "mode": "microdata_coverage",
+      "_note": "PPS-08-03 Preventivní prohlídky: dvouleté pokrytí (agregovaná sada). SUM(pocet_vysetrenych)/SUM(populace) pro vek_nazev_2 = 18 let a více. Nahradilo 25. 12. 2026 mikrodata PPS-08-01, která končí rokem 2023. Ověřeno: 2023 = 52,5 (dřív 52,6 ze vzorku), 2025 = 5 111 230 / 8 886 675 = 57,5.",
+      "csv_url": "https://datanzis.uzis.gov.cz/data/PPS-08-PREVENCE/PPS-08-03/Otevrena-data-PPS-08-03-preventivni-prohlidky-pokryti.csv",
+      "mode": "aggregate_ratio",
       "year_col": "rok",
-      "id_col": "id_pacient",
-      "age_col": "vek",
-      "min_age": 18,
-      "coverage_window": 2,
-      "flag_col": "preventivni_prohlidka_PL",
-      "flag_value": "1",
-      "trend_years": 5,
+      "num_col": "pocet_vysetrenych",
+      "denom_col": "populace",
+      "filters": [
+        {
+          "col": "vek_nazev_2",
+          "value": "18 let a více"
+        }
+      ],
+      "trend_years": 8,
       "decimals": 1,
-      "source_name": "ÚZIS · NZIS — preventivní prohlídky (otevřená data NZIP)",
-      "source_url": "https://www.nzip.cz/data/1781-preventivni-prohlidky-prakticti-lekari-stomatologove-otevrena-data"
+      "source_name": "ÚZIS ČR — NZIS Open, preventivní prohlídky u praktického lékaře: dvouleté pokrytí (PPS-08-03)",
+      "source_url": "https://datanzis.uzis.gov.cz/data/PPS-08-PREVENCE/PPS-08-03/Otevrena-data-PPS-08-03-preventivni-prohlidky-pokryti.csv"
     },
     "deti_ambulantni_psychiatrie": {
-      "_note": "OIS-04-03 Ambulantní péče v psychiatrii. SUM(pocet_pacientu) WHERE vek_kod=66000019 (0–19 let) za rok; součet přes kraje poskytovatele, pohlaví a skupiny diagnóz (pacient může být započten víckrát). Ověřeno živě 2026-12-16: 2024 = 66 954.",
-      "dist_id": 65,
-      "file": "Otevrena-data-OIS-04-03-ambulantni-pece-psychiatrie.csv",
+      "_note": "OIS-04-03 Ambulantní péče v psychiatrii. SUM(pocet_pacientu) WHERE vek_kod=66000019 (0–19 let) za rok; součet přes kraje poskytovatele, pohlaví a skupiny diagnóz (pacient může být započten víckrát). Ověřeno živě 2026-12-16: 2024 = 66 954. Od 25. 12. 2026 se čte z datanzis.uzis.gov.cz: kopie na data.mzcr.cz zůstala na stavu z října 2025.",
       "mode": "aggregate_sum",
       "year_col": "rok",
       "value_col": "pocet_pacientu",
@@ -41,12 +41,11 @@
       "trend_years": 10,
       "decimals": 0,
       "source_name": "ÚZIS ČR · Psychiatrická péče (NZIS) — otevřená data OIS-04-03",
-      "source_url": "https://data.mzcr.cz/data/distribuce/65/Otevrena-data-OIS-04-03-ambulantni-pece-psychiatrie.csv"
+      "source_url": "https://datanzis.uzis.gov.cz/data/OIS-04-NISDZ/OIS-04-03/Otevrena-data-OIS-04-03-ambulantni-pece-psychiatrie.csv",
+      "csv_url": "https://datanzis.uzis.gov.cz/data/OIS-04-NISDZ/OIS-04-03/Otevrena-data-OIS-04-03-ambulantni-pece-psychiatrie.csv"
     },
     "hospitalizace_deti_psychiatrie_akutni": {
-      "_note": "OIS-04-01 Akutní péče — psychiatrie. SUM(pocet_hospitalizaci) WHERE vek_kod=66000019 (do 20 let), všechny obory a způsoby ukončení. Ověřeno živě 2026-12-16: 2024 = 5 058.",
-      "dist_id": 264,
-      "file": "Otevrena-data-OIS-04-01-akutni-pece-psychiatrie.csv",
+      "_note": "OIS-04-01 Akutní péče — psychiatrie. SUM(pocet_hospitalizaci) WHERE vek_kod=66000019 (do 20 let), všechny obory a způsoby ukončení. Ověřeno živě 2026-12-16: 2024 = 5 058. Od 25. 12. 2026 se čte z datanzis.uzis.gov.cz: kopie na data.mzcr.cz zůstala na stavu z října 2025.",
       "mode": "aggregate_sum",
       "year_col": "rok",
       "value_col": "pocet_hospitalizaci",
@@ -55,7 +54,8 @@
       "trend_years": 10,
       "decimals": 0,
       "source_name": "ÚZIS ČR · Psychiatrická péče (NZIS) — otevřená data OIS-04-01",
-      "source_url": "https://data.mzcr.cz/data/distribuce/264/Otevrena-data-OIS-04-01-akutni-pece-psychiatrie.csv"
+      "source_url": "https://datanzis.uzis.gov.cz/data/OIS-04-NISDZ/OIS-04-01/Otevrena-data-OIS-04-01-akutni-pece-psychiatrie.csv",
+      "csv_url": "https://datanzis.uzis.gov.cz/data/OIS-04-NISDZ/OIS-04-01/Otevrena-data-OIS-04-01-akutni-pece-psychiatrie.csv"
     },
     "rehospitalizace_schizofrenie_30d": {
       "_note": "Indikátor MERRPS č. 17 Re-hospitalizace lidí s duševním onemocněním. Hodnota = sloupec podil u řádku diagnoza '3.a. Schizofrenie (F20)' a ukazatel 'Procentuální podíl rehospitalizací do 30 dní…'. Řada před 2013 má zlom (20,2 → 13,8), trend proto od 2013. Soubor končí rokem 2021. Ověřeno živě 2026-12-16: 2021 = 15,6.",

@@ -812,6 +812,15 @@ export function buildIndicator(card, { seed, oecdSummary, eurostatSummary } = {}
     if (extracted) actualSourceType = 'oecd';
   }
 
+  // Pojistka proti návratu do minulosti: když zdroj vrátí starší rok, než už kontrakt drží
+  // (zapomenutá kopie datasetu na staré adrese), novější hodnota zůstává. Stalo se v prosinci
+  // 2026: ÚZIS přestěhoval sady na datanzis.uzis.gov.cz a data.mzcr.cz drží stav z října 2025.
+  if (extracted && Number.isFinite(extracted.year) && Number.isFinite(seed?.year) && extracted.year < seed.year) {
+    console.warn(`[transform] ${card.id}: zdroj vrací rok ${extracted.year}, kontrakt už má ${seed.year}, nechávám kontrakt`);
+    extracted = null;
+    actualSourceType = primaryType;
+  }
+
   // Posledni fallback: seed (M1 hodnoty)
   const value = extracted?.value ?? seed?.value ?? null;
   const year = extracted?.year ?? seed?.year ?? null;

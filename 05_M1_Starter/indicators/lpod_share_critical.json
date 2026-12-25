@@ -13,7 +13,7 @@
       "format": "csv_zip",
       "endpoint": "https://prehledy.sukl.cz/hsz/v1/nedostupne-lp?platOd=2020-01-01&platDo=2030-12-31",
       "schema_url": "https://opendata.sukl.cz/soubory/MR_datove_rozhrani20230301.csv",
-      "catalog_url": "https://opendata.sukl.cz/?q=katalog/hlaseni-o-uvedeni-preruseni-ukonceni-obnoveni-dodavek-leciveho-pripravku-na-trh",
+      "catalog_url": "https://opendata.sukl.gov.cz/katalog-otevrenych-dat/hlaseni-o-uvedeni-preruseni-ukonceni-obnoveni-dodavek-leciveho-pripravku-na-trh",
       "note": "Čitatel: různé kódy SÚKL s požadavkem typu 2, jejichž platnost (platOd až platDo) zahrnuje daný den. API vrací i ukončené požadavky, jen když se zadají parametry platOd a platDo (k 12. 11. 2026 1 379 záznamů typu 2, nejstarší od 4. 6. 2024). Jmenovatel: různé kódy SÚKL s dodávkou (typ pohybu D, počet balení větší než 0) v DIS-13 za 12 měsíců. Hodnoty: 31. 12. 2024 243 / 9 751 = 2,5 %; 31. 12. 2025 344 / 9 815 = 3,5 %; 31. 10. 2026 499 / 9 909 = 5,0 %. Otevřený feed Market report (mr.zip) příznak omezené dostupnosti nenese, proto se nepoužívá.",
       "license": "Veřejně přístupná data SÚKL, bez registrace; podmínky CC-BY 4.0 (uveden zdroj SÚKL)",
       "dataset": "SÚKL — API nedostupných léčivých přípravků (požadavky typu 2 „OOP (omezená dostupnost) - povinný pro lékárny a distributory“) pro čitatel; SÚKL Open Data DIS-13 pro jmenovatel",
@@ -26,7 +26,7 @@
     "fallback": {
       "type": "sukl_dis13_reg13",
       "endpoint": "https://opendata.sukl.cz/soubory/DIS13/DIS13_{YYYYMM}v01.csv",
-      "catalog_url": "https://opendata.sukl.cz/?q=katalog/dis-13",
+      "catalog_url": "https://opendata.sukl.gov.cz/katalog-otevrenych-dat/dis-13",
       "note": "DIS-13 (distribuční hlášení, katalog opendata.sukl.cz/?q=katalog/dis-13) a REG-13 (hlášení držitelů registrace, opendata.sukl.cz/?q=katalog/reg-13) — měsíční datasety s objemem dodávek na trh, kódování CP1250; pokud je objem 0 po dobu > 30 dní u dříve aktivního přípravku, lze odvodit faktický výpadek i bez explicitního LPOD příznaku. Ověřeno 16. 8. 2026 (poslední dostupný soubor DIS13_202607v01.csv)."
     },
     "regional": {

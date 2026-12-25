@@ -37,7 +37,7 @@ import { pscToKraj } from '../ingest/fetchers/sukl.js';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REGIONS_PATH = path.join(ROOT, 'data', 'regions.json');
 
-const SUKL_CATALOG = 'https://opendata.sukl.cz/?q=katalog/seznam-lekaren';
+const SUKL_CATALOG = 'https://opendata.sukl.gov.cz/katalog-otevrenych-dat/seznam-lekaren';
 const CSU_DATA = 'https://data.csu.gov.cz/api/dotaz/v1/data/vybery';
 const CSU_KATALOG = 'https://data.csu.gov.cz/api/katalog/v1';
 const UA = { 'User-Agent': 'ZdraveCesko-HSPA/1.0' };
@@ -220,14 +220,14 @@ async function main() {
   ds.regions = ds.regions.map(r => ({ ...r, value: round1(krajCnt[r.code] / krajPop[r.code] * 100000) }));
   ds.source = {
     name: `SÚKL — Seznam lékáren (stav k ${snapshotDate}); populace ČSÚ (průměr ${period})`,
-    url: 'https://opendata.sukl.cz/?q=katalog/seznam-lekaren',
+    url: 'https://opendata.sukl.gov.cz/katalog-otevrenych-dat/seznam-lekaren',
   };
   // Top-level note se renderuje na detailu indikátoru (src/indicator.js) —
   // musí popisovat AKTUÁLNÍ metodiku a závěry, ne předchozí PSČ-odhad.
   ds.note = `Výpočet: SÚKL Seznam lékáren (vč. OOVL, stav k ${snapshotDate}), každá lékárna přiřazena okresu přes ČSÚ číselník obcí (bez PSČ heuristik); jmenovatel průměrná populace okresů ${period} (ČSÚ úmrtnostní tabulky, Px). Krajská čísla = součet okresů, celorepublikový průměr odpovídá živému indikátoru. Nejvyšší hustotu mají Královéhradecký, Jihomoravský a Zlínský kraj, nejnižší Ústecký, Středočeský a Liberecký — Středočeský kraj je specifický spádovostí do pražských lékáren. Indikátor je context_dependent: ČR má hustotu pod průměrem OECD, ale to automaticky neznamená horší dostupnost — viz Dánsko (~17/100k) s plně regulovanou sítí.`;
   ds.okresy = {
     source: 'SÚKL — Seznam lékáren (vč. OOVL); obce→okres dle ČSÚ číselníku; populace ČSÚ úmrtnostní tabulky (Px)',
-    source_url: 'https://opendata.sukl.cz/?q=katalog/seznam-lekaren',
+    source_url: 'https://opendata.sukl.gov.cz/katalog-otevrenych-dat/seznam-lekaren',
     period: `${snapshotDate} / populace ⌀ ${period}`,
     note: `Počet aktivních lékáren a odloučených oddělení výdeje léčiv (OOVL) dle SÚKL k ${snapshotDate} na 100 000 obyvatel okresu (populace = průměr ${period} z okresních úmrtnostních tabulek ČSÚ). Krajská čísla jsou spočtena týmž výpočtem — součet okresů přesně odpovídá krajům. Celorepublikový průměr ${countryAvg} odpovídá živému indikátoru (${contract ? contract.value : '—'}).`,
     fetched_at: new Date().toISOString().slice(0, 10),

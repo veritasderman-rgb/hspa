@@ -1,7 +1,7 @@
 // SÚKL · OpenData fetcher (M12 — lékárny).
 //
 // SÚKL každý měsíc publikuje ZIP archiv se seznamem aktivních lékáren v ČR
-// na https://opendata.sukl.cz/?q=katalog/seznam-lekaren. Jeden řádek =
+// na https://opendata.sukl.gov.cz/katalog-otevrenych-dat/seznam-lekaren. Jeden řádek =
 // jedna lékárna; sloupce dle datového rozhraní LEKARNY_datove_rozhrani20230401.csv:
 //
 //   NAZEV, KOD_PRACOVISTE, KOD_LEKARNY, ICZ, ICO,
@@ -205,7 +205,7 @@ export async function fetchSukl(opts = {}) {
   const aggregated = aggregateLekarny(lekarny, krajPopulace);
   writeCache(AGG_CACHE, {
     generated_at: new Date().toISOString(),
-    source: 'https://opendata.sukl.cz/?q=katalog/seznam-lekaren',
+    source: 'https://opendata.sukl.gov.cz/katalog-otevrenych-dat/seznam-lekaren',
     ...aggregated,
   });
 
@@ -213,7 +213,7 @@ export async function fetchSukl(opts = {}) {
   return { fromCache, aggregated };
 }
 
-const CATALOG_URL = 'https://opendata.sukl.cz/?q=katalog/seznam-lekaren';
+const CATALOG_URL = 'https://opendata.sukl.gov.cz/katalog-otevrenych-dat/seznam-lekaren';
 
 /**
  * Zjistí aktuální URL ZIPu se seznamem lékáren z katalogové stránky SÚKL.
@@ -222,7 +222,7 @@ const CATALOG_URL = 'https://opendata.sukl.cz/?q=katalog/seznam-lekaren';
  */
 export async function discoverLekarnyUrl(fetchImpl) {
   const html = await fetchWithRetry(CATALOG_URL, { fetchImpl, parse: 'text' });
-  const m = html.match(/href="(https?:\/\/opendata\.sukl\.cz\/soubory\/[^"]*LEKARNY[^"]*\.(?:zip|csv))"/i);
+  const m = html.match(/href="(https?:\/\/opendata\.sukl\.(?:gov\.)?cz\/soubory\/[^"]*LEKARNY\d{8}\.(?:zip|csv))"/i);
   if (!m) throw new Error(`SÚKL katalog: odkaz na LEKARNY soubor nenalezen (${CATALOG_URL})`);
   return m[1];
 }
