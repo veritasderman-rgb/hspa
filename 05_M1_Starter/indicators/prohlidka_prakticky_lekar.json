@@ -4,16 +4,15 @@
   "area": "Procesy",
   "domain": "Preventivní péče",
   "subdomain": "Prevence dospělých",
-  "definition": "Podíl pojištěnců 18 a více let, kteří absolvovali preventivní prohlídku u praktického lékaře v doporučeném 2letém intervalu (zákon 48/1997 Sb. + vyhláška 70/2012 Sb.).",
+  "definition": "Podíl obyvatel ve věku 18 a více let, kteří absolvovali preventivní prohlídku u praktického lékaře v doporučeném 2letém intervalu (zákon 48/1997 Sb. + vyhláška 70/2012 Sb.).",
   "unit": "%",
   "direction": "higher_is_better",
   "data_source": {
     "primary": {
       "type": "nzip_opendata",
-      "nzip_id": 1781,
-      "dataset": "PPS-08-01",
-      "url": "https://www.nzip.cz/data/1781-preventivni-prohlidky-prakticti-lekari-stomatologove-otevrena-data",
-      "note": "NZIP otevřená data PPS-08-01 (data.mzcr.cz/distribuce/380), mikrodata 1 osoba/rok. Indikátor = 2leté pokrytí osob 18+ (microdata_coverage, okno 2 roky per id_pacient, věkový filtr ≥18) podle definice doporučeného 2letého intervalu. Soubor ~185 MB → fetch ročně. Ověřeno 2026-06-10: 52,6 % (2023) ≈ dřívější seed 53,7 %."
+      "dataset": "PPS-08-03",
+      "url": "https://datanzis.uzis.gov.cz/data/PPS-08-PREVENCE/PPS-08-03/Otevrena-data-PPS-08-03-preventivni-prohlidky-pokryti.csv",
+      "note": "ÚZIS NZIS Open PPS-08-03, dvouleté pokrytí preventivní prohlídkou. Agregovaná sada: součet pocet_vysetrenych / populace pro vek_nazev_2 = 18 let a více. Nahradila mikrodata PPS-08-01 (končila rokem 2023, výpočet ze vzorku)."
     }
   },
   "benchmark_source": {
@@ -28,13 +27,13 @@
     "ÚZIS",
     "MZČR"
   ],
-  "method_notes": "Vypočteno z pacientských mikrodat NRHZS (data.mzcr.cz, dataset PPS-08-01): pro každý rok podíl osob 18+, které měly vykázanou preventivní prohlídku u praktického lékaře v daném nebo předchozím roce (doporučený 2letý interval). Hrubý podíl bez věkové standardizace. Hodnoty za roky 2019–2023 odhadnuty z reprezentativního vzorku datové sady (přesnost cca ±0,2 p. b.). Není přímo srovnatelné mezinárodně — různé země mají odlišné systémy primární péče (gatekeeping vs. open access).",
+  "method_notes": "Hodnota 2025 = 57,5 %: 5 111 230 vyšetřených z 8 886 675 obyvatel ve věku 18 a více let, úplná agregovaná sada PPS-08-03. Dosavadní hodnoty 2019–2023 byly odhad ze vzorku mikrodat PPS-08-01 (rok 2023: 52,6 %, úplná data 52,5 %). Přepočteno 25. 12. 2026 stejnou metodou, kterou vyšly dřívější roky; podrobný rozpad níže je za dřívější rok, u něj uvedený. Vypočteno z pacientských mikrodat NRHZS (data.mzcr.cz, dataset PPS-08-01): pro každý rok podíl osob 18+, které měly vykázanou preventivní prohlídku u praktického lékaře v daném nebo předchozím roce (doporučený 2letý interval). Hrubý podíl bez věkové standardizace. Hodnoty za roky 2019–2023 odhadnuty z reprezentativního vzorku datové sady (přesnost cca ±0,2 p. b.). Není přímo srovnatelné mezinárodně — různé země mají odlišné systémy primární péče (gatekeeping vs. open access).",
   "limitations": "Indikátor zachycuje účast, nikoli kvalitu prohlídky (rozsah vyšetření, doporučená doplňková péče). Kontext: ČR má vysokou registrovanost u praktického lékaře, ale nízkou aktivní účast v prevenci.",
-  "patient_story": "Praktický lékař, čtvrteční odpoledne, paní Nováková (47) přichází na preventivní prohlídku (nárok jednou za 2 roky). „Měřím vám tlak, krevní obraz, glykémie, cholesterol, vyšetřím vás. Doporučím mamograf, kolonoskopii doporučí gastrolog.\" Pacientka odchází s několika doporučeními. Tahle scéna se v Česku odehraje u 54 % dospělých ve dvouletém cyklu — o málo víc než polovina.\n\nPokrytí preventivní prohlídkou u praktického lékaře v ČR je 54 % dospělé populace ve dvouletém intervalu (ÚZIS, NRHZS — preventivní prohlídky, 2023). Mezinárodně srovnatelný indikátor chybí (různé systémy primární péče). Trend mírně roste (2019: 51 %, 2023: 54 %), s propadem v pandemickém roce 2020 (48 %). Rozdíly mezi věkovými skupinami jsou menší, než se čeká: 18–34 let 53 %, 35–54 let 50 % (nejnižší — produktivní věk prohlídku odkládá), 55–74 let 58 %, 75+ 54 %. Mezi pohlavími: ženy 55 %, muži 52 %.\n\nStrukturálně český systém má povinnou preventivní prohlídku zakotvenou v zákoně 48/1997 Sb. (jednou za 2 roky, dospělí 18+, hrazená pojišťovnou), s definovaným obsahem (anamnéza, fyzikální vyšetření, krevní obraz, biochemie, prevenční doporučení). Praktici prohlídku vykazují, ale aktivně nevolají pacienty. Pojišťovny vědí, kdo dlouho nebyl, ale adresné pozvánky posílají jen sporadicky.\n\nPreventivní prohlídka je vstupní brána ke všem dalším screeningům a včasné diagnostice chronických nemocí. Politické páky: adresné pozvánky pojišťovny (SMS, mail, push notifikace v eHealth aplikaci); kapitační platba praktikovi za skutečně provedenou prohlídku (ne jen za registraci pacienta); večerní a sobotní termíny pro pracující; rozšířený obsah prohlídky o screeningové testy (HbA1c, OGTT, lipidogram, FOBT, popř. PSA). Indikátor v HSPA dashboardu sleduje účast v preventivní prohlídce jako klíčový ukazatel přístupnosti primární péče.",
+  "patient_story": "Praktický lékař, čtvrteční odpoledne, paní Nováková (47) přichází na preventivní prohlídku (nárok jednou za 2 roky). „Měřím vám tlak, krevní obraz, glykémie, cholesterol, vyšetřím vás. Doporučím mamograf, kolonoskopii doporučí gastrolog.\" Pacientka odchází s několika doporučeními. Tahle scéna se v Česku odehraje u 57,5 % dospělých ve dvouletém cyklu.\n\nPokrytí preventivní prohlídkou u praktického lékaře v ČR je 57,5 % dospělé populace ve dvouletém intervalu (ÚZIS, NRHZS, sada PPS-08-03, 2025). Mezinárodně srovnatelný indikátor chybí (různé systémy primární péče). Pokrytí roste (2019: 49,5 %, 2023: 52,5 %, 2025: 57,5 %), s propadem v pandemických letech 2020 a 2021 (46,7 a 46,8 %). Rozdíly mezi věkovými skupinami jsou menší, než se čeká: 18–34 let 55,9 %, 35–54 let 54,3 % (nejnižší — produktivní věk prohlídku odkládá), 55–74 let 62,0 %, 75+ 59,8 %. Mezi pohlavími: ženy 59,5 %, muži 55,5 %.\n\nStrukturálně český systém má povinnou preventivní prohlídku zakotvenou v zákoně 48/1997 Sb. (jednou za 2 roky, dospělí 18+, hrazená pojišťovnou), s definovaným obsahem (anamnéza, fyzikální vyšetření, krevní obraz, biochemie, prevenční doporučení). Praktici prohlídku vykazují, ale aktivně nevolají pacienty. Pojišťovny vědí, kdo dlouho nebyl, ale adresné pozvánky posílají jen sporadicky.\n\nPreventivní prohlídka je vstupní brána ke všem dalším screeningům a včasné diagnostice chronických nemocí. Politické páky: adresné pozvánky pojišťovny (SMS, mail, push notifikace v eHealth aplikaci); kapitační platba praktikovi za skutečně provedenou prohlídku (ne jen za registraci pacienta); večerní a sobotní termíny pro pracující; rozšířený obsah prohlídky o screeningové testy (HbA1c, OGTT, lipidogram, FOBT, popř. PSA). Indikátor v HSPA dashboardu sleduje účast v preventivní prohlídce jako klíčový ukazatel přístupnosti primární péče.",
   "framework": "hspa",
   "dimension": "dostupnost",
   "verification_status": "verified",
-  "verified_at": "2026-06-10",
+  "verified_at": "2026-12-25",
   "literature": [
     {
       "pmid": "30699470",

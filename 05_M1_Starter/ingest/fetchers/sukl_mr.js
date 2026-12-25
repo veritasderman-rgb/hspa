@@ -2,7 +2,7 @@
 // léčivých přípravků na trh ("MR feed"). Slouží jako primární zdroj pro nový HSPA
 // indikátor `vypadky_leciv_aktivni` (počet aktuálně přerušených/ukončených LP).
 //
-// SÚKL feed: https://opendata.sukl.cz/?q=katalog/hlaseni-o-uvedeni-preruseni-ukonceni-obnoveni-dodavek-leciveho-pripravku-na-trh
+// SÚKL feed: https://opendata.sukl.gov.cz/katalog-otevrenych-dat/hlaseni-o-uvedeni-preruseni-ukonceni-obnoveni-dodavek-leciveho-pripravku-na-trh
 // ZIP archiv: https://opendata.sukl.cz/soubory/MR/mr.zip (cca 800 kB, denní update)
 // Datové rozhraní: https://opendata.sukl.cz/soubory/MR_datove_rozhrani20230301.csv
 //
@@ -529,7 +529,7 @@ export async function fetchSuklMr(opts = {}) {
     zip_sha256: feedMeta.zip_sha256 ?? null,
     reference_date: toIsoDate(referenceDate),
     rows_parsed: rows.length,
-    source: 'https://opendata.sukl.cz/?q=katalog/hlaseni-o-uvedeni-preruseni-ukonceni-obnoveni-dodavek-leciveho-pripravku-na-trh',
+    source: 'https://opendata.sukl.gov.cz/katalog-otevrenych-dat/hlaseni-o-uvedeni-preruseni-ukonceni-obnoveni-dodavek-leciveho-pripravku-na-trh',
   };
 
   // Plauzibilitní brána proti POSLEDNÍ DŮVĚRYHODNÉ hodnotě (cache nebo kontrakt),

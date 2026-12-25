@@ -230,3 +230,11 @@ test('extractRegionalBreakdown — partial returns empty without false positives
   assert.equal(r.strategy, 'partial-or-empty');
   assert.equal(Object.keys(r.by_region).length, 0);
 });
+
+test('PUK refMap: národní řada po letech, bez souhrnu za období a bez dat nemocnic', async () => {
+  const { extractRefMapSeries } = await import('../ingest/fetchers/puk.js');
+  const html = `<script>const rawData = [{"nazev":"X","g_val":9}]; const refMap = {"2024":{"std_mort":"6,53 %"},"1":{"std_mort":"7,14 %"},"2023":{"std_mort":"7,70 %"}}; const refMapA = {"2024":{"std_mort":"18,72 %"}};</script>`;
+  assert.deepEqual(extractRefMapSeries(html, '1'), [{ year: 2023, value: 7.7 }, { year: 2024, value: 6.53 }]);
+  assert.deepEqual(extractRefMapSeries(html, '5'), [{ year: 2024, value: 18.72 }]);
+  assert.deepEqual(extractRefMapSeries('<p>nic</p>'), []);
+});
