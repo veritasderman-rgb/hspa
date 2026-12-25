@@ -379,7 +379,7 @@ const PRIORITIES = [
     ],
     articles: [
       { href: '/clanek-rakovina-tlusteho-streva.html', title: 'Tichá epidemie. Proč Česko prohrává souboj s rakovinou střeva' },
-      { href: '/clanek-vydaje-prevence.html', title: 'Dvě a tři čtvrtě procenta. Proč Česko utrácí na prevenci málo' },
+      { href: '/clanek-vydaje-prevence.html', title: 'Prevence je zpět na průměru OECD. Preventabilní úmrtnost je nad EU' },
       { href: '/clanek-alkohol-spotreba.html', title: 'Česko vypije 10,6 litru čistého alkoholu na osobu a je sedmé v OECD' },
       { href: '/clanek-koureni.html', title: 'Šestnáct procent kouří denně. Česko kleslo pod průměr EU' },
     ],
@@ -424,7 +424,7 @@ const PRIORITIES = [
       { time: 'Rok 5', text: 'Onkologická prevence v rámci kontroly (skríning dutiny ústní)' },
     ],
     articles: [
-      { href: '/clanek-vydaje-prevence.html', title: 'Dvě a tři čtvrtě procenta. Proč Česko utrácí na prevenci málo' },
+      { href: '/clanek-vydaje-prevence.html', title: 'Prevence je zpět na průměru OECD. Preventabilní úmrtnost je nad EU' },
     ],
     strategies: ['zdravi_2030'],
     explainers: ['stomatologie_reforma_3', 'spoluucast_pacienta'],
