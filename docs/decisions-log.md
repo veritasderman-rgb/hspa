@@ -14,6 +14,7 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
   - three.js se načítá až dynamickým importem, když je stůl na dohled. Bez WebGL se plátno skryje a hra se dohraje tlačítky.
   - Postavy jsou typizované, bez podoby skutečných lidí.
 - **Oprava zastaralých čísel** v `data/vyhlaska-hra.json` podle dnešních indikátorů: náhrada kyčle 65 týdnů (bylo 118 dní), odklad péče kvůli čekací listině 14,2 % (byl medián 28 dní bez dohledatelného zdroje), prohlídky u praktika 57,5 % (bylo 52,6), dojezd ZZS 90,2 % (bylo 94,2), polypragmazie 46,6 % (bylo 51,2). Nevracet.
+- **Totéž v Modelu systému** (`data/system-model.json`): uzel Dostupnost péče a hrana o primární péči už neuvádějí medián 28 dní na specialistu ani 118 dní na kyčel a jejich srovnání s OECD (18 a 85 dní), protože se nepodařilo doložit. Nevracet.
 
 ## 2026-12-26 — Newsletter: jedna nabídka na celém webu, přihláška v textu, titulek článku jako první
 
