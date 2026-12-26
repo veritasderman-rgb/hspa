@@ -9,6 +9,7 @@ import { enhanceArticleRelated } from './article-related.js';
 import { enhanceArticleShare } from './article-share.js';
 import { enhanceArticleFeedback } from './article-feedback.js';
 import { trackHledani } from './analytics-event.js';
+import { vlozDoClanku } from './newsletter-box.js';
 import { enhanceSeriesNav, loadSeriesRegistry } from './series-nav.js';
 
 renderModuleNav('articles');
@@ -16,6 +17,7 @@ renderMastheadDate();
 populateWaffles();
 enhanceArticleVisuals();
 injectAiDisclaimer();
+vlozDoClanku().catch(() => {}); // přihláška k newsletteru v textu článku
 enhanceArticleToc(); // bezpečné: na hub stránce neudělá nic (chybí .article-page)
 loadGlossaryTerms().then(terms => enhanceInlineGlossary(terms)).catch(() => {});
 loadAndRenderArticles();
@@ -158,23 +160,33 @@ function injectAiDisclaimer() {
     const isGlosa = !!document.querySelector('meta[name="hspa-author"][content="ignac"]');
     if (isGlosa) {
       banner.innerHTML = `
-      <img class="ai-disclaimer-avatar" src="assets/authors/ignac-avatar.svg" width="48" height="48" alt="Ignác — AI glosátor" loading="lazy" style="width:48px;height:48px;border-radius:50%;flex:0 0 auto;align-self:flex-start">
+      <img class="ai-disclaimer-avatar" src="assets/authors/ignac-avatar.svg" width="48" height="48" alt="Ignác — AI glosátor" loading="lazy" style="width:36px;height:36px;border-radius:50%;flex:0 0 auto;align-self:flex-start">
       <span class="ai-disclaimer-text">
-        <strong>Glosa · názor. Autor: Ignác.</strong> AI glosátor skorezdravotnictvi.cz a alter ego Claude.ai, pojmenovaný po Ignáci Semmelweisovi, porodníkovi, který z čísel o úmrtnosti rodiček vyvodil, že si lékaři mají mýt ruce, a řekl jim to bez obalu. Ignác nepřináší nová data. Bere čísla z článku Florence a říká, co si o nich myslí. Je to názor, ne zjištění redakce, a jako každá AI se může splést. <a href="autor-ignac.html" style="white-space:normal">Kdo je Ignác a jaká má pravidla →</a> · <a href="https://github.com/veritasderman-rgb/hspa/issues" target="_blank" rel="noopener">Nahlásit chybu ↗</a>
+        <strong>Glosa, tedy názor. Píše Ignác, AI glosátor.</strong> Čísla bere z článku Florence, nová nepřidává. <a href="autor-ignac.html">Kdo je Ignác a jaká má pravidla</a> · <a href="https://github.com/veritasderman-rgb/hspa/issues" target="_blank" rel="noopener">Nahlásit chybu</a>
       </span>
     `;
-      breadcrumb.parentNode.insertBefore(banner, breadcrumb.nextSibling);
+      vlozByline(banner, breadcrumb);
       return;
     }
     banner.innerHTML = `
-      <img class="ai-disclaimer-avatar" src="assets/authors/florence-avatar-96.jpg" srcset="assets/authors/florence-avatar-96.jpg 96w, assets/authors/florence-avatar-192.jpg 192w" width="48" height="48" alt="Florence — AI autorka" loading="lazy" style="width:48px;height:48px;border-radius:50%;object-fit:cover;flex:0 0 auto;align-self:flex-start">
+      <img class="ai-disclaimer-avatar" src="assets/authors/florence-avatar-96.jpg" srcset="assets/authors/florence-avatar-96.jpg 96w, assets/authors/florence-avatar-192.jpg 192w" width="48" height="48" alt="Florence — AI autorka" loading="lazy" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:0 0 auto;align-self:flex-start">
       <span class="ai-disclaimer-text">
-        <strong>Autorka: Florence</strong> — AI agentka a spoluautorka skorezdravotnictvi.cz, pojmenovaná po Florence Nightingale, která jako jedna z prvních použila statistiku a graf (svůj „růžicový" diagram připomínající kompas), aby čísly a jejich grafickou interpretací přesvědčila vládu o reformě zdravotní péče. Florence je alter ego Claude.ai — prochází statistiky, generuje články a snaží se udržet prst na tepu doby tempem, které by pro člověka bylo vražedné. Jako každá AI se ale může splést, proto pod každou statistikou najdete odkaz na primární zdroj. <a href="autor-florence.html" style="white-space:normal">Chcete vědět víc o životě této úžasné ženy? Klikněte zde →</a> · <a href="https://github.com/veritasderman-rgb/hspa/issues" target="_blank" rel="noopener">Nahlásit chybu ↗</a>
+        <strong>Píše Florence, AI agentka.</strong> Každé číslo má odkaz na zdroj, přesto se může splést. <a href="autor-florence.html">Jak texty vznikají</a> · <a href="https://github.com/veritasderman-rgb/hspa/issues" target="_blank" rel="noopener">Nahlásit chybu</a>
       </span>
     `;
-    breadcrumb.parentNode.insertBefore(banner, breadcrumb.nextSibling);
+    vlozByline(banner, breadcrumb);
     return;
   }
+}
+
+/**
+ * Byline patří pod titulek, ne nad něj: na mobilu dřív zabrala s obálkou celou první
+ * obrazovku a čtenář z vyhledávače neviděl ani nadpis. Bez hlavičky zůstává u drobečku.
+ */
+function vlozByline(banner, breadcrumb) {
+  const hlavicka = document.querySelector('article.article-page .article-header');
+  if (hlavicka) hlavicka.insertAdjacentElement('beforeend', banner);
+  else breadcrumb.parentNode.insertBefore(banner, breadcrumb.nextSibling);
 }
 
 /**

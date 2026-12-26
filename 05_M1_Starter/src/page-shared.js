@@ -5,7 +5,7 @@ import { initSiteSearch } from './search.js';
 import { initNewsletterPopup } from './newsletter-popup.js';
 import { initAwarenessPopup } from './awareness-popup.js';
 import { initVedraPopup } from './vedra-popup.js';
-import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newsletter-signup.js';
+import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot, NABIDKA, poPrihlaseniHtml } from './newsletter-signup.js';
 
 /* ── Dark mode: brzká inicializace tématu ───────────────────────────────
    Nastaví data-theme z uložené volby co nejdřív (při načtení modulu), aby
@@ -349,9 +349,9 @@ export function renderFooter(el = document.getElementById('siteFooter')) {
     <aside class="newsletter-block" aria-labelledby="newsletterHead">
       <div class="newsletter-inner">
         <div class="ed-kicker">Newsletter</div>
-        <h3 class="newsletter-h" id="newsletterHead">Co se v dashboardu hýbe — bez spamu</h3>
+        <h3 class="newsletter-h" id="newsletterHead">${NABIDKA.titulek}</h3>
         <p class="newsletter-lead">
-          Krátký přehled, co je nového: které články vyšly, kde se data změnila, na čem se v projektu pracuje. 1× týdně, zpravidla v pátek. Bez sledovacích pixelů, bez sdílení s třetími stranami.
+          ${NABIDKA.text}
         </p>
 
         <!--
@@ -373,12 +373,12 @@ export function renderFooter(el = document.getElementById('siteFooter')) {
               placeholder="vase@email.cz"
               autocomplete="email"
               required>
-            <button type="submit" class="newsletter-submit">Přihlásit se</button>
+            <button type="submit" class="newsletter-submit">${NABIDKA.tlacitko}</button>
             ${HONEYPOT_HTML}
           </form>
           <label class="newsletter-consent">
             <input type="checkbox" id="nlConsent" required>
-            <span>Souhlasím se zasíláním novinek a se zpracováním e-mailu výhradně pro tento účel.</span>
+            <span>${NABIDKA.souhlasHtml}</span>
           </label>
           <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
         </div>
@@ -460,7 +460,8 @@ function wireNewsletterForm() {
     if (submitBtn) submitBtn.disabled = true;
     const result = await submitNewsletterSignup(email, 'footer', { consent: consent ? consent.checked : false, web: readHoneypot(form) });
     if (status) {
-      status.textContent = result.message;
+      if (result.ok) status.innerHTML = poPrihlaseniHtml(result.message);
+      else status.textContent = result.message;
       status.dataset.tone = result.ok ? 'info' : 'error';
     }
     if (result.ok) {

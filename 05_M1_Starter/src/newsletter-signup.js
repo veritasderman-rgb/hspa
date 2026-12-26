@@ -17,6 +17,36 @@ import { trackEvent } from './analytics-event.js';
 export const NEWSLETTER_ENDPOINT = '/api/subscribe';
 
 /**
+ * Společná nabídka všech formulářů. Musí být pravdivá: Brevo počítá otevření a prokliky,
+ * proto se nikde neslibuje „bez sledovacích pixelů“ (popis je na newsletter.html).
+ */
+export const NABIDKA = {
+  titulek: 'V pátek v 11 víte, co se ve zdravotnictví změnilo',
+  text: 'Tři nebo čtyři texty a jedno číslo týdne, přečtete za pět minut. K odběru hned dostanete celý kurz Jak funguje české zdravotnictví, 16 modulů s videi.',
+  tlacitko: 'Chci odebírat',
+  souhlasHtml: 'Souhlasím se zasíláním newsletteru na tento e-mail. Odhlásit se dá jedním klikem. <a href="newsletter.html#osobni-udaje">Co s adresou děláme</a>',
+};
+
+/** Klíč odemčeného kurzu; shodu s KLIC_ODEMCENO v src/kurz-engine.js hlídá test. */
+export const KLIC_KURZU = 'hspa-kurz-odemceno';
+const KLIC_POPUPU = 'zdrave-cesko/nl-popup';
+
+/** Po přihlášení kdekoli na webu: odemkne kurz a další nabídky newsletteru už neukazuje. */
+export function zapamatujPrihlaseni(storage) {
+  try {
+    storage?.setItem(KLIC_KURZU, '1');
+    const stav = JSON.parse(storage?.getItem(KLIC_POPUPU) || '{}');
+    storage?.setItem(KLIC_POPUPU, JSON.stringify({ ...stav, subscribed: true }));
+  } catch { /* úložiště nedostupné: přihláška platí, jen kurz zůstane zamčený */ }
+}
+
+/** Zpráva po přihlášení s odkazem na odemčený kurz. */
+export function poPrihlaseniHtml(zprava) {
+  const z = String(zprava ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  return `${z} <a href="kurz.html">Kurz máte odemčený, můžete začít →</a>`;
+}
+
+/**
  * Past na roboty: skryté pole `web`, které člověk nevidí ani do něj netabuje.
  * Vkládá se do všech přihlašovacích formulářů (patička, popup, newsletter.html);
  * server s vyplněným polem vrátí úspěch, ale do Breva nic nepošle.
@@ -103,6 +133,9 @@ export async function submitNewsletterSignup(email, source = 'web', { consent = 
       let detail = null;
       try { detail = await res.json(); } catch { /* tělo nemusí být JSON */ }
       trackEvent('newsletter_signup', { source: fullSource });
+      let uloziste = null;
+      try { uloziste = window.localStorage; } catch { /* zakázané úložiště */ }
+      zapamatujPrihlaseni(uloziste);
       return {
         ok: true,
         message: detail?.doi

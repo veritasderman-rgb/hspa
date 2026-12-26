@@ -13,19 +13,22 @@
 // 1× za návštěvu nezávisle na generické. 30denní stopka po zavření a
 // „subscribed = nikdy" jsou společné pro obě varianty.
 
-import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newsletter-signup.js';
+import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot, NABIDKA, poPrihlaseniHtml } from './newsletter-signup.js';
 
 const STORAGE_KEY = 'zdrave-cesko/nl-popup';
 const SESSION_KEY = 'zdrave-cesko/nl-popup-session';
 const DISMISS_DAYS = 30;
-const SHOW_DELAY_MS = 10000; // po ~10 s na stránce nabídneme newsletter
+// Karta zakrývá na mobilu třetinu obrazovky. Čtenář má napřed začít číst; v článcích,
+// kde nabídka stojí přímo v textu (src/newsletter-box.js), čeká karta déle.
+export const SHOW_DELAY_MS = 25000;
+export const SHOW_DELAY_CLANEK_MS = 60000;
 
 /** Výchozí (generické) texty karty. Herní varianta je přepíše. */
 export const DEFAULT_COPY = {
   kicker: 'Newsletter',
-  headline: 'Co se v dashboardu hýbe — bez spamu',
-  lead: 'Krátký přehled novinek: které články vyšly a kde se data změnila. 1× týdně, bez sledovacích pixelů.',
-  cta: 'Přihlásit se',
+  headline: NABIDKA.titulek,
+  lead: NABIDKA.text,
+  cta: NABIDKA.tlacitko,
 };
 
 function readState() {
@@ -82,6 +85,17 @@ export function shouldShowPopup(state = {}, now = Date.now(), session = {}, vari
   return true;
 }
 
+/** Přihlásil se už čtenář v tomhle prohlížeči? */
+export function jeOdberatel() {
+  return readState().subscribed === true;
+}
+
+/** Viděl čtenář box s přihláškou v textu? Pak už kartu nepotřebuje. */
+function boxVideny() {
+  const box = document.querySelector('.nl-box');
+  return !!box && box.getBoundingClientRect().top < window.innerHeight;
+}
+
 function readSession() {
   try {
     const raw = sessionStorage.getItem(SESSION_KEY);
@@ -132,9 +146,9 @@ export function initNewsletterPopup({ mode = 'timer' } = {}) {
     if (window.__awPopupActive || window.__vedraPopupActive) return;
     // Uživatel právě u patičky vidí stejný formulář inline — popup by ho jen
     // překryl. Nabídku už tedy zaregistroval, tuto stránku přeskočíme.
-    if (footerNewsletterVisible()) return;
+    if (footerNewsletterVisible() || boxVideny()) return;
     showPopup(DEFAULT_COPY, 'generic', 'popup');
-  }, SHOW_DELAY_MS);
+  }, document.querySelector('article.article-page') ? SHOW_DELAY_CLANEK_MS : SHOW_DELAY_MS);
 }
 
 /**
@@ -176,7 +190,7 @@ function showPopup(copy, variant, source) {
       </form>
       <label class="nl-popup-consent">
         <input type="checkbox" id="nlPopupConsent" required>
-        <span>Souhlasím se zasíláním novinek a se zpracováním e-mailu výhradně pro tento účel.</span>
+        <span>${NABIDKA.souhlasHtml}</span>
       </label>
       <p class="nl-popup-status" role="status" aria-live="polite"></p>
     </div>`;
@@ -238,12 +252,13 @@ function showPopup(copy, variant, source) {
     status.dataset.tone = 'info';
     submitBtn.disabled = true;
     const result = await submitNewsletterSignup(email, source, { consent: consent.checked, web: readHoneypot(form) });
-    status.textContent = result.message;
     status.dataset.tone = result.ok ? 'info' : 'error';
+    if (result.ok) status.innerHTML = poPrihlaseniHtml(result.message);
+    else status.textContent = result.message;
     if (result.ok) {
       // subscribed → popup se už nikdy neukáže; karta se po chvíli uklidí.
       writeState({ subscribed: true });
-      setTimeout(() => close(true), 3000);
+      setTimeout(() => close(true), 12000); // čas přečíst potvrzení a kliknout na kurz
     } else {
       submitBtn.disabled = false; // chyba → nechat uživatele zkusit znovu
     }

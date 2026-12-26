@@ -29,6 +29,8 @@
 .hn-viz-n span { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--ink-mut); margin-left: 8px; }
 .hn-viz-big .hn-viz-l { margin-top: 8px; font-family: var(--sans); font-size: 13px; color: var(--ink-mut); }
 .hn-lead-perex { font-size: 17px; line-height: 1.55; color: var(--ink); }
+/* Na mobilu zabral perex celou obrazovku a další články zůstaly schované. */
+@media (max-width: 600px) { .hn-lead-perex { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; } }
 .hn-lead-meta { margin-top: 14px; font-family: var(--sans); font-size: 13px; color: var(--ink-mut); }
 .hn-lead-meta a { color: var(--red); font-weight: 600; text-decoration: none; }
 .hn-lead-meta a:hover { text-decoration: underline; }

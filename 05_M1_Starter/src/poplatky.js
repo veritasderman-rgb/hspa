@@ -8,6 +8,8 @@
 import './analytics.js';
 import { trackNastroj } from './analytics-event.js';
 import { renderModuleNav, renderMastheadDate, renderFooter, renderRelatedTools, escapeHtml, renderErrorState } from './page-shared.js';
+import { newsletterBoxHtml, wireNewsletterBox } from './newsletter-box.js';
+import { jeOdberatel } from './newsletter-popup.js';
 import { findSituation, walk, validateData, buildLetter, VERDICT_LABELS } from './poplatky-engine.js';
 
 const state = { data: null, sit: null, answers: [] };
@@ -251,6 +253,11 @@ async function init() {
   renderModuleNav();
   renderMastheadDate();
   renderFooter();
+  const nl = document.getElementById('popNewsletter');
+  if (nl && !jeOdberatel()) {
+    nl.innerHTML = newsletterBoxHtml({ id: 'nlPoplatky', titulek: 'Pravidla poplatků se mění. Napíšeme vám, až se to stane' });
+    wireNewsletterBox(nl.firstElementChild, 'poplatky');
+  }
   renderRelatedTools('poplatky');
   initFulltext();
   try {
