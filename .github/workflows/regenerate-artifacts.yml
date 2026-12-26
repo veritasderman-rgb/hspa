@@ -96,48 +96,50 @@ jobs:
         run: node --test tests/generated-artifacts.test.js tests/diagnoza-index.test.js tests/css-min.test.js
 
       - name: Commit + push if changed
+        env:
+          SOUBORY: data/search-index.json data/diagnoza-index.json data/souvislosti.json src/styles.min.css
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/search-index.json data/diagnoza-index.json data/souvislosti.json src/styles.min.css; then
-            if [ "${{ github.event_name }}" != "push" ]; then
-              echo "Artefakty jsou v syncu — nic ke commitu."
-              exit 0
-            fi
-            # Vercel build obsahového merge přeskočil (scripts/vercel-ignore-build.sh)
-            # a čeká na commit od bota. Když regenerace nic nezměnila, pushne se
-            # prázdný commit — jinak by se obsah merge na web nedostal.
-            echo "Artefakty jsou v syncu — prázdný commit kvůli deployi."
-            git commit --allow-empty -m "chore(artefakty): beze změny, spouští deploy [skip regen]
+          # Push s retry: concurrency group serializuje jen běhy TOHOHLE
+          # workflow a běh navíc staví nad commitem, který ho spustil, ne nad
+          # špičkou mainu. Když mezitím main povyroste, artefakty se NErebasují,
+          # ale staví znovu nad čerstvým mainem. Rebase 26. 12. 2026 zahodil
+          # správný výsledek: .gitattributes (merge=generated) tiše vzal
+          # zastaralé soubory z mainu, běh skončil zeleně a web dostal HTML
+          # bez stylů (merge #1648 a #1649 dvacet sekund po sobě).
+          for attempt in 1 2 3 4 5; do
+            if git diff --quiet -- $SOUBORY; then
+              if [ "${{ github.event_name }}" != "push" ]; then
+                echo "Artefakty jsou v syncu — nic ke commitu."
+                exit 0
+              fi
+              # Vercel build obsahového merge přeskočil (scripts/vercel-ignore-build.sh)
+              # a čeká na commit od bota. Když regenerace nic nezměnila, pushne se
+              # prázdný commit — jinak by se obsah merge na web nedostal.
+              echo "Artefakty jsou v syncu — prázdný commit kvůli deployi."
+              git commit --allow-empty -m "chore(artefakty): beze změny, spouští deploy [skip regen]
 
           Generováno automaticky (.github/workflows/regenerate-artifacts.yml)."
-          else
-            git add data/search-index.json data/diagnoza-index.json data/souvislosti.json src/styles.min.css
-            git commit -m "chore(artefakty): přegenerováno po merge [skip regen]
+            else
+              git add $SOUBORY
+              git commit -m "chore(artefakty): přegenerováno po merge [skip regen]
 
           Generováno automaticky (.github/workflows/regenerate-artifacts.yml).
           Obsahové PR tyhle soubory nemění — viz CLAUDE.md, sekce
           Generované artefakty."
-          fi
-          # Push s retry: concurrency group serializuje jen běhy TOHOHLE
-          # workflow. Do main mezitím může commitnout kterýkoli jiný cron
-          # (GA4, newsletter, social, awareness) — a protože ty většinou
-          # nesahají na vstupy builderů, žádný další běh regenerace by se
-          # nespustil a artefakty by zůstaly zastaralé až do příští
-          # kvalifikované změny. Odmítnutý push proto zkoušíme znovu.
-          for attempt in 1 2 3 4 5; do
+            fi
             if git push origin HEAD:main; then
               echo "Push prošel na pokus $attempt."
               exit 0
             fi
-            echo "Pokus $attempt neprošel (nejspíš souběžný push). Rebasuji na origin/main…"
-            git fetch origin main
-            if ! git rebase origin/main; then
-              echo "Rebase konfliktuje — končím."
-              git rebase --abort || true
-              exit 1
-            fi
+            echo "Pokus $attempt neprošel (souběžný push). Stavím znovu nad čerstvým mainem…"
             sleep $((attempt * 2))
+            git fetch origin main
+            git reset --hard origin/main
+            npm ci
+            npm run build:generated
+            node --test tests/generated-artifacts.test.js tests/diagnoza-index.test.js tests/css-min.test.js
           done
           echo "Push neprošel ani po 5 pokusech."
           exit 1
