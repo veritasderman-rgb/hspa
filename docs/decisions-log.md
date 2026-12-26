@@ -6,6 +6,15 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2026-12-26 — Úhradová vyhláška: vyjednávací stůl ve 3D
+
+- **Co**: Na `vyhlaska.html` přibyl nad posuvníky stůl s 15 zástupci segmentů (`src/vyhlaska-stul.js`, scéna `src/vyhlaska-stul-scena.js`, styly `src/vyhlaska-stul.css`). Mince = 1 mld Kč, obrys = kolik chybí do požadavku, postoj zástupce = nálada z výpočtu hry. Centrové léky a zákonné položky leží na vedlejším stolku, protože se o nich nevyjednává.
+- **Pravidla**:
+  - Stůl je druhý pohled na tytéž posuvníky, ne druhá hra. Pravda je ve formuláři, stůl do něj zapisuje událostí `input`; vlastní výpočet v něm nesmí vzniknout (hlídá `tests/vyhlaska-stul.test.js`).
+  - three.js se načítá až dynamickým importem, když je stůl na dohled. Bez WebGL se plátno skryje a hra se dohraje tlačítky.
+  - Postavy jsou typizované, bez podoby skutečných lidí.
+- **Oprava zastaralých čísel** v `data/vyhlaska-hra.json` podle dnešních indikátorů: náhrada kyčle 65 týdnů (bylo 118 dní), odklad péče kvůli čekací listině 14,2 % (byl medián 28 dní bez dohledatelného zdroje), prohlídky u praktika 57,5 % (bylo 52,6), dojezd ZZS 90,2 % (bylo 94,2), polypragmazie 46,6 % (bylo 51,2). Nevracet.
+
 ## 2026-12-26 — Newsletter: jedna nabídka na celém webu, přihláška v textu, titulek článku jako první
 
 - **PR**: `claude/iterace-ctenost-newsletter`, třída C

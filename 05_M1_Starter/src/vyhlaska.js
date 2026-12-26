@@ -23,6 +23,7 @@ import { renderCampaignStepper } from './hra-stepper.js';
 import { armGameNewsletter } from './hra-newsletter.js';
 import { enhanceInlineGlossary } from './glossary-inline.js';
 import { initGlossaryPopover } from './glossary-popover.js';
+import { wireStul } from './vyhlaska-stul.js';
 
 let DOC = null;
 let SEGMENTS = [];
@@ -33,6 +34,7 @@ let HORIZON = 1; // projekce struktury: 1 | 5 | 10 | 20 let téže vyhlášky
 let NL = null; // herní newsletter (hra-newsletter.js)
 let GLOSS = null; // rozšířená hesla glosáře (aliasy) pro inline označení
 let verdictTracked = false;
+let STUL = null; // 3D pohled na tytéž posuvníky (vyhlaska-stul.js)
 
 const STRENGTH_LABEL = { weak: 'slabě', medium: 'středně', strong: 'silně' };
 const MOOD_CLASS = { boost: 'boost', agree: 'agree', grudging: 'grudging', no_deal: 'nodeal', protest: 'protest' };
@@ -508,6 +510,7 @@ function refresh() {
   SEGMENTS.forEach(s => updateSegmentUi(s, alloc, eff, ctx));
   renderEnvelope(alloc);
   renderResults(alloc);
+  STUL?.obnov(alloc);
   renderCampaignStepper('ministr');
 }
 
@@ -544,6 +547,19 @@ async function init() {
         const el = document.getElementById(`vh-${s.id}`);
         if (el && Number.isFinite(Number(saved[s.id]))) el.value = Number(saved[s.id]);
       }
+    }
+    const stul = document.getElementById('vhStul');
+    if (stul) {
+      STUL = wireStul(stul, {
+        segments: SEGMENTS, params: PARAMS, max: SLIDER_MAX,
+        // zápis jde přes posuvník formuláře: jeden stav, jeden výpočet
+        nastavPct: (id, pct) => {
+          const el = document.getElementById(`vh-${id}`);
+          if (!el) return;
+          el.value = String(pct);
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        },
+      });
     }
     refresh();
 
