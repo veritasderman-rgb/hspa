@@ -1,0 +1,44 @@
+name: NZIS průzkum (jednorázový, jen na větvi claude/nzis-pruzkum)
+# Hosty nzip.cz a datanzis.uzis.gov.cz nejsou z prostředí agenta dosažitelné. Vypíše katalog datových sad, nic necommituje.
+on:
+  push:
+    branches: [claude/nzis-pruzkum]
+permissions:
+  contents: read
+jobs:
+  katalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Katalog sad
+        run: |
+          mkdir -p out
+          cat > k.py <<'P'
+          import re, time, html, json, urllib.request, urllib.error
+          from concurrent.futures import ThreadPoolExecutor
+          def jdi(i):
+              u = f"https://www.nzip.cz/data/{i}"
+              for _ in range(2):
+                  try:
+                      t = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "ZdraveCesko-HSPA/1.0"}), timeout=30)
+                      s = t.read().decode("utf-8", "replace")
+                      n = html.unescape((re.search(r"<title>(.*?)</title>", s, re.S) or [0, ""])[1]).strip()
+                      l = sorted(set(re.findall(r'(?:https://datanzis\.uzis\.gov\.cz)?/?(?:data|res)/[^"\'\s<>]+\.(?:csv|csv\.gz|zip|xlsx|pdf)', s)))
+                      return {"id": i, "url": t.geturl(), "nazev": n, "soubory": l}
+                  except urllib.error.HTTPError as e:
+                      if e.code == 404: return None
+                  except Exception as e:
+                      err = str(e)
+                  time.sleep(2)
+              return {"id": i, "chyba": True}
+          with ThreadPoolExecutor(4) as p:
+              v = [x for x in p.map(jdi, range(1700, 3000)) if x]
+          json.dump(v, open("out/katalog.json", "w"), ensure_ascii=False, indent=0)
+          print(len(v))
+          P
+          python3 k.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: katalog
+          path: out
+          retention-days: 5
