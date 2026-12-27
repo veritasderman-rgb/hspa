@@ -276,6 +276,8 @@ npm run setup:git         # Merge driver pro generované soubory (běží i sám
 npm run validate:all      # Validuje indicators + strategies + explainers + prevention
 npm run pr:gate -- --base origin/main   # Třída PR (A/B/C) podle GOVERNANCE.md § 3 — co smí zmergovat editor a co čeká na vydavatele
 npm run ai:provoz -- check              # Kill switch: exit 1 = provoz pozastaveno, nic nepublikovat ani nemergovat
+npm run data:prooperovanost # Prooperovanost slinivky a plic z otevřených dat ÚZIS: stažení (~85 MB), výpočet v Pythonu, deset kol kontroly, zápis do indikátorů, krajů a článků
+npm run audit:vypocty     # Odkud jsou čísla na webu: skript, opis, dluh → docs/audit-vypocty.md
 npm run validate:pojistovny # Dataset Srovnávače pojišťoven (součást validate:all)
 npm run validate:prilepky # Dataset pozměňovacích návrhů mimo předmět zákona (součást validate:all)
 npm run data:ochrana-zdravi # Geoportál MZd (koupací vody, ARI/ILI, hlukové mapy) + ISIN + KAPR + NRNP + ČSÚ vodovody → data/ochrana-zdravi-extrakty.json, data/ochrana-zdravi.json, regions.json, indicators.json (~30 s)
@@ -387,6 +389,13 @@ tvorbě nové stránky/článku/coveru ho neřešíš ručně:**
   Závazné pravidlo: červená patří JEN hrotu střelky, zbytek je inkoust.
 
 ## Pravidla pro rozšiřování
+
+### Čísla počítá skript, nikdy model
+Každé číslo vzniklé výpočtem (součet, podíl, průměr, přepočet, standardizace) spočítal skript uložený
+v repu. Model píše skript a vysvětluje výsledek, sám nepočítá: velká data se mu do kontextu nevejdou
+a chybu by nikdo nezopakoval. Nové výpočty: `05_M1_Starter/ingest/vypocty/<id>/` (zadání, otisk vstupu,
+výpočet v Pythonu, druhý nezávislý přepočet, protokol), postup [`ingest/vypocty/README.md`](05_M1_Starter/ingest/vypocty/README.md).
+Původ všech čísel a dluhy: [`docs/audit-vypocty.md`](docs/audit-vypocty.md), hlídá `tests/vypocty.test.js`.
 
 ### Přidat nový indikátor
 1. Vytvoř `indicators/{id}.json` (metodická karta) — viz existující karty pro strukturu

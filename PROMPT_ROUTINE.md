@@ -110,6 +110,15 @@ za pár dní vyprázdnila. Přeskočený blok se zapíše do těla PR.
 **Nejistota je vždy lepší než falešná jistota.** Krátký, doložený článek překonává
 dlouhý a nepřesný. Lepší přesný flag než ukvapená oprava.
 
+### 2.0 Čísla počítá skript, ne model
+
+- Součet, podíl, průměr, přepočet na obyvatele ani standardizaci **nikdy nepočítej z hlavy ani
+  čtením tabulky v kontextu**. Napiš skript, spusť ho a do textu vezmi jeho výstup.
+- Nový výpočet z dat = složka `05_M1_Starter/ingest/vypocty/<id>/`: zadání, otisk vstupu, výpočet
+  v Pythonu, druhý nezávislý přepočet, protokol kontroly. Postup: `ingest/vypocty/README.md`.
+- Nový soubor v `data/` zapiš do `ingest/vypocty/registr.json`; metodická karta s výpočtem uvádí skript.
+- Článek, který srovnává kraje, má mapu krajů zapečenou z dat (`docs/conventions.md`).
+
 ### 2.1 Protokol PubMed + Consensus
 
 | Potřeba | Nástroj | Jak |
