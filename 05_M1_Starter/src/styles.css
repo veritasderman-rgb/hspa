@@ -9664,6 +9664,35 @@ footer.bottom .kafe-strip {
 }
 .av-figure-note strong { color: var(--ink); font-weight: 600; }
 
+/* ── Mapa krajů v článku (.av-kraj-mapa) ────────────────────────────────
+   Statické SVG zapečené skriptem (ingest/vypocty/prooperovanost/zapis.py).
+   Čtyři odstíny jedné barvy, světlý i tmavý motiv ověřen na kontrast. */
+.av-kraj-mapa { --km0: #8aaab1; --km1: #5f8b95; --km2: #3b6d79; --km3: #1a4a56; --kt0: #1f1a14; --kt1: #14110c; --kt2: #fff; --kt3: #fff; }
+:root[data-theme="dark"] .av-kraj-mapa { --km0: #4a6a71; --km1: #669099; --km2: #8db9c2; --km3: #c3e6ec; --kt0: #fff; --kt1: #0e0c08; --kt2: #14110c; --kt3: #14110c; }
+.av-kraj-mapa svg { display: block; width: 100%; height: auto; }
+.av-kraj-mapa path { stroke: var(--paper2); stroke-width: 2; stroke-linejoin: round; }
+.av-kraj-mapa path:hover { stroke: var(--ink); }
+.av-kraj-mapa .km-0 { fill: var(--km0); background: var(--km0); }
+.av-kraj-mapa .km-1 { fill: var(--km1); background: var(--km1); }
+.av-kraj-mapa .km-2 { fill: var(--km2); background: var(--km2); }
+.av-kraj-mapa .km-3 { fill: var(--km3); background: var(--km3); }
+.av-kraj-mapa .km-t0 { fill: var(--kt0); }
+.av-kraj-mapa .km-t1 { fill: var(--kt1); }
+.av-kraj-mapa .km-t2 { fill: var(--kt2); }
+.av-kraj-mapa .km-t3 { fill: var(--kt3); }
+.av-kraj-mapa text { text-anchor: middle; font-family: Inter, system-ui, sans-serif; pointer-events: none; }
+.av-kraj-mapa .km-jm { font-size: 10px; }
+.av-kraj-mapa .km-v { font-size: 16px; font-weight: 700; }
+.km-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 10px 0 0; padding: 0; font-family: Inter, system-ui, sans-serif; font-size: 0.8125rem; color: var(--ink); }
+.km-legenda li { display: flex; align-items: center; gap: 6px; margin: 0; }
+.km-legenda i { width: 14px; height: 14px; border-radius: 3px; }
+.av-kraj-mapa .av-figure-note { margin-top: 12px; }
+@media (max-width: 640px) {
+  .av-kraj-mapa .km-jm { display: none; }
+  .av-kraj-mapa .km-v { font-size: 25px; }
+}
+
+
 /* --- .av-timeline ------------------------------------------------- */
 .av-timeline {
   list-style: none;

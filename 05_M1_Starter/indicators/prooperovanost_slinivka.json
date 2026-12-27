@@ -1,0 +1,54 @@
+{
+  "id": "prooperovanost_slinivka",
+  "name": "Prooperovanost u rakoviny slinivky",
+  "area": "Procesy",
+  "domain": "Kvalita péče",
+  "subdomain": "Centralizace specializované péče",
+  "definition": "Podíl všech dospělých s rakovinou slinivky (C25), kterým byl nádor při primární léčbě odstraněn operací. Jmenovatel: všechny nádory s touto diagnózou v daném roce, včetně pokročilých a neurčených stadií. Čitatel: případy, u kterých je v primární léčbě vykázaný kód 51321, 51323 nebo 51327.",
+  "unit": "%",
+  "direction": "higher_is_better",
+  "data_source": {
+    "primary": {
+      "type": "onconet_otevrena_data",
+      "endpoint": "https://onconet.cz/cs/data/otevrena-data-diagnozy/",
+      "dataset": "ÚZIS ČR — otevřené datové sady o diagnostice a léčbě hlavních onkologických diagnóz (Národní onkologický registr propojený s Národním registrem hrazených zdravotních služeb)",
+      "dimensions": {
+        "rok": "rok diagnózy 2011–2024",
+        "stadium": "I–IV, neurčené",
+        "kraj": "kraj bydliště",
+        "vek": "desetileté skupiny"
+      },
+      "note": "Hodnota 2024 = 464 z 2694 nemocných, 95% interval 15,8 až 18,7 %. Počítá skript ingest/vypocty/prooperovanost/vypocet.py, celé znovu ho přepočítává kontrola.mjs, výsledky deseti kol kontroly jsou v protokol.md. Tabulka ke stažení: data/prooperovanost.csv."
+    }
+  },
+  "benchmark_source": {
+    "type": "narrative_only",
+    "code": "no_direct_benchmark",
+    "dataset": "Definice prooperovanosti se mezi zeměmi liší (kdo je ve jmenovateli, jaké operace se počítají), přímé srovnání proto neuvádíme. Pravidla: docs/metodika-centralizace.md.",
+    "value": null,
+    "url": null
+  },
+  "signal_thresholds": {
+    "good": 2,
+    "warn": 5
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "Ministerstvo zdravotnictví ČR",
+    "ÚZIS ČR",
+    "zdravotní pojišťovny",
+    "Česká onkologická společnost",
+    "centra vysoce specializované péče"
+  ],
+  "method_notes": "Vlastní výpočet HSPA Monitoru, ne úřední statistika. Přiřazení léčby k nádoru dělá ÚZIS algoritmem z výkonů vykázaných pojišťovnám. Zadání, pasti a otisk vstupu: ingest/vypocty/prooperovanost/. Lokální excize (kód 51329) se nepočítá, protože zahrnuje i výkony pro zánět; s ní by rok 2024 vyšel 18,2 %.",
+  "limitations": "1. **Administrativní data**: péče mimo veřejné pojištění a chybně vykázané výkony chybí. 2. **Jmenovatel** je o 1 až 6 % vyšší než počty, které registr zveřejňuje na portálu SVOD. 3. **Vyšší číslo není automaticky lepší**: s operacemi nesmí růst úmrtnost po nich. 4. **Neříká, kdo operován být měl**: rozhoduje rozsah nádoru, stav a přání nemocného. 5. **Centralizaci od 1. 9. 2026 data ještě nezachycují**, končí rokem 2024.",
+  "determinants": "**Stadium při diagnóze.** U rozšířeného nádoru se operuje jen výjimečně.\n\n**Cesta k chirurgovi.** Záleží, zda nález posoudí tým se zkušeným chirurgem, a kam nemocného pošle.\n\n**Věk a další nemoci.** Se stářím přibývá lidí, kteří by operaci neunesli.\n\n**Léčba před operací.** Chemoterapie může část nádorů zmenšit tak, že je lze odstranit.",
+  "importance": "Úmrtnost po operaci popisuje jen lidi, kteří se na sál dostali. Prooperovanost ukazuje, kolik jich to vůbec bylo. Na úrovni celé země jde proto o hlavní ukazatel, podle kterého půjde za pár let poznat, zda soustředění operací do center pomohlo.",
+  "patient_story": "Modelová situace. Pan Karel, šedesát osm let, se dozví, že má nádor slinivky. V roce 2024 slyšelo v Česku stejnou diagnózu 2 694 lidí a 464 z nich chirurgové nádor odstranili, tedy 17,2 %. U časných stadií I a II to bylo 49,4 %. Pan Karel se má proto zeptat, zda jeho nález posoudil mezioborový tým a zda u toho byl chirurg z centra.",
+  "related_indicators": [
+    "centralizace_cvsp_podil",
+    "mortalita_onkologicka"
+  ],
+  "framework": "hspa",
+  "dimension": "kvalita"
+}

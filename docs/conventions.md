@@ -171,6 +171,21 @@ Hodnota v `data/indicators.json` se `source.origin: "seed"` bez `verification_st
 - `npm run validate:claims` (součást `validate:all`, kontrola `ingest/validate-seed-claims.js`) odmítne nové tvrzení v `data/claims.json` s `relation: exact | derived`, které stojí na neověřeném seedu. Stávající případy drží baseline `data/seed-claims-baseline.json`, ta se smí jen zmenšovat (`node ingest/validate-seed-claims.js --update` po ověření indikátoru).
 - Covery článků berou graf jen z ověřených nebo živých indikátorů (`generate-article-cover.js`).
 
+### Čísla počítá skript, ne jazykový model
+
+Každé číslo, které vzniklo výpočtem (součet, podíl, průměr, přepočet na obyvatele, standardizace),
+spočítal skript uložený v repozitáři. Model skript napíše a výsledek vysvětlí, sám nepočítá ani
+neodhaduje. Nové výpočty jsou v Pythonu a mají zadání, otisk vstupu, výstup a druhý nezávislý
+přepočet; struktura a postup: [`ingest/vypocty/README.md`](../05_M1_Starter/ingest/vypocty/README.md).
+Nový soubor v `data/` musí mít záznam v `ingest/vypocty/registr.json`, jinak neprojde
+`tests/vypocty.test.js`. Stav celého webu: [`audit-vypocty.md`](audit-vypocty.md).
+
+### Krajská data rovnou s mapou
+
+Článek, který srovnává kraje, má mapu krajů (`.av-kraj-mapa`), ne jen tabulku. Mapu zapeče skript
+z dat: funkce `mapa()` v `ingest/vypocty/prooperovanost/zapis.py`. Přesná čísla s rozpětím
+nejistoty zůstávají v tabulce nebo grafu a hvězdička značí kraj, který se liší víc než náhodou.
+
 ### Scraped data
 
 Pokud data scrapnuté (např. plánované PUK, INDIKO), v UI **viditelný disclaimer**:
