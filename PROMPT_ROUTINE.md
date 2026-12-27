@@ -103,6 +103,9 @@ za pár dní vyprázdnila. Přeskočený blok se zapíše do těla PR.
   aktérů; K-Index jako obvinění (je to metrika rizikovosti smluvní praxe — vždy dopiš,
   co měří: podíl smluv se skrytou cenou, blízkost limitu ZZVZ, koncentrace dodavatelů).
 - Provozní texty nástrojů (počítadla dotazů, výzvy k registraci) kdekoli v repu.
+- Text, glosa nebo video o centralizaci operací bez přečtení `docs/metodika-centralizace.md`:
+  hlavní ukazatel na úrovni země je prooperovanost (vždy se jmenovatelem), úmrtnost ani
+  přežití se nehodnotí po několika měsících.
 
 **Nejistota je vždy lepší než falešná jistota.** Krátký, doložený článek překonává
 dlouhý a nepřesný. Lepší přesný flag než ukvapená oprava.
