@@ -176,9 +176,11 @@ def do_csv(data):
                          ("vek_bez_lecby", "bez resekce i onkologické léčby"), ("vek_tym", "mezioborový tým")):
             for r in d[klic]:
                 add(uk, o, "I–II", "věk", r["vek"], r)
-        add("úmrtí do 90 dnů od resekce", u90["obdobi"], "všechna", "celkem", "celkem", u90["celkem"])
+        # Datum operace známe jen u kódů výkonů; plicní resekce dohledané podle DRG (hlavně robotické) ho nemají.
+        umrti = "úmrtí do 90 dnů od resekce" + (" (jen resekce s kódem výkonu, bez dohledaných podle DRG)" if d["drg"] else "")
+        add(umrti, u90["obdobi"], "všechna", "celkem", "celkem", u90["celkem"])
         for r in u90["vek"]:
-            add("úmrtí do 90 dnů od resekce", u90["obdobi"], "všechna", "věk", r["vek"], r)
+            add(umrti, u90["obdobi"], "všechna", "věk", r["vek"], r)
         for r in d.get("nemalobunecne", []):
             add("resekce, bez malobuněčného karcinomu", r["rok"], "všechna", "rok", r["rok"], r["bez_malobunecneho"])
             add("resekce, určený jiný než malobuněčný typ", r["rok"], "všechna", "rok", r["rok"], r["jen_urceny_typ"])

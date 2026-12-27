@@ -14,7 +14,7 @@ Jak se podíl liší podle roku, stadia, věku a kraje bydliště?
 | Mezioborový tým | příznak `je_mdt`: konzilium vykázané pojišťovně čtvrt roku před diagnózou až rok po ní |
 | Bez léčby | bez resekce, ozařování, chemoterapie i cílené léčby v primární léčbě |
 | Bez závažné přidružené nemoci | žádný z devíti příznaků (infarkt, srdeční selhání, cévy, mozková příhoda, demence, chronická plicní nemoc, cukrovka s komplikacemi, ledviny, vážná nemoc jater) |
-| Úmrtí do 90 dnů | od poslední zapsané resekce, diagnózy 2021–2023 |
+| Úmrtí do 90 dnů | od poslední zapsané resekce, diagnózy 2021–2023; jen resekce s kódem výkonu, protože u případů dohledaných podle DRG datum operace chybí (plíce: 2 630 z 2 919) |
 | Intervaly | Wilson 95 % u podílů, Byar 95 % u standardizovaných hodnot |
 | Malé skupiny | pod 10 nemocných se nezveřejňuje |
 
