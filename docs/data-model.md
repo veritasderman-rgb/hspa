@@ -422,17 +422,18 @@ Validátor: `npm run validate:prevention`. Konzument: `prevence.html` přes `pre
   "_doc": "Krajská data — multi-dataset format. Každý dataset = jeden indikátor × kraje.",
   "datasets": [
     {
-      "id": "nadeje_doziti_men",
+      "id": "nadeje_doziti_total_kraje",
       "indicator_id": "nadeje_doziti_total",         // odkaz na indikátor v indicators.json
-      "name": "Naděje dožití (muži)",
+      "name": "Naděje dožití při narození (obě pohlaví)",
       "unit": "let",
       "year": 2024,
-      "country_avg": 77,
+      "country_avg": 80.2,
       "direction": "higher_is_better",
       "regions": [
-        { "code": "CZ010", "name": "Praha", "value": 78.4 },
-        { "code": "CZ020", "name": "Středočeský", "value": 77.6 }
-      ]
+        { "code": "CZ010", "name": "Praha", "value": 81.7 },
+        { "code": "CZ020", "name": "Středočeský", "value": 80.1 }
+      ],
+      "source": { "name": "OECD, Regional health status", "url": "https://…" }  // povinné u nových sad
     }
   ]
 }
