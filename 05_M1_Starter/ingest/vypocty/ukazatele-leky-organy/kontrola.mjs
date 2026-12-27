@@ -17,7 +17,7 @@ export function spocitej() {
   // dodávky a vratky zvlášť, vratky v absolutní hodnotě → čistý odběr je rozdíl
   const cisty = skupina => {
     const dod = {}, vrat = {};
-    for (const [rok, atc, kod, , pohyb, , bal] of leky) if (atc.startsWith(skupina)) { const c = pohyb === 'D' ? dod : vrat; c[rok] = (c[rok] || 0) + Math.abs(n(bal)) * (davka.get(kod) || 0); }
+    for (const [rok, atc, kod, ddd, pohyb, , bal] of leky) if (atc.startsWith(skupina)) { const c = pohyb === 'D' ? dod : vrat; c[rok] = (c[rok] || 0) + Math.abs(n(bal)) * (n(ddd) || davka.get(kod) || 0); }
     return Object.fromEntries(Object.keys(dod).map(r => [r, dod[r] - (vrat[r] || 0)]));
   };
   const dnu = r => (Date.UTC(n(r) + 1, 0, 1) - Date.UTC(n(r), 0, 1)) / 864e5;

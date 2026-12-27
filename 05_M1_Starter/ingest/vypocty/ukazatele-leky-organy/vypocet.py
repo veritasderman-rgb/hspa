@@ -33,7 +33,7 @@ def zaokr(x, mist):
 
 LIDE = {(r["stav"], int(r["rok"])): Decimal(r["obyvatel"]) for r in cti("obyvatele.csv")}
 LEKY = cti("leky.csv")
-# U části kódů v některých letech počet denních dávek na balení chybí. Bere se z pozdějších hlášení stejného kódu SÚKL.
+# U části kódů v některých letech počet denních dávek na balení chybí. Jen u nich se bere z jiného hlášení stejného kódu SÚKL.
 DDD = {r["kod_sukl"]: Decimal(r["ddd_na_baleni"]) for r in LEKY if r["ddd_na_baleni"]}
 BEZ_DDD = sorted({r["kod_sukl"] for r in LEKY} - set(DDD))
 
@@ -48,7 +48,7 @@ def objem(predpona):
     for r in LEKY:
         if r["atc7"].startswith(predpona):
             assert (r["pohyb"] == "V") == (r["znamenko"] == "zaporne"), r
-            s[int(r["rok"])] += Decimal(r["baleni"]) * DDD.get(r["kod_sukl"], 0)
+            s[int(r["rok"])] += Decimal(r["baleni"]) * (Decimal(r["ddd_na_baleni"]) if r["ddd_na_baleni"] else DDD.get(r["kod_sukl"], 0))
     return s
 
 

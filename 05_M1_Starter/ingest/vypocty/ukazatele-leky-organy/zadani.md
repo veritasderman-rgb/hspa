@@ -9,7 +9,7 @@ Spotřeba antidiabetik, antidepresiv a opioidů vycházela na webu asi o 0,8 % v
 ## Pasti
 
 1. **Vratky** (pohyb V) mají záporné znaménko. Jen se sčítá.
-2. **Chybějící počet denních dávek.** U části přípravků ho starší soubory nemají, hlavně tramadol s dexketoprofenem (N02AJ14) v letech 2021–2023. Doplňuje se z jiného roku podle stejného kódu SÚKL. Bez údaje zůstává pět kódů, jejich balení tvoří 0,09 % a do součtu nevstupují.
+2. **Chybějící počet denních dávek.** U části přípravků ho starší soubory nemají, hlavně tramadol s dexketoprofenem (N02AJ14) v letech 2021–2023. Jen tam, kde chybí, se doplňuje z jiného hlášení stejného kódu SÚKL. Uvedený údaj má vždy přednost, protože se může v čase změnit (kód 249869 má 111,1 i 55,6 dávky na balení). Bez údaje zůstává pět kódů, jejich balení tvoří 0,09 % a do součtu nevstupují.
 3. **Obyvatelé.** U léků průměr roku, u transplantací stav k 1. lednu.
 4. **Recepty.** Výdej má desetinná místa, zahodit se nesmějí. Hodnota je rozdíl předpisu a výdeje v témže roce, ne podíl nevyzvednutých receptů z daného roku.
 5. **Transplantace.** Počítají se orgány, ne pacienti. V roce 2014 má KST v celkovém součtu dárců 327 místo 328, ukazatele z toho řádku nečerpají.
