@@ -772,4 +772,6 @@ vlastní barvy v `src/kurz-lab.css` (jen tokeny).
   dokud ÚZIS data neopraví.
 - Krajské mapy obezity, denního kouření a spotřeby alkoholu jsou na pokyn vydavatele **stažené**. Šetření EHIS 2025 (ČSÚ)
   ani NAUTA 2025 (SZÚ, 1 873 lidí) výsledky za kraje nezveřejňují. Nevracet bez zdroje, celostátní ukazatele zůstávají.
-- Bez zdroje zatím zůstává PM2,5, opioidy, polypragmazie, dárci orgánů, pracovníci dlouhodobé péče a výdaje na prevenci.
+- Třetí dávka: `ingest/vypocty/kraje-ovzdusi-opioidy` (PM2,5 vážené obyvateli, hrazené opioidy). Opioidů bere nejméně Praha, stará mapa tvrdila opak.
+- Mapa dárců orgánů zrušena: KST má dárce jen podle transplantačních center a odhady jeho údajům odporovaly. Článek o dárcovství opraven.
+- Bez zdroje zůstává polypragmazie, pracovníci dlouhodobé péče a výdaje na prevenci. Z veřejných dat je spočítat nejde, důvody jsou v zadání třetí dávky.

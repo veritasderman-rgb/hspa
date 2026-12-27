@@ -462,7 +462,7 @@ function buildRegional(b) {
 }
 
 // Datasety z regions.json, se kterými hledáme souvislosti (už v repu jsou).
-// Jen sady s dohledatelným zdrojem. PM2,5, kouření a obezita za kraje zdroj nemají, proto tu nejsou.
+// Jen sady s dohledatelným zdrojem. Kouření a obezita za kraje zdroj nemají. PM2,5 už zdroj má, ale je to pětiletý průměr; přidat jen s novým během a opravou článků.
 const KONTEXT_DS = [
   'vakcinace_mmr_deti_kraje', 'vakcinace_chripka_65_kraje', 'prijem_disponibilni_kraje',
   'ohrozeni_chudobou_kraje', 'nadeje_doziti_muzi', 'predcasna_umrtnost_75_kraje', 'lekari_per_1000',
