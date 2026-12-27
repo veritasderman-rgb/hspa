@@ -770,5 +770,6 @@ vlastní barvy v `src/kurz-lab.css` (jen tokeny).
   V článcích je oprava. Natočený kurz a reel citují původní čísla, text kurzu to vysvětluje.
 - Dojezd záchranky: rok 2025 se **nezobrazuje** (chyba hlášení Zlínského kraje, 5 % místo 95 %). Nevracet 90,23 %,
   dokud ÚZIS data neopraví.
-- Bez zdroje zatím zůstává PM2,5, opioidy, polypragmazie, dárci orgánů, pracovníci dlouhodobé péče, výdaje na prevenci,
-  obezita, kouření a alkohol.
+- Krajské mapy obezity, denního kouření a spotřeby alkoholu jsou na pokyn vydavatele **stažené**. Šetření EHIS 2025 (ČSÚ)
+  ani NAUTA 2025 (SZÚ, 1 873 lidí) výsledky za kraje nezveřejňují. Nevracet bez zdroje, celostátní ukazatele zůstávají.
+- Bez zdroje zatím zůstává PM2,5, opioidy, polypragmazie, dárci orgánů, pracovníci dlouhodobé péče a výdaje na prevenci.
