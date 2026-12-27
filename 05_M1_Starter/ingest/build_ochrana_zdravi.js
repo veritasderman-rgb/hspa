@@ -464,7 +464,7 @@ function buildRegional(b) {
 // Datasety z regions.json, se kterými hledáme souvislosti (už v repu jsou).
 const KONTEXT_DS = [
   'vakcinace_mmr_deti_kraje', 'vakcinace_chripka_65_kraje', 'pm25_expozice', 'prijem_disponibilni_kraje',
-  'ohrozeni_chudobou_kraje', 'nadeje_doziti_muzi', 'mortalita_preventabilni_kraje', 'lekari_per_1000',
+  'ohrozeni_chudobou_kraje', 'nadeje_doziti_muzi', 'predcasna_umrtnost_75_kraje', 'lekari_per_1000',
   'kuractvi_denni_kraje', 'obezita_kraje', 'hospitalizace_acsc_kraje', 'kojenecka_umrtnost_kraje',
 ];
 

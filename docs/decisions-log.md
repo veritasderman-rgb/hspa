@@ -756,3 +756,13 @@ vlastní barvy v `src/kurz-lab.css` (jen tokeny).
   stav z léta 2026 (5 z 57), text se neměnil.
 - Složení dříve existujících skupin se neaktualizovalo (na portálu se změnilo u 25 z nich).
 - `analyza-merge.js` nad celou složkou nespouštět: přepsal by ruční opravy ve starších souborech.
+
+## 2026-12-27 · Krajská čísla bez zdroje se přepočítávají, neskrývají
+
+- Na pokyn vydavatele se 40 krajských sad bez zdroje postupně přepočítá stejně jako prooperovanost
+  (zadání, vstup, skript, druhý přepočet, protokol). První dávka: `ingest/vypocty/kraje-csu` (15 ukazatelů).
+- Staré hodnoty byly odhady. **Nevracet**, ani když v některém kraji vypadají „rozumněji“.
+- Preventovatelná úmrtnost za kraje spočítat nejde (ČSÚ dává jen zkrácený seznam příčin). Místo ní je
+  `predcasna_umrtnost_75_kraje`. Příjmová chudoba je jen za regiony soudržnosti.
+- Korelace na stránce Ochrana zdraví ještě stojí i na sadách bez zdroje (očkování MMR a chřipka, kouření,
+  obezita, ACSC, PM2,5). Po jejich přepočtu spustit znovu a srovnat články a kurz, které číslo 187 dvojic citují.

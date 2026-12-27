@@ -289,9 +289,15 @@ function renderFoot(dataset) {
   const el = document.getElementById('krajeFootText');
   if (!el) return;
   const ind = allIndicators.find(i => i.id === dataset.indicator_id);
-  const sourceName = (dataset.source && dataset.source.name) || (ind && ind.source && ind.source.name) || '';
+  // Zdroj jen ten, který nese krajská sada sama. Zdroj celostátního ukazatele sem nepatří:
+  // krajské hodnoty z něj nepocházejí a čtenář by je tam nenašel.
+  const src = dataset.source || {};
+  const sourceHtml = src.url
+    ? `<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener">${escapeHtml(src.name || 'zdroj')} ↗</a>`
+    : escapeHtml(src.name || '—');
+  const note = dataset.note ? `<br>${escapeHtml(dataset.note)}` : '';
   const detailLink = ind ? ` · <a href="indikator-${encodeURIComponent(ind.id)}.html">Detail indikátoru →</a>` : '';
-  el.innerHTML = `<strong>Průměr ČR:</strong> ${formatVal(dataset.country_avg)} ${escapeHtml(dataset.unit || '')} · <strong>Zdroj:</strong> ${escapeHtml(sourceName || '—')}${detailLink}`;
+  el.innerHTML = `<strong>Česko:</strong> ${formatVal(dataset.country_avg)} ${escapeHtml(dataset.unit || '')} · <strong>Zdroj:</strong> ${sourceHtml}${detailLink}${note}`;
 }
 
 if (typeof window !== 'undefined') init();
