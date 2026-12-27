@@ -50,6 +50,7 @@ Různé jmenovatele nestav vedle sebe jako rozdíl zemí. Nejčastější past j
 | Údaj | Hodnota | Jmenovatel | Zdroj |
 |---|---|---|---|
 | Česko | asi 15 % | „pacienti s karcinomem plic“, rok neuveden | MZ ČR, TZ 25. 8. 2026 |
+| Česko | 16,3 % (2024), 16,1 % (2023), 15,9 % (2019) | všechny nádory plic C34 | výpočet HSPA Monitor z dat ÚZIS |
 | Dánsko | 25 % | tatáž tisková zpráva, rok neuveden | MZ ČR, TZ 25. 8. 2026 |
 | Dánsko | 28,2 % (2024), 30,0 % (2023), 28,9 % (2022), 30,4 % (2021) | jen nemalobuněčný karcinom | Dansk Lunge Cancer Register, zpráva 2024, tab. 3.4.1 |
 
@@ -57,9 +58,15 @@ Různé jmenovatele nestav vedle sebe jako rozdíl zemí. Nejčastější past j
 to nevíme. Srovnávej 15 % s 25 %, protože obě čísla pocházejí z jednoho zdroje. Dánský
 registr uveď samostatně i s jmenovatelem. Dánský cíl je nejméně 26 % (NSCLC).
 
-Pro slinivku jsme aktuální českou celostátní prooperovanost ve veřejných zdrojích nenašli
-(hledáno 27. 12. 2026). Neodhaduj ji dělením počtu operací počtem nových případů: operace
-zahrnují i jiné diagnózy.
+**České hodnoty počítáme sami** z otevřených dat ÚZIS, podle roku diagnózy a ze všech dospělých
+s diagnózou: slinivka 17,2 % (2024), plíce 16,3 % (2024), plíce bez malobuněčných nádorů 18,6 %,
+jen s určeným jiným typem 24,1 %. Dánským 28,2 % je nejblíž rozpětí 18,6 až 24,1 %. Zadání, skript
+a pasti: `05_M1_Starter/ingest/vypocty/prooperovanost/`; řady po letech, krajích a věku:
+`data/prooperovanost.csv`. Čísla nikdy nedopočítávej ručně, vezmi je z tabulky. Neodhaduj je
+dělením počtu operací z PUK počtem nových případů: operace zahrnují i jiné diagnózy.
+
+Podle jmen nemocnic zveřejňuje PUK [počty operací 2023–2025](https://puk.kancelarzp.cz/podklady-pro-centralizaci-chirurgie/),
+výsledky (úmrtnost) jen bez jmen.
 
 ## Opora v literatuře
 

@@ -1,0 +1,478 @@
+{
+ "version": "1.0",
+ "poznamka": "Odkud jsou čísla v data/. Typy vysvětluje README.md. Vynechány denní snapshoty a pojistovny-zpravy-siti-mista-*.json (jeden skript, desítky souborů).",
+ "soubory": {
+  "ai-provoz.json": {
+   "typ": "redakcni"
+  },
+  "analytics-public.json": {
+   "typ": "skript",
+   "skript": "scripts/fetch-ga4-stats.js"
+  },
+  "article-backlog.json": {
+   "typ": "redakcni"
+  },
+  "articles.json": {
+   "typ": "redakcni"
+  },
+  "awareness-weeks.json": {
+   "typ": "redakcni"
+  },
+  "barometr.json": {
+   "typ": "opis"
+  },
+  "cesta-pacienta.json": {
+   "typ": "redakcni"
+  },
+  "claims.json": {
+   "typ": "opis"
+  },
+  "clinical-glossary.json": {
+   "typ": "redakcni"
+  },
+  "clinical-quality.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_clinical_quality.js"
+  },
+  "clinical-scraping-log.json": {
+   "typ": "skript",
+   "skript": "ingest/fetchers/puk.js"
+  },
+  "cz-mapa-uzemi.json": {
+   "typ": "skript",
+   "skript": "scripts/build-cz-mapa-uzemi.mjs"
+  },
+  "cz-regions.geojson": {
+   "typ": "opis",
+   "poznamka": "hranice krajů, žádná statistika"
+  },
+  "diagnoza-index.json": {
+   "typ": "generovane",
+   "skript": "scripts/build-diagnoza-index.js"
+  },
+  "dimensions.json": {
+   "typ": "redakcni"
+  },
+  "dohodovaci-rizeni.json": {
+   "typ": "skript",
+   "skript": "ingest/build-dohodovaci-rizeni.js"
+  },
+  "dojezdy.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pohotovosti.js"
+  },
+  "evidence-audit.json": {
+   "typ": "opis"
+  },
+  "explainers.json": {
+   "typ": "redakcni"
+  },
+  "financing-regions.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_financing_regions.js"
+  },
+  "financing.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_financing.js"
+  },
+  "freshness.json": {
+   "typ": "generovane",
+   "skript": "ingest/transform.js"
+  },
+  "glossary.json": {
+   "typ": "redakcni"
+  },
+  "hlasy-debaty.json": {
+   "typ": "skript",
+   "skript": "ingest/fetchers/hlasy.js"
+  },
+  "hlasy-hlasovani.json": {
+   "typ": "skript",
+   "skript": "ingest/fetchers/psp-hlasovani.js"
+  },
+  "hlasy-portrety.json": {
+   "typ": "skript",
+   "skript": "scripts/build-hlasy-portrety.js"
+  },
+  "hlasy-projevy.json": {
+   "typ": "skript",
+   "skript": "ingest/fetchers/psp-projevy.js"
+  },
+  "hlasy-tagy.json": {
+   "typ": "redakcni"
+  },
+  "hlasy-tyden.json": {
+   "typ": "generovane",
+   "skript": "scripts/build-hlasy-tyden.js"
+  },
+  "hlasy.json": {
+   "typ": "skript",
+   "skript": "ingest/fetchers/hlasy.js"
+  },
+  "indicators.json": {
+   "typ": "skript",
+   "skript": "ingest/transform.js",
+   "poznamka": "Směs: živé hodnoty ze skriptů a hodnoty zapsané ručně. Podrobně po indikátorech v docs/audit-vypocty.md."
+  },
+  "kauzy.json": {
+   "typ": "opis"
+  },
+  "kolonoskopie.json": {
+   "typ": "skript",
+   "skript": "scripts/build-kolonoskopie.js"
+  },
+  "kurz-grafiky.json": {
+   "typ": "opis"
+  },
+  "kurz-laboratore.json": {
+   "typ": "redakcni"
+  },
+  "kurz-mapy.json": {
+   "typ": "redakcni"
+  },
+  "kurz-mesto.json": {
+   "typ": "redakcni"
+  },
+  "kurz-nastroje.json": {
+   "typ": "redakcni"
+  },
+  "kurz-ramec.json": {
+   "typ": "redakcni"
+  },
+  "kurz-stab-brifinky.json": {
+   "typ": "redakcni"
+  },
+  "kurz-stab-hlas.json": {
+   "typ": "redakcni"
+  },
+  "kurz-stab.json": {
+   "typ": "redakcni"
+  },
+  "kurz-trasovani.json": {
+   "typ": "generovane",
+   "skript": "scripts/build-trasovani-pripady.mjs"
+  },
+  "kurz-videa.json": {
+   "typ": "redakcni"
+  },
+  "kurz.json": {
+   "typ": "opis"
+  },
+  "legislativa.json": {
+   "typ": "opis"
+  },
+  "levers.json": {
+   "typ": "redakcni"
+  },
+  "link-check-log.json": {
+   "typ": "generovane",
+   "skript": "scripts/check-links.js"
+  },
+  "ltc-scenare.json": {
+   "typ": "opis"
+  },
+  "newsletter-log.json": {
+   "typ": "redakcni"
+  },
+  "obce-gps.json": {
+   "typ": "skript",
+   "skript": "ingest/fetchers/obce_gps.js"
+  },
+  "obce-uzemi.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_zpravy_siti_registr.js"
+  },
+  "ochrana-zdravi-extrakty.json": {
+   "typ": "skript",
+   "skript": "ingest/build_ochrana_zdravi.js"
+  },
+  "ochrana-zdravi-vazby.json": {
+   "typ": "redakcni"
+  },
+  "ochrana-zdravi.json": {
+   "typ": "skript",
+   "skript": "ingest/build_ochrana_zdravi.js"
+  },
+  "okruhy.json": {
+   "typ": "redakcni"
+  },
+  "personal-checks.json": {
+   "typ": "opis"
+  },
+  "personas.json": {
+   "typ": "redakcni"
+  },
+  "plneni-amr.json": {
+   "typ": "opis"
+  },
+  "plneni-dusevni-zdravi.json": {
+   "typ": "opis"
+  },
+  "plneni-kv-2035.json": {
+   "typ": "opis"
+  },
+  "plneni-onko-2030.json": {
+   "typ": "opis"
+  },
+  "plneni-socialni-sluzby-2016-2025.json": {
+   "typ": "opis"
+  },
+  "plneni-socialni-sluzby.json": {
+   "typ": "opis"
+  },
+  "plneni-zdravi-2030.json": {
+   "typ": "opis"
+  },
+  "pohotovosti-akutni.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pohotovosti.js"
+  },
+  "pohotovosti-okresy.json": {
+   "typ": "generovane",
+   "skript": "scripts/build-pohotovosti-okresy.js"
+  },
+  "pohotovosti-seo.json": {
+   "typ": "opis"
+  },
+  "pohotovosti-site.json": {
+   "typ": "redakcni"
+  },
+  "pohotovosti.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pohotovosti.js"
+  },
+  "pojistenci-d5-kraj.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistenci_d5.js"
+  },
+  "pojistenci-d5-okres.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistenci_d5.js"
+  },
+  "pojistenci-d5-zp.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistenci_d5.js"
+  },
+  "pojistovny-aplikace.json": {
+   "typ": "opis"
+  },
+  "pojistovny-dostupnost.json": {
+   "typ": "opis"
+  },
+  "pojistovny-dotaznik-agregaty.json": {
+   "typ": "skript",
+   "skript": "scripts/export-dotaznik.js"
+  },
+  "pojistovny-fond-bilance.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_fond_bilance.js"
+  },
+  "pojistovny-fond-pravidla.json": {
+   "typ": "opis"
+  },
+  "pojistovny-hospodareni-rady.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_hospodareni_rady.js"
+  },
+  "pojistovny-indikatory.json": {
+   "typ": "opis"
+  },
+  "pojistovny-instituce.json": {
+   "typ": "opis"
+  },
+  "pojistovny-kmen-mesicni.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_kmen_mesicni.js"
+  },
+  "pojistovny-mapy-siti.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_zpravy_siti.js"
+  },
+  "pojistovny-opendata.json": {
+   "typ": "opis"
+  },
+  "pojistovny-otazky.json": {
+   "typ": "redakcni"
+  },
+  "pojistovny-porodni-asistence.json": {
+   "typ": "skript",
+   "skript": "ingest/build-pojistovny-porodni-asistence.js"
+  },
+  "pojistovny-prerozdeleni.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_prerozdeleni.js"
+  },
+  "pojistovny-prevence.json": {
+   "typ": "opis"
+  },
+  "pojistovny-prispevky.json": {
+   "typ": "opis"
+  },
+  "pojistovny-segmenty.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_segmenty.js"
+  },
+  "pojistovny-sit.json": {
+   "typ": "skript",
+   "skript": "ingest/fetchers/pojistovny-sit.js"
+  },
+  "pojistovny-smluvni-programy.json": {
+   "typ": "opis"
+  },
+  "pojistovny-stiznosti.json": {
+   "typ": "opis"
+  },
+  "pojistovny-vek.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_standardizace.js"
+  },
+  "pojistovny-verifikace.json": {
+   "typ": "generovane",
+   "skript": "scripts/pojistovny-verify.js"
+  },
+  "pojistovny-vozp-analyza-pobocek.json": {
+   "typ": "opis"
+  },
+  "pojistovny-zpravy-siti-registr.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_zpravy_siti_registr.js"
+  },
+  "pojistovny-zpravy-siti.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_zpravy_siti.js"
+  },
+  "pojistovny.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_pojistovny_standardizace.js"
+  },
+  "poplatky.json": {
+   "typ": "opis"
+  },
+  "ppo-coi-souhrn.json": {
+   "typ": "skript",
+   "skript": "ingest/ppo/build-coi.js"
+  },
+  "ppo-coi.json": {
+   "typ": "skript",
+   "skript": "ingest/ppo/build-coi.js"
+  },
+  "ppo-dvojrole.json": {
+   "typ": "skript",
+   "skript": "ingest/ppo/build-web.js"
+  },
+  "ppo-osoby.json": {
+   "typ": "skript",
+   "skript": "ingest/ppo/build-web.js"
+  },
+  "ppo-ukoly.json": {
+   "typ": "skript",
+   "skript": "ingest/ppo/build-web.js"
+  },
+  "ppo.json": {
+   "typ": "skript",
+   "skript": "ingest/ppo/build-web.js"
+  },
+  "prevention.json": {
+   "typ": "opis"
+  },
+  "pribeh-pacienta.json": {
+   "typ": "redakcni"
+  },
+  "prilepky.json": {
+   "typ": "skript",
+   "skript": "ingest/fetchers/psp_prilepky.js"
+  },
+  "prooperovanost.csv": {
+   "typ": "sada",
+   "sada": "prooperovanost",
+   "skript": "ingest/vypocty/prooperovanost/vypocet.py"
+  },
+  "prooperovanost.json": {
+   "typ": "sada",
+   "sada": "prooperovanost",
+   "skript": "ingest/vypocty/prooperovanost/vypocet.py"
+  },
+  "providers.json": {
+   "typ": "skript",
+   "skript": "ingest/transform_providers.js"
+  },
+  "reditel-hra.json": {
+   "typ": "redakcni"
+  },
+  "regions.json": {
+   "typ": "skript",
+   "skript": "ingest/transform.js",
+   "poznamka": "Směs skriptů a ručně zapsaných krajských hodnot, viz docs/audit-vypocty.md."
+  },
+  "rozhodovani.json": {
+   "typ": "redakcni"
+  },
+  "rubrics.json": {
+   "typ": "redakcni"
+  },
+  "search-index.json": {
+   "typ": "generovane",
+   "skript": "scripts/build-search-index.js"
+  },
+  "seed-claims-baseline.json": {
+   "typ": "redakcni"
+  },
+  "series.json": {
+   "typ": "redakcni"
+  },
+  "skolni-strava.json": {
+   "typ": "opis"
+  },
+  "souvislosti.json": {
+   "typ": "generovane",
+   "skript": "scripts/build-souvislosti.js"
+  },
+  "strategies.json": {
+   "typ": "redakcni"
+  },
+  "system-model.json": {
+   "typ": "redakcni"
+  },
+  "tags.json": {
+   "typ": "redakcni"
+  },
+  "themes.json": {
+   "typ": "redakcni"
+  },
+  "vedra-popup.json": {
+   "typ": "redakcni"
+  },
+  "vestniky-fulltext.json": {
+   "typ": "skript",
+   "skript": "ingest/build-vestniky-fulltext.js"
+  },
+  "vestniky-vazby.json": {
+   "typ": "generovane",
+   "skript": "ingest/build-vestniky-vazby.js"
+  },
+  "vestniky.json": {
+   "typ": "skript",
+   "skript": "ingest/fetchers/vestniky.js"
+  },
+  "vybor-zaznamy.json": {
+   "typ": "skript",
+   "skript": "ingest/fetchers/vybor-zaznamy.js"
+  },
+  "vyhlaska-hra.json": {
+   "typ": "redakcni"
+  },
+  "zadosti-106.json": {
+   "typ": "redakcni"
+  },
+  "zdravi2035-plneni.json": {
+   "typ": "opis"
+  },
+  "zpravy-mzd-zdroje.json": {
+   "typ": "opis"
+  },
+  "zpravy-mzd.json": {
+   "typ": "skript",
+   "skript": "scripts/build-zpravy-mzd.js"
+  }
+ }
+}
