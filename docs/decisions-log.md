@@ -774,4 +774,5 @@ vlastní barvy v `src/kurz-lab.css` (jen tokeny).
   ani NAUTA 2025 (SZÚ, 1 873 lidí) výsledky za kraje nezveřejňují. Nevracet bez zdroje, celostátní ukazatele zůstávají.
 - Třetí dávka: `ingest/vypocty/kraje-ovzdusi-opioidy` (PM2,5 vážené obyvateli, hrazené opioidy). Opioidů bere nejméně Praha, stará mapa tvrdila opak.
 - Mapa dárců orgánů zrušena: KST má dárce jen podle transplantačních center a odhady jeho údajům odporovaly. Článek o dárcovství opraven.
-- Bez zdroje zůstává polypragmazie, pracovníci dlouhodobé péče a výdaje na prevenci. Z veřejných dat je spočítat nejde, důvody jsou v zadání třetí dávky.
+- Mapy polypragmazie, pracovníků dlouhodobé péče a výdajů na prevenci jsou na pokyn vydavatele stažené, z veřejných dat je spočítat nejde (důvody v zadání třetí dávky). Tím mají zdroj všechny krajské mapy.
+- Celostátní ukazatele: první dávka `ingest/vypocty/ukazatele-uzis` (16 ukazatelů, celé řady). Karta nese pole `vypocet` s odkazem na skript.

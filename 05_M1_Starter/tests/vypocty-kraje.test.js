@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { kontroly as ukazatele } from '../ingest/vypocty/ukazatele-uzis/kontrola.mjs';
 import { kontroly as csu } from '../ingest/vypocty/kraje-csu/kontrola.mjs';
 import { kontroly as uzis } from '../ingest/vypocty/kraje-uzis/kontrola.mjs';
 import { kontroly as ovzdusi } from '../ingest/vypocty/kraje-ovzdusi-opioidy/kontrola.mjs';
@@ -47,4 +48,12 @@ test('kraje-uzis: mapa ani celostátní ukazatel dojezdu neberou rok 2025 se zl�
   const i = JSON.parse(cti('data/indicators.json')).indicators.find(x => x.id === 'dojezd_zzs');
   assert.notEqual(i.value, 90.23);
   assert.ok(!i.trend.some(t => t.value === 90.23));
+});
+
+test('ukazatele-uzis: otisky vstupu sedí, druhý přepočet projde a web ukazuje spočtené řady', () => {
+  const V = 'ingest/vypocty/ukazatele-uzis';
+  for (const z of JSON.parse(cti(`${V}/vstup.json`)).vyber) {
+    assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, V, z.soubor))).digest('hex'), z.sha256, z.soubor);
+  }
+  assert.deepEqual(ukazatele().filter(k => !k.ok), []);
 });
