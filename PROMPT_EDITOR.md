@@ -66,6 +66,8 @@ Checkout větve lokálně (`git fetch origin <branch> && git checkout <branch>`)
 - ⛔ Citace studií sedí s PubMed (`lookup_article_by_citation` / `get_article_metadata`):
   autoři, rok, časopis, a tvrzení je v abstraktu. Preprint označen.
 - Benchmark a hodnota ČR jsou z téže metodiky, nebo je caveat výslovně v textu.
+- ⛔ Text o centralizaci operací prošel kontrolním seznamem v `docs/metodika-centralizace.md`
+  (prooperovanost se jmenovatelem, žádné hodnocení úmrtnosti po několika měsících).
 - Nová tvrzení jsou v `data/claims.json` a `claims-verify-quotes` prochází.
 
 **B · Osoby a férovost**
