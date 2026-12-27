@@ -156,6 +156,13 @@ korpusu, blok K audit A2).
 
 **Plošné ověření korpusu** dělá evidence-audit (`05_M1_Starter/PROMPT_EVIDENCE_AUDIT.md`): po dávkách projde všechny publikované články a indikátory, výsledky (studie + verdikt na tvrzení) drží `data/evidence-audit.json`. Rozpor s evidencí = flag + issue, nikdy tichý přepis.
 
+### Centralizace operací: nejdřív prooperovanost
+
+Text, video nebo indikátor o centrech vysoce specializované péče se řídí
+[`metodika-centralizace.md`](metodika-centralizace.md): na úrovni země je hlavní ukazatel
+prooperovanost (vždy se jmenovatelem), úmrtnost po operaci se nehodnotí po několika
+měsících a kratší čekání není důkaz lepší léčby.
+
 ### Čísla z indikátorů: jen z ověřených
 
 Hodnota v `data/indicators.json` se `source.origin: "seed"` bez `verification_status: "verified"` je **neověřený seed**, ne fakt. Tři takové hodnoty (CT/MR, délka hospitalizace, zubaři) se v říjnu 2026 dostaly do publikovaných článků jako chybná čísla. Proto:
