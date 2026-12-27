@@ -7,11 +7,12 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { kontroly as csu } from '../ingest/vypocty/kraje-csu/kontrola.mjs';
 import { kontroly as uzis } from '../ingest/vypocty/kraje-uzis/kontrola.mjs';
+import { kontroly as ovzdusi } from '../ingest/vypocty/kraje-ovzdusi-opioidy/kontrola.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cti = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
-for (const [sada, kontroly] of [['kraje-csu', csu], ['kraje-uzis', uzis]]) {
+for (const [sada, kontroly] of [['kraje-csu', csu], ['kraje-uzis', uzis], ['kraje-ovzdusi-opioidy', ovzdusi]]) {
   const V = `ingest/vypocty/${sada}`;
 
   test(`${sada}: vstup má otisky z vstup.json`, () => {
