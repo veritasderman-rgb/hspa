@@ -30,11 +30,11 @@ nejde jedním příkazem zopakovat.
 
 `amputace_dk_diabetici`, `asistovana_reprodukce_cykly_mil`, `cdz_pacienti_osetreni`, `cekaci_doba_toks_kolonoskopie`, `centralizace_velmi_predcasnych_porodu`, `demence_prevalence_lecena`, `epiziotomie_pct`, `hospitalizace_pokus_o_sebevrazdu`, `incidence_kolorektalni`, `kapavka_incidence`, `konopi_lecebne_vydej`, `kontrola_hypertenze`, `lpod_share_critical`, `medikacni_pochybeni_hlasena`, `nadmerna_umrtnost_schizofrenie`, `nahrada_kolenniho_kloubu_100k`, `nahrada_kycelniho_kloubu_100k`, `nefrologicka_pece_pred_dialyzou`, `neuspokojene_zadosti_pobytove_pece_seniori`, `nevydana_baleni_leku_pct`, `nevyuzite_osetrovaci_dny_ip`, `osetrovaci_dny_na_uvazek_sestry`, `pacienti_domaci_pece_per_1000`, `pecovatelska_sluzba_klienti_per_1000_65plus`, `pedopsychiatri_per_100k_deti`, `pet_skenery_per_milion`, `doplatky_leky_na_obyvatele`, `podil_peritonealni_dialyzy`, `poraneni_hraze_3_4_stupen`, `porodni_asistentka_navstevy_porody`, `pouzivani_antidepresiv`, `preziti_1rok_po_upv_2d_pct`, `psychiatri_per_100k`, `screening_kycli_troji_sito`, `screening_sluchu_5let`, `screening_sluchu_novorozenci`, `spotreba_antidiabetik`, `spotreba_opioidu`, `tbc_uspesnost_lecby`, `transplantace_per_milion`, `umrti_doma_nebo_hospici_pct`, `umrtnost_predavkovani_drogy`, `vakcinace_chripka_65`, `zachyt_demence_65_80`, `zachyt_pas_18_mesicu`, `zemreli_darci_organu_pmp`, `zijici_darci_ledvin_pmp`
 
-## Krajské sady (54)
+## Krajské sady (51)
 
-**9 z 54 sad nemá vyplněný zdroj**, 4 z nich se v poznámce samo označuje
+**6 z 51 sad nemá vyplněný zdroj**, 3 z nich se v poznámce samo označuje
 za odhad, kalibraci nebo extrapolaci.
 
-Bez zdroje: `obezita_kraje`, `kuractvi_denni_kraje`, `alkohol_spotreba_kraje`, `vydaje_prevence_pct_kraje`, `pm25_expozice`, `pracovnici_ltc_per_100_65plus`, `spotreba_opioidu_kraje`, `polypragmazie_65plus_kraje`, `darci_organu_per_milion_kraje`
+Bez zdroje: `vydaje_prevence_pct_kraje`, `pm25_expozice`, `pracovnici_ltc_per_100_65plus`, `spotreba_opioidu_kraje`, `polypragmazie_65plus_kraje`, `darci_organu_per_milion_kraje`
 
-Označené jako odhad: `alkohol_spotreba_kraje`, `pracovnici_ltc_per_100_65plus`, `spotreba_opioidu_kraje`, `polypragmazie_65plus_kraje`
+Označené jako odhad: `pracovnici_ltc_per_100_65plus`, `spotreba_opioidu_kraje`, `polypragmazie_65plus_kraje`
