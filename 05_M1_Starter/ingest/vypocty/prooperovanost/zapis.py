@@ -8,6 +8,7 @@ Graf v článku stojí mezi značkami <!-- graf:id --> a <!-- /graf:id -->, ruč
 """
 import html
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -37,6 +38,60 @@ def tabulka(idg, nadpis, hlava, radky, pozn):
             f'<p class="av-figure-note"><strong>Zdroj:</strong> {ZDROJ}. {pozn}</p>\n</figure>')
 
 
+GEO = json.loads((ROOT / "data" / "cz-regions.geojson").read_text("utf-8"))["features"]
+KOS = math.cos(math.radians(49.8))
+BODY = [(x * KOS, -y) for f in GEO for x, y in f["geometry"]["coordinates"][0]]
+X0, Y0, MER = min(b[0] for b in BODY), min(b[1] for b in BODY), 660 / (max(b[0] for b in BODY) - min(b[0] for b in BODY))
+VYSKA = round((max(b[1] for b in BODY) - Y0) * MER) + 20
+# Ruční posun popisku od těžiště kraje, aby se jména nepřekrývala
+POSUN = {"CZ020": (14, 48), "CZ010": (22, -27), "CZ042": (4, 8), "CZ051": (0, 4), "CZ052": (-9, 4), "CZ080": (-6, 0), "CZ064": (6, 4), "CZ071": (4, 24)}
+
+
+def teziste(b):
+    s = cx = cy = 0
+    for (x1, y1), (x2, y2) in zip(b, b[1:] + b[:1]):
+        k = x1 * y2 - x2 * y1
+        s, cx, cy = s + k, cx + (x1 + x2) * k, cy + (y1 + y2) * k
+    return cx / (3 * s), cy / (3 * s)
+
+
+def mapa(idg, nadpis, radky, meze, pozn, prumer=None):
+    """Mapa krajů. radky: (kód, kraj, hodnota, od, do); meze: tři hranice čtyř odstínů."""
+    stupen = lambda v: sum(v >= m for m in meze)
+    H = {r[0]: r for r in radky}
+    tvary, popisky = [], []
+    for f in sorted(GEO, key=lambda f: f["properties"]["code"] == "CZ010"):
+        kod = f["properties"]["code"]
+        _, jm, v, lo, hi = H[kod]
+        b = [((x * KOS - X0) * MER + 10, (-y - Y0) * MER + 10) for x, y in f["geometry"]["coordinates"][0]]
+        r = [b[0]]
+        for q in b[1:]:
+            if abs(q[0] - r[-1][0]) + abs(q[1] - r[-1][1]) > 1.6:
+                r.append(q)
+        jisty = prumer is not None and (lo > prumer or hi < prumer)
+        d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in r) + "Z"
+        tvary.append(f'<path class="km-{stupen(v)}" d="{d}"><title>{jm}: {cz(v)} % (rozpětí nejistoty {cz(lo)} až {cz(hi)} %)</title></path>')
+        x, y = teziste(b)
+        dx, dy = POSUN.get(kod, (0, 0))
+        # Praha je na popisek malá, stojí nad ní v ploše Středočeského kraje
+        odstin = stupen(H["CZ020"][2] if kod == "CZ010" else v)
+        popisky.append(f'<g class="km-t{odstin}" transform="translate({x + dx:.0f} {y + dy:.0f})"><text class="km-jm" y="-8">{jm}</text><text class="km-v" y="9">{cz(v)}{"*" if jisty else ""}</text></g>')
+    m = [cz(float(x)).removesuffix(",0") for x in meze]
+    leg = [f"pod {m[0]} %", f"{m[0]} až {m[1]} %", f"{m[1]} až {m[2]} %", f"{m[2]} % a víc"]
+    legenda = "".join(f'<li><i class="km-{n}" aria-hidden="true"></i>{x}</li>' for n, x in enumerate(leg))
+    hv = f" Hvězdička: kraj se od celé země ({cz(prumer)} %) liší víc, než odpovídá náhodné nejistotě." if prumer is not None else ""
+    serad = sorted(radky, key=lambda r: -r[2])
+    return (f'<figure class="av-figure av-kraj-mapa" aria-labelledby="av-{idg}">\n<figcaption class="av-figure-h" id="av-{idg}">{nadpis}</figcaption>\n'
+            f'<svg viewBox="0 0 680 {VYSKA}" role="img" aria-label="Mapa krajů. Nejvíc {serad[0][1]} {cz(serad[0][2])} %, nejméně {serad[-1][1]} {cz(serad[-1][2])} %.">{"".join(tvary)}{"".join(popisky)}</svg>\n'
+            f'<ul class="km-legenda">{legenda}</ul>\n<p class="av-figure-note"><strong>Zdroj:</strong> {ZDROJ}. {pozn}{hv}</p>\n</figure>')
+
+
+res_kraje = lambda d: [(r["kod"], r["kraj"], r["standardizovany"], r["std_od"], r["std_do"]) for r in d["kraje_resekce"]]
+tym_kraje = lambda d: [(r["kod"], r["kraj"], r["podil"], r["od"], r["do"]) for r in d["kraje_tym"]]
+celek = lambda s: int(1000 * sum(r["pocet"] for r in s) / sum(r["nemocnych"] for r in s) + 0.5) / 10
+POZN_KR = "Kraj bydliště, stadia I až III, diagnózy 2021–2024, přepočteno na stejný věk a stadium."
+mapa_sl = lambda i: mapa(i, "Rakovina slinivky: podíl operovaných podle kraje bydliště (v %)", res_kraje(C25), (35, 40, 50), POZN_KR, celek(C25["kraje_resekce"]))
+mapa_pl = lambda i: mapa(i, "Rakovina plic: podíl operovaných podle kraje bydliště (v %)", res_kraje(C34), (30, 35, 40), POZN_KR, celek(C34["kraje_resekce"]))
 roky = lambda d, *k: [(r["rok"], r[k[0]]["podil"]) for r in d["roky"] if not (len(k) > 1 and r["rok"] < k[1])]
 kr = lambda s: sorted(s, key=lambda r: -r["standardizovany"])
 vek = lambda s: {r["vek"]: r for r in s}
@@ -44,17 +99,21 @@ VEKY = ["50–59", "60–69", "70–79", "80–89"]
 
 GRAFY = {
     1: {"roky": sloupce("roky", "Kolik nemocných s rakovinou slinivky podstoupilo odstranění nádoru", roky(C25, "vsichni"),
-                        "Rok diagnózy, dospělí, všechna stadia.", 25)},
+                        "Rok diagnózy, dospělí, všechna stadia.", 25),
+        "mapa": mapa_sl("mapa")},
     2: {"roky": sloupce("roky", "Kolik nemocných s rakovinou plic podstoupilo odstranění nádoru", roky(C34, "vsichni"),
-                        "Rok diagnózy, dospělí, všechna stadia i typy nádoru. Zahrnuje robotické operace dohledané podle typu hospitalizace.", 25)},
-    3: {"slinivka": tabulka("slinivka", "Podíl operovaných podle kraje bydliště, stadia I až III, 2021–2024", ["Kraj", "Slinivka", "Rozpětí nejistoty", "Plíce", "Rozpětí nejistoty"],
+                        "Rok diagnózy, dospělí, všechna stadia i typy nádoru. Zahrnuje robotické operace dohledané podle typu hospitalizace.", 25),
+        "mapa": mapa_pl("mapa")},
+    3: {"mapaslinivka": mapa_sl("mapaslinivka"), "mapaplice": mapa_pl("mapaplice"),
+        "slinivka": tabulka("slinivka", "Podíl operovaných podle kraje bydliště, stadia I až III, 2021–2024", ["Kraj", "Slinivka", "Rozpětí nejistoty", "Plíce", "Rozpětí nejistoty"],
                             [(r["kraj"], f'{cz(r["standardizovany"])} %', f'{cz(r["std_od"])}–{cz(r["std_do"])}', f'{cz(q["standardizovany"])} %', f'{cz(q["std_od"])}–{cz(q["std_do"])}')
                              for r in kr(C25["kraje_resekce"]) for q in C34["kraje_resekce"] if q["kod"] == r["kod"]],
                             "Přepočteno, jako by ve všech krajích byli stejně staří nemocní ve stejných stadiích. Rozpětí je 95% interval.")},
     4: {"vek": tabulka("vek", "Časný nádor, stadia I a II, podle věku při diagnóze, 2021–2024", ["Věk", "Plíce: operace", "Plíce: bez operace i onkologické léčby", "Slinivka: operace", "Slinivka: bez operace i onkologické léčby"],
                        [(v, *(f'{cz(vek(d[k])[v]["podil"])} %' for d in (C34, C25) for k in ("vek_resekce", "vek_bez_lecby"))) for v in VEKY],
                        "Onkologickou léčbou se myslí ozařování, chemoterapie a cílená léčba v rámci první léčby.")},
-    5: {"kraje": sloupce("kraje", "Rakovina plic, stadia I až III: u kolika nemocných je vykázaný mezioborový tým", [(r["kraj"], r["podil"]) for r in sorted(C34["kraje_tym"], key=lambda r: -r["podil"])],
+    5: {"mapa": mapa("mapa", "Rakovina plic: u kolika nemocných je vykázaný mezioborový tým (v %)", tym_kraje(C34), (60, 70, 80), "Kraj bydliště, stadia I až III, diagnózy z let 2023 a 2024.", celek(C34["kraje_tym"])),
+        "kraje": sloupce("kraje", "Rakovina plic, stadia I až III: u kolika nemocných je vykázaný mezioborový tým", [(r["kraj"], r["podil"]) for r in sorted(C34["kraje_tym"], key=lambda r: -r["podil"])],
                          "Kraj bydliště, diagnózy z let 2023 a 2024.", 100)},
 }
 

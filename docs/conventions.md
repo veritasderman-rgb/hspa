@@ -180,6 +180,12 @@ přepočet; struktura a postup: [`ingest/vypocty/README.md`](../05_M1_Starter/in
 Nový soubor v `data/` musí mít záznam v `ingest/vypocty/registr.json`, jinak neprojde
 `tests/vypocty.test.js`. Stav celého webu: [`audit-vypocty.md`](audit-vypocty.md).
 
+### Krajská data rovnou s mapou
+
+Článek, který srovnává kraje, má mapu krajů (`.av-kraj-mapa`), ne jen tabulku. Mapu zapeče skript
+z dat: funkce `mapa()` v `ingest/vypocty/prooperovanost/zapis.py`. Přesná čísla s rozpětím
+nejistoty zůstávají v tabulce nebo grafu a hvězdička značí kraj, který se liší víc než náhodou.
+
 ### Scraped data
 
 Pokud data scrapnuté (např. plánované PUK, INDIKO), v UI **viditelný disclaimer**:
