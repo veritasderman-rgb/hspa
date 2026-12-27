@@ -8,11 +8,13 @@ permissions:
 jobs:
   katalog:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 25
     steps:
       - name: Katalog sad
         run: |
           mkdir -p out
+          for u in https://www.nzip.cz/data/2621 https://www.nzip.cz/sitemap.xml https://datanzis.uzis.gov.cz/data/NR-27-ISIN/NR-27-01/Otevrena-data-NR-27-01-infekcni-nemoci.csv https://datanzis.uzis.gov.cz/data/; do curl -sIL -m 25 -A ZdraveCesko-HSPA/1.0 -o /dev/null -w "%{http_code} %{time_total}s $u\n" $u; done
+          curl -sL -m 40 https://www.nzip.cz/sitemap.xml -o out/sitemap.xml || true
           cat > k.py <<'P'
           import re, time, html, json, urllib.request, urllib.error
           from concurrent.futures import ThreadPoolExecutor
@@ -20,7 +22,7 @@ jobs:
               u = f"https://www.nzip.cz/data/{i}"
               for _ in range(2):
                   try:
-                      t = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "ZdraveCesko-HSPA/1.0"}), timeout=30)
+                      t = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "ZdraveCesko-HSPA/1.0"}), timeout=12)
                       s = t.read().decode("utf-8", "replace")
                       n = html.unescape((re.search(r"<title>(.*?)</title>", s, re.S) or [0, ""])[1]).strip()
                       l = sorted(set(re.findall(r'(?:https://datanzis\.uzis\.gov\.cz)?/?(?:data|res)/[^"\'\s<>]+\.(?:csv|csv\.gz|zip|xlsx|pdf)', s)))
@@ -31,13 +33,17 @@ jobs:
                       err = str(e)
                   time.sleep(2)
               return {"id": i, "chyba": True}
-          with ThreadPoolExecutor(4) as p:
-              v = [x for x in p.map(jdi, range(1700, 3000)) if x]
+          with ThreadPoolExecutor(12) as p:
+              v = []
+              f = open('out/prubeh.jsonl', 'w')
+              for x in p.map(jdi, range(1700, 3000)):
+                  if x: v.append(x); f.write(json.dumps(x, ensure_ascii=False) + '\n'); f.flush()
           json.dump(v, open("out/katalog.json", "w"), ensure_ascii=False, indent=0)
           print(len(v))
           P
-          python3 k.py
-      - uses: actions/upload-artifact@v4
+          timeout 1200 python3 k.py
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: katalog
           path: out
