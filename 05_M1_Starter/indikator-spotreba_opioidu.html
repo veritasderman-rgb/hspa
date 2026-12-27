@@ -36,7 +36,7 @@
         "Kvalita péče",
         "Bezpečnost a vhodnost preskripce"
       ],
-      "temporalCoverage": "2021/2024",
+      "temporalCoverage": "2021/2025",
       "spatialCoverage": {
         "@type": "Place",
         "name": "Česká republika"
@@ -44,7 +44,7 @@
       "variableMeasured": {
         "@type": "PropertyValue",
         "name": "Spotřeba opioidních analgetik (komunitní sektor)",
-        "value": 14.7,
+        "value": 15,
         "unitText": "DDD/1000/den",
         "measurementTechnique": "SÚKL — DIS-13 (dodávky distribuovaných humánních LP); výpočet DDD/1000/den, komunitní sektor"
       },
@@ -115,18 +115,18 @@
     </nav>
 
     <header class="ind-detail-header">
-      <div class="ind-detail-kicker">Procesy · Kvalita péče · Bezpečnost a vhodnost preskripce · 2024</div>
+      <div class="ind-detail-kicker">Procesy · Kvalita péče · Bezpečnost a vhodnost preskripce · 2025</div>
       <h1>Spotřeba opioidních analgetik (komunitní sektor)</h1>
       <p class="ind-detail-status">Stav ověření: <strong>Ověřeno</strong></p>
       <p class="ind-detail-sub">Souhrnná spotřeba opioidních analgetik (ATC N02A) v komunitním sektoru vyjádřená jako definované denní dávky (DDD) na 1 000 obyvatel a den. Zahrnuje silné opioidy (N02AA — morfin, oxycodon, hydromorfon; N02AB — fentanyl; N02AE — buprenorfin) i slabé opioidy (N02AX02 — tramadol; kombinované přípravky N02AJ s paracetamolem). Vychází z distribučních dat SÚKL podle směrnice INF-SP-04 a OECD metodiky reportingu spotřeby léčiv.</p>
     </header>
 
     <section class="ind-hero" aria-label="Aktuální hodnota">
-      <div class="ind-hero-value">14,7 <span class="ind-hero-unit">DDD/1000/den</span></div>
+      <div class="ind-hero-value">15 <span class="ind-hero-unit">DDD/1000/den</span></div>
       <div class="ind-hero-signal">Signál: neutrální</div>
       <table class="ind-benchmark-table">
-        <caption>Srovnání (rok 2024)</caption>
-        <tbody><tr><th scope="row">Česko</th><td>14,7 DDD/1000/den</td></tr><tr><th scope="row">OECD ⌀</th><td>30,4 DDD/1000/den</td></tr><tr><th scope="row">EU ⌀</th><td>27,2 DDD/1000/den</td></tr></tbody>
+        <caption>Srovnání (rok 2025)</caption>
+        <tbody><tr><th scope="row">Česko</th><td>15 DDD/1000/den</td></tr><tr><th scope="row">OECD ⌀</th><td>30,4 DDD/1000/den</td></tr><tr><th scope="row">EU ⌀</th><td>27,2 DDD/1000/den</td></tr></tbody>
       </table>
     </section>
 
@@ -149,7 +149,7 @@
 <div class="ind-meta-row"><dt>Směr</dt><dd>závisí na kontextu</dd></div>
 <div class="ind-meta-row"><dt>Frekvence</dt><dd>ročně</dd></div>
 <div class="ind-meta-row"><dt>Garanti dat</dt><dd>SÚKL, Národní monitorovací středisko pro drogy a závislosti (NMS), OECD</dd></div>
-<div class="ind-meta-row"><dt>Metodická poznámka</dt><dd>WHO ATC/DDD Index 2024 (Norský farmakologický institut). Spotřeba je převedena na DDD podle aktuální tabulky DDD pro každou účinnou látku (např. tramadol DDD = 300 mg; morfin oral DDD = 100 mg; fentanyl TTS DDD = 1,2 mg/24 h). Slabé a silné opioidy lze sledovat odděleně (subindikátor 1: N02AX02 tramadol; subindikátor 2: N02AA + N02AB + N02AE). Pro mezinárodní srovnání OECD používá miligramy v ekvivalentu morfinu (MME) — alternativní jednotka. | OVĚŘENO 2026-07-23 (Vlna A, PLAN-DATA-NZIP-LIVE §4): hodnota vypočtena přímo z otevřených dat SÚKL DIS-13 (dodávky distribuovaných humánních LP, měsíční CSV) — filtr Typ odběratele=LEKARNA (komunitní sektor), ATC7 začíná N02A (vč. kombinací N02AJ dle definice), čistá spotřeba = pohyb D (dodávka) minus V (vratka); DDD/balení přímo ze sloupce datové sady; přepočet na DDD/1000/den přes ČSÚ střední stav populace a počet dní roku. Řada 2021–2024: 13,6 / 13,8 / 14,1 / 14,7 (roky 2019–2020 v DIS-13 nejsou — vypuštěny kvůli homogenitě). KŘÍŽOVĚ OVĚŘENO proti nezávislé publikaci (Národní monitorovací středisko pro drogy a závislosti / Vesmír): český total opioidů 2018 = 13,05 DDD/1000/den (silné 3,23 + slabé 9,82) na rostoucím trendu (+77 %/dekádu) — vypočtená řada na něj plynule navazuje; předchozí seed 13,6 (2024) s hodnotou 2019 pod rokem 2018 byl nekonzistentní modelovaný odhad. TODO: zapojit trvalý ingest fetcher (dnes jednorázový výpočet ze živého zdroje). Benchmark OECD (30,4) je v jiné jednotce (MME) — ponechán jako kontext, direction=context_dependent, bez signálu.</dd></div>
+<div class="ind-meta-row"><dt>Metodická poznámka</dt><dd>Oprava 28. 12. 2026: dřívější výpočet odečítal vratky z lékáren dvakrát (ve zdroji mají už záporné znaménko), hodnoty proto byly asi o 0,8 % vyšší. Část balení (hlavně tramadol s dexketoprofenem v letech 2021–2023) neměla ve zdroji uvedený počet denních dávek, chybějící údaj se doplnil z pozdějších hlášení téhož přípravku. Správná řada je 2021 = 13,8 · 2022 = 14,2 · 2023 = 14,4 · 2024 = 14,6 · 2025 = 15,0. Starší zápisy níže popisují původní výpočet. | WHO ATC/DDD Index 2024 (Norský farmakologický institut). Spotřeba je převedena na DDD podle aktuální tabulky DDD pro každou účinnou látku (např. tramadol DDD = 300 mg; morfin oral DDD = 100 mg; fentanyl TTS DDD = 1,2 mg/24 h). Slabé a silné opioidy lze sledovat odděleně (subindikátor 1: N02AX02 tramadol; subindikátor 2: N02AA + N02AB + N02AE). Pro mezinárodní srovnání OECD používá miligramy v ekvivalentu morfinu (MME) — alternativní jednotka. | OVĚŘENO 2026-07-23 (Vlna A, PLAN-DATA-NZIP-LIVE §4): hodnota vypočtena přímo z otevřených dat SÚKL DIS-13 (dodávky distribuovaných humánních LP, měsíční CSV) — filtr Typ odběratele=LEKARNA (komunitní sektor), ATC7 začíná N02A (vč. kombinací N02AJ dle definice), čistá spotřeba = pohyb D (dodávka) minus V (vratka); DDD/balení přímo ze sloupce datové sady; přepočet na DDD/1000/den přes ČSÚ střední stav populace a počet dní roku. Řada 2021–2024: 13,6 / 13,8 / 14,1 / 14,7 (roky 2019–2020 v DIS-13 nejsou — vypuštěny kvůli homogenitě). KŘÍŽOVĚ OVĚŘENO proti nezávislé publikaci (Národní monitorovací středisko pro drogy a závislosti / Vesmír): český total opioidů 2018 = 13,05 DDD/1000/den (silné 3,23 + slabé 9,82) na rostoucím trendu (+77 %/dekádu) — vypočtená řada na něj plynule navazuje; předchozí seed 13,6 (2024) s hodnotou 2019 pod rokem 2018 byl nekonzistentní modelovaný odhad. TODO: zapojit trvalý ingest fetcher (dnes jednorázový výpočet ze živého zdroje). Benchmark OECD (30,4) je v jiné jednotce (MME) — ponechán jako kontext, direction=context_dependent, bez signálu.</dd></div>
 <div class="ind-meta-row"><dt>Omezení</dt><dd>Indikátor je **kontextový**, nikoliv jednoznačně pozitivní ani negativní. (1) **Příliš nízká hodnota** může signalizovat podléčenou bolest u onkologických pacientů a v paliativní péči — ČR dlouhodobě patří mezi země s nejnižší spotřebou silných opioidů v EU navzdory srovnatelné incidenci nádorových onemocnění. (2) **Příliš vysoká hodnota** signalizuje rizika nadužívání u nemaligní bolesti (chronické bolesti zad, bolesti kloubů) a riziko vzniku iatrogenní závislosti — podle FDA/CDC analýzy USA opioidová krize. (3) **Tramadol** v ČR historicky tvoří 60–70 % spotřeby opioidů — mezinárodní srovnání zkresluje. (4) **Distribuce do lékáren ≠ spotřeba pacientem** — zhruba 4–7 % vydaných balení se vrací nebo expiruje. (5) **Hospitalizační spotřeba** není zahrnuta — ústavní lékárny vykazují zvlášť. (6) Hodnoty pro období 2020–2022 jsou ovlivněny pandemií COVID-19 (přerušení plánovaných výkonů, posunutí preskripce).</dd></div>
       </dl>
     </section>

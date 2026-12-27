@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { kontroly as leky } from '../ingest/vypocty/ukazatele-leky-organy/kontrola.mjs';
 import { kontroly as ukazatele } from '../ingest/vypocty/ukazatele-uzis/kontrola.mjs';
 import { kontroly as csu } from '../ingest/vypocty/kraje-csu/kontrola.mjs';
 import { kontroly as uzis } from '../ingest/vypocty/kraje-uzis/kontrola.mjs';
@@ -50,10 +51,12 @@ test('kraje-uzis: mapa ani celostátní ukazatel dojezdu neberou rok 2025 se zl�
   assert.ok(!i.trend.some(t => t.value === 90.23));
 });
 
-test('ukazatele-uzis: otisky vstupu sedí, druhý přepočet projde a web ukazuje spočtené řady', () => {
-  const V = 'ingest/vypocty/ukazatele-uzis';
-  for (const z of JSON.parse(cti(`${V}/vstup.json`)).vyber) {
-    assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, V, z.soubor))).digest('hex'), z.sha256, z.soubor);
-  }
-  assert.deepEqual(ukazatele().filter(k => !k.ok), []);
-});
+for (const [sada, kontroly] of [['ukazatele-uzis', ukazatele], ['ukazatele-leky-organy', leky]]) {
+  test(`${sada}: otisky vstupu sedí, druhý přepočet projde a web ukazuje spočtené řady`, () => {
+    const V = `ingest/vypocty/${sada}`;
+    for (const z of JSON.parse(cti(`${V}/vstup.json`)).vyber) {
+      assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, V, z.soubor))).digest('hex'), z.sha256, z.soubor);
+    }
+    assert.deepEqual(kontroly().filter(k => !k.ok), []);
+  });
+}
