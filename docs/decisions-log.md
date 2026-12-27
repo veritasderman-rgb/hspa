@@ -776,3 +776,4 @@ vlastní barvy v `src/kurz-lab.css` (jen tokeny).
 - Mapa dárců orgánů zrušena: KST má dárce jen podle transplantačních center a odhady jeho údajům odporovaly. Článek o dárcovství opraven.
 - Mapy polypragmazie, pracovníků dlouhodobé péče a výdajů na prevenci jsou na pokyn vydavatele stažené, z veřejných dat je spočítat nejde (důvody v zadání třetí dávky). Tím mají zdroj všechny krajské mapy.
 - Celostátní ukazatele: první dávka `ingest/vypocty/ukazatele-uzis` (16 ukazatelů, celé řady). Karta nese pole `vypocet` s odkazem na skript.
+- Druhá dávka `ingest/vypocty/ukazatele-leky-organy` (8 ukazatelů) našla chybu: spotřeba antidiabetik, antidepresiv a opioidů z dat SÚKL DIS-13 byla asi o 0,8 % vyšší. Vratky mají ve zdroji záporné znaménko, **neodečítat je, jen sčítat**. Články a karty jsou opravené.

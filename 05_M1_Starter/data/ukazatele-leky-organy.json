@@ -1,0 +1,806 @@
+{
+ "version": "1.0",
+ "poznamka": "Spočteno skriptem ingest/vypocty/ukazatele-leky-organy/vypocet.py. Zadání, vstupy, kontrola a protokol jsou v téže složce.",
+ "ukazatele": {
+  "spotreba_antidiabetik": {
+   "vypocet": "denní dávky dodané do lékáren po odečtení vratek / průměrný počet obyvatel / dny roku × 1 000, skupina A10",
+   "zobrazit_od": 2021,
+   "zobrazit_do": 2025,
+   "rada": [
+    {
+     "rok": 2021,
+     "citatel": 380626005,
+     "jmenovatel": 10505772,
+     "hodnota": 99.3
+    },
+    {
+     "rok": 2022,
+     "citatel": 389797101,
+     "jmenovatel": 10672118,
+     "hodnota": 100.1
+    },
+    {
+     "rok": 2023,
+     "citatel": 399313206,
+     "jmenovatel": 10864042,
+     "hodnota": 100.7
+    },
+    {
+     "rok": 2024,
+     "citatel": 419582551,
+     "jmenovatel": 10905028,
+     "hodnota": 105.1
+    },
+    {
+     "rok": 2025,
+     "citatel": 447013875,
+     "jmenovatel": 10912670,
+     "hodnota": 112.2
+    }
+   ]
+  },
+  "pouzivani_antidepresiv": {
+   "vypocet": "denní dávky dodané do lékáren po odečtení vratek / průměrný počet obyvatel / dny roku × 1 000, skupina N06A",
+   "zobrazit_od": 2021,
+   "zobrazit_do": 2025,
+   "rada": [
+    {
+     "rok": 2021,
+     "citatel": 271007953,
+     "jmenovatel": 10505772,
+     "hodnota": 70.7
+    },
+    {
+     "rok": 2022,
+     "citatel": 287868529,
+     "jmenovatel": 10672118,
+     "hodnota": 73.9
+    },
+    {
+     "rok": 2023,
+     "citatel": 299728764,
+     "jmenovatel": 10864042,
+     "hodnota": 75.6
+    },
+    {
+     "rok": 2024,
+     "citatel": 311547852,
+     "jmenovatel": 10905028,
+     "hodnota": 78.1
+    },
+    {
+     "rok": 2025,
+     "citatel": 328098046,
+     "jmenovatel": 10912670,
+     "hodnota": 82.4
+    }
+   ]
+  },
+  "spotreba_opioidu": {
+   "vypocet": "denní dávky dodané do lékáren po odečtení vratek / průměrný počet obyvatel / dny roku × 1 000, skupina N02A",
+   "zobrazit_od": 2021,
+   "zobrazit_do": 2025,
+   "rada": [
+    {
+     "rok": 2021,
+     "citatel": 52900819,
+     "jmenovatel": 10505772,
+     "hodnota": 13.8
+    },
+    {
+     "rok": 2022,
+     "citatel": 55456183,
+     "jmenovatel": 10672118,
+     "hodnota": 14.2
+    },
+    {
+     "rok": 2023,
+     "citatel": 57209871,
+     "jmenovatel": 10864042,
+     "hodnota": 14.4
+    },
+    {
+     "rok": 2024,
+     "citatel": 58310691,
+     "jmenovatel": 10905028,
+     "hodnota": 14.6
+    },
+    {
+     "rok": 2025,
+     "citatel": 59829778,
+     "jmenovatel": 10912670,
+     "hodnota": 15.0
+    }
+   ]
+  },
+  "nevydana_baleni_leku_pct": {
+   "vypocet": "(předepsaná − vydaná balení) / předepsaná balení",
+   "zobrazit_od": 2022,
+   "zobrazit_do": 2025,
+   "rada": [
+    {
+     "rok": 2022,
+     "citatel": 5889755,
+     "jmenovatel": 157563527,
+     "hodnota": 3.7
+    },
+    {
+     "rok": 2023,
+     "citatel": 5649262,
+     "jmenovatel": 165451078,
+     "hodnota": 3.4
+    },
+    {
+     "rok": 2024,
+     "citatel": 6514643,
+     "jmenovatel": 170105194,
+     "hodnota": 3.8
+    },
+    {
+     "rok": 2025,
+     "citatel": 6566222,
+     "jmenovatel": 171012564,
+     "hodnota": 3.8
+    }
+   ]
+  },
+  "tbc_uspesnost_lecby": {
+   "vypocet": "úspěšně léčení / noví a recidivující pacienti kohorty",
+   "zobrazit_od": 2016,
+   "zobrazit_do": 2023,
+   "rada": [
+    {
+     "rok": 2012,
+     "citatel": 415,
+     "jmenovatel": 556,
+     "hodnota": 74.6
+    },
+    {
+     "rok": 2013,
+     "citatel": 321,
+     "jmenovatel": 468,
+     "hodnota": 68.6
+    },
+    {
+     "rok": 2014,
+     "citatel": 355,
+     "jmenovatel": 467,
+     "hodnota": 76.0
+    },
+    {
+     "rok": 2015,
+     "citatel": 343,
+     "jmenovatel": 499,
+     "hodnota": 68.7
+    },
+    {
+     "rok": 2016,
+     "citatel": 346,
+     "jmenovatel": 505,
+     "hodnota": 68.5
+    },
+    {
+     "rok": 2017,
+     "citatel": 337,
+     "jmenovatel": 489,
+     "hodnota": 68.9
+    },
+    {
+     "rok": 2018,
+     "citatel": 282,
+     "jmenovatel": 422,
+     "hodnota": 66.8
+    },
+    {
+     "rok": 2019,
+     "citatel": 330,
+     "jmenovatel": 447,
+     "hodnota": 73.8
+    },
+    {
+     "rok": 2020,
+     "citatel": 241,
+     "jmenovatel": 347,
+     "hodnota": 69.5
+    },
+    {
+     "rok": 2021,
+     "citatel": 231,
+     "jmenovatel": 342,
+     "hodnota": 67.5
+    },
+    {
+     "rok": 2022,
+     "citatel": 225,
+     "jmenovatel": 360,
+     "hodnota": 62.5
+    },
+    {
+     "rok": 2023,
+     "citatel": 295,
+     "jmenovatel": 418,
+     "hodnota": 70.6
+    }
+   ]
+  },
+  "transplantace_per_milion": {
+   "vypocet": "transplantované orgány / obyvatelé k 1. 1. × 1 000 000",
+   "zobrazit_od": 2006,
+   "zobrazit_do": 2025,
+   "rada": [
+    {
+     "rok": 2006,
+     "citatel": 595,
+     "jmenovatel": 10223577,
+     "hodnota": 58
+    },
+    {
+     "rok": 2007,
+     "citatel": 645,
+     "jmenovatel": 10254233,
+     "hodnota": 63
+    },
+    {
+     "rok": 2008,
+     "citatel": 566,
+     "jmenovatel": 10343422,
+     "hodnota": 55
+    },
+    {
+     "rok": 2009,
+     "citatel": 612,
+     "jmenovatel": 10425783,
+     "hodnota": 59
+    },
+    {
+     "rok": 2010,
+     "citatel": 586,
+     "jmenovatel": 10462088,
+     "hodnota": 56
+    },
+    {
+     "rok": 2011,
+     "citatel": 581,
+     "jmenovatel": 10486731,
+     "hodnota": 55
+    },
+    {
+     "rok": 2012,
+     "citatel": 674,
+     "jmenovatel": 10505445,
+     "hodnota": 64
+    },
+    {
+     "rok": 2013,
+     "citatel": 704,
+     "jmenovatel": 10516125,
+     "hodnota": 67
+    },
+    {
+     "rok": 2014,
+     "citatel": 846,
+     "jmenovatel": 10512419,
+     "hodnota": 80
+    },
+    {
+     "rok": 2015,
+     "citatel": 793,
+     "jmenovatel": 10538275,
+     "hodnota": 75
+    },
+    {
+     "rok": 2016,
+     "citatel": 808,
+     "jmenovatel": 10553843,
+     "hodnota": 77
+    },
+    {
+     "rok": 2017,
+     "citatel": 842,
+     "jmenovatel": 10578820,
+     "hodnota": 80
+    },
+    {
+     "rok": 2018,
+     "citatel": 895,
+     "jmenovatel": 10610055,
+     "hodnota": 84
+    },
+    {
+     "rok": 2019,
+     "citatel": 872,
+     "jmenovatel": 10649800,
+     "hodnota": 82
+    },
+    {
+     "rok": 2020,
+     "citatel": 765,
+     "jmenovatel": 10693939,
+     "hodnota": 72
+    },
+    {
+     "rok": 2021,
+     "citatel": 819,
+     "jmenovatel": 10494836,
+     "hodnota": 78
+    },
+    {
+     "rok": 2022,
+     "citatel": 872,
+     "jmenovatel": 10516707,
+     "hodnota": 83
+    },
+    {
+     "rok": 2023,
+     "citatel": 863,
+     "jmenovatel": 10827529,
+     "hodnota": 80
+    },
+    {
+     "rok": 2024,
+     "citatel": 952,
+     "jmenovatel": 10900555,
+     "hodnota": 87
+    },
+    {
+     "rok": 2025,
+     "citatel": 977,
+     "jmenovatel": 10909500,
+     "hodnota": 90
+    }
+   ]
+  },
+  "zemreli_darci_organu_pmp": {
+   "vypocet": "zemřelí dárci orgánů / obyvatelé k 1. 1. × 1 000 000",
+   "zobrazit_od": 2006,
+   "zobrazit_do": 2025,
+   "rada": [
+    {
+     "rok": 2006,
+     "citatel": 195,
+     "jmenovatel": 10223577,
+     "hodnota": 19.1
+    },
+    {
+     "rok": 2007,
+     "citatel": 217,
+     "jmenovatel": 10254233,
+     "hodnota": 21.2
+    },
+    {
+     "rok": 2008,
+     "citatel": 198,
+     "jmenovatel": 10343422,
+     "hodnota": 19.1
+    },
+    {
+     "rok": 2009,
+     "citatel": 200,
+     "jmenovatel": 10425783,
+     "hodnota": 19.2
+    },
+    {
+     "rok": 2010,
+     "citatel": 206,
+     "jmenovatel": 10462088,
+     "hodnota": 19.7
+    },
+    {
+     "rok": 2011,
+     "citatel": 185,
+     "jmenovatel": 10486731,
+     "hodnota": 17.6
+    },
+    {
+     "rok": 2012,
+     "citatel": 216,
+     "jmenovatel": 10505445,
+     "hodnota": 20.6
+    },
+    {
+     "rok": 2013,
+     "citatel": 218,
+     "jmenovatel": 10516125,
+     "hodnota": 20.7
+    },
+    {
+     "rok": 2014,
+     "citatel": 263,
+     "jmenovatel": 10512419,
+     "hodnota": 25.0
+    },
+    {
+     "rok": 2015,
+     "citatel": 246,
+     "jmenovatel": 10538275,
+     "hodnota": 23.3
+    },
+    {
+     "rok": 2016,
+     "citatel": 262,
+     "jmenovatel": 10553843,
+     "hodnota": 24.8
+    },
+    {
+     "rok": 2017,
+     "citatel": 269,
+     "jmenovatel": 10578820,
+     "hodnota": 25.4
+    },
+    {
+     "rok": 2018,
+     "citatel": 282,
+     "jmenovatel": 10610055,
+     "hodnota": 26.6
+    },
+    {
+     "rok": 2019,
+     "citatel": 288,
+     "jmenovatel": 10649800,
+     "hodnota": 27.0
+    },
+    {
+     "rok": 2020,
+     "citatel": 249,
+     "jmenovatel": 10693939,
+     "hodnota": 23.3
+    },
+    {
+     "rok": 2021,
+     "citatel": 268,
+     "jmenovatel": 10494836,
+     "hodnota": 25.5
+    },
+    {
+     "rok": 2022,
+     "citatel": 298,
+     "jmenovatel": 10516707,
+     "hodnota": 28.3
+    },
+    {
+     "rok": 2023,
+     "citatel": 299,
+     "jmenovatel": 10827529,
+     "hodnota": 27.6
+    },
+    {
+     "rok": 2024,
+     "citatel": 313,
+     "jmenovatel": 10900555,
+     "hodnota": 28.7
+    },
+    {
+     "rok": 2025,
+     "citatel": 341,
+     "jmenovatel": 10909500,
+     "hodnota": 31.3
+    }
+   ]
+  },
+  "zijici_darci_ledvin_pmp": {
+   "vypocet": "transplantace ledvin od žijících dárců / obyvatelé k 1. 1. × 1 000 000",
+   "zobrazit_od": 2006,
+   "zobrazit_do": 2025,
+   "rada": [
+    {
+     "rok": 2006,
+     "citatel": 33,
+     "jmenovatel": 10223577,
+     "hodnota": 3.2
+    },
+    {
+     "rok": 2007,
+     "citatel": 34,
+     "jmenovatel": 10254233,
+     "hodnota": 3.3
+    },
+    {
+     "rok": 2008,
+     "citatel": 29,
+     "jmenovatel": 10343422,
+     "hodnota": 2.8
+    },
+    {
+     "rok": 2009,
+     "citatel": 27,
+     "jmenovatel": 10425783,
+     "hodnota": 2.6
+    },
+    {
+     "rok": 2010,
+     "citatel": 17,
+     "jmenovatel": 10462088,
+     "hodnota": 1.6
+    },
+    {
+     "rok": 2011,
+     "citatel": 40,
+     "jmenovatel": 10486731,
+     "hodnota": 3.8
+    },
+    {
+     "rok": 2012,
+     "citatel": 71,
+     "jmenovatel": 10505445,
+     "hodnota": 6.8
+    },
+    {
+     "rok": 2013,
+     "citatel": 83,
+     "jmenovatel": 10516125,
+     "hodnota": 7.9
+    },
+    {
+     "rok": 2014,
+     "citatel": 63,
+     "jmenovatel": 10512419,
+     "hodnota": 6.0
+    },
+    {
+     "rok": 2015,
+     "citatel": 53,
+     "jmenovatel": 10538275,
+     "hodnota": 5.0
+    },
+    {
+     "rok": 2016,
+     "citatel": 46,
+     "jmenovatel": 10553843,
+     "hodnota": 4.4
+    },
+    {
+     "rok": 2017,
+     "citatel": 51,
+     "jmenovatel": 10578820,
+     "hodnota": 4.8
+    },
+    {
+     "rok": 2018,
+     "citatel": 47,
+     "jmenovatel": 10610055,
+     "hodnota": 4.4
+    },
+    {
+     "rok": 2019,
+     "citatel": 49,
+     "jmenovatel": 10649800,
+     "hodnota": 4.6
+    },
+    {
+     "rok": 2020,
+     "citatel": 28,
+     "jmenovatel": 10693939,
+     "hodnota": 2.6
+    },
+    {
+     "rok": 2021,
+     "citatel": 42,
+     "jmenovatel": 10494836,
+     "hodnota": 4.0
+    },
+    {
+     "rok": 2022,
+     "citatel": 40,
+     "jmenovatel": 10516707,
+     "hodnota": 3.8
+    },
+    {
+     "rok": 2023,
+     "citatel": 36,
+     "jmenovatel": 10827529,
+     "hodnota": 3.3
+    },
+    {
+     "rok": 2024,
+     "citatel": 40,
+     "jmenovatel": 10900555,
+     "hodnota": 3.7
+    },
+    {
+     "rok": 2025,
+     "citatel": 39,
+     "jmenovatel": 10909500,
+     "hodnota": 3.6
+    }
+   ]
+  }
+ },
+ "slozeni": {
+  "A10": {
+   "ddd": {
+    "2021": 380626005,
+    "2022": 389797101,
+    "2023": 399313206,
+    "2024": 419582551,
+    "2025": 447013875
+   },
+   "ddd_na_1000_obyvatel_a_den": {
+    "2021": 99.3,
+    "2022": 100.1,
+    "2023": 100.7,
+    "2024": 105.1,
+    "2025": 112.2
+   },
+   "podil_pct": {
+    "metformin": {
+     "2021": 31.3,
+     "2022": 30.4,
+     "2023": 29.8,
+     "2024": 28.3,
+     "2025": 25.9
+    },
+    "sulfonylurea": {
+     "2021": 18.4,
+     "2022": 17.7,
+     "2023": 16.2,
+     "2024": 14.7,
+     "2025": 13.5
+    },
+    "glifloziny": {
+     "2021": 2.8,
+     "2022": 4.1,
+     "2023": 6.4,
+     "2024": 9.4,
+     "2025": 12.1
+    },
+    "glp1": {
+     "2021": 2.5,
+     "2022": 3.9,
+     "2023": 4.9,
+     "2024": 6.0,
+     "2025": 7.3
+    },
+    "glifloziny_a_glp1": {
+     "2021": 5.3,
+     "2022": 8.0,
+     "2023": 11.4,
+     "2024": 15.4,
+     "2025": 19.4
+    },
+    "metformin_a_sulfonylurea": {
+     "2021": 49.7,
+     "2022": 48.1,
+     "2023": 46.0,
+     "2024": 43.0,
+     "2025": 39.5
+    },
+    "gliptiny": {
+     "2021": 7.5,
+     "2022": 6.1,
+     "2023": 5.3,
+     "2024": 5.2,
+     "2025": 5.0
+    },
+    "fixni_kombinace": {
+     "2021": 8.7,
+     "2022": 9.4,
+     "2023": 9.1,
+     "2024": 9.4,
+     "2025": 9.5
+    },
+    "inzuliny": {
+     "2021": 25.3,
+     "2022": 24.8,
+     "2023": 24.4,
+     "2024": 23.2,
+     "2025": 22.0
+    },
+    "glitazony": {
+     "2021": 2.4,
+     "2022": 2.6,
+     "2023": 2.8,
+     "2024": 2.8,
+     "2025": 2.8
+    },
+    "semaglutid": {
+     "2021": 1.2,
+     "2022": 1.9,
+     "2023": 2.6,
+     "2024": 3.6,
+     "2025": 5.5
+    }
+   },
+   "leceni_pacienti": {
+    "2021": 810596,
+    "2022": 833884,
+    "2023": 861588,
+    "2024": 884521,
+    "2025": 905760
+   },
+   "ddd_na_leceneho_a_den": {
+    "2021": 1.29,
+    "2022": 1.28,
+    "2023": 1.27,
+    "2024": 1.3,
+    "2025": 1.35
+   },
+   "rust_pct": {
+    "objem": 17.4,
+    "leceni": 11.7,
+    "na_leceneho": 5.1,
+    "na_obyvatele": 13.1
+   }
+  },
+  "C10": {
+   "ddd": {
+    "2021": 709344750,
+    "2022": 763011551,
+    "2023": 844469513,
+    "2024": 883185987,
+    "2025": 938608159
+   },
+   "ddd_na_1000_obyvatel_a_den": {
+    "2021": 185.0,
+    "2022": 195.9,
+    "2023": 213.0,
+    "2024": 221.3,
+    "2025": 235.6
+   },
+   "podil_pct": {
+    "statiny": {
+     "2021": 83.4,
+     "2022": 82.9,
+     "2023": 83.5,
+     "2024": 82.7,
+     "2025": 82.2
+    },
+    "rosuvastatin": {
+     "2021": 43.2,
+     "2022": 43.8,
+     "2023": 44.8,
+     "2024": 44.9,
+     "2025": 44.5
+    },
+    "atorvastatin": {
+     "2021": 38.1,
+     "2022": 37.7,
+     "2023": 37.5,
+     "2024": 36.6,
+     "2025": 36.7
+    },
+    "simvastatin": {
+     "2021": 1.5,
+     "2022": 1.3,
+     "2023": 1.0,
+     "2024": 0.9,
+     "2025": 0.7
+    },
+    "fixni_kombinace": {
+     "2021": 7.0,
+     "2022": 7.7,
+     "2023": 7.4,
+     "2024": 8.2,
+     "2025": 8.8
+    },
+    "fenofibrat": {
+     "2021": 6.4,
+     "2022": 5.9,
+     "2023": 5.3,
+     "2024": 5.1,
+     "2025": 4.8
+    },
+    "ezetimib": {
+     "2021": 3.0,
+     "2022": 3.2,
+     "2023": 3.5,
+     "2024": 3.6,
+     "2025": 3.6
+    },
+    "pcsk9_a_inklisiran": {
+     "2021": 0.1,
+     "2022": 0.2,
+     "2023": 0.3,
+     "2024": 0.4,
+     "2025": 0.5
+    }
+   }
+  }
+ },
+ "kody_bez_denni_davky": [
+  "115262",
+  "208769",
+  "238895",
+  "255113",
+  "76592"
+ ]
+}

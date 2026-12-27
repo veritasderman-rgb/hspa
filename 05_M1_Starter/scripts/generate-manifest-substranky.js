@@ -569,7 +569,7 @@ const PRIORITIES = [
   {
     num: 13, slug: 'dusevni-zdravi',
     name: 'Dostupná péče o duševní zdraví',
-    deck: 'Sebevražednost ČR 12,5/100k vs OECD 11. Antidepresiva 77 DDD/1000/den, mírně nad průměrem OECD — léky se předepisují, systém péče ne. Center duševního zdraví je málo, jejich pokrytí nerovnoměrné, personál malý.',
+    deck: 'Sebevražednost ČR 12,5/100k vs OECD 11. Antidepresiva 76 DDD/1000/den, mírně nad průměrem OECD — léky se předepisují, systém péče ne. Center duševního zdraví je málo, jejich pokrytí nerovnoměrné, personál malý.',
     why: {
       state: 'Reforma psychiatrické péče běží od 2013, vznikla síť Center duševního zdraví, ale jejich pokrytí je nerovnoměrné. Antidepresiv se předepisuje mírně nad průměrem OECD, zatímco psychiatrů je méně a hospitalizace jsou výrazně delší.',
       holds: 'Psychoterapie není zákonem definovaná profese, takže pojištění hradí nesystematicky. Děti a mladiství mají nejhorší dostupnost — dětských psychiatrů je kriticky málo.',
