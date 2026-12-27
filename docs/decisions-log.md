@@ -764,5 +764,11 @@ vlastní barvy v `src/kurz-lab.css` (jen tokeny).
 - Staré hodnoty byly odhady. **Nevracet**, ani když v některém kraji vypadají „rozumněji“.
 - Preventovatelná úmrtnost za kraje spočítat nejde (ČSÚ dává jen zkrácený seznam příčin). Místo ní je
   `predcasna_umrtnost_75_kraje`. Příjmová chudoba je jen za regiony soudržnosti.
-- Korelace na stránce Ochrana zdraví ještě stojí i na sadách bez zdroje (očkování MMR a chřipka, kouření,
-  obezita, ACSC, PM2,5). Po jejich přepočtu spustit znovu a srovnat články a kurz, které číslo 187 dvojic citují.
+- Druhá dávka: `ingest/vypocty/kraje-uzis` (14 ukazatelů). Sada `screening_kolorektalni_ucast_2r` zrušena jako druhá verze téhož.
+- Korelace na stránce Ochrana zdraví stojí už jen na sadách se zdrojem: 154 dvojic místo 187, PM2,5, kouření a obezita
+  jsou vyřazené. Dřívější nejsilnější shoda (hepatitida A × MMR, −0,79) stála na hodnotách MMR bez zdroje, skutečná je −0,41.
+  V článcích je oprava. Natočený kurz a reel citují původní čísla, text kurzu to vysvětluje.
+- Dojezd záchranky: rok 2025 se **nezobrazuje** (chyba hlášení Zlínského kraje, 5 % místo 95 %). Nevracet 90,23 %,
+  dokud ÚZIS data neopraví.
+- Bez zdroje zatím zůstává PM2,5, opioidy, polypragmazie, dárci orgánů, pracovníci dlouhodobé péče, výdaje na prevenci,
+  obezita, kouření a alkohol.

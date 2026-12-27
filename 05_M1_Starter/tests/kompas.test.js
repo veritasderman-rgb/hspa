@@ -58,14 +58,14 @@ test('engine: applicableChecks — 30letá žena vs. 68letý muž-kuřák', () =
 
 test('engine: regionStat — pořadí a strana průměru', () => {
   const ds = regions.datasets.find(d => d.id === 'screening_mamografie_kraje');
-  const praha = regionStat(ds, 'CZ010'); // 65,2 %, higher_is_better, avg 60,5
+  const praha = regionStat(ds, 'CZ010'); // 57,0 %, higher_is_better, Česko 62,4
   assert.ok(praha, 'Praha má statistiku');
-  assert.equal(praha.better, true, 'Praha nad průměrem = příznivé');
+  assert.equal(praha.better, false, 'Praha pod průměrem = nepříznivé');
   assert.ok(praha.rank >= 1 && praha.rank <= praha.of);
   assert.equal(praha.of, ds.regions.filter(r => Number.isFinite(r.value)).length);
 
-  const usti = regionStat(ds, 'CZ042'); // 51,4 % pod průměrem
-  assert.equal(usti.better, false, 'Ústecký pod průměrem = nepříznivé');
+  const vysocina = regionStat(ds, 'CZ063'); // 68,6 % nad průměrem
+  assert.equal(vysocina.better, true, 'Vysočina nad průměrem = příznivé');
 
   assert.equal(regionStat(ds, 'NONEXISTENT'), null);
   assert.equal(regionStat(null, 'CZ010'), null);

@@ -509,18 +509,18 @@ test('buildSouvislosti: dva nové + kontextové datasety; kontext×kontext se ne
     mkDs('novy_b', 'lower_is_better', seq().map(v => 2 * v + 1)), // dokonalá shoda s novy_a
   ];
   const existujici = [
-    mkDs('pm25_expozice', 'lower_is_better', rnd),
-    mkDs('obezita_kraje', 'lower_is_better', seq().reverse()),
+    mkDs('vakcinace_mmr_deti_kraje', 'lower_is_better', rnd),
+    mkDs('hospitalizace_acsc_kraje', 'lower_is_better', seq().reverse()),
     mkDs('neco_mimo_seznam', 'lower_is_better', seq()), // není v KONTEXT_DS → ignoruje se
   ];
   const s = buildSouvislosti(nove, existujici);
 
-  // N×N (1) + N×kontext (2×2) = 5; kontext×kontext (pm25 × obezita) se netestuje
+  // N×N (1) + N×kontext (2×2) = 5; kontext×kontext (MMR × ACSC) se netestuje
   assert.equal(s.testovano, 5);
   assert.equal(s.pary.length, 5);
   const ids = s.pary.map(p => [p.a, p.b].sort().join('|'));
   assert.equal(new Set(ids).size, 5);
-  assert.equal(ids.includes(['obezita_kraje', 'pm25_expozice'].sort().join('|')), false);
+  assert.equal(ids.includes(['hospitalizace_acsc_kraje', 'vakcinace_mmr_deti_kraje'].sort().join('|')), false);
   assert.equal(s.pary.some(p => p.a === 'neco_mimo_seznam' || p.b === 'neco_mimo_seznam'), false);
   assert.ok(s.pary.every(p => p.a.startsWith('novy_') || p.b.startsWith('novy_')));
   assert.ok(s.pary.every(p => p.n === 14));
@@ -535,7 +535,7 @@ test('buildSouvislosti: dva nové + kontextové datasety; kontext×kontext se ne
   const ab = s.pary.find(p => p.a === 'novy_a' && p.b === 'novy_b');
   assert.equal(ab.rho, 1);
   assert.ok(ab.p < 0.01);
-  const aobez = s.pary.find(p => (p.a === 'novy_a' && p.b === 'obezita_kraje') || (p.b === 'novy_a' && p.a === 'obezita_kraje'));
+  const aobez = s.pary.find(p => (p.a === 'novy_a' && p.b === 'hospitalizace_acsc_kraje') || (p.b === 'novy_a' && p.a === 'hospitalizace_acsc_kraje'));
   assert.equal(aobez.rho, -1);
   assert.equal(s.pary[0].rho === 1 || s.pary[0].rho === -1, true);
   assert.match(s.metoda, /Spearman/);
@@ -546,10 +546,10 @@ test('buildSouvislosti: dva nové + kontextové datasety; kontext×kontext se ne
 
 test('buildSouvislosti: pár s méně než 12 společnými kraji se přeskočí', () => {
   const kratky = mkDs('novy_kratky', 'lower_is_better', seq(11));
-  const s = buildSouvislosti([kratky, mkDs('novy_plny', 'lower_is_better', seq())], [mkDs('pm25_expozice', 'lower_is_better', seq())]);
-  // novy_kratky má 11 hodnot → žádný pár s ním; zbývá novy_plny × pm25
+  const s = buildSouvislosti([kratky, mkDs('novy_plny', 'lower_is_better', seq())], [mkDs('vakcinace_mmr_deti_kraje', 'lower_is_better', seq())]);
+  // novy_kratky má 11 hodnot → žádný pár s ním; zbývá novy_plny × MMR
   assert.equal(s.testovano, 1);
-  assert.deepEqual([s.pary[0].a, s.pary[0].b].sort(), ['novy_plny', 'pm25_expozice']);
+  assert.deepEqual([s.pary[0].a, s.pary[0].b].sort(), ['novy_plny', 'vakcinace_mmr_deti_kraje']);
 });
 
 // ============================================================
