@@ -7,7 +7,7 @@
 // nejde použít, kurz funguje dál, jen si nic nepamatuje.
 
 import './analytics.js';
-import { trackNastroj } from './analytics-event.js';
+import { trackNastroj } from './udalosti.js';
 import { renderModuleNav, renderErrorState, injectScrollToTop, themeToggleHtml, wireThemeToggle, KAFE_URL, KAFE_AMOUNT_LABEL } from './page-shared.js';
 import { initSiteSearch } from './search.js';
 import { submitNewsletterSignup, HONEYPOT_HTML, readHoneypot } from './newsletter-signup.js';

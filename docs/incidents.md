@@ -24,6 +24,26 @@
 
 ---
 
+## INC-2026-006 · S2 · 2026-12-28 · Mamograf „bez doporučení“ podaný jako nárok
+
+- **Co se stalo**: čtenářka článku o mamografu četla, že ženy od 45 let mají nárok na
+  screeningový mamograf „bez doporučení od praktického lékaře nebo gynekologa“. Do
+  30. 6. 2026 byla standardem žádanka; od 1. 7. 2026 centrum ženu bez ní přijmout smí,
+  ale nemusí.
+- **Kde**: `05_M1_Starter/clanek-mamograf-rakovina-prsu.html` (odstavec o tom, kdo má nárok)
+  · **Od kdy do kdy**: datum článku 7. 5. 2026, den vzniku věty nezjištěn → zatím neopraveno
+  (issue #1673, lhůta 48 h).
+- **Dopad**: jeden publikovaný článek; stejná rada byla i v Týdnu zdraví k rakovině prsu
+  (`data/awareness-weeks.json`, už archivovaný). Praktická informace o přístupu k péči:
+  žena bez žádanky může být v centru odmítnuta. Věk 45+ a dvouletý interval sedí.
+- **Příčina**: zatím neurčena; tvrzení nemá v textu vlastní zdroj.
+- **Oprava**: issue #1673 pro autorku (přepsat větu, viditelná poznámka o opravě).
+- **Prevence**: bez změny pravidel. Doporučení pro audit K: věk, interval a podmínky nároku
+  na screening ověřit proti platnému programu MZ nebo pojišťovně i v textech Týdnů zdraví,
+  které se aktivují samy.
+- **Zjistil**: editor při revizi PR #1672, kde stejná věta byla v návrhu Týdne zdraví;
+  ověřeno na webu VZP 28. 12. 2026.
+
 ## INC-2026-005 · S2 · 2026-11-22 · „Většina autorů“ pilotní studie 7-1-7 připsána organizaci Resolve to Save Lives
 
 - **Co se stalo**: čtenář článku o rychlosti hlášení nákaz četl, že většina autorů pilotní

@@ -37,6 +37,7 @@ export function validatePersonalChecks() {
     if (!VALID_SEX.has(c.sex)) errors.push(`${tag}: sex musí být all|female|male (má '${c.sex}')`);
 
     if (!Number.isFinite(c.age_min)) errors.push(`${tag}: age_min musí být číslo`);
+    if (c.age_do && !(/^\d{4}-\d{2}-\d{2}$/.test(c.age_do.datum) && Number.isFinite(c.age_do.age_min))) errors.push(`${tag}: age_do musí mít datum YYYY-MM-DD a age_min`);
     if (c.age_max !== null && !Number.isFinite(c.age_max)) errors.push(`${tag}: age_max musí být null nebo číslo`);
     if (Number.isFinite(c.age_min) && Number.isFinite(c.age_max) && c.age_max != null && c.age_max < c.age_min) {
       errors.push(`${tag}: age_max < age_min`);

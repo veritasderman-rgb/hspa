@@ -4,7 +4,7 @@
 // Vše běží v prohlížeči, nic se neukládá ani neodesílá.
 
 import './analytics.js';
-import { trackNastroj } from './analytics-event.js';
+import { trackNastroj } from './udalosti.js';
 import { renderModuleNav, renderMastheadDate, renderRelatedTools } from './page-shared.js';
 import { buildQuestions, evaluateAnswer, scoreVerdict } from './kviz-engine.js';
 

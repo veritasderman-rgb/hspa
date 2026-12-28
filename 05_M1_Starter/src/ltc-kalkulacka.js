@@ -5,7 +5,7 @@
 // Stránka nic neposílá; nastavení se drží v URL hashi, aby šlo sdílet.
 
 import './analytics.js';
-import { trackNastroj } from './analytics-event.js';
+import { trackNastroj } from './udalosti.js';
 import { renderModuleNav, renderMastheadDate, renderFooter, renderRelatedTools, escapeHtml, renderErrorState } from './page-shared.js';
 import { paramsFromData, simulate, baseline, year2024, roundThousands } from './ltc-engine.js';
 
@@ -293,14 +293,14 @@ function renderSources() {
     ['Základní scénář 2035 — pobytové služby', d.base_2035.residential],
     ['Základní scénář 2035 — terénní služby', d.base_2035.terenni],
     ['Základní scénář 2035 — neformální péče', d.base_2035.neformalni],
-    ['Jednotkové náklady 2035', { quote: d.base_2035.quote_unit_costs, page: d.base_2035.page_unit_costs }],
+    ['Jednotkové náklady 2035', { quote: d.base_2035.quote_unit_costs, page: d.base_2035.page_unit_costs, tabulka: true }],
     ['Celková potřeba péče 2035', { quote: d.base_2035.quote_total_need, page: d.base_2035.page_total_need }],
     ['Kolik lidí bez lůžka zvládne terén', { quote: d.model.divert_share_quote, page: d.model.divert_share_page }],
     ['Pečující dny na úvazek', { quote: d.model.days_per_fte_quote, page: d.model.days_per_fte_page }],
     ['Cena nového lůžka', { quote: d.model.investment_quote, page: d.model.investment_page }],
   ];
   host.innerHTML = items.map(([label, it]) => `
-    <li><strong>${escapeHtml(label)}</strong> — <q>${escapeHtml(it.quote)}</q> <span class="ltc-src-page">(s. ${escapeHtml(String(it.page))})</span></li>`).join('')
+    <li><strong>${escapeHtml(label)}</strong> — ${it.tabulka ? escapeHtml(it.quote) : `<q>${escapeHtml(it.quote)}</q>`} <span class="ltc-src-page">(s. ${escapeHtml(String(it.page))})</span></li>`).join('')
     + `<li><strong>Zdroj všech parametrů:</strong> <a href="${escapeHtml(d.source.url)}" target="_blank" rel="noopener">${escapeHtml(d.source.name)} ↗</a>. ${escapeHtml(d.source.caveat)} Ověřeno ${escapeHtml(d.verified_at)}.</li>`;
 }
 

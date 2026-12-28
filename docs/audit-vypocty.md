@@ -19,8 +19,8 @@ ale zadání je rozeseté v kódu a dokumentaci.
 
 | Původ hodnoty | Počet |
 |---|---|
-| živá data, počítá skript | 148 |
-| zapsaná hodnota, karta odkazuje na skript | 123 |
+| živá data, počítá skript | 149 |
+| zapsaná hodnota, karta odkazuje na skript | 122 |
 | **karta zmiňuje výpočet, skript neuvádí** | **0** |
 | hodnota opsaná ze zdroje, výpočet karta nezmiňuje | 2 |
 

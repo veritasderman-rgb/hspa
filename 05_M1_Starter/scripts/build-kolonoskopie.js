@@ -31,7 +31,7 @@ const DATASETS = {
   coverage: {
     code: 'PPS-02-01',
     name: 'Pokrytí cílové populace screeningem',
-    url: 'https://data.mzcr.cz/data/distribuce/62/Otevrena-data-PPS-02-01-kolorektum-screening-pokryti-populace.csv',
+    url: 'https://data.mzcr.cz/data/distribuce/62/Otevrena-data-PPS-02-01-Kolorektum-screening-pokryti-populace-2024-01.csv',
     page: 'https://www.nzip.cz/data/2069-kolorektum-screening-pokryti-populace-otevrena-data',
     period: '2011–2024',
     file: 'pps-02-01.csv',

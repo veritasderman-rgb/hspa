@@ -8,7 +8,7 @@ import { enhanceDolozka } from './dolozka-inline.js';
 import { enhanceArticleRelated } from './article-related.js';
 import { enhanceArticleShare } from './article-share.js';
 import { enhanceArticleFeedback } from './article-feedback.js';
-import { trackHledani } from './analytics-event.js';
+import { trackHledani } from './udalosti.js';
 import { vlozDoClanku } from './newsletter-box.js';
 import { enhanceSeriesNav, loadSeriesRegistry } from './series-nav.js';
 
@@ -42,7 +42,7 @@ function injectGlosaBacklink() {
   if (typeof document === 'undefined') return;
   if (!document.querySelector('article.article-page')) return;
   if (document.getElementById('glosaBacklink')) return;
-  fetch('data/articles.json').then(r => r.json()).then(data => {
+  fetch('data/articles.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
     const glosa = findPublishedGlosa(data.articles, location.pathname);
     if (!glosa) return;
     const anchor = document.querySelector('aside.article-databox')
@@ -218,7 +218,7 @@ async function loadAndRenderArticles() {
 
   let articles, allEntries;
   try {
-    const res = await fetch('data/articles.json');
+    const res = await fetch('data/articles.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     allEntries = (data.articles ?? []);

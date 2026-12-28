@@ -6,16 +6,25 @@
 
 const CATEGORY_ORDER = { prohlidka: 0, screening: 1, ockovani: 2 };
 
+/** Věkové rozmezí platné k datu: `age_do = {datum, age_min, age_max}` platí před uvedeným dnem. */
+export function vekKDatu(check, dnes = new Date()) {
+  const d = check.age_do;
+  const iso = `${dnes.getFullYear()}-${String(dnes.getMonth() + 1).padStart(2, '0')}-${String(dnes.getDate()).padStart(2, '0')}`;
+  return d && iso < d.datum ? { age_min: d.age_min, age_max: d.age_max } : { age_min: check.age_min, age_max: check.age_max };
+}
+
 /**
  * Týká se check daného profilu? Věk v rozsahu, pohlaví sedí, risk gate splněn.
  * @param {object} check
  * @param {{age?:number, sex?:'male'|'female', smoking?:boolean}} profile
+ * @param {Date} [dnes]
  */
-export function checkApplies(check, profile = {}) {
+export function checkApplies(check, profile = {}, dnes = new Date()) {
   const { age, sex, smoking } = profile;
   if (Number.isFinite(age)) {
-    if (Number.isFinite(check.age_min) && age < check.age_min) return false;
-    if (Number.isFinite(check.age_max) && check.age_max != null && age > check.age_max) return false;
+    const vek = vekKDatu(check, dnes);
+    if (Number.isFinite(vek.age_min) && age < vek.age_min) return false;
+    if (Number.isFinite(vek.age_max) && age > vek.age_max) return false;
   }
   if (check.sex && check.sex !== 'all' && sex && check.sex !== sex) return false;
   if (check.requires_risk === 'smoking' && !smoking) return false;
@@ -26,9 +35,9 @@ export function checkApplies(check, profile = {}) {
  * Vrátí checky, které se profilu týkají, seřazené podle kategorie
  * (prohlídka → screening → očkování), v rámci kategorie dle age_min.
  */
-export function applicableChecks(checks, profile = {}) {
+export function applicableChecks(checks, profile = {}, dnes = new Date()) {
   return (checks || [])
-    .filter(c => checkApplies(c, profile))
+    .filter(c => checkApplies(c, profile, dnes))
     .sort((a, b) => {
       const ca = CATEGORY_ORDER[a.category] ?? 9;
       const cb = CATEGORY_ORDER[b.category] ?? 9;

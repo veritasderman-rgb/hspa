@@ -6,7 +6,7 @@
 // Viz PLAN-SIMULATOR-PAK.md.
 
 import './analytics.js';
-import { trackNastroj } from './analytics-event.js';
+import { trackNastroj } from './udalosti.js';
 import { renderModuleNav, renderMastheadDate, escapeHtml, renderErrorState, renderRelatedTools } from './page-shared.js';
 import { simulateLever } from './levers-engine.js';
 
