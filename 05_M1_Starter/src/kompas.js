@@ -5,7 +5,7 @@
 // Výpočet: src/kompas-engine.js (čistý, testovaný). Informace, NE lékařská rada.
 
 import './analytics.js';
-import { trackNastroj } from './analytics-event.js';
+import { trackNastroj } from './udalosti.js';
 import { renderModuleNav, renderMastheadDate, escapeHtml, renderErrorState, isArticleVisible, renderRelatedTools } from './page-shared.js';
 import { applicableChecks, regionStat } from './kompas-engine.js';
 

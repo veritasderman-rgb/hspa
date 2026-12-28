@@ -12,7 +12,7 @@
 // aby šlo vyhodnotit, kolik přihlášek přinesla která kampaň. Nejde o sledování:
 // hodnota je jen v sessionStorage této záložky a odejde jen s přihláškou.
 
-import { trackEvent } from './analytics-event.js';
+import { trackEvent } from './udalosti.js';
 
 export const NEWSLETTER_ENDPOINT = '/api/subscribe';
 
