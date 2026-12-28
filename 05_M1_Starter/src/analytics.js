@@ -7,12 +7,12 @@
 //      - patient_story_expand      — rozkliknutí pacientského příběhu (kvalita-pece)
 //      - external_source_click     — klik na externí zdroj (PUK, ÚZIS, OECD…)
 //      - dalsi_klik                — kam čtenář z článku pokračuje a kterým místem stránky
-//   Události jdou do GA4 i do Vercelu (src/analytics-event.js; tam jsou i hledání,
+//   Události jdou do GA4 i do Vercelu (src/udalosti.js; tam jsou i hledání,
 //   nástroje a newsletter).
 //   Implementováno přes delegated event listenery na document — funguje
 //   napříč všemi stránkami portálu bez nutnosti per-page wireupů.
 
-import { trackEvent, odmitaMereni } from './analytics-event.js';
+import { trackEvent, odmitaMereni } from './udalosti.js';
 
 export { trackEvent };
 

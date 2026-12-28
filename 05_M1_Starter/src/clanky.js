@@ -8,7 +8,7 @@ import { enhanceDolozka } from './dolozka-inline.js';
 import { enhanceArticleRelated } from './article-related.js';
 import { enhanceArticleShare } from './article-share.js';
 import { enhanceArticleFeedback } from './article-feedback.js';
-import { trackHledani } from './analytics-event.js';
+import { trackHledani } from './udalosti.js';
 import { vlozDoClanku } from './newsletter-box.js';
 import { enhanceSeriesNav, loadSeriesRegistry } from './series-nav.js';
 

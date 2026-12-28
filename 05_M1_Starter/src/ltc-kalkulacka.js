@@ -5,7 +5,7 @@
 // Stránka nic neposílá; nastavení se drží v URL hashi, aby šlo sdílet.
 
 import './analytics.js';
-import { trackNastroj } from './analytics-event.js';
+import { trackNastroj } from './udalosti.js';
 import { renderModuleNav, renderMastheadDate, renderFooter, renderRelatedTools, escapeHtml, renderErrorState } from './page-shared.js';
 import { paramsFromData, simulate, baseline, year2024, roundThousands } from './ltc-engine.js';
 

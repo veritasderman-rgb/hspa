@@ -6,7 +6,7 @@
 // vyplněný formulář žije jen v tomto okně.
 
 import './analytics.js';
-import { trackNastroj } from './analytics-event.js';
+import { trackNastroj } from './udalosti.js';
 import { renderModuleNav, renderMastheadDate, renderFooter, renderRelatedTools, escapeHtml, renderErrorState } from './page-shared.js';
 import { newsletterBoxHtml, wireNewsletterBox } from './newsletter-box.js';
 import { jeOdberatel } from './newsletter-popup.js';

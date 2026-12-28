@@ -15,7 +15,7 @@
 // (token boundary + prefix match → vyšší skóre).
 
 import { normText, normWithMap } from './text-utils.js';
-import { trackHledani } from './analytics-event.js';
+import { trackHledani } from './udalosti.js';
 
 const LS_RECENT = 'zdrave-cesko/search-recent';
 const MAX_RECENT = 8;
