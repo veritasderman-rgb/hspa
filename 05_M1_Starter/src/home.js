@@ -202,9 +202,11 @@ async function init() {
   renderMastheadDate();
   renderFooter();
   renderNewsletter();
-  const json = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const json = (u, opts) => fetch(u, opts).then(r => (r.ok ? r.json() : null)).catch(() => null);
   const [art, debaty, hlasy, ind, okr] = await Promise.all([
-    json('data/articles.json'), json('data/hlasy-debaty.json'), json('data/hlasy.json'),
+    // no-cache: prohlížeč se vždy zeptá, jestli nevyšel nový článek. Hlavička /data/*.json
+    // mu jinak dovolí ukázat seznam starý až den (stale-while-revalidate).
+    json('data/articles.json', { cache: 'no-cache' }), json('data/hlasy-debaty.json'), json('data/hlasy.json'),
     json('data/indicators.json'), json('data/okruhy.json'),
   ]);
   if (!art && !debaty && !ind) {
