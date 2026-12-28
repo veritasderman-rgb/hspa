@@ -31,9 +31,15 @@
     "SZÚ · NRL pro antibiotika",
     "SÚKL"
   ],
-  "method_notes": "Ověřeno 2. 11. 2026 (seed-audit, dávka 3): komunitní spotřeba 15,0 DDD (2023) odpovídá ECDC ESAC-Net; OECD (primární péče) uvádí 15,4. Řada seedu 2020–2022 (16,2 / 14,8 / 15,5) se ověřit nedala, proto je odstraněna. Celková spotřeba antibiotik (komunitní + nemocniční) po pandemii roste: 16,9 (2019), 13,4 (2020), 13,7 (2021), 17,1 (2022), 18,1 (2023), 18,9 (2024; OECD/ECDC); národní cíl do roku 2030 je 15,4.",
+  "method_notes": "Ověřeno 2. 11. 2026 (seed-audit, dávka 3): komunitní spotřeba 15,0 DDD (2023) odpovídá ECDC ESAC-Net; OECD (primární péče) uvádí 15,4. Řada seedu 2020–2022 (16,2 / 14,8 / 15,5) se ověřit nedala, proto je odstraněna. Celková spotřeba antibiotik (komunitní + nemocniční) po pandemii roste: 16,9 (2019), 13,4 (2020), 13,7 (2021), 17,1 (2022), 18,1 (2023), 18,9 (2024; OECD/ECDC); národní cíl do roku 2030 je 15,4. ESAC-Net za rok 2024 uvádí pro Česko 16,5 DDD v komunitě, ale upozorňuje na změnu sběru dat. Web proto drží poslední srovnatelný rok 2023.",
   "limitations": "Nezahrnuje veterinární spotřebu. Část parenterální preskripce může být v jiné kategorii.",
   "patient_story": "Ambulance praktického lékaře, pacient s nachlazením, žádá antibiotikum. Lékař vyšetří, vysvětlí, že jde pravděpodobně o virovou infekci, nabídne symptomatickou léčbu. Pacient nesouhlasí, hrozí, že půjde jinam. Tato scéna je v ČR výrazně méně častá než dřív — celostátní spotřeba antibiotik patří mezi nižší v Evropě.\n\nKomunitní spotřeba antibiotik je v ČR podle ECDC 15,0 DDD na 1 000 obyvatel a den (2023). Průměr EU/EHP je 18,3 a OECD pro primární péči uvádí průměr 15,7 — Česko je tedy pod průměrem. Celková spotřeba včetně nemocnic ale po pandemii znovu roste: z 13,4 v roce 2020 na 18,9 v roce 2024, nad úroveň roku 2019 (16,9). Úspěch v primární péči proto není důvod polevit.\n\nRelativně nízká spotřeba v primární péči stojí na kombinaci: práci Národního antibiotického programu (NAP od 1999); osvětu praktiků a pediatrů (CRP-test point-of-care, virologie); pravidelný monitoring přes SÚKL+ESAC-Net; tradiční konzervativní preskripční praxi. Slabší vrstvou je nemocniční sektor (vyšší spotřeba širokospektrých ATB) a multirezistence (viz indikátory rezistence).\n\nAntibiotic stewardship je v EU jedno z klíčových public health témat — AMR (antimicrobial resistance) způsobuje v EU cca 35 000 úmrtí ročně (ECDC). Politické páky: pokračování NAP s aktualizací 2025–2030; rozšíření CRP-testů v primární péči; vzdělávání veřejnosti (ECDC „European Antibiotic Awareness Day\"); nemocniční antibiotic stewardship týmy v každé nemocnici 200+ lůžek. Indikátor v HSPA dashboardu sleduje ATB spotřebu jako klíčový ukazatel racionální farmakoterapie.",
   "framework": "hspa",
-  "dimension": "kvalita"
+  "dimension": "kvalita",
+  "vypocet": {
+    "skript": "ingest/vypocty/ukazatele-opsane/vypocet.py",
+    "vzorec": "převzato z publikace, citát ověřen",
+    "vysledky": "data/ukazatele-opsane.csv",
+    "protokol": "ingest/vypocty/ukazatele-opsane/protokol.md"
+  }
 }

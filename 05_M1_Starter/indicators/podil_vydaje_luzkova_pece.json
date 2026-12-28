@@ -32,5 +32,11 @@
   "limitations": "Hodnota NENÍ mezinárodně srovnatelná — viz benchmark_source. Pro srovnání se zahraničím použij SHA (podíl kurativní lůžkové péče na celkových výdajích na zdraví). Vysoká hodnota tohoto indikátoru vypovídá o tom, kolik peněz protéká lůžkovými poskytovateli, ne o tom, kolik péče se odehrává na lůžku. Rok 2024 je z pololetní dodávky pojišťoven (označení 2024_pol) s vyšším podílem dohadných položek; kontrolní součet se od nezávislého čísla MZ ČR liší o 0,04 %.",
   "patient_story": "Do segmentu, kterému úhradové tabulky říkají lůžková péče, míří 56,3 % všech úhrad veřejného zdravotního pojištění — za rok 2024 je to 284,2 miliardy korun. To číslo se běžně cituje jako doklad toho, že Česko dává do nemocnic dvojnásobek proti vyspělým zemím. Není to pravda a rozdíl je vidět v samotných datech: vlastní akutní lůžková péče je z toho 150,0 mld Kč, tedy 29,7 % úhrad. Zbytek jsou nemocniční ambulance (64,6 mld), centrová léčiva podávaná v nemocnici (34,2 mld) a následná a dlouhodobá péče (32,3 mld).\n\nNa mezinárodně srovnatelné metodice (SHA, referenční rok 2023) dává Česko na lůžkovou kurativní péči 25,9 % celkových výdajů na zdraví proti průměru OECD 24,2 %. Nadprůměr, ale rozdíl 1,7 procentního bodu.\n\nKde je odchylka skutečně velká, je kapacita: 6,4 nemocničního lůžka na 1 000 obyvatel proti průměru OECD 4,3 a nizozemským 2,3 (2023). Česko drží nadbytečnou lůžkovou kapacitu, ale platí za ni relativně málo. To jsou dvě různé diagnózy a každá potřebuje jinou léčbu: kapacitní přebytek se řeší konverzí a deinvesticí lůžek, ne škrtem v úhradách za hospitalizace.\n\nSouvisející text: clanek-financovani-segmenty-2026.html.",
   "framework": "monitoring",
-  "dimension": "efektivita"
+  "dimension": "efektivita",
+  "vypocet": {
+    "skript": "ingest/vypocty/ukazatele-dalsi/vypocet.py",
+    "vzorec": "úhrady segmentu 2 / všechny úhrady sedmi pojišťoven, bez podsegmentu 1.7.1",
+    "vysledky": "data/ukazatele-dalsi.csv",
+    "protokol": "ingest/vypocty/ukazatele-dalsi/protokol.md"
+  }
 }

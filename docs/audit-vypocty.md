@@ -6,7 +6,7 @@ Generuje `node scripts/audit-vypocty.mjs`, needituj ručně. Pravidla: [`ingest/
 
 | Typ | Souborů |
 |---|---|
-| sada | 14 |
+| sada | 18 |
 | skript | 50 |
 | opis | 34 |
 | redakcni | 39 |
@@ -20,15 +20,15 @@ ale zadání je rozeseté v kódu a dokumentaci.
 | Původ hodnoty | Počet |
 |---|---|
 | živá data, počítá skript | 148 |
-| zapsaná hodnota, karta odkazuje na skript | 54 |
-| **karta zmiňuje výpočet, skript neuvádí** | **4** |
-| hodnota opsaná ze zdroje, výpočet karta nezmiňuje | 67 |
+| zapsaná hodnota, karta odkazuje na skript | 123 |
+| **karta zmiňuje výpočet, skript neuvádí** | **0** |
+| hodnota opsaná ze zdroje, výpočet karta nezmiňuje | 2 |
 
 Třetí řádek určuje hledání slov jako „spočteno“ nebo „přepočteno“ v kartě, takže může zahrnout
 i případy, kde počítal vydavatel dat. Neznamená, že je číslo špatně: znamená, že ho z repozitáře
 nejde jedním příkazem zopakovat.
 
-`kontrola_hypertenze`, `osetrovaci_dny_na_uvazek_sestry`, `doplatky_leky_na_obyvatele`, `preziti_1rok_po_upv_2d_pct`
+nic
 
 ## Krajské sady (47)
 

@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { kontroly as dalsi } from '../ingest/vypocty/ukazatele-dalsi/kontrola.mjs';
+import { kontroly as opsane } from '../ingest/vypocty/ukazatele-opsane/kontrola.mjs';
 import { kontroly as ruzne } from '../ingest/vypocty/ukazatele-ruzne/kontrola.mjs';
 import { kontroly as leky } from '../ingest/vypocty/ukazatele-leky-organy/kontrola.mjs';
 import { kontroly as ukazatele } from '../ingest/vypocty/ukazatele-uzis/kontrola.mjs';
@@ -52,7 +54,7 @@ test('kraje-uzis: mapa ani celostátní ukazatel dojezdu neberou rok 2025 se zl�
   assert.ok(!i.trend.some(t => t.value === 90.23));
 });
 
-for (const [sada, kontroly] of [['ukazatele-uzis', ukazatele], ['ukazatele-leky-organy', leky], ['ukazatele-ruzne', ruzne]]) {
+for (const [sada, kontroly] of [['ukazatele-uzis', ukazatele], ['ukazatele-leky-organy', leky], ['ukazatele-ruzne', ruzne], ['ukazatele-dalsi', dalsi], ['ukazatele-opsane', opsane]]) {
   test(`${sada}: otisky vstupu sedí, druhý přepočet projde a web ukazuje spočtené řady`, () => {
     const V = `ingest/vypocty/${sada}`;
     for (const z of JSON.parse(cti(`${V}/vstup.json`)).vyber) {
