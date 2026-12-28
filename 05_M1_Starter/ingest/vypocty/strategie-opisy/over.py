@@ -28,7 +28,10 @@ RUCNE = json.loads((TADY / "rucne.json").read_text("utf-8"))
 
 
 def holy(t):
-    return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()).strip()
+    """Malá písmena bez diakritiky; tečka a čárka zůstávají jen uvnitř čísla."""
+    t = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
+    t = re.sub(r"(?<!\d)[.,]|[.,](?!\d)", " ", t)
+    return re.sub(r"[^a-z0-9.,]+", " ", t).strip()
 
 
 def cisla(t):
@@ -44,6 +47,7 @@ def main():
             C.mkdir(parents=True, exist_ok=True)
             p.write_bytes(urllib.request.urlopen(urllib.request.Request(d["document"]["url"], headers={"User-Agent": "Mozilla/5.0 (compatible; ZdraveCesko-HSPA/1.0)"}), timeout=120).read())
         texty = [re.sub(r"\s+", " ", subprocess.run(["pdftotext", *a, str(p), "-"], capture_output=True).stdout.decode("utf-8", "replace")) for a in (["-layout"], ["-raw"], [])]
+        otisk = hashlib.sha256(p.read_bytes()).hexdigest()
         polozky = []
 
         def projdi(o):
@@ -63,14 +67,15 @@ def main():
             if not hodn:
                 bez += 1
                 continue
+            rucni = RUCNE.get(s, {}).get(o["name"])
             slova = holy(re.sub(r"^[\d.]+ ", "", o["name"])).split()
             nej = None
             for t in texty:
                 h = holy(t)
                 for n in (6, 4, 3):
                     for m in re.finditer(re.escape(" ".join(slova[:n])), h):
-                        okoli = set(re.findall(r"\d+", h[max(0, m.start() - OKOLI) : m.end() + OKOLI]))
-                        mimo = [f"{k} {c}" for k, v in hodn for c in cisla(v) if not all(x in okoli or x.lstrip("0") in okoli for x in rozloz(c, okoli))]
+                        okoli = h[max(0, m.start() - OKOLI) : m.end() + OKOLI]
+                        mimo = [f"{k} {c}" for k, v in hodn for c in cisla(v) if not vzor(c).search(okoli)]
                         if nej is None or len(mimo) < len(nej):
                             nej = mimo
                     if nej == []:
@@ -79,11 +84,13 @@ def main():
                     break
             if nej == []:
                 ok += 1
-            elif o["name"] in RUCNE.get(s, {}):
+            elif rucni and rucni["otisk"] == otisk and rucni["hodnoty"] == {k: str(v) for k, v in hodn}:
                 rucne += 1
+            elif rucni:
+                chybi.append((o["name"], "hodnota nebo PDF se od ověření očima změnily"))
             else:
                 chybi.append((o["name"], "název v textu nenalezen" if nej is None else ", ".join(nej)))
-        vys.append((s, len(polozky), ok, rucne, bez, chybi, hashlib.sha256(p.read_bytes()).hexdigest()))
+        vys.append((s, len(polozky), ok, rucne, bez, chybi, otisk))
         print(s, "ukazatelů", len(polozky), "ověřeno", ok, "očima", rucne, "bez čísla", bez, "k ruční kontrole", len(chybi))
         for n, c in chybi:
             print("   ", n[:90], "|", c)
@@ -94,13 +101,15 @@ def main():
         (TADY / "protokol.md").write_text("\n".join(r) + "\n", "utf-8")
 
 
-def rozloz(c, okoli):
-    """Číslo 17 990 nebo 62,7 je v očištěném textu rozdělené mezerou."""
-    casti = [x for x in c.split(".") if x]
-    if len(casti[0]) > 3 and casti[0] not in okoli:
-        s = f"{int(casti[0]):,}".split(",")
-        casti = s + casti[1:]
-    return casti
+def vzor(c):
+    """Celé číslo s hranicemi: 62.7 najde 62,7, ne 62,0 a 64,7; 17990 najde i 17 990, ne 117 990."""
+    cela, _, des = c.partition(".")
+    cela = cela.lstrip("0") or "0"
+    skup = f"{int(cela):,}".replace(",", " ?")
+    des = des.rstrip("0")
+    # 990 v „17 990“ je kus většího čísla, 240 v „258 240“ jsou dva sloupce tabulky
+    pred = r"(?<!(?<!\d)[1-9] )(?<!(?<!\d)[1-9]\d )" if len(cela) == 3 and not des else ""
+    return re.compile(rf"(?<![\d.,]){pred}0*{skup}" + (rf"[.,]{des}0*" if des else r"(?:[.,]0+)?") + r"(?![.,]?\d)")
 
 
 if __name__ == "__main__":
