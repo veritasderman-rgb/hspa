@@ -46,6 +46,8 @@ export function kontroly() {
   add('Web ukazuje opsané řady', !web.length, `rozdílů ${web.length} ${web.join(', ')}`.trim());
   const txt = vstup.zdroje.filter(z => z.zpusob === 'text');
   add('Citáty byly nalezeny skriptem v každém textovém zdroji', txt.every(z => z.overeno && z.sha256), `${txt.length} zdrojů skriptem, ${vstup.zdroje.filter(z => z.zpusob === 'obrazek').length} čtením obrázku, ${vstup.zdroje.filter(z => z.zpusob === 'ctenar').length} v prohlížeči`);
+  const oci = vstup.zdroje.filter(z => ['obrazek', 'ctenar'].includes(z.zpusob));
+  add('Zdroje ověřené očima mají datum ověření', oci.every(z => z.overeno), oci.map(z => `${z.soubor} ${z.overeno}`).join(', '));
   add('Neověřené ukazatele jsou vypsané a nejsou v datech', cekaji.every(c => !data[c.ukazatel]), cekaji.map(c => c.ukazatel).join(', '));
   return vys;
 }
