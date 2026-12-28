@@ -6,6 +6,7 @@
 Opisy se upravují ručně ve vstup/opisy.json. Každý řádek má citát ze zdroje a výraz složený jen z čísel citátu.
 Způsob ověření zdroje: „text“ = citát hledá tento skript, „obrazek“ = číslo je v PDF jen jako obrázek a přečetla ho
 redakce, „ctenar“ = web skriptu neodpovídá a stránku otevřela redakce v prohlížeči, „nedostupny“ = teď nejde ověřit.
+U „obrazek“ a „ctenar“ datum ověření zapisuje redakce ručně do pole `overeno` u zdroje, po každé změně citátu znovu.
 Čtení PDF potřebuje program pdftotext. Weby ÚZIS a NZIP odmítají cloudové adresy, stáhněte je z běžného počítače.
 """
 import datetime
@@ -38,26 +39,32 @@ def text(id_, url):
     return re.sub(r"\s+", " ", t), hashlib.sha256(b).hexdigest()
 
 
+def otisk_citatu(id_):
+    return hashlib.sha256("\n".join(sorted(f"{r['ukazatel']} {r['rok']} {r['vzorec']} {r['citat']}" for r in D["opisy"] if r["zdroj"] == id_)).encode()).hexdigest()[:16]
+
+
 def main():
     dnes, stare = datetime.date.today().isoformat(), {}
     if (TADY / "vstup.json").exists():
         stare = {z["soubor"]: z for z in json.loads((TADY / "vstup.json").read_text("utf-8"))["zdroje"]}
     zdroje, chyby = [], []
     for id_, z in D["zdroje"].items():
-        zaznam = {"soubor": id_, "url": z["url"], "zpusob": z["zpusob"], "citatu": len({r["citat"] for r in D["opisy"] if r["zdroj"] == id_})}
+        zaznam = {"soubor": id_, "url": z["url"], "zpusob": z["zpusob"], "citaty": otisk_citatu(id_)}
+        puvodni = stare.get(id_, {})
+        beze_zmeny = (puvodni.get("url"), puvodni.get("zpusob"), puvodni.get("citaty")) == (z["url"], z["zpusob"], zaznam["citaty"])
         if z["zpusob"] == "text":
             try:
                 t, otisk = text(id_, z["url"])
-            except Exception as e:  # nedostupný zdroj ponechá předchozí ověření
+            except Exception as e:  # dřívější ověření platí, jen když se citáty ani adresa nezměnily
                 print("nedostupné", id_, e)
-                zaznam = stare.get(id_, zaznam | {"overeno": None})
+                zaznam = puvodni if beze_zmeny else zaznam | {"overeno": None}
             else:
                 for c in {c for r in D["opisy"] if r["zdroj"] == id_ for c in r["citat"].split(" | ")}:
                     if c not in t:
                         chyby.append(f"{id_}: ve zdroji není „{c[:80]}“")
                 zaznam |= {"overeno": dnes, "sha256": otisk}
         else:
-            zaznam["overeno"] = stare.get(id_, {}).get("overeno") or (dnes if z["zpusob"] == "obrazek" else None)
+            zaznam["overeno"] = z.get("overeno")
         zdroje.append(zaznam)
     if chyby:
         sys.exit("\n".join(chyby))
