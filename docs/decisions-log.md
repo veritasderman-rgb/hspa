@@ -777,3 +777,4 @@ vlastní barvy v `src/kurz-lab.css` (jen tokeny).
 - Mapy polypragmazie, pracovníků dlouhodobé péče a výdajů na prevenci jsou na pokyn vydavatele stažené, z veřejných dat je spočítat nejde (důvody v zadání třetí dávky). Tím mají zdroj všechny krajské mapy.
 - Celostátní ukazatele: první dávka `ingest/vypocty/ukazatele-uzis` (16 ukazatelů, celé řady). Karta nese pole `vypocet` s odkazem na skript.
 - Druhá dávka `ingest/vypocty/ukazatele-leky-organy` (8 ukazatelů) našla chybu: spotřeba antidiabetik, antidepresiv a opioidů z dat SÚKL DIS-13 byla asi o 0,8 % vyšší. Vratky mají ve zdroji záporné znaménko, **neodečítat je, jen sčítat**. Články a karty jsou opravené.
+- Třetí dávka `ingest/vypocty/ukazatele-ruzne` (19 ukazatelů). Předávkování drogami za rok 2022 opraveno z 8,0 na 9,0. Velmi předčasné porody a asistovaná reprodukce se nově počítají z otevřených dat ÚZIS, ne z ročenky a z přibližných bodů, **starší řady nevracet**.
