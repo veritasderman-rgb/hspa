@@ -31,10 +31,10 @@ test('engine: checkApplies — pohlaví', () => {
 });
 
 test('engine: checkApplies — horní hranice a risk gate (kouření)', () => {
-  const plice = byId('screening_plice'); // all, 55–74, requires smoking
+  const plice = byId('screening_plice'); // all, 50–79, requires smoking
   assert.equal(checkApplies(plice, { age: 60, smoking: false }), false, 'nekuřák → ne');
   assert.equal(checkApplies(plice, { age: 60, smoking: true }), true, 'kuřák v rozsahu → ano');
-  assert.equal(checkApplies(plice, { age: 80, smoking: true }), false, 'nad 74 → ne');
+  assert.equal(checkApplies(plice, { age: 80, smoking: true }), false, 'nad 79 → ne');
 });
 
 test('engine: applicableChecks — 30letá žena vs. 68letý muž-kuřák', () => {
