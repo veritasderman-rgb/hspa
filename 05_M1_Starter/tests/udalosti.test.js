@@ -1,7 +1,7 @@
-// Testy src/analytics-event.js — odesílání do GA4 a Vercelu a ochrana soukromí.
+// Testy src/udalosti.js — odesílání do GA4 a Vercelu a ochrana soukromí.
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { trackEvent, trackHledani, trackNastroj, ocistiDotaz, odmitaMereni } from '../src/analytics-event.js';
+import { trackEvent, trackHledani, trackNastroj, ocistiDotaz, odmitaMereni } from '../src/udalosti.js';
 import { submitNewsletterSignup } from '../src/newsletter-signup.js';
 
 const puvodniFetch = globalThis.fetch;
@@ -81,4 +81,14 @@ test('newsletter: úspěšné přihlášení se změří bez e-mailu, neúspěš
   globalThis.fetch = async () => ({ ok: false, status: 500 });
   await submitNewsletterSignup('nekdo@example.com', 'footer', { consent: true });
   assert.equal(va.length, 1);
+});
+
+// Blokátor reklam vrátil na analytics-event.js prázdnou odpověď a titulní strana zůstala
+// bez článků (28. 12. 2026). Sdílené moduly proto nesmí mít v názvu slova z filtrů.
+test('modul událostí má název, který blokátory nezachytí', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const src = new URL('../src/', import.meta.url);
+  for (const f of readdirSync(src).filter(n => n.endsWith('.js'))) {
+    assert.doesNotMatch(readFileSync(new URL(f, src), 'utf8'), /from\s+['"][^'"]*analytics-event/, f);
+  }
 });

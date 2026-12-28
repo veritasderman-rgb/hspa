@@ -42,7 +42,7 @@ const PRECACHE = [
   '/src/pohotovosti-engine.js',
   '/src/pohotovost-okres.js',
   '/src/analytics.js',
-  '/src/analytics-event.js',
+  '/src/udalosti.js',
   '/src/page-shared.js',
   '/src/site-stats.js',
   '/src/search.js',

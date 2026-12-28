@@ -2,7 +2,7 @@
 // Posílá jen ano/ne a adresu článku (událost nasli_jste), žádný text.
 // Idempotentní; mimo stránku článku neudělá nic.
 
-import { trackEvent } from './analytics-event.js';
+import { trackEvent } from './udalosti.js';
 
 export function enhanceArticleFeedback() {
   if (typeof document === 'undefined') return;

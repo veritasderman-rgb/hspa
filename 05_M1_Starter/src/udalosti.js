@@ -5,6 +5,10 @@
 // volání tiše nic neudělá. Díky tomu ho můžou importovat i sdílené moduly
 // (hledání, newsletter), které běží na každé stránce a v testech.
 //
+// Název souboru schválně neobsahuje „analytics“, „track“ ani „event“: blokátory
+// reklam zachytávaly analytics-event.js a protože ho importují sdílené moduly,
+// spadla jim celá stránka (28. 12. 2026). Hlídá tests/udalosti.test.js.
+//
 // Soukromí: do parametrů nepatří nic, co člověk napsal nebo o sobě vyplnil.
 // Jediná výjimka je dotaz hledání bez výsledku, a ten prochází ocistiDotaz().
 
