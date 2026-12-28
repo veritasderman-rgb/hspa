@@ -1,0 +1,70 @@
+{
+  "id": "tonzilektomie_100k",
+  "name": "Tonzilektomie na 100 000 obyvatel",
+  "area": "Výstupy",
+  "domain": "Nemocniční péče",
+  "subdomain": "Variabilita elektivních výkonů",
+  "definition": "Počet operací odstranění krčních mandlí (tonzilektomie bez adenoidektomie i s ní, ICD-9-CM 28.2–28.4) provedených za rok, přepočtený na 100 000 obyvatel. Odpovídá ukazateli OECD Health Statistics „Tonsillectomy“, kód výkonu CM282_284, jednotka PRC_10P5PS (výkony na 100 000 obyvatel), všechny formy péče dohromady (MODE_PROVISION=_T). Data za Česko dodává do OECD ÚZIS ČR. Ukazatel měří objem péče, nikoli vhodnost indikace ani výsledek; patří mezi výkony, u nichž se mezi zeměmi a regiony sleduje nevysvětlená variabilita.",
+  "unit": "operací/100 tis. obyv.",
+  "direction": "context_dependent",
+  "data_source": {
+    "primary": {
+      "type": "oecd_sdmx2",
+      "endpoint": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_SURG_PROC,1.2/CZE.PRC.PRC_10P5PS.CM282_284..............?startPeriod=2010&format=csvfilewithlabels",
+      "dataflow": "OECD.ELS.HD,DSD_HEALTH_PROC@DF_SURG_PROC,1.2",
+      "dataset": "OECD Health Statistics, Health Care Utilisation, Surgical procedures (DF_SURG_PROC 1.2), MEASURE=PRC, UNIT_MEASURE=PRC_10P5PS, MEDICAL_PROCEDURE=CM282_284, MODE_PROVISION=_T. Požadavek s hlavičkou Accept: */*. Data za Česko dodává ÚZIS ČR.",
+      "dimensions": {
+        "country": "CZE (benchmark: členské země OECD a EU s údajem za daný rok)",
+        "procedure": "CM282_284 tonzilektomie bez adenoidektomie i s ní, odstranění zbytku mandle",
+        "unit": "PRC_10P5PS výkony na 100 000 obyvatel; PRC absolutní počet výkonů; PT_PRC podíl podle formy péče",
+        "care": "_T celkem; HBEDT hospitalizace, DAY jednodenní péče, HBOUT ambulantně v nemocnici"
+      }
+    },
+    "fallback": {
+      "type": "eurostat",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_co_proc2?geo=CZ&icd9cm=CM282-284&icha_hc=TOT_PAT&unit=P_HTHAB&unit=NR&lang=EN",
+      "note": "Eurostat hlth_co_proc2 má pro Česko tutéž položku jen za roky 2010–2020. Slouží jako křížová kontrola: hodnoty na 100 000 se v letech 2010–2020 shodují s OECD, počet výkonů 2020 se liší o dva (Eurostat 3 846, OECD 3 848)."
+    },
+    "verification": {
+      "date": "2026-12-28",
+      "source_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_SURG_PROC,1.2/...CM282_284..............?startPeriod=2010&format=csvfilewithlabels",
+      "quote": "CZE, PRC_10P5PS, MODE_PROVISION _T: 2015 62.9; 2019 53.9; 2020 36; 2021 28.6; 2022 45.7; 2023 62.5; 2024 61.3. CZE PRC 2024: 6683. PT_PRC 2024 CZE: DAY 0, HBEDT 100. 2024: DEU 115.8; AUT 78.7; POL 88.1; SVK 2023 90.5.",
+      "note": "Staženo skriptem ingest/vypocty/tonzilektomie/vstup.py 28. 12. 2026, otisk ve vstup.json. Průměry, pořadí a změny počítá ingest/vypocty/tonzilektomie/vypocet.py, nezávisle přepočítává kontrola.mjs (protokol.md)."
+    }
+  },
+  "benchmark_source": {
+    "type": "oecd_sdmx_own_average",
+    "code": "CM282_284",
+    "dataset": "OECD DF_SURG_PROC 1.2, PRC_10P5PS, MODE_PROVISION _T, rok 2024",
+    "value": {
+      "oecd": 117.8,
+      "eu": 119.9,
+      "year": 2024
+    },
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_SURG_PROC,1.2/...CM282_284..............?startPeriod=2010&format=csvfilewithlabels",
+    "note": "OECD v datasetu žádný souhrnný průměr nezveřejňuje. Benchmark je náš vlastní výpočet (ingest/vypocty/tonzilektomie/vypocet.py): nevážený průměr členských zemí s údajem za rok 2024. OECD = 33 zemí, 117,8 na 100 000; EU = 26 členských států (Slovensko za rok 2024 celkovou hodnotu nemá), 119,9 na 100 000. Průměr zahrnuje i Česko. Česko je 27. z 33 zemí OECD a 23. z 26 zemí EU."
+  },
+  "signal_thresholds": {
+    "good": 5,
+    "warn": 20
+  },
+  "frequency": "yearly",
+  "stewards": [
+    "ÚZIS ČR (dodavatel dat za Česko do OECD Health Statistics; Národní registr hospitalizovaných)",
+    "Česká společnost otorinolaryngologie a chirurgie hlavy a krku ČLS JEP",
+    "OECD (Health Care Utilisation, Surgical procedures)"
+  ],
+  "method_notes": "Hodnota se přebírá přímo z OECD SDMX (CM282_284, PRC_10P5PS, _T), nepřepočítává se. Výpočet průměrů, pořadí a změn: ingest/vypocty/tonzilektomie/vypocet.py, druhý přepočet ingest/vypocty/tonzilektomie/kontrola.mjs, výstup data/tonzilektomie.json. Poslední rok je 2024: 6 683 výkonů, 61,3 na 100 000 obyvatel. Trend 2015–2024: 62,9; 63,1; 60,3; 59,2; 53,9; 36,0; 28,6; 45,7; 62,5; 61,3. Benchmarky 117,8 (OECD, 33 zemí) a 119,9 (EU, 26 zemí) jsou vlastní nevážený průměr za rok 2024, ne publikovaná hodnota. Signál je neutral: direction context_dependent, protože nízký objem lze číst jako střídmou indikaci i jako horší dostupnost.",
+  "limitations": "Ukazatel nerozlišuje věk ani indikaci (opakované angíny, zvětšené mandle s poruchou dýchání ve spánku, absces), míchá tedy děti a dospělé a výkony s různou mírou doložitelného přínosu. Počítá výkony, ne pacienty, a nic neříká o vhodnosti ani o výsledku (pooperační krvácení, návrat do nemocnice). Tonzilotomie (částečné odstranění mandle) do položky nepatří; země, které ji používají víc, mohou mít nižší tonzilektomii. Roky 2020 a 2021 jsou zasažené pandemií a nárůst 2021→2024 nejde číst jako trend. Česko vykazuje všechny výkony jako hospitalizace; Německo má 21,1 % výkonů ambulantně v nemocnici (HBOUT). Pokud by se v Česku část výkonů dělala ambulantně mimo vykazování do OECD, česká hodnota by byla podhodnocená, doložit to nejde. Slovensko nemá za rok 2024 celkovou hodnotu, srovnání používá rok 2023. Benchmark je nevážený průměr zemí s údajem, ne populačně vážený, a obsahuje i Česko. Regionální data (kraje, okresy) z ÚZIS nebyla z prostředí agenta dosažitelná.",
+  "determinants": "Poptávku určuje výskyt opakovaných angín a obstrukční spánkové apnoe u dětí, epidemiologie streptokokových infekcí a dostupnost ambulantní péče (praktik pro děti a dorost, ORL ambulance). Objem ovlivňují indikační praxe a doporučené postupy odborné společnosti, úhrady v CZ-DRG, kapacita operačních sálů a volba mezi tonzilektomií a tonzilotomií.",
+  "importance": "Tonzilektomie je jedna z nejčastějších operací dětského věku a klasický příklad výkonu, u něhož se počty mezi zeměmi a regiony liší víc, než by odpovídalo nemocnosti. Ukazatel doplňuje ostatní výkony, u nichž HSPA Monitor sleduje objem a formu péče (jednodenní chirurgie tříselné kýly a katarakty, náhrady kyčle a kolene) a ukazuje, jak český systém zachází s výkonem, u kterého evidence přínosu závisí na věku a indikaci.",
+  "patient_story": "Modelová situace, nikoli doložený případ: šestiletý kluk z okresního města má za poslední rok páté horečnaté onemocnění krku. Praktická lékařka pro děti a dorost ho pošle na ušní, nosní a krční oddělení a rodiče odcházejí s otázkou, jestli mandle vyndat. Odpověď na ni v Česku dávají lékaři u jednotlivých pacientů. Na úrovni celé země se ale dá spočítat, jak často na ni odpovídají ano.\n\nPodle OECD Health Statistics provedly české nemocnice v roce 2024 celkem 6 683 tonzilektomií, tedy 61,3 na 100 000 obyvatel. Data za Česko dodává ÚZIS. Před pandemií to bylo 62,9 (2015) a 53,9 (2019), v roce 2021 jen 28,6. Nevážený průměr 33 zemí OECD s údajem za rok 2024, který jsme spočítali z dat OECD, vychází na 117,8 a průměr 26 zemí EU na 119,9. Německo mělo 115,8, Polsko 88,1, Rakousko 78,7 a Slovensko v roce 2023 90,5. Česko je 23. z 26 zemí EU. Všechny české výkony proběhly s hospitalizací, jednodenní péče má nulu.\n\nNízké číslo samo o sobě neznamená lepší ani horší péči, a proto je signál neutrální. Systematický přehled Cochrane z roku 2014 ukázal u dětí jen skromný přínos operace a britská studie z primární péče našla, že jen 11,7 % dětí po tonzilektomii splňovalo indikační kritéria podložená výzkumem. Randomizovaná studie NATTINA z roku 2023 naopak u dospělých s opakovanými angínami zjistila, že operace snížila počet dní s bolestí v krku zhruba na polovinu. Ukazatel neříká, kolik z českých operací patří k dětem a kolik k dospělým, ani z jakého důvodu se mandle vyndaly.\n\nPáky drží Česká společnost otorinolaryngologie a chirurgie hlavy a krku ČLS JEP, která formuluje doporučené postupy, zdravotní pojišťovny, které výkon hradí přes CZ-DRG, a ÚZIS, který má údaje o hospitalizacích podle věku a diagnózy. Zákon č. 372/2011 Sb. v § 8 jednodenní péči zná, v datech OECD ji ale Česko u mandlí nevykazuje, zatímco ve 28 z 36 zemí OECD a EU s údajem jde jednodenně aspoň desetina výkonů. Rodiče šestiletého kluka by potřebovali vědět, jak často se operuje v jejich kraji a s jakým výsledkem. Taková data zatím veřejná nejsou.",
+  "framework": "hspa",
+  "dimension": "efektivita",
+  "vypocet": {
+    "skript": "ingest/vypocty/tonzilektomie/vypocet.py",
+    "vzorec": "převzatá hodnota OECD (CM282_284, PRC_10P5PS, _T); průměr OECD a EU = nevážený průměr členských zemí s údajem",
+    "vysledky": "data/tonzilektomie.json",
+    "protokol": "ingest/vypocty/tonzilektomie/protokol.md"
+  }
+}
