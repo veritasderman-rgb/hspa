@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Třináct let života navíc za diplom">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Skoro čtrnáct let života navíc za diplom">
   <defs>
     <style>
       .root { font-family: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif; }
@@ -31,10 +31,11 @@
       .viz-timeline-dot-3 { animation-delay: 1.0s; }
       .viz-timeline-dot-4 { animation-delay: 1.25s; }
       .viz-timeline-line { stroke-dasharray: 400; stroke-dashoffset: 400; animation: drawIn 1.2s ease-out 0.3s forwards; }
+      .viz-line { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: drawIn 1.4s ease-out 0.4s forwards; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .accent-bar, .title-underline, .pulse-dot, .viz-bar, .viz-donut-segment, .viz-timeline-dot, .viz-timeline-line { animation: none !important; }
-      .title-underline, .viz-timeline-line { stroke-dashoffset: 0; }
+      .accent-bar, .title-underline, .pulse-dot, .viz-bar, .viz-donut-segment, .viz-timeline-dot, .viz-timeline-line, .viz-line { animation: none !important; }
+      .title-underline, .viz-timeline-line, .viz-line { stroke-dashoffset: 0; }
       .viz-donut-segment { stroke-dashoffset: 0; }
     }
     @keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
@@ -63,41 +64,41 @@
   <!-- Kicker row: tag + article number -->
   <g class="root">
     <text x="80" y="90" class="kicker">
-      <tspan>Sociální determinanty · spravedlnost</tspan>
-      <tspan dx="14" fill="#5f574e" letter-spacing="0.12em" font-weight="500">#501</tspan>
+      <tspan>Sociální determinanty</tspan>
+      <tspan dx="14" fill="#5f574e" letter-spacing="0.12em" font-weight="500">#147</tspan>
     </text>
     <circle class="pulse-dot" cx="62" cy="84" r="5" fill="#6b6357"/>
   </g>
 
   <!-- Headline -->
   <g class="root">
-    <text class="title" x="80" y="160" font-size="56">
-      <tspan x="80" dy="0">Třináct let života</tspan><tspan x="80" dy="59">navíc za diplom</tspan>
+    <text class="title" x="80" y="160" font-size="48">
+      <tspan x="80" dy="0">Skoro čtrnáct let</tspan><tspan x="80" dy="51">života navíc za</tspan><tspan x="80" dy="51">diplom</tspan>
     </text>
     <line class="title-underline"
-          x1="80" y1="241"
-          x2="280" y2="241"
+          x1="80" y1="284"
+          x2="280" y2="284"
           stroke="#6b6357" stroke-width="4" stroke-linecap="round"/>
     
   </g>
 
   <!-- Data viz panel (volitelně) -->
-  <g><text x="670" y="144" class="viz-title">Rozdíl v naději dožití mužů podle vzdělání (roky)</text>
-      <text x="670" y="247.5" class="viz-label">Česko (VŠ vs ZŠ)</text>
+  <g><text x="670" y="144" class="viz-title">Rozdíl v naději dožití podle vzdělání, 2025</text>
+      <text x="670" y="247.5" class="viz-label">Muži</text>
       
       <rect class="viz-bar viz-bar-1"
             x="850" y="242"
-            width="146" height="18"
+            width="155" height="18"
             fill="#6b6357" rx="2" opacity="1"/>
-      <text x="1008" y="259" class="viz-value" fill="#6b6357">13  let</text>
+      <text x="1017" y="259" class="viz-value" fill="#6b6357">13,8  roku</text>
     
-      <text x="670" y="333.5" class="viz-label">záp./sev. Evropa</text>
+      <text x="670" y="333.5" class="viz-label">Ženy</text>
       
       <rect class="viz-bar viz-bar-2"
             x="850" y="328"
-            width="79" height="18"
+            width="97" height="18"
             fill="#5f574e" rx="2" opacity="0.55"/>
-      <text x="941" y="345" class="viz-value" fill="#1f1a14">7  let</text>
+      <text x="959" y="345" class="viz-value" fill="#1f1a14">8,6  roku</text>
     </g>
 
   <!-- Bottom: branding + date -->
