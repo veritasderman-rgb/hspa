@@ -49,7 +49,7 @@
     "Česká neonatologická společnost ČLS JEP",
     "Česká gynekologicko-porodnická společnost ČLS JEP"
   ],
-  "method_notes": "Předčasný porod (preterm birth) je dle WHO definován jako porod před dokončeným 37. týdnem gestace. Podkategorie: extrémně předčasný (< 28 t. g.), velmi předčasný (28–31 t. g.) a mírně/pozdně předčasný (32–36 t. g.). Data pocházejí z NRRZ (modul rodiček), který pokrývá všechny porody v ČR; publikace „Perinatální výsledky“ vychází ročně a zpětně reviduje předchozí roky. Hodnota za rok 2024 je 6,6 %: 5 464 porodů před 37. týdnem z 82 479 porodů. Řada 2015 až 2024 pozvolna klesá ze 7,3 % na 6,5 až 6,7 %, v posledních letech je spíše vyrovnaná (2021 = 6,5 %, 2022 = 6,7 %, 2023 = 6,5 %, 2024 = 6,6 %). Číselné řady jsou přepočítány z vydání 2024, které revidovalo dřívější vydání. Jmenovatelem je počet porodů, nikoli počet živě narozených, proto se hodnota nesrovnává s Euro-Peristat. Signal je neutral, protože chybí doložený benchmark. Strukturálním faktorem dobrých výsledků perinatální péče je koncentrace rizikových porodů do perinatologických center intenzivní péče.",
+  "method_notes": "Předčasný porod (preterm birth) je dle WHO definován jako porod před dokončeným 37. týdnem gestace. Podkategorie: extrémně předčasný (< 28 t. g.), velmi předčasný (28–31 t. g.) a mírně/pozdně předčasný (32–36 t. g.). Data pocházejí z NRRZ (modul rodiček), který pokrývá všechny porody v ČR; publikace „Perinatální výsledky“ vychází ročně a zpětně reviduje předchozí roky. Od 28. 12. 2026 se řada počítá z otevřených dat ÚZIS o rodičkách (NR-12-16): v roce 2025 to bylo 5 063 porodů před 37. týdnem ze 75 905, tedy 6,7 %. Za rok 2024 vychází 6,6 % (5 477 z 82 606), perinatální zpráva ÚZIS uvádí 5 464 z 82 479. Řada 2015 až 2025 nejdřív klesala ze 7,3 % na 6,5 až 6,7 % a od roku 2019 je vyrovnaná. Jmenovatelem je počet porodů, nikoli počet živě narozených, proto se hodnota nesrovnává s Euro-Peristat. Signal je neutral, protože chybí doložený benchmark. Strukturálním faktorem dobrých výsledků perinatální péče je koncentrace rizikových porodů do perinatologických center intenzivní péče.",
   "limitations": "Míra předčasných porodů je ovlivněna mírou vícečetných těhotenství (vyšší po IVF), věkem rodičky, indikovanými předčasnými porody (preeklampsie, IUGR) i podílem císařských řezů. Indikátor nerozlišuje spontánní vs. indikované předčasné porody, které mají odlišné příčiny. Mezinárodní srovnatelnost snižují rozdíly v registraci hraničně životaschopných plodů (22.–23. týden) a v jmenovateli (porody vs. živě narození). Hodnota sama o sobě neměří kvalitu péče o předčasně narozené, tu lépe zachycuje přežití a koncentrace do center. Zdrojem je jen roční PDF publikace NRRZ bez strojově čitelného souboru a starší roky se v nových vydáních zpětně revidují, proto je nutné přebírat celou řadu z posledního vydání. Vydání za rok 2025 zatím není k dispozici.",
   "determinants": [
     "míra vícečetných těhotenství (IVF a přenos více embryí)",
@@ -110,5 +110,11 @@
     }
   ],
   "verification_status": "verified",
-  "verified_at": "2026-11-12"
+  "verified_at": "2026-11-12",
+  "vypocet": {
+    "skript": "ingest/vypocty/ukazatele-dalsi/vypocet.py",
+    "vzorec": "porody před dokončeným 37. týdnem / všechny porody",
+    "vysledky": "data/ukazatele-dalsi.csv",
+    "protokol": "ingest/vypocty/ukazatele-dalsi/protokol.md"
+  }
 }

@@ -31,5 +31,11 @@
   "limitations": "Hodnota NENÍ mezinárodně srovnatelná — viz benchmark_source. Podhodnocuje skutečný objem ambulantní péče, protože nemocniční ambulance (64,6 mld Kč v roce 2024, tj. 12,8 % úhrad) jsou vykázány v segmentu 2. Ambulantní péče v součtu obou segmentů dosahuje zhruba 41,5 % úhrad. Stomatologie JE součástí tohoto segmentu (podsegment 1.1), nikoli segmentu 3 — segment 3 jsou lázně a ozdravovny.",
   "patient_story": "Do segmentu 1 Zdravotně pojistného plánu — ambulantní péče — mířilo v roce 2024 28,7 % úhrad veřejného zdravotního pojištění, tedy 144,9 miliardy korun. Uvnitř toho: stomatologie 19,3 mld, praktičtí lékaři pro dospělé i pro děti 32,1 mld, laboratoře a radiodiagnostika 20,1 mld, ambulantní specializovaná péče 44,9 mld, gynekologie 7,0 mld, fyzioterapie 5,4 mld, domácí péče 5,5 mld, hemodialýza 3,5 mld a zdravotní péče v zařízeních sociálních služeb 7,1 mld.\n\nToto číslo ale podhodnocuje, kolik péče se v Česku odehrává ambulantně. Ambulance provozované lůžkovými poskytovateli — nemocniční poradny — se vykazují v segmentu 2 a samy o sobě představují dalších 64,6 mld Kč, tedy 12,8 % úhrad. Ambulantní péče v součtu obou segmentů tak dosahuje zhruba 41,5 %.\n\nDřívější verze tohoto indikátoru nesla benchmark „OECD 37 % / EU 35 %“ a z něj plynoucí závěr, že Česko je v ambulantní péči výrazně pod průměrem. Ten závěr byl artefakt srovnání dvou různých veličin (podíl segmentu ZPP proti podílu funkční kategorie SHA na celkových výdajích na zdraví) a byl při revizi 2026-08-30 odstraněn. Na srovnatelné metodice (SHA, 2023) dává Česko na ambulantní kurativní péči 26,7 % celkových výdajů na zdraví proti průměru OECD 26,4 % — tedy prakticky na průměru.\n\nTo neznamená, že v primární péči není co posilovat; znamená to, že argument pro posílení nestojí na mezinárodním podfinancování ambulantního sektoru jako celku. Reálná strukturální odchylka Česka leží v lůžkové kapacitě (6,4 lůžka na 1 000 obyvatel proti průměru OECD 4,3) a v tom, že přesun péče do ambulancí probíhá převážně uvnitř nemocnic. Souvisejícím textem je clanek-financovani-segmenty-2026.html.",
   "framework": "monitoring",
-  "dimension": "efektivita"
+  "dimension": "efektivita",
+  "vypocet": {
+    "skript": "ingest/vypocty/ukazatele-dalsi/vypocet.py",
+    "vzorec": "úhrady segmentu 1 / všechny úhrady sedmi pojišťoven, bez podsegmentu 1.7.1",
+    "vysledky": "data/ukazatele-dalsi.csv",
+    "protokol": "ingest/vypocty/ukazatele-dalsi/protokol.md"
+  }
 }
