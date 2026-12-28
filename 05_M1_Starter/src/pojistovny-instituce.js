@@ -74,7 +74,7 @@ export function citaceZp(z) {
     ['Dohled', z?.dohled?.zdroj],
     ['Limit provozu', z?.provozni_limit_pct?.zdroj],
   ];
-  return items.filter(([, s]) => s && (s.citace || s.paragraf)).map(([co, s]) => ({ co, citace: s.citace || '', paragraf: s.paragraf || '', url: s.url || '' }));
+  return items.filter(([, s]) => s && (s.citace || s.paragraf)).map(([co, s]) => ({ co, citace: s.citace || '', doslova: s.doslova !== false, paragraf: s.paragraf || '', url: s.url || '' }));
 }
 
 /** Řádky tabulky orgánů: jedna pojišťovna = jeden objekt (bez jmen osob). */
@@ -140,7 +140,7 @@ export function organyTableHtml(I) {
 export function citaceHtml(citace) {
   if (!citace?.length) return '';
   return `<ul class="zpc-inst-cit">${citace.map((c) => `<li><b>${esc(c.co)}</b>${c.paragraf ? ` · ${esc(c.paragraf)}` : ''}`
-    + `${c.citace ? ` <q>${esc(c.citace)}</q>` : ''}`
+    + `${c.citace ? (c.doslova === false ? ` ${esc(c.citace)}` : ` <q>${esc(c.citace)}</q>`) : ''}`
     + `${c.url ? ` <a href="${esc(c.url)}" rel="noopener">zdroj</a>` : ''}</li>`).join('')}</ul>`;
 }
 
@@ -279,7 +279,7 @@ export function programyZpHtml(z, skala = {}) {
     return `<li class="zpc-prog"><b>${nazev}</b><span class="zpc-prog-seg">${esc(seg)}${p.od_roku ? ` · od roku ${esc(p.od_roku)}` : ''}</span>`
       + `<span class="zpc-prog-tags">${tags}</span>`
       + `${p.popis ? `<span class="zpc-prog-popis">${esc(p.popis)}</span>` : ''}`
-      + `${p.citace ? `<q class="zpc-prog-cit">${esc(p.citace)}</q>` : ''}`
+      + `${p.citace ? (p.doslova === false ? `<span class="zpc-prog-cit">${esc(p.citace)}</span>` : `<q class="zpc-prog-cit">${esc(p.citace)}</q>`) : ''}`
       + `<small class="zpc-prog-meta">${p.zdroj_typ === 'vz' ? 'zdroj: výroční zpráva' : 'zdroj: web pojišťovny'}${p.overeno ? ` · ověřeno ${esc(datumCz(p.overeno))}` : ''}</small></li>`;
   }).join('');
   const pozn = (z.poznamky || []).map((n) => `<li>${esc(n)}</li>`).join('');
@@ -343,7 +343,7 @@ export function dostupnostZpHtml(z, sloupce = []) {
     return `<li><b>${esc(s.nazev)}</b> — <span class="zpc-dost-stav" data-stav="${esc(x.stav ?? '')}">${esc(STAV_DOSTUPNOST[x.stav] || 'nedohledáno')}</span>`
       + `${x.rok ? ` <small class="zpc-na">${esc(x.rok)}</small>` : ''}`
       + `<span class="zpc-dost-co">${esc(x.co || '')}</span>`
-      + `${x.citace ? `<q class="zpc-prog-cit">${esc(x.citace)}</q>` : ''}`
+      + `${x.citace ? (x.doslova === false ? `<span class="zpc-prog-cit">${esc(x.citace)}</span>` : `<q class="zpc-prog-cit">${esc(x.citace)}</q>`) : ''}`
       + `${zdrojOdkaz(x)}</li>`;
   }).join('');
   const pozn = (z?.poznamky || []).map((n) => `<li>${esc(n)}</li>`).join('');
