@@ -35,6 +35,10 @@ test('engine: checkApplies — horní hranice a risk gate (kouření)', () => {
   assert.equal(checkApplies(plice, { age: 60, smoking: false }), false, 'nekuřák → ne');
   assert.equal(checkApplies(plice, { age: 60, smoking: true }), true, 'kuřák v rozsahu → ano');
   assert.equal(checkApplies(plice, { age: 80, smoking: true }), false, 'nad 79 → ne');
+  for (const age of [52, 77]) { // širší rozmezí platí až od 1. 1. 2027
+    assert.equal(checkApplies(plice, { age, smoking: true }, new Date(2026, 11, 31)), false, `${age} let v roce 2026 → ne`);
+    assert.equal(checkApplies(plice, { age, smoking: true }, new Date(2027, 0, 1)), true, `${age} let od roku 2027 → ano`);
+  }
 });
 
 test('engine: applicableChecks — 30letá žena vs. 68letý muž-kuřák', () => {
