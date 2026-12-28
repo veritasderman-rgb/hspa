@@ -23951,7 +23951,8 @@ html[data-theme="dark"] .nv-budova { filter: invert(1); mix-blend-mode: screen; 
 .nv-tag::before { content: '#'; opacity: .55; margin-right: 1px; }
 .nv-tag-kauza { border-color: currentColor; font-weight: 700; }
 a.nv-tag:hover, a.nv-tag:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); outline: none; }
-a.nv-osoba { text-decoration: none; }
+/* 24 px na výšku: na tabletu se jména lámou pod sebe a menší cíl nejde trefit (WCAG 2.5.8) */
+a.nv-osoba { text-decoration: none; min-height: 24px; align-items: center; }
 a.nv-osoba:hover, a.nv-osoba:focus-visible { text-decoration: underline; }
 
 /* Razítko verdiktu: tvar nese význam, barva zůstává inkoust */
