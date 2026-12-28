@@ -78,7 +78,7 @@ async function init() {
   try {
     const [rData, aData] = await Promise.all([
       fetch('data/rubrics.json').then(r => r.json()),
-      fetch('data/articles.json').then(r => r.json()),
+      fetch('data/articles.json', { cache: 'no-cache' }).then(r => r.json()),
     ]);
     rubrics = rData.rubrics ?? [];
     articles = aData.articles ?? [];
