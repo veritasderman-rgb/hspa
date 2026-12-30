@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<!--
+  audit:
+    last_reviewed: 2026-12-30
+    reviewer: claude-code-agent
+    status: draft
+    created_at: 2026-12-30
+    creation_phase: rutina+article-write
+    form: article
+    primary_sources_count: 9
+    visual_elements_count: 4
+    notes: "Vytvořeno z discovery 2026-12-30: MZ 23. 12. 2026 poslalo do MPŘ návrh zákona o látkách lidského původu (VeKLEP KORNE2XAUMSM, čj. MZDR 31672/2026-1/LEG, připomínky do 25. 1. 2027). Přílohy z odok.cz (paragrafové znění ma_KORNE2XAUMSM.docx, důvodová zpráva zd_, RIA ria_, předkládací zpráva zp_) staženy 30. 12. 2026 a převedeny na text; všechny § a citace z nich doslova. Nařízení (EU) 2024/1938 ověřeno v českém znění z Cellar (publications.europa.eu, CELEX 32024R1938): čl. 3 bod 2, čl. 53, 54, 62, 85, 87. Plán legislativních prací vlády 2026 (příloha č. 1 k usn. č. 175, PDF z vlada.gov.cz, pdftotext): MZd úkol 3, předložení vládě 09.26, účinnost 08.27, RIA ano. TZ MZ z 22. 12. 2026 přečtena celá, citace ministra doslova. KPI: použitelnost 7. 8. 2027 (čl. 87 nařízení, § 87 návrhu). Česká data: indikátor darcovstvi_krve_plazma_per_1000 (133/1000, 2021, verified, citace JRC134207 v kartě: 427 000 odběrů plné krve, 993 700 odběrů plazmy, 790 950 v soukromých centrech); hemovigilance 2025 (SÚKL, 539 660 TP, 134 493 příjemců) převzato z clanek-hemovigilance-transfuze-2025 s jeho primárním zdrojem. Výpočty skriptem (scratchpad soho_calc.py): podíl soukromých center na odběrech plazmy 2021 = 79,6 %; 227 dní od MPŘ do 7. 8. 2027; 194 dní od konce připomínek do 7. 8. 2027; 33 dní připomínek. Pokuta § 70 odst. 1 písm. n) až 5 mil. Kč (pořadí písmen ověřeno skriptem: 25 skutkových podstat a) až y), čl. 54 = n). Čeká na schválení redakce."
+    limits: "SEBEOMEZENÍ: (1) Návrh neobsahuje žádnou částku náhrady dárcům; vše deleguje na vyhlášku podle § 68 odst. 16; ve VeKLEP je k 30. 12. 2026 jen její teze bez částek (np_KORNE2XAUMSM.zip, doplněno auditem K). Článek proto žádnou současnou ani budoucí částku za odběr plazmy neuvádí. (2) Provoz registru dárců: RIA uvádí přibližně 3 mil. Kč ročně, předkládací zpráva 3,2 mil. Kč; text uvádí obě. (3) Důvodová zpráva si na s. obecné části protiřečí (náhrady upravují platné předpisy × národní legislativa problematiku nereflektuje); po auditu K článek obě formulace jen cituje, bez hodnocení „protiřečí“. (4) Změnový zákon, o kterém DZ píše, jsme ve VeKLEP nedohledávali. (5) Čísla JRC jsou za rok 2021, novější vlna EDQM ověřena není."
+    audit_k: "2026-12-30 nezávislý audit (blok K): A ✅ po opravách, A2 n/a, B ✅ (EUR-Lex vrací robotům 202, ELI permalink ponechán), C ✅, D ✅, E ✅, F ✅ (počítadla bez data-value). Opraveno: lobbování popsáno podle DZ (zaznamenané lobbování dle zák. 168/2025 Sb., ne registr ani schůzka); citace DZ 'poskytována rozdílná finanční úhrada' a § 68 odst. 3 'nesmí vzniknout dárci' doslova; teze vyhlášek o kompenzaci a kritických látkách JSOU ve VeKLEP (np_KORNE2XAUMSM.zip), jen bez částek a bez seznamu; § 68 odst. 2 'může poskytnout' místo 'vyplatí'; 'protiřečí' změkčeno; čl. 54 odst. 2 = vnitrostátní předpisy, ne zákon; § 46 distribuce oběma směry; RIA: registr tkání využije TiSSIS; 133/1000 = plná krev + plazma."
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dárci krve a plazmy mohou dostat náhradu, ne odměnu. Částku určí vyhláška · HSPA Monitor</title>
+<meta name="description" content="Ministerstvo zdravotnictví 23. prosince poslalo do připomínek návrh zákona o látkách lidského původu, který od 7. srpna 2027 provede evropské nařízení o krvi, plazmě, tkáních, buňkách i darovaném mateřském mléce. Za odebranou krev ani plazmu podle § 68 nevzniká nárok na odměnu, dárce může dostat jen náhradu výdajů nebo pevnou částku, jejíž výši stanoví až vyhláška. Každý odběr se zapíše do nového registru dárců. Vládě měl návrh jít už v září 2026.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="article:audit-status" content="draft">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Dárci krve a plazmy mohou dostat náhradu, ne odměnu. Částku určí vyhláška">
+<meta property="og:description" content="Co mění návrh zákona o látkách lidského původu pro dárce, transfuzní a tkáňová zařízení, centra asistované reprodukce a banky mateřského mléka, a proč je na jeho schválení málo času.">
+<meta property="article:published_time" content="2027-01-22">
+<meta property="article:section" content="Legislativa a reforma">
+<link rel="stylesheet" href="src/styles.min.css">
+<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Dárci krve a plazmy mohou dostat náhradu, ne odměnu. Částku určí vyhláška",
+  "description": "Ministerstvo zdravotnictví 23. prosince poslalo do připomínek návrh zákona o látkách lidského původu, který od 7. srpna 2027 provede evropské nařízení o krvi, plazmě, tkáních, buňkách i darovaném mateřském mléce. Za odebranou krev ani plazmu podle § 68 nevzniká nárok na odměnu, dárce může dostat jen náhradu výdajů nebo pevnou částku, jejíž výši stanoví až vyhláška. Každý odběr se zapíše do nového registru dárců. Vládě měl návrh jít už v září 2026.",
+  "datePublished": "2027-01-22T06:00:00+01:00",
+  "dateModified": "2026-12-30",
+  "inLanguage": "cs",
+  "articleSection": "Legislativa a reforma",
+  "author": {
+    "@type": "Organization",
+    "name": "Redakce HSPA Monitoru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HSPA Monitor · Skóre zdravotnictví",
+    "url": "https://www.skorezdravotnictvi.cz"
+  },
+  "mainEntityOfPage": "https://www.skorezdravotnictvi.cz/clanek-zakon-latky-lidskeho-puvodu-2027.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Přeskočit na hlavní obsah</a>
+
+<header class="topbar">
+  <div class="brand">
+    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+      <small>skorezdravotnictvi.cz · Článek</small>
+    </p></a>
+  </div>
+  <nav class="module-nav" id="moduleNav" aria-label="Moduly dashboardu"></nav>
+</header>
+
+<aside class="masthead-strip" aria-label="Aktuální datum vydání">
+  <span class="masthead-date" id="mastheadDate"></span>
+</aside>
+
+<main id="content">
+
+  <article class="article-page">
+
+    <nav class="article-breadcrumb" aria-label="Drobečková navigace">
+      <a href="clanky.html">← Zpět na Články</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-tags">
+        <span class="article-tag">Legislativa a reforma</span>
+        <span class="article-tag article-tag-muted">dárcovství krve · plazma · tkáně · mateřské mléko · SÚKL · nařízení EU 2024/1938</span>
+      </div>
+      <h1 class="article-title">Dárci krve a plazmy mohou dostat náhradu, ne odměnu. Částku určí vyhláška</h1>
+      <p class="article-deck">
+        Ministerstvo zdravotnictví 23. prosince poslalo do připomínek návrh zákona o látkách lidského původu, který od 7. srpna 2027 provede evropské nařízení o krvi, plazmě, tkáních, buňkách i darovaném mateřském mléce. Za odebranou krev ani plazmu podle § 68 nevzniká nárok na odměnu, dárce může dostat jen náhradu výdajů nebo pevnou částku, jejíž výši stanoví až vyhláška. Každý odběr se zapíše do nového registru dárců. Vládě měl návrh jít už v září 2026.
+      </p>
+      <div class="article-meta">
+        <span class="article-meta-date">22. ledna 2027</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time">8 minut čtení</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-author">redakce HSPA Monitoru</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+
+      <p class="article-lead">
+        „Pro české zdravotnictví je důležité, abychom změny nezaváděli na poslední chvíli,“ řekl ministr zdravotnictví Adam Vojtěch v <a href="https://mzd.gov.cz/tiskove-centrum-mz/ceske-zdravotnictvi-se-pripravuje-na-nova-evropska-pravidla-pro-krev-tkane-bunky-i-darovane-materske-mleko/" target="_blank" rel="noopener">tiskové zprávě z 22. prosince&nbsp;↗</a>. Den nato ministerstvo vložilo do systému VeKLEP návrh zákona, který má ta pravidla do českého práva převést. Připomínky běží do 25. ledna. Pak zbývá 194 dní do 7. srpna 2027, kdy se evropské nařízení o látkách lidského původu začne používat. Za tu dobu musí návrh projít vládou, oběma komorami parlamentu a podpisem prezidenta.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avHeroH">
+        <figcaption class="av-figure-h" id="avHeroH">Návrh zákona o látkách lidského původu ve čtyřech údajích (verze do připomínkového řízení, 23. 12. 2026)</figcaption>
+        <div class="av-counter-grid">
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter">7. 8. 2027</span>
+            <span class="av-counter-label">od tohoto dne se nařízení EU používá a zákon má nabýt účinnosti</span>
+            <span class="av-counter-foot">čl. 87 nařízení, § 87 návrhu</span>
+          </div>
+          <div class="av-counter-block av-counter-block-warn">
+            <span class="av-counter">194 dní</span>
+            <span class="av-counter-label">od konce připomínek 25. 1. 2027 do účinnosti</span>
+            <span class="av-counter-foot">plán vlády chtěl návrh na vládě v září 2026</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter">14 až 15 mil. Kč</span>
+            <span class="av-counter-label">jednorázově na nový registr žijících dárců a dostupnosti</span>
+            <span class="av-counter-foot">s DPH, odhad RIA</span>
+          </div>
+          <div class="av-counter-block av-counter-block-neutral">
+            <span class="av-counter">5 mil. Kč</span>
+            <span class="av-counter-label">nejvyšší pokuta za náhradu dárci nad rámec § 68</span>
+            <span class="av-counter-foot">§ 70 odst. 1 písm. n) a odst. 2</span>
+          </div>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZ ČR, návrh zákona o látkách lidského původu a závěrečná zpráva RIA (VeKLEP KORNE2XAUMSM, staženo z odok.cz 30. 12. 2026); nařízení (EU) 2024/1938; Plán legislativních prací vlády na zbývající část roku 2026. Počty dní spočítal skript redakce.</p>
+      </figure>
+
+      <h3>Za odebranou krev ani plazmu nevzniká nárok na odměnu</h3>
+      <p>
+        Pro dárce je nejdůležitější § 68. Jeho první odstavec zní: „Za látku lidského původu odebranou pro výrobu přípravku z látky lidského původu nebo pro použití u člověka ani za její odběr nevzniká dárci nárok na finanční ani jinou odměnu.“ Platí to pro krev, plazmu, kostní dřeň, vajíčka, spermie i mateřské mléko.
+      </p>
+      <p>
+        Peníze dárce dostat může, ale jen jako náhradu. Zařízení, které odběr provedlo, mu ji podle § 68 odst. 2 může na písemnou žádost poskytnout, a to dvojím způsobem. Buď ve výši skutečně vzniklých a doložených výdajů nebo ztrát, nejvýš do stropu, nebo pevnou částkou, u které dárce nic dokládat nemusí. Pevnou částku zákon dovoluje jen u šesti druhů odběrů: krve a jejích složek, mateřského mléka, stolice pro transplantaci fekální mikrobioty, oocytů, spermií a krvetvorných buněk.
+      </p>
+      <p>
+        Kolik to bude, zákon neříká. Druhy výdajů, stropy i výši pevných částek má stanovit vyhláška ministerstva podle § 68 odst. 16. Zákon jí dává jen mantinely: náhrada musí respektovat „princip finanční neutrality“ a jejím poskytnutím „nesmí vzniknout dárci finanční prospěch ani pobídka k darování“. Když průměrná roční inflace podle ČSÚ přesáhne 5 %, smí ministerstvo pevné částky od dalšího ledna zvýšit. Náhrada náleží i dárci, který přišel na výzvu a k odběru nakonec nedošlo.
+      </p>
+      <p>
+        Nařízení samo kompenzaci nezakazuje. Článek 54 dovoluje státům kompenzovat žijící dárce „na základě transparentních kritérií“, ale podmínky musí stát stanovit ve vnitrostátních předpisech i s horní hranicí. Reklama na dárcovství nesmí kompenzaci zmiňovat. Ten zákaz podle důvodové zprávy převezme samostatný změnový zákon.
+      </p>
+
+      <aside class="av-aside">
+        <div class="av-counter-block av-counter-block-neutral">
+          <span class="av-counter">79,6 %</span>
+          <span class="av-counter-label">odběrů plazmy v Česku proběhlo v roce 2021 v soukromých centrech</span>
+          <span class="av-counter-foot">790 950 z 993 700 odběrů, zpráva JRC134207; podíl spočítal skript redakce</span>
+        </div>
+      </aside>
+
+      <p>
+        Pravidla se nejvíc dotknou plazmy. Česko podle zprávy Společného výzkumného střediska Evropské komise provedlo v roce 2021 427 000 odběrů plné krve a 993 700 odběrů plazmy. Ze 993 700 odběrů plazmy jich 790 950 připadlo na soukromá centra. Plná krev a plazma dohromady dávají 133 odběrů na 1 000 obyvatel, nejvíc v Evropě, jak popisuje článek <a href="clanek-darcovstvi-krve-plazma.html">Česko je evropská jednička v dárcovství</a>. Důvodová zpráva v části o lobbování podle zákona č. 168/2025 Sb. uvádí mezi zaznamenaným lobbováním i Sdružení pro plazmaferézu, s datem 16. září 2026 a poznámkou „lobbování neakceptováno“.
+      </p>
+      <p>
+        Dosavadní stav náhrad popisuje důvodová zpráva dvojím způsobem. Na jednom místě píše, že jde „o náhradu nezbytně nutných nákladů spojených s darováním upravených v platných právních předpisech“. V úvodu obecné části uvádí, že „národní legislativa tuto problematiku nikterak nereflektuje“. U asistované reprodukce mluví jasněji. Anonymním dárcům je podle ní dnes mezi centry „poskytována rozdílná finanční úhrada“, což „může vést k možnému zneužívání“, a proto chce zákon strop. Centrum, které dárkyni vajíček náhradu zaplatí, ji smí podle § 68 odst. 17 dál požadovat po příjemkyni.
+      </p>
+      <p>
+        Kdo dá náhradu nad rámec § 68 nebo vyšší, než dovolí vyhláška, riskuje podle § 70 pokutu až 5 milionů korun. Paragraf 65 navíc zakazuje uměle imunizovat lidi, kteří přirozeně nemají anti-D protilátky, aby od nich šlo odebírat plazmu s anti-D imunoglobulinem.
+      </p>
+
+      <h3>Každý odběr se do 24 hodin zapíše do nového registru</h3>
+      <p>
+        Nařízení v čl. 53 chce, aby zařízení ověřovalo přes registr, že dárce nedaruje častěji, než je bezpečné. Návrh na to zřizuje Národní registr žijících dárců látek lidského původu a dostupnosti kritických látek lidského původu. Spravovat ho bude ÚZIS jako součást Národního zdravotnického informačního systému. Odběrové místo do něj zapíše dárce a odběr „nejpozději však do 24 hodin“ a před každým dalším odběrem v něm musí ověřit, zda je odběr přípustný (§ 35 a § 37).
+      </p>
+      <p>
+        Data budou přicházet ze stávajících registrů. Odběry krve půjdou přes Národní registr dárců krve a osob trvale vyloučených z dárcovství krve, gamety přes Národní registr reprodukčního zdraví, tkáně přes Registr tkání. Registr povede také důvody trvalého vyloučení z dárcovství, typicky podle důvodové zprávy infekci HIV. Údaje se uchovají 30 let od odběru.
+      </p>
+      <p>
+        RIA odhaduje jednorázové náklady registru na 14 až 15 milionů korun s DPH, provoz na zhruba 3 miliony ročně (předkládací zpráva uvádí 3,2 milionu) a dva úvazky za 1,6 milionu ročně. Národní registr tkání, který podle RIA technicky využije dosavadní systém TiSSIS a jehož správcem bude Koordinační středisko transplantací, má stát jednorázově 2 až 4 miliony. Povinnost zapisovat do obou registrů začne platit až šest měsíců poté, co ministerstvo ve Sbírce oznámí jejich spuštění. Ke dni 7. srpna 2027 tedy zapisovat nikdo nebude muset.
+      </p>
+
+      <h3>Které látky jsou kritické, určí ministerstvo vyhláškou</h3>
+      <p>
+        Nařízení definuje kritickou látku jako takovou, jejíž nedostatečné dodávky „budou mít za následek vážné poškození nebo riziko vážného poškození zdraví příjemců“. Návrh seznam takových látek neobsahuje. Podle § 41 je stanoví ministerstvo vyhláškou podle toho, jak je látka nahraditelná a jak moc ji péče potřebuje. RIA tuto cestu zvolila, aby změna seznamu nevyžadovala novelu zákona.
+      </p>
+      <p>
+        Na zařízení, která s kritickými látkami pracují, dopadnou nové povinnosti. Budou udržovat minimální zásobu, jednou za 24 hodin hlásit stav do registru a mít vlastní plán zajištění dostupnosti, který předloží ministerstvu. Ministerstvo se SÚKL sepíše vnitrostátní nouzový plán a obnoví ho nejméně jednou za čtyři roky. Dovoz ze třetích zemí, vývoz do nich i distribuce kritické látky mezi Českem a jiným státem EU budou potřebovat předchozí souhlas ministerstva, nejdéle na rok. Ministerstvo ho podle § 46 odst. 3 nevydá, kdyby vývoz ohrozil „soběstačnost České republiky“ nebo kdyby šlo o odběry, při nichž byl porušen princip dobrovolného a bezplatného dárcovství.
+      </p>
+
+      <h3>Dozor dostane SÚKL, ministerstvo si nechá výjimky a náhrady</h3>
+      <p>
+        Podle § 3 budou státní správu vykonávat dva úřady. SÚKL bude jediným „vnitrostátním orgánem“ ve smyslu nařízení: registruje a povoluje zařízení, povoluje přípravky, provádí inspekce, sleduje závažné nežádoucí reakce a v prvním stupni řeší přestupky. Ministerstvo rozhoduje o výjimečných povoleních a odchylkách v krizi, určuje kritické látky a stanoví podmínky náhrad pro dárce. Tisková zpráva ministerstva to popisuje stejně.
+      </p>
+
+      <figure class="av-figure av-figure-wide" aria-labelledby="avTabH">
+        <figcaption class="av-figure-h" id="avTabH">Kdo bude podle návrhu zákona co dělat</figcaption>
+        <div class="av-data-table-wrap">
+          <table class="av-data-table">
+            <thead>
+              <tr><th scope="col">Instituce</th><th scope="col">Úloha podle návrhu</th><th scope="col">Ustanovení</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Státní ústav pro kontrolu léčiv</th><td>vnitrostátní orgán; registrace a povolení zařízení, povolení přípravků, inspekce, vigilance, sledování zásob kritických látek, přestupky v 1. stupni</td><td>§ 5, § 9 až 12, § 82</td></tr>
+              <tr><th scope="row">Ministerstvo zdravotnictví</th><td>výjimečná povolení, odchylky v krizi, seznam kritických látek, nouzový plán, souhlas s dovozem a vývozem kritických látek, vyhláška o náhradách dárcům, přestupky ve 2. stupni</td><td>§ 4, § 41, § 42, § 46, § 68</td></tr>
+              <tr><th scope="row">ÚZIS</th><td>správa a provoz registru žijících dárců a dostupnosti; provoz Národního registru tkání</td><td>§ 33, § 64</td></tr>
+              <tr><th scope="row">Koordinační středisko transplantací</th><td>správce Národního registru tkání</td><td>§ 64</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="av-figure-note"><strong>Zdroj:</strong> MZ ČR, návrh zákona o látkách lidského původu, verze do připomínkového řízení (VeKLEP KORNE2XAUMSM, 23. 12. 2026).</p>
+      </figure>
+
+      <p>
+        Zákon č. 296/2008 Sb. o lidských tkáních a buňkách se ruší a s ním vyhláška o lidské krvi č. 143/2008 Sb. Tkáňová zařízení s platným povolením se podle přechodných ustanovení § 84 považují za osoby podle nového zákona. Nově pod regulaci spadnou banky mateřského mléka a pracoviště s fekální mikrobiotou. Darované mléko smí podle § 7 odst. 3 podávat jen poskytovatel lůžkové péče v neonatologii nebo pediatrii. Důvodová zpráva připouští, že právě dostupnost mléka z bank může být výjimkou z jinak pozitivních sociálních dopadů, protože banky budou muset činnost sladit s novými požadavky. Mléčná banka Ústavu pro péči o matku a dítě funguje podle tiskové zprávy od roku 1991.
+      </p>
+      <p>
+        Pro pacienty se kvalita nezačíná od nuly. Zařízení transfuzní služby a krevní banky vydaly v roce 2025 podle výroční zprávy SÚKL 539 660 transfuzních přípravků pro 134 493 příjemců, rozbor najdete v článku <a href="clanek-hemovigilance-transfuze-2025.html">o hemovigilanci za rok 2025</a>. Dohled nad hlášením závažných nežádoucích reakcí zůstává podle § 5 na SÚKL.
+      </p>
+
+      <h3>Na schválení zbývá od konce připomínek 194 dní</h3>
+      <p>
+        Nařízení vyšlo v Úředním věstníku 17. července 2024. <a href="https://vlada.gov.cz/assets/media-centrum/dulezite-dokumenty/1234_2026_priloha_c-_1.pdf" target="_blank" rel="noopener">Plán legislativních prací vlády&nbsp;↗</a> schválený 23. března 2026 počítal s předložením zákona vládě v září 2026 a s účinností v srpnu 2027. Ještě v říjnu návrh ve VeKLEP nebyl, jak redakce opakovaně ověřovala v <a href="legislativa.html">radaru legislativy</a>. Do připomínek šel až v prosinci, tři měsíce po termínu, kdy už měl ležet na stole vlády. Část účinnosti návrh sám odkládá: povinnost řídit se evropskými technickými pokyny podle § 8 začne platit až po zveřejnění jejich českého překladu ve Věstníku. RIA počítá s překladem zhruba 500 normostran za 200 000 korun.
+      </p>
+
+      <figure class="av-figure" aria-labelledby="avTimeH">
+        <figcaption class="av-figure-h" id="avTimeH">Od evropského nařízení k českému zákonu</figcaption>
+        <ol class="av-timeline">
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">13. 6. 2024</time>
+            <h4 class="av-timeline-title">Nařízení (EU) 2024/1938 přijato</h4>
+            <p class="av-timeline-desc">Ruší směrnice o krvi (2002/98/ES) a o tkáních a buňkách (2004/23/ES).</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">23. 3. 2026</time>
+            <h4 class="av-timeline-title">Plán legislativních prací vlády</h4>
+            <p class="av-timeline-desc">Předložení vládě 09/2026, účinnost 08/2027.</p>
+          </li>
+          <li class="av-timeline-item av-timeline-item-done">
+            <time class="av-timeline-date">23. 12. 2026</time>
+            <h4 class="av-timeline-title">Návrh v připomínkovém řízení</h4>
+            <p class="av-timeline-desc">Čj. MZDR 31672/2026-1/LEG, s RIA.</p>
+          </li>
+          <li class="av-timeline-item">
+            <time class="av-timeline-date">25. 1. 2027</time>
+            <h4 class="av-timeline-title">Konec připomínek</h4>
+            <p class="av-timeline-desc">Pak vláda, Sněmovna, Senát, prezident.</p>
+          </li>
+          <li class="av-timeline-item">
+            <time class="av-timeline-date">7. 8. 2027</time>
+            <h4 class="av-timeline-title">Nařízení se používá</h4>
+            <p class="av-timeline-desc">Zákon má nabýt účinnosti; registry až šest měsíců po spuštění.</p>
+          </li>
+        </ol>
+        <p class="av-figure-note"><strong>Zdroj:</strong> nařízení (EU) 2024/1938, čl. 85 a 87; Plán legislativních prací vlády na zbývající část roku 2026 (příloha č. 1 k usnesení č. 175), MZd úkol 3; VeKLEP KORNE2XAUMSM; návrh zákona, § 87.</p>
+      </figure>
+
+      <div class="article-callout-caveat" role="note">
+        <strong>Co návrh neříká.</strong>
+        Neuvádí žádnou částku náhrady dárcům krve, plazmy ani vajíček; všechno odkazuje na vyhlášku. Ve VeKLEP je k 30. prosinci jen její teze, která popisuje, co vyhláška upraví, ale žádnou částku neobsahuje. Seznam kritických látek nemá ani návrh, ani teze příslušné vyhlášky. Čísla o odběrech plazmy jsou za rok 2021, novější srovnatelná data redakce neověřila.
+      </div>
+
+      <h3>Co s tím</h3>
+      <p>
+        <strong>Dárci krve a plazmy</strong> by měli sledovat hlavně vyhlášku podle § 68 odst. 16. Zákon samotný jim řekne jen to, že mohou dostat náhradu, ne odměnu. Kolik to bude, napíše až ona.
+      </p>
+      <p>
+        <strong>Ministerstvo</strong> by mělo zveřejnit návrh vyhlášky o náhradách a seznam kritických látek ještě během připomínek. Bez nich nikdo nespočítá, co změna znamená pro plazmaferetická centra, transfuzní oddělení a centra asistované reprodukce. A mělo by říct, jak chce zákon za 194 dní dostat přes parlament.
+      </p>
+      <p>
+        <strong>SÚKL a ÚZIS</strong> mají připravit povolování, registr a české znění technických pokynů. Dokud registr nepoběží, povinnost zapsat odběr do 24 hodin platit nebude.
+      </p>
+
+    </div>
+
+    <aside class="article-databox" aria-label="Datový rámec článku">
+      <div class="ed-kicker">Data v tomto článku</div>
+      <h4 class="article-databox-h">Indikátory HSPA Monitoru, ze kterých text vychází</h4>
+      <ul class="article-databox-list">
+        <li><a href="indicator.html?id=darcovstvi_krve_plazma_per_1000"><strong>Dárcovství krve a plazmy — odběry na 1 000 obyvatel</strong></a> — 133 (2021); Společné výzkumné středisko EK (JRC134207), EDQM. Zahrnuje bezplatné odběry plné krve i odběry plazmy v soukromých centrech, kterých se týká § 68 návrhu.</li>
+      </ul>
+    </aside>
+
+    <section class="article-sources">
+      <div class="ed-kicker">Zdroje</div>
+      <h4 class="article-sources-h">Kde si data sami ověříte</h4>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Návrh zákona (VeKLEP KORNE2XAUMSM, přílohy staženy 30. 12. 2026)</h5>
+        <ul class="article-sources-list">
+          <li><strong>Záznam ve VeKLEP</strong>: návrh zákona o látkách lidského původu, čj. MZDR 31672/2026-1/LEG, verze do připomínkového řízení z 23. 12. 2026, připomínky do 25. 1. 2027. <a href="https://odok.cz/portal/veklep/material/KORNE2XAUMSM/" target="_blank" rel="noopener">odok.cz ↗</a> · <a href="https://www.hlidacstatu.cz/data/Detail/veklep/KORNE2XAUMSM" target="_blank" rel="noopener">hlidacstatu.cz ↗</a> (dotaz 30. 12. 2026)</li>
+          <li><strong>Paragrafové znění</strong>: § 3 až 5 (orgány), § 33 až 46 (registr, kritické látky, dovoz a vývoz), § 64 (registr tkání), § 65 (anti-D plazma), § 68 (náhrady dárcům), § 70 (přestupky), § 84 až 87 (přechodná ustanovení, účinnost). <a href="https://www.odok.cz/portal/services/download/attachment/ALBSE32ECV9O/" target="_blank" rel="noopener">odok.cz ↗</a></li>
+          <li><strong>Důvodová zpráva</strong>: náhrady a asistovaná reprodukce, sociální dopady na banky mateřského mléka, informace podle zákona o regulaci lobbování. <a href="https://www.odok.cz/portal/services/download/attachment/ALBSE32ECW2P/" target="_blank" rel="noopener">odok.cz ↗</a></li>
+          <li><strong>Závěrečná zpráva RIA</strong>: náklady registrů a překladů, varianty určení kritických látek. <a href="https://www.odok.cz/portal/services/download/attachment/ALBSE32ECX7Y/" target="_blank" rel="noopener">odok.cz ↗</a></li>
+          <li><strong>Teze prováděcích předpisů</strong> (příloha np_KORNE2XAUMSM.zip): teze vyhlášky o náhradách dárcům a vyhlášky o kritických látkách, bez částek a bez seznamu látek. <a href="https://www.odok.cz/portal/services/download/attachment/ALBSE32ECYCX/" target="_blank" rel="noopener">odok.cz ↗</a></li>
+          <li><strong>Předkládací zpráva</strong>: náklady registru žijících dárců. <a href="https://www.odok.cz/portal/services/download/attachment/ALBSE32ECU4Q/" target="_blank" rel="noopener">odok.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Evropské právo a plán vlády</h5>
+        <ul class="article-sources-list">
+          <li><strong>Nařízení Evropského parlamentu a Rady (EU) 2024/1938</strong> ze dne 13. 6. 2024: čl. 3 bod 2 (kritická látka), čl. 53 (ochrana dárců, registry), čl. 54 (dobrovolné a bezplatné dárcovství), čl. 62 (dostatečnost dodávek), čl. 85 a 87 (zrušení směrnic, použitelnost). <a href="https://eur-lex.europa.eu/eli/reg/2024/1938/oj" target="_blank" rel="noopener">eur-lex.europa.eu ↗</a></li>
+          <li><strong>Plán legislativních prací vlády na zbývající část roku 2026</strong> (příloha č. 1 k usnesení vlády č. 175 z 23. 3. 2026), kapitola Ministr zdravotnictví, úkol 3: předložení vládě 09.26, účinnost 08.27. <a href="https://vlada.gov.cz/assets/media-centrum/dulezite-dokumenty/1234_2026_priloha_c-_1.pdf" target="_blank" rel="noopener">vlada.gov.cz ↗</a></li>
+        </ul>
+      </div>
+      <div class="sources-group">
+        <h5 class="sources-group-h">Ministerstvo, SÚKL a data o dárcovství</h5>
+        <ul class="article-sources-list">
+          <li><strong>MZ ČR, tisková zpráva z 22. 12. 2026</strong>: České zdravotnictví se připravuje na nová evropská pravidla pro krev, tkáně, buňky i darované mateřské mléko. <a href="https://mzd.gov.cz/tiskove-centrum-mz/ceske-zdravotnictvi-se-pripravuje-na-nova-evropska-pravidla-pro-krev-tkane-bunky-i-darovane-materske-mleko/" target="_blank" rel="noopener">mzd.gov.cz ↗</a></li>
+          <li><strong>SÚKL, výroční zpráva o hemovigilanci za rok 2025</strong>: počty vydaných transfuzních přípravků a příjemců. <a href="https://sukl.gov.cz/vyrocni-zpravy-k-hemovigilanci/rok-2025-2/" target="_blank" rel="noopener">sukl.gov.cz ↗</a></li>
+          <li><strong>Společné výzkumné středisko Evropské komise, zpráva JRC134207</strong>: přehled dárcovství krve v EU-27, profil Česka za rok 2021 (odběry plné krve a plazmy, odběry v soukromých centrech). Citace ověřena v metodické kartě indikátoru 12. 11. 2026. <a href="https://www.centronazionalesangue.it/wp-content/uploads/2023/10/JRC134207_01.pdf" target="_blank" rel="noopener">centronazionalesangue.it ↗</a></li>
+        </ul>
+      </div>
+      <p class="article-sources-disclaimer">
+        <strong>Pozn. k údajům:</strong> Text vychází z verze do připomínkového řízení; paragrafy se mohou po připomínkách změnit. Podíl soukromých center na odběrech plazmy a počty dní do účinnosti spočítal skript redakce z uvedených údajů. Náklady registrů jsou orientační odhady RIA.
+      </p>
+    </section>
+
+    <nav class="article-nav-bottom" aria-label="Pokračovat ve čtení">
+      <a class="article-nav-back" href="clanky.html">← Všechny články</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="bottom" id="siteFooter"></footer>
+
+<script type="module" src="src/clanky.js"></script>
+</body>
+</html>
