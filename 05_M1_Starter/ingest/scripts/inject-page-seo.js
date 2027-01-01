@@ -51,7 +51,7 @@ const ORGANIZATION = {
 const WEBSITE = {
   '@type': 'WebSite',
   '@id': `${SITE_BASE}/#website`,
-  name: 'HSPA Monitor — Zdravé Česko',
+  name: 'Skóre zdravotnictví',
   url: `${SITE_BASE}/`,
   inLanguage: 'cs-CZ',
   publisher: { '@id': `${SITE_BASE}/#organization` },
