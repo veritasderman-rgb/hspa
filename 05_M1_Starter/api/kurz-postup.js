@@ -25,7 +25,7 @@ import {
   konfigurace, nactiModuly, ocistiEmail, ocistiJmeno, platneOdpovedi, vyhodnotNaServeru,
   rozeberModuly, slucModuly, stavKurzu, dnesPraha, denZAtributu, tokenCertifikatu, tokenStop,
   odkazCertifikat, odkazStop, zpravaPoModulu, zpravaDokonceno, nactiKontakt, ulozKontakt,
-  odesliEmail, pripravBrevo, otiskEmailu,
+  odesliEmail, pripravBrevo, otiskEmailu, emailuDnes, MAX_EMAILU_DEN,
 } from './_kurz.js';
 import { jmenoJdeVysazet } from './_kurz-certifikat.js';
 
@@ -106,9 +106,13 @@ export default async function handler(req, res, { fetchFn = fetch, ted = new Dat
 
   // Nejdřív e-mail, až potom zápis postupu: když e-mail selže, nové moduly se nezapíšou,
   // takže další odeslání z prohlížeče je znovu uvidí jako nové a e-mail zopakuje.
-  let emailOk = !nove.length;
+  // Strop na adresu: odpovědi kvízů jsou veřejné, skript by jinak cizí schránku zahltil.
+  const dnesOdeslano = emailuDnes(a.KURZ_EMAILU_DEN, dnes);
+  const nadStrop = nove.length > 0 && !stav.dokonceno && dnesOdeslano >= MAX_EMAILU_DEN;
+  let emailOk = !nove.length || nadStrop;
+  let odeslano = false;
   if (brevoOk) {
-    if (nove.length) {
+    if (nove.length && !nadStrop) {
       try {
         let zprava;
         if (stav.dokonceno) {
@@ -120,7 +124,7 @@ export default async function handler(req, res, { fetchFn = fetch, ted = new Dat
           zprava = zpravaPoModulu({ modul: tenhle, stav, certUrl: odkazCertifikat(t), stopUrl: odkazStop(tokenStop(email, cfg.secret)) });
         }
         const r = await odesliEmail({ to: email, jmeno, ...zprava }, cfg, fetchFn);
-        if (r.ok) emailOk = true;
+        if (r.ok) { emailOk = true; odeslano = true; }
         else console.error('kurz-postup: e-mail se neodeslal', otisk, r.status);
       } catch (err) {
         console.error('kurz-postup: e-mail se neodeslal', otisk, err?.message);
@@ -137,6 +141,7 @@ export default async function handler(req, res, { fetchFn = fetch, ted = new Dat
           KURZ_ZAHAJEN: denZAtributu(a.KURZ_ZAHAJEN) || dnes,
           KURZ_AKTIVITA: nove.length ? dnes : (denZAtributu(a.KURZ_AKTIVITA) || dnes),
           ...(dokoncen ? { KURZ_DOKONCEN: dokoncen } : {}),
+          ...(odeslano ? { KURZ_EMAILU_DEN: `${dnes}:${dnesOdeslano + 1}` } : {}),
         };
         await ulozKontakt(email, atributy, listId, cfg, fetchFn);
       } catch (err) {
@@ -144,7 +149,7 @@ export default async function handler(req, res, { fetchFn = fetch, ted = new Dat
       }
     }
   }
-  if (!brevoOk) emailOk = false;
+  if (!brevoOk || nadStrop) emailOk = false;
 
   // Odpověď jen z modulů doložených tímto požadavkem.
   const stavOdpovedi = stavKurzu(dolozeneIds, moduly);

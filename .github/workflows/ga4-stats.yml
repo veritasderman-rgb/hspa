@@ -39,7 +39,7 @@ jobs:
       # zůstává GITHUB_TOKEN — funguje, dokud ruleset není aktivní.
       - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -49,7 +49,7 @@ jobs:
 
       - name: Install deps
         working-directory: 05_M1_Starter
-        run: npm ci --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund && npm run setup:git
 
       - name: Fetch GA4 stats
         working-directory: 05_M1_Starter
@@ -60,7 +60,11 @@ jobs:
         run: node scripts/fetch-ga4-stats.js
 
       - name: Commit changes
+        env:
+          PUSH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
         run: |
+          # Token vydavatele dostane až krok, který zapisuje; balíčky z npm ho neuvidí.
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
           set -e
           cd 05_M1_Starter
           if git diff --quiet -- data/analytics-public.json; then

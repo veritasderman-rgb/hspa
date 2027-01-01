@@ -76,7 +76,7 @@ jobs:
       # zůstává GITHUB_TOKEN — funguje, dokud ruleset není aktivní.
       - uses: actions/checkout@v5
         with:
-          token: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
+          persist-credentials: false
 
       - uses: actions/setup-node@v5
         with:
@@ -85,7 +85,7 @@ jobs:
           cache-dependency-path: 05_M1_Starter/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts && npm run setup:git
 
       - name: Build generated artifacts
         run: npm run build:generated
@@ -97,8 +97,11 @@ jobs:
 
       - name: Commit + push if changed
         env:
+          PUSH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
           SOUBORY: data/search-index.json data/diagnoza-index.json data/souvislosti.json src/styles.min.css
         run: |
+          # Token vydavatele dostane až krok, který zapisuje; balíčky z npm ho neuvidí.
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Push s retry: concurrency group serializuje jen běhy TOHOHLE
@@ -137,7 +140,7 @@ jobs:
             sleep $((attempt * 2))
             git fetch origin main
             git reset --hard origin/main
-            npm ci
+            npm ci --ignore-scripts && npm run setup:git
             npm run build:generated
             node --test tests/generated-artifacts.test.js tests/diagnoza-index.test.js tests/css-min.test.js
           done

@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2027-01-01 — Potvrzování odběru, denní strop e-mailů kurzu a token až u zápisu
+
+- **PR**: `claude/bezpecnost-audit`, třída C
+- **Co**: Přihláška k newsletteru se zapíše do Breva až po potvrzení odkazem z e-mailu (platí 7 dní, potvrzuje se tlačítkem). Kurz pošle na jednu adresu nejvýš 6 e-mailů o modulech denně, certifikát za celý kurz strop nemá. Připomínky kurzu bez `CRON_SECRET` neběží. Workflow instalují balíčky s `npm ci --ignore-scripts` a token správce dostane až krok, který zapisuje do repa.
+- **Proč**: Bezpečnostní audit z 1. 1. 2027.
+- **Důsledek**: **Nevracet** jednostupňové přihlášení ani `token:` s `AUTOMERGE_TOKEN` v kroku `actions/checkout`. Nový workflow, který pushuje, si token nastaví v kroku s pushem.
+
 ## 2027-01-01 — Pohotovosti se obnovují jednou za měsíc vlastním během
 
 - **PR**: `claude/pohotovosti-mesicne`, třída C

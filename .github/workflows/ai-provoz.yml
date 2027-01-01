@@ -59,7 +59,7 @@ jobs:
       # zůstává GITHUB_TOKEN — funguje, dokud ruleset není aktivní.
       - uses: actions/checkout@v5
         with:
-          token: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
+          persist-credentials: false
           ref: main
 
       - uses: actions/setup-node@v5
@@ -83,10 +83,13 @@ jobs:
 
       - name: Commit + push do main
         env:
+          PUSH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
           AKCE: ${{ inputs.akce }}
           DUVOD: ${{ inputs.duvod }}
           KDO: ${{ github.actor }}
         run: |
+          # Token vydavatele dostane až krok, který zapisuje; balíčky z npm ho neuvidí.
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ai-provoz.json
