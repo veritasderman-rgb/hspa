@@ -168,7 +168,7 @@ function urlEntry({ loc, lastmod, changefreq, priority }) {
   ].filter(Boolean).join('\n');
 }
 
-export function buildSitemap(articles, { today = TODAY, isIndexable = () => true, indicatorPages = [], awarenessWeeks = [], ppoGroups = [], ppoOsoby = [], zpravyMzd = [] } = {}) {
+export function buildSitemap(articles, { today = TODAY, isIndexable = () => true, indicatorPages = [], awarenessWeeks = [], zpravyMzd = [] } = {}) {
   // Pozn.: isIndexable() čte robots meta z HTML, proto mu předáváme `.html` loc;
   // do sitemapy ale zapisujeme kanonickou (clean) URL přes canonicalPath().
   const staticEntries = STATIC_PAGES
@@ -200,26 +200,11 @@ export function buildSitemap(articles, { today = TODAY, isIndexable = () => true
       changefreq: w.end && w.end < today ? 'yearly' : 'weekly',
       priority: '0.5',
     }));
-  // Pracovní skupiny MZ: každá skupina má trvalou stránku /pracovni-skupina?id=…
-  // (data/ppo.json; „vynechano" builder do datasetu vůbec nepouští).
-  const ppoEntries = ppoGroups
-    .filter(g => g.id != null)
-    .map(g => urlEntry({
-      loc: `/pracovni-skupina?id=${g.id}`,
-      lastmod: g.posledni_aktivita || today,
-      changefreq: 'monthly',
-      priority: '0.4',
-    }));
-  // Osoby (/pracovni-osoba?id=…): jen spojky (≥2 členství) a osoby
-  // s kurátorovanými externími odkazy — ne všech ~1 000 tenkých profilů.
-  const ppoOsobyEntries = ppoOsoby
-    .filter(p => p.id != null && ((p.clenstvi ?? []).length >= 2 || p.externi))
-    .map(p => urlEntry({
-      loc: `/pracovni-osoba?id=${p.id}`,
-      lastmod: today,
-      changefreq: 'monthly',
-      priority: '0.3',
-    }));
+  // Stránky skupin a osob (/pracovni-skupina?id=…, /pracovni-osoba?id=…) sem NEPATŘÍ:
+  // šablona má ve zdrojovém HTML pro všechna id stejný titulek a prázdný obsah (plní ho
+  // až JavaScript). Do 1. 1. 2027 tvořily 588 z 1 395 adres sitemapy a Search Console
+  // hlásila 618 stránek „Discovered – currently not indexed“. Vstupem pro vyhledávače jsou
+  // pracovni-skupiny.html a pracovni-osoby.html. Vrátit až se statickým předvykreslením.
 
   // Přepisy Týdenního monitoringu zdravotních hrozeb MZd (zprava-mzd-<slug>.html,
   // rejstřík data/zpravy-mzd.json). Vydané číslo se nemění, proto lastmod = vydání.
@@ -237,8 +222,6 @@ export function buildSitemap(articles, { today = TODAY, isIndexable = () => true
     ...articleEntries,
     ...indicatorEntries,
     ...awarenessEntries,
-    ...ppoEntries,
-    ...ppoOsobyEntries,
     ...zpravyEntries,
     '</urlset>',
     '',
@@ -257,16 +240,10 @@ function main() {
     .map(i => `/indikator-${i.id}.html`)
     .filter(loc => existsSync(resolve(ROOT, loc.replace(/^\//, ''))));
   const awarenessWeeks = JSON.parse(readFileSync(resolve(ROOT, 'data/awareness-weeks.json'), 'utf8')).weeks ?? [];
-  const ppoGroups = existsSync(resolve(ROOT, 'data/ppo.json'))
-    ? (JSON.parse(readFileSync(resolve(ROOT, 'data/ppo.json'), 'utf8')).skupiny ?? [])
-    : [];
-  const ppoOsoby = existsSync(resolve(ROOT, 'data/ppo-osoby.json'))
-    ? (JSON.parse(readFileSync(resolve(ROOT, 'data/ppo-osoby.json'), 'utf8')).osoby ?? [])
-    : [];
   const zpravyMzd = existsSync(resolve(ROOT, 'data/zpravy-mzd.json'))
     ? (JSON.parse(readFileSync(resolve(ROOT, 'data/zpravy-mzd.json'), 'utf8')).cisla ?? [])
     : [];
-  const xml = buildSitemap(articles, { isIndexable: isIndexablePage, indicatorPages, awarenessWeeks, ppoGroups, ppoOsoby, zpravyMzd });
+  const xml = buildSitemap(articles, { isIndexable: isIndexablePage, indicatorPages, awarenessWeeks, zpravyMzd });
   if (stdout) {
     console.log(xml);
     return;
