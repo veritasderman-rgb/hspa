@@ -106,8 +106,8 @@ export function injectOrgSchema() {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'HSPA Monitor',
-    alternateName: 'Skóre zdravotnictví',
+    name: 'Skóre zdravotnictví',
+    alternateName: 'HSPA Monitor',
     url: SITE_URL + '/',
     logo: SITE_URL + '/assets/brand/og-default.png',
     sameAs: SOCIAL_LINKS.map(s => s.url),
@@ -312,7 +312,7 @@ export function kafeStripHtml() {
         <div class="kafe-icon">${KAFE_CUP_SVG}</div>
         <div class="kafe-text">
           <h3 class="kafe-h" id="kafeHead">Líbí se vám náš web? Přidejte mi na kafe ${KAFE_AMOUNT_LABEL}.</h3>
-          <p class="kafe-lead">HSPA Monitor píšu a provozuji bez reklam a bez sledování. Jednorázový příspěvek kartou nebo Apple&nbsp;/&nbsp;Google Pay přes Stripe, bez registrace.</p>
+          <p class="kafe-lead">Skóre zdravotnictví píšu a provozuji bez reklam a bez sledování. Jednorázový příspěvek kartou nebo Apple&nbsp;/&nbsp;Google Pay přes Stripe, bez registrace.</p>
         </div>
         <a class="kafe-btn" href="${KAFE_URL}" target="_blank" rel="noopener">Přispět ${KAFE_AMOUNT_LABEL} ↗</a>
       </div>
@@ -421,7 +421,7 @@ ${kafeStripHtml()}
     </div>
     <div class="disclaimer">
       Josef Pavlovic · CC-BY 4.0 · Není oficiálním portálem MZČR ani OECD ·
-      Citujte: Pavlovic, J. (2026). HSPA Monitor. skorezdravotnictvi.cz
+      Citujte: Pavlovic, J. (2026). Skóre zdravotnictví. skorezdravotnictvi.cz
     </div>
   `;
   injectScrollToTop();
@@ -574,7 +574,7 @@ export function renderBrandMark() {
     const rss = document.createElement('link');
     rss.rel = 'alternate';
     rss.type = 'application/rss+xml';
-    rss.title = 'HSPA Monitor — články';
+    rss.title = 'Skóre zdravotnictví — články';
     rss.href = '/feed.xml';
     head.appendChild(rss);
   }

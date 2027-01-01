@@ -285,7 +285,7 @@ function render(PPO, OS, s) {
   const skupinyById = new Map(PPO.skupiny.map(x => [x.id, x]));
   const osobyById = new Map(OS.osoby.map(p => [p.id, p]));
 
-  document.title = `${s.nazev} · Pracovní skupiny MZ · HSPA Monitor`;
+  document.title = `${s.nazev} · Pracovní skupiny MZ · Skóre zdravotnictví`;
   $('ppoDetSekce').textContent = s.sekce ?? s.gesce ?? '—';
   $('ppoDetHeadline').textContent = s.nazev;
   $('ppoDetUcel').textContent = s.ucel || s.predmet || '';

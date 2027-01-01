@@ -285,7 +285,7 @@ function renderAnalysis(root, data) {
     root.innerHTML = renderErrorState('Strategická analýza není k dispozici.');
     return;
   }
-  document.title = `${a.title} — Dohodovací řízení · HSPA Monitor`;
+  document.title = `${a.title} — Dohodovací řízení · Skóre zdravotnictví`;
 
   const numbersHtml = a.key_numbers
     .map(
@@ -669,7 +669,7 @@ function renderDetail(root, data, id) {
     return;
   }
   const dim = (data.dimensions || []).find((d) => d.id === ds.dimension);
-  document.title = `${ds.title} — Dohodovací řízení · HSPA Monitor`;
+  document.title = `${ds.title} — Dohodovací řízení · Skóre zdravotnictví`;
 
   const headline = ds.headline
     ? `<div class="dr-detail-hero">

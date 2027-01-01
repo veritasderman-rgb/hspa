@@ -38,8 +38,8 @@ const SAME_AS = [
 const ORGANIZATION = {
   '@type': 'Organization',
   '@id': `${SITE_BASE}/#organization`,
-  name: 'HSPA Monitor',
-  alternateName: 'Skóre zdravotnictví',
+  name: 'Skóre zdravotnictví',
+  alternateName: 'HSPA Monitor',
   url: `${SITE_BASE}/`,
   logo: {
     '@type': 'ImageObject',
@@ -51,7 +51,7 @@ const ORGANIZATION = {
 const WEBSITE = {
   '@type': 'WebSite',
   '@id': `${SITE_BASE}/#website`,
-  name: 'HSPA Monitor — Zdravé Česko',
+  name: 'Skóre zdravotnictví',
   url: `${SITE_BASE}/`,
   inLanguage: 'cs-CZ',
   publisher: { '@id': `${SITE_BASE}/#organization` },

@@ -55,7 +55,7 @@ async function init() {
     const articles = (artData.articles ?? []).filter(a => isArticleVisible(a));
     const themes = themesData.themes ?? [];
 
-    document.title = `${persona.hero.headline} · HSPA Monitor`;
+    document.title = `${persona.hero.headline} · Skóre zdravotnictví`;
     root.innerHTML = renderPersonaPage(persona, {
       indById, indicators: indData.indicators ?? [], articles, themes, others,
     });

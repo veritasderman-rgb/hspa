@@ -724,7 +724,7 @@ async function initBod(el) {
   if (stav && data?.generated_at) stav.textContent = `Stenoprotokoly načteny ${fmtDate(String(data.generated_at).slice(0, 10))}`;
   if (!data) { el.innerHTML = '<p class="nv-meta">Vystoupení se nepodařilo načíst.</p>'; return; }
   if (g) {
-    document.title = `${kratkyBod(g.bod ?? 'Bod pořadu', 70)} · Ze Sněmovny · HSPA Monitor`;
+    document.title = `${kratkyBod(g.bod ?? 'Bod pořadu', 70)} · Ze Sněmovny · Skóre zdravotnictví`;
     el.innerHTML = renderBodStranka(g, osobyById, hl?.hlasovani ?? []) + `<p class="nv-dalsi"><a class="hl-tab" href="hlasy-snemovna.html">Všechny body</a></p>`;
     return;
   }
@@ -1033,7 +1033,7 @@ async function initTema(el) {
       .map(p => ({ druh: 'projev', kdy: p.datum, klic: p.id, tagy: tagyProjevu(p), osoby: [p.osoba], html: `<ul class="nv-tvare nv-tvare-projevy">${renderProjev(p, osobyById, true)}</ul>` })),
   ];
   const nazev = tag ? tag.nazev : osoba.jmeno;
-  document.title = `${nazev} · Zdravotnictví dnes · HSPA Monitor`;
+  document.title = `${nazev} · Zdravotnictví dnes · Skóre zdravotnictví`;
   if (h1) h1.textContent = nazev;
   if (pod) pod.textContent = tag ? `${slovnik.druhy[tag.druh] ?? 'Tag'}: všechno, co k tomu máme, jak to šlo za sebou` : [osoba.funkce, osoba.instituce ?? osoba.klub].filter(Boolean).join(', ');
   const n = { titulek: 0, text: 0, projev: 0 };
