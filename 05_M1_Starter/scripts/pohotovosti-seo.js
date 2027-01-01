@@ -336,7 +336,7 @@ function metodaHtml(model) {
     <p class="poh-context-p">
       Rozpisy hodin pocházejí z celostátního přehledu VZP a otevřených dat krajů, adresy a polohy
       z registru poskytovatelů ÚZIS; denní nemocniční ambulance jsou ručně ověřené proti webu nemocnice
-      a při každé obnově automaticky kontrolované. Seznam obnovujeme jednou za čtvrtletí, mezi obnovami
+      a při každé obnově automaticky kontrolované. Seznam obnovujeme jednou za měsíc, mezi obnovami
       se hodiny mohou změnit: před cestou zavolejte. Stav k ${esc(day)}. Web není oficiálním zdrojem Ministerstva
       zdravotnictví, pojišťoven ani záchranné služby.
     </p>

@@ -51,16 +51,12 @@ test('buildSitemap: noindex stránky se přes isIndexable vyřadí', () => {
   assert.ok(!xml.includes('clanek-b'), 'noindex článek vyřazen');
 });
 
-test('buildSitemap: osoby jen se ≥2 členstvími nebo externími odkazy', () => {
-  const ppoOsoby = [
-    { id: 1, clenstvi: [{ g: 1 }, { g: 2 }] },
-    { id: 2, clenstvi: [{ g: 1 }] },
-    { id: 3, clenstvi: [], externi: { odkazy: [] } },
-  ];
-  const xml = buildSitemap(arts, { today: '2026-06-10', ppoOsoby });
-  assert.ok(xml.includes(`${SITE_BASE}/pracovni-osoba?id=1`), 'spojka (2 členství) patří do sitemapy');
-  assert.ok(xml.includes(`${SITE_BASE}/pracovni-osoba?id=3`), 'kurátorovaná osoba patří do sitemapy');
-  assert.ok(!xml.includes('pracovni-osoba?id=2'), 'osoba s 1 členstvím bez externi do sitemapy nepatří');
+test('sitemap: šablony skupin a osob s ?id= do sitemapy nepatří', () => {
+  // Ve zdrojovém HTML mají všechna id stejný titulek a prázdný obsah.
+  const xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  assert.ok(!/pracovni-(osoba|skupina)\?/.test(xml), 'sitemap.xml nesmí vést /pracovni-osoba?id= ani /pracovni-skupina?id=');
+  assert.ok(xml.includes(`${SITE_BASE}/pracovni-osoby<`), 'adresář osob v sitemapě zůstává');
+  assert.ok(xml.includes(`${SITE_BASE}/pracovni-skupiny<`), 'přehled skupin v sitemapě zůstává');
 });
 
 test('sitemap: každá indexovatelná stránka je v STATIC_PAGES nebo ve výjimkách', () => {

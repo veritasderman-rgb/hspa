@@ -308,7 +308,7 @@ ${sorted.map(p => placeHtml(p, { generatedAt, feedback: practical?.feedback })).
     <p class="poh-context-p">
       Rozpisy hodin pocházejí z celostátního přehledu VZP a otevřených dat krajů, adresy a polohy
       z registru poskytovatelů ÚZIS; denní nemocniční ambulance jsou ručně ověřené proti webu nemocnice
-      a při každé obnově automaticky kontrolované. Seznam obnovujeme jednou za čtvrtletí, mezi obnovami
+      a při každé obnově automaticky kontrolované. Seznam obnovujeme jednou za měsíc, mezi obnovami
       se hodiny mohou změnit: před cestou zavolejte. Stav k ${esc(generatedAt.slice(0, 10))}. Podrobná metodika,
       mapa i vyhledávání podle polohy: <a href="pohotovosti.html">Nejbližší pohotovost</a>.
       Tato stránka není oficiálním zdrojem Ministerstva zdravotnictví ani pojišťoven.

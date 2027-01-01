@@ -1,0 +1,89 @@
+name: Pohotovosti – měsíční obnova
+
+# Ordinační hodiny pohotovostí obnovuje i čtvrtletní refresh.yml. Ten ale padá
+# celý, když neprojde kontrola kteréhokoli jiného datasetu (1. 1. 2027: výpadek
+# ÚZIS), a čtvrt roku je na otevírací dobu dlouho. Tenhle běh se stará jen
+# o pohotovosti.
+#
+# Spouští se čtyřikrát za měsíc, ale stahuje jen tehdy, když jsou data starší
+# než 21 dní. Běžně tedy jednou měsíčně; další termíny jsou náhradní pokusy,
+# když je zdroj (VZP, ÚZIS, kraje) nedostupný.
+
+on:
+  schedule:
+    - cron: '17 5 2,9,16,23 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pohotovosti-mesicne
+  cancel-in-progress: false
+
+jobs:
+  obnova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: 05_M1_Starter
+    steps:
+      # Přímý push do main smí jen token vydavatele (viz refresh.yml).
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          token: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 05_M1_Starter/package-lock.json
+
+      - name: Kill switch AI provozu
+        run: node scripts/ai-provoz.js check
+
+      - name: Jak stará jsou data
+        id: stari
+        run: |
+          DNY=$(node -p "Math.floor((Date.now() - Date.parse(require('./data/pohotovosti.json').generated_at)) / 86400000)")
+          echo "Data jsou $DNY dní stará."
+          if [ "$DNY" -gt 21 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "obnovit=ano" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Instalace
+        if: steps.stari.outputs.obnovit == 'ano'
+        run: npm ci
+
+      - name: Stažení, převod a okresní stránky
+        if: steps.stari.outputs.obnovit == 'ano'
+        # Drift ručně ověřených hodin je redakční úkol, ne důvod běh zastavit.
+        run: |
+          npm run verify:ambulance-drift || true
+          npm run data:pohotovosti
+          npm run build:pohotovosti-okresy
+
+      - name: Kontrola dat
+        if: steps.stari.outputs.obnovit == 'ano'
+        run: |
+          node ingest/validate-pohotovosti.js
+          node --test tests/pohotovosti-*.test.js
+
+      - name: Commit
+        if: steps.stari.outputs.obnovit == 'ano'
+        working-directory: ${{ github.workspace }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- 05_M1_Starter/data ':(glob)05_M1_Starter/pohotovost*.html'
+          if git diff --cached --quiet; then echo "Beze změny."; exit 0; fi
+          git commit -m "data: pohotovosti $(date -u +%Y-%m-%d)"
+          for pokus in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            sleep $((pokus * 2))
+          done
+          exit 1
