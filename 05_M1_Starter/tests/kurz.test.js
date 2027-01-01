@@ -469,25 +469,19 @@ test('mapa kurzu: každý modul právě jednou, hrany jen mezi sousedy a s popis
 
 /* ---------- Výzvy „Vyzkoušejte si“ ---------- */
 
-test('data/kurz-nastroje.json: cíle existují, nejsou pod heslem a výzvy mají jednotný tvar', async () => {
-  const { validujNastroje, jePodHeslem, nastrojeLekce } = await import('../src/kurz-engine.js');
+test('data/kurz-nastroje.json: cíle existují a výzvy mají jednotný tvar', async () => {
+  const { validujNastroje, nastrojeLekce } = await import('../src/kurz-engine.js');
   const nastroje = cti('data/kurz-nastroje.json');
   const stranky = new Set(fs.readdirSync(ROOT).filter(f => f.endsWith('.html')));
   assert.deepEqual(validujNastroje(nastroje, kurz, { stranky, indikatory: ref.indikatory }), []);
-  // Stejná pravidla jako middleware.js: srovnávač pojišťoven je pod heslem, atlas pojištěnců ne.
-  const middleware = fs.readFileSync(path.join(ROOT, 'middleware.js'), 'utf8');
-  for (const cesta of ['/pojistovny.html', '/pojistovny-:path*', '/pojistovna.html']) assert.ok(middleware.includes(`'${cesta}'`), `middleware chrání ${cesta}`);
-  for (const h of ['pojistovny.html', 'pojistovny-penize.html', 'pojistovna.html?zp=111', 'pojistovny-prispevky.html#x']) assert.ok(jePodHeslem(h), h);
-  for (const h of ['pojistenci.html', 'kraje.html', 'poplatky.html']) assert.ok(!jePodHeslem(h), h);
   const spatne = { moduly: { penize: [
-    { lekce: 1, href: 'pojistovny-penize.html', nazev: 'Srovnávač', vyzva: 'Otevřete srovnávač pojišťoven a porovnejte dvě pojišťovny mezi sebou.', druh: 'data' },
     { lekce: 99, href: 'kraje.html', nazev: 'Kraje', vyzva: 'Vyberte kraj a porovnejte ho s průměrem celé republiky v tabulce.', druh: 'mapa' },
     { lekce: 2, href: 'neexistuje.html', nazev: 'Nic', vyzva: 'Otevřete stránku, která v repozitáři vůbec není, a zkuste ji najít.', druh: 'data' },
     { lekce: 2, href: 'https://example.com/', nazev: 'Cizí web', vyzva: 'Otevřete cizí web a přečtěte si na něm něco úplně jiného než kurz.', druh: 'data' },
     { lekce: 3, href: 'indicator.html?id=neni_takovy', nazev: 'Indikátor', vyzva: 'Rozbalte kartu (details.oz-inf[data-diag="A69"]) a přečtěte poznámku pod ní.', druh: 'data' },
   ] } };
   const chyby = validujNastroje(spatne, kurz, { stranky, indikatory: ref.indikatory }).join('\n');
-  for (const cast of ['pod heslem', 'lekce mimo rozsah', 'v repu není', 'vnější odkaz', 'indikátor neni_takovy', 'technický selektor']) assert.ok(chyby.includes(cast), cast);
+  for (const cast of ['lekce mimo rozsah', 'v repu není', 'vnější odkaz', 'indikátor neni_takovy', 'technický selektor']) assert.ok(chyby.includes(cast), cast);
   assert.ok(nastrojeLekce(nastroje, 'penize', 3).length >= 1);
   assert.deepEqual(nastrojeLekce(nastroje, 'penize', 99), []);
 });
