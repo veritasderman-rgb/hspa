@@ -2,14 +2,14 @@
 
 **Otázka.** Článek občas uvádí číslo, které ve zdroji přímo nestojí, ale vzniklo jednoduchým
 výpočtem z čísel, která ve zdroji stojí: procentní změna mezi dvěma roky, násobek, podíl,
-součin (strop výkonu × frekvence), počet dní mezi dvěma daty. Tato sada drží každý takový
+součet, součin (strop výkonu × frekvence), počet dní mezi dvěma daty. Tato sada drží každý takový
 výpočet v repozitáři, aby šel zopakovat.
 
 ## Jak je sada postavená
 
 - `vstup/<slug-článku>.json` — jeden soubor na článek (nový článek = nový soubor, dvě větve
   si tak nesáhnou na týž řádek). Každý výpočet má:
-  - `id`, `typ` (`zmena_pct`, `nasobek`, `podil_pct`, `soucin`, `dny`), `mist` (desetinná místa),
+  - `id`, `typ` (`zmena_pct`, `nasobek`, `podil_pct`, `soucet`, `soucin`, `dny`), `mist` (desetinná místa),
   - vstupní hodnoty; u každé buď `indikator` + `rok` (hodnota se ověří proti trendu
     v `data/indicators.json`), nebo `zdroj` s přesným místem (zákon, bod, tabulka, strana),
   - `v_textu` — přesný řetězec, jak výsledek stojí v HTML článku.
@@ -25,6 +25,7 @@ výpočet v repozitáři, aby šel zopakovat.
 | `zmena_pct` | (b − a) / a × 100 |
 | `nasobek` | b / a |
 | `podil_pct` | cast / celek × 100 |
+| `soucet` | součet všech `scitance` |
 | `soucin` | součin všech `cinitele` |
 | `dny` | počet kalendářních dní od `od` do `do` (datum `od` se nepočítá) |
 

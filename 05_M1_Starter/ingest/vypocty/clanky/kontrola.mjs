@@ -27,6 +27,12 @@ const den = s => Date.UTC(...s.split('-').map((n, i) => Number(n) - (i === 1 ? 1
 function prepocet(v) {
   const m = v.mist;
   if (v.typ === 'dny') return String(Math.round((den(v.do.datum) - den(v.od.datum)) / 86400000));
+  if (v.typ === 'soucet') {
+    // Společný jmenovatel = největší mocnina deseti mezi sčítanci.
+    const z = v.scitance.map(x => zlomek(x.hodnota));
+    const d = z.reduce((a, [, b]) => (b > a ? b : a), 1n);
+    return zaokr(z.reduce((a, [c, b]) => a + c * (d / b), 0n), d, m);
+  }
   if (v.typ === 'soucin') {
     let [c, d] = [1n, 1n];
     for (const x of v.cinitele) { const [a, b] = zlomek(x.hodnota); c *= a; d *= b; }
@@ -51,7 +57,7 @@ export function kontroly() {
     for (const v of d.vypocty) {
       const text = prepocet(v);
       const ul = ulozene[slug]?.vysledky?.[v.id]?.text;
-      const vstupy = [v.a, v.b, ...(v.cinitele || [])].filter(x => x?.indikator);
+      const vstupy = [v.a, v.b, ...(v.cinitele || []), ...(v.scitance || [])].filter(x => x?.indikator);
       const nesedi = vstupy.filter(x => {
         const i = ind.get(x.indikator);
         const t = i && (i.trend || []).find(t => t.year === x.rok);

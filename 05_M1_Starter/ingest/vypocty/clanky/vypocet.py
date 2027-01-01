@@ -48,6 +48,8 @@ def spocitej(v, popis):
         return b / a
     if t == "podil_pct":
         return hodnota(v["cast"], popis) / hodnota(v["celek"], popis) * 100
+    if t == "soucet":
+        return sum((hodnota(c, popis) for c in v["scitance"]), Decimal(0))
     if t == "soucin":
         x = Decimal(1)
         for c in v["cinitele"]:
