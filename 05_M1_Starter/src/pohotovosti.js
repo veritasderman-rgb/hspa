@@ -1784,7 +1784,7 @@ function renderContext() {
   const updated = document.getElementById('pohUpdated');
   if (updated && state.data.generated_at) {
     updated.textContent = `Data aktualizována ${formatCzDate(state.data.generated_at.slice(0, 10))}. `
-      + 'Seznam pracovišť a ordinačních hodin obnovujeme jednou za čtvrtletí; mezi obnovami se hodiny mohou změnit.';
+      + 'Seznam pracovišť a ordinačních hodin obnovujeme jednou za měsíc; mezi obnovami se hodiny mohou změnit.';
   }
 }
 
@@ -1796,7 +1796,7 @@ function vzpListUrl() {
 
 /**
  * Klidné upozornění, když data zestárla (víc než STALE_DATA_DAYS dní).
- * Obnova je čtvrtletní a smí selhat, aniž by se to jinde projevilo —
+ * Obnova je měsíční a smí selhat, aniž by se to jinde projevilo —
  * čtenář proto musí vědět, jak stará čísla vidí, a kde si je ověřit.
  */
 function renderStaleNotice() {

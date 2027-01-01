@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2027-01-01 — Pohotovosti se obnovují jednou za měsíc vlastním během
+
+- **PR**: `claude/pohotovosti-mesicne`, třída C
+- **Co**: Nový workflow `pohotovosti-mesicne.yml` stáhne ordinační hodiny, jakmile jsou data starší než 21 dní (pokusy 2., 9., 16. a 23. dne v měsíci). Texty na stránkách mluví o měsíční obnově.
+- **Proč**: Otevírací doba stará čtvrt roku může poslat člověka k zavřeným dveřím. Čtvrtletní běh 1. 1. 2027 navíc spadl na výpadku ÚZIS a zůstala data z 1. 10. 2026.
+- **Důsledek**: Krok pohotovostí v `refresh.yml` zůstává jako pojistka.
+
 ## 2027-01-01 — Sitemapa bez šablon osob a pracovních skupin
 
 - **PR**: `claude/sitemapa-bez-sablon`

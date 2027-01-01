@@ -407,7 +407,7 @@ export function rotationScheduleStatus(rotation, now = new Date()) {
 // ─────────────────────────────────────────────────────────────────────────
 // Stáří dat
 //
-// Seznam pohotovostí se obnovuje jednou za čtvrtletí (refresh.yml) a krok
+// Seznam pohotovostí se obnovuje jednou za měsíc (pohotovosti-mesicne.yml) a krok
 // pohotovostí smí selhat, aniž by zastavil ostatní data. Stránka proto musí
 // sama poznat, že data zestárla, a říct to čtenáři.
 // ─────────────────────────────────────────────────────────────────────────
