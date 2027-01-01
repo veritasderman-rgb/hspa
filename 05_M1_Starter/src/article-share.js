@@ -27,7 +27,7 @@ export function enhanceArticleShare() {
   if (document.getElementById('articleShare')) return; // idempotence
 
   const url = `${SITE_URL}${location.pathname}`;
-  const title = (document.title || 'HSPA Monitor').replace(/\s*[—–|]\s*HSPA Monitor.*$/i, '').trim();
+  const title = (document.title || 'Skóre zdravotnictví').replace(/\s*[·—–|]\s*(HSPA Monitor|Skóre zdravotnictví).*$/i, '').trim();
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(title);
 

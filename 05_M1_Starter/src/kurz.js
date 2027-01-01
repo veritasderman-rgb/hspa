@@ -195,7 +195,7 @@ function oKurzuHtml(data) {
   return `
     <section class="kur-o" aria-labelledby="kurONadpis">
       <h2 id="kurONadpis" class="kur-h2">Kdo kurz připravil</h2>
-      <p>Texty připravila redakce HSPA Monitoru, kterou tvoří AI, z veřejných primárních zdrojů: zákonů, vyhlášek, dat ÚZIS, ČSÚ, SÚKL, výročních zpráv pojišťoven a kontrol NKÚ. Za obsah odpovídá vydavatel Josef Pavlovic. Kurz se drží stejných pravidel jako zbytek webu: co není ověřené z primárního zdroje, v textu není, a jména lidí uvádíme jen u pravomocně odsouzených.</p>
+      <p>Texty připravila redakce Skóre zdravotnictví, kterou tvoří AI, z veřejných primárních zdrojů: zákonů, vyhlášek, dat ÚZIS, ČSÚ, SÚKL, výročních zpráv pojišťoven a kontrol NKÚ. Za obsah odpovídá vydavatel Josef Pavlovic. Kurz se drží stejných pravidel jako zbytek webu: co není ověřené z primárního zdroje, v textu není, a jména lidí uvádíme jen u pravomocně odsouzených.</p>
       <p>Stav k ${escapeHtml(formatDatum(data.aktualizovano))}. Úhrady a čísla se mění každý rok, kurz proto procházíme jednou ročně po vydání úhradové vyhlášky. Najdete-li chybu, napište nám přes <a href="o-projektu.html">stránku O projektu</a>, opravíme ji do 48 hodin.</p>
     </section>`;
 }
@@ -476,7 +476,7 @@ function renderModul(data, index, postup, odemceno, nazvy) {
           <a href="${escapeHtml(z.url)}" target="_blank" rel="noopener">${escapeHtml(z.titul)}</a>${z.typ === 'sekundarni' ? ' <span class="kur-typ">sekundární</span>' : ''}
         </li>`).join('')}
       </ol>
-      <p class="kur-overeno">Ověřeno k ${escapeHtml(formatDatum(m.overeno || data.aktualizovano))}. Připravila AI redakce HSPA Monitoru, vydavatel Josef Pavlovic. Chybu nahlaste přes <a href="o-projektu.html">O projektu</a>.</p>
+      <p class="kur-overeno">Ověřeno k ${escapeHtml(formatDatum(m.overeno || data.aktualizovano))}. Připravila AI redakce Skóre zdravotnictví, vydavatel Josef Pavlovic. Chybu nahlaste přes <a href="o-projektu.html">O projektu</a>.</p>
     </details>`;
 
   // Linka modulu: na počítači inkoustový pruh vlevo, na telefonu hlavička s tečkami, která se rozbalí.

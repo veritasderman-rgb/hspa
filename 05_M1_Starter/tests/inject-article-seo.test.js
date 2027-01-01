@@ -30,7 +30,7 @@ test('buildArticleJsonLd: NewsArticle s povinnými poli a absolutními URL', () 
   assert.equal(news.datePublished, '2026-06-01');
   assert.equal(news.dateModified, '2026-06-09', 'dateModified z audit.last_reviewed');
   assert.equal(news.articleSection, 'Prevence');
-  assert.equal(news.publisher.name, 'HSPA Monitor');
+  assert.equal(news.publisher.name, 'Skóre zdravotnictví');
   assert.equal(news.inLanguage, 'cs-CZ');
 });
 

@@ -38,8 +38,8 @@ const SAME_AS = [
 const ORGANIZATION = {
   '@type': 'Organization',
   '@id': `${SITE_BASE}/#organization`,
-  name: 'HSPA Monitor',
-  alternateName: 'Skóre zdravotnictví',
+  name: 'Skóre zdravotnictví',
+  alternateName: 'HSPA Monitor',
   url: `${SITE_BASE}/`,
   logo: {
     '@type': 'ImageObject',

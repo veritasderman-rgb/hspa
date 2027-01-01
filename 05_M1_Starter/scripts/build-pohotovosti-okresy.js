@@ -243,7 +243,7 @@ function pageHtml({ okres, slug, kraj, places, generatedAt, hasRotation, practic
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(title)} · HSPA Monitor</title>
+<title>${esc(title)} · Skóre zdravotnictví</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -262,7 +262,7 @@ ${ldJson(jsonLd(okres, slug, sorted))}
 
 <header class="topbar">
   <div class="brand">
-    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+    <a href="index.html" class="brand-link"><p class="brand-title">Skóre <em>zdravotnictví</em>
       <small>skorezdravotnictvi.cz · Hodnocení výkonnosti zdravotního systému ČR</small>
     </p></a>
   </div>

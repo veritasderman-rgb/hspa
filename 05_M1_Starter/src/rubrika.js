@@ -90,7 +90,7 @@ async function init() {
   const rubric = rubrics.find(r => r.id === id);
   if (!rubric) { renderNotFound(view); return; }
 
-  document.title = `${rubric.label} · Rubriky · HSPA Monitor`;
+  document.title = `${rubric.label} · Rubriky · Skóre zdravotnictví`;
 
   // SEO: každá rubrika je vlastní landing page s vlastní canonical URL
   // a popisem (dřív canonical ukazovala na clanky.html a rubriky se

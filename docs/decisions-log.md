@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2027-01-01 — Web se všude jmenuje Skóre zdravotnictví
+
+- **PR**: `claude/znacka-skore`
+- **Co**: Název „Skóre zdravotnictví“ nahradil „HSPA Monitor“ v hlavičce webu, v titulcích stránek, ve strukturovaných datech (`name`, starý název zůstává v `alternateName`), v RSS, v PWA manifestu, v patičce, v podpisu „redakce Skóre zdravotnictví“ a v nadpisech boxů s indikátory.
+- **Proč**: Doména, sociální sítě i newsletter používají Skóre zdravotnictví. Čtenář z Googlu viděl jiné jméno v adrese a jiné na stránce.
+- **Důsledek**: Nové stránky a články píšou `· Skóre zdravotnictví` v `<title>` a „redakce Skóre zdravotnictví“ v podpisu. V souvislém textu starších článků, v polích `source` v datech a v interní dokumentaci název HSPA Monitor zůstává, aby se neměnil obsah a citace. Kompas a zkratka HSPA pro metodiku se nemění.
+
 ## 2026-12-26 — Úhradová vyhláška: vyjednávací stůl ve 3D
 
 - **Co**: Na `vyhlaska.html` přibyl nad posuvníky stůl s 15 zástupci segmentů (`src/vyhlaska-stul.js`, scéna `src/vyhlaska-stul-scena.js`, styly `src/vyhlaska-stul.css`). Mince = 1 mld Kč, obrys = kolik chybí do požadavku, postoj zástupce = nálada z výpočtu hry. Centrové léky a zákonné položky leží na vedlejším stolku, protože se o nich nevyjednává.

@@ -27,7 +27,7 @@ export function vedeCount(p) {
 const $ = id => document.getElementById(id);
 
 function render(p, rows) {
-  document.title = `${p.jmeno} · Pracovní skupiny MZ · HSPA Monitor`;
+  document.title = `${p.jmeno} · Pracovní skupiny MZ · Skóre zdravotnictví`;
   $('poJmeno').textContent = p.jmeno;
 
   // lead: kurátorované veřejné funkce, jinak co o osobě říkají data portálu

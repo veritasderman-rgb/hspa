@@ -104,8 +104,8 @@ function datasetJsonLd(ind, card, url, indexable) {
           unitText: ind.unit || undefined,
           measurementTechnique: ind.source?.name || undefined,
         },
-        creator: { '@type': 'Organization', name: 'HSPA Monitor', alternateName: 'Skóre zdravotnictví', url: `${SITE_BASE}/` },
-        publisher: { '@type': 'Organization', name: 'HSPA Monitor', alternateName: 'Skóre zdravotnictví', url: `${SITE_BASE}/` },
+        creator: { '@type': 'Organization', name: 'Skóre zdravotnictví', alternateName: 'HSPA Monitor', url: `${SITE_BASE}/` },
+        publisher: { '@type': 'Organization', name: 'Skóre zdravotnictví', alternateName: 'HSPA Monitor', url: `${SITE_BASE}/` },
         sourceOrganization: ind.source?.name ? { '@type': 'Organization', name: ind.source.name } : undefined,
       },
       {
@@ -173,7 +173,7 @@ export function buildPage(ind, card, suvBucket) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(ind.name)} · HSPA Monitor</title>
+<title>${esc(ind.name)} · Skóre zdravotnictví</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="${indexable ? 'index, follow' : 'noindex, follow'}">
 <link rel="canonical" href="${url}">
@@ -188,7 +188,7 @@ export function buildPage(ind, card, suvBucket) {
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE_BASE}/assets/brand/og-default.png">
 <link rel="stylesheet" href="src/styles.min.css">
-<link rel="alternate" type="application/rss+xml" title="HSPA Monitor — články" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Skóre zdravotnictví — články" href="/feed.xml">
 ${datasetJsonLd(ind, card, url, indexable)}
 </head>
 <body>
@@ -196,7 +196,7 @@ ${datasetJsonLd(ind, card, url, indexable)}
 
 <header class="topbar">
   <div class="brand">
-    <a href="index.html" class="brand-link"><p class="brand-title"><abbr class="hspa-abbr" title="Health System Performance Assessment — hodnocení výkonnosti zdravotního systému (WHO 2000, OECD 2023)">HSPA</abbr> <em>monitor</em>
+    <a href="index.html" class="brand-link"><p class="brand-title">Skóre <em>zdravotnictví</em>
       <small>skorezdravotnictvi.cz · Indikátor</small>
     </p></a>
   </div>

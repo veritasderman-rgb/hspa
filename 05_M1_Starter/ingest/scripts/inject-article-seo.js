@@ -37,15 +37,15 @@ const JSONLD_BLOCK_RE = /<script type="application\/ld\+json" data-seo-injected=
 
 const PUBLISHER = {
   '@type': 'Organization',
-  name: 'HSPA Monitor',
-  alternateName: 'Skóre zdravotnictví',
+  name: 'Skóre zdravotnictví',
+  alternateName: 'HSPA Monitor',
   url: `${SITE_BASE}/`,
   logo: {
     '@type': 'ImageObject',
     url: `${SITE_BASE}/assets/brand/og-default.png`,
   },
 };
-const AUTHOR = { '@type': 'Organization', name: 'HSPA Monitor', alternateName: 'Skóre zdravotnictví', url: `${SITE_BASE}/` };
+const AUTHOR = { '@type': 'Organization', name: 'Skóre zdravotnictví', alternateName: 'HSPA Monitor', url: `${SITE_BASE}/` };
 
 function loadArticles() {
   return JSON.parse(readFileSync(ARTICLES_JSON, 'utf8')).articles ?? [];
