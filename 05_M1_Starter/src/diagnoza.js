@@ -324,7 +324,7 @@ function renderSpis(host, id) {
   }
   if (visibleArticles.length) sections.push(sectionHtml('cist-dal', num(), 'Číst dál', cistDalHtml(visibleArticles)));
 
-  document.title = `Diagnóza: ${ind.name} · HSPA Monitor`;
+  document.title = `Diagnóza: ${ind.name} · Skóre zdravotnictví`;
   host.innerHTML = heroHtml(ind, doha) + `<div class="dg-spis">${sections.join('')}</div>`;
 }
 

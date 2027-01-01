@@ -283,7 +283,7 @@ function wireHeroMediaToggle(host) {
 
 function renderWeek(week, isActive, isPast) {
   const host = document.getElementById('awContent');
-  document.title = `${week.title} · Týden zdraví · HSPA Monitor`;
+  document.title = `${week.title} · Týden zdraví · Skóre zdravotnictví`;
   const sections = (week.microsite?.sections || []).map(s => renderSection(s, week)).join('');
   const pastNote = isPast ? `
     <div class="aw-block"><p class="aw-past-note">Tento Týden zdraví proběhl v termínu ${escapeHtml(formatRange(week))}. Stránku necháváme dostupnou jako trvalý rozcestník k tématu — články i živé ukazatele níže platí dál.</p></div>` : '';

@@ -15,7 +15,7 @@ function init() {
   const obsah = document.getElementById('kurLabObsah');
   const id = new URLSearchParams(location.search).get('lab');
   if (id && LABORATORE[id]) {
-    document.title = `${LABORATORE[id].nazev} · Kurz · HSPA Monitor`;
+    document.title = `${LABORATORE[id].nazev} · Kurz · Skóre zdravotnictví`;
     obsah.innerHTML = `
       <p class="kur-kicker"><a href="kurz.html">Kurz: Jak funguje české zdravotnictví</a> · <a href="kurz-laborator.html">Laboratoře</a></p>
       <h1 class="kur-h1">${escapeHtml(LABORATORE[id].nazev)}</h1>

@@ -35,7 +35,7 @@ const GUID_BASE = 'https://skorezdravotnictvi.cz';
  * stabilitě RSS guid.)
  */
 export const canonicalPath = (p) => (p === '/' ? '/' : String(p).replace(/\.html$/, ''));
-const FEED_TITLE = 'HSPA Monitor — Zdravé Česko';
+const FEED_TITLE = 'Skóre zdravotnictví';
 const FEED_DESC = 'Hodnocení výkonnosti českého zdravotnictví podle metodiky OECD HSPA — indikátory, analýzy, články.';
 const MAX_ITEMS = 30;
 

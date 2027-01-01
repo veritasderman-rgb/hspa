@@ -100,7 +100,7 @@ async function init() {
       root.innerHTML = `<p class="embed-error">Indikátor <code>${escapeHtml(id)}</code> nenalezen.</p>`;
       return;
     }
-    document.title = `${ind.name} · HSPA Monitor`;
+    document.title = `${ind.name} · Skóre zdravotnictví`;
     root.innerHTML = renderEmbedCard(ind);
   } catch (err) {
     root.innerHTML = '<p class="embed-error">Nepodařilo se načíst data indikátoru.</p>';

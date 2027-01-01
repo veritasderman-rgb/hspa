@@ -13,6 +13,20 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 - **Proč**: Bezpečnostní audit z 1. 1. 2027.
 - **Důsledek**: **Nevracet** jednostupňové přihlášení ani `token:` s `AUTOMERGE_TOKEN` v kroku `actions/checkout`. Nový workflow, který pushuje, si token nastaví v kroku s pushem.
 
+## 2027-01-01 — Srovnávač pojišťoven je veřejný (rozhodnutí vydavatele)
+
+- **PR**: `claude/srovnavac-verejny`, třída C; připravila AI na přímé zadání vydavatele
+- **Co**: `middleware.js` s heslem je pryč. Všech 13 stránek srovnávače a dotazník mají `index, follow`, jsou v sitemapě a v hlavní navigaci (sekce Pojišťovny). Poprvé jsou veřejné i Zprávy o síti a Mapy sítě. Zákaz v `robots.txt` je zrušený. Hlavička srovnávače uvádí, že vydavatel je členem Správní rady VZP ČR.
+- **Proč**: Repozitář je veřejný, heslo na webu proto data nechránilo (bezpečnostní audit 1. 1. 2027). Ruší rozhodnutí z 21. 11. a 10. 12. 2026.
+- **Důsledek**: Heslo ani `noindex` nevracet. Odstavec o ČPZP na Mapách sítě čeká na vyjádření pojišťovny. Ruční hodnocení náležitostí § 52a a přepis odpovědí na žádosti zbývá ověřit proti dokumentům. Semafor zůstává prázdný. Proměnnou `POJISTOVNY_HESLO` ve Vercelu lze smazat.
+
+## 2027-01-01 — Web se všude jmenuje Skóre zdravotnictví
+
+- **PR**: `claude/znacka-skore`
+- **Co**: Název „Skóre zdravotnictví“ nahradil „HSPA Monitor“ v hlavičce webu, v titulcích stránek, ve strukturovaných datech (`name`, starý název zůstává v `alternateName`), v RSS, v PWA manifestu, v patičce, v podpisu „redakce Skóre zdravotnictví“ a v nadpisech boxů s indikátory.
+- **Proč**: Doména, sociální sítě i newsletter používají Skóre zdravotnictví. Čtenář z Googlu viděl jiné jméno v adrese a jiné na stránce.
+- **Důsledek**: Nové stránky a články píšou `· Skóre zdravotnictví` v `<title>` a „redakce Skóre zdravotnictví“ v podpisu. V souvislém textu starších článků, v polích `source` v datech a v interní dokumentaci název HSPA Monitor zůstává, aby se neměnil obsah a citace. Kompas a zkratka HSPA pro metodiku se nemění.
+
 ## 2027-01-01 — Pohotovosti se obnovují jednou za měsíc vlastním během
 
 - **PR**: `claude/pohotovosti-mesicne`, třída C

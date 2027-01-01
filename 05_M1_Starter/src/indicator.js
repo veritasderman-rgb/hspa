@@ -90,7 +90,7 @@ function showError(html) {
 
 function renderDetail(ind, card, regionDataset) {
   const root = document.getElementById('detailRoot');
-  document.title = `${ind.name} · HSPA Monitor`;
+  document.title = `${ind.name} · Skóre zdravotnictví`;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) {
     const oecd = ind.benchmark?.oecd != null ? ` OECD průměr: ${ind.benchmark.oecd} ${ind.unit}.` : '';

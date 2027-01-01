@@ -106,8 +106,8 @@ export function injectOrgSchema() {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'HSPA Monitor',
-    alternateName: 'Skóre zdravotnictví',
+    name: 'Skóre zdravotnictví',
+    alternateName: 'HSPA Monitor',
     url: SITE_URL + '/',
     logo: SITE_URL + '/assets/brand/og-default.png',
     sameAs: SOCIAL_LINKS.map(s => s.url),
@@ -312,7 +312,7 @@ export function kafeStripHtml() {
         <div class="kafe-icon">${KAFE_CUP_SVG}</div>
         <div class="kafe-text">
           <h3 class="kafe-h" id="kafeHead">Líbí se vám náš web? Přidejte mi na kafe ${KAFE_AMOUNT_LABEL}.</h3>
-          <p class="kafe-lead">HSPA Monitor píšu a provozuji bez reklam a bez sledování. Jednorázový příspěvek kartou nebo Apple&nbsp;/&nbsp;Google Pay přes Stripe, bez registrace.</p>
+          <p class="kafe-lead">Skóre zdravotnictví píšu a provozuji bez reklam a bez sledování. Jednorázový příspěvek kartou nebo Apple&nbsp;/&nbsp;Google Pay přes Stripe, bez registrace.</p>
         </div>
         <a class="kafe-btn" href="${KAFE_URL}" target="_blank" rel="noopener">Přispět ${KAFE_AMOUNT_LABEL} ↗</a>
       </div>
@@ -421,7 +421,7 @@ ${kafeStripHtml()}
     </div>
     <div class="disclaimer">
       Josef Pavlovic · CC-BY 4.0 · Není oficiálním portálem MZČR ani OECD ·
-      Citujte: Pavlovic, J. (2026). HSPA Monitor. skorezdravotnictvi.cz
+      Citujte: Pavlovic, J. (2026). Skóre zdravotnictví. skorezdravotnictvi.cz
     </div>
   `;
   injectScrollToTop();
@@ -574,7 +574,7 @@ export function renderBrandMark() {
     const rss = document.createElement('link');
     rss.rel = 'alternate';
     rss.type = 'application/rss+xml';
-    rss.title = 'HSPA Monitor — články';
+    rss.title = 'Skóre zdravotnictví — články';
     rss.href = '/feed.xml';
     head.appendChild(rss);
   }
@@ -639,6 +639,22 @@ export function renderModuleNav(activeId, { popups = 'auto' } = {}) {
         // (NRHZS denní refresh + audit) je riziko zavádějících závěrů.
         // Stránka /financovani-poskytovatele.html zatím existuje pro
         // direct-URL přístup s upozorněním, ale není v navigaci.
+      ],
+    },
+    // Sekce Pojišťovny: Srovnávač zdravotních pojišťoven, veřejný od 2027-01-01
+    // (rozhodnutí vydavatele, PLAN-SROVNAVAC-POJISTOVEN.md P5.1). Stránky srovnávače
+    // volají renderModuleNav('pojistovny').
+    { id: 'pojistovny',  label: 'Pojišťovny',              href: 'pojistovny.html',         match: ['pojistovny.html', 'pojistovna.html', 'pojistovny-prispevky.html', 'pojistovny-kmen.html', 'pojistovny-penize.html', 'pojistovny-prevence.html', 'pojistovny-aplikace.html', 'pojistovny-aplikace-dotaznik.html', 'pojistovny-instituce.html', 'pojistovny-gramotnost.html', 'pojistovny-metodika.html', 'pojistovny-indikatory.html'],
+      children: [
+        { id: 'pojistovny-prehled',   label: 'Srovnávač pojišťoven',   href: 'pojistovny.html',           match: ['pojistovny.html'] },
+        { id: 'pojistovny-prispevky', label: 'Na co mám nárok',        href: 'pojistovny-prispevky.html', match: ['pojistovny-prispevky.html'] },
+        { id: 'pojistovna-profil',    label: 'Profil mé pojišťovny',   href: 'pojistovna.html',           match: ['pojistovna.html'] },
+        { id: 'pojistovny-penize',    label: 'Peníze a přerozdělení',  href: 'pojistovny-penize.html',    match: ['pojistovny-penize.html'] },
+        { id: 'pojistovny-kmen',      label: 'Kdo je u koho pojištěn', href: 'pojistovny-kmen.html',      match: ['pojistovny-kmen.html'] },
+        { id: 'pojistovny-prevence',  label: 'Prevence a fond prevence', href: 'pojistovny-prevence.html', match: ['pojistovny-prevence.html'] },
+        { id: 'pojistovny-aplikace',  label: 'Aplikace a servis',      href: 'pojistovny-aplikace.html',  match: ['pojistovny-aplikace.html', 'pojistovny-aplikace-dotaznik.html'] },
+        { id: 'pojistovny-mapy-siti',  label: 'Kde hledají lékaře',    href: 'pojistovny-mapy-siti.html', match: ['pojistovny-mapy-siti.html', 'pojistovny-zpravy-siti.html'] },
+        { id: 'pojistovny-instituce', label: 'Kdo pojišťovny řídí',    href: 'pojistovny-instituce.html', match: ['pojistovny-instituce.html'] },
       ],
     },
     { id: 'explainers',  label: 'Jak funguje',             href: 'jak-funguje.html',        match: ['jak-funguje.html', 'kurz.html', 'cesta-pacienta.html', 'model-systemu.html', 'simulator.html', 'hra.html', 'pribeh-pacienta.html', 'porovnani.html'],

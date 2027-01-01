@@ -204,7 +204,7 @@ function renderDetail(id) {
   list.classList.add('hidden');
   detail.classList.remove('hidden');
 
-  document.title = `${e.title} · Jak funguje · HSPA Monitor`;
+  document.title = `${e.title} · Jak funguje · Skóre zdravotnictví`;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.content = `${e.title}${e.subtitle ? ' — ' + e.subtitle : ''}. ${stripMarkdown(audienceText(e)).slice(0, 160)}`;
 

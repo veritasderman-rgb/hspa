@@ -810,7 +810,7 @@ function renderPage(p) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Priorita ${p.num} · ${p.name} — Manifest reformy zdravotnictví · HSPA Monitor</title>
+<title>Priorita ${p.num} · ${p.name} — Manifest reformy zdravotnictví · Skóre zdravotnictví</title>
 <meta name="description" content="${esc(descr.slice(0, 160))}">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
@@ -933,7 +933,7 @@ function renderIndex() {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manifest · 13 priorit reformy českého zdravotnictví — HSPA Monitor</title>
+<title>Manifest · 13 priorit reformy českého zdravotnictví — Skóre zdravotnictví</title>
 <meta name="description" content="Index všech 13 priorit politického manifestu reformy českého zdravotnictví. Detailní rozbor každé priority — proč to záleží, konkrétní opatření, mezinárodní inspirace, harmonogram.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">

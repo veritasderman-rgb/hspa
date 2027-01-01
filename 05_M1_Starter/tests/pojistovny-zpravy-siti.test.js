@@ -268,13 +268,13 @@ test('renderer: síť jako podíl sítě VZP, území zúžená na shodu, změny
   assert.ok(Object.values(renderZpravySiti(null)).every((h) => /nepodařilo načíst/.test(h)));
 });
 
-test('stránka: kontejnery, modul, záložka, noindex v sitemapě, a11y sken, validátor', () => {
+test('stránka: kontejnery, modul, záložka, index a sitemapa, a11y sken, validátor', () => {
   const html = read('pojistovny-zpravy-siti.html');
   for (const id of ['zpsSouhrn', 'zpsZverejneni', 'zpsNalezitosti', 'zpsZajem', 'zpsShoda', 'zpsSit', 'zpsObor', 'zpsZmeny']) assert.match(html, new RegExp(`id="${id}"`));
-  assert.match(html, /noindex, nofollow, noarchive/);
+  assert.match(html, /<meta name="robots" content="index, follow">/);
   assert.match(html, /src="src\/pojistovny-zpravy-siti\.js"/);
   assert.equal(ZP_STRANKY.find((s) => s.id === 'zpravy-siti').href, 'pojistovny-zpravy-siti.html');
-  assert.match(read('scripts/generate-sitemap.js'), /'\/pojistovny-zpravy-siti\.html': \{ typ: 'noindex'/);
+  assert.match(read('scripts/generate-sitemap.js'), /\{ loc: '\/pojistovny-zpravy-siti\.html',/);
   assert.match(read('tests/a11y/axe-scan.mjs'), /'pojistovny-zpravy-siti\.html'/);
   assert.match(read('ingest/validate-pojistovny.js'), /zpravySiti: 'pojistovny-zpravy-siti\.json'/);
 });

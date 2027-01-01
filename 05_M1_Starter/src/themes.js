@@ -177,7 +177,7 @@ function showDetail(id, pushHistory = true) {
   if (!theme) return;
 
   if (pushHistory) history.pushState(null, '', `?id=${encodeURIComponent(id)}`);
-  document.title = `${theme.title} · Tematické linie · HSPA Monitor`;
+  document.title = `${theme.title} · Tematické linie · Skóre zdravotnictví`;
 
   const listView = document.getElementById('listView');
   const detailView = document.getElementById('detailView');

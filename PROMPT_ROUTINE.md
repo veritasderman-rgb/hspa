@@ -555,7 +555,7 @@ Rozhodnutí (esej / článek + která podmínka chyběla) zapiš jednou větou d
 Použij existující články jako vzor (`article-page` layout, `docs/workflows.md` „nový
 článek", `docs/visual-components.md`). Povinné prvky:
 
-- `<head>`: `<title>{Headline s KPI} · HSPA Monitor</title>`, `description`, `robots
+- `<head>`: `<title>{Headline s KPI} · Skóre zdravotnictví</title>`, `description`, `robots
   noindex, nofollow` (draft je dosažitelný přes URL; publikace `scripts/publish-scheduled.js` ho přepne na `index, follow`, validátor hlídá), OG (`article`, `cs_CZ`), `article:published_time`, `article:section`,
   `<meta name="article:audit-status" content="draft">` (u nového článku; publikace ho
   povýší na `review-pending` spolu se záznamem v `articles.json`), `src/styles.css`.
@@ -576,7 +576,7 @@ Použij existující články jako vzor (`article-page` layout, `docs/workflows.
 ```
 
 - Tělo: breadcrumb → `article-header` (tagy, `h2.article-title`, `p.article-deck` 3–5 vět
-  s KPI a zdroji, `article-meta` datum/minuty/„redakce HSPA Monitoru") → `article-lead`
+  s KPI a zdroji, `article-meta` datum/minuty/„redakce Skóre zdravotnictví") → `article-lead`
   → AV hero → sekce h3 (datový kontext · legislativní/institucionální rámec · mezinárodní
   srovnání · co vývoj přináší · **Co s tím**) → `aside.article-databox` (`ed-kicker`
   „Data v tomto článku", `h4.article-databox-h` „Indikátory HSPA Monitoru, ze kterých text
