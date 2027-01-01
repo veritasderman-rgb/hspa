@@ -51,3 +51,9 @@ test('pomocné funkce druhého přepočtu', () => {
   assert.equal(jeResekce({ pl_kod_lecby_1: '15990' }, DIAGNOZY.c25), false);
   assert.equal(jeResekce({ pl_kod_lecby_1: '91950', pl_hp_drg_prvni: '04-I02-01' }, DIAGNOZY.c34), true);
 });
+
+test('odvozená čísla v článcích: druhý přepočet sedí a výsledek stojí v textu článku', async () => {
+  const { kontroly } = await import('../ingest/vypocty/clanky/kontrola.mjs');
+  const chyby = kontroly().filter(v => !v.ok);
+  assert.deepEqual(chyby, [], 'spusťte python3 ingest/vypocty/clanky/vypocet.py a opravte vstup nebo článek');
+});
