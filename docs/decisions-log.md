@@ -6,6 +6,13 @@ Formát: každá položka má `Datum`, `PR`, `Co`, `Proč`, `Důsledek`.
 
 ---
 
+## 2027-01-01 — Sitemapa bez šablon osob a pracovních skupin
+
+- **PR**: `claude/sitemapa-bez-sablon`
+- **Co**: `scripts/generate-sitemap.js` už nezapisuje `/pracovni-osoba?id=…` (475 adres) a `/pracovni-skupina?id=…` (113 adres). Stránky na webu zůstávají a vedou na ně odkazy z `pracovni-osoby.html` a `pracovni-skupiny.html`.
+- **Proč**: Ve zdrojovém HTML mají všechny stejný titulek a prázdný obsah, plní je až JavaScript. Tvořily 588 z 1 395 adres sitemapy. Search Console k 1. 1. 2027: 618 stránek „Discovered – currently not indexed“.
+- **Důsledek**: **Nevracet**, dokud stránky nebudou mít vlastní titulek a text už ve zdrojovém HTML.
+
 ## 2026-12-26 — Úhradová vyhláška: vyjednávací stůl ve 3D
 
 - **Co**: Na `vyhlaska.html` přibyl nad posuvníky stůl s 15 zástupci segmentů (`src/vyhlaska-stul.js`, scéna `src/vyhlaska-stul-scena.js`, styly `src/vyhlaska-stul.css`). Mince = 1 mld Kč, obrys = kolik chybí do požadavku, postoj zástupce = nálada z výpočtu hry. Centrové léky a zákonné položky leží na vedlejším stolku, protože se o nich nevyjednává.

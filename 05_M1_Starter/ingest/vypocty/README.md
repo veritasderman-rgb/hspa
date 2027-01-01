@@ -20,6 +20,13 @@ Do kontextu se mu velká data nevejdou celá a chybu by nikdo nepoznal ani nezop
 Vstup do repozitáře nedáváme, když je velký nebo nemá jasnou licenci. Stačí adresa a otisk:
 kdokoli si soubor stáhne a pozná, jestli je to týž.
 
+## Drobná odvozená čísla v článcích
+
+Procentní změna, násobek, podíl nebo počet dní z čísel, která ve zdroji stojí, nepotřebují vlastní
+sadu. Stačí soubor `clanky/vstup/<slug-článku>.json` (vzor a typy v `clanky/zadani.md`), pak
+`python3 ingest/vypocty/clanky/vypocet.py` a `node ingest/vypocty/clanky/kontrola.mjs --zapis`.
+Kontrola ověří i to, že výsledek v článku opravdu stojí. V auditní poznámce článku uveďte cestu.
+
 ## Proč Python a ne R
 
 Python umí číst velké soubory po řádcích, běží bez instalace na GitHubu i na běžném počítači
