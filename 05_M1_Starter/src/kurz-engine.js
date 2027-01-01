@@ -1014,8 +1014,6 @@ export function validujGrafiky(obrazky, modul) {
 export const DRUHY_NASTROJU = { kalkulacka: 'Kalkulačka', mapa: 'Mapa', model: 'Model', vyhledavac: 'Vyhledávač', data: 'Data', dokument: 'Dokument', hra: 'Hra' };
 /** Jediný cíl mimo web: výuková aplikace Nedovařený tapír (adresy za #/). */
 export const TAPIR_URL = 'https://www.nedovarenytapir.cz/#/';
-/** Stránky pod heslem (middleware.js): srovnávač pojišťoven. Do výzev nepatří. */
-export const jePodHeslem = href => /^pojistovn(y|a)([-.?#]|$)/.test(String(href || ''));
 
 const ODKAZ_STRANKY = /\b([a-z0-9][a-z0-9_-]*\.html(?:[?#][A-Za-z0-9_=&%.-]+)?)/g;
 const jeTapir = href => typeof href === 'string' && href.startsWith(TAPIR_URL) && /^[a-z0-9/?=_-]+$/i.test(href.slice(TAPIR_URL.length));
@@ -1033,8 +1031,7 @@ export function nastrojeLekce(nastroje, modulId, lekce) {
  */
 export function vyzkousejteHtml(seznam, nazvyIndikatoru = null) {
   if (!seznam?.length) return '';
-  const odkazVTextu = (cele, href) => {
-    if (jePodHeslem(href)) return cele;
+  const odkazVTextu = (_cele, href) => {
     const id = idIndikatoru(href);
     const text = id ? `indikátor ${nazvyIndikatoru?.get?.(id) ? `„${nazvyIndikatoru.get(id)}“` : id}` : href;
     return `<a href="${href}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
@@ -1062,7 +1059,6 @@ export function validujNastroje(nastroje, kurz, ref = {}) {
   const moduly = new Map((kurz?.moduly || []).map(m => [m.id, m]));
   if (!nastroje?.moduly || typeof nastroje.moduly !== 'object') return ['výzvy nemají pole moduly'];
   const overStranku = (href, kde) => {
-    if (jePodHeslem(href)) { chyby.push(`${kde}: stránka ${href} je pod heslem`); return; }
     const soubor = href.split(/[?#]/)[0];
     if (!/^[a-z0-9][a-z0-9_-]*\.html$/.test(soubor)) { chyby.push(`${kde}: ${href} není stránka webu`); return; }
     if (ref.stranky && !ref.stranky.has(soubor)) chyby.push(`${kde}: stránka ${soubor} v repu není`);
