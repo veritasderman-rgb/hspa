@@ -26,6 +26,7 @@ export const MAX_PRIPOMINEK = PRIPOMINKY_DNI.length;
 // každém dalším rozšíření) zůstávají platné; nové moduly se jen přidávají na konec.
 export const MODULU_PRVNIHO_VYDANI = 8;
 export const NAZEV_SEZNAMU = 'Kurz – účastníci';
+export const MAX_EMAILU_DEN = 6;        // e-mailů o modulech na jednu adresu za den; certifikát za celý kurz se nepočítá
 export const VYDAVATEL = 'Josef Pavlovic';
 
 /** Atributy kontaktu v Brevu. Typy podle Brevo API (text, float, date, boolean). */
@@ -39,6 +40,7 @@ export const ATRIBUTY = {
   KURZ_PRIPOMINEK: 'float',
   KURZ_PRIPOMINKA: 'date',
   KURZ_STOP: 'boolean',
+  KURZ_EMAILU_DEN: 'text',
 };
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -132,6 +134,12 @@ export function overToken(t, secret) {
   } catch {
     return null;
   }
+}
+
+/** Kolik e-mailů o modulech dnes na adresu odešlo (atribut KURZ_EMAILU_DEN = „YYYY-MM-DD:počet“). */
+export function emailuDnes(v, dnes) {
+  const m = /^(\d{4}-\d{2}-\d{2}):(\d+)$/.exec(String(v ?? ''));
+  return m && m[1] === dnes ? Number(m[2]) : 0;
 }
 
 /** Číslo certifikátu: prvních 10 znaků podpisu velkými písmeny po pěti („3F9A2-C81B0“). */
@@ -420,7 +428,7 @@ export async function zmenAtributy(email, attributes, cfg, fetchFn = fetch) {
 }
 
 /** Transakční e-mail přes Brevo. */
-export async function odesliEmail({ to, jmeno, subject, text, html, headers }, cfg, fetchFn = fetch) {
+export async function odesliEmail({ to, jmeno, subject, text, html, headers, tag = 'kurz' }, cfg, fetchFn = fetch) {
   const r = await brevo(fetchFn, cfg.apiKey, 'POST', '/smtp/email', {
     sender: { email: cfg.fromEmail, name: cfg.fromName },
     to: [{ email: to, ...(jmeno ? { name: jmeno } : {}) }],
@@ -428,7 +436,7 @@ export async function odesliEmail({ to, jmeno, subject, text, html, headers }, c
     textContent: text,
     htmlContent: html,
     ...(headers && Object.keys(headers).length ? { headers } : {}),
-    tags: ['kurz'],
+    tags: [tag],
   });
   return { ok: r.ok, status: r.status };
 }
@@ -500,6 +508,6 @@ export async function kontaktySeznamu(listId, cfg, fetchFn = fetch, { max = 2000
 
 /* ---------- Malá HTML stránka ---------- */
 
-export function stranka({ titulek, text, tlacitko = null, akce = null }) {
-  return `<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${esc(titulek)} · Kurz · Skóre zdravotnictví</title><link rel="stylesheet" href="/src/styles.min.css"><link rel="stylesheet" href="/src/kurz.css"></head><body><main class="kur-stranka" style="margin-top:10vh"><p class="kur-kicker">Kurz · Jak funguje české zdravotnictví</p><h1 class="kur-h1">${esc(titulek)}</h1><p>${esc(text)}</p>${tlacitko ? `<form method="post" action="${esc(akce)}"><button class="kur-tlacitko" type="submit">${esc(tlacitko)}</button></form>` : ''}<p><a href="/kurz">Zpět na kurz</a></p></main></body></html>`;
+export function stranka({ titulek, text, tlacitko = null, akce = null, sekce = 'Kurz', kicker = 'Kurz · Jak funguje české zdravotnictví', zpet = ['/kurz', 'Zpět na kurz'] }) {
+  return `<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${esc(titulek)} · ${esc(sekce)} · Skóre zdravotnictví</title><link rel="stylesheet" href="/src/styles.min.css"><link rel="stylesheet" href="/src/kurz.css"></head><body><main class="kur-stranka" style="margin-top:10vh"><p class="kur-kicker">${esc(kicker)}</p><h1 class="kur-h1">${esc(titulek)}</h1><p>${esc(text)}</p>${tlacitko ? `<form method="post" action="${esc(akce)}"><button class="kur-tlacitko" type="submit">${esc(tlacitko)}</button></form>` : ''}<p><a href="${esc(zpet[0])}">${esc(zpet[1])}</a></p></main></body></html>`;
 }

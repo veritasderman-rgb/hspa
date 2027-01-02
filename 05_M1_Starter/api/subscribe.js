@@ -20,15 +20,22 @@
 // Konfigurace (Vercel → Settings → Environment Variables):
 //   BREVO_API_KEY          povinné — API klíč z Brevo (Settings → SMTP & API → API Keys)
 //   BREVO_LIST_ID          volitelné — ID cílového listu (default 2 = hlavní list účtu SkoreZdravko)
-//   BREVO_DOI_TEMPLATE_ID  volitelné — když je nastavené, použije se double opt-in
-//                          (Brevo šablona potvrzovacího e-mailu) místo přímého zápisu
+//   BREVO_DOI_TEMPLATE_ID  volitelné — potvrzovací e-mail pošle Brevo podle téhle šablony
 //   BREVO_DOI_REDIRECT     volitelné — kam Brevo přesměruje po potvrzení DOI
 //                          (default https://www.skorezdravotnictvi.cz/?nl=potvrzeno)
+//   KURZ_SECRET, KURZ_FROM_EMAIL   sdílené s kurzem (api/_kurz.js): podpis odkazu a odesílatel
+//
+// Dvojí potvrzení platí vždy. Bez šablony Breva pošle potvrzovací e-mail tahle funkce
+// a kontakt založí až po stisku tlačítka na stránce:
+//   GET  /api/subscribe?potvrdit=<token>   stránka s tlačítkem
+//   POST /api/subscribe?potvrdit=<token>   zapíše kontakt do Breva
+// (POSTem, protože poštovní servery odkazy v e-mailech předem otevírají.)
 //
 // Bez BREVO_API_KEY vrací 503, aby formulář ukázal srozumitelnou chybu
 // místo tichého zahození adresy.
 
 import { createRateLimiter } from './_rate-limit.js';
+import { konfigurace, podepis, overToken, odesliEmail, stranka, WEB } from './_kurz.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -73,8 +80,67 @@ export function normalizeApiKey(raw) {
   return v;
 }
 
+export const POTVRZENI_DNI = 7;
+
+/** Potvrzovací e-mail: neobsahuje nic, co zadal odesílatel formuláře. */
+export function zpravaPotvrzeniOdberu(url) {
+  return {
+    subject: 'Potvrďte odběr newsletteru Skóre zdravotnictví',
+    text: `Dobrý den,\n\nněkdo zadal tuto adresu k odběru newsletteru Skóre zdravotnictví. Odběr potvrdíte tady:\n${url}\n\nPokud jste to nebyli vy, nedělejte nic. Bez potvrzení vám nic posílat nebudeme. Odkaz platí ${POTVRZENI_DNI} dní.\n\nskorezdravotnictvi.cz`,
+    html: `<p>Dobrý den,</p><p>někdo zadal tuto adresu k odběru newsletteru Skóre zdravotnictví.</p><p><a href="${url}">Potvrdit odběr</a></p><p>Pokud jste to nebyli vy, nedělejte nic. Bez potvrzení vám nic posílat nebudeme. Odkaz platí ${POTVRZENI_DNI} dní.</p><p style="color:#666;font-size:13px">skorezdravotnictvi.cz</p>`,
+  };
+}
+
+const stranaOdberu = (o) => stranka({ sekce: 'Newsletter', kicker: 'Newsletter Skóre zdravotnictví', zpet: ['/newsletter', 'Na stránku newsletteru'], ...o });
+const html = (res, status, o) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('X-Robots-Tag', 'noindex');
+  return res.status(status).send(stranaOdberu(o));
+};
+
+/** Zapíše potvrzený kontakt do seznamu. NEWSLETTER_SOURCE a SOURCE viz níž. */
+function zapisOdber({ email, source, listId, headers }) {
+  return fetch('https://api.brevo.com/v3/contacts', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ email, attributes: atributyZdroje(source), listIds: [listId], updateEnabled: true }),
+  });
+}
+
+// NEWSLETTER_SOURCE je textový atribut — v Brevu ho stačí jednou založit
+// (Contacts → Settings → Contact attributes), jinak ho Brevo tiše ignoruje.
+// NEWSLETTER_SOURCE v účtu založený není (ověřeno 26. 12. 2026), proto jde zdroj i do
+// existujícího textového atributu SOURCE; předpona odlišuje přihlášky z tohoto webu.
+const atributyZdroje = (source) => ({ NEWSLETTER_SOURCE: source, SOURCE: `hspa:${source}` });
+
+async function potvrzeni(req, res, token, ted = Date.now()) {
+  const cfg = konfigurace();
+  if (!cfg.apiKey || !cfg.secret) return html(res, 503, { titulek: 'Teď to nejde', text: 'Přihlašování je dočasně nedostupné. Zkuste to prosím později.' });
+  const p = overToken(token, cfg.secret);
+  if (p?.a !== 'newsletter' || !EMAIL_RE.test(String(p.e ?? ''))) return html(res, 400, { titulek: 'Odkaz neplatí', text: 'Odkaz je neúplný nebo poškozený. Zkopírujte ho prosím z e-mailu celý.' });
+  if (!(Number(p.x) > ted)) return html(res, 400, { titulek: 'Odkaz vypršel', text: 'Přihlaste se prosím k odběru znovu, pošleme vám nový.' });
+  if (req.method === 'GET') {
+    return html(res, 200, { titulek: 'Potvrdit odběr', text: 'Stiskem tlačítka potvrdíte odběr newsletteru Skóre zdravotnictví.', tlacitko: 'Potvrdit odběr', akce: `${WEB}/api/subscribe?potvrdit=${encodeURIComponent(token)}` });
+  }
+  try {
+    const r = await zapisOdber({ email: p.e, source: p.s, listId: Number(process.env.BREVO_LIST_ID || 2), headers: hlavickyBrevo(cfg.apiKey) });
+    if (!r.ok) {
+      console.error('newsletter: potvrzení se nezapsalo', r.status);
+      return html(res, 502, { titulek: 'Teď to nejde', text: 'Odběr se nepodařilo potvrdit. Zkuste to prosím za chvíli znovu.' });
+    }
+    return html(res, 200, { titulek: 'Odběr potvrzen', text: 'Hotovo, jste přihlášeni k odběru. V každém e-mailu je odkaz na odhlášení.' });
+  } catch (err) {
+    console.error('newsletter: potvrzení selhalo', err?.message);
+    return html(res, 502, { titulek: 'Teď to nejde', text: 'Odběr se nepodařilo potvrdit. Zkuste to prosím za chvíli znovu.' });
+  }
+}
+
+const hlavickyBrevo = (apiKey) => ({ 'accept': 'application/json', 'content-type': 'application/json', 'api-key': apiKey });
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  const token = req.query?.potvrdit;
+  if (token !== undefined && (req.method === 'GET' || req.method === 'POST')) return potvrzeni(req, res, String(token));
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, message: 'Method Not Allowed' });
@@ -103,7 +169,7 @@ export default async function handler(req, res) {
 
   // Past na roboty: odpověď je k nerozeznání od úspěchu, Brevo se nevolá.
   if (String(body.web ?? '').trim()) {
-    return res.status(200).json({ ok: true, doi: doiTemplateId > 0 });
+    return res.status(200).json({ ok: true, doi: true });
   }
 
   const email = String(body.email ?? '').trim().toLowerCase();
@@ -123,16 +189,8 @@ export default async function handler(req, res) {
   }
 
   const listId = Number(process.env.BREVO_LIST_ID || 2);
-  const headers = {
-    'accept': 'application/json',
-    'content-type': 'application/json',
-    'api-key': apiKey,
-  };
-  // NEWSLETTER_SOURCE je textový atribut — v Brevu ho stačí jednou založit
-  // (Contacts → Settings → Contact attributes), jinak ho Brevo tiše ignoruje.
-  // NEWSLETTER_SOURCE v účtu založený není (ověřeno 26. 12. 2026), proto jde zdroj i do
-  // existujícího textového atributu SOURCE; předpona odlišuje přihlášky z tohoto webu.
-  const attributes = { NEWSLETTER_SOURCE: source, SOURCE: `hspa:${source}` };
+  const headers = hlavickyBrevo(apiKey);
+  const attributes = atributyZdroje(source);
 
   try {
     let brevoRes;
@@ -152,25 +210,23 @@ export default async function handler(req, res) {
         }),
       });
     } else {
-      // Single opt-in: kontakt jde do listu rovnou. Souhlas sbírá checkbox
-      // ve formuláři; updateEnabled=true dělá z opakovaného přihlášení no-op.
-      brevoRes = await fetch('https://api.brevo.com/v3/contacts', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ email, attributes, listIds: [listId], updateEnabled: true }),
-      });
+      const cfg = konfigurace();
+      const t = podepis({ a: 'newsletter', e: email, s: source, x: Date.now() + POTVRZENI_DNI * 86400000 }, cfg.secret);
+      const zprava = zpravaPotvrzeniOdberu(`${WEB}/api/subscribe?potvrdit=${encodeURIComponent(t)}`);
+      const r = await odesliEmail({ to: email, tag: 'newsletter-potvrzeni', ...zprava }, { ...cfg, fromName: 'Skóre zdravotnictví' });
+      brevoRes = { ok: r.ok, status: r.status, json: async () => null };
     }
 
     // 201 created / 204 updated / 200 DOI accepted → hotovo.
     if (brevoRes.ok) {
-      return res.status(200).json({ ok: true, doi: doiTemplateId > 0 });
+      return res.status(200).json({ ok: true, doi: true });
     }
 
     // Duplicitní kontakt hlásíme jako úspěch — z pohledu uživatele je přihlášen.
     let detail = null;
     try { detail = await brevoRes.json(); } catch { /* prázdné tělo */ }
     if (detail?.code === 'duplicate_parameter') {
-      return res.status(200).json({ ok: true, doi: false });
+      return res.status(200).json({ ok: true, doi: true });
     }
 
     console.error('brevo subscribe failed', brevoRes.status, detail?.code, detail?.message);

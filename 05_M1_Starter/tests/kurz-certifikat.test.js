@@ -17,6 +17,7 @@ import {
   certifikatZTokenu, tokenStop, dnesPraha, dniMezi, datumCesky, __resetPripravuForTests, ATRIBUTY,
 } from '../api/_kurz.js';
 import { certifikatPdf, velikostNaSirku, jmenoJdeVysazet, rozvrzeniModulu } from '../api/_kurz-certifikat.js';
+import { emailuDnes, MAX_EMAILU_DEN } from '../api/_kurz.js';
 import postup, { __resetForTests as resetPostup, RATE_MAX } from '../api/kurz-postup.js';
 import certifikat, { slugJmena } from '../api/kurz-certifikat.js';
 import pripominky, { STROP } from '../api/kurz-pripominky.js';
@@ -527,7 +528,25 @@ test('vypnutí připomínek: GET ukáže tlačítko, POST nastaví KURZ_STOP', a
   assert.equal(spatny.statusCode, 400, 'token certifikátu připomínky nevypne');
 });
 
+const CRON = 'cron-tajemstvi-1234567';
+const SCRON = { authorization: `Bearer ${CRON}` };
+
+test('postup: nad denním stropem e-mail neodejde, postup se zapíše; certifikát za celý kurz strop nemá', async () => {
+  const b = fakeBrevo({ kontakty: { 'jana@example.cz': { attributes: { KURZ_MODULY: 'uhrady', KURZ_EMAILU_DEN: `2026-12-21:${MAX_EMAILU_DEN}` }, listIds: [7] } } });
+  const r = fakeRes();
+  await postup(req({ body: teloPozadavku() }), r, { fetchFn: b.fetchFn, ted: TED });
+  assert.equal(r.statusCode, 200);
+  assert.equal(b.emaily.length, 0);
+  assert.equal(r.body.email, false);
+  assert.match(b.kontakty['jana@example.cz'].attributes.KURZ_MODULY, /penize/);
+  assert.equal(emailuDnes(`2026-12-20:${MAX_EMAILU_DEN}`, '2026-12-21'), 0, 'druhý den se počítá znovu');
+  const c = fakeBrevo();
+  await postup(req({ body: teloPozadavku() }), fakeRes(), { fetchFn: c.fetchFn, ted: TED });
+  assert.equal(c.kontakty['jana@example.cz'].attributes.KURZ_EMAILU_DEN, '2026-12-21:1');
+});
+
 test('denní běh: pošle připomínku jednou, zapíše počet, druhý běh nic nepošle; odpověď bez adres', async () => {
+  process.env.CRON_SECRET = CRON;
   const kontakty = {
     'a@example.cz': { emailBlacklisted: false, attributes: { KURZ_MODULY: 'penize', KURZ_HOTOVO: 1, KURZ_AKTIVITA: '2026-12-10' } },
     'b@example.cz': { emailBlacklisted: false, attributes: { KURZ_MODULY: 'penize', KURZ_HOTOVO: 1, KURZ_AKTIVITA: '2026-12-10', KURZ_STOP: true } },
@@ -536,11 +555,11 @@ test('denní běh: pošle připomínku jednou, zapíše počet, druhý běh nic 
   const b = fakeBrevo({ kontakty });
   const ted = new Date('2026-12-21T07:41:00Z');
   const nanecisto = fakeRes();
-  await pripominky({ method: 'GET', headers: {}, query: { nanecisto: '1' } }, nanecisto, { fetchFn: b.fetchFn, ted });
+  await pripominky({ method: 'GET', headers: SCRON, query: { nanecisto: '1' } }, nanecisto, { fetchFn: b.fetchFn, ted });
   assert.equal(nanecisto.body.kandidatu, 1);
   assert.equal(b.emaily.length, 0);
   const r = fakeRes();
-  await pripominky({ method: 'GET', headers: {}, query: {} }, r, { fetchFn: b.fetchFn, ted });
+  await pripominky({ method: 'GET', headers: SCRON, query: {} }, r, { fetchFn: b.fetchFn, ted });
   assert.equal(r.statusCode, 200);
   assert.equal(r.body.kontaktu, 3);
   assert.equal(r.body.odeslano, 1);
@@ -551,13 +570,13 @@ test('denní běh: pošle připomínku jednou, zapíše počet, druhý běh nic 
   assert.equal(kontakty['a@example.cz'].attributes.KURZ_PRIPOMINEK, 1);
   assert.equal(kontakty['a@example.cz'].attributes.KURZ_PRIPOMINKA, '2026-12-21');
   const znovu = fakeRes();
-  await pripominky({ method: 'GET', headers: {}, query: {} }, znovu, { fetchFn: b.fetchFn, ted });
+  await pripominky({ method: 'GET', headers: SCRON, query: {} }, znovu, { fetchFn: b.fetchFn, ted });
   assert.equal(znovu.body.odeslano, 0, 'idempotentní');
   assert.equal(b.emaily.length, 1);
 });
 
 test('denní běh: CRON_SECRET, strop a konfigurace', async () => {
-  process.env.CRON_SECRET = 'cron-tajemstvi-1234567';
+  process.env.CRON_SECRET = CRON;
   const b = fakeBrevo();
   const bez = fakeRes();
   await pripominky({ method: 'GET', headers: {}, query: {} }, bez, { fetchFn: b.fetchFn });
@@ -565,22 +584,28 @@ test('denní běh: CRON_SECRET, strop a konfigurace', async () => {
   const s = fakeRes();
   await pripominky({ method: 'GET', headers: { authorization: 'Bearer cron-tajemstvi-1234567' }, query: {} }, s, { fetchFn: b.fetchFn });
   assert.equal(s.statusCode, 200);
-  delete process.env.CRON_SECRET;
+  for (const hodnota of ['', 'kratke']) {
+    process.env.CRON_SECRET = hodnota;
+    const r401 = fakeRes();
+    await pripominky({ method: 'GET', headers: { authorization: `Bearer ${hodnota}` }, query: {} }, r401, { fetchFn: b.fetchFn });
+    assert.equal(r401.statusCode, 401, 'bez pořádného tajemství se nic neprovede');
+  }
+  process.env.CRON_SECRET = CRON;
   const mnoho = {};
   for (let i = 0; i < STROP + 5; i++) mnoho[`u${i}@example.cz`] = { emailBlacklisted: false, attributes: { KURZ_MODULY: 'penize', KURZ_AKTIVITA: '2026-11-01' } };
   const c = fakeBrevo({ kontakty: mnoho });
   const r = fakeRes();
-  await pripominky({ method: 'GET', headers: {}, query: {} }, r, { fetchFn: c.fetchFn, ted: TED });
+  await pripominky({ method: 'GET', headers: SCRON, query: {} }, r, { fetchFn: c.fetchFn, ted: TED });
   assert.equal(r.body.odeslano, STROP);
   assert.equal(r.body.odlozeno, 5);
   process.env.KURZ_PRIPOMINKY = 'vypnuto';
   const vyp = fakeRes();
-  await pripominky({ method: 'GET', headers: {}, query: {} }, vyp, { fetchFn: c.fetchFn, ted: TED });
+  await pripominky({ method: 'GET', headers: SCRON, query: {} }, vyp, { fetchFn: c.fetchFn, ted: TED });
   assert.equal(vyp.body.vypnuto, true);
   delete process.env.KURZ_PRIPOMINKY;
   delete process.env.BREVO_API_KEY;
   const n = fakeRes();
-  await pripominky({ method: 'GET', headers: {}, query: {} }, n, { fetchFn: c.fetchFn });
+  await pripominky({ method: 'GET', headers: SCRON, query: {} }, n, { fetchFn: c.fetchFn });
   assert.equal(n.statusCode, 503);
 });
 

@@ -12,9 +12,8 @@
 // aspoň jeden modul, ale ne všechny, a kurz nikdy nedokončili, připomínky nevypnuli, nejsou na černé listině Breva a od
 // poslední aktivity nebo připomínky uplynulo 7, 14, resp. 28 dní (nejvýš tři
 // připomínky). Po odeslání se zvýší KURZ_PRIPOMINEK a nastaví KURZ_PRIPOMINKA,
-// takže druhé spuštění téhož dne nic nepošle. Proto běh nevyžaduje tajemství;
-// když je nastavený CRON_SECRET, vyžaduje Authorization: Bearer <CRON_SECRET>
-// (Vercel Cron ho posílá sám). Odpověď obsahuje jen počty, žádné adresy.
+// takže druhé spuštění téhož dne nic nepošle. Běh vyžaduje Authorization: Bearer <CRON_SECRET>
+// (Vercel Cron ho posílá sám); bez nastavené proměnné CRON_SECRET se neprovede nic. Odpověď obsahuje jen počty, žádné adresy.
 // KURZ_PRIPOMINKY=vypnuto zastaví rozesílání připomínek úplně (vypnutí jednotlivcem dál funguje).
 
 import {
@@ -70,7 +69,7 @@ export default async function handler(req, res, { fetchFn = fetch, ted = new Dat
   // Denní běh.
   if (req.method !== 'GET') return res.status(405).json({ ok: false });
   const cron = String(process.env.CRON_SECRET ?? '');
-  if (cron && req.headers?.authorization !== `Bearer ${cron}`) return res.status(401).json({ ok: false });
+  if (cron.length < 16 || req.headers?.authorization !== `Bearer ${cron}`) return res.status(401).json({ ok: false });
   // Vypínač bez nasazení: KURZ_PRIPOMINKY=vypnuto ve Vercelu.
   if (String(process.env.KURZ_PRIPOMINKY ?? '').trim().toLowerCase() === 'vypnuto') return res.status(200).json({ ok: true, vypnuto: true, odeslano: 0 });
   if (!cfg.apiKey || !cfg.secret) return res.status(503).json({ ok: false, error: 'neni-nakonfigurovano' });

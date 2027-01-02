@@ -71,7 +71,7 @@ Pro „začal a vypnul připomínky“ přidejte `KURZ_STOP` is true. Segment �
 | `KURZ_FROM_EMAIL` | volitelná | odesílatel, výchozí `josef@josefpavlovic.cz`; musí to být ověřený sender účtu Brevo |
 | `KURZ_FROM_NAME` | volitelná | jméno odesílatele, výchozí „Skóre zdravotnictví · Kurz“ |
 | `KURZ_BREVO_LIST_ID` | volitelná | id seznamu účastníků, když se nemá hledat podle názvu |
-| `CRON_SECRET` | volitelná | když je nastavená, denní běh vyžaduje `Authorization: Bearer …` (Vercel Cron ji posílá sám) |
+| `CRON_SECRET` | povinná pro připomínky | aspoň 16 znaků; denní běh vyžaduje `Authorization: Bearer …` (Vercel Cron ji posílá sám), bez ní vrací 401 a nic nepošle |
 | `KURZ_PRIPOMINKY` | volitelná | `vypnuto` = denní běh nic nepošle |
 
 ## Jak připomínky vypnout úplně

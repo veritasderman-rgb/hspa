@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import subscribe, { __resetForTests, RATE_MAX, maSouhlas } from '../api/subscribe.js';
+import { konfigurace, podepis } from '../api/_kurz.js';
 import { createRateLimiter, clientIp } from '../api/_rate-limit.js';
 import { HONEYPOT_HTML, readHoneypot } from '../src/newsletter-signup.js';
 
@@ -19,6 +20,7 @@ function fakeRes() {
     setHeader(k, v) { this.headers[k] = v; }, status(c) { this.statusCode = c; return this; },
     json(b) { this.body = b; return this; }, end() { return this; } };
 }
+const fakeHtml = () => { const r = fakeRes(); r.send = function (b) { this.body = b; return this; }; return r; };
 let ip = 0;
 const req = (body = {}, over = {}) => ({ method: 'POST', headers: { 'x-forwarded-for': `203.0.113.${++ip % 250}` }, body, ...over });
 const OK_BODY = { email: 'Ctenar@Example.cz', source: 'footer', consent: true, web: '' };
@@ -41,17 +43,46 @@ afterEach(() => {
   Object.assign(process.env, saved);
 });
 
-test('subscribe: platná přihláška se souhlasem jde do Breva i bez databáze', async () => {
+test('subscribe: platná přihláška pošle potvrzovací e-mail, kontakt vznikne až po potvrzení', async () => {
   const res = fakeRes();
   await subscribe(req(OK_BODY), res);
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(res.body, { ok: true, doi: false });
+  assert.deepEqual(res.body, { ok: true, doi: true });
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].url, 'https://api.brevo.com/v3/contacts');
-  assert.equal(calls[0].body.email, 'ctenar@example.cz');
-  assert.equal(calls[0].body.attributes.NEWSLETTER_SOURCE, 'footer');
-  assert.equal('web' in calls[0].body, false, 'past ani souhlas se do Breva neposílají');
+  assert.match(calls[0].url, /\/smtp\/email$/);
+  assert.equal(calls[0].body.to[0].email, 'ctenar@example.cz');
   assert.equal(res.headers['Cache-Control'], 'no-store');
+  const token = decodeURIComponent(/potvrdit=([^\s"]+)/.exec(calls[0].body.textContent)[1]);
+
+  // Otevření odkazu (i robotem poštovního serveru) nic nezapíše.
+  const stranka = fakeHtml();
+  await subscribe({ method: 'GET', headers: {}, query: { potvrdit: token } }, stranka);
+  assert.equal(stranka.statusCode, 200);
+  assert.match(stranka.body, /<form method="post"/);
+  assert.equal(calls.length, 1);
+
+  const hotovo = fakeHtml();
+  await subscribe({ method: 'POST', headers: {}, query: { potvrdit: token } }, hotovo);
+  assert.equal(hotovo.statusCode, 200);
+  assert.equal(calls[1].url, 'https://api.brevo.com/v3/contacts');
+  assert.equal(calls[1].body.email, 'ctenar@example.cz');
+  assert.equal(calls[1].body.attributes.NEWSLETTER_SOURCE, 'footer');
+});
+
+test('subscribe: pozměněný, cizí ani prošlý odkaz odběr nepotvrdí', async () => {
+  const { secret } = konfigurace();
+  const spatne = [
+    'nesmysl',
+    podepis({ a: 'newsletter', e: 'a@example.cz', s: 'x', x: Date.now() + 1e6 }, 'jine-tajemstvi-12345'),
+    podepis({ a: 'stop', e: 'a@example.cz', x: Date.now() + 1e6 }, secret),
+    podepis({ a: 'newsletter', e: 'a@example.cz', s: 'x', x: Date.now() - 1 }, secret),
+  ];
+  for (const potvrdit of spatne) {
+    const res = fakeHtml();
+    await subscribe({ method: 'POST', headers: {}, query: { potvrdit } }, res);
+    assert.equal(res.statusCode, 400);
+  }
+  assert.equal(calls.length, 0);
 });
 
 test('subscribe: tělo jako JSON řetězec se přečte stejně', async () => {
@@ -81,7 +112,7 @@ test('subscribe: vyplněná past na roboty vrátí úspěch, ale Brevo se nevol�
   const res = fakeRes();
   await subscribe(req({ ...OK_BODY, web: 'https://spam.example' }), res);
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(res.body, { ok: true, doi: false });
+  assert.deepEqual(res.body, { ok: true, doi: true });
   assert.equal(calls.length, 0);
 });
 
